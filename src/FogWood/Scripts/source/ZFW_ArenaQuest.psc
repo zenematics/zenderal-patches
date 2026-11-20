@@ -486,6 +486,7 @@ Function EnsureGear(Actor akDakeyras)
 EndFunction
 
 Bool HolsterProbed = False
+Bool HolsterRebuilt = False
 
 Function ProbeHolster(Actor akDakeyras)
 	{Once per load: do the IED holster nodes exist on his skeleton, and where does the sheathed-staff node sit against
@@ -527,17 +528,21 @@ Function HolsterPistol(Actor akDakeyras)
 	If staffZ - holsterZ < 15.0
 		Return                                  ; already at the holster
 	EndIf
+	If HolsterRebuilt
+		Return                                  ; one rebuild per load; the probe says what it did
+	EndIf
+	HolsterRebuilt = True
 	String before = NiOverride.GetNodeDestination(akDakeyras, False, False, "WeaponStaff")
-	IED.AddActorBlock(akDakeyras, "ZFW")       ; experiment 2026-11-20: IED out of his gear nodes, in case it re-asserts the back
+	IED.RemoveActorBlock(akDakeyras, "ZFW")    ; the 01:53 experiment blocked IED on him: it was not the one holding the node
 	NiOverride.SetNodeDestination(akDakeyras, False, False, "WeaponStaff", "MOV ZenPistolRight")
 	NiOverride.SetNodeDestination(akDakeyras, False, False, "WeaponStaffLeft", "MOV ZenPistolLeft")
 	Bool changed = True
 	If changed
 		NiOverride.UpdateNodeTransform(akDakeyras, False, False, "WeaponStaff")
 		NiOverride.UpdateNodeTransform(akDakeyras, False, False, "WeaponStaffLeft")
-		NiOverride.UpdateAllReferenceTransforms(akDakeyras)
-		Utility.Wait(2.0)
-		Debug.Trace("ZFW: WeaponStaff destination was '" + before + "', now '" + NiOverride.GetNodeDestination(akDakeyras, False, False, "WeaponStaff") + "'; IED blocked for him")
+		akDakeyras.QueueNiNodeUpdate()          ; RaceMenu applies node destinations when the 3D is built (the stored one never moved a running actor's node)
+		Utility.Wait(3.0)
+		Debug.Trace("ZFW: WeaponStaff destination was '" + before + "', now '" + NiOverride.GetNodeDestination(akDakeyras, False, False, "WeaponStaff") + "'; 3D rebuilt")
 		Debug.Trace("ZFW: Dakeyras' staff nodes sent to the holsters; WeaponStaff now at (" + (NetImmerse.GetNodeWorldPositionX(akDakeyras, "WeaponStaff", False) - akDakeyras.GetPositionX()) as Int + ", " + (NetImmerse.GetNodeWorldPositionY(akDakeyras, "WeaponStaff", False) - akDakeyras.GetPositionY()) as Int + ", " + (NetImmerse.GetNodeWorldPositionZ(akDakeyras, "WeaponStaff", False) - akDakeyras.GetPositionZ()) as Int + "), holster at z " + (NetImmerse.GetNodeWorldPositionZ(akDakeyras, "MOV ZenPistolRight", False) - akDakeyras.GetPositionZ()) as Int)
 	EndIf
 EndFunction
@@ -638,6 +643,7 @@ Function OnGameLoaded()
 	EndIf
 	RogueTraced = False
 	HolsterProbed = False
+	HolsterRebuilt = False
 	EnsureGuide()
 	If Running
 		InTick = False
