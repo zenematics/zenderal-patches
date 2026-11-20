@@ -353,6 +353,7 @@ Int[] FarFor
 Int SavedFriendHits = -1
 Int SavedFriendHitsNC = -1
 ObjectReference[] Lanterns                      ; this wave's lantern posts
+ObjectReference[] LanternParts                  ; their hanging lanterns + candle flames (2 per post), placed at the hook
 Int[] LanternMarkers                            ; their cache-marker indices (never a cache there, never twice running)
 Actor LightbornRef                              ; the Lightborn of the current wave, if any
 Int LightbornKind = -1
@@ -1951,29 +1952,71 @@ Function PlaceLanterns()
 		ObjectReference marker = CacheMarkers[pick]
 		ObjectReference l = marker.PlaceAtMe(LanternPost, 1, False, True)
 		If l != None
+			Float yaw = Utility.RandomFloat(0.0, 360.0)
 			l.SetPosition(marker.GetPositionX(), marker.GetPositionY(), marker.GetPositionZ())
-			l.SetAngle(0.0, 0.0, Utility.RandomFloat(0.0, 360.0))
+			l.SetAngle(0.0, 0.0, yaw)
 			l.Enable()
 			Lanterns[i] = l
 			LanternMarkers[i] = pick
+			HangLantern(l, yaw, i)
 		EndIf
 		i += 1
 	EndWhile
 EndFunction
 
-Function ClearLanterns()
-	If !Lanterns
-		Return
+Function HangLantern(ObjectReference akPost, Float afYaw, Int aiSlot)
+	{The post mesh (Riften's RTLampPost01) is a bare pole with a hook; the curator saw "no lanterns connected to them"
+	 (2026-11-20). Enderal's own Riverville cells hang STAT Lantern 09151C at local (0, -95, 189) and the candle flame
+	 MSTT TESTCandleFlame01 0B9FAD at (0, -93, 191) under that hook (33 posts measured, clockwise yaw), so each post
+	 gets the same two, turned with it. Forms by FormID from Skyrim.esm, nothing new mastered.}
+	If !LanternParts
+		LanternParts = new ObjectReference[6]
 	EndIf
-	Int i = 0
-	While i < Lanterns.Length
-		If Lanterns[i] != None
-			Lanterns[i].Disable()
-			Lanterns[i].Delete()
-			Lanterns[i] = None
+	Form lantern = Game.GetFormFromFile(0x09151C, "Skyrim.esm")
+	Form flame = Game.GetFormFromFile(0x0B9FAD, "Skyrim.esm")
+	Float sinY = Math.Sin(afYaw)
+	Float cosY = Math.Cos(afYaw)
+	Float x = akPost.GetPositionX()
+	Float y = akPost.GetPositionY()
+	Float z = akPost.GetPositionZ()
+	If lantern != None
+		ObjectReference r = akPost.PlaceAtMe(lantern, 1, False, True)
+		If r != None
+			r.SetPosition(x + (-95.0) * sinY, y + (-95.0) * cosY, z + 189.0)   ; local (0, -95): x += ly sin, y += ly cos
+			r.SetAngle(0.0, 0.0, afYaw)
+			r.Enable()
+			LanternParts[aiSlot * 2] = r
 		EndIf
-		i += 1
-	EndWhile
+	EndIf
+	If flame != None
+		ObjectReference f = akPost.PlaceAtMe(flame, 1, False, True)
+		If f != None
+			f.SetPosition(x + (-93.0) * sinY, y + (-93.0) * cosY, z + 191.0)
+			f.SetAngle(0.0, 0.0, afYaw)
+			f.Enable()
+			LanternParts[aiSlot * 2 + 1] = f
+		EndIf
+	EndIf
+EndFunction
+
+Function ClearLanterns()
+	{Posts, lanterns and flames go out now and are deleted on a later tick (DoomRef: the flame is a particle effect).}
+	Int i = 0
+	If Lanterns
+		While i < Lanterns.Length
+			DoomRef(Lanterns[i], False)
+			Lanterns[i] = None
+			i += 1
+		EndWhile
+	EndIf
+	If LanternParts
+		i = 0
+		While i < LanternParts.Length
+			DoomRef(LanternParts[i], False)
+			LanternParts[i] = None
+			i += 1
+		EndWhile
+	EndIf
 EndFunction
 
 Function SpawnLightborn(Int aiKind)

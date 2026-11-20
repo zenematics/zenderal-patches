@@ -795,7 +795,14 @@ first. `ApplyDarkness(wave)` forces tier 0 as the run starts and `SetActive`s ti
 
 **Lantern posts.** LIGH `ZFW_LanternPost` = Riften's `RTLampPost01.nif` on a flickering 1100-unit warm light (no
 shadow). `PlaceLanterns` puts three on cache markers that hold no cache and did not hold a lantern last wave;
-the previous three are deleted as the wave is called; `PlaceChests` never uses a lantern's marker.
+the previous three go out as the wave is called (`DoomRef`: disabled now, deleted on a later tick); `PlaceChests`
+never uses a lantern's marker. **The lantern itself (curator, 2026-11-20: "lantern posts spawn but no lanterns
+connected to them"):** the Riften mesh is a bare pole with a hook (its arm ends at local (0, -107, 243)). Enderal's
+own Riverville cells hang STAT `Lantern 09151C` (`Clutter\Common\CandleLantern01.nif`) at local (0, -95, 189) and the
+candle flame MSTT `TESTCandleFlame01 0B9FAD` at (0, -93, 191) under it (33 posts in 16 cells measured; the offsets only
+cluster with Skyrim's clockwise yaw: world x += ly·sin ψ, y += ly·cos ψ), plus a night-only 512 light we don't need
+(the post's own light fills). `HangLantern` places those two with each post, turned with it, by FormID from
+Skyrim.esm; `LanternParts` holds them (an older save gets the array on first use). Unverified in game.
 
 **Lightborn waves.** Every `LIGHTBORN_EVERY` = 5th wave up to the seventh (5, 10, ... 35) is one Lightborn in
 slot 1 instead of a horde (`SpawnLightborn`): `Prepare`d like a spawn, `AttackDamageMult` `LB_DAMAGE_MULT` (1.0 since
