@@ -68,7 +68,7 @@ Light Property LanternPost Auto
 FormList Property Darkness Auto
 {ZFW_LB_Darkness: the wood's own weather, then ZFW_Dark01-10, one tier a wave (ApplyDarkness).}
 FormList Property Lightborn Auto
-{ZFW_LB_Lightborn: the seven bases in wave order (Tyr, Eon, Morala, Cuthbert, Qyra, Lethani, Malphas).}
+{ZFW_LB_Lightborn: the seven bases in wave order (Tyr, Esara, Morala, Irlanda, Saldrin, Erodan, Malphas).}
 FormList Property Blessings Auto
 {ZFW_LB_Blessings: the ability each one leaves the player who kills it, same order; all removed when the run ends.}
 GlobalVariable Property SayGate Auto
@@ -87,14 +87,14 @@ Activator Property PillarBase Auto
 Activator Property StandardBase Auto
 Activator Property GrowthBase Auto
 Light Property MarkLight Auto
-ActorBase Property QyraDouble Auto
+ActorBase Property SaldrinDouble Auto
 ActorBase Property SpectralWarrior Auto
 ActorBase Property SpectralArcher Auto
 ActorBase Property SpectralChampion Auto
 Explosion Property FutureStrike Auto
 Explosion Property UnstableBlast Auto
 MagicEffect Property RemembranceEffect Auto
-{Eon's blessing: while the player has it, every kill restores LB_HEALTH_ON_KILL of their Health (ProcessDeaths).}
+{Esara's blessing: while the player has it, every kill restores LB_HEALTH_ON_KILL of their Health (ProcessDeaths).}
 
 Int Property BOSS_EVERY = 5 AutoReadOnly
 Int Property MAX_SPAWNS = 30 AutoReadOnly
@@ -259,7 +259,7 @@ Float Property LB_HEALTH_ON_KILL = 0.15 AutoReadOnly
 Float Property LB_DAMAGE_MULT = 1.6 AutoReadOnly
 {AttackDamageMult on every Lightborn (their weapons hit this much harder).}
 Float Property SIN_COOLDOWN = 8.0 AutoReadOnly
-{Cuthbert answers each kind of sin (healing, sorcery, dodging) at most once per this many seconds.}
+{Irlanda answers each kind of sin (healing, sorcery, dodging) at most once per this many seconds.}
 
 ObjectReference StoneRef                        ; the retired Vyn stone of saves from before the Rogue (RetireStone)
 ObjectReference RogueRef
@@ -316,7 +316,7 @@ Actor LightbornRef                              ; the Lightborn of the current w
 Int LightbornKind = -1
 Bool WoundedSaid = False
 Int DarkTier = -1                               ; the weather tier in force (-1 = none: Vyn's own)
-Float[] SinAt                                   ; Cuthbert: when each sin was last answered
+Float[] SinAt                                   ; Irlanda: when each sin was last answered
 Int BlessingsGiven = 0
 
 Event OnInit()
@@ -1933,7 +1933,7 @@ Function PrepareMinion(Actor akActor, Float afHealth, Bool abGhost)
 EndFunction
 
 ActorBase Function MemoryBase()
-	{A regular of the theme fought last: what Qyra turns against the player.}
+	{A regular of the theme fought last: what Saldrin turns against the player.}
 	If LastTheme == None
 		Return None
 	EndIf
@@ -1976,7 +1976,7 @@ Event OnAnimationEvent(ObjectReference akSource, String asEventName)
 EndEvent
 
 Function PlayerSinned(Int aiSin)
-	{Cuthbert's judgement: 0 healing (he takes the heal back), 1 sorcery (a judgement beam), 2 dodging (binding
+	{Irlanda's judgement: 0 healing (he takes the heal back), 1 sorcery (a judgement beam), 2 dodging (binding
 	 chains); each once per SIN_COOLDOWN.}
 	If LightbornKind != 3 || LightbornRef == None || LightbornRef.IsDead() || !Running
 		Return
@@ -1993,7 +1993,7 @@ Function PlayerSinned(Int aiSin)
 		PlayerRef.PlaceAtMe(ManifestBurst)
 		PlayerRef.DamageActorValue("Health", 0.08 * PlayerRef.GetBaseActorValue("Health"))
 		LightbornRef.RestoreActorValue("Health", 0.08 * LightbornRef.GetBaseActorValue("Health"))
-		Debug.Notification("Cuthbert: Your healing is a sin. I take it back.")
+		Debug.Notification("Irlanda: Your healing is a sin. I take it back.")
 	ElseIf aiSin == 1
 		Spell beam = Game.GetFormFromFile(0xA3C, "Zenderal - Prophecy.esp") as Spell   ; Hallowed Flare
 		If beam == None
@@ -2002,10 +2002,10 @@ Function PlayerSinned(Int aiSin)
 		If beam != None
 			beam.Cast(LightbornRef, PlayerRef)
 		EndIf
-		Debug.Notification("Cuthbert: Sorcery! Be judged.")
+		Debug.Notification("Irlanda: Sorcery! Be judged.")
 	Else
 		BindingChains.Cast(LightbornRef, PlayerRef)
-		Debug.Notification("Cuthbert: You flee? Be bound.")
+		Debug.Notification("Irlanda: You flee? Be bound.")
 	EndIf
 EndFunction
 
@@ -2068,17 +2068,18 @@ Function LightbornGear(Int aiKind, Actor akActor)
 		Learn(akActor, "KittySpellPack02.esl", 0x804, "Skyrim.esm", 0xDB6A)
 		Learn(akActor, "KittySpellPack02.esl", 0x82F, "Skyrim.esm", 0xDB7E)
 	ElseIf aiKind == 1
-		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x801)   ; tyrant default body
-		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x80B)   ; tyrant default arm
-		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x80D)   ; tyrant default armor
-		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x80E)   ; tyrant default boots
-		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x80F)   ; tyrant default bracers
-		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x811)   ; tyrant default belt
-		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x813)   ; tyrant default hip
-		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x814)   ; tyrant default legs
-		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x815)   ; tyrant default shoulders
-		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x817)   ; tyrant default gloves
-		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x819)   ; tyrant default helmet
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE9E)   ; sovereign default body
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE9B)   ; sovereign default armor
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xEBB)   ; sovereign default boots
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE9C)   ; sovereign default helmet
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE9D)   ; sovereign default gloves
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xEA5)   ; sovereign default arm
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xEA7)   ; sovereign default shoulders
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xEA9)   ; sovereign default bracers
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xEAB)   ; sovereign default elbows
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xEAD)   ; sovereign default legs
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xEAF)   ; sovereign default hip
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xEB1)   ; sovereign default cloth
 		Arm(akActor, PLUGIN_FILE, 0x4240, 1)   ; Thread of Ages
 		Learn(akActor, "Supernova.esl", 0x814, "Skyrim.esm", 0xDB6A)
 		Learn(akActor, "Supernova.esl", 0x815, "Skyrim.esm", 0xDB7E)
@@ -2105,6 +2106,28 @@ Function LightbornGear(Int aiKind, Actor akActor)
 		Learn(akActor, "Skyrim.esm", 0xDB76, "Skyrim.esm", 0xDB76)
 		Learn(akActor, "Skyrim.esm", 0x47FFF, "Skyrim.esm", 0x47FFF)
 	ElseIf aiKind == 3
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE9E)   ; sovereign bronze body
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE21)   ; sovereign bronze armor
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xEBD)   ; sovereign bronze boots
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE3B)   ; sovereign bronze helmet
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE3D)   ; sovereign bronze mask
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE33)   ; sovereign bronze gloves
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE1D)   ; sovereign bronze arm
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE49)   ; sovereign bronze shoulders
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE29)   ; sovereign bronze bracers
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE2D)   ; sovereign bronze elbows
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE45)   ; sovereign bronze legs
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE41)   ; sovereign bronze hip
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xEB1)   ; sovereign bronze cloth
+		Arm(akActor, PLUGIN_FILE, 0x4241, 1)   ; Scales of Irlanda
+		Learn(akActor, "Zenderal - Prophecy.esp", 0xA3C, "Skyrim.esm", 0xDB6A)
+		Learn(akActor, "Zenderal - Prophecy.esp", 0xA3E, "Skyrim.esm", 0xDB7E)
+		Learn(akActor, "Zenderal - Prophecy.esp", 0xA40, "Skyrim.esm", 0xDB96)
+		Learn(akActor, "Zenderal - Prophecy.esp", 0xA3A, "Skyrim.esm", 0xF4FD)
+		Learn(akActor, "Zenderal - Prophecy.esp", 0xA43, "Skyrim.esm", 0xDBB2)
+		Learn(akActor, "Skyrim.esm", 0xF4FD, "Skyrim.esm", 0xF4FD)
+		Learn(akActor, "Skyrim.esm", 0xDB76, "Skyrim.esm", 0xDB76)
+	ElseIf aiKind == 4
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x801)   ; tyrant bronze body
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x830)   ; tyrant bronze arm
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x834)   ; tyrant bronze armor
@@ -2116,27 +2139,6 @@ Function LightbornGear(Int aiKind, Actor akActor)
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x854)   ; tyrant bronze shoulders
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x84C)   ; tyrant bronze gloves
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x821)   ; tyrant bronze helmet
-		Arm(akActor, PLUGIN_FILE, 0x4241, 1)   ; Rite of Cuthbert
-		Learn(akActor, "Zenderal - Prophecy.esp", 0xA3C, "Skyrim.esm", 0xDB6A)
-		Learn(akActor, "Zenderal - Prophecy.esp", 0xA3E, "Skyrim.esm", 0xDB7E)
-		Learn(akActor, "Zenderal - Prophecy.esp", 0xA40, "Skyrim.esm", 0xDB96)
-		Learn(akActor, "Zenderal - Prophecy.esp", 0xA3A, "Skyrim.esm", 0xF4FD)
-		Learn(akActor, "Zenderal - Prophecy.esp", 0xA43, "Skyrim.esm", 0xDBB2)
-		Learn(akActor, "Skyrim.esm", 0xF4FD, "Skyrim.esm", 0xF4FD)
-		Learn(akActor, "Skyrim.esm", 0xDB76, "Skyrim.esm", 0xDB76)
-	ElseIf aiKind == 4
-		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE9E)   ; sovereign bronze body
-		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE21)   ; sovereign bronze armor
-		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xEBD)   ; sovereign bronze boots
-		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE3B)   ; sovereign bronze helmet
-		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE33)   ; sovereign bronze gloves
-		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE1D)   ; sovereign bronze arm
-		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE49)   ; sovereign bronze shoulders
-		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE29)   ; sovereign bronze bracers
-		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE2D)   ; sovereign bronze elbows
-		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE45)   ; sovereign bronze legs
-		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE41)   ; sovereign bronze hip
-		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xEB1)   ; sovereign bronze cloth
 		Arm(akActor, PLUGIN_FILE, 0x4242, 1)   ; Golden River
 		Arm(akActor, "AdventurerFlintlockPack.esp", 0x838, 2)   ; Flintlock Pistol, left hand
 		Give(akActor, "Zenderal - Flintlock Overhaul.esp", 0x800, 60)   ; bullets
@@ -2157,7 +2159,7 @@ Function LightbornGear(Int aiKind, Actor akActor)
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x853)   ; tyrant dark legs
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x855)   ; tyrant dark shoulders
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x84D)   ; tyrant dark gloves
-		Arm(akActor, PLUGIN_FILE, 0x4243, 1)   ; Sentence
+		Arm(akActor, PLUGIN_FILE, 0x4243, 1)   ; Last Rite
 		Learn(akActor, "Aero.esl", 0x867, "Skyrim.esm", 0xDB96)
 		Learn(akActor, "Aero.esl", 0x868, "Skyrim.esm", 0xDB7E)
 		Learn(akActor, "Aero.esl", 0x86F, "Skyrim.esm", 0xDBB2)

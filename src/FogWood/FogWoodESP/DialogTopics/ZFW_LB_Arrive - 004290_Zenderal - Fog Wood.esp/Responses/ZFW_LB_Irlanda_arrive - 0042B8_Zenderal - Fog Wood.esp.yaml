@@ -1,0 +1,28 @@
+FormKey: 0042B8:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_Irlanda_arrive
+Flags: {}
+PreviousDialog: 0042B0:Zenderal - Fog Wood.esp
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Irlanda, who weighed every deed on Vyn and found most of them wanting. The fog has called the court to order. You stand accused. Begin.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 004223:Zenderal - Fog Wood.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 004200:Zenderal - Fog Wood.esp
+  ComparisonValue: 1

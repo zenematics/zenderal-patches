@@ -208,9 +208,9 @@ def markdown(lines, path):
            'as `<name>.mp3` (or `.wav`), then `python src/FogWood/tools/03-install-rogue-voice.py --set lightborn --src <folder>`',
            'installs them. Lines are the texts in the records: change a line in `tools/07-build-lightborn.py` (LIGHTBORN)',
            'and rebuild if the recording says something else, so the lip sync and the subtitle match.', '',
-           'Canon note: Enderal\'s own book of the Lightborn names Tyr, Irlanda, Saldrin, Morala, Esara, Erodan and Malphas;',
-           'Eon, Cuthbert, Qyra and Lethani are this list\'s names on the domains of Esara (the hours and memory), Erodan',
-           '(the old rites), Saldrin (knowledge, the land of Qyra) and the outcast.', '']
+           'The seven are Enderal\'s own: its book of the Lightborn names Tyr (father of the gods), Irlanda (judgment), Saldrin',
+           '(knowledge and progress), Morala (language and commerce), Esara (memories), Erodan (wisdom and the old rites) and',
+           'Malphas (the guardian of the gods).', '']
     for kind, lb in enumerate(mod.LIGHTBORN):
         out += ['## %d. %s, %s (wave %d)' % (kind + 1, lb['name'], lb['title'], (kind + 1) * 5), '',
                 'Voice folder `Sound\\Voice\\%s\\%s\\` (%s voice; the face is Enderal\'s own).' % (PLUGIN, lb['voice'], 'male' if lb['sex'] == 'M' else 'female'), '',

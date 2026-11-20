@@ -1,0 +1,53 @@
+FormKey: 004243:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_Weapon_LastRite
+ObjectBounds:
+  First: -10, -24, -1
+  Second: 10, 94, 2
+Name:
+  TargetLanguage: English
+  Value: 'Last Rite'
+ObjectEffect: 045C2C:Skyrim.esm
+EnchantmentAmount: 3000
+Description:
+  TargetLanguage: English
+  Value: 'Erodan''s greatsword. The one rite he kept.'
+Model:
+  File: DLC02\Weapons\BloodSword\BloodSword.nif
+  Data: 0x020000000000000000000000
+EquipmentType: 013F45:Skyrim.esm
+BlockBashImpact: 0189FD:Skyrim.esm
+AlternateBlockMaterial: 097786:Skyrim.esm
+Keywords:
+- 01E71B:Skyrim.esm
+- 06727B:Skyrim.esm
+- 06D931:Skyrim.esm
+- 08F958:Skyrim.esm
+ImpactDataSet: 0949D5:Skyrim.esm
+AttackFailSound: 0E4CAC:Skyrim.esm
+EquipSound: 03C8A9:Skyrim.esm
+UnequipSound: 03C8AA:Skyrim.esm
+BasicStats:
+  Value: 350
+  Weight: 20
+  Damage: 70
+Data:
+  AnimationType: TwoHandSword
+  Unused: 0x000000
+  Speed: 0.7
+  Reach: 1.3
+  NumProjectiles: 1
+  AnimationAttackMult: 1
+  Unknown2: 1067869798
+  RumbleLeftMotorStrength: 0.5
+  RumbleRightMotorStrength: 1
+  RumbleDuration: 0.33
+  Unknown3: 0x000000000000000000000000
+  Skill: TwoHanded
+  Stagger: 1.1
+Critical:
+  Damage: 20
+  PercentMult: 1
+  Flags:
+  - OnDeath
+  Unused2: 0x000000
+DetectionSoundLevel: Loud

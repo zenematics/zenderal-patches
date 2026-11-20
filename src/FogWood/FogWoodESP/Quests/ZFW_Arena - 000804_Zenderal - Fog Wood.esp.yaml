@@ -247,7 +247,7 @@ VirtualMachineAdapter:
       Name: MarkLight
       Object: 004209:Zenderal - Fog Wood.esp
     - MutagenObjectType: ScriptObjectProperty
-      Name: QyraDouble
+      Name: SaldrinDouble
       Object: 004227:Zenderal - Fog Wood.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: SpectralWarrior
@@ -1038,7 +1038,7 @@ Objectives:
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Wave <Global=ZFW_CurrentWave>: the fog takes the shape of Eon, Keeper of the Hours.'
+    Value: 'Wave <Global=ZFW_CurrentWave>: the fog takes the shape of Esara, Goddess of Memories.'
   Targets: []
 - Index: 92
   Flags: []
@@ -1050,19 +1050,19 @@ Objectives:
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Wave <Global=ZFW_CurrentWave>: the fog takes the shape of Cuthbert, Judge of the Old Rites.'
+    Value: 'Wave <Global=ZFW_CurrentWave>: the fog takes the shape of Irlanda, Goddess of Judgement.'
   Targets: []
 - Index: 94
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Wave <Global=ZFW_CurrentWave>: the fog takes the shape of Qyra, Seer of the Golden Rivers.'
+    Value: 'Wave <Global=ZFW_CurrentWave>: the fog takes the shape of Saldrin, God of Knowledge and Progress.'
   Targets: []
 - Index: 95
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Wave <Global=ZFW_CurrentWave>: the fog takes the shape of Lethani, The Outcast.'
+    Value: 'Wave <Global=ZFW_CurrentWave>: the fog takes the shape of Erodan, God of the Old Rites.'
   Targets: []
 - Index: 96
   Flags: []

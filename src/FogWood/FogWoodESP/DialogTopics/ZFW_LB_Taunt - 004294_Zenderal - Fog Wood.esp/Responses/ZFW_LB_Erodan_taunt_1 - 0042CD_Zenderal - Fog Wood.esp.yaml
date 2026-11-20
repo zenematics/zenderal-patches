@@ -1,0 +1,25 @@
+FormKey: 0042CD:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_Erodan_taunt_1
+Flags:
+  Flags:
+  - Random
+PreviousDialog: 0042C6:Zenderal - Fog Wood.esp
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Stay close. When I lose my grip, I''d hate to burn alone.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 004225:Zenderal - Fog Wood.esp
+  ComparisonValue: 1

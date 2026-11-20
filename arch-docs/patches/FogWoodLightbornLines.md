@@ -5,9 +5,9 @@ as `<name>.mp3` (or `.wav`), then `python src/FogWood/tools/03-install-rogue-voi
 installs them. Lines are the texts in the records: change a line in `tools/07-build-lightborn.py` (LIGHTBORN)
 and rebuild if the recording says something else, so the lip sync and the subtitle match.
 
-Canon note: Enderal's own book of the Lightborn names Tyr, Irlanda, Saldrin, Morala, Esara, Erodan and Malphas;
-Eon, Cuthbert, Qyra and Lethani are this list's names on the domains of Esara (the hours and memory), Erodan
-(the old rites), Saldrin (knowledge, the land of Qyra) and the outcast.
+The seven are Enderal's own: its book of the Lightborn names Tyr (father of the gods), Irlanda (judgment), Saldrin
+(knowledge and progress), Morala (language and commerce), Esara (memories), Erodan (wisdom and the old rites) and
+Malphas (the guardian of the gods).
 
 ## 1. Tyr, Father of the Lightborn (wave 5)
 
@@ -24,20 +24,20 @@ Voice folder `Sound\Voice\Zenderal - Fog Wood.esp\VT_Male_Keeper_01\` (male voic
 | `tyr_taunt_2` | a taunt (random with taunt_1) | Break my standards if you can. My soldiers have no fear left to lose. |
 | `tyr_death` | dying | Dead again... and still no son to carry the banner. Take it... take it, then... |
 
-## 2. Eon, Keeper of the Hours (wave 10)
+## 2. Esara, Goddess of Memories (wave 10)
 
-Voice folder `Sound\Voice\Zenderal - Fog Wood.esp\VT_Male_Magister\` (male voice; the face is Enderal's own).
+Voice folder `Sound\Voice\Zenderal - Fog Wood.esp\VT_Female_Mage01\` (female voice; the face is Enderal's own).
 
 | Recording | When | Line |
 |---|---|---|
-| `eon_arrive` | as the fog takes their shape (scripted, 1.5 s after they appear) | You are early. Or late... it is hard to tell from the other side. I am Eon. I kept the hours of the gods. Here the fog keeps mine. |
-| `eon_wounded` | at half Health (scripted, once) | Let me turn the hour back. Stop me, if you can read the moment. |
-| `eon_attack_1` | on an attack (random with attack_2) | Too slow. |
-| `eon_attack_2` | on an attack (random with attack_1) | This was always going to happen. |
-| `eon_power` | on a power attack | Your moment has passed! |
-| `eon_taunt_1` | a taunt (random with taunt_2) | I have seen this fight end a hundred ways. In most of them you die standing exactly there. |
-| `eon_taunt_2` | a taunt (random with taunt_1) | Move, mortal. The strike is already falling. |
-| `eon_death` | dying | So this is the hour the fog kept for me... I remember it now. |
+| `esara_arrive` | as the fog takes their shape (scripted, 1.5 s after they appear) | You are early. Or late... from the halls of memory it is hard to tell. I am Esara. I kept every hour the gods ever lived. Here the fog keeps mine. |
+| `esara_wounded` | at half Health (scripted, once) | Let me turn the hour back. Stop me, if you can read the moment. |
+| `esara_attack_1` | on an attack (random with attack_2) | Too slow. |
+| `esara_attack_2` | on an attack (random with attack_1) | I remember this. |
+| `esara_power` | on a power attack | Your moment has passed! |
+| `esara_taunt_1` | a taunt (random with taunt_2) | I have seen this fight end a hundred ways. In most of them you die standing exactly there. |
+| `esara_taunt_2` | a taunt (random with taunt_1) | Move, mortal. The strike is already falling. |
+| `esara_death` | dying | So this is the hour the fog kept for me... I remember it now. |
 
 ## 3. Morala, The Word of Kilé (wave 15)
 
@@ -54,50 +54,50 @@ Voice folder `Sound\Voice\Zenderal - Fog Wood.esp\VT_Female_Noblewoman01\` (fema
 | `morala_taunt_2` | a taunt (random with taunt_1) | I taught the world to speak. Not one of them ever said thank you. |
 | `morala_death` | dying | The groves... fall silent... at last... no more words... |
 
-## 4. Cuthbert, Judge of the Old Rites (wave 20)
+## 4. Irlanda, Goddess of Judgement (wave 20)
+
+Voice folder `Sound\Voice\Zenderal - Fog Wood.esp\VT_Female_Keeper\` (female voice; the face is Enderal's own).
+
+| Recording | When | Line |
+|---|---|---|
+| `irlanda_arrive` | as the fog takes their shape (scripted, 1.5 s after they appear) | Irlanda, who weighed every deed on Vyn and found most of them wanting. The fog has called the court to order. You stand accused. Begin. |
+| `irlanda_wounded` | at half Health (scripted, once) | You strike a judge? The court does not adjourn. Every sin is written. |
+| `irlanda_attack_1` | on an attack (random with attack_2) | Judgement! |
+| `irlanda_attack_2` | on an attack (random with attack_1) | Confess! |
+| `irlanda_power` | on a power attack | Be bound! |
+| `irlanda_taunt_1` | a taunt (random with taunt_2) | You heal, you flee, you hide behind sorcery. I see every sin, and I answer each in kind. |
+| `irlanda_taunt_2` | a taunt (random with taunt_1) | Change your ways, mortal, or the chains find you again. |
+| `irlanda_death` | dying | The verdict... was mine to give... not yours... the scales... fall... |
+
+## 5. Saldrin, God of Knowledge and Progress (wave 25)
+
+Voice folder `Sound\Voice\Zenderal - Fog Wood.esp\VT_Male_MyradWarden\` (male voice; the face is Enderal's own).
+
+| Recording | When | Line |
+|---|---|---|
+| `saldrin_arrive` | as the fog takes their shape (scripted, 1.5 s after they appear) | Which of us do you see? I am Saldrin. I gave Vyn its knowledge and its engines, and the fog shows me everything you were. Let us see what it can show you. |
+| `saldrin_wounded` | at half Health (scripted, once) | You found the true one. Then I will show you the ones you killed. |
+| `saldrin_attack_1` | on an attack (random with attack_2) | Here! No, here. |
+| `saldrin_attack_2` | on an attack (random with attack_1) | Look again. |
+| `saldrin_power` | on a power attack | Nothing you see is real! |
+| `saldrin_taunt_1` | a taunt (random with taunt_2) | Your old enemies walk in this fog. I only remind them of your face. |
+| `saldrin_taunt_2` | a taunt (random with taunt_1) | Listen, not look. The fog lies to the eye before it lies to the ear. |
+| `saldrin_death` | dying | No illusion... this one... is true... I know... nothing... |
+
+## 6. Erodan, God of the Old Rites (wave 30)
 
 Voice folder `Sound\Voice\Zenderal - Fog Wood.esp\VT_Male_Nehrimese_Officer01\` (male voice; the face is Enderal's own).
 
 | Recording | When | Line |
 |---|---|---|
-| `cuthbert_arrive` | as the fog takes their shape (scripted, 1.5 s after they appear) | Cuthbert, keeper of the old rites, judge of what is right. The fog called me to sit in judgement, and you have come to be judged. Begin. |
-| `cuthbert_wounded` | at half Health (scripted, once) | You wound a judge? The rite does not end. Every sin is written. |
-| `cuthbert_attack_1` | on an attack (random with attack_2) | Judgement! |
-| `cuthbert_attack_2` | on an attack (random with attack_1) | Confess! |
-| `cuthbert_power` | on a power attack | Be bound! |
-| `cuthbert_taunt_1` | a taunt (random with taunt_2) | You heal, you flee, you hide behind sorcery. I see every sin, and I answer each in kind. |
-| `cuthbert_taunt_2` | a taunt (random with taunt_1) | Change your ways, mortal, or the chains find you again. |
-| `cuthbert_death` | dying | The verdict... was mine to give... not yours... the rite... is broken... |
-
-## 5. Qyra, Seer of the Golden Rivers (wave 25)
-
-Voice folder `Sound\Voice\Zenderal - Fog Wood.esp\VT_Female_Mage01\` (female voice; the face is Enderal's own).
-
-| Recording | When | Line |
-|---|---|---|
-| `qyra_arrive` | as the fog takes their shape (scripted, 1.5 s after they appear) | Which of us do you see? I am Qyra, seer of the golden rivers. The fog shows me everything you were. Let us see what it can show you. |
-| `qyra_wounded` | at half Health (scripted, once) | You found the true one. Then I will show you the ones you killed. |
-| `qyra_attack_1` | on an attack (random with attack_2) | Here! No, here. |
-| `qyra_attack_2` | on an attack (random with attack_1) | Look again. |
-| `qyra_power` | on a power attack | Nothing you see is real! |
-| `qyra_taunt_1` | a taunt (random with taunt_2) | Your old enemies walk in this fog. I only remind them of your face. |
-| `qyra_taunt_2` | a taunt (random with taunt_1) | Listen, not look. The fog lies to the eye before it lies to the ear. |
-| `qyra_death` | dying | No illusion... this one... is true... I see... nothing... |
-
-## 6. Lethani, The Outcast (wave 30)
-
-Voice folder `Sound\Voice\Zenderal - Fog Wood.esp\VT_Male_Arrogant\` (male voice; the face is Enderal's own).
-
-| Recording | When | Line |
-|---|---|---|
-| `lethani_arrive` | as the fog takes their shape (scripted, 1.5 s after they appear) | The others sit in their halls and call themselves gods. I burned mine down. Lethani. The fog doesn't bind me... it can barely hold me. |
-| `lethani_wounded` | at half Health (scripted, once) | It's slipping... the fire wants out. Good. Let it. |
-| `lethani_attack_1` | on an attack (random with attack_2) | Burn with me! |
-| `lethani_attack_2` | on an attack (random with attack_1) | Behind you. |
-| `lethani_power` | on a power attack | Everything breaks! |
-| `lethani_taunt_1` | a taunt (random with taunt_2) | Stay close. When I lose my grip, I'd hate to burn alone. |
-| `lethani_taunt_2` | a taunt (random with taunt_1) | They called it madness. I called it the only honest thing a god ever did. |
-| `lethani_death` | dying | Finally... quiet... tell them... the outcast... laughed... |
+| `erodan_arrive` | as the fog takes their shape (scripted, 1.5 s after they appear) | Erodan. Wisdom, they called me, and the old rites. Then Nehrim rose and burned the temples, and I learned the last rite there is. The fog doesn't bind me... it can barely hold me. |
+| `erodan_wounded` | at half Health (scripted, once) | It's slipping... the fire wants out. Good. Let it. |
+| `erodan_attack_1` | on an attack (random with attack_2) | Burn with me! |
+| `erodan_attack_2` | on an attack (random with attack_1) | Behind you. |
+| `erodan_power` | on a power attack | Everything breaks! |
+| `erodan_taunt_1` | a taunt (random with taunt_2) | Stay close. When I lose my grip, I'd hate to burn alone. |
+| `erodan_taunt_2` | a taunt (random with taunt_1) | Wisdom is knowing it all ends in fire. The old rites only chose the hour. |
+| `erodan_death` | dying | Finally... quiet... tell Nehrim... its old god... laughed... |
 
 ## 7. Malphas, Guardian of the Gods (wave 35)
 

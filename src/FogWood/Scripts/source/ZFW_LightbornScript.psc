@@ -1,16 +1,16 @@
 Scriptname ZFW_LightbornScript extends Actor
 {Zenderal - Fog Wood: a Lightborn's fight (one script on each of the seven NPC records, Kind 0-6 in wave order:
- Tyr, Eon, Morala, Cuthbert, Qyra, Lethani, Malphas). ZFW_ArenaQuest.SpawnLightborn calls Begin; a 2 s tick runs the
+ Tyr, Esara, Morala, Irlanda, Saldrin, Erodan, Malphas). ZFW_ArenaQuest.SpawnLightborn calls Begin; a 2 s tick runs the
  kind's mechanic; the nodes it raises (ZFW_LB_NodeScript) report back through NodeBroken; Finish cleans up.
- Curator's table (2026-11-20): Tyr calls formations under standards, Eon drags and rewinds and marks a strike,
- Morala plants growths that feed her, Cuthbert judges sins (the quest), Qyra doubles herself and raises memories,
- Lethani steps through shadow and bursts, Malphas stands behind blessed pillars.}
+ Curator's table (2026-11-20): Tyr calls formations under standards, Esara drags and rewinds and marks a strike,
+ Morala plants growths that feed her, Irlanda judges sins (the quest), Saldrin doubles himself and raises memories,
+ Erodan steps through shadow and bursts, Malphas stands behind blessed pillars.}
 
 ZFW_ArenaQuest Property Arena Auto
 Int Property Kind Auto
 Float Property TICK = 2.0 AutoReadOnly
 Int Property LOG_SIZE = 6 AutoReadOnly
-{Eon: Health samples kept, one a tick: the rewind returns to the oldest (12 s ago).}
+{Esara: Health samples kept, one a tick: the rewind returns to the oldest (12 s ago).}
 
 Bool Active = False
 ObjectReference[] Nodes
@@ -269,14 +269,14 @@ Bool Function StandardStands(Int aiTag)
 	Return False
 EndFunction
 
-; ---- Eon: chronal drag, the rewind, the marked strike
+; ---- Esara: chronal drag, the rewind, the marked strike
 
 Function EonTick(Float afNow, Float afPct)
 	HealthLog[LogIndex] = GetActorValue("Health")
 	LogIndex = (LogIndex + 1) % LOG_SIZE
 	If afNow >= NextDrag
 		Arena.ChronalDrag.Cast(self, Arena.PlayerRef)
-		Debug.Notification("Eon drags your hour: you move slower.")
+		Debug.Notification("Esara drags your hour: you move slower.")
 		NextDrag = afNow + 15.0
 	EndIf
 	If (Calls == 0 && afPct < 0.6) || (Calls == 1 && afPct < 0.3)
@@ -290,7 +290,7 @@ EndFunction
 
 Function Rewind()
 	Float past = HealthLog[LogIndex]
-	Debug.Notification("Eon turns back the hour. Strike him three times to break it!")
+	Debug.Notification("Esara turns back the hour. Strike her three times to break it!")
 	Arena.ManifestShader.Play(self, 3.0)
 	RewindHits = 0
 	Rewinding = True
@@ -300,14 +300,14 @@ Function Rewind()
 		Return
 	EndIf
 	If RewindHits >= 3
-		Debug.Notification("Eon's rewind breaks. He reels.")
+		Debug.Notification("Esara's rewind breaks. She reels.")
 		Arena.StaggerSpell.Cast(self, self)
 	Else
 		Float heal = past - GetActorValue("Health")
 		If heal > 0.0
 			RestoreActorValue("Health", heal)
 		EndIf
-		Debug.Notification("Eon: The hour returns to me.")
+		Debug.Notification("Esara: The hour returns to me.")
 	EndIf
 EndFunction
 
@@ -316,7 +316,7 @@ Function FutureStrike()
 	If mark == None
 		Return
 	EndIf
-	Debug.Notification("Eon marks where you stand. Move!")
+	Debug.Notification("Esara marks where you stand. Move!")
 	Utility.Wait(2.5)
 	mark.PlaceAtMe(Arena.FutureStrike)
 	If Arena.PlayerRef.GetDistance(mark) < 220.0 && Active
@@ -344,11 +344,11 @@ Function MoralaTick(Float afNow)
 	EndIf
 EndFunction
 
-; ---- Qyra: the doubles, the memories, the cue
+; ---- Saldrin: the doubles, the memories, the cue
 
 Function QyraTick(Float afNow, Float afPct)
 	If afNow >= NextCue
-		Arena.ManifestSound.Play(self)                    ; the real Qyra chimes; the doubles never do
+		Arena.ManifestSound.Play(self)                    ; the real Saldrin chimes; the doubles never do
 		NextCue = afNow + 8.0
 	EndIf
 	If Calls == 0 && afPct < 0.7
@@ -365,7 +365,7 @@ EndFunction
 
 Function Doubles(Int aiCount)
 	Int before = MinionCount
-	Summon(Arena.QyraDouble, aiCount, 9, 1.0, 100.0, False)
+	Summon(Arena.SaldrinDouble, aiCount, 9, 1.0, 100.0, False)
 	Int i = before
 	While i < MinionCount
 		Actor m = Minions[i]
@@ -375,7 +375,7 @@ Function Doubles(Int aiCount)
 		EndIf
 		i += 1
 	EndWhile
-	Debug.Notification("Qyra splits. Only the true one chimes.")
+	Debug.Notification("Saldrin splits. Only the true one chimes.")
 EndFunction
 
 Function Memories(Int aiCount)
@@ -385,10 +385,10 @@ Function Memories(Int aiCount)
 		Return
 	EndIf
 	Summon(b, aiCount, 8, 0.4, 100.0, True)
-	Debug.Notification("Qyra turns your memories against you.")
+	Debug.Notification("Saldrin turns your memories against you.")
 EndFunction
 
-; ---- Lethani: the shadow step, the unstable blast
+; ---- Erodan: the shadow step, the unstable blast
 
 Function LethaniTick(Float afNow, Float afPct)
 	If afNow >= NextStep
@@ -408,7 +408,7 @@ Function ShadowStep()
 	SetAngle(0.0, 0.0, a)
 	Arena.ManifestShader.Play(self, 1.5)
 	Arena.ManifestSound.Play(self)
-	Debug.Notification("Lethani: Behind you.")
+	Debug.Notification("Erodan: Behind you.")
 EndFunction
 
 Function Blast()
@@ -417,7 +417,7 @@ Function Blast()
 	If Arena.PlayerRef.GetDistance(self) < 350.0
 		Arena.PlayerRef.DamageActorValue("Health", 0.15 * Arena.PlayerRef.GetBaseActorValue("Health"))
 	EndIf
-	Debug.Notification("Lethani's power slips. He is spent for a moment.")
+	Debug.Notification("Erodan's power slips. He is spent for a moment.")
 	Arena.StaggerSpell.Cast(self, self)
 	SetActorValue("SpeedMult", 40.0)
 	ModActorValue("CarryWeight", 1.0)

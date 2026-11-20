@@ -1,0 +1,17 @@
+FormKey: 004271:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_BlessEsara
+Name:
+  TargetLanguage: English
+  Value: 'Esara''s Remembrance'
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'The goddess of memories gives your hours back: every kill in the Fog Wood restores 15% of your Health.'
+BaseCost: 0
+Type: Ability
+ChargeTime: 0.5
+Effects:
+- BaseEffect: 00425F:Zenderal - Fog Wood.esp
+  Data:
+    Magnitude: 1.0

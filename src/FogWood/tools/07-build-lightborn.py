@@ -1,6 +1,7 @@
 r"""The Fog Wood's second layer (curator, 2026-11-20): the wood darkens wave by wave, lantern posts light a spot to
-hold each wave, and every 5th wave the fog takes the shape of a dead Lightborn - Tyr, Eon, Morala, Cuthbert, Qyra,
-Lethani and lastly Malphas - each with a fight of their own and a blessing for the player who ends it.
+hold each wave, and every 5th wave the fog takes the shape of a dead Lightborn - Tyr, Esara, Morala, Irlanda, Saldrin,
+Erodan and lastly Malphas (the seven of Enderal's own book, in the curator's order; renamed from Eon, Cuthbert,
+Qyra and Lethani on 2026-11-20 at the curator's request) - each with a fight of their own and a blessing for the player who ends it.
 
 Run AFTER tools/02 (it regenerates the quest this patches; 02 keeps the ZFW_LB_* / ZFW_Dark* / ZFW_Lantern* files it
 would otherwise wipe):   python -I src/FogWood/tools/01-build-wood.py ; 02-build-arena.py ; 07-build-lightborn.py
@@ -14,10 +15,10 @@ Writes, all in the 0x4200 block (FogWood.md has the table):
     BSA; the Creation Kit on this list exits at launch, so nothing new can be baked), which also fixes each one's
     VOICE TYPE = the folder the curator's recordings go into (tools/03 --set lightborn). Armour: the Dread Sovereign
     Elven Armor (Nexus 183403, FafnyB; installed as its own MO2 mod, never copied: "patches only"), the male Tyrant
-    set for Tyr, Eon, Cuthbert, Lethani and Malphas, the Sovereign set for Morala and Qyra, equipped by script from
+    set for Tyr, Saldrin, Erodan and Malphas, the Sovereign set for Esara, Morala and Irlanda, equipped by script from
     the plugin by FormID so Fog Wood masters nothing new (LightbornGear, generated into the quest script between the
-    markers). Spells the same way, per kind with Enderal fallbacks: Tyr Elemental Mastery, Eon Constellation,
-    Morala Triumvirate's Druid, Cuthbert Prophecy's Holy Templar copies, Qyra Obscure Magic, Lethani Abyssal Wind +
+    markers). Spells the same way, per kind with Enderal fallbacks: Tyr Elemental Mastery, Esara Constellation,
+    Morala Triumvirate's Druid, Irlanda Prophecy's Holy Templar copies, Saldrin Obscure Magic, Erodan Abyssal Wind +
     Entropy, Malphas Dark Hierophant (Ghostlight.esl; curator's pick). Weapons: Tyr the mod's Chorus of Torment,
     Morala its Soulbinder, the other five our own records on open Enderal/EGO models (ZFW_LB_*Weapon).
   * their fight mechanics live in ZFW_LightbornScript (one per NPC record, Kind 0-6) with the nodes they raise as
@@ -104,17 +105,17 @@ LIGHTBORN = [
                 "I commanded armies before your ancestors learned to count. Form up, or die alone.",
                 "Break my standards if you can. My soldiers have no fear left to lose.",
                 "Dead again... and still no son to carry the banner. Take it... take it, then..."]),
-    dict(key='Eon', name='Eon', title='Keeper of the Hours', sex='M', face='0FE20E' + SK, voice='VT_Male_Magister',
+    dict(key='Esara', name='Esara', title='Goddess of Memories', sex='F', face='0EA874' + SK, voice='VT_Female_Mage01',
          level=75, health=3200, magicka=1200, stamina=500, cls='013181' + SK, style='csHumanMissile', magic_score=2.5,
-         armour=('tyrant', 'default', ('body', 'arm', 'armor', 'boots', 'bracers', 'belt', 'hip', 'legs', 'shoulders', 'gloves', 'helmet')),
+         armour=('sovereign', 'default', ('body', 'armor', 'boots', 'helmet', 'gloves', 'arm', 'shoulders', 'bracers', 'elbows', 'legs', 'hip', 'cloth')),
          weapon=('own', 0), shield=None,
          spells=[('Supernova.esl', 0x814, FB_SPARK), ('Supernova.esl', 0x815, FB_CHAIN), ('Supernova.esl', 0x817, FB_SPARK),
                  ('Supernova.esl', 0x810, FB_FIREBALL)],
-         bless=('Eon\'s Remembrance', 'The keeper of the hours gives yours back: every kill in the Fog Wood restores 15% of your Health.',
+         bless=('Esara\'s Remembrance', 'The goddess of memories gives your hours back: every kill in the Fog Wood restores 15% of your Health.',
                 [('Remembrance', 1)]),
-         lines=["You are early. Or late... it is hard to tell from the other side. I am Eon. I kept the hours of the gods. Here the fog keeps mine.",
+         lines=["You are early. Or late... from the halls of memory it is hard to tell. I am Esara. I kept every hour the gods ever lived. Here the fog keeps mine.",
                 "Let me turn the hour back. Stop me, if you can read the moment.",
-                "Too slow.", "This was always going to happen.", "Your moment has passed!",
+                "Too slow.", "I remember this.", "Your moment has passed!",
                 "I have seen this fight end a hundred ways. In most of them you die standing exactly there.",
                 "Move, mortal. The strike is already falling.",
                 "So this is the hour the fog kept for me... I remember it now."]),
@@ -132,48 +133,48 @@ LIGHTBORN = [
                 "Burn my growths if you must. Each one I plant drinks a little more of you.",
                 "I taught the world to speak. Not one of them ever said thank you.",
                 "The groves... fall silent... at last... no more words..."]),
-    dict(key='Cuthbert', name='Cuthbert', title='Judge of the Old Rites', sex='M', face='1458A9' + SK, voice='VT_Male_Nehrimese_Officer01',
+    dict(key='Irlanda', name='Irlanda', title='Goddess of Judgement', sex='F', face='0F7705' + SK, voice='VT_Female_Keeper',
          level=85, health=3800, magicka=1400, stamina=600, cls='013177' + SK, style='csSpellsword', magic_score=3.0,
-         armour=('tyrant', 'bronze', ('body', 'arm', 'armor', 'boots', 'bracers', 'belt', 'hip', 'legs', 'shoulders', 'gloves', 'helmet')),
+         armour=('sovereign', 'bronze', ('body', 'armor', 'boots', 'helmet', 'mask', 'gloves', 'arm', 'shoulders', 'bracers', 'elbows', 'legs', 'hip', 'cloth')),
          weapon=('own', 1), shield=None,
          spells=[(PROPHECY, 0xA3C, FB_SPARK), (PROPHECY, 0xA3E, FB_CHAIN), (PROPHECY, 0xA40, FB_DEATHSPARK), (PROPHECY, 0xA3A, FB_WARD),
                  (PROPHECY, 0xA43, FB_FIREBALL), (SKY, FB_WARD, FB_WARD), (SKY, FB_BOON, FB_BOON)],
-         bless=('Cuthbert\'s Rite', 'The old rites shield you: fire, frost and shock resistance 50, magic resistance 25.',
+         bless=('Irlanda\'s Scales', 'The goddess of judgement weighs for you: fire, frost and shock resistance 50, magic resistance 25.',
                 [('ResistFire', 50), ('ResistFrost', 50), ('ResistShock', 50), ('ResistMagic', 25)]),
-         lines=["Cuthbert, keeper of the old rites, judge of what is right. The fog called me to sit in judgement, and you have come to be judged. Begin.",
-                "You wound a judge? The rite does not end. Every sin is written.",
+         lines=["Irlanda, who weighed every deed on Vyn and found most of them wanting. The fog has called the court to order. You stand accused. Begin.",
+                "You strike a judge? The court does not adjourn. Every sin is written.",
                 "Judgement!", "Confess!", "Be bound!",
                 "You heal, you flee, you hide behind sorcery. I see every sin, and I answer each in kind.",
                 "Change your ways, mortal, or the chains find you again.",
-                "The verdict... was mine to give... not yours... the rite... is broken..."]),
-    dict(key='Qyra', name='Qyra', title='Seer of the Golden Rivers', sex='F', face='0E4311' + SK, voice='VT_Female_Mage01',
+                "The verdict... was mine to give... not yours... the scales... fall..."]),
+    dict(key='Saldrin', name='Saldrin', title='God of Knowledge and Progress', sex='M', face='132E83' + SK, voice='VT_Male_MyradWarden',
          level=90, health=4200, magicka=1600, stamina=600, cls='013177' + SK, style='csSpellsword', magic_score=3.0,
-         armour=('sovereign', 'bronze', ('body', 'armor', 'boots', 'helmet', 'gloves', 'arm', 'shoulders', 'bracers', 'elbows', 'legs', 'hip', 'cloth')),
+         armour=('tyrant', 'bronze', ('body', 'arm', 'armor', 'boots', 'bracers', 'belt', 'hip', 'legs', 'shoulders', 'gloves', 'helmet')),
          weapon=('own', 2), shield=None, pistol=True,
          spells=[('KittySpellPack01.esl', 0x821, FB_CHAIN), ('KittySpellPack01.esl', 0x827, FB_FIREBALL), ('KittySpellPack01.esl', 0x82A, FB_SPARK),
                  ('KittySpellPack01.esl', 0x829, FB_CHAIN), ('KittySpellPack01.esl', 0x82C, FB_SPARK), ('KittySpellPack01.esl', 0x831, FB_FIREBALL)],
-         bless=('Qyra\'s Insight', 'The seer quickens you: Stamina 100, Stamina regenerates 100% faster, you move 10% faster.',
+         bless=('Saldrin\'s Insight', 'The god of progress quickens you: Stamina 100, Stamina regenerates 100% faster, you move 10% faster.',
                 [('Stamina', 100), ('StaminaRegen', 100), ('Speed', 10)]),
-         lines=["Which of us do you see? I am Qyra, seer of the golden rivers. The fog shows me everything you were. Let us see what it can show you.",
+         lines=["Which of us do you see? I am Saldrin. I gave Vyn its knowledge and its engines, and the fog shows me everything you were. Let us see what it can show you.",
                 "You found the true one. Then I will show you the ones you killed.",
                 "Here! No, here.", "Look again.", "Nothing you see is real!",
                 "Your old enemies walk in this fog. I only remind them of your face.",
                 "Listen, not look. The fog lies to the eye before it lies to the ear.",
-                "No illusion... this one... is true... I see... nothing..."]),
-    dict(key='Lethani', name='Lethani', title='The Outcast', sex='M', face='0EAD9B' + SK, voice='VT_Male_Arrogant',
+                "No illusion... this one... is true... I know... nothing..."]),
+    dict(key='Erodan', name='Erodan', title='God of the Old Rites', sex='M', face='0A9622' + SK, voice='VT_Male_Nehrimese_Officer01',
          level=95, health=4600, magicka=1500, stamina=700, cls='01CE15' + SK, style='csHumanBoss2H', magic_score=2.5,
          armour=('tyrant', 'dark', ('body', 'arm', 'armor', 'boots', 'bracers', 'belt', 'hip', 'legs', 'shoulders', 'gloves')),
          weapon=('own', 3), shield=None,
          spells=[('Aero.esl', 0x867, FB_DEATHSPARK), ('Aero.esl', 0x868, FB_CHAIN), ('Aero.esl', 0x86F, FB_FIREBALL), ('Aero.esl', 0x86A, FB_SPARK),
                  (SKY, FB_DEATHSTORM, FB_DEATHSTORM), (SKY, FB_DEATHSPARK, FB_DEATHSPARK), (SKY, FB_BONESPIRIT, FB_BONESPIRIT)],
-         bless=('Lethani\'s Verdict', 'The outcast\'s fury is yours: weapons swing 15% faster, melee damage 15, 15% chance to absorb a spell.',
+         bless=('Erodan\'s Fire', 'The last rite burns in you: weapons swing 15% faster, melee damage 15, 15% chance to absorb a spell.',
                 [('WeaponSpeed', 0.15), ('MeleeDamage', 15), ('Absorb', 15)]),
-         lines=["The others sit in their halls and call themselves gods. I burned mine down. Lethani. The fog doesn't bind me... it can barely hold me.",
+         lines=["Erodan. Wisdom, they called me, and the old rites. Then Nehrim rose and burned the temples, and I learned the last rite there is. The fog doesn't bind me... it can barely hold me.",
                 "It's slipping... the fire wants out. Good. Let it.",
                 "Burn with me!", "Behind you.", "Everything breaks!",
                 "Stay close. When I lose my grip, I'd hate to burn alone.",
-                "They called it madness. I called it the only honest thing a god ever did.",
-                "Finally... quiet... tell them... the outcast... laughed..."]),
+                "Wisdom is knowing it all ends in fire. The old rites only chose the hour.",
+                "Finally... quiet... tell Nehrim... its old god... laughed..."]),
     dict(key='Malphas', name='Malphas', title='Guardian of the Gods', sex='M', face='0BECF9' + SK, voice='VT_Male_Priest',
          level=100, health=5500, magicka=1800, stamina=800, cls='013176' + SK, style='csHumanBoss1H', magic_score=3.0,
          armour=('tyrant', 'dark', ('body', 'arm', 'armor', 'boots', 'bracers', 'belt', 'mask', 'hip', 'legs', 'shoulders', 'gloves', 'helmet')),
@@ -193,10 +194,10 @@ LIGHTBORN = [
 LINE_SLOTS = ['arrive', 'wounded', 'attack_1', 'attack_2', 'power', 'taunt_1', 'taunt_2', 'death']
 # own weapons: (source yaml in EGO's Weapons, name, damage, enchantment local id, charge, description)
 OWN_WEAPONS = [
-    ('_05E_45_Unique_KileanBow - 03C5B3', 'Thread of Ages', 48, '045C39', 3000, "Eon's bow. Its string was cut from an hour nobody lived."),
-    ('_45E_Unique_SelnasCrusher - 022F0F', 'Rite of Cuthbert', 52, '0AA15B', 3000, 'The mace the judge brought to every verdict.'),
-    ('_00E_FS_NQR05_ZarAhSabre - 02E190', 'Golden River', 50, '045F6F', 3000, "Qyra's blade, bent like the rivers of her land."),
-    ('_04E_30_CommanderGreatsword - 090A15', 'Sentence', 70, '045C2C', 3000, "Lethani's greatsword. It never gave a second one."),
+    ('_05E_45_Unique_KileanBow - 03C5B3', 'Thread of Ages', 48, '045C39', 3000, "Esara's bow. Its string was cut from an hour nobody lived."),
+    ('_45E_Unique_SelnasCrusher - 022F0F', 'Scales of Irlanda', 52, '0AA15B', 3000, 'The mace the judge brought to every verdict.'),
+    ('_00E_FS_NQR05_ZarAhSabre - 02E190', 'Golden River', 50, '045F6F', 3000, "Saldrin's blade, bent like the two rivers of Qyra."),
+    ('_04E_30_CommanderGreatsword - 090A15', 'Last Rite', 70, '045C2C', 3000, "Erodan's greatsword. The one rite he kept."),
     ('_05E_45_Unique_AlRashimsHeritage - 15037B', "Guardian's Oath", 60, '05B46E', 3000, 'The sword Malphas swore the Order on.'),
 ]
 # blessing effect records: tag -> (EditorID, name, ActorValue, flags)
@@ -216,7 +217,7 @@ EFFECTS = {
     'MeleeDamage': ('ZFW_LB_B_MeleeDamage', 'Lightborn Melee Damage', 'MeleeDamage'),
     'Absorb': ('ZFW_LB_B_Absorb', 'Lightborn Spell Absorption', 'AbsorbChance'),
     'Reflect': ('ZFW_LB_B_Reflect', 'Lightborn Reflect Damage', 'ReflectDamage'),
-    'Remembrance': ('ZFW_LB_B_Remembrance', "Eon's Remembrance", None),      # script-read marker (ZFW_ArenaQuest.ProcessDeaths)
+    'Remembrance': ('ZFW_LB_B_Remembrance', "Esara's Remembrance", None),      # script-read marker (ZFW_ArenaQuest.ProcessDeaths)
 }
 EFFECT_ORDER = list(EFFECTS)
 STYLE_SRC = {'csHumanBoss2H': '03DECF', 'csHumanBoss1H': '03DECE', 'csHumanMissile': '03BE1D', 'csSpellsword': '107812'}
@@ -507,7 +508,7 @@ def patch_quest(dark_list):
     props += obj('ManifestShader', fk(ID_AURA_SHADER)) + obj('ManifestSound', '03F869' + SK) + obj('ManifestBurst', '0225AF' + SK)
     props += obj('ChronalDrag', fk(ID_SLOW_SPEL)) + obj('BindingChains', fk(ID_CHAINS_SPEL)) + obj('PillarWard', fk(ID_WARD_SPEL))
     props += obj('PillarBase', fk(ID_PILLAR)) + obj('StandardBase', fk(ID_STANDARD)) + obj('GrowthBase', fk(ID_GROWTH)) + obj('MarkLight', fk(ID_MARK_LIGHT))
-    props += obj('QyraDouble', fk(ID_DOUBLE)) + obj('SpectralWarrior', '107183' + SK) + obj('SpectralArcher', '04807E' + SK) + obj('SpectralChampion', '0B631B' + SK)
+    props += obj('SaldrinDouble', fk(ID_DOUBLE)) + obj('SpectralWarrior', '107183' + SK) + obj('SpectralArcher', '04807E' + SK) + obj('SpectralChampion', '0B631B' + SK)
     props += obj('FutureStrike', '03BC85' + SK) + obj('UnstableBlast', '13C22B' + SK) + obj('RemembranceEffect', fk(ID_MGEF0 + EFFECT_ORDER.index('Remembrance')))
     props += obj('GhostAbility', '0D2056' + SK) + obj('StaggerSpell', '01E8E7' + FS)     # GhostAbilityNew; _00E_FS_PsionicPushStaggerSP
     marker = "\n  FileName: ''\n  Aliases:\n"
@@ -592,8 +593,8 @@ def main():
             lb['items'] = [(arrow_key, 200)]
         write(os.path.join(OUT, 'Npcs', 'ZFW_LB_%s - %06X_%s.yaml' % (lb['key'], ID_NPC0 + kind, PLUGIN)), npc(ID_NPC0 + kind, 'ZFW_LB_' + lb['key'], lb, kind))
         npcs.append(fk(ID_NPC0 + kind))
-    qyra = next(lb for lb in LIGHTBORN if lb['key'] == 'Qyra')
-    write(os.path.join(OUT, 'Npcs', 'ZFW_LB_QyraDouble - %06X_%s.yaml' % (ID_DOUBLE, PLUGIN)), npc(ID_DOUBLE, 'ZFW_LB_QyraDouble', qyra, LIGHTBORN.index(qyra), double=True))
+    seer = next(lb for lb in LIGHTBORN if lb['key'] == 'Saldrin')
+    write(os.path.join(OUT, 'Npcs', 'ZFW_LB_SaldrinDouble - %06X_%s.yaml' % (ID_DOUBLE, PLUGIN)), npc(ID_DOUBLE, 'ZFW_LB_SaldrinDouble', seer, LIGHTBORN.index(seer), double=True))
     write(os.path.join(OUT, 'FormLists', 'ZFW_LB_Lightborn - %06X_%s.yaml' % (ID_LB_LIST, PLUGIN)), formlist(ID_LB_LIST, 'ZFW_LB_Lightborn', npcs))
     # the nodes they raise
     write(os.path.join(OUT, 'Activators', 'ZFW_LB_Pillar - %06X_%s.yaml' % (ID_PILLAR, PLUGIN)),

@@ -7,7 +7,7 @@ ObjectEffect: 045F6F:Skyrim.esm
 EnchantmentAmount: 3000
 Description:
   TargetLanguage: English
-  Value: 'Qyra''s blade, bent like the rivers of her land.'
+  Value: 'Saldrin''s blade, bent like the two rivers of Qyra.'
 Model:
   File: Enderal\weapons\farinelli\shamshir.nif
   Data: 0x020000000000000000000000

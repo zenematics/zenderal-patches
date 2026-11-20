@@ -1,0 +1,26 @@
+FormKey: 004273:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_BlessIrlanda
+Name:
+  TargetLanguage: English
+  Value: 'Irlanda''s Scales'
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'The goddess of judgement weighs for you: fire, frost and shock resistance 50, magic resistance 25.'
+BaseCost: 0
+Type: Ability
+ChargeTime: 0.5
+Effects:
+- BaseEffect: 004256:Zenderal - Fog Wood.esp
+  Data:
+    Magnitude: 50.0
+- BaseEffect: 004257:Zenderal - Fog Wood.esp
+  Data:
+    Magnitude: 50.0
+- BaseEffect: 004258:Zenderal - Fog Wood.esp
+  Data:
+    Magnitude: 50.0
+- BaseEffect: 004259:Zenderal - Fog Wood.esp
+  Data:
+    Magnitude: 25.0

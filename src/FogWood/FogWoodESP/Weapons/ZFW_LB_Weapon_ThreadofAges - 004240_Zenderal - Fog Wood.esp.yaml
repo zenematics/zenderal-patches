@@ -10,7 +10,7 @@ ObjectEffect: 045C39:Skyrim.esm
 EnchantmentAmount: 3000
 Description:
   TargetLanguage: English
-  Value: 'Eon''s bow. Its string was cut from an hour nobody lived.'
+  Value: 'Esara''s bow. Its string was cut from an hour nobody lived.'
 Model:
   File: Enderal\weapons\Kilean\woodenbow.nif
   Data: 0x020000000000000000000000
