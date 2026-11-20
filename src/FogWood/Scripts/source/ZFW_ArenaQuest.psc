@@ -330,6 +330,8 @@ Actor[] Corpses
 Int CorpseCount = 0
 Actor[] Doomed                                  ; disabled this tick, deleted on a later one (DeleteDoomed): a player's
 Int DoomedCount = 0                             ; crash-2026-11-07-05-00-46.log is SkyrimSE.exe+0FDDB2D (a weapon re-hung on a
+ObjectReference[] DoomedRefs                    ; the same for placed FX (manifest beam, light, mist swirls): DoomRef()
+Int DoomedRefCount = 0
                                                 ; freed 3D root) on an arena skeleton this script had just Disable()d + Delete()d
                                                 ; in one frame; see arch-docs/patches/EnemyDensity.md, sixth postmortem
 ObjectReference[] Drops
@@ -864,8 +866,10 @@ Function StartRun()
 	ChestCount = 0
 	CacheUsed = new Bool[40]
 	If !LanternMarkers
-		Lanterns = new ObjectReference[3]
 		LanternMarkers = new Int[3]
+	EndIf
+	If !Lanterns
+		Lanterns = new ObjectReference[3]       ; a save from before the lanterns ("Cannot cast from None to ObjectReference[]", 2026-11-20)
 	EndIf
 	LanternMarkers[0] = -1
 	LanternMarkers[1] = -1
@@ -1767,20 +1771,49 @@ Function Doom(Actor akBody)
 	EndIf
 EndFunction
 
-Function DeleteDoomed()
-	{Deletes the bodies Doom() disabled on an earlier tick.}
-	If !Doomed
+Function DoomRef(ObjectReference akRef, Bool abFade)
+	{Disables a placed FX reference now (fading if asked) and queues its Delete() for a later tick (DeleteDoomed), the
+	 Doom() rule: the manifest beam, light and mist swirls were Disable(True)d and Delete()d in one call until the
+	 2026-11-20 19:06 crash at Tyr's landing (the render thread on a particle system; cause open, see FogWood.md).}
+	If akRef == None
 		Return
 	EndIf
+	akRef.Disable(abFade)
+	If !DoomedRefs
+		DoomedRefs = new ObjectReference[16]
+	EndIf
+	If DoomedRefCount < DoomedRefs.Length
+		DoomedRefs[DoomedRefCount] = akRef
+		DoomedRefCount += 1
+	Else
+		akRef.Delete()
+	EndIf
+EndFunction
+
+Function DeleteDoomed()
+	{Deletes the bodies Doom() and the FX DoomRef() disabled on an earlier tick.}
 	Int i = 0
-	While i < DoomedCount
-		If Doomed[i] != None
-			Doomed[i].Delete()
-			Doomed[i] = None
-		EndIf
-		i += 1
-	EndWhile
-	DoomedCount = 0
+	If Doomed
+		While i < DoomedCount
+			If Doomed[i] != None
+				Doomed[i].Delete()
+				Doomed[i] = None
+			EndIf
+			i += 1
+		EndWhile
+		DoomedCount = 0
+	EndIf
+	If DoomedRefs
+		i = 0
+		While i < DoomedRefCount
+			If DoomedRefs[i] != None
+				DoomedRefs[i].Delete()
+				DoomedRefs[i] = None
+			EndIf
+			i += 1
+		EndWhile
+		DoomedRefCount = 0
+	EndIf
 EndFunction
 
 Function RotateDrops()
@@ -1892,8 +1925,10 @@ Function PlaceLanterns()
 		Return
 	EndIf
 	If !LanternMarkers
-		Lanterns = new ObjectReference[3]
 		LanternMarkers = new Int[3]
+	EndIf
+	If !Lanterns
+		Lanterns = new ObjectReference[3]       ; a save from before the lanterns ("Cannot cast from None to ObjectReference[]", 2026-11-20)
 	EndIf
 	Int[] previous = new Int[3]
 	Int i = 0
@@ -2010,9 +2045,12 @@ Function SpawnLightborn(Int aiKind)
 	If puff != None
 		a.PlaceAtMe(puff)
 	EndIf
-	ManifestSound.Play(a)
+	If ManifestSound != None
+		ManifestSound.Play(a)
+	EndIf
 	ManifestEnd()
-	If ManifestAborted(a)
+	Utility.Wait(1.0)                           ; the fade-in, the restraint's release and the bursts settle before the
+	If ManifestAborted(a)                       ; combat AI swaps his gear (2026-11-20 19:06: crash in that second)
 		Return
 	EndIf
 	a.StartCombat(PlayerRef)
@@ -2161,17 +2199,12 @@ Function ManifestBegin(Int aiKind, ObjectReference akSpot)
 EndFunction
 
 Function ManifestEnd()
-	{The shape has landed (or the run ended): the beam and light go, the wave's own weather comes back. The mist stays.}
-	If ManifestBeamRef != None
-		ManifestBeamRef.Disable(True)
-		ManifestBeamRef.Delete()
-		ManifestBeamRef = None
-	EndIf
-	If ManifestLightRef != None
-		ManifestLightRef.Disable(True)
-		ManifestLightRef.Delete()
-		ManifestLightRef = None
-	EndIf
+	{The shape has landed (or the run ended): the beam and light fade out now and are deleted on a later tick
+	 (DoomRef), the wave's own weather comes back. The mist stays.}
+	DoomRef(ManifestBeamRef, True)
+	ManifestBeamRef = None
+	DoomRef(ManifestLightRef, True)
+	ManifestLightRef = None
 	RestoreDarkness()
 EndFunction
 
@@ -2181,11 +2214,8 @@ Function ClearManifestFX()
 	EndIf
 	Int i = 0
 	While i < ManifestFX.Length
-		If ManifestFX[i] != None
-			ManifestFX[i].Disable(True)
-			ManifestFX[i].Delete()
-			ManifestFX[i] = None
-		EndIf
+		DoomRef(ManifestFX[i], True)
+		ManifestFX[i] = None
 		i += 1
 	EndWhile
 EndFunction

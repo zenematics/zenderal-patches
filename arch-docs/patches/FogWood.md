@@ -922,3 +922,42 @@ Tyrant). The first build's Eon, Cuthbert, Qyra and Lethani were renamed the same
 
 Open: the Wabbajack side (an Include rule for `Dark Hierophant Magic - Enderal cleaned plugin (Zenderal)` like
 Iron Golem's; the armour and Dark Hierophant downloads are Nexus files). Unverified in game: every part.
+
+## Postmortem: the crash at Tyr's landing (2026-11-20)
+
+The curator's first wave 5 ("I crashed when Tyr spawned"). `crash-2026-11-20-19-06-28.log`: `EXCEPTION_ACCESS_VIOLATION`
+at `SkyrimSE.exe+15619BC` (Address Library 107673 + 0x10C), `comiss xmm6, [r12+rcx*8+0x20]` with `rcx` = `0x3CBB6CBA9`
+(a garbage index), on the rendering thread inside the batch renderer, called through Community Shaders' deferred hook
+(`Deferred.cpp:691`). `RBX` is a `NiParticleSystem` named **`PCloud01D`**; `RSP+8` is a `BSTriShape` of the wood's own
+placed mist (`FXMistLowSwirls01Long`, REFR `0x8200086C`, base `0B9456`), whose winning mesh (Particle Patch's) has no
+particle system at all, so it is only what the batch was drawing next to the culprit. The Papyrus log's last lines are
+`ZFW: wave 5: Tyr has landed and fights` and XPMSE's `OnObjectUnequipped` restyle on the Lightborn, both at 19:06:28,
+the crash second.
+
+**Where `PCloud01D` lives:** in none of the 34,798 meshes in `Skyrim - Meshes0/1.bsa` and `E - Meshes.bsa`, and among
+the list's 41,052 loose meshes only in **Lightning VFX Edit** (`ImpactShock02.nif`, `ImpactShock02Explo.nif`,
+`ImpactShock03.nif`, `LightningMassBolt03.nif`) and **Summoning Portals VFX Edit** (`MAGINVBanish.nif`,
+`SummonBanishHandFX01.nif`, `SummonCommandHandFX01.nif`). Tyr's Railbolt (`_K02_LightningRailSpell 000804:KittySpellPack02`)
+uses the vanilla shock impact data set `059ED9`, which is those impact meshes. So the renderer was drawing a shock
+impact (or a summon hand effect) whose particle data was no longer valid.
+
+**Timeline of the landing second** (`Disable(True)` is latent, it returns when the fade is done): descended 19:06:19,
+`MoveTo` + `IdleNocturnal_Exit`, 1.5 s, `SetAlpha(1.0, True)`, `SetRestrained(False)`, two bursts placed on him, the
+manifest sound (unbound, see below) at 19:06:21, `ManifestEnd`: beam fade + `Delete()` (~19:06:24), light fade +
+`Delete()` (~19:06:27), `RestoreDarkness`, `StartCombat` 19:06:28 - and his combat AI's first gear change the same second.
+
+**Cause open.** Three candidates, none proven: (a) a shock impact's particle system attached to a node that went away in
+that second (his gear swap at combat start, the fade-in's end, IED's weapon re-hang: the same shape as the 2026-11-07
+`0FDDB2D` corpse crash); (b) Kittytail's Railbolt on Lightning VFX Edit's impact meshes under Community Shaders'
+particle pass, a combination only Tyr produces in this list; (c) our own `Disable(True)` + `Delete()` in one call on
+the beam and light. Shipped with the next test: **(1)** manifest beam, light and mist swirls go through `DoomRef`
+(disable now, fading; `Delete()` on a later tick's `DeleteDoomed`), the rule `Doom()` already follows for bodies;
+**(2)** a 1 s settle after the bursts and `ManifestEnd` before `StartCombat`; **(3)** `ManifestSound` is the SOUN
+`NPCDragonPriestCoffinAppearxxxxxxxx 02095F` (a `Sound` property refused the SNDR `03F869`: "is not the right type",
+and `Play()` aborted on None; `tools/07`); **(4)** `PlaceLanterns` rebuilds `Lanterns` when an older save has none
+("Cannot cast from None to ObjectReference[]" at 19:06:03). Unverified.
+
+**Cheap repro for the curator** (dev mode on, in the wood, no Lightborn needed): `help Railbolt 4`, `player.addspell
+<id>`, cast it at a goblin a few times. A crash there means the spell + Lightning VFX Edit (+ Community Shaders)
+combination, and Tyr's lightning spells should be swapped for Elemental Mastery's non-shock ones; no crash narrows it
+to the landing itself (candidates a and c).

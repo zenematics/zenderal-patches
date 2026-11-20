@@ -563,7 +563,9 @@ def patch_quest(dark_list):
     assert 'Name: LanternPost' not in q and 'Priority: 80' not in q, 'the quest already carries the Lightborn patch: rerun tools/02 first'
     props = obj('LanternPost', fk(ID_LANTERN)) + obj('Darkness', fk(ID_DARK_LIST)) + obj('Lightborn', fk(ID_LB_LIST))
     props += obj('Blessings', fk(ID_BLESS_LIST)) + obj('SayGate', fk(ID_SAYGATE)) + obj('TopicArrive', fk(ID_TOPIC0)) + obj('TopicWounded', fk(ID_TOPIC0 + 1))
-    props += obj('ManifestShader', fk(ID_AURA_SHADER)) + obj('ManifestSound', '03F869' + SK) + obj('ManifestBurst', '0225AF' + SK)
+    # ManifestSound is a Sound property: SOUN NPCDragonPriestCoffinAppearxxxxxxxx 02095F (wraps SNDR 03F869; the SNDR
+    # itself 'is not the right type' for a Sound property, Papyrus log 2026-11-20, and Play() aborted on None)
+    props += obj('ManifestShader', fk(ID_AURA_SHADER)) + obj('ManifestSound', '02095F' + SK) + obj('ManifestBurst', '0225AF' + SK)
     props += obj('ChronalDrag', fk(ID_SLOW_SPEL)) + obj('BindingChains', fk(ID_CHAINS_SPEL)) + obj('PillarWard', fk(ID_WARD_SPEL))
     props += obj('PillarBase', fk(ID_PILLAR)) + obj('StandardBase', fk(ID_STANDARD)) + obj('GrowthBase', fk(ID_GROWTH)) + obj('MarkLight', fk(ID_MARK_LIGHT))
     props += obj('SaldrinDouble', fk(ID_DOUBLE)) + obj('SpectralWarrior', '107183' + SK) + obj('SpectralArcher', '04807E' + SK) + obj('SpectralChampion', '0B631B' + SK)

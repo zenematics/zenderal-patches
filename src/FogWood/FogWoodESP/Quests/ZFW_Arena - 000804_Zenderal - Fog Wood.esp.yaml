@@ -221,7 +221,7 @@ VirtualMachineAdapter:
       Object: 004206:Zenderal - Fog Wood.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: ManifestSound
-      Object: 03F869:Skyrim.esm
+      Object: 02095F:Skyrim.esm
     - MutagenObjectType: ScriptObjectProperty
       Name: ManifestBurst
       Object: 0225AF:Skyrim.esm
