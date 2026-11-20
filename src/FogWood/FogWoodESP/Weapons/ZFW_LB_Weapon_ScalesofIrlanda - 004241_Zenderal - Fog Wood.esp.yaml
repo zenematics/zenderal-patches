@@ -32,7 +32,7 @@ UnequipSound: 03DE2B:Skyrim.esm
 BasicStats:
   Value: 250
   Weight: 13
-  Damage: 52
+  Damage: 32
 Data:
   AnimationType: OneHandMace
   Unused: 0x000000

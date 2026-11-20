@@ -28,7 +28,7 @@ UnequipSound: 03C72F:Skyrim.esm
 BasicStats:
   Value: 175
   Weight: 10
-  Damage: 50
+  Damage: 30
 Data:
   AnimationType: OneHandSword
   Unused: 0x000000

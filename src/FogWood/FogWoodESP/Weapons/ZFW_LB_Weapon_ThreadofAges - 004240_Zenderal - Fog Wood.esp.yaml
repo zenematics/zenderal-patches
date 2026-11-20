@@ -30,7 +30,7 @@ UnequipSound: 03D882:Skyrim.esm
 BasicStats:
   Value: 530
   Weight: 9
-  Damage: 48
+  Damage: 28
 Data:
   AnimationType: Bow
   Unused: 0x000000

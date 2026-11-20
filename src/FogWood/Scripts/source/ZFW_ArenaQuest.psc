@@ -289,8 +289,11 @@ Int Property LANTERNS_PER_WAVE = 3 AutoReadOnly
 Int Property OBJ_LB0 = 90 AutoReadOnly
 {Objective OBJ_LB0 + kind: "the fog takes the shape of <name>".}
 Float Property LB_HEALTH_ON_KILL = 0.15 AutoReadOnly
-Float Property LB_DAMAGE_MULT = 1.6 AutoReadOnly
-{AttackDamageMult on every Lightborn (their weapons hit this much harder).}
+Float Property LB_DAMAGE_MULT = 1.0 AutoReadOnly
+{AttackDamageMult on every Lightborn. 1.6 until 2026-11-20: EGO's Adept already makes the player take 1.6x, and with
+ skill 100 (+50%) and the power attack's x2 Erodan's 70-damage greatsword reached 576 before armor; the curator capped
+ the melee. The weapons' own damage (tools/07 OWN_WEAPONS, 28-34) now carries the fight: a power attack is at most
+ about 200 before armor at Adept, a light hit about 120.}
 Float Property SIN_COOLDOWN = 8.0 AutoReadOnly
 {Irlanda answers each kind of sin (healing, sorcery, dodging) at most once per this many seconds.}
 

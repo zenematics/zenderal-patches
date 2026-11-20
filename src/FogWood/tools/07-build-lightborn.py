@@ -214,12 +214,14 @@ LIGHTBORN = [
 ]
 LINE_SLOTS = ['arrive', 'wounded', 'attack_1', 'attack_2', 'power', 'taunt_1', 'taunt_2', 'death']
 # own weapons: (source yaml in EGO's Weapons, name, damage, enchantment local id, charge, description)
+# Damage capped 2026-11-20 (curator: 'cap melee'; was 48 / 52 / 50 / 70 / 60 with LB_DAMAGE_MULT 1.6): at skill 100 a hit is
+# damage x 1.5, a power attack x2, and EGO's Adept x1.6 on top, so 34 = 163 + the enchantment before armor; Tyr's mod hammer (23) is below the cap.
 OWN_WEAPONS = [
-    ('_05E_45_Unique_KileanBow - 03C5B3', 'Thread of Ages', 48, '045C39', 3000, "Esara's bow. Its string was cut from an hour nobody lived."),
-    ('_45E_Unique_SelnasCrusher - 022F0F', 'Scales of Irlanda', 52, '0AA15B', 3000, 'The mace the judge brought to every verdict.'),
-    ('_00E_FS_NQR05_ZarAhSabre - 02E190', 'Golden River', 50, '045F6F', 3000, "Saldrin's blade, bent like the two rivers of Qyra."),
-    ('_04E_30_CommanderGreatsword - 090A15', 'Last Rite', 70, '045C2C', 3000, "Erodan's greatsword. The one rite he kept."),
-    ('_05E_45_Unique_AlRashimsHeritage - 15037B', "Guardian's Oath", 60, '05B46E', 3000, 'The sword Malphas swore the Order on.'),
+    ('_05E_45_Unique_KileanBow - 03C5B3', 'Thread of Ages', 28, '045C39', 3000, "Esara's bow. Its string was cut from an hour nobody lived."),
+    ('_45E_Unique_SelnasCrusher - 022F0F', 'Scales of Irlanda', 32, '0AA15B', 3000, 'The mace the judge brought to every verdict.'),
+    ('_00E_FS_NQR05_ZarAhSabre - 02E190', 'Golden River', 30, '045F6F', 3000, "Saldrin's blade, bent like the two rivers of Qyra."),
+    ('_04E_30_CommanderGreatsword - 090A15', 'Last Rite', 34, '045C2C', 3000, "Erodan's greatsword. The one rite he kept."),
+    ('_05E_45_Unique_AlRashimsHeritage - 15037B', "Guardian's Oath", 32, '05B46E', 3000, 'The sword Malphas swore the Order on.'),
 ]
 # blessing effect records: tag -> (EditorID, name, ActorValue, flags)
 EFFECTS = {

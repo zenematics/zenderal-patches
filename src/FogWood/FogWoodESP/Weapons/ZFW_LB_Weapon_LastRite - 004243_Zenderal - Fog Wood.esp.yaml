@@ -29,7 +29,7 @@ UnequipSound: 03C8AA:Skyrim.esm
 BasicStats:
   Value: 350
   Weight: 20
-  Damage: 70
+  Damage: 34
 Data:
   AnimationType: TwoHandSword
   Unused: 0x000000

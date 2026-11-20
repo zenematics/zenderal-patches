@@ -789,7 +789,8 @@ shadow). `PlaceLanterns` puts three on cache markers that hold no cache and did 
 the previous three are deleted as the wave is called; `PlaceChests` never uses a lantern's marker.
 
 **Lightborn waves.** Every `LIGHTBORN_EVERY` = 5th wave up to the seventh (5, 10, ... 35) is one Lightborn in
-slot 1 instead of a horde (`SpawnLightborn`): `Prepare`d like a spawn, `AttackDamageMult` 1.6, scale 1.06, banner
+slot 1 instead of a horde (`SpawnLightborn`): `Prepare`d like a spawn, `AttackDamageMult` `LB_DAMAGE_MULT` (1.0 since
+2026-11-20, was 1.6), scale 1.06, banner
 objective `OBJ_LB0 + kind` ("the fog takes the shape of ..."), then **the emergence** (curator, 2026-11-20: "emerge
 from the darkness with flourishes of light and heavy fog", levitating), about 9 s: `ManifestSpot` picks a cache or
 spawn marker 350-900 units from the player, the one most in front of them (a clear lattice vertex at ground height;
@@ -825,10 +826,13 @@ the target is the player (`GetIsID Player`), a teammate or a commanded actor (ta
 boss perk and vanilla Necromage. The keyword (`0x42E3`) sits on the `ZFW_LB_Slow` effect, so Chronal Drag and
 Binding Chains keep their slows; self-casts (Boon, Flash Heal, Chains of Light, the pillar ward) are untouched; the
 packs' records are not overridden, so the player's own copies of these spells keep their numbers. At Adept the
-beam is now 72 a second, the comet 96, Railbolt 48 + 32 Magicka. Not changed: the melee (`LB_DAMAGE_MULT` 1.6 on
-weapons of 48-70: Erodan's power attack is 576 before armor at Adept), the script damage in shares of base Health
-(marked strike 30%, blast 15%, sin 8%), and Tyr's soldiers, whose Enderal records carry `ActorTypeBoss`, so Enemy
-Threat gives the level-25 spectres its boss package. Unverified in game.
+beam is now 72 a second, the comet 96, Railbolt 48 + 32 Magicka. **The melee cap** (same day, curator: "cap melee"):
+`LB_DAMAGE_MULT` 1.6 -> 1.0 and the five own weapons 48-70 -> 28-34 (Thread of Ages 28, Scales of Irlanda 32, Golden
+River 30, Last Rite 34, Guardian's Oath 32), so a power attack is at most about 200 before armor at Adept (Erodan: 34
+x 1.5 skill x 2 x 1.6 = 163 + 38 fire; it was 576) and a light hit about 120; Tyr's mod hammer (23) was below the cap
+and stays. Not changed: the script damage in shares of base Health (marked strike 30%, blast 15%, sin 8%), Tyr's
+soldiers, whose Enderal records carry `ActorTypeBoss`, so Enemy Threat gives the level-25 spectres its boss package,
+and Saldrin's Nature's Fury, which disarms the player. Unverified in game.
 
 After wave 35 the theme bosses return. The Lightborn's death grants the blessing (Tick's cleared branch) and places
 the boss-wave caches as before. Their records:
@@ -836,12 +840,12 @@ the boss-wave caches as before. Their records:
 | Kind / wave | Face + voice (Traits template) | Armour (Dread Sovereign, by FormID) | Weapon | Style | Magic |
 |---|---|---|---|---|---|
 | 0 Tyr, 5 | `_30E_SuntempleGuard02 0F772B`, `VT_Male_Keeper_01` | Tyrant default, helmet + mask | the mod's Chorus of Torment (`0x82B`) | csHumanBoss2H | Elemental Mastery (`KittySpellPack02.esl`): Flare Storm, Diamond Splash, Railbolt, Chaos Furnace |
-| 1 Esara, 10 | `_00E_MQ11a_DalGalarDisciple02 0EA874`, `VT_Female_Mage01` | Sovereign default, helmet | Thread of Ages (Kiléan longbow, 48, frost) + 200 Aeterna arrows | csHumanMissile | Constellation (`Supernova.esl`): Celestial Rays, Stardust, Gravity Diamond, Rupture Comet |
+| 1 Esara, 10 | `_00E_MQ11a_DalGalarDisciple02 0EA874`, `VT_Female_Mage01` | Sovereign default, helmet | Thread of Ages (Kiléan longbow, 28 since 2026-11-20, was 48, frost) + 200 Aeterna arrows | csHumanMissile | Constellation (`Supernova.esl`): Celestial Rays, Stardust, Gravity Diamond, Rupture Comet |
 | 2 Morala, 15 | `_00E_Suntemple_TaliaFlammentrunk 0F770C`, `VT_Female_Noblewoman01` | Sovereign default, helmet | the mod's Soulbinder (`0xE16`) | csSpellsword | Triumvirate Druid/Shaman: Parasitic Growth, Impenetrable Grove, Bramble Growth, Fissure; Boon VI, Flash Heal |
-| 3 Irlanda, 20 | `_30E_SuntempleGuard 0F7705`, `VT_Female_Keeper` | Sovereign bronze, helmet + mask | Scales of Irlanda (Selna's Rage mace model, 52, absorb health) | csSpellsword | Prophecy's Holy Templar copies: Hallowed Flare, Sun Shards, Consecrate Dead, Sunlight Targe, Wrath of the Heavens; ward VI, Boon VI |
-| 4 Saldrin, 25 | `_00E_Ark_Myradwarden_Duestertal 132E83` (Qyranian), `VT_Male_MyradWarden` | Tyrant bronze, helmet | Golden River (Zar'Ah's shamshir, 50, shock) + a Flintlock Pistol left, 60 bullets | csSpellsword | Obscure Magic (`KittySpellPack01.esl`): Radiant Oppression, Celestial Vortex, Storm Zone, Water Globe, Blazing Frost, Nature's Fury |
-| 5 Erodan, 30 | `_00E_MQ07b_Brigant 0A9622`, `VT_Male_Nehrimese_Officer01` | Tyrant dark, no helmet | Last Rite (Sanguine greatsword model, 70, fire) | csHumanBoss2H | Abyssal Wind (`Aero.esl`): Gale Fans, Dancing Blades, Twister, Bladed Poison Bolt; Entropy: Deathstorm, Death Spark, Chaosnova |
-| 6 Malphas, 35 | `_00E_CapitalCityPriesterTalgin 0BECF9`, `VT_Male_Priest` | Tyrant dark, helmet + mask | Guardian's Oath (Al'Rashim's model, 60, Lightbringer) + Masterly Keeper Shield | csHumanBoss1H | Dark Hierophant (`Ghostlight.esl`): its NPC Penance, Absolution, Retribution, Grand Cross; Chains of Light, Ordinance of Light; Boon VI |
+| 3 Irlanda, 20 | `_30E_SuntempleGuard 0F7705`, `VT_Female_Keeper` | Sovereign bronze, helmet + mask | Scales of Irlanda (Selna's Rage mace model, 32 since 2026-11-20, was 52, absorb health) | csSpellsword | Prophecy's Holy Templar copies: Hallowed Flare, Sun Shards, Consecrate Dead, Sunlight Targe, Wrath of the Heavens; ward VI, Boon VI |
+| 4 Saldrin, 25 | `_00E_Ark_Myradwarden_Duestertal 132E83` (Qyranian), `VT_Male_MyradWarden` | Tyrant bronze, helmet | Golden River (Zar'Ah's shamshir, 30 since 2026-11-20, was 50, shock) + a Flintlock Pistol left, 60 bullets | csSpellsword | Obscure Magic (`KittySpellPack01.esl`): Radiant Oppression, Celestial Vortex, Storm Zone, Water Globe, Blazing Frost, Nature's Fury |
+| 5 Erodan, 30 | `_00E_MQ07b_Brigant 0A9622`, `VT_Male_Nehrimese_Officer01` | Tyrant dark, no helmet | Last Rite (Sanguine greatsword model, 34 since 2026-11-20, was 70, fire) | csHumanBoss2H | Abyssal Wind (`Aero.esl`): Gale Fans, Dancing Blades, Twister, Bladed Poison Bolt; Entropy: Deathstorm, Death Spark, Chaosnova |
+| 6 Malphas, 35 | `_00E_CapitalCityPriesterTalgin 0BECF9`, `VT_Male_Priest` | Tyrant dark, helmet + mask | Guardian's Oath (Al'Rashim's model, 32 since 2026-11-20, was 60, Lightbringer) + Masterly Keeper Shield | csHumanBoss1H | Dark Hierophant (`Ghostlight.esl`): its NPC Penance, Absolution, Retribution, Grand Cross; Chains of Light, Ordinance of Light; Boon VI |
 
 Levels 70-100, HealthOffset 3,000-5,500, Mana 900-1,800, every skill 100; ability `ZFW_LB_AbLightborn` = the
 aura (Light archetype on `ZFW_LB_AuraLight` + `ZFW_LB_AuraShader`, GhostFXShaderNew recoloured gold with its
