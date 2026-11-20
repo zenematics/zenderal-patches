@@ -11,7 +11,7 @@ Configuration:
   StaminaOffset: 20
   Level:
     MutagenObjectType: NpcLevel
-    Level: 10
+    Level: 90
   SpeedMultiplier: 100
   DispositionBase: 35
   HealthOffset: 7

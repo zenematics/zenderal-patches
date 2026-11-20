@@ -481,7 +481,7 @@ def rogue_yaml():
     sub(r'^EditorID: .*$', 'EditorID: ZFW_Rogue')
     cut(r'^VirtualMachineAdapter:\n(?:  .*\n)+')
     sub(r'^Configuration:\n', 'Configuration:\n  Flags:\n  - Essential\n  - Unique\n')
-    sub(r'^    Level: 5$', '    Level: 10')
+    sub(r'^    Level: 5$', '    Level: 90')              # curator, 2026-11-20: level 90 (was 10)
     cut(r'^  TemplateFlags:\n(?:  - .*\n)+')
     cut(r'^Factions:\n(?:- .*\n|  .*\n)+')
     cut(r'^DeathItem: .*\n')

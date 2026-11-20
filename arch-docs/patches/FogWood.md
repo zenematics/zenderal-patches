@@ -557,9 +557,20 @@ moves the fence or the sign; a Goblins pack stands 1,450-1,740 units east of the
   `Beards of Power.esp|032974` (the light index bits folded into the id) with no Beards of Power in its `modNames`,
   while the six parts from full plugins all came through. `tools/06-build-dakeyras-preset.py` rewrites the curator's
   file as `ZFW_Dakeyras.jslot` (light-plugin parts named by local id, the plugin added to `modNames`, nothing else
-  changed) into Patch Collection, and `DAKEYRAS_FACE_VERSION` 2 loads that one. If the goatee is still missing, the
-  cause is elsewhere (RaceMenu's NPC path, or the part's three ExtraParts) and the export route is the fallback.
-  Unverified.
+  changed) into Patch Collection, and `DAKEYRAS_FACE_VERSION` 2 loads that one. **Still no goatee (2026-11-20)**, so
+  `EnsureGoatee` now sets it through the engine itself after the preset and on each idle pass: when his actor
+  base's facial-hair part (`GetIndexOfHeadPartByType(4)`) is not `000974:Beards of Power.esp`, `Actor.ChangeHeadPart`
+  + `QueueNiNodeUpdate`, logged. Unverified.
+- **Level 90, a pistol and a dagger, the perks (curator, 2026-11-20):** the record's level is 90 (CombatRogue's class
+  weights give the skills). By script once per version, by FormID so the plugin masters nothing new: `EnsureGear`
+  gives and equips (prevent-removal) a Flintlock Pistol `000838:AdventurerFlintlockPack.esp`, 30 Flintlock Bullets
+  `000800:Zenderal - Flintlock Overhaul.esp` and a Steel Dagger `019E7F` (the pistol sheathes into the IED holster);
+  `EnsurePerks` adds the Trickster tree's bow perks (Concentration, Rapid Shot, Strong Bowstring I/II, Fatal Shot I/II,
+  Eagle Eye, Master of the Bowstring, Ranger, Shadow Player) and the whole Blade Dancer tree (Mercenary I/II,
+  Combat Stance, Carnage, Blade Master, Bone Breaker, Vortex Blades, Bypass Defenses, Critical Hit I/II, Sprint
+  Thrust, Calm Hand, Double Vortices I/II, Savage Blow, Stunning Blow), 26 records with no player-only conditions
+  (`arch-docs/perks/perks.json`; the list's EGO / Perk Overhaul versions win). *Immortal* he already was: Essential +
+  ghost. Unverified.
 - **Kept:** the exit stone in the wood (`0x961`, `ZFW_StoneScript`) and its run-time box; the `EnterMsg` path in
   `StoneActivated` is only reachable through a console-placed stone now.
 

@@ -169,6 +169,15 @@ Int Property DAKEYRAS_HAIR_ID = 0x839 AutoReadOnly
 {CLFM ZFW_DakeyrasHair: RaceMenu writes the preset's hair colour into the colour form it is given.}
 Int Property DAKEYRAS_FACE_VERSION = 2 AutoReadOnly
 {Bump to re-apply the preset to a save that already had it. 1 = the curator's file as is (no goatee); 2 = ZFW_Dakeyras.}
+Int Property GOATEE_ID = 0x974 AutoReadOnly
+{BoP_new_mustache_01b of Beards of Power.esp (ESL-flagged): the preset's goatee, which RaceMenu's preset load left off
+ him twice (2026-11-19/20); set with the engine's own Actor.ChangeHeadPart after the preset. Facial hair = type 4.}
+Int Property GEAR_VERSION = 1 AutoReadOnly
+{1 = a Flintlock Pistol (AdventurerFlintlockPack 0x838) with 30 Flintlock Bullets (Flintlock Overhaul 0x800) and a
+ Steel Dagger (019E7F), given once and worn (curator, 2026-11-20: "a real pistol and dagger").}
+Int Property PERKS_VERSION = 1 AutoReadOnly
+{1 = the Trickster tree's bow perks and the whole Blade Dancer tree, 26 records (EGO's versions win), with level 90
+ in the record (curator, 2026-11-20: "level 90 with marksman and one handed perks").}
 Int Property ROGUE_OUTFIT_ID = 0x820 AutoReadOnly
 {OTFT ZFW_RogueOutfit; SetOutfit once per OUTFIT_VERSION, because an existing actor keeps the items his old outfit gave
  him (the hood, the cuirass with the mouth wrap) until the outfit is set again.}
@@ -212,6 +221,8 @@ Int RoguePlaced = 0
 Bool RogueTraced = False                        ; one "ZFW: the Rogue at" line per load, once his 3D is in
 Int FaceApplied = 0                             ; DAKEYRAS_FACE_VERSION once RaceMenu has put the preset on him
 Int OutfitApplied = 0                           ; OUTFIT_VERSION once SetOutfit has run on him
+Int GearApplied = 0                             ; GEAR_VERSION once he has the pistol and dagger
+Int PerksApplied = 0                            ; PERKS_VERSION once he has the perks
 Int StonePlaced = 0
 Bool Property Running = False Auto Hidden
 Bool WaveActive = False
@@ -380,6 +391,9 @@ Function EnsureRogue()
 			SeatRogue()                         ; whatever stood him up (a 3D reset, a shove, a slide down the rock): back on it
 		EndIf
 		ApplyDakeyrasFace()
+		EnsureGoatee(dakeyras)
+		EnsureGear(dakeyras)
+		EnsurePerks(dakeyras)
 		If !RogueTraced                         ; what the AI makes of a seat with no navmesh under it
 			RogueTraced = True
 			Actor rogue = RogueRef as Actor
@@ -404,7 +418,100 @@ Function ApplyDakeyrasFace()
 		(RogueRef as Actor).QueueNiNodeUpdate()
 		Utility.Wait(2.0)                       ; the head rebuild resets his 3D and stands him up (traced 22:30: 154 units off, sit state 0)
 		SeatRogue()
+		EnsureGoatee(RogueRef as Actor)
 	EndIf
+EndFunction
+
+Function EnsureGoatee(Actor akDakeyras)
+	{The preset's goatee through the engine's own head-part call (RaceMenu's preset load dropped it twice): acts only
+	 when his facial-hair part is not the goatee, and logs when it does.}
+	HeadPart goatee = Game.GetFormFromFile(GOATEE_ID, "Beards of Power.esp") as HeadPart
+	If goatee == None
+		Debug.Trace("ZFW: no goatee form (Beards of Power.esp 0x974)")
+		Return
+	EndIf
+	ActorBase base = akDakeyras.GetActorBase()
+	Int i = base.GetIndexOfHeadPartByType(4)
+	HeadPart worn = None
+	If i >= 0
+		worn = base.GetNthHeadPart(i)
+	EndIf
+	If worn != goatee
+		akDakeyras.ChangeHeadPart(goatee)
+		akDakeyras.QueueNiNodeUpdate()
+		Debug.Trace("ZFW: Dakeyras' facial hair was " + worn + " (slot " + i + " of " + base.GetNumHeadParts() + "): the goatee " + goatee + " set")
+	EndIf
+EndFunction
+
+Function EnsureGear(Actor akDakeyras)
+	{A Flintlock Pistol, its bullets and a Steel Dagger, once per GEAR_VERSION, worn (prevent-removal), by FormID so
+	 the plugin masters nothing new.}
+	If GearApplied == GEAR_VERSION
+		Return
+	EndIf
+	Weapon pistol = Game.GetFormFromFile(0x838, "AdventurerFlintlockPack.esp") as Weapon
+	MiscObject bullets = Game.GetFormFromFile(0x800, "Zenderal - Flintlock Overhaul.esp") as MiscObject
+	Weapon dagger = Game.GetFormFromFile(0x019E7F, "Skyrim.esm") as Weapon
+	If dagger != None
+		akDakeyras.AddItem(dagger, 1, True)
+		akDakeyras.EquipItem(dagger, True, True)
+	EndIf
+	If pistol != None
+		akDakeyras.AddItem(pistol, 1, True)
+		akDakeyras.EquipItem(pistol, True, True)
+	EndIf
+	If bullets != None
+		akDakeyras.AddItem(bullets, 30, True)
+	EndIf
+	GearApplied = GEAR_VERSION
+	Debug.Trace("ZFW: Dakeyras' gear (version " + GEAR_VERSION + "): pistol " + pistol + ", bullets " + bullets + ", dagger " + dagger)
+EndFunction
+
+Function EnsurePerks(Actor akDakeyras)
+	{The Trickster tree's bow perks and the Blade Dancer tree, once per PERKS_VERSION (Skyrim.esm forms: the list's
+	 winning versions, EGO's and the Perk Overhaul's, apply).}
+	If PerksApplied == PERKS_VERSION
+		Return
+	EndIf
+	Int[] ids = new Int[26]
+	ids[0] = 0x069CD2                           ; Trickster: Concentration
+	ids[1] = 0x069CD5                           ; Rapid Shot
+	ids[2] = 0x069CF0                           ; Strong Bowstring I
+	ids[3] = 0x085AB5                           ; Strong Bowstring II
+	ids[4] = 0x069CEA                           ; Fatal Shot I
+	ids[5] = 0x085AB2                           ; Fatal Shot II
+	ids[6] = 0x066867                           ; Eagle Eye
+	ids[7] = 0x069CED                           ; Master of the Bowstring
+	ids[8] = 0x069CD4                           ; Ranger
+	ids[9] = 0x069CEE                           ; Shadow Player
+	ids[10] = 0x069D4E                          ; Blade Dancer: Mercenary I
+	ids[11] = 0x07BCD5                          ; Mercenary II
+	ids[12] = 0x069D4F                          ; Combat Stance (Relentless Strike)
+	ids[13] = 0x069D51                          ; Carnage
+	ids[14] = 0x069D52                          ; Blade Master
+	ids[15] = 0x069D53                          ; Bone Breaker
+	ids[16] = 0x069D55                          ; Vortex Blades
+	ids[17] = 0x069D56                          ; Bypass Defenses
+	ids[18] = 0x069D57                          ; Critical Hit I
+	ids[19] = 0x082062                          ; Critical Hit II
+	ids[20] = 0x069D58                          ; Sprint Thrust
+	ids[21] = 0x069D59                          ; Calm Hand
+	ids[22] = 0x069D5A                          ; Double Vortices I
+	ids[23] = 0x0855C8                          ; Double Vortices II
+	ids[24] = 0x069D5C                          ; Savage Blow
+	ids[25] = 0x069D5D                          ; Stunning Blow
+	Int n = 0
+	Int i = 0
+	While i < ids.Length
+		Perk p = Game.GetFormFromFile(ids[i], "Skyrim.esm") as Perk
+		If p != None
+			akDakeyras.AddPerk(p)
+			n += 1
+		EndIf
+		i += 1
+	EndWhile
+	PerksApplied = PERKS_VERSION
+	Debug.Trace("ZFW: Dakeyras' perks (version " + PERKS_VERSION + "): " + n + " of " + ids.Length + " added")
 EndFunction
 
 Function DakeyrasFace(Int aiMode)
