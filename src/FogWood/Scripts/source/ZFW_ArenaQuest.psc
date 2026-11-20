@@ -522,19 +522,22 @@ Function HolsterPistol(Actor akDakeyras)
 	If !NetImmerse.HasNode(akDakeyras, "MOV ZenPistolRight", False)
 		Return
 	EndIf
-	Bool changed = False
-	If NiOverride.GetNodeDestination(akDakeyras, False, False, "WeaponStaff") != "MOV ZenPistolRight"
-		NiOverride.SetNodeDestination(akDakeyras, False, False, "WeaponStaff", "MOV ZenPistolRight")
-		changed = True
+	Float staffZ = NetImmerse.GetNodeWorldPositionZ(akDakeyras, "WeaponStaff", False) - akDakeyras.GetPositionZ()
+	Float holsterZ = NetImmerse.GetNodeWorldPositionZ(akDakeyras, "MOV ZenPistolRight", False) - akDakeyras.GetPositionZ()
+	If staffZ - holsterZ < 15.0
+		Return                                  ; already at the holster
 	EndIf
-	If NiOverride.GetNodeDestination(akDakeyras, False, False, "WeaponStaffLeft") != "MOV ZenPistolLeft"
-		NiOverride.SetNodeDestination(akDakeyras, False, False, "WeaponStaffLeft", "MOV ZenPistolLeft")
-		changed = True
-	EndIf
+	String before = NiOverride.GetNodeDestination(akDakeyras, False, False, "WeaponStaff")
+	IED.AddActorBlock(akDakeyras, "ZFW")       ; experiment 2026-11-20: IED out of his gear nodes, in case it re-asserts the back
+	NiOverride.SetNodeDestination(akDakeyras, False, False, "WeaponStaff", "MOV ZenPistolRight")
+	NiOverride.SetNodeDestination(akDakeyras, False, False, "WeaponStaffLeft", "MOV ZenPistolLeft")
+	Bool changed = True
 	If changed
 		NiOverride.UpdateNodeTransform(akDakeyras, False, False, "WeaponStaff")
 		NiOverride.UpdateNodeTransform(akDakeyras, False, False, "WeaponStaffLeft")
-		Utility.Wait(1.0)
+		NiOverride.UpdateAllReferenceTransforms(akDakeyras)
+		Utility.Wait(2.0)
+		Debug.Trace("ZFW: WeaponStaff destination was '" + before + "', now '" + NiOverride.GetNodeDestination(akDakeyras, False, False, "WeaponStaff") + "'; IED blocked for him")
 		Debug.Trace("ZFW: Dakeyras' staff nodes sent to the holsters; WeaponStaff now at (" + (NetImmerse.GetNodeWorldPositionX(akDakeyras, "WeaponStaff", False) - akDakeyras.GetPositionX()) as Int + ", " + (NetImmerse.GetNodeWorldPositionY(akDakeyras, "WeaponStaff", False) - akDakeyras.GetPositionY()) as Int + ", " + (NetImmerse.GetNodeWorldPositionZ(akDakeyras, "WeaponStaff", False) - akDakeyras.GetPositionZ()) as Int + "), holster at z " + (NetImmerse.GetNodeWorldPositionZ(akDakeyras, "MOV ZenPistolRight", False) - akDakeyras.GetPositionZ()) as Int)
 	EndIf
 EndFunction
