@@ -143,6 +143,7 @@ One doc per folder in `src/`: what it ships, its FormID block, how it works and 
 | [`ZenBoneTrace`](ZenBoneTrace.md) | `ZenBoneTrace.dll`: testing tool, logs the player's 3P arm bones every frame after a spell-fire, to diff against a clip | none (no plugin) |
 | [`CompassNavigationOverhaulFork`](CompassNavigationOverhaulFork.md) | rebuilt `SKSE/Plugins/CompassNavigationOverhaul.dll`, copied into the third-party mod `Compass Navigation Overhaul - Enderal Patch` | none (no plugin) |
 | [`FogWood`](FogWood.md) | `Zenderal - Fog Wood.esp` (full plugin; + scripts, to come) | `0x800–0x337A` |
+| [`FogWoodDev`](FogWoodDev.md) | `Zenderal - Fog Wood Dev.esp` (ESL; the curator's own, never shipped) | `0x800` |
 | [`EsmeDressStatic`](EsmeDressStatic.md) | **no plugin**: MO2 mod `Zenderal - Esme Dress Static`, Pretty's Hunter cuirass + hood (Fuse00 Adventurer meshes) with FSMP's marker disabled, so Esme's dress stops exploding | none |
 | [`PrologueRopeFix`](PrologueRopeFix.md) | *(no plugin — one recompiled script, live copy in Patch Collection)*: prologue ship's "Find a rope" scene gets a watchdog + trace so the AI-driven player cannot stay frozen | _(none)_ |
 | [`MQ16YuslanKneelFix`](MQ16YuslanKneelFix.md) | *(no plugin — one recompiled script, live copy in Patch Collection)*: The Shards of Order, Part II: watchdog + trace for the corpse scene's wait on Yuslan kneeling | _(none)_ |

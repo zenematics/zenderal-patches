@@ -195,6 +195,9 @@ Float Property BOUND = 11500.0 AutoReadOnly
 {The wood is 6x6 cells round the origin with walls 512 inside the edge; a player past this on either axis is put
  back at the entry (the curator ran off the edge of the map: the invisible walls did not hold).}
 String Property PLUGIN_FILE = "Zenderal - Fog Wood.esp" AutoReadOnly
+String Property DEV_PLUGIN_FILE = "Zenderal - Fog Wood Dev.esp" AutoReadOnly
+{The curator's personal plugin (src/FogWoodDev; never shipped: Wabbajack Ignore). While it is loaded with its GLOB
+ ZFW_DevMode (0x800) at 1, DevMode() is true: the console does not end a run and god mode is not refused anywhere.}
 Int Property ROGUE_ID = 0x81F AutoReadOnly
 {The Rogue (curator, 2026-11-15): a man in the Set of the Tracker sitting on the fence base by the Castle Bleakstar
  road sign in Dark Valley takes the player in; the Vyn stone is retired. His forms are read from our own plugin by
@@ -259,7 +262,8 @@ Int Property TRACKER_HOOD_ID = 0x0508CB AutoReadOnly
 Int Property GODMODE_GLOBAL_ID = 0x827 AutoReadOnly
 {GLOB ZFW_GodMode: 1 while god mode is on. No condition function reads god mode, so UpdateGodMode sets it when the
  dialogue menu opens (and each idle tick), and the Rogue's "Take me" topic answers with a refusal while it is 1
- (ZFW_RogueTakeRefuseInfo; the normal answer and its fragment need 0). Read by FormID like the other Rogue forms.}
+ (ZFW_RogueTakeRefuseInfo; the normal answer and its fragment need 0). Read by FormID like the other Rogue forms.
+ Stays 0 in dev mode (DevMode: the curator's Zenderal - Fog Wood Dev.esp).}
 Int Property STONE_VERSION = 3 AutoReadOnly
 {Bump when STONE_X/Y/Z move: a save's already placed stone is moved to the new spot on the next load.
  1 = Whisperwood (-83776, 16832, 4452); 2 = pine forest through saved properties (never moved); 3 = constants.}
@@ -385,11 +389,27 @@ Function EnsureGuide()
 	UpdateGodMode()
 EndFunction
 
+Bool Function DevMode()
+	{True while the curator's dev plugin is loaded and its ZFW_DevMode global is 1 ("set ZFW_DevMode to 0" in the console
+	 tests the restrictions with the plugin still loaded). IsPluginInstalled first: GetFormFromFile on a plugin that is
+	 not loaded logs a Papyrus error.}
+	If !Game.IsPluginInstalled(DEV_PLUGIN_FILE)
+		Return False
+	EndIf
+	GlobalVariable g = Game.GetFormFromFile(0x800, DEV_PLUGIN_FILE) as GlobalVariable
+	Return g != None && g.GetValue() >= 1.0
+EndFunction
+
+Bool Function Immortal()
+	{God mode on and no dev mode: the fog refuses the player (the dialogue global, the stone, RogueTake, the tick).}
+	Return PO3_SKSEFunctions.GetGodMode() && !DevMode()
+EndFunction
+
 Function UpdateGodMode()
-	{GLOB ZFW_GodMode = god mode on, read by the conditions of the Rogue's "Take me" answers.}
+	{GLOB ZFW_GodMode = god mode on (and no dev mode), read by the conditions of the Rogue's "Take me" answers.}
 	GlobalVariable g = Game.GetFormFromFile(GODMODE_GLOBAL_ID, PLUGIN_FILE) as GlobalVariable
 	If g != None
-		If PO3_SKSEFunctions.GetGodMode()
+		If Immortal()
 			g.SetValue(1.0)
 		Else
 			g.SetValue(0.0)
@@ -703,7 +723,7 @@ Function RogueTake(ObjectReference akSpeaker)
 	If Busy || Running
 		Return
 	EndIf
-	If PO3_SKSEFunctions.GetGodMode()           ; the refusal INFO normally answers instead; this catches a stale global
+	If Immortal()           ; the refusal INFO normally answers instead; this catches a stale global
 		Debug.MessageBox("The fog wants something it can take. Turn god mode off first.")
 		Return
 	EndIf
@@ -730,11 +750,12 @@ Function OnGameLoaded()
 EndFunction
 
 Event OnMenuOpen(String asMenu)
-	{The console opening during a run ends it (every command, god mode included, goes through it). The dialogue menu
-	 opening refreshes the god-mode global before a topic is picked (an INFO's conditions run at the pick).}
+	{The console opening during a run ends it (every command, god mode included, goes through it) - unless the
+	 curator's dev plugin is loaded (DevMode). The dialogue menu opening refreshes the god-mode global before a topic
+	 is picked (an INFO's conditions run at the pick).}
 	If asMenu == "Dialogue Menu"
 		UpdateGodMode()
-	ElseIf asMenu == "Console" && Running && !Busy
+	ElseIf asMenu == "Console" && Running && !Busy && !DevMode()
 		EndNote = "The fog does not answer to the console. "
 		EndRun(False)
 	EndIf
@@ -794,7 +815,7 @@ Function StoneActivated(ObjectReference akStone)
 		EndIf
 	Else
 		If EnterMsg.Show() == 0
-			If PO3_SKSEFunctions.GetGodMode()
+			If Immortal()
 				Debug.MessageBox("The fog will not take an immortal. Turn god mode off first.")
 			else
 				StartRun()
@@ -858,6 +879,10 @@ Function StartRun()
 	PlaceChests(CHESTS_AT_START)
 	ShowBanner(OBJ_START)
 	Debug.Trace("ZFW: run started")
+	If DevMode()
+		Debug.Notification("Fog Wood dev mode: console and god mode allowed")
+		Debug.Trace("ZFW: dev mode (" + DEV_PLUGIN_FILE + " loaded, ZFW_DevMode 1): the console does not end this run and god mode is not refused")
+	EndIf
 	NextWaveAt = Utility.GetCurrentRealTime() + FIRST_WAVE_DELAY
 	InTick = False
 	Busy = False
@@ -949,7 +974,7 @@ Function Tick()
 		EndRun(False)                           ; the player left by other means
 		Return
 	EndIf
-	If PO3_SKSEFunctions.GetGodMode()
+	If Immortal()
 		EndNote = "The fog will not take an immortal. "
 		EndRun(False)
 		Return

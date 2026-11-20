@@ -582,9 +582,32 @@ moves the fence or the sign; a Goblins pack stands 1,450-1,740 units east of the
   given, 26 of 26 perks. **The pistol hung on his back** (curator): the IED holster rule exists for NPCs too
   (`DefaultConfigUser.json` default_npc: both staff nodes, hand-has-keyword -> `MOV ZenPistol*`, CME transforms), the
   preset carries no staff-node positions, so either the pistol was not equipped (a carried staff shows in IED's slot
-  display on the back) or it sat in the hand the rule did not reach. `GEAR_VERSION` 2 equips the dagger right and
-  the pistol left by slot (`EquipItemEx`) and logs both hands and `IsEquipped`. Whether other pistol NPCs holster at
-  the hip is unknown. Unverified.
+  display on the back) or it sat in the hand the rule did not reach. `GEAR_VERSION` 2 equipped the dagger right and
+  the pistol left by slot (`EquipItemEx`) and logged both hands: still on the back (other pistol NPCs do holster at
+  the hip, the curator says). Version 3 probed his skeleton once per load (`ProbeHolster`) and called `IED.Evaluate`:
+  the holster nodes `MOV ZenPistolRight/Left` exist on him, at the hip, but at exactly `MOV BOLTXP32`'s position,
+  with none of the CME offset IED's default_npc rule gives every other NPC, and the sheathed-staff node `WeaponStaff`
+  stayed 30 units above the pelvis: **IED's gear positioning skips him** (ghost? seated on a chair marker? a
+  RaceMenu-rebuilt base? cause open). Three experiments the same night, one visit each: RaceMenu node destinations
+  (`NiOverride.SetNodeDestination` of both staff nodes onto the holsters, the mechanism XPMSE positions NPC weapons
+  with) with `UpdateNodeTransform`; then with IED blocked on him and `UpdateAllReferenceTransforms`; then with a 3D
+  rebuild (`QueueNiNodeUpdate`): the node never moved. Version 4 (`ce1cc3d2`) stopped making him wear the pistol
+  (removed from his inventory) and hangs it as an **IED custom display** (`IED.CreateItemActor`) on the holster
+  node; version 5 (`ff316711`) targets the gear node `ZenPistolRight` at the chain's end (IED refused the MOV node).
+  Both failed silently, and so did the blocking experiment: **every IED API call had passed `"ZFW"` as `asPlugin`,
+  and IED's Papyrus API (`IED.psc`) wants a loaded plugin's FILE NAME there** - `CreateItemActor` returned False,
+  `AddActorBlock`/`RemoveActorBlock`/`DeleteAllActor` did nothing, and the curator saw him with no pistol anywhere.
+  Version 6 (`3a77c75b`) passes `PLUGIN_FILE` and tries `ZenPistolRight`, then `MOV ZenPistolRight`, then the vanilla
+  hip node `WeaponAxeLeft` as a control, logging each (`ZFW: Dakeyras' gear (version 6): ... pistol display on ...
+  created <Bool>` and the two fallback lines before it). The dagger stays in his right hand (the AI unequipped it
+  once; each version-6 pass re-equips it out of combat). Unverified: the curator tests next. If the display still
+  fails: open IED's menu on him in game, or carry the pistol mesh on an armor piece, or find why IED skips him.
+- **Dev mode (curator, 2026-11-20: "allowing me to use console and TGM"):** [`FogWoodDev`](FogWoodDev.md), the
+  curator's own never-shipped plugin `Zenderal - Fog Wood Dev.esp` (one GLOB, `ZFW_DevMode` = 1; MO2 mod
+  `Zenderal - Fog Wood Dev (testing)`, Wabbajack Ignore). `DevMode()` in the arena script (`Game.IsPluginInstalled`,
+  then the global) keeps the console from ending a run, and `Immortal()` (god mode **and** no dev mode) replaced the
+  four god-mode refusals - the dialogue global `ZFW_GodMode` included, so Dakeyras takes an immortal. `StartRun`
+  logs and notifies when it is on. Unverified.
 - **Kept:** the exit stone in the wood (`0x961`, `ZFW_StoneScript`) and its run-time box; the `EnterMsg` path in
   `StoneActivated` is only reachable through a console-placed stone now.
 
