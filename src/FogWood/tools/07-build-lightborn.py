@@ -9,6 +9,12 @@ would otherwise wipe):   python -I src/FogWood/tools/01-build-wood.py ; 02-build
 Writes, all in the 0x4200 block (FogWood.md has the table):
   * 10 weathers ZFW_Dark01-10: the wood's own weather with every colour scaled down and the fog pulled in, one step
     per wave (ZFW_ArenaQuest.ApplyDarkness; Weather.SetActive on the tier); FLST ZFW_LB_Darkness lists them.
+  * The emergence (curator, 2026-11-20: 'emerge from the darkness with flourishes of light and heavy fog'): WTHR
+    ZFW_LB_Manifest = tier MANIFEST_TIER's colours with the fog pulled to MANIFEST_FOG, in force for the seconds a
+    Lightborn manifests; ACTI ZFW_LB_Beam on Argent Verdict's VerdictSmiteBeam.nif (Kittytail's Absolution beam
+    stood on end; the mesh ships in Patch Collection, referenced by path, nothing copied); 7 LIGH
+    ZFW_LB_ManifestLight<kind> in each god's colour (MANIFEST_COLORS) + FLST ZFW_LB_ManifestLights. The script
+    fetches them by FormID (ZFW_ArenaQuest.ManifestBegin), so no quest property and no QUEST_VERSION bump.
   * LIGH ZFW_LanternPost: Riften's lamp post mesh as a flickering light (no shadow), three placed per wave on free
     cache markers, taken away when the next wave is called.
   * 7 NPCs ZFW_LB_<name>: faces from Enderal's own NPCs through a Traits template (their facegen ships in Enderal's
@@ -60,6 +66,11 @@ ID_AURA_FX_MGEF, ID_SLOW_MGEF = 0x4260, 0x4262
 ID_BLESS0 = 0x4270
 ID_TOPIC0 = 0x4290                           # Arrive, Wounded, Attack, PowerAttack, Taunt, Death
 ID_INFO0, INFO_STRIDE = 0x42A0, 8            # per Lightborn: arrive, wounded, attack1, attack2, power, taunt1, taunt2, death
+ID_MANIFEST_WTHR, ID_BEAM, ID_MLIGHT0, ID_MLIGHT_LIST = 0x42D8, 0x42D9, 0x42DA, 0x42E1   # the emergence: weather, beam, 7 lights (..0x42E0), list
+MANIFEST_TIER, MANIFEST_FOG = 7, (900, 850)  # the manifest weather: tier 7's colours, fog far day/night (the tiers end at 1100/1000)
+BEAM_MODEL = r'Zenderal\ArgentVerdict\VerdictSmiteBeam.nif'   # Argent Verdict tools/03's sky_beam, in Patch Collection
+MANIFEST_COLORS = dict(Tyr='#00FFB040', Esara='#0080B0FF', Morala='#0060E080', Irlanda='#00FFFFFF',
+                       Saldrin='#00B060FF', Erodan='#00FF7030', Malphas='#00FFE080')   # war gold, pale blue, green, white, violet, ember, holy gold
 OBJ_LB0 = 90
 
 MENU_OBJECT = '0435A5' + SK                  # MenuDisplayObject every ability uses
@@ -279,6 +290,7 @@ def weathers():
     far = int(re.search(r'^FogDistanceDayFar: (\d+)', base, re.M).group(1))
     nfar = int(re.search(r'^FogDistanceNightFar: (\d+)', base, re.M).group(1))
     out = []
+    tiers = {}
     for t in range(1, DARK_TIERS + 1):
         f = 1.0 - 0.065 * t                      # tier 10 = 35% of the wood's own light
         w = base
@@ -297,6 +309,15 @@ def weathers():
         w = re.sub(r'^FogDistanceNightFar: .*$', 'FogDistanceNightFar: %d' % int(nfar - (nfar - 1000) * t / DARK_TIERS), w, flags=re.M)
         write(os.path.join(OUT, 'Weathers', 'ZFW_Dark%02d - %06X_%s.yaml' % (t, ID_DARK0 + t - 1, PLUGIN)), w.rstrip('\n').split('\n'))
         out.append(fk(ID_DARK0 + t - 1))
+        tiers[t] = w
+    # the emergence's heavy fog: tier MANIFEST_TIER's light, the fog pulled to MANIFEST_FOG (not in the Darkness list)
+    m = tiers[MANIFEST_TIER]
+    m = re.sub(r'^FormKey: .*$', 'FormKey: ' + fk(ID_MANIFEST_WTHR), m, count=1, flags=re.M)
+    m = re.sub(r'^EditorID: .*$', 'EditorID: ZFW_LB_Manifest', m, count=1, flags=re.M)
+    m, k1 = re.subn(r'^FogDistanceDayFar: .*$', 'FogDistanceDayFar: %d' % MANIFEST_FOG[0], m, flags=re.M)
+    m, k2 = re.subn(r'^FogDistanceNightFar: .*$', 'FogDistanceNightFar: %d' % MANIFEST_FOG[1], m, flags=re.M)
+    assert k1 == 1 and k2 == 1
+    write(os.path.join(OUT, 'Weathers', 'ZFW_LB_Manifest - %06X_%s.yaml' % (ID_MANIFEST_WTHR, PLUGIN)), m.rstrip('\n').split('\n'))
     return [fk(ID_WTHR)] + out
 
 
@@ -502,7 +523,7 @@ def patch_script(block):
 def patch_quest(dark_list):
     path = os.path.join(OUT, 'Quests', 'ZFW_Arena - %06X_%s.yaml' % (ID_QUEST, PLUGIN))
     q = read(path)
-    assert 'ZFW_LB_' not in q, 'the quest already carries the Lightborn patch: rerun tools/02 first'
+    assert 'Name: LanternPost' not in q and 'Priority: 80' not in q, 'the quest already carries the Lightborn patch: rerun tools/02 first'
     props = obj('LanternPost', fk(ID_LANTERN)) + obj('Darkness', fk(ID_DARK_LIST)) + obj('Lightborn', fk(ID_LB_LIST))
     props += obj('Blessings', fk(ID_BLESS_LIST)) + obj('SayGate', fk(ID_SAYGATE)) + obj('TopicArrive', fk(ID_TOPIC0)) + obj('TopicWounded', fk(ID_TOPIC0 + 1))
     props += obj('ManifestShader', fk(ID_AURA_SHADER)) + obj('ManifestSound', '03F869' + SK) + obj('ManifestBurst', '0225AF' + SK)
@@ -539,6 +560,19 @@ def main():
     write(os.path.join(OUT, 'Lights', 'ZFW_LB_MarkLight - %06X_%s.yaml' % (ID_MARK_LIGHT, PLUGIN)),
           light(ID_MARK_LIGHT, 'ZFW_LB_MarkLight', 420, '#0070D8FF', ['Pulse']))
     write(os.path.join(OUT, 'EffectShaders', 'ZFW_LB_AuraShader - %06X_%s.yaml' % (ID_AURA_SHADER, PLUGIN)), effect_shader())
+    # the emergence: each god's light over the spot, and the beam it descends in
+    mlights = []
+    for kind, lb in enumerate(LIGHTBORN):
+        local = ID_MLIGHT0 + kind
+        write(os.path.join(OUT, 'Lights', 'ZFW_LB_ManifestLight%s - %06X_%s.yaml' % (lb['key'], local, PLUGIN)),
+              light(local, 'ZFW_LB_ManifestLight' + lb['key'], 700, MANIFEST_COLORS[lb['key']], ['Flicker']))
+        mlights.append(fk(local))
+    assert ID_MLIGHT0 + len(LIGHTBORN) <= ID_MLIGHT_LIST
+    write(os.path.join(OUT, 'FormLists', 'ZFW_LB_ManifestLights - %06X_%s.yaml' % (ID_MLIGHT_LIST, PLUGIN)),
+          formlist(ID_MLIGHT_LIST, 'ZFW_LB_ManifestLights', mlights))
+    write(os.path.join(OUT, 'Activators', 'ZFW_LB_Beam - %06X_%s.yaml' % (ID_BEAM, PLUGIN)),
+          ['FormKey: ' + fk(ID_BEAM), 'EditorID: ZFW_LB_Beam', 'Model:', '  File: ' + BEAM_MODEL,
+           '  Data: 0x020000000000000000000000', 'Flags: []'])
     write(os.path.join(OUT, 'Globals', 'ZFW_LB_SayGate - %06X_%s.yaml' % (ID_SAYGATE, PLUGIN)),
           ['MutagenObjectType: GlobalShort', 'FormKey: ' + fk(ID_SAYGATE), 'EditorID: ZFW_LB_SayGate', 'Data: 0'])
     # effects
@@ -630,7 +664,7 @@ def main():
                 prev = local
     patch_quest(dark)
     patch_script(gear_block())
-    print('Lightborn records written: %d weathers, lantern, %d effects, %d blessings, %d NPCs + double, %d weapons, 3 nodes, %d topics / %d lines; quest patched, script gear block regenerated'
+    print('Lightborn records written: %d weathers + manifest, lantern, %d effects, %d blessings, %d NPCs + double, %d weapons, 3 nodes, %d topics / %d lines; emergence beam + 7 lights; quest patched, script gear block regenerated'
           % (DARK_TIERS, len(EFFECT_ORDER) + 2, len(LIGHTBORN), len(LIGHTBORN), len(OWN_WEAPONS), len(topics), len(LIGHTBORN) * len(LINE_SLOTS)))
     return 0
 

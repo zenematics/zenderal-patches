@@ -679,6 +679,7 @@ an open design question, not a bug of this build.
 | `0x4270`-`0x4276` | SPEL `ZFW_LB_Bless<name>`, abilities, wave order |
 | `0x4290`-`0x4295` | DIAL `ZFW_LB_Arrive`, `ZFW_LB_Wounded` (Misc Idle, gated), `ZFW_LB_Attack`, `ZFW_LB_PowerAttack`, `ZFW_LB_Taunt`, `ZFW_LB_Death` (Combat) |
 | `0x42A0`-`0x42D7` | INFO `ZFW_LB_<name>_<slot>`: 8 a Lightborn (arrive, wounded, attack_1/2, power, taunt_1/2, death), `0x42A0 + 8 * kind + slot` |
+| `0x42D8`-`0x42E1` | The emergence (2026-11-20): WTHR `ZFW_LB_Manifest`, ACTI `ZFW_LB_Beam`, LIGH `ZFW_LB_ManifestLight<name>` x7 (`0x42DA`-`0x42E0`), FLST `ZFW_LB_ManifestLights`; fetched by FormID, no quest property |
 
 A regeneration with the same `SEED` and parameters gives the same IDs. **Changing the patch size, the tree
 rules or the seed renumbers the refs**: fine while nothing ships, never after.
@@ -764,11 +765,31 @@ shadow). `PlaceLanterns` puts three on cache markers that hold no cache and did 
 the previous three are deleted as the wave is called; `PlaceChests` never uses a lantern's marker.
 
 **Lightborn waves.** Every `LIGHTBORN_EVERY` = 5th wave up to the seventh (5, 10, ... 35) is one Lightborn in
-slot 1 instead of a horde (`SpawnLightborn`): placed on a spawn marker, `Prepare`d like a spawn, `AttackDamageMult`
-1.6, scale 1.06, the manifest burst (`ExplosionIllusionMassiveLight01`), the gold aura shader for 4 s and
-`NPCDragonPriestCoffinAppear`, then `StartCombat`; banner objective `OBJ_LB0 + kind` ("the fog takes the shape of
-..."); 1.5 s later the arrival line. After wave 35 the theme bosses return. The Lightborn's death grants the
-blessing (Tick's cleared branch) and places the boss-wave caches as before. Their records:
+slot 1 instead of a horde (`SpawnLightborn`): `Prepare`d like a spawn, `AttackDamageMult` 1.6, scale 1.06, banner
+objective `OBJ_LB0 + kind` ("the fog takes the shape of ..."), then **the emergence** (curator, 2026-11-20: "emerge
+from the darkness with flourishes of light and heavy fog", levitating), about 9 s: `ManifestSpot` picks a cache or
+spawn marker 350-900 units from the player, the one most in front of them (a clear lattice vertex at ground height;
+a lattice cell centre was considered and dropped: no ground height for it). `ManifestBegin`: the `ZFW_LB_Manifest`
+weather (tier 7's colours, fog far 900/850; the tiers end at 1100/1000) `SetActive(True, True)`, Nocturnal's floor
+rumble `QSTTG09NocturnalFloorRumbleSD`, four `FXMistLowSwirls01Long` at 170 units round the spot (scale 1.6), the
+god's own flickering light 140 above it (`ZFW_LB_ManifestLight<kind>`, radius 700: Tyr war gold, Esara pale blue,
+Morala green, Irlanda white, Saldrin violet, Erodan ember, Malphas holy gold) and `ZFW_LB_Beam` 1024 above it, the
+way Argent Verdict's Smite stands Kittytail's Absolution beam (`VerdictSmiteBeam.nif`, in Patch Collection; our
+own ACTI on the same path). 1.5 s: `ExplosionIllusionMassiveLight01` at the spot. 3 s: the shape is `MoveTo`-d
+160 above the spot, `SetRestrained` (its AI must not cut the idle), `Enable(True)` fades it in, alpha 0.5, the
+ghost shader, then `IdleNocturnalEnter` + `IdleNocturnal_Rise` - the vanilla Nocturnal idles Enderal's own Father
+fight (`_00E_FS_NQR05_BossFight_FatherSC.Levitate`) sends to float a humanoid NPC; all five Nocturnal events are
+in the list's Pandora graphs (checked 2026-11-20; the Dragonborn `IdleTelvanniTowerFloatUp/Down` are too, kept as
+the gentler alternative) - and `TranslateTo` the spot over 3.5 s, turning to face the player. Then
+`StopTranslation` + `MoveTo(spot)` (the shape stands on the vertex whatever the translation did; the descent's z
+is logged), `IdleNocturnal_Exit`, 1.5 s, alpha 1, unrestrained, the burst again, `FXDragonPriestSmallExplosion`
+(the Father fight's puff), `NPCDragonPriestCoffinAppear`, `ManifestEnd` (beam and light fade out and go, the
+wave's tier back with `RestoreDarkness`, the mist stays until `LightbornCleanup`), `StartCombat`, 1 s, the arrival
+line. A run that ends mid-emergence unmakes the shape (`ManifestAborted`). Forms by FormID (`PLUGIN_FILE` +
+Skyrim.esm), so no new quest property and `QUEST_VERSION` stays 3. No screen flash or blur (NoScreenFlashes is
+the curator's taste); the camera-attached fog art objects were considered and dropped (no vanilla MGEF uses them).
+Unverified in game. After wave 35 the theme bosses return. The Lightborn's death grants the blessing (Tick's
+cleared branch) and places the boss-wave caches as before. Their records:
 
 | Kind / wave | Face + voice (Traits template) | Armour (Dread Sovereign, by FormID) | Weapon | Style | Magic |
 |---|---|---|---|---|---|

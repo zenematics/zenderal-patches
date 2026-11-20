@@ -159,6 +159,25 @@ Float Property GATHER_DROP = 64.0 AutoReadOnly
  GATHER_RING_OUTER, GATHER_DROP above the stone's height so the rolling ground is landed on, never entered.
  tools/01 keeps the ENTRY_CLEAR square (768 units round the entry) free of trunks and the stone stands 320 north
  of the entry, so the outer ring stays inside it. Nodes (standards, growths, pillars) stay where they are.}
+Float Property MANIFEST_MIN = 350.0 AutoReadOnly
+Float Property MANIFEST_MAX = 900.0 AutoReadOnly
+Float Property MANIFEST_HEIGHT = 160.0 AutoReadOnly
+Float Property MANIFEST_DESCENT = 3.5 AutoReadOnly
+Float Property MANIFEST_BEAM_LENGTH = 1024.0 AutoReadOnly
+Float Property MANIFEST_MIST_RING = 170.0 AutoReadOnly
+Int Property ID_MANIFEST_WEATHER = 0x42D8 AutoReadOnly
+Int Property ID_MANIFEST_BEAM = 0x42D9 AutoReadOnly
+Int Property ID_MANIFEST_LIGHTS = 0x42E1 AutoReadOnly
+Int Property ID_MANIFEST_MIST = 0x0B9456 AutoReadOnly
+Int Property ID_MANIFEST_PUFF = 0x0EBB73 AutoReadOnly
+Int Property ID_MANIFEST_RUMBLE = 0x1080C9 AutoReadOnly
+{A Lightborn's emergence (curator, 2026-11-20). The spot: a cache or spawn marker (a clear lattice vertex at ground
+ height) between MANIFEST_MIN and MANIFEST_MAX from the player, the one most in front of them (ManifestSpot); the beam
+ stands MANIFEST_BEAM_LENGTH above it (Argent Verdict's Smite: its strips run down onto the ground) and four mist
+ swirls ring it at MANIFEST_MIST_RING. The shape fades in MANIFEST_HEIGHT up and TranslateTo-s down over
+ MANIFEST_DESCENT s, then is MoveTo-d onto the vertex whatever the translation did. Forms by FormID, no quest
+ property: ours in PLUGIN_FILE (tools/07: WTHR ZFW_LB_Manifest, ACTI ZFW_LB_Beam, FLST ZFW_LB_ManifestLights),
+ Skyrim.esm's FXMistLowSwirls01Long, FXDragonPriestSmallExplosion (the Father fight's puff), QSTTG09NocturnalFloorRumbleSD.}
 Float Property STALL_SECONDS = 60.0 AutoReadOnly
 {No kill for this long with LAST_FEW or fewer alive: every remaining spawn that cannot see the player is brought
  to them, wherever it stands (NO_KILL_SECONDS only fetches the far ones), and a spawn bleeding out at 0 Health is
@@ -291,6 +310,9 @@ Float CorpseWipeAt = 0.0
 Bool InTick = False
 Bool GatherAsked = False                        ; the stone asked for a gather; the loop acts on it (GatherToStone)
 ObjectReference GatherStone = None              ; the stone the player activated for it
+ObjectReference[] ManifestFX                    ; the mist swirls round a Lightborn's emergence; they stay with the fight (LightbornCleanup)
+ObjectReference ManifestBeamRef = None          ; the emergence's beam and light, gone when the shape lands (ManifestEnd)
+ObjectReference ManifestLightRef = None
 Int StallTraces = 0                             ; per wave: how many times the remaining spawns were logged
 Float TickStarted = 0.0
 Int EPRank = 0
@@ -1883,12 +1905,19 @@ EndFunction
 
 Function SpawnLightborn(Int aiKind)
 	{Every LIGHTBORN_EVERY-th wave up to the seventh: the fog takes a dead god's shape - one actor in slot 1, no horde.
-	 Gear and spells by plugin + FormID (LightbornGear, generated); the kind's own script runs its fight
-	 (ZFW_LightbornScript.Begin); its death grants the kind's blessing (Tick).}
+	 The emergence (curator, 2026-11-20: "emerge from the darkness with flourishes of light and heavy fog", levitating):
+	 the banner names the god; the fog closes (ManifestBegin: the ZFW_LB_Manifest weather, a rumble, four mist swirls,
+	 the god's own light and Kittytail's Absolution beam over a clear vertex in front of the player, ManifestSpot); a
+	 light bursts in it; the shape fades in MANIFEST_HEIGHT up inside the beam, half-seen, in Nocturnal's floating pose
+	 (the idles Enderal's Father fight sends: IdleNocturnalEnter + IdleNocturnal_Rise), drifts down MANIFEST_DESCENT s,
+	 lands (IdleNocturnal_Exit) in a burst and a dark puff, and only then fights. Restrained until it lands, so its AI
+	 cannot cut the idle. The beam and light go as it lands, the mist stays with the fight, the wave's weather returns
+	 (RestoreDarkness). A run ending mid-emergence deletes the shape (ManifestAborted). Gear and spells by plugin +
+	 FormID (LightbornGear, generated); the kind's own script runs its fight (ZFW_LightbornScript.Begin); its death
+	 grants the kind's blessing (Tick).}
 	ActorBase base = Lightborn.GetAt(aiKind) as ActorBase
-	Int[] order = ShuffledMarkers()
-	ObjectReference marker = SpawnMarkers[order[0]]
-	Actor a = marker.PlaceAtMe(base, 1, False, True) as Actor
+	ObjectReference spot = ManifestSpot()
+	Actor a = spot.PlaceAtMe(base, 1, False, True) as Actor
 	If a == None
 		Debug.Trace("ZFW: Lightborn " + aiKind + " could not be placed")
 		Return
@@ -1900,13 +1929,54 @@ Function SpawnLightborn(Int aiKind)
 	If slot != None
 		slot.ForceRefTo(a)
 	EndIf
-	a.Enable()
+	ShowBanner(OBJ_LB0 + aiKind)
+	Debug.Trace("ZFW: wave " + Wave + ": Lightborn " + aiKind + " (" + a.GetDisplayName() + ") manifests " + (spot.GetDistance(PlayerRef) as Int) + " units from the player")
+	ManifestBegin(aiKind, spot)
+	Utility.Wait(1.5)
+	If ManifestAborted(a)
+		Return
+	EndIf
+	spot.PlaceAtMe(ManifestBurst)
+	Utility.Wait(1.5)
+	If ManifestAborted(a)
+		Return
+	EndIf
+	a.MoveTo(spot, 0.0, 0.0, MANIFEST_HEIGHT, False)
+	a.SetRestrained(True)
+	a.Enable(True)
+	Utility.Wait(0.5)
 	a.SetScale(1.06)
 	a.IgnoreFriendlyHits()
 	a.RestoreActorValue("Health", 100000.0)
+	a.SetAlpha(0.5, True)
+	ManifestShader.Play(a, MANIFEST_DESCENT + 2.5)
+	Debug.SendAnimationEvent(a, "IdleNocturnalEnter")
+	Debug.SendAnimationEvent(a, "IdleNocturnal_Rise")
+	Float face = a.GetAngleZ() + a.GetHeadingAngle(PlayerRef)
+	Float fromZ = a.GetPositionZ()
+	a.TranslateTo(spot.GetPositionX(), spot.GetPositionY(), spot.GetPositionZ(), 0.0, 0.0, face, MANIFEST_HEIGHT / MANIFEST_DESCENT, 60.0)
+	Utility.Wait(MANIFEST_DESCENT)
+	Debug.Trace("ZFW: the shape descended from z " + fromZ + " to " + a.GetPositionZ() + " (ground " + spot.GetPositionZ() + ")")
+	a.StopTranslation()
+	If ManifestAborted(a)
+		Return
+	EndIf
+	a.MoveTo(spot)
+	a.SetAngle(0.0, 0.0, face)
+	Debug.SendAnimationEvent(a, "IdleNocturnal_Exit")
+	Utility.Wait(1.5)
+	a.SetAlpha(1.0, True)
+	a.SetRestrained(False)
 	a.PlaceAtMe(ManifestBurst)
-	ManifestShader.Play(a, 4.0)
+	Explosion puff = Game.GetFormFromFile(ID_MANIFEST_PUFF, "Skyrim.esm") as Explosion
+	If puff != None
+		a.PlaceAtMe(puff)
+	EndIf
 	ManifestSound.Play(a)
+	ManifestEnd()
+	If ManifestAborted(a)
+		Return
+	EndIf
 	a.StartCombat(PlayerRef)
 	Spawned[0] = a
 	SpawnedElite[0] = False
@@ -1931,10 +2001,166 @@ Function SpawnLightborn(Int aiKind)
 	StallTraces = 0
 	GatherAsked = False
 	WaveSize.SetValue(1)
-	ShowBanner(OBJ_LB0 + aiKind)
-	Debug.Trace("ZFW: wave " + Wave + ": Lightborn " + aiKind + " (" + a.GetDisplayName() + ") manifests")
-	Utility.Wait(1.5)
+	Debug.Trace("ZFW: wave " + Wave + ": " + a.GetDisplayName() + " has landed and fights")
+	Utility.Wait(1.0)
 	SayLine(a, 1, TopicArrive)
+EndFunction
+
+Bool Function ManifestAborted(Actor akShape)
+	{The run ended (bleedout, the stone) while the shape was still manifesting: everything placed for it goes, the shape
+	 too, and SpawnLightborn stops. False while the run goes on.}
+	If Running
+		Return False
+	EndIf
+	Debug.Trace("ZFW: the run ended during a Lightborn's emergence; the shape is unmade")
+	ManifestEnd()
+	ClearManifestFX()
+	If akShape != None
+		akShape.Disable()
+		akShape.Delete()
+	EndIf
+	Return True
+EndFunction
+
+ObjectReference Function ManifestSpot()
+	{The clear lattice vertex a Lightborn emerges on: a cache or spawn marker between MANIFEST_MIN and MANIFEST_MAX from
+	 the player, the one most in front of them (so the light is seen); none there, the nearest beyond MANIFEST_MIN.}
+	Float fx = Math.Sin(PlayerRef.GetAngleZ())
+	Float fy = Math.Cos(PlayerRef.GetAngleZ())
+	Float px = PlayerRef.GetPositionX()
+	Float py = PlayerRef.GetPositionY()
+	ObjectReference best = None
+	Float bestDot = -2.0
+	ObjectReference nearest = None
+	Float nearestD = 1000000.0
+	Int n = CacheMarkers.Length + SpawnMarkers.Length
+	Int i = 0
+	While i < n
+		ObjectReference m
+		If i < CacheMarkers.Length
+			m = CacheMarkers[i]
+		Else
+			m = SpawnMarkers[i - CacheMarkers.Length]
+		EndIf
+		Float d = m.GetDistance(PlayerRef)
+		If d >= MANIFEST_MIN
+			If d < nearestD
+				nearest = m
+				nearestD = d
+			EndIf
+			If d <= MANIFEST_MAX
+				Float dot = (fx * (m.GetPositionX() - px) + fy * (m.GetPositionY() - py)) / d
+				If dot > bestDot
+					best = m
+					bestDot = dot
+				EndIf
+			EndIf
+		EndIf
+		i += 1
+	EndWhile
+	If best == None
+		best = nearest
+	EndIf
+	If best == None
+		best = SpawnMarkers[0]
+	EndIf
+	Return best
+EndFunction
+
+Function ManifestBegin(Int aiKind, ObjectReference akSpot)
+	{The fog closes on the spot: the manifest weather (accelerated), Nocturnal's floor rumble, four mist swirls round it,
+	 the god's own light over it and the beam standing on it. Forms by FormID (see MANIFEST_MIN).}
+	Weather w = Game.GetFormFromFile(ID_MANIFEST_WEATHER, PLUGIN_FILE) as Weather
+	If w != None
+		w.SetActive(True, True)
+	EndIf
+	Sound rumble = Game.GetFormFromFile(ID_MANIFEST_RUMBLE, "Skyrim.esm") as Sound
+	If rumble != None
+		rumble.Play(akSpot)
+	EndIf
+	Float x = akSpot.GetPositionX()
+	Float y = akSpot.GetPositionY()
+	Float z = akSpot.GetPositionZ()
+	ClearManifestFX()
+	Form mist = Game.GetFormFromFile(ID_MANIFEST_MIST, "Skyrim.esm")
+	If !ManifestFX
+		ManifestFX = new ObjectReference[4]
+	EndIf
+	Int i = 0
+	While i < ManifestFX.Length && mist != None
+		ObjectReference m = akSpot.PlaceAtMe(mist, 1, False, True)
+		If m != None
+			Float ang = 90.0 * i + Utility.RandomFloat(-30.0, 30.0)
+			m.SetPosition(x + MANIFEST_MIST_RING * Math.Sin(ang), y + MANIFEST_MIST_RING * Math.Cos(ang), z + 4.0)
+			m.SetAngle(0.0, 0.0, Utility.RandomFloat(0.0, 360.0))
+			m.SetScale(1.6)
+			m.Enable(True)
+			ManifestFX[i] = m
+		EndIf
+		i += 1
+	EndWhile
+	FormList lights = Game.GetFormFromFile(ID_MANIFEST_LIGHTS, PLUGIN_FILE) as FormList
+	If lights != None
+		Light l = lights.GetAt(aiKind) as Light
+		If l != None
+			ManifestLightRef = akSpot.PlaceAtMe(l, 1, False, True)
+			If ManifestLightRef != None
+				ManifestLightRef.SetPosition(x, y, z + 140.0)
+				ManifestLightRef.Enable()
+			EndIf
+		EndIf
+	EndIf
+	Activator beam = Game.GetFormFromFile(ID_MANIFEST_BEAM, PLUGIN_FILE) as Activator
+	If beam != None
+		ManifestBeamRef = akSpot.PlaceAtMe(beam, 1, False, True)
+		If ManifestBeamRef != None
+			ManifestBeamRef.SetAngle(0.0, 0.0, 0.0)
+			ManifestBeamRef.SetPosition(x, y, z + MANIFEST_BEAM_LENGTH)
+			ManifestBeamRef.Enable(True)
+		EndIf
+	EndIf
+	Debug.Trace("ZFW: the fog closes on (" + (x as Int) + ", " + (y as Int) + "); weather " + (w != None) + ", beam " + (ManifestBeamRef != None) + ", light " + (ManifestLightRef != None) + ", mist " + (mist != None))
+EndFunction
+
+Function ManifestEnd()
+	{The shape has landed (or the run ended): the beam and light go, the wave's own weather comes back. The mist stays.}
+	If ManifestBeamRef != None
+		ManifestBeamRef.Disable(True)
+		ManifestBeamRef.Delete()
+		ManifestBeamRef = None
+	EndIf
+	If ManifestLightRef != None
+		ManifestLightRef.Disable(True)
+		ManifestLightRef.Delete()
+		ManifestLightRef = None
+	EndIf
+	RestoreDarkness()
+EndFunction
+
+Function ClearManifestFX()
+	If !ManifestFX
+		Return
+	EndIf
+	Int i = 0
+	While i < ManifestFX.Length
+		If ManifestFX[i] != None
+			ManifestFX[i].Disable(True)
+			ManifestFX[i].Delete()
+			ManifestFX[i] = None
+		EndIf
+		i += 1
+	EndWhile
+EndFunction
+
+Function RestoreDarkness()
+	{The wave's darkness tier back in force after the manifest weather, at the weather's own pace.}
+	If DarkTier < 0 || Darkness == None
+		Return
+	EndIf
+	Weather w = Darkness.GetAt(DarkTier) as Weather
+	If w != None
+		w.SetActive(True, False)
+	EndIf
 EndFunction
 
 Function SayLine(Actor akActor, Int aiGate, Topic akTopic)
@@ -1977,6 +2203,8 @@ Function RemoveBlessings()
 EndFunction
 
 Function LightbornCleanup()
+	ClearManifestFX()
+	ManifestEnd()
 	If LightbornRef != None
 		(LightbornRef as ZFW_LightbornScript).Finish()
 	EndIf
