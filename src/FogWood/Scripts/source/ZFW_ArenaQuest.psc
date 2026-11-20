@@ -172,11 +172,13 @@ Int Property DAKEYRAS_FACE_VERSION = 2 AutoReadOnly
 Int Property GOATEE_ID = 0x974 AutoReadOnly
 {BoP_new_mustache_01b of Beards of Power.esp (ESL-flagged): the preset's goatee, which RaceMenu's preset load left off
  him twice (2026-11-19/20); set with the engine's own Actor.ChangeHeadPart after the preset. Facial hair = type 4.}
-Int Property GEAR_VERSION = 2 AutoReadOnly
+Int Property GEAR_VERSION = 3 AutoReadOnly
 {1 = a Flintlock Pistol (AdventurerFlintlockPack 0x838) with 30 Flintlock Bullets (Flintlock Overhaul 0x800) and a
  Steel Dagger (019E7F), given once and worn (curator, 2026-11-20: "a real pistol and dagger"); 2 = the dagger in the
  right hand and the pistol in the left by slot (the pistol hung on his back: whichever hand it took, the holster
- rule did not move it), both hands logged.}
+ rule did not move it), both hands logged (the log: dagger right, pistol left, still on his back; IsEquipped reports False for a left-hand
+ weapon while GetEquippedWeapon(True) names it); 3 = pistol right, dagger left: the right-hand rule is the one the
+ enemies' pistols holster by.}
 Int Property PERKS_VERSION = 1 AutoReadOnly
 {1 = the Trickster tree's bow perks and the whole Blade Dancer tree, 26 records (EGO's versions win), with level 90
  in the record (curator, 2026-11-20: "level 90 with marksman and one handed perks").}
@@ -450,9 +452,9 @@ Function EnsureGear(Actor akDakeyras)
 	 the plugin masters nothing new.}
 	Weapon pistol = Game.GetFormFromFile(0x838, "AdventurerFlintlockPack.esp") as Weapon
 	If GearApplied == GEAR_VERSION
-		If pistol != None && !akDakeyras.IsEquipped(pistol) && akDakeyras.GetItemCount(pistol) > 0 && !akDakeyras.IsInCombat()
-			akDakeyras.EquipItemEx(pistol, 2, True, False)   ; the AI put it away: back into his left hand (a carried staff shows on the back)
-			Debug.Trace("ZFW: Dakeyras' pistol was not equipped: equipped again (left hand)")
+		If pistol != None && akDakeyras.GetEquippedWeapon(False) != pistol && akDakeyras.GetItemCount(pistol) > 0 && !akDakeyras.IsInCombat()
+			akDakeyras.EquipItemEx(pistol, 1, True, False)   ; the AI put it away: back into his right hand (a carried staff shows on the back)
+			Debug.Trace("ZFW: Dakeyras' pistol was not in his right hand: equipped again")
 		EndIf
 		Return
 	EndIf
@@ -462,13 +464,13 @@ Function EnsureGear(Actor akDakeyras)
 		If akDakeyras.GetItemCount(dagger) < 1
 			akDakeyras.AddItem(dagger, 1, True)
 		EndIf
-		akDakeyras.EquipItemEx(dagger, 1, True, False)     ; right hand, prevent removal
+		akDakeyras.EquipItemEx(dagger, 2, True, False)     ; left hand, prevent removal
 	EndIf
 	If pistol != None
 		If akDakeyras.GetItemCount(pistol) < 1
 			akDakeyras.AddItem(pistol, 1, True)
 		EndIf
-		akDakeyras.EquipItemEx(pistol, 2, True, False)     ; left hand: its sheathed node is WeaponStaffLeft, the holster rule's left side
+		akDakeyras.EquipItemEx(pistol, 1, True, False)     ; right hand: sheathed on WeaponStaff, the side the enemies' pistols holster by
 	EndIf
 	If bullets != None && akDakeyras.GetItemCount(bullets) < 30
 		akDakeyras.AddItem(bullets, 30 - akDakeyras.GetItemCount(bullets), True)
