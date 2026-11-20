@@ -172,13 +172,14 @@ Int Property DAKEYRAS_FACE_VERSION = 2 AutoReadOnly
 Int Property GOATEE_ID = 0x974 AutoReadOnly
 {BoP_new_mustache_01b of Beards of Power.esp (ESL-flagged): the preset's goatee, which RaceMenu's preset load left off
  him twice (2026-11-19/20); set with the engine's own Actor.ChangeHeadPart after the preset. Facial hair = type 4.}
-Int Property GEAR_VERSION = 3 AutoReadOnly
+Int Property GEAR_VERSION = 4 AutoReadOnly
 {1 = a Flintlock Pistol (AdventurerFlintlockPack 0x838) with 30 Flintlock Bullets (Flintlock Overhaul 0x800) and a
  Steel Dagger (019E7F), given once and worn (curator, 2026-11-20: "a real pistol and dagger"); 2 = the dagger in the
  right hand and the pistol in the left by slot (the pistol hung on his back: whichever hand it took, the holster
  rule did not move it), both hands logged (the log: dagger right, pistol left, still on his back; IsEquipped reports False for a left-hand
  weapon while GetEquippedWeapon(True) names it); 3 = pistol right, dagger left: the right-hand rule is the one the
- enemies' pistols holster by.}
+ enemies' pistols holster by (still on the back: see EnsureGear); 4 = no pistol worn, an IED custom display of it
+ on the holster node, the dagger right.}
 Int Property PERKS_VERSION = 1 AutoReadOnly
 {1 = the Trickster tree's bow perks and the whole Blade Dancer tree, 26 records (EGO's versions win), with level 90
  in the record (curator, 2026-11-20: "level 90 with marksman and one handed perks").}
@@ -448,41 +449,45 @@ Function EnsureGoatee(Actor akDakeyras)
 EndFunction
 
 Function EnsureGear(Actor akDakeyras)
-	{A Flintlock Pistol, its bullets and a Steel Dagger, once per GEAR_VERSION, worn (prevent-removal), by FormID so
-	 the plugin masters nothing new.}
+	{His gear, once per GEAR_VERSION, by FormID so the plugin masters nothing new. Version 4: the dagger in his right hand
+	 (prevent-removal), 30 bullets in his pockets, and the pistol as an IED custom display hung on the hip holster node
+	 MOV ZenPistolRight - not an equipped weapon: a sheathed staff-type weapon sits on WeaponStaff, and on him neither
+	 IED's placement nor RaceMenu's node destination ever moved that node (probes 2026-11-20 01:43-02:03: the holster
+	 node is on his skeleton at the hip with none of IED's offset, so IED's gear positioning skips him; cause unknown).}
 	Weapon pistol = Game.GetFormFromFile(0x838, "AdventurerFlintlockPack.esp") as Weapon
-	If GearApplied == GEAR_VERSION
-		If pistol != None && akDakeyras.GetEquippedWeapon(False) != pistol && akDakeyras.GetItemCount(pistol) > 0 && !akDakeyras.IsInCombat()
-			akDakeyras.EquipItemEx(pistol, 1, True, False)   ; the AI put it away: back into his right hand (a carried staff shows on the back)
-			Debug.Trace("ZFW: Dakeyras' pistol was not in his right hand: equipped again")
-			IED.Evaluate(akDakeyras)
-		EndIf
-		ProbeHolster(akDakeyras)
-		HolsterPistol(akDakeyras)
-		Return
-	EndIf
 	MiscObject bullets = Game.GetFormFromFile(0x800, "Zenderal - Flintlock Overhaul.esp") as MiscObject
 	Weapon dagger = Game.GetFormFromFile(0x019E7F, "Skyrim.esm") as Weapon
+	If GearApplied == GEAR_VERSION
+		If dagger != None && akDakeyras.GetEquippedWeapon(False) != dagger && akDakeyras.GetItemCount(dagger) > 0 && !akDakeyras.IsInCombat()
+			akDakeyras.EquipItemEx(dagger, 1, True, False)
+		EndIf
+		ProbeHolster(akDakeyras)
+		Return
+	EndIf
+	If pistol != None
+		akDakeyras.UnequipItem(pistol, False, True)
+		akDakeyras.RemoveItem(pistol, 99, True)   ; versions 1-3 carried and wore it: off the back
+		NiOverride.RemoveNodeDestination(akDakeyras, False, False, "WeaponStaff")
+		NiOverride.RemoveNodeDestination(akDakeyras, False, False, "WeaponStaffLeft")
+		IED.RemoveActorBlock(akDakeyras, "ZFW")
+	EndIf
 	If dagger != None
 		If akDakeyras.GetItemCount(dagger) < 1
 			akDakeyras.AddItem(dagger, 1, True)
 		EndIf
-		akDakeyras.EquipItemEx(dagger, 2, True, False)     ; left hand, prevent removal
-	EndIf
-	If pistol != None
-		If akDakeyras.GetItemCount(pistol) < 1
-			akDakeyras.AddItem(pistol, 1, True)
-		EndIf
-		akDakeyras.EquipItemEx(pistol, 1, True, False)     ; right hand: sheathed on WeaponStaff, the side the enemies' pistols holster by
+		akDakeyras.EquipItemEx(dagger, 1, True, False)     ; right hand, prevent removal
 	EndIf
 	If bullets != None && akDakeyras.GetItemCount(bullets) < 30
 		akDakeyras.AddItem(bullets, 30 - akDakeyras.GetItemCount(bullets), True)
 	EndIf
+	Bool shown = False
+	If pistol != None
+		IED.DeleteAllActor(akDakeyras, "ZFW")
+		shown = IED.CreateItemActor(akDakeyras, "ZFW", "DakeyrasPistol", False, pistol, False, "MOV ZenPistolRight")
+		IED.Evaluate(akDakeyras)
+	EndIf
 	GearApplied = GEAR_VERSION
-	Utility.Wait(1.0)
-	IED.Evaluate(akDakeyras)                   ; Immersive Equipment Displays re-runs his node placements (the holster rule)
-	HolsterPistol(akDakeyras)
-	Debug.Trace("ZFW: Dakeyras' gear (version " + GEAR_VERSION + "): pistol " + pistol + ", bullets " + bullets + ", dagger " + dagger + "; right hand " + akDakeyras.GetEquippedWeapon(False) + ", left hand " + akDakeyras.GetEquippedWeapon(True) + ", pistol equipped " + akDakeyras.IsEquipped(pistol) + ", dagger equipped " + akDakeyras.IsEquipped(dagger))
+	Debug.Trace("ZFW: Dakeyras' gear (version " + GEAR_VERSION + "): dagger " + dagger + " in the right hand " + (akDakeyras.GetEquippedWeapon(False) == dagger) + ", bullets " + akDakeyras.GetItemCount(bullets) + ", pistol display on MOV ZenPistolRight created " + shown)
 EndFunction
 
 Bool HolsterProbed = False
@@ -516,34 +521,12 @@ Function ProbeHolster(Actor akDakeyras)
 EndFunction
 
 Function HolsterPistol(Actor akDakeyras)
-	{IED does not apply its holster placement to him (probe 2026-11-20 01:43: MOV ZenPistolRight at his hip, WeaponStaff
-	 still 30 above the pelvis, pistol equipped in the right hand), so the staff gear nodes are re-parented onto the
-	 holster nodes through RaceMenu's node destinations - the mechanism XPMSE positions NPC weapons with. Idempotent;
-	 logs the staff node's position after.}
-	If !NetImmerse.HasNode(akDakeyras, "MOV ZenPistolRight", False)
-		Return
-	EndIf
-	Float staffZ = NetImmerse.GetNodeWorldPositionZ(akDakeyras, "WeaponStaff", False) - akDakeyras.GetPositionZ()
-	Float holsterZ = NetImmerse.GetNodeWorldPositionZ(akDakeyras, "MOV ZenPistolRight", False) - akDakeyras.GetPositionZ()
-	If staffZ - holsterZ < 15.0
-		Return                                  ; already at the holster
-	EndIf
-	If HolsterRebuilt
-		Return                                  ; one rebuild per load; the probe says what it did
-	EndIf
-	HolsterRebuilt = True
-	String before = NiOverride.GetNodeDestination(akDakeyras, False, False, "WeaponStaff")
-	IED.RemoveActorBlock(akDakeyras, "ZFW")    ; the 01:53 experiment blocked IED on him: it was not the one holding the node
-	NiOverride.SetNodeDestination(akDakeyras, False, False, "WeaponStaff", "MOV ZenPistolRight")
-	NiOverride.SetNodeDestination(akDakeyras, False, False, "WeaponStaffLeft", "MOV ZenPistolLeft")
-	Bool changed = True
-	If changed
-		NiOverride.UpdateNodeTransform(akDakeyras, False, False, "WeaponStaff")
-		NiOverride.UpdateNodeTransform(akDakeyras, False, False, "WeaponStaffLeft")
-		akDakeyras.QueueNiNodeUpdate()          ; RaceMenu applies node destinations when the 3D is built (the stored one never moved a running actor's node)
-		Utility.Wait(3.0)
-		Debug.Trace("ZFW: WeaponStaff destination was '" + before + "', now '" + NiOverride.GetNodeDestination(akDakeyras, False, False, "WeaponStaff") + "'; 3D rebuilt")
-		Debug.Trace("ZFW: Dakeyras' staff nodes sent to the holsters; WeaponStaff now at (" + (NetImmerse.GetNodeWorldPositionX(akDakeyras, "WeaponStaff", False) - akDakeyras.GetPositionX()) as Int + ", " + (NetImmerse.GetNodeWorldPositionY(akDakeyras, "WeaponStaff", False) - akDakeyras.GetPositionY()) as Int + ", " + (NetImmerse.GetNodeWorldPositionZ(akDakeyras, "WeaponStaff", False) - akDakeyras.GetPositionZ()) as Int + "), holster at z " + (NetImmerse.GetNodeWorldPositionZ(akDakeyras, "MOV ZenPistolRight", False) - akDakeyras.GetPositionZ()) as Int)
+	{Retired 2026-11-20 (versions 2-3: NiOverride node destinations, IED blocked, a 3D rebuild - the node never moved);
+	 the pistol is an IED custom display now (EnsureGear). Kept so an older save's destinations are cleared once.}
+	If NiOverride.GetNodeDestination(akDakeyras, False, False, "WeaponStaff") != ""
+		NiOverride.RemoveNodeDestination(akDakeyras, False, False, "WeaponStaff")
+		NiOverride.RemoveNodeDestination(akDakeyras, False, False, "WeaponStaffLeft")
+		NiOverride.UpdateAllReferenceTransforms(akDakeyras)
 	EndIf
 EndFunction
 
