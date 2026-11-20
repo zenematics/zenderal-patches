@@ -172,9 +172,11 @@ Int Property DAKEYRAS_FACE_VERSION = 2 AutoReadOnly
 Int Property GOATEE_ID = 0x974 AutoReadOnly
 {BoP_new_mustache_01b of Beards of Power.esp (ESL-flagged): the preset's goatee, which RaceMenu's preset load left off
  him twice (2026-11-19/20); set with the engine's own Actor.ChangeHeadPart after the preset. Facial hair = type 4.}
-Int Property GEAR_VERSION = 1 AutoReadOnly
+Int Property GEAR_VERSION = 2 AutoReadOnly
 {1 = a Flintlock Pistol (AdventurerFlintlockPack 0x838) with 30 Flintlock Bullets (Flintlock Overhaul 0x800) and a
- Steel Dagger (019E7F), given once and worn (curator, 2026-11-20: "a real pistol and dagger").}
+ Steel Dagger (019E7F), given once and worn (curator, 2026-11-20: "a real pistol and dagger"); 2 = the dagger in the
+ right hand and the pistol in the left by slot (the pistol hung on his back: whichever hand it took, the holster
+ rule did not move it), both hands logged.}
 Int Property PERKS_VERSION = 1 AutoReadOnly
 {1 = the Trickster tree's bow perks and the whole Blade Dancer tree, 26 records (EGO's versions win), with level 90
  in the record (curator, 2026-11-20: "level 90 with marksman and one handed perks").}
@@ -453,18 +455,23 @@ Function EnsureGear(Actor akDakeyras)
 	MiscObject bullets = Game.GetFormFromFile(0x800, "Zenderal - Flintlock Overhaul.esp") as MiscObject
 	Weapon dagger = Game.GetFormFromFile(0x019E7F, "Skyrim.esm") as Weapon
 	If dagger != None
-		akDakeyras.AddItem(dagger, 1, True)
-		akDakeyras.EquipItem(dagger, True, True)
+		If akDakeyras.GetItemCount(dagger) < 1
+			akDakeyras.AddItem(dagger, 1, True)
+		EndIf
+		akDakeyras.EquipItemEx(dagger, 1, True, False)     ; right hand, prevent removal
 	EndIf
 	If pistol != None
-		akDakeyras.AddItem(pistol, 1, True)
-		akDakeyras.EquipItem(pistol, True, True)
+		If akDakeyras.GetItemCount(pistol) < 1
+			akDakeyras.AddItem(pistol, 1, True)
+		EndIf
+		akDakeyras.EquipItemEx(pistol, 2, True, False)     ; left hand: its sheathed node is WeaponStaffLeft, the holster rule's left side
 	EndIf
-	If bullets != None
-		akDakeyras.AddItem(bullets, 30, True)
+	If bullets != None && akDakeyras.GetItemCount(bullets) < 30
+		akDakeyras.AddItem(bullets, 30 - akDakeyras.GetItemCount(bullets), True)
 	EndIf
 	GearApplied = GEAR_VERSION
-	Debug.Trace("ZFW: Dakeyras' gear (version " + GEAR_VERSION + "): pistol " + pistol + ", bullets " + bullets + ", dagger " + dagger)
+	Utility.Wait(1.0)
+	Debug.Trace("ZFW: Dakeyras' gear (version " + GEAR_VERSION + "): pistol " + pistol + ", bullets " + bullets + ", dagger " + dagger + "; right hand " + akDakeyras.GetEquippedWeapon(False) + ", left hand " + akDakeyras.GetEquippedWeapon(True) + ", pistol equipped " + akDakeyras.IsEquipped(pistol) + ", dagger equipped " + akDakeyras.IsEquipped(dagger))
 EndFunction
 
 Function EnsurePerks(Actor akDakeyras)

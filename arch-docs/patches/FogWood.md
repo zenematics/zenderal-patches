@@ -570,7 +570,13 @@ moves the fence or the sign; a Goblins pack stands 1,450-1,740 units east of the
   Combat Stance, Carnage, Blade Master, Bone Breaker, Vortex Blades, Bypass Defenses, Critical Hit I/II, Sprint
   Thrust, Calm Hand, Double Vortices I/II, Savage Blow, Stunning Blow), 26 records with no player-only conditions
   (`arch-docs/perks/perks.json`; the list's EGO / Perk Overhaul versions win). *Immortal* he already was: Essential +
-  ghost. Unverified.
+  ghost. The log of the next visit: outfit 0x83B worn, preset TRUE, goatee set (his facial-hair slot was empty), gear
+  given, 26 of 26 perks. **The pistol hung on his back** (curator): the IED holster rule exists for NPCs too
+  (`DefaultConfigUser.json` default_npc: both staff nodes, hand-has-keyword -> `MOV ZenPistol*`, CME transforms), the
+  preset carries no staff-node positions, so either the pistol was not equipped (a carried staff shows in IED's slot
+  display on the back) or it sat in the hand the rule did not reach. `GEAR_VERSION` 2 equips the dagger right and
+  the pistol left by slot (`EquipItemEx`) and logs both hands and `IsEquipped`. Whether other pistol NPCs holster at
+  the hip is unknown. Unverified.
 - **Kept:** the exit stone in the wood (`0x961`, `ZFW_StoneScript`) and its run-time box; the `EnterMsg` path in
   `StoneActivated` is only reachable through a console-placed stone now.
 
