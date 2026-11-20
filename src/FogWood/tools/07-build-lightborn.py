@@ -77,6 +77,8 @@ ID_INFO0, INFO_STRIDE = 0x42A0, 8            # per Lightborn: arrive, wounded, a
 ID_MANIFEST_WTHR, ID_BEAM, ID_MLIGHT0, ID_MLIGHT_LIST = 0x42D8, 0x42D9, 0x42DA, 0x42E1   # the emergence: weather, beam, 7 lights (..0x42E0), list
 MANIFEST_TIER, MANIFEST_FOG = 7, (900, 850)  # the manifest weather: tier 7's colours, fog far day/night (the tiers end at 1100/1000)
 ID_TEMPER_PERK, ID_MECHANIC_KYWD = 0x42E2, 0x42E3   # the spell temper perk; the keyword that exempts our mechanic spells from it
+ID_GLOW_MGEF0, ID_GLOW_SPEL0 = 0x42E4, 0x42EB     # the constant glow (2026-11-20): 7 Light-archetype MGEFs (..0x42EA) on the manifest lights, 7 abilities (..0x42F1)
+GLOW_RADIUS, GLOW_FADE = 1000, 2.0                # the manifest lights double as each god's aura: radius / brightness (were 700 / 1)
 SPELL_TEMPER = 0.25                          # every Lightborn spell at the player lands at this share of its magnitude (curator: at least -75%)
 BEAM_MODEL = r'Zenderal\ArgentVerdict\VerdictSmiteBeam.nif'   # Argent Verdict tools/03's sky_beam, in Patch Collection
 MANIFEST_COLORS = dict(Tyr='#00FFB040', Esara='#0080B0FF', Morala='#0060E080', Irlanda='#00FFFFFF',
@@ -337,7 +339,7 @@ def weathers():
     return [fk(ID_WTHR)] + out
 
 
-def light(local, edid, radius, color, flags, model=None, bounds=None, name=None):
+def light(local, edid, radius, color, flags, model=None, bounds=None, name=None, fade=1.0):
     lines = ['FormKey: ' + fk(local), 'EditorID: ' + edid]
     if bounds:
         lines += ['ObjectBounds:', '  First: %s' % bounds[0], '  Second: %s' % bounds[1]]
@@ -347,7 +349,7 @@ def light(local, edid, radius, color, flags, model=None, bounds=None, name=None)
         lines += ['Name:', '  TargetLanguage: English', '  Value: ' + quoted(name)]
     lines += ['Time: -1', 'Radius: %d' % radius, "Color: '%s'" % color, 'Flags:'] + ['- ' + f for f in flags] + [
         'FalloffExponent: 1', 'FOV: 90', 'NearClip: 1.1689', 'FlickerPeriod: 1', 'FlickerIntensityAmplitude: 0.25',
-        'FlickerMovementAmplitude: 1', 'FadeValue: 1']
+        'FlickerMovementAmplitude: 1', 'FadeValue: ' + repr(float(fade))]
     return lines
 
 
@@ -361,6 +363,10 @@ def effect_shader():
         assert k == 1, key
     s, k = re.subn(r'^- MembraneGrayscaleColor\n- MembraneGrayscaleAlpha\n', '', s, flags=re.M)   # the colour keys, not the blue palette
     assert k == 1
+    for key, val in (('FillFullAlphaRatio', '0.5'), ('FillPersistentAlphaRatio', '0.5'), ('EdgeEffectAlphaPulseAmplitude', '0.4'),
+                     ('ParticleFullBirthRatio', '90'), ('ParticlePeristentCount', '90')):   # 2026-11-20: visible in the fog (were 0.1 / 0.1 / 0.25 / 40 / 40)
+        s, k = re.subn(r'^%s: [-0-9.]+$' % key, '%s: %s' % (key, val), s, flags=re.M)
+        assert k == 1, key
     return s.rstrip('\n').split('\n')
 
 
@@ -481,7 +487,7 @@ def npc(local, edid, lb, kind, double=False):
               '  HealthOffset: %d' % health, '  TemplateFlags:', '  - Traits',
               'Template: ' + lb['face'], 'Race: 013744' + SK, 'AttackRace: 013744' + SK]
     if not double:
-        lines += ['ActorEffect:', '- ' + fk(ID_AB_LIGHTBORN)]
+        lines += ['ActorEffect:', '- ' + fk(ID_AB_LIGHTBORN), '- ' + fk(ID_GLOW_SPEL0 + kind)]   # + the god's own constant light
     else:
         lines += ['ActorEffect:', '- 0D2056' + SK]                     # GhostAbilityNew: the doubles are see-through
     lines += ['Perks:', '- Perk: ' + fk(ID_TEMPER_PERK), '  Rank: 1']   # the spell temper: x SPELL_TEMPER on every spell at the player
@@ -608,9 +614,19 @@ def main():
     for kind, lb in enumerate(LIGHTBORN):
         local = ID_MLIGHT0 + kind
         write(os.path.join(OUT, 'Lights', 'ZFW_LB_ManifestLight%s - %06X_%s.yaml' % (lb['key'], local, PLUGIN)),
-              light(local, 'ZFW_LB_ManifestLight' + lb['key'], 700, MANIFEST_COLORS[lb['key']], ['Flicker']))
+              light(local, 'ZFW_LB_ManifestLight' + lb['key'], GLOW_RADIUS, MANIFEST_COLORS[lb['key']], ['Flicker'], fade=GLOW_FADE))
         mlights.append(fk(local))
     assert ID_MLIGHT0 + len(LIGHTBORN) <= ID_MLIGHT_LIST
+    # the constant glow (curator 2026-11-20: 'you can't find them in the fog'): each god carries its own manifest light
+    # through a Light-archetype ability, the way Enderal's LightFFSelfConstant works; the shared ability keeps the gold membrane
+    for kind, lb in enumerate(LIGHTBORN):
+        write(os.path.join(OUT, 'MagicEffects', 'ZFW_LB_Glow%s - %06X_%s.yaml' % (lb['key'], ID_GLOW_MGEF0 + kind, PLUGIN)),
+              mgef(ID_GLOW_MGEF0 + kind, 'ZFW_LB_Glow' + lb['key'], lb['name'] + "'s Light", None, desc='The fog lights a dead god from within.',
+                   archetype=['Archetype:', '  MutagenObjectType: MagicEffectLightArchetype', '  Association: ' + fk(ID_MLIGHT0 + kind)]))
+        write(os.path.join(OUT, 'Spells', 'ZFW_LB_AbGlow%s - %06X_%s.yaml' % (lb['key'], ID_GLOW_SPEL0 + kind, PLUGIN)),
+              spell(ID_GLOW_SPEL0 + kind, 'ZFW_LB_AbGlow' + lb['key'], lb['name'] + "'s Light", 'The fog lights a dead god from within.',
+                    [(fk(ID_GLOW_MGEF0 + kind), 1, 0)]))
+    assert ID_GLOW_MGEF0 + len(LIGHTBORN) <= ID_GLOW_SPEL0 and ID_GLOW_SPEL0 + len(LIGHTBORN) <= 0x42F2
     write(os.path.join(OUT, 'FormLists', 'ZFW_LB_ManifestLights - %06X_%s.yaml' % (ID_MLIGHT_LIST, PLUGIN)),
           formlist(ID_MLIGHT_LIST, 'ZFW_LB_ManifestLights', mlights))
     write(os.path.join(OUT, 'Activators', 'ZFW_LB_Beam - %06X_%s.yaml' % (ID_BEAM, PLUGIN)),

@@ -184,6 +184,8 @@ Float Property STALL_SECONDS = 60.0 AutoReadOnly
  killed outright (an essential base never dies on its own). Each is logged.}
 Float Property TICK_TIMEOUT = 30.0 AutoReadOnly
 {A tick that has not finished in this long died of an error (its InTick flag never cleared): the next one runs.}
+Float Property MANIFEST_TIMEOUT = 120.0 AutoReadOnly
+{Manifesting holds the wave logic at most this long (a manifestation is ~9 s; wave 10's took 53 s of Papyrus lag).}
 Int Property LAST_FEW = 3 AutoReadOnly
 {Gather (tester report, 2026-11-07: a wave's last enemies could not be found, so the next wave never came): with
  this many or fewer alive and no kill for NO_KILL_SECONDS, every live spawn farther than NO_KILL_RANGE from the
@@ -315,6 +317,9 @@ Float LastKillAt = 0.0
 Float LastGatherAt = 0.0
 Float CorpseWipeAt = 0.0
 Bool InTick = False
+Bool Manifesting = False                        ; a Lightborn is emerging (SpawnLightborn): no wave logic until it lands
+Float ManifestStarted = 0.0                     ; (2026-11-20: wave 10's emergence outlasted TICK_TIMEOUT under Papyrus lag,
+                                                ; the loop "took over", saw no active wave and spawned wave 11 on top of Esara)
 Bool GatherAsked = False                        ; the stone asked for a gather; the loop acts on it (GatherToStone)
 ObjectReference GatherStone = None              ; the stone the player activated for it
 ObjectReference[] ManifestFX                    ; the mist swirls round a Lightborn's emergence; they stay with the fight (LightbornCleanup)
@@ -883,6 +888,7 @@ Function StartRun()
 	ArenaFaction.SetAlly(ArenaFaction, True, True)    ; the record says so too; members of one faction are not allies by default
 	FriendlyFire(True)
 	EndNote = ""
+	Manifesting = False
 	RegisterForMenu("Console")                  ; curator, 2026-11-06: no console and no god mode during a run
 	EPRank = PlayerRef.GetFactionRank(EPFaction)
 	PlayerRef.RemoveFromFaction(EPFaction)
@@ -914,6 +920,7 @@ Function EndRun(Bool abDied)
 	Busy = True
 	Running = False
 	WaveActive = False
+	Manifesting = False
 	UnregisterForMenu("Console")
 	HideBanner()
 	Game.FadeOutGame(True, True, 0.0, 1.0)
@@ -1004,6 +1011,13 @@ Function Tick()
 	If PlayerRef.IsBleedingOut() || PlayerRef.GetActorValue("Health") <= 0.0
 		EndRun(True)                            ; fallback for the alias's OnEnterBleedout (Enderal has no health regen, so nobody gets up)
 		Return
+	EndIf
+	If Manifesting
+		If Utility.GetCurrentRealTime() - ManifestStarted < MANIFEST_TIMEOUT
+			Return                              ; the god is still emerging: no clear, no gather, no next wave (wave 10 -> 11 skip, 2026-11-20)
+		EndIf
+		Debug.Trace("ZFW: a manifestation did not finish in " + MANIFEST_TIMEOUT + " s; the loop takes over")
+		Manifesting = False
 	EndIf
 	If GatherAsked
 		GatherAsked = False
@@ -2046,6 +2060,8 @@ Function SpawnLightborn(Int aiKind)
 		slot.ForceRefTo(a)
 	EndIf
 	ShowBanner(OBJ_LB0 + aiKind)
+	Manifesting = True                          ; Tick() leaves the waves alone until the landing (or MANIFEST_TIMEOUT)
+	ManifestStarted = Utility.GetCurrentRealTime()
 	Debug.Trace("ZFW: wave " + Wave + ": Lightborn " + aiKind + " (" + a.GetDisplayName() + ") manifests " + (spot.GetDistance(PlayerRef) as Int) + " units from the player")
 	ManifestBegin(aiKind, spot)
 	Utility.Wait(1.5)
@@ -2069,7 +2085,8 @@ Function SpawnLightborn(Int aiKind)
 	Debug.SendAnimationEvent(a, "IdleNocturnalEnter")
 	Debug.SendAnimationEvent(a, "IdleNocturnal_Rise")
 	Float face = a.GetAngleZ() + a.GetHeadingAngle(PlayerRef)
-	Float fromZ = a.GetPositionZ()
+	a.MoveTo(spot, 0.0, 0.0, MANIFEST_HEIGHT, False)   ; lifted again: a restrained actor still falls, and the set-up above took
+	Float fromZ = a.GetPositionZ()                      ; seconds under load (wave 10's shape "descended from z 30.8", the ground)
 	a.TranslateTo(spot.GetPositionX(), spot.GetPositionY(), spot.GetPositionZ(), 0.0, 0.0, face, MANIFEST_HEIGHT / MANIFEST_DESCENT, 60.0)
 	Utility.Wait(MANIFEST_DESCENT)
 	Debug.Trace("ZFW: the shape descended from z " + fromZ + " to " + a.GetPositionZ() + " (ground " + spot.GetPositionZ() + ")")
@@ -2120,6 +2137,7 @@ Function SpawnLightborn(Int aiKind)
 	StallTraces = 0
 	GatherAsked = False
 	WaveSize.SetValue(1)
+	Manifesting = False
 	Debug.Trace("ZFW: wave " + Wave + ": " + a.GetDisplayName() + " has landed and fights")
 	Utility.Wait(1.0)
 	SayLine(a, 1, TopicArrive)
@@ -2135,6 +2153,7 @@ Bool Function ManifestAborted(Actor akShape)
 	ManifestEnd()
 	ClearManifestFX()
 	If akShape != None
+		Manifesting = False
 		akShape.Disable()
 		akShape.Delete()
 	EndIf

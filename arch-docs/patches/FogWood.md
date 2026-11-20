@@ -713,6 +713,7 @@ an open design question, not a bug of this build.
 | `0x42A0`-`0x42D7` | INFO `ZFW_LB_<name>_<slot>`: 8 a Lightborn (arrive, wounded, attack_1/2, power, taunt_1/2, death), `0x42A0 + 8 * kind + slot` |
 | `0x42D8`-`0x42E1` | The emergence (2026-11-20): WTHR `ZFW_LB_Manifest`, ACTI `ZFW_LB_Beam`, LIGH `ZFW_LB_ManifestLight<name>` x7 (`0x42DA`-`0x42E0`), FLST `ZFW_LB_ManifestLights`; fetched by FormID, no quest property |
 | `0x42E2`-`0x42E3` | The spell temper (2026-11-20): hidden PERK `ZFW_LB_SpellTemper` on all 8 NPC records (Mod Spell Magnitude x0.25 at the player / teammates / commanded actors, spells without the keyword), KYWD `ZFW_LB_Mechanic` on `ZFW_LB_Slow` |
+| `0x42E4`-`0x42F1` | The constant glow (2026-11-20): MGEF `ZFW_LB_Glow<name>` x7 (`0x42E4`-`0x42EA`, Light archetype on that god's `ZFW_LB_ManifestLight`), SPEL `ZFW_LB_AbGlow<name>` x7 (`0x42EB`-`0x42F1`, abilities on the 7 NPC records) |
 
 A regeneration with the same `SEED` and parameters gives the same IDs. **Changing the patch size, the tree
 rules or the seed renumbers the refs**: fine while nothing ships, never after.
@@ -865,7 +866,14 @@ the boss-wave caches as before. Their records:
 
 Levels 70-100, HealthOffset 3,000-5,500, Mana 900-1,800, every skill 100; ability `ZFW_LB_AbLightborn` = the
 aura (Light archetype on `ZFW_LB_AuraLight` + `ZFW_LB_AuraShader`, GhostFXShaderNew recoloured gold with its
-grayscale flags off so the colour keys count) + 40 magic / 30 elemental resistance. **Faces through `Template` +
+grayscale flags off so the colour keys count) + 40 magic / 30 elemental resistance. **The constant glow (curator,
+2026-11-20: "the lightborn need to constantly have a Glowing Aura, the darkness makes it so you can't find them in the
+fog"):** the 320-unit gold flicker and the near-transparent membrane were not enough under the darkness tiers. Each
+NPC record now also carries `ZFW_LB_AbGlow<name>`, an ability whose effect is the Light archetype on that god's own
+`ZFW_LB_ManifestLight<name>` (the emergence lights, now radius 1000 and FadeValue 2, were 700 / 1: Tyr war gold, Esara
+pale blue, Morala green, Irlanda white...), so the fog around each one glows in its colour from the landing on - the
+shape Enderal's own `LightFFSelfConstant` uses. The membrane shader gained body (fill alpha 0.1 -> 0.5, edge pulse
+0.25 -> 0.4, sparks 40 -> 90); it also serves as the manifest and rewind shader. Unverified in game. **Faces through `Template` +
 `TemplateFlags: Traits`** on Enderal NPCs whose facegen ships in the BSA (the list's Creation Kit exits at launch,
 so nothing new can be baked); Traits also fixes race, sex and VOICE TYPE, which is why the templates were picked by
 voice: each Lightborn's recordings go into that voice type's folder. **Gear by `Game.GetFormFromFile`**
@@ -930,6 +938,25 @@ Tyrant). The first build's Eon, Cuthbert, Qyra and Lethani were renamed the same
 Open: the Wabbajack side (an Include rule for `Dark Hierophant Magic - Enderal cleaned plugin (Zenderal)` like
 Iron Golem's; the armour and Dark Hierophant downloads are Nexus files). Unverified in game: every part.
 
+## Postmortem: wave 10 skipped to 11 over Esara (2026-11-20)
+
+The curator: "when I cleared wave 10 and the Lightborn spawned it skipped and went straight to wave 11". The log:
+`wave 10: Lightborn 1 (Esara) manifests` at 21:06:54, `the fog closes` 16 s later, `the shape descended from z 30.8 to
+32.0 (ground 32.0)` at 21:07:28, and at 21:07:47 **`wave 11: Esara has landed and fights`**. Two faults:
+
+- **The emergence outlasted the tick guard.** `SpawnLightborn` runs inside `Tick()`; `WaveActive` was set only at the
+  landing. The manifestation is ~9 s by design but took 53 s under that wave's Papyrus load, longer than
+  `TICK_TIMEOUT` (30 s), so `OnUpdate` decided the tick had died, ran `Tick()` again, found no active wave and
+  `NextWaveAt` long passed, and called `SpawnWave(11)`: a whole wave 11 horde on top of Esara, and `Wave` read 11 by the
+  time she landed. Fix: a `Manifesting` flag from the banner to the landing (cleared on abort, run start and run end,
+  and after `MANIFEST_TIMEOUT` 120 s as a safety); `Tick()` runs its leave/immortal/bleedout checks and then returns
+  while it is up, so nothing clears, gathers or spawns until the god fights.
+- **The shape fell before it could float down.** The lift (`MoveTo` + `MANIFEST_HEIGHT`) came before `Enable(True)`
+  (latent, it waits for the fade), the shader, the idles and four more calls; a restrained actor still falls, so under
+  load it reached the ground before `TranslateTo` began (Tyr's two emergences started from 71-75 up, Esara's from 0).
+  Fix: lifted again right before the descent.
+
+Unverified.
 ## Postmortem: the crash at Tyr's landing (2026-11-20)
 
 The curator's first wave 5 ("I crashed when Tyr spawned"). `crash-2026-11-20-19-06-28.log`: `EXCEPTION_ACCESS_VIOLATION`

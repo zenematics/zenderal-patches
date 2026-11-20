@@ -31,6 +31,7 @@ Race: 013744:Skyrim.esm
 AttackRace: 013744:Skyrim.esm
 ActorEffect:
 - 004208:Zenderal - Fog Wood.esp
+- 0042EF:Zenderal - Fog Wood.esp
 Perks:
 - Perk: 0042E2:Zenderal - Fog Wood.esp
   Rank: 1

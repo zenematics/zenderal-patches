@@ -1,0 +1,17 @@
+FormKey: 0042EB:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_AbGlowTyr
+Name:
+  TargetLanguage: English
+  Value: 'Tyr''s Light'
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'The fog lights a dead god from within.'
+BaseCost: 0
+Type: Ability
+ChargeTime: 0.5
+Effects:
+- BaseEffect: 0042E4:Zenderal - Fog Wood.esp
+  Data:
+    Magnitude: 1.0

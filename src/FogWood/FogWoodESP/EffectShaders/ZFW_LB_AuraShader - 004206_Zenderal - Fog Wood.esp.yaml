@@ -13,7 +13,7 @@ FillColorKey1: '#003A2A12'
 FillAlphaFadeInTime: 0.01
 FillFullAlphaTime: 1
 FillFadeOutTime: 1
-FillPersistentAlphaRatio: 0.1
+FillPersistentAlphaRatio: 0.5
 FillAlphaPulseFrequency: 1
 FillTextureAnimationSpeedU: 0.02
 FillTextureAnimationSpeedV: -0.1
@@ -23,9 +23,9 @@ EdgeEffectAlphaFadeInTime: 0.01
 EdgeEffectFullAlphaTime: 1
 EdgeEffectAlphaFadeOutTime: 1
 EdgeEffectPersistentAlphaRatio: 1
-EdgeEffectAlphaPulseAmplitude: 0.25
+EdgeEffectAlphaPulseAmplitude: 0.4
 EdgeEffectAlphaPulseFrequency: 0.1
-FillFullAlphaRatio: 0.1
+FillFullAlphaRatio: 0.5
 EdgeEffectFullAlphaRatio: 1
 MembraneDestBlendMode: One
 ParticleSourceBlendMode: SourceAlpha
@@ -33,8 +33,8 @@ ParticleDestBlendMode: One
 ParticleBirthRampUpTime: 0.1
 ParticleFullBirthTime: 1
 ParticleBirthRampDownTime: 1
-ParticleFullBirthRatio: 40
-ParticlePeristentCount: 40
+ParticleFullBirthRatio: 90
+ParticlePeristentCount: 90
 ParticleLifetime: 1.3
 ParticleLifetimePlusMinus: 0.5
 ParticleInitialSpeedAlongNormal: 10
