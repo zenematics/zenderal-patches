@@ -455,7 +455,9 @@ Function EnsureGear(Actor akDakeyras)
 		If pistol != None && akDakeyras.GetEquippedWeapon(False) != pistol && akDakeyras.GetItemCount(pistol) > 0 && !akDakeyras.IsInCombat()
 			akDakeyras.EquipItemEx(pistol, 1, True, False)   ; the AI put it away: back into his right hand (a carried staff shows on the back)
 			Debug.Trace("ZFW: Dakeyras' pistol was not in his right hand: equipped again")
+			IED.Evaluate(akDakeyras)
 		EndIf
+		ProbeHolster(akDakeyras)
 		Return
 	EndIf
 	MiscObject bullets = Game.GetFormFromFile(0x800, "Zenderal - Flintlock Overhaul.esp") as MiscObject
@@ -477,7 +479,37 @@ Function EnsureGear(Actor akDakeyras)
 	EndIf
 	GearApplied = GEAR_VERSION
 	Utility.Wait(1.0)
+	IED.Evaluate(akDakeyras)                   ; Immersive Equipment Displays re-runs his node placements (the holster rule)
 	Debug.Trace("ZFW: Dakeyras' gear (version " + GEAR_VERSION + "): pistol " + pistol + ", bullets " + bullets + ", dagger " + dagger + "; right hand " + akDakeyras.GetEquippedWeapon(False) + ", left hand " + akDakeyras.GetEquippedWeapon(True) + ", pistol equipped " + akDakeyras.IsEquipped(pistol) + ", dagger equipped " + akDakeyras.IsEquipped(dagger))
+EndFunction
+
+Bool HolsterProbed = False
+
+Function ProbeHolster(Actor akDakeyras)
+	{Once per load: do the IED holster nodes exist on his skeleton, and where does the sheathed-staff node sit against
+	 them and his pelvis? (The pistol hung on his back through three builds while enemies' pistols holster.)}
+	If HolsterProbed
+		Return
+	EndIf
+	HolsterProbed = True
+	String nodes = ""
+	String[] names = new String[6]
+	names[0] = "WeaponStaff"
+	names[1] = "WeaponStaffLeft"
+	names[2] = "MOV ZenPistolRight"
+	names[3] = "MOV ZenPistolLeft"
+	names[4] = "MOV BOLTXP32"
+	names[5] = "NPC Pelvis [Pelv]"
+	Int i = 0
+	While i < names.Length
+		If NetImmerse.HasNode(akDakeyras, names[i], False)
+			nodes += names[i] + " (" + (NetImmerse.GetNodeWorldPositionX(akDakeyras, names[i], False) - akDakeyras.GetPositionX()) as Int + ", " + (NetImmerse.GetNodeWorldPositionY(akDakeyras, names[i], False) - akDakeyras.GetPositionY()) as Int + ", " + (NetImmerse.GetNodeWorldPositionZ(akDakeyras, names[i], False) - akDakeyras.GetPositionZ()) as Int + "); "
+		Else
+			nodes += names[i] + " MISSING; "
+		EndIf
+		i += 1
+	EndWhile
+	Debug.Trace("ZFW: Dakeyras' holster nodes (offsets from his position): " + nodes + "right hand " + akDakeyras.GetEquippedWeapon(False) + ", left hand " + akDakeyras.GetEquippedWeapon(True) + ", weapons drawn " + akDakeyras.IsWeaponDrawn() + ", ghost " + akDakeyras.IsGhost())
 EndFunction
 
 Function EnsurePerks(Actor akDakeyras)
@@ -575,6 +607,7 @@ Function OnGameLoaded()
 		OnInit()                                ; also grows the arrays of a save made with a smaller version
 	EndIf
 	RogueTraced = False
+	HolsterProbed = False
 	EnsureGuide()
 	If Running
 		InTick = False
