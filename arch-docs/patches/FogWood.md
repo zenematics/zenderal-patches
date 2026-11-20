@@ -779,7 +779,7 @@ so nothing new can be baked); Traits also fixes race, sex and VOICE TYPE, which 
 voice: each Lightborn's recordings go into that voice type's folder. **Gear by `Game.GetFormFromFile`**
 (`LightbornGear`, generated between markers in the quest script): the armour mod's permissions allow patches that
 require it and carry none of its files, so the plugin is installed as its own MO2 mod (`Dread Sovereign Elven
-Armor`, the Vanilla-body main file the curator downloaded; the CBBE file would match the list's female body) and
+Armor`, the CBBE main file since 2026-11-20 - the list's female body; the Vanilla-body file came first) and
 nothing of it is copied or mastered; a missing plugin leaves the Lightborn in whatever Enderal gives them, and every
 spell has an Enderal NPC fallback (`Learn`). The five own weapons are EGO/Enderal records copied by `tools/07`
 (`weapon()`): name, damage, a Skyrim.esm enchantment (an EGO-only one would master EGO: asserted), EGO-only
