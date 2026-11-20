@@ -172,7 +172,7 @@ Int Property DAKEYRAS_FACE_VERSION = 2 AutoReadOnly
 Int Property GOATEE_ID = 0x974 AutoReadOnly
 {BoP_new_mustache_01b of Beards of Power.esp (ESL-flagged): the preset's goatee, which RaceMenu's preset load left off
  him twice (2026-11-19/20); set with the engine's own Actor.ChangeHeadPart after the preset. Facial hair = type 4.}
-Int Property GEAR_VERSION = 4 AutoReadOnly
+Int Property GEAR_VERSION = 5 AutoReadOnly
 {1 = a Flintlock Pistol (AdventurerFlintlockPack 0x838) with 30 Flintlock Bullets (Flintlock Overhaul 0x800) and a
  Steel Dagger (019E7F), given once and worn (curator, 2026-11-20: "a real pistol and dagger"); 2 = the dagger in the
  right hand and the pistol in the left by slot (the pistol hung on his back: whichever hand it took, the holster
@@ -483,7 +483,15 @@ Function EnsureGear(Actor akDakeyras)
 	Bool shown = False
 	If pistol != None
 		IED.DeleteAllActor(akDakeyras, "ZFW")
-		shown = IED.CreateItemActor(akDakeyras, "ZFW", "DakeyrasPistol", False, pistol, False, "MOV ZenPistolRight")
+		shown = IED.CreateItemActor(akDakeyras, "ZFW", "DakeyrasPistol", False, pistol, False, "ZenPistolRight")   ; the gear node at the chain's end (CME -> MOV -> ZenPistolRight)
+		If !shown
+			shown = IED.CreateItemActor(akDakeyras, "ZFW", "DakeyrasPistol", False, pistol, False, "MOV ZenPistolRight")
+			Debug.Trace("ZFW: custom item on ZenPistolRight refused; on MOV ZenPistolRight: " + shown)
+		EndIf
+		If !shown
+			shown = IED.CreateItemActor(akDakeyras, "ZFW", "DakeyrasPistol", False, pistol, False, "WeaponAxeLeft")   ; a vanilla gear node at the left hip, to learn whether the API works on him at all
+			Debug.Trace("ZFW: custom item on a vanilla hip node (WeaponAxeLeft): " + shown)
+		EndIf
 		IED.Evaluate(akDakeyras)
 	EndIf
 	GearApplied = GEAR_VERSION
