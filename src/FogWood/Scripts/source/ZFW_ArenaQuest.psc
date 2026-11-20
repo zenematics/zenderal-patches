@@ -458,6 +458,7 @@ Function EnsureGear(Actor akDakeyras)
 			IED.Evaluate(akDakeyras)
 		EndIf
 		ProbeHolster(akDakeyras)
+		HolsterPistol(akDakeyras)
 		Return
 	EndIf
 	MiscObject bullets = Game.GetFormFromFile(0x800, "Zenderal - Flintlock Overhaul.esp") as MiscObject
@@ -480,6 +481,7 @@ Function EnsureGear(Actor akDakeyras)
 	GearApplied = GEAR_VERSION
 	Utility.Wait(1.0)
 	IED.Evaluate(akDakeyras)                   ; Immersive Equipment Displays re-runs his node placements (the holster rule)
+	HolsterPistol(akDakeyras)
 	Debug.Trace("ZFW: Dakeyras' gear (version " + GEAR_VERSION + "): pistol " + pistol + ", bullets " + bullets + ", dagger " + dagger + "; right hand " + akDakeyras.GetEquippedWeapon(False) + ", left hand " + akDakeyras.GetEquippedWeapon(True) + ", pistol equipped " + akDakeyras.IsEquipped(pistol) + ", dagger equipped " + akDakeyras.IsEquipped(dagger))
 EndFunction
 
@@ -510,6 +512,31 @@ Function ProbeHolster(Actor akDakeyras)
 		i += 1
 	EndWhile
 	Debug.Trace("ZFW: Dakeyras' holster nodes (offsets from his position): " + nodes + "right hand " + akDakeyras.GetEquippedWeapon(False) + ", left hand " + akDakeyras.GetEquippedWeapon(True) + ", weapons drawn " + akDakeyras.IsWeaponDrawn() + ", ghost " + akDakeyras.IsGhost())
+EndFunction
+
+Function HolsterPistol(Actor akDakeyras)
+	{IED does not apply its holster placement to him (probe 2026-11-20 01:43: MOV ZenPistolRight at his hip, WeaponStaff
+	 still 30 above the pelvis, pistol equipped in the right hand), so the staff gear nodes are re-parented onto the
+	 holster nodes through RaceMenu's node destinations - the mechanism XPMSE positions NPC weapons with. Idempotent;
+	 logs the staff node's position after.}
+	If !NetImmerse.HasNode(akDakeyras, "MOV ZenPistolRight", False)
+		Return
+	EndIf
+	Bool changed = False
+	If NiOverride.GetNodeDestination(akDakeyras, False, False, "WeaponStaff") != "MOV ZenPistolRight"
+		NiOverride.SetNodeDestination(akDakeyras, False, False, "WeaponStaff", "MOV ZenPistolRight")
+		changed = True
+	EndIf
+	If NiOverride.GetNodeDestination(akDakeyras, False, False, "WeaponStaffLeft") != "MOV ZenPistolLeft"
+		NiOverride.SetNodeDestination(akDakeyras, False, False, "WeaponStaffLeft", "MOV ZenPistolLeft")
+		changed = True
+	EndIf
+	If changed
+		NiOverride.UpdateNodeTransform(akDakeyras, False, False, "WeaponStaff")
+		NiOverride.UpdateNodeTransform(akDakeyras, False, False, "WeaponStaffLeft")
+		Utility.Wait(1.0)
+		Debug.Trace("ZFW: Dakeyras' staff nodes sent to the holsters; WeaponStaff now at (" + (NetImmerse.GetNodeWorldPositionX(akDakeyras, "WeaponStaff", False) - akDakeyras.GetPositionX()) as Int + ", " + (NetImmerse.GetNodeWorldPositionY(akDakeyras, "WeaponStaff", False) - akDakeyras.GetPositionY()) as Int + ", " + (NetImmerse.GetNodeWorldPositionZ(akDakeyras, "WeaponStaff", False) - akDakeyras.GetPositionZ()) as Int + "), holster at z " + (NetImmerse.GetNodeWorldPositionZ(akDakeyras, "MOV ZenPistolRight", False) - akDakeyras.GetPositionZ()) as Int)
+	EndIf
 EndFunction
 
 Function EnsurePerks(Actor akDakeyras)
