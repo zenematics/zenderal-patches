@@ -608,6 +608,15 @@ moves the fence or the sign; a Goblins pack stands 1,450-1,740 units east of the
   then the global) keeps the console from ending a run, and `Immortal()` (god mode **and** no dev mode) replaced the
   four god-mode refusals - the dialogue global `ZFW_GodMode` included, so Dakeyras takes an immortal. `StartRun`
   logs and notifies when it is on. Unverified.
+- **"Keeps standing up and not sitting back down" (curator, 2026-11-20 evening):** both of the day's loads logged him
+  seated (sit state 3, package `0x83C` current) but **`linked False`**: the seat link set with Papyrus Extender's
+  `SetLinkedRef` does not survive a save/load, while his sit package `ZFW_DakeyrasSit` targets the linked reference.
+  The saved furniture state held him for six minutes; the first package re-evaluation (18:43:55) found no target, he
+  fell to his sandbox package `01B217` and wandered (116, then 18-38 units off), and the watchdog's `MoveTo` +
+  `EvaluatePackage` every 10 s had nothing to seat him in. Fix: `EnsureRogue` re-links on every pass when
+  `GetLinkedRef() != SeatRef` (logged `ZFW: Dakeyras' seat link was missing: linked again`), and `SeatRogue` re-links
+  before it evaluates. If the link is lost within a session too, the lasting fix is a quest alias for the seat with
+  the package on an alias stack. Unverified.
 - **Kept:** the exit stone in the wood (`0x961`, `ZFW_StoneScript`) and its run-time box; the `EnterMsg` path in
   `StoneActivated` is only reachable through a console-placed stone now.
 

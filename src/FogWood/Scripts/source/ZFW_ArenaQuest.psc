@@ -433,7 +433,10 @@ EndFunction
 Function EnsureRogue()
 	{Places the Rogue and his seat once (persistent, so they survive cell resets and saves), puts him back on the wall
 	 when something knocked him off it, and moves both when the spot changed (ROGUE_VERSION). The seat is linked to
-	 him (Papyrus Extender SetLinkedRef), which is what his _DefaultSitLinkedRef package sits him in.}
+	 him (Papyrus Extender SetLinkedRef), which is what his sit package (ZFW_DakeyrasSit, target = linked ref) sits
+	 him in. THE LINK DOES NOT SURVIVE A SAVE/LOAD (both 2026-11-20 loads: sitting, package 0x83C, linked False), so
+	 the first package re-evaluation after a load sent him to his sandbox package and the watchdog's MoveTo had
+	 nothing to seat him in ("keeps standing up", curator): every pass re-links first.}
 	ActorBase base = Game.GetFormFromFile(ROGUE_ID, PLUGIN_FILE) as ActorBase
 	Furniture seat = Game.GetFormFromFile(ROGUE_SEAT_ID, "Skyrim.esm") as Furniture
 	ObjectReference anchor = Game.GetFormFromFile(ROGUE_ANCHOR_ID, "Skyrim.esm") as ObjectReference
@@ -482,6 +485,10 @@ Function EnsureRogue()
 		Debug.Trace("ZFW: the Rogue moved to " + ROGUE_X + ", " + ROGUE_Y + ", " + ROGUE_Z + " (version " + ROGUE_VERSION + ")")
 	EndIf
 	Actor dakeyras = RogueRef as Actor
+	If RogueRef.GetLinkedRef() != SeatRef
+		PO3_SKSEFunctions.SetLinkedRef(RogueRef, SeatRef)   ; gone after every load: his sit package targets it
+		Debug.Trace("ZFW: Dakeyras' seat link was missing: linked again (" + (RogueRef.GetLinkedRef() == SeatRef) + ")")
+	EndIf
 	dakeyras.SetGhost(True)                     ; no hit lands on him and no combat AI picks him (curator: never aggro'd)
 	If OutfitApplied != OUTFIT_VERSION && RogueRef.Is3DLoaded()
 		Outfit o = Game.GetFormFromFile(ROGUE_OUTFIT_ID, PLUGIN_FILE) as Outfit
@@ -705,6 +712,9 @@ Function DakeyrasFace(Int aiMode)
 EndFunction
 
 Function SeatRogue()
+	If RogueRef.GetLinkedRef() != SeatRef
+		PO3_SKSEFunctions.SetLinkedRef(RogueRef, SeatRef)   ; the sit package has no target without it
+	EndIf
 	RogueRef.MoveTo(SeatRef)
 	RogueRef.SetAngle(0.0, 0.0, ROGUE_ANGLE)
 	(RogueRef as Actor).EvaluatePackage()
