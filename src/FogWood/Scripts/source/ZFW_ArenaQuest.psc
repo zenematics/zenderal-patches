@@ -448,10 +448,14 @@ EndFunction
 Function EnsureGear(Actor akDakeyras)
 	{A Flintlock Pistol, its bullets and a Steel Dagger, once per GEAR_VERSION, worn (prevent-removal), by FormID so
 	 the plugin masters nothing new.}
+	Weapon pistol = Game.GetFormFromFile(0x838, "AdventurerFlintlockPack.esp") as Weapon
 	If GearApplied == GEAR_VERSION
+		If pistol != None && !akDakeyras.IsEquipped(pistol) && akDakeyras.GetItemCount(pistol) > 0 && !akDakeyras.IsInCombat()
+			akDakeyras.EquipItemEx(pistol, 2, True, False)   ; the AI put it away: back into his left hand (a carried staff shows on the back)
+			Debug.Trace("ZFW: Dakeyras' pistol was not equipped: equipped again (left hand)")
+		EndIf
 		Return
 	EndIf
-	Weapon pistol = Game.GetFormFromFile(0x838, "AdventurerFlintlockPack.esp") as Weapon
 	MiscObject bullets = Game.GetFormFromFile(0x800, "Zenderal - Flintlock Overhaul.esp") as MiscObject
 	Weapon dagger = Game.GetFormFromFile(0x019E7F, "Skyrim.esm") as Weapon
 	If dagger != None
