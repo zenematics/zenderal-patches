@@ -53,7 +53,7 @@ ID_MARK_LIGHT, ID_WARD_SPEL, ID_SLOW_SPEL, ID_CHAINS_SPEL = 0x4209, 0x420A, 0x42
 ID_DARK0, DARK_TIERS = 0x4210, 10
 ID_NPC0, ID_DOUBLE = 0x4220, 0x4227
 ID_STYLE0 = 0x4230
-ID_WEAPON0 = 0x4240                          # Eon bow, Cuthbert mace, Qyra scimitar, Lethani greatsword, Malphas sword
+ID_WEAPON0 = 0x4240                          # Esara bow, Irlanda mace, Saldrin scimitar, Erodan greatsword, Malphas sword
 ID_PILLAR, ID_STANDARD, ID_GROWTH = 0x4248, 0x4249, 0x424A
 ID_MGEF0 = 0x4250                            # blessing effects (shared by the Lightborn's own ability)
 ID_AURA_FX_MGEF, ID_SLOW_MGEF = 0x4260, 0x4262
@@ -558,7 +558,7 @@ def main():
     write(os.path.join(OUT, 'MagicEffects', 'ZFW_LB_Slow - %06X_%s.yaml' % (ID_SLOW_MGEF, PLUGIN)),
           mgef(ID_SLOW_MGEF, 'ZFW_LB_Slow', 'Held', 'SpeedMult', desc='Slowed.', timed=True, flags=('Recover', 'Detrimental', 'Hostile')))
     ab = {tag: fk(ID_MGEF0 + n) for n, tag in enumerate(EFFECT_ORDER)}
-    # the Lightborn's own ability: the gold aura + resistances; the pillar ward; Eon's drag; Cuthbert's chains
+    # the Lightborn's own ability: the gold aura + resistances; the pillar ward; Esara's drag; Irlanda's chains
     write(os.path.join(OUT, 'Spells', 'ZFW_LB_AbLightborn - %06X_%s.yaml' % (ID_AB_LIGHTBORN, PLUGIN)),
           spell(ID_AB_LIGHTBORN, 'ZFW_LB_AbLightborn', 'Lightborn', 'A shape the fog gave a dead god.',
                 [(fk(ID_AURA_FX_MGEF), 1, 0), (ab['ResistMagic'], 40, 0), (ab['ResistFire'], 30, 0), (ab['ResistFrost'], 30, 0), (ab['ResistShock'], 30, 0)]))
@@ -566,9 +566,9 @@ def main():
           spell(ID_WARD_SPEL, 'ZFW_LB_AbPillarWard', 'Blessing of the Pillars', 'While a blessed pillar stands, Malphas is almost beyond harm.',
                 [(ab['Armor'], 600, 0), (ab['ResistMagic'], 60, 0)]))
     write(os.path.join(OUT, 'Spells', 'ZFW_LB_ChronalDrag - %06X_%s.yaml' % (ID_SLOW_SPEL, PLUGIN)),
-          spell(ID_SLOW_SPEL, 'ZFW_LB_ChronalDrag', 'Chronal Drag', 'Eon slows your hour: 40% slower for 5 seconds.', [(fk(ID_SLOW_MGEF), 40, 5)], ability=False))
+          spell(ID_SLOW_SPEL, 'ZFW_LB_ChronalDrag', 'Chronal Drag', 'Esara slows your hour: 40% slower for 5 seconds.', [(fk(ID_SLOW_MGEF), 40, 5)], ability=False))
     write(os.path.join(OUT, 'Spells', 'ZFW_LB_BindingChains - %06X_%s.yaml' % (ID_CHAINS_SPEL, PLUGIN)),
-          spell(ID_CHAINS_SPEL, 'ZFW_LB_BindingChains', 'Binding Chains', 'Cuthbert binds you: 90% slower for 2.5 seconds.', [(fk(ID_SLOW_MGEF), 90, 3)], ability=False))
+          spell(ID_CHAINS_SPEL, 'ZFW_LB_BindingChains', 'Binding Chains', 'Irlanda binds you: 90% slower for 2.5 seconds.', [(fk(ID_SLOW_MGEF), 90, 3)], ability=False))
     # blessings
     bless = []
     for kind, lb in enumerate(LIGHTBORN):
