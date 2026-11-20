@@ -2428,10 +2428,10 @@ Function LightbornGear(Int aiKind, Actor akActor)
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x817)   ; tyrant default gloves
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x819)   ; tyrant default helmet
 		Arm(akActor, "[FB] Dread Sovereign Armor.esp", 0x82B, 1)
-		Learn(akActor, "KittySpellPack02.esl", 0x82D, "Skyrim.esm", 0xDBB2)
-		Learn(akActor, "KittySpellPack02.esl", 0x82C, "Skyrim.esm", 0xDB7E)
-		Learn(akActor, "KittySpellPack02.esl", 0x804, "Skyrim.esm", 0xDB6A)
-		Learn(akActor, "KittySpellPack02.esl", 0x82F, "Skyrim.esm", 0xDB7E)
+		Learn(akActor, "KittySpellPack02.esl", 0x82D, "Enderal - Forgotten Stories.esm", 0xDBB2)
+		Learn(akActor, "KittySpellPack02.esl", 0x82C, "Enderal - Forgotten Stories.esm", 0xDB7E)
+		Learn(akActor, "KittySpellPack02.esl", 0x804, "Enderal - Forgotten Stories.esm", 0xDB6A)
+		Learn(akActor, "Enderal - Forgotten Stories.esm", 0xDB7E, "Enderal - Forgotten Stories.esm", 0xDB7E)
 	ElseIf aiKind == 1
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE9E)   ; sovereign default body
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE9B)   ; sovereign default armor
@@ -2446,10 +2446,10 @@ Function LightbornGear(Int aiKind, Actor akActor)
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xEAF)   ; sovereign default hip
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xEB1)   ; sovereign default cloth
 		Arm(akActor, PLUGIN_FILE, 0x4240, 1)   ; Thread of Ages
-		Learn(akActor, "Supernova.esl", 0x814, "Skyrim.esm", 0xDB6A)
-		Learn(akActor, "Supernova.esl", 0x815, "Skyrim.esm", 0xDB7E)
-		Learn(akActor, "Supernova.esl", 0x817, "Skyrim.esm", 0xDB6A)
-		Learn(akActor, "Supernova.esl", 0x810, "Skyrim.esm", 0xDBB2)
+		Learn(akActor, "Supernova.esl", 0x814, "Enderal - Forgotten Stories.esm", 0xDB6A)
+		Learn(akActor, "Supernova.esl", 0x815, "Enderal - Forgotten Stories.esm", 0xDB7E)
+		Learn(akActor, "Supernova.esl", 0x817, "Enderal - Forgotten Stories.esm", 0xDB6A)
+		Learn(akActor, "Supernova.esl", 0x810, "Enderal - Forgotten Stories.esm", 0xDBB2)
 	ElseIf aiKind == 2
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE9E)   ; sovereign default body
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE9B)   ; sovereign default armor
@@ -2464,12 +2464,12 @@ Function LightbornGear(Int aiKind, Actor akActor)
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xEAF)   ; sovereign default hip
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xEB1)   ; sovereign default cloth
 		Arm(akActor, "[FB] Dread Sovereign Armor.esp", 0xE16, 1)
-		Learn(akActor, "Triumvirate - Mage Archetypes.esp", 0x27F3B2, "Skyrim.esm", 0xDB96)
-		Learn(akActor, "Triumvirate - Mage Archetypes.esp", 0x2A7C1B, "Skyrim.esm", 0xDB7E)
-		Learn(akActor, "Triumvirate - Mage Archetypes.esp", 0x27F3B4, "Skyrim.esm", 0xDB6A)
-		Learn(akActor, "Triumvirate - Mage Archetypes.esp", 0x423DB0, "Skyrim.esm", 0xDBB2)
-		Learn(akActor, "Skyrim.esm", 0xDB76, "Skyrim.esm", 0xDB76)
-		Learn(akActor, "Skyrim.esm", 0x47FFF, "Skyrim.esm", 0x47FFF)
+		Learn(akActor, "Triumvirate - Mage Archetypes.esp", 0x27F3B2, "Enderal - Forgotten Stories.esm", 0xDB96)
+		Learn(akActor, "Triumvirate - Mage Archetypes.esp", 0x2A7C1B, "Enderal - Forgotten Stories.esm", 0xDB7E)
+		Learn(akActor, "Triumvirate - Mage Archetypes.esp", 0x27F3B4, "Enderal - Forgotten Stories.esm", 0xDB6A)
+		Learn(akActor, "Triumvirate - Mage Archetypes.esp", 0x423DB0, "Enderal - Forgotten Stories.esm", 0xDBB2)
+		Learn(akActor, "Skyrim.esm", 0xDB76, "Enderal - Forgotten Stories.esm", 0xDB76)
+		Learn(akActor, "Skyrim.esm", 0x47FFF, "Enderal - Forgotten Stories.esm", 0x47FFF)
 	ElseIf aiKind == 3
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE9E)   ; sovereign bronze body
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE21)   ; sovereign bronze armor
@@ -2485,13 +2485,13 @@ Function LightbornGear(Int aiKind, Actor akActor)
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE41)   ; sovereign bronze hip
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xEB1)   ; sovereign bronze cloth
 		Arm(akActor, PLUGIN_FILE, 0x4241, 1)   ; Scales of Irlanda
-		Learn(akActor, "Zenderal - Prophecy.esp", 0xA3C, "Skyrim.esm", 0xDB6A)
-		Learn(akActor, "Zenderal - Prophecy.esp", 0xA3E, "Skyrim.esm", 0xDB7E)
-		Learn(akActor, "Zenderal - Prophecy.esp", 0xA40, "Skyrim.esm", 0xDB96)
-		Learn(akActor, "Zenderal - Prophecy.esp", 0xA3A, "Skyrim.esm", 0xF4FD)
-		Learn(akActor, "Zenderal - Prophecy.esp", 0xA43, "Skyrim.esm", 0xDBB2)
-		Learn(akActor, "Skyrim.esm", 0xF4FD, "Skyrim.esm", 0xF4FD)
-		Learn(akActor, "Skyrim.esm", 0xDB76, "Skyrim.esm", 0xDB76)
+		Learn(akActor, "Zenderal - Prophecy.esp", 0xA3C, "Enderal - Forgotten Stories.esm", 0xDB6A)
+		Learn(akActor, "Zenderal - Prophecy.esp", 0xA3E, "Enderal - Forgotten Stories.esm", 0xDB7E)
+		Learn(akActor, "Zenderal - Prophecy.esp", 0xA40, "Enderal - Forgotten Stories.esm", 0xDB96)
+		Learn(akActor, "Zenderal - Prophecy.esp", 0xA3A, "Enderal - Forgotten Stories.esm", 0xF4FD)
+		Learn(akActor, "Zenderal - Prophecy.esp", 0xA43, "Enderal - Forgotten Stories.esm", 0xDBB2)
+		Learn(akActor, "Skyrim.esm", 0xF4FD, "Enderal - Forgotten Stories.esm", 0xF4FD)
+		Learn(akActor, "Skyrim.esm", 0xDB76, "Enderal - Forgotten Stories.esm", 0xDB76)
 	ElseIf aiKind == 4
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x801)   ; tyrant bronze body
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x830)   ; tyrant bronze arm
@@ -2507,12 +2507,12 @@ Function LightbornGear(Int aiKind, Actor akActor)
 		Arm(akActor, PLUGIN_FILE, 0x4242, 1)   ; Golden River
 		Arm(akActor, "AdventurerFlintlockPack.esp", 0x838, 2)   ; Flintlock Pistol, left hand
 		Give(akActor, "Zenderal - Flintlock Overhaul.esp", 0x800, 60)   ; bullets
-		Learn(akActor, "KittySpellPack01.esl", 0x821, "Skyrim.esm", 0xDB7E)
-		Learn(akActor, "KittySpellPack01.esl", 0x827, "Skyrim.esm", 0xDBB2)
-		Learn(akActor, "KittySpellPack01.esl", 0x82A, "Skyrim.esm", 0xDB6A)
-		Learn(akActor, "KittySpellPack01.esl", 0x829, "Skyrim.esm", 0xDB7E)
-		Learn(akActor, "KittySpellPack01.esl", 0x82C, "Skyrim.esm", 0xDB6A)
-		Learn(akActor, "KittySpellPack01.esl", 0x831, "Skyrim.esm", 0xDBB2)
+		Learn(akActor, "KittySpellPack01.esl", 0x821, "Enderal - Forgotten Stories.esm", 0xDB7E)
+		Learn(akActor, "KittySpellPack01.esl", 0x827, "Enderal - Forgotten Stories.esm", 0xDBB2)
+		Learn(akActor, "KittySpellPack01.esl", 0x82A, "Enderal - Forgotten Stories.esm", 0xDB6A)
+		Learn(akActor, "KittySpellPack01.esl", 0x829, "Enderal - Forgotten Stories.esm", 0xDB7E)
+		Learn(akActor, "KittySpellPack01.esl", 0x82C, "Enderal - Forgotten Stories.esm", 0xDB6A)
+		Learn(akActor, "KittySpellPack01.esl", 0x831, "Enderal - Forgotten Stories.esm", 0xDBB2)
 	ElseIf aiKind == 5
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x801)   ; tyrant dark body
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x831)   ; tyrant dark arm
@@ -2525,13 +2525,13 @@ Function LightbornGear(Int aiKind, Actor akActor)
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x855)   ; tyrant dark shoulders
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x84D)   ; tyrant dark gloves
 		Arm(akActor, PLUGIN_FILE, 0x4243, 1)   ; Last Rite
-		Learn(akActor, "Aero.esl", 0x867, "Skyrim.esm", 0xDB96)
-		Learn(akActor, "Aero.esl", 0x868, "Skyrim.esm", 0xDB7E)
-		Learn(akActor, "Aero.esl", 0x86F, "Skyrim.esm", 0xDBB2)
-		Learn(akActor, "Aero.esl", 0x86A, "Skyrim.esm", 0xDB6A)
-		Learn(akActor, "Skyrim.esm", 0xDB98, "Skyrim.esm", 0xDB98)
-		Learn(akActor, "Skyrim.esm", 0xDB96, "Skyrim.esm", 0xDB96)
-		Learn(akActor, "Skyrim.esm", 0xDB88, "Skyrim.esm", 0xDB88)
+		Learn(akActor, "Aero.esl", 0x867, "Enderal - Forgotten Stories.esm", 0xDB96)
+		Learn(akActor, "Aero.esl", 0x868, "Enderal - Forgotten Stories.esm", 0xDB7E)
+		Learn(akActor, "Aero.esl", 0x86F, "Enderal - Forgotten Stories.esm", 0xDBB2)
+		Learn(akActor, "Aero.esl", 0x86A, "Enderal - Forgotten Stories.esm", 0xDB6A)
+		Learn(akActor, "Skyrim.esm", 0xDB98, "Enderal - Forgotten Stories.esm", 0xDB98)
+		Learn(akActor, "Skyrim.esm", 0xDB96, "Enderal - Forgotten Stories.esm", 0xDB96)
+		Learn(akActor, "Skyrim.esm", 0xDB88, "Enderal - Forgotten Stories.esm", 0xDB88)
 	ElseIf aiKind == 6
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x801)   ; tyrant dark body
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x831)   ; tyrant dark arm
@@ -2547,13 +2547,13 @@ Function LightbornGear(Int aiKind, Actor akActor)
 		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x822)   ; tyrant dark helmet
 		Arm(akActor, PLUGIN_FILE, 0x4244, 1)   ; Guardian's Oath
 		Wear(akActor, "Skyrim.esm", 0x13C557)   ; shield
-		Learn(akActor, "Ghostlight.esl", 0x869, "Skyrim.esm", 0xDB6A)
-		Learn(akActor, "Ghostlight.esl", 0x86A, "Skyrim.esm", 0xDB7E)
-		Learn(akActor, "Ghostlight.esl", 0x86B, "Skyrim.esm", 0xDBB2)
-		Learn(akActor, "Ghostlight.esl", 0x86C, "Skyrim.esm", 0xDB7E)
-		Learn(akActor, "Ghostlight.esl", 0x828, "Skyrim.esm", 0xF4FD)
-		Learn(akActor, "Ghostlight.esl", 0x821, "Skyrim.esm", 0xDBB2)
-		Learn(akActor, "Skyrim.esm", 0xDB76, "Skyrim.esm", 0xDB76)
+		Learn(akActor, "Ghostlight.esl", 0x869, "Enderal - Forgotten Stories.esm", 0xDB6A)
+		Learn(akActor, "Ghostlight.esl", 0x86A, "Enderal - Forgotten Stories.esm", 0xDB7E)
+		Learn(akActor, "Ghostlight.esl", 0x86B, "Enderal - Forgotten Stories.esm", 0xDBB2)
+		Learn(akActor, "Ghostlight.esl", 0x86C, "Enderal - Forgotten Stories.esm", 0xDB7E)
+		Learn(akActor, "Ghostlight.esl", 0x828, "Enderal - Forgotten Stories.esm", 0xF4FD)
+		Learn(akActor, "Ghostlight.esl", 0x821, "Enderal - Forgotten Stories.esm", 0xDBB2)
+		Learn(akActor, "Skyrim.esm", 0xDB76, "Enderal - Forgotten Stories.esm", 0xDB76)
 	EndIf
 EndFunction
 ; === LIGHTBORN GEAR END ===

@@ -957,7 +957,22 @@ the beam and light. Shipped with the next test: **(1)** manifest beam, light and
 and `Play()` aborted on None; `tools/07`); **(4)** `PlaceLanterns` rebuilds `Lanterns` when an older save has none
 ("Cannot cast from None to ObjectReference[]" at 19:06:03). Unverified.
 
-**Cheap repro for the curator** (dev mode on, in the wood, no Lightborn needed): `help Railbolt 4`, `player.addspell
-<id>`, cast it at a goblin a few times. A crash there means the spell + Lightning VFX Edit (+ Community Shaders)
-combination, and Tyr's lightning spells should be swapped for Elemental Mastery's non-shock ones; no crash narrows it
-to the landing itself (candidates a and c).
+**Second crash, same evening (20:17:05, "crashed again on Tyr as soon as he cast a spell"; the curator: "I assume was
+Chaos Furnace"):** the same instruction at the same address, this time with `RBX` = `NiParticleSystem "particleSparks"`
+and `RSP+8` = `NiParticleSystem "ParticlesAddA"`, both in **`KittySpellPack02\ElementalMasteryStormHazardSpawnExp.nif`**,
+the explosion `_K02_ElementalStormExpSpawn 000845:KittySpellPack02.esl` (`FE016845` in that session) that **Chaos Furnace**
+(`_K02_ElementalStormSpell 00082F`) spawns its hazard with. Both crashes were his first cast of the fight; the first one's
+shock impact fits the hazard's fire/frost/shock ticks. The mesh's blocks look ordinary (five particle systems of 120-600
+max vertices under a `NiBillboardNode`, mesh emitters, strip system; `scratchpad/nif_blocks.py`), so the mechanism stays
+open (Community Shaders' deferred particle pass is on both stacks). **Chaos Furnace is out of Tyr's kit** (`tools/07`:
+Enderal's chain lightning `_54E_SpellChainLightning_NPC 00DB7E` stands in; his Flare Storm, Diamond Splash and Railbolt
+stay). Found on the way: every `FB_*` fallback the gear block names is an **FS-defined** record (`00DB7E`, `00DBB2`,
+`00DB6A`, `00DB96`, `00DB76`, `00F4FD` all carry the `Enderal - Forgotten Stories.esm` suffix), but `tools/07` wrote the
+fallback's file as `Skyrim.esm`, so no fallback could ever resolve; the generated `Learn(...)` lines now name FS (`FSF`).
+Nothing in the list
+gives the player that spell (Prophecy's Sorcerer tree grants Frost Spires and Wildfire from the pack, not it), so no one
+else can cast it. Unverified.
+
+**Cheap repro for the curator** (dev mode on, in the wood, no Lightborn needed): `help Chaos 4` or `help Railbolt 4`,
+`player.addspell <id>`, cast it at a goblin a few times. A Chaos Furnace crash with no Lightborn around pins it on the
+spell's hazard explosion itself (then tell Kittytail; she allows patches); a Railbolt crash means the shock meshes too.

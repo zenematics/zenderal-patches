@@ -89,6 +89,7 @@ DREAD = '[FB] Dread Sovereign Armor.esp'
 FLINTLOCK_PACK, FLINTLOCK = 'AdventurerFlintlockPack.esp', 'Zenderal - Flintlock Overhaul.esp'
 PROPHECY, EGO_ESP, TRIUMVIRATE = 'Zenderal - Prophecy.esp', 'Enderal SE - Gameplay Overhaul.esp', 'Triumvirate - Mage Archetypes.esp'
 SKY = 'Skyrim.esm'
+FSF = 'Enderal - Forgotten Stories.esm'   # the FB_* fallback spells are FS-defined records (_54E_SpellChainLightning_NPC 00DB7E...), not Skyrim.esm's
 
 # Dread Sovereign pieces (tools.json-free: read from the installed plugin's FormIDs, listed 2026-11-20 by esp_scan)
 TYRANT = {'default': {'body': 0x801, 'arm': 0x80B, 'armor': 0x80D, 'boots': 0x80E, 'bracers': 0x80F, 'belt': 0x811, 'mask': 0x812,
@@ -117,7 +118,10 @@ LIGHTBORN = [
          armour=('tyrant', 'default', ('body', 'arm', 'armor', 'boots', 'bracers', 'belt', 'mask', 'hip', 'legs', 'shoulders', 'gloves', 'helmet')),
          weapon=('mod', CHORUS_OF_TORMENT), shield=None,
          spells=[('KittySpellPack02.esl', 0x82D, FB_FIREBALL), ('KittySpellPack02.esl', 0x82C, FB_CHAIN),
-                 ('KittySpellPack02.esl', 0x804, FB_SPARK), ('KittySpellPack02.esl', 0x82F, FB_CHAIN)],
+                 ('KittySpellPack02.esl', 0x804, FB_SPARK), (FSF, FB_CHAIN, FB_CHAIN)],
+         # Chaos Furnace (_K02_ElementalStormSpell 0x82F) is OUT since 2026-11-20: the curator's two wave-5 crashes were the
+         # renderer on its hazard-spawn explosion's particle systems (ElementalMasteryStormHazardSpawnExp.nif, crash-2026-11-20-20-17-05)
+         # and on a shock impact the second he first cast (19-06-28); Enderal's chain lightning stands in. Nothing grants it to the player.
          bless=('Tyr\'s Resolve', 'The father of the gods stands at your shoulder: armor rating 300, Health 150.',
                 [('Armor', 300), ('Health', 150)]),
          lines=["I was Tyr. Father of the Lightborn, lord of Inodan at the edge of the world. The fog remembers my banners... so raise your blade, and let us see what it remembers of you.",
@@ -542,7 +546,7 @@ def gear_block():
             out.append('\t\tArm(akActor, "%s", 0x838, 2)   ; Flintlock Pistol, left hand' % FLINTLOCK_PACK)
             out.append('\t\tGive(akActor, "%s", 0x800, 60)   ; bullets' % FLINTLOCK)
         for file, local, fallback in lb['spells']:
-            out.append('\t\tLearn(akActor, "%s", 0x%X, "%s", 0x%X)' % (file, local, SKY, fallback))
+            out.append('\t\tLearn(akActor, "%s", 0x%X, "%s", 0x%X)' % (file, local, FSF, fallback))   # the fallbacks are FS records
     out += ['\tEndIf', 'EndFunction']
     return out
 
