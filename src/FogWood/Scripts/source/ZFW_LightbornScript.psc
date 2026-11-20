@@ -113,8 +113,38 @@ Event OnDeath(Actor akKiller)
 	Finish()
 EndEvent
 
+Int Function LivingMinions()
+	{How many minions still stand: the arena's gather (GatherAll) sizes its ring by it.}
+	Int n = 0
+	Int i = 0
+	While i < MinionCount
+		Actor m = Minions[i]
+		If m != None && !m.IsDead()
+			n += 1
+		EndIf
+		i += 1
+	EndWhile
+	Return n
+EndFunction
+
+Function GatherMinions(ObjectReference akStone, Int aiFirst, Int aiTotal)
+	{The stone's gather (curator, 2026-11-20): every living minion (soldiers, doubles, memories) takes the next spot
+	 on the arena's ring round the stone, after the wave's spawns. Nodes stay: a standard, growth or pillar is a place.}
+	Int k = aiFirst
+	Int i = 0
+	While i < MinionCount
+		Actor m = Minions[i]
+		If m != None && !m.IsDead()
+			Arena.GatherOne(m, akStone, k, aiTotal)
+			k += 1
+		EndIf
+		i += 1
+	EndWhile
+EndFunction
+
 Function Finish()
-	{Nodes and minions gone; the ward off. Called on death, on the run's end and when the stone calls the next wave.}
+	{Nodes and minions gone; the ward off. Called on death and on the run's end (the stone's gather moves the minions,
+	 GatherMinions, it never ends the fight).}
 	Active = False
 	UnregisterForUpdate()
 	Int i = 0

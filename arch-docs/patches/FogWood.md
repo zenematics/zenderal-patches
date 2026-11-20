@@ -68,9 +68,9 @@ should be removed on the server, not handed on) is a separate task on the co-op 
 **Waves that never came (curator, 2026-11-15):** several times the next wave did not spawn after the last visible
 kill. The 2026-11-14 solo logs show it: wave 3 of the 22:42 run (24 spawns) had 23 corpses listed when the player
 gave up six minutes later, one spawn alive and uncounted, no error and no relocation line (the trace budget was
-spent). Two answers in the 01:00 build, deployed into Patch Collection: the stone in the wood now offers **Call the
-next wave** during a run (`RunMsg`), and a stall is handled and logged (`STALL_SECONDS`, `TraceSpawns`; both
-below). Why the spawn would not die is still open; the next stall's `ZFW left:` lines will say. Unverified in game.
+spent). Two answers in the 01:00 build, deployed into Patch Collection: the stone in the wood now offers a way out of
+a stuck wave during a run (`RunMsg`; *Call the next wave* until 2026-11-20, a gather to the stone since), and a stall
+is handled and logged (`STALL_SECONDS`, `TraceSpawns`; both below). Why the spawn would not die is still open; the next stall's `ZFW left:` lines will say. Unverified in game.
 
 **The Rogue (curator, 2026-11-15):** the entry stone in the pine forest is gone. A man called Rogue, in the Set of the
 Tracker, sits on the fence base beside the Castle Bleakstar road sign in Dark Valley and takes the player in through
@@ -349,19 +349,27 @@ A `PATCH`x`PATCH` (6x6) cell arena, cells -3..2 on both axes (24,576 units squar
   now traces once per call outside the budget (`ZFW: doomed N listed corpses, swept M other dead arena actors`),
   and the wave clear traces `ZFW: wave N cleared, K corpses listed`: the 2026-11-10 log could not say whether the
   wipe had run because the `ZFW target:`/`ZFW hit:` lines had spent `TRACE_BUDGET` in the first wave.
-- **The stone calls the next wave** (`ZFW_RunMsg 0x81E`, 2026-11-15): activated during a run it asks *Call the next
-  wave / Leave the Fog Wood / Stay*. The call only raises `ForceNext`; the loop acts on it at the top of its next
-  tick (never beside `SpawnWave` or `ProcessDeaths`): whatever still stands is `ClearSpawns`'d and the wave ends
-  without caches (a forced wave is not a cleared one), the next spawns after `FORCED_WAVE_DELAY` (3 s); called
-  between waves it just shortens the wait. `QUEST_VERSION` is 3, so a save from before `RunMsg` existed restarts the
-  quest once at its next stone activation and gets the property; until then the stone shows the old leave box.
+- **The stone gathers what is left** (`ZFW_RunMsg 0x81E`; 2026-11-15 as *Call the next wave*, which wiped whatever
+  still stood and spawned the next wave without caches; **since 2026-11-20 a gather**, curator: the stone must never
+  clear a wave, only bring the leftovers so the wave ends by the player's hand): activated during a run it asks *Call
+  them to the stone / Leave the Fog Wood / Stay*. The call only raises `GatherAsked` + `GatherStone`; the loop acts
+  on them at the top of its next tick (never beside `SpawnWave` or `ProcessDeaths`): `GatherAll` sets every living
+  spawn, then every living Lightborn minion (`ZFW_LightbornScript.GatherMinions`; nodes stay), on a ring round the
+  stone with `MoveTo(stone, r cos, r sin, GATHER_DROP)` and restarts them on the player: the first `GATHER_INNER` (12)
+  at `GATHER_RING` 320, the rest at `GATHER_RING_OUTER` 440, 64 above the stone's height so rolling ground is
+  landed on. No cache marker is used: the nearest lies 749 units from the stone, the next ~1,000; instead the ring
+  relies on tools/01's `ENTRY_CLEAR` (no trunk on a lattice vertex within 3 vertices = 768 units of the entry, and
+  the stone stands 320 north of it, so an outer-ring point reaches y 760 at most). Nothing is killed, the stall clock
+  `LastGatherAt` restarts, `TraceSpawns("gathered")` logs the leftovers. Called between waves it still brings the
+  next wave after `FORCED_WAVE_DELAY` (3 s). `QUEST_VERSION` stays 3 (no new property; the new script variables
+  default on old saves). Unverified in game.
 - **Stalls are escalated and logged** (2026-11-15): the 20 s gather (`NO_KILL_SECONDS`) now runs on its own clock
   (`LastGatherAt`; it used to reset `LastKillAt`, so "no kill for N seconds" could never grow past 20). With
   `LAST_FEW` or fewer alive and no kill for `STALL_SECONDS` (60), `GatherLastFew` also brings every remaining
   spawn that has no line of sight to the player (`HasLOS`, valid with the player as target: under the ground,
   behind a wall; a boss in plain sight keeps its fight) and `KillEssential`s one bleeding out at 0 Health (no theme
   base is Essential or Protected - 131 scanned on 2026-11-15 - so this is a net, not a fix). The first three gathers
-  of a wave and every forced wave log each remaining spawn outside the budget (`TraceSpawns`: dead, Health,
+  of a wave and every stone gather log each remaining spawn outside the budget (`TraceSpawns`: dead, Health,
   bleedout, 3D, disabled, distance, Z against the player's, LOS, combat state and target, AI, worldspace).
 
 ## Postmortem: the alias script never bound (2026-11-06)
@@ -638,7 +646,7 @@ an open design question, not a bug of this build.
 | `0x818`-`0x819` | `ZFW_Themes` (all themes, objective index), global `ZFW_WaveSize` |
 | `0x81A`-`0x81B` | CONT `ZFW_Chest` (Fogbound Cache), `ZFW_CachePotions` |
 | `0x81C`-`0x81D` | global `ZFW_QuestVersion`, FormList `ZFW_Persist` (the one-time quest restart) |
-| `0x81E` | `ZFW_RunMsg` (the stone during a run: call the next wave / leave / stay) |
+| `0x81E` | `ZFW_RunMsg` (the stone during a run: call them to the stone / leave / stay; *call the next wave* until 2026-11-20) |
 | `0x81F`-`0x820` | NPC `ZFW_Rogue`, OTFT `ZFW_RogueOutfit` (the Set of the Tracker) |
 | `0x821`-`0x826` | the Rogue's dialogue: branch / topic / response for *Take me to the Fog Wood.* and *What is the Fog Wood?* |
 | `0x827` | GLOB `ZFW_GodMode` (set by the script as the dialogue menu opens; the *Take me* answers condition on it) |

@@ -148,7 +148,17 @@ Float Property CORPSE_WIPE_DELAY = 2.0 AutoReadOnly
 Float Property SWEEP_RADIUS = 24000.0 AutoReadOnly
 {SweepGround's reach from the player: the whole 6x6-cell wood from anywhere in it (loaded refs only).}
 Float Property FORCED_WAVE_DELAY = 3.0 AutoReadOnly
-{Seconds from the stone's "Call the next wave" to the spawn.}
+{Seconds from the stone's call BETWEEN waves to the next spawn (during a wave the call gathers instead, see GATHER_RING).}
+Float Property GATHER_RING = 320.0 AutoReadOnly
+Float Property GATHER_RING_OUTER = 440.0 AutoReadOnly
+Int Property GATHER_INNER = 12 AutoReadOnly
+Float Property GATHER_DROP = 64.0 AutoReadOnly
+{The stone's gather (curator, 2026-11-20: the stone must never clear a wave, only bring what is left to it so the
+ wave ends by the player's hand; until then it wiped the wave and spawned the next): every living spawn and every
+ living Lightborn minion is set on a ring round the stone, GATHER_INNER of them at GATHER_RING, the rest at
+ GATHER_RING_OUTER, GATHER_DROP above the stone's height so the rolling ground is landed on, never entered.
+ tools/01 keeps the ENTRY_CLEAR square (768 units round the entry) free of trunks and the stone stands 320 north
+ of the entry, so the outer ring stays inside it. Nodes (standards, growths, pillars) stay where they are.}
 Float Property STALL_SECONDS = 60.0 AutoReadOnly
 {No kill for this long with LAST_FEW or fewer alive: every remaining spawn that cannot see the player is brought
  to them, wherever it stands (NO_KILL_SECONDS only fetches the far ones), and a spawn bleeding out at 0 Health is
@@ -279,7 +289,8 @@ Float LastKillAt = 0.0
 Float LastGatherAt = 0.0
 Float CorpseWipeAt = 0.0
 Bool InTick = False
-Bool ForceNext = False                          ; the stone asked for the next wave; the loop acts on it (ForceNextWave)
+Bool GatherAsked = False                        ; the stone asked for a gather; the loop acts on it (GatherToStone)
+ObjectReference GatherStone = None              ; the stone the player activated for it
 Int StallTraces = 0                             ; per wave: how many times the remaining spawns were logged
 Float TickStarted = 0.0
 Int EPRank = 0
@@ -748,7 +759,7 @@ Function StoneActivated(ObjectReference akStone)
 		If Running && RunMsg != None
 			Int choice = RunMsg.Show()
 			If choice == 0
-				ForceNextWave()
+				GatherToStone(akStone)
 			ElseIf choice == 1
 				EndRun(False)
 			EndIf
@@ -929,18 +940,16 @@ Function Tick()
 		EndRun(True)                            ; fallback for the alias's OnEnterBleedout (Enderal has no health regen, so nobody gets up)
 		Return
 	EndIf
-	If ForceNext
-		ForceNext = False
-		If WaveActive
-			Debug.Trace("ZFW: wave " + Wave + " forced on by the stone with " + CountAlive() + " spawns left")
-			TraceSpawns("forced")
-			ClearSpawns()                       ; whatever still stands is taken by the fog; no caches for a forced wave
-			WaveActive = False
-			CorpseWipeAt = Utility.GetCurrentRealTime()
+	If GatherAsked
+		GatherAsked = False
+		If WaveActive && GatherStone != None
+			GatherAll(GatherStone)
 		Else
-			Debug.Trace("ZFW: the next wave called from the stone between waves")
+			Debug.Trace("ZFW: the stone called between waves: the next wave comes")
+			Debug.Notification("Nothing stands in the fog. The next wave comes.")
+			NextWaveAt = Utility.GetCurrentRealTime() + FORCED_WAVE_DELAY
 		EndIf
-		NextWaveAt = Utility.GetCurrentRealTime() + FORCED_WAVE_DELAY
+		GatherStone = None
 	EndIf
 	If WaveActive
 		Int alive = ProcessDeaths()
@@ -1191,7 +1200,7 @@ Function SpawnWave(Int aiWave)
 	LastKillAt = Utility.GetCurrentRealTime()
 	LastGatherAt = 0.0
 	StallTraces = 0
-	ForceNext = False
+	GatherAsked = False
 	If bossWave
 		WaveSize.SetValue(count - 1)
 	Else
@@ -1438,7 +1447,7 @@ EndFunction
 
 Function TraceSpawns(String asWhy)
 	{Every spawn still in the array, with what decides whether it can die: outside the trace budget, at most
-	 a few times per wave (the stall log and the stone's forced wave). The 2026-11-14 stalls left no trace at all.}
+	 a few times per wave (the stall log and the stone's gather). The 2026-11-14 stalls left no trace at all.}
 	Int i = 0
 	While i < Spawned.Length
 		Actor a = Spawned[i]
@@ -1449,14 +1458,74 @@ Function TraceSpawns(String asWhy)
 	EndWhile
 EndFunction
 
-Function ForceNextWave()
-	{The stone's "Call the next wave" (curator, 2026-11-15). Only a flag: the loop acts on it in its own tick, so
-	 this never runs beside SpawnWave or ProcessDeaths (the InTick rule).}
+Function GatherToStone(ObjectReference akStone)
+	{The stone's "Call them to the stone" (curator, 2026-11-20; from 2026-11-15 to then it wiped the wave and spawned
+	 the next). Only a flag and the stone: the loop acts on them in its own tick, so this never runs beside SpawnWave
+	 or ProcessDeaths (the InTick rule). Between waves the call brings the next wave at once instead.}
 	If !Running
 		Return
 	EndIf
-	ForceNext = True
+	GatherStone = akStone
+	GatherAsked = True
 	Debug.Notification("The fog stirs.")
+EndFunction
+
+Function GatherAll(ObjectReference akStone)
+	{Every living spawn, then every living Lightborn minion, set on the ring round the stone (GATHER_RING) and
+	 restarted on the player. The wave goes on: nothing is killed, no cache is skipped. Logged like a stall.}
+	Int n = 0
+	Int i = 0
+	While i < Spawned.Length
+		Actor a = Spawned[i]
+		If a != None && !a.IsDead()
+			n += 1
+		EndIf
+		i += 1
+	EndWhile
+	Int minions = 0
+	If LightbornRef != None
+		minions = (LightbornRef as ZFW_LightbornScript).LivingMinions()
+	EndIf
+	Debug.Trace("ZFW: wave " + Wave + ": the stone gathers " + n + " spawns and " + minions + " Lightborn minions to it")
+	TraceSpawns("gathered")
+	Int k = 0
+	i = 0
+	While i < Spawned.Length
+		Actor a = Spawned[i]
+		If a != None && !a.IsDead()
+			GatherOne(a, akStone, k, n + minions)
+			k += 1
+		EndIf
+		i += 1
+	EndWhile
+	If minions > 0
+		(LightbornRef as ZFW_LightbornScript).GatherMinions(akStone, k, n + minions)
+	EndIf
+	LastGatherAt = Utility.GetCurrentRealTime()
+	Debug.Notification("The fog brings them to the stone.")
+EndFunction
+
+Function GatherOne(Actor akActor, ObjectReference akStone, Int aiIndex, Int aiTotal)
+	{Spot aiIndex of aiTotal on the gather ring: the first GATHER_INNER spread round GATHER_RING, the rest round
+	 GATHER_RING_OUTER; GATHER_DROP above the stone, so the actor lands on the ground. Called by the Lightborn script
+	 for its minions too (one shared ring).}
+	Float r = GATHER_RING
+	Float ang
+	If aiTotal <= GATHER_INNER
+		ang = 360.0 * aiIndex / aiTotal
+	ElseIf aiIndex < GATHER_INNER
+		ang = 360.0 * aiIndex / GATHER_INNER
+	Else
+		r = GATHER_RING_OUTER
+		ang = 360.0 * (aiIndex - GATHER_INNER) / (aiTotal - GATHER_INNER)
+	EndIf
+	If TraceBudget > 0
+		TraceBudget -= 1
+		Debug.Trace("ZFW: gathered " + akActor.GetDisplayName() + " (" + akActor + ") from " + akActor.GetDistance(akStone) + " units off the stone to the ring at " + r)
+	EndIf
+	akActor.MoveTo(akStone, r * Math.Cos(ang), r * Math.Sin(ang), GATHER_DROP, False)
+	akActor.StopCombat()
+	akActor.StartCombat(PlayerRef)
 EndFunction
 
 ObjectReference Function MarkerNearPlayer()
@@ -1860,7 +1929,7 @@ Function SpawnLightborn(Int aiKind)
 	LastKillAt = Utility.GetCurrentRealTime()
 	LastGatherAt = 0.0
 	StallTraces = 0
-	ForceNext = False
+	GatherAsked = False
 	WaveSize.SetValue(1)
 	ShowBanner(OBJ_LB0 + aiKind)
 	Debug.Trace("ZFW: wave " + Wave + ": Lightborn " + aiKind + " (" + a.GetDisplayName() + ") manifests")

@@ -49,7 +49,7 @@ ID_TIERS = [0x807, 0x808, 0x809, 0x80A, 0x80B]
 ID_POTIONS = 0x80D
 ID_BEST, ID_WAVE = 0x80E, 0x80F
 ID_ENTER_MSG, ID_LEAVE_MSG = 0x810, 0x811
-ID_RUN_MSG = 0x81E                    # the stone during a run: call the next wave / leave / stay (2026-11-15)
+ID_RUN_MSG = 0x81E                    # the stone during a run: gather what is left to it / leave / stay (2026-11-15; a gather since 11-20)
 # The Rogue (2026-11-15, curator): a man in the Set of the Tracker sitting on the fence base by the Castle Bleakstar
 # road sign in Dark Valley takes the player in; the Vyn stone is retired (the exit stone in the wood stays). His
 # records: NPC, outfit, two top-level dialogue branches (take me / what is it) with their topics and responses.
@@ -771,8 +771,8 @@ def main():
         ID_LEAVE_MSG, 'ZFW_LeaveMsg', 'Leave the Fog Wood? The run ends here.', ['Leave', 'Stay']))
     write(os.path.join(OUT, 'Messages', 'ZFW_RunMsg - %06X_%s.yaml' % (ID_RUN_MSG, PLUGIN)), message(
         ID_RUN_MSG, 'ZFW_RunMsg',
-        'The fog waits. Call the next wave now - whatever still stands is taken by the fog - or leave the wood? The run ends if you leave.',
-        ['Call the next wave', 'Leave the Fog Wood', 'Stay']))
+        'The fog waits. Call whatever still stands to the stone, so the wave can end here, or leave the wood? The run ends if you leave.',
+        ['Call them to the stone', 'Leave the Fog Wood', 'Stay']))
     # The Rogue who takes the player in (2026-11-15).
     write(os.path.join(OUT, 'Outfits', 'ZFW_RogueOutfit - %06X_%s.yaml' % (ID_ROGUE_OUTFIT, PLUGIN)),
           ['FormKey: ' + fk(ID_ROGUE_OUTFIT), 'EditorID: ZFW_RogueOutfit', 'Items:'] + ['- ' + k for k in TRACKER_SET if not k.startswith('0508C6')] + ['- ' + fk(ID_DAKEYRAS_CUIRASS)])
