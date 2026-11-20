@@ -21,6 +21,9 @@ Race: 013744:Skyrim.esm
 AttackRace: 013744:Skyrim.esm
 ActorEffect:
 - 0D2056:Skyrim.esm
+Perks:
+- Perk: 0042E2:Zenderal - Fog Wood.esp
+  Rank: 1
 AIData:
   Aggression: Aggressive
   Confidence: Foolhardy

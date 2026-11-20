@@ -15,6 +15,14 @@ Writes, all in the 0x4200 block (FogWood.md has the table):
     stood on end; the mesh ships in Patch Collection, referenced by path, nothing copied); 7 LIGH
     ZFW_LB_ManifestLight<kind> in each god's colour (MANIFEST_COLORS) + FLST ZFW_LB_ManifestLights. The script
     fetches them by FormID (ZFW_ArenaQuest.ManifestBegin), so no quest property and no QUEST_VERSION bump.
+  * The spell temper (curator, 2026-11-20, after Tyr's Railbolt nearly killed a 600-Health player from range: 'all
+    offensive spells the Lightborn use need toning way down', at least 75%): hidden PERK ZFW_LB_SpellTemper on every
+    Lightborn record and the double, Mod Spell Magnitude x SPELL_TEMPER whenever the target is the player (GetIsID
+    Player), a teammate or a commanded actor, and the spell has no ZFW_LB_Mechanic keyword (KYWD on the ZFW_LB_Slow
+    effect: Chronal Drag and Binding Chains keep their slows). Self-casts (heals, the pillar ward) are untouched, and
+    so are Kittytail's, Triumvirate's and Prophecy's records: the player's own copies of these spells keep their
+    numbers. Script damage (Esara's marked strike, Erodan's blast, Irlanda's sin) is a share of the player's base
+    Health and is not touched here.
   * LIGH ZFW_LanternPost: Riften's lamp post mesh as a flickering light (no shadow), three placed per wave on free
     cache markers, taken away when the next wave is called.
   * 7 NPCs ZFW_LB_<name>: faces from Enderal's own NPCs through a Traits template (their facegen ships in Enderal's
@@ -68,6 +76,8 @@ ID_TOPIC0 = 0x4290                           # Arrive, Wounded, Attack, PowerAtt
 ID_INFO0, INFO_STRIDE = 0x42A0, 8            # per Lightborn: arrive, wounded, attack1, attack2, power, taunt1, taunt2, death
 ID_MANIFEST_WTHR, ID_BEAM, ID_MLIGHT0, ID_MLIGHT_LIST = 0x42D8, 0x42D9, 0x42DA, 0x42E1   # the emergence: weather, beam, 7 lights (..0x42E0), list
 MANIFEST_TIER, MANIFEST_FOG = 7, (900, 850)  # the manifest weather: tier 7's colours, fog far day/night (the tiers end at 1100/1000)
+ID_TEMPER_PERK, ID_MECHANIC_KYWD = 0x42E2, 0x42E3   # the spell temper perk; the keyword that exempts our mechanic spells from it
+SPELL_TEMPER = 0.25                          # every Lightborn spell at the player lands at this share of its magnitude (curator: at least -75%)
 BEAM_MODEL = r'Zenderal\ArgentVerdict\VerdictSmiteBeam.nif'   # Argent Verdict tools/03's sky_beam, in Patch Collection
 MANIFEST_COLORS = dict(Tyr='#00FFB040', Esara='#0080B0FF', Morala='#0060E080', Irlanda='#00FFFFFF',
                        Saldrin='#00B060FF', Erodan='#00FF7030', Malphas='#00FFE080')   # war gold, pale blue, green, white, violet, ember, holy gold
@@ -363,6 +373,30 @@ def mgef(local, edid, name, av, desc='', timed=None, flags=('Recover', 'NoDurati
     return lines
 
 
+def temper_perk():
+    """Hidden perk: Mod Spell Magnitude x SPELL_TEMPER when the spell lacks the ZFW_LB_Mechanic keyword (tab 1, the spell)
+    and the target is the player, a teammate or a commanded actor (tab 2). Shape: Enemy Threat's ZET_BossPerk."""
+    def cond(data, value, or_flag=False):
+        out = ['    - MutagenObjectType: ConditionFloat']
+        if or_flag:
+            out += ['      Flags:', '      - OR']
+        out += ['      Data:'] + ['        ' + d for d in data] + ['      ComparisonValue: %d' % value]
+        return out
+    lines = ['FormKey: ' + fk(ID_TEMPER_PERK), 'EditorID: ZFW_LB_SpellTemper', 'SkyrimMajorRecordFlags:', '- NotPlayable',
+             'Name:', '  TargetLanguage: English', '  Value: ' + quoted('Lightborn Temper'),
+             'Description:', '  TargetLanguage: English',
+             '  Value: ' + quoted('The fog holds back a dead god: every spell a Lightborn casts at you or your allies lands at %d%% of its strength.' % int(SPELL_TEMPER * 100)),
+             'NumRanks: 1', 'Hidden: True', 'Effects:', '- MutagenObjectType: PerkEntryPointModifyValue', '  Conditions:',
+             '  - RunOnTabIndex: 1', '    Conditions:']
+    lines += cond(['MutagenObjectType: EPMagic_SpellHasKeywordConditionData', 'Keyword: ' + fk(ID_MECHANIC_KYWD)], 0)
+    lines += ['  - RunOnTabIndex: 2', '    Conditions:']
+    lines += cond(['MutagenObjectType: GetIsIDConditionData', 'Object: 000007' + SK], 1, True)
+    lines += cond(['MutagenObjectType: GetPlayerTeammateConditionData'], 1, True)
+    lines += cond(['MutagenObjectType: IsCommandedActorConditionData'], 1)
+    lines += ['  EntryPoint: ModSpellMagnitude', '  PerkConditionTabCount: 3', '  Modification: Multiply', '  Value: ' + repr(float(SPELL_TEMPER))]
+    return lines
+
+
 def spell(local, edid, name, desc, effects, ability=True, cost=0):
     lines = ['FormKey: ' + fk(local), 'EditorID: ' + edid, 'Name:', '  TargetLanguage: English', '  Value: ' + quoted(name),
              'MenuDisplayObject: ' + MENU_OBJECT, 'EquipmentType: ' + EQUIP_TYPE_BOTH, 'Description:', '  TargetLanguage: English',
@@ -444,6 +478,7 @@ def npc(local, edid, lb, kind, double=False):
         lines += ['ActorEffect:', '- ' + fk(ID_AB_LIGHTBORN)]
     else:
         lines += ['ActorEffect:', '- 0D2056' + SK]                     # GhostAbilityNew: the doubles are see-through
+    lines += ['Perks:', '- Perk: ' + fk(ID_TEMPER_PERK), '  Rank: 1']   # the spell temper: x SPELL_TEMPER on every spell at the player
     if lb.get('items'):
         lines += ['Items:']
         for key, count in lb['items']:
@@ -590,7 +625,11 @@ def main():
                archetype=['Archetype:', '  MutagenObjectType: MagicEffectLightArchetype', '  Association: ' + fk(ID_AURA_LIGHT)],
                extra=['HitShader: ' + fk(ID_AURA_SHADER)]))
     write(os.path.join(OUT, 'MagicEffects', 'ZFW_LB_Slow - %06X_%s.yaml' % (ID_SLOW_MGEF, PLUGIN)),
-          mgef(ID_SLOW_MGEF, 'ZFW_LB_Slow', 'Held', 'SpeedMult', desc='Slowed.', timed=True, flags=('Recover', 'Detrimental', 'Hostile')))
+          mgef(ID_SLOW_MGEF, 'ZFW_LB_Slow', 'Held', 'SpeedMult', desc='Slowed.', timed=True, flags=('Recover', 'Detrimental', 'Hostile'),
+               extra=['Keywords:', '- ' + fk(ID_MECHANIC_KYWD)]))      # exempt from the spell temper: a slow is the mechanic, not damage
+    write(os.path.join(OUT, 'Keywords', 'ZFW_LB_Mechanic - %06X_%s.yaml' % (ID_MECHANIC_KYWD, PLUGIN)),
+          ['FormKey: ' + fk(ID_MECHANIC_KYWD), 'EditorID: ZFW_LB_Mechanic', "Color: '#00000000'"])
+    write(os.path.join(OUT, 'Perks', 'ZFW_LB_SpellTemper - %06X_%s.yaml' % (ID_TEMPER_PERK, PLUGIN)), temper_perk())
     ab = {tag: fk(ID_MGEF0 + n) for n, tag in enumerate(EFFECT_ORDER)}
     # the Lightborn's own ability: the gold aura + resistances; the pillar ward; Esara's drag; Irlanda's chains
     write(os.path.join(OUT, 'Spells', 'ZFW_LB_AbLightborn - %06X_%s.yaml' % (ID_AB_LIGHTBORN, PLUGIN)),
@@ -664,7 +703,7 @@ def main():
                 prev = local
     patch_quest(dark)
     patch_script(gear_block())
-    print('Lightborn records written: %d weathers + manifest, lantern, %d effects, %d blessings, %d NPCs + double, %d weapons, 3 nodes, %d topics / %d lines; emergence beam + 7 lights; quest patched, script gear block regenerated'
+    print('Lightborn records written: %d weathers + manifest, lantern, %d effects, %d blessings, %d NPCs + double, %d weapons, 3 nodes, %d topics / %d lines; emergence beam + 7 lights; spell temper perk + keyword; quest patched, script gear block regenerated'
           % (DARK_TIERS, len(EFFECT_ORDER) + 2, len(LIGHTBORN), len(LIGHTBORN), len(OWN_WEAPONS), len(topics), len(LIGHTBORN) * len(LINE_SLOTS)))
     return 0
 

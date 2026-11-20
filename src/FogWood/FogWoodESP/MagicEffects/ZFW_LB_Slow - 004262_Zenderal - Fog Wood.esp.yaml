@@ -13,6 +13,8 @@ Archetype:
   ActorValue: SpeedMult
 CastType: FireAndForget
 TargetType: TargetActor
+Keywords:
+- 0042E3:Zenderal - Fog Wood.esp
 SkillUsageMultiplier: 1
 DualCastScale: 1
 CastingSoundLevel: Silent

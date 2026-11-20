@@ -703,6 +703,7 @@ an open design question, not a bug of this build.
 | `0x4290`-`0x4295` | DIAL `ZFW_LB_Arrive`, `ZFW_LB_Wounded` (Misc Idle, gated), `ZFW_LB_Attack`, `ZFW_LB_PowerAttack`, `ZFW_LB_Taunt`, `ZFW_LB_Death` (Combat) |
 | `0x42A0`-`0x42D7` | INFO `ZFW_LB_<name>_<slot>`: 8 a Lightborn (arrive, wounded, attack_1/2, power, taunt_1/2, death), `0x42A0 + 8 * kind + slot` |
 | `0x42D8`-`0x42E1` | The emergence (2026-11-20): WTHR `ZFW_LB_Manifest`, ACTI `ZFW_LB_Beam`, LIGH `ZFW_LB_ManifestLight<name>` x7 (`0x42DA`-`0x42E0`), FLST `ZFW_LB_ManifestLights`; fetched by FormID, no quest property |
+| `0x42E2`-`0x42E3` | The spell temper (2026-11-20): hidden PERK `ZFW_LB_SpellTemper` on all 8 NPC records (Mod Spell Magnitude x0.25 at the player / teammates / commanded actors, spells without the keyword), KYWD `ZFW_LB_Mechanic` on `ZFW_LB_Slow` |
 
 A regeneration with the same `SEED` and parameters gives the same IDs. **Changing the patch size, the tree
 rules or the seed renumbers the refs**: fine while nothing ships, never after.
@@ -811,8 +812,26 @@ wave's tier back with `RestoreDarkness`, the mist stays until `LightbornCleanup`
 line. A run that ends mid-emergence unmakes the shape (`ManifestAborted`). Forms by FormID (`PLUGIN_FILE` +
 Skyrim.esm), so no new quest property and `QUEST_VERSION` stays 3. No screen flash or blur (NoScreenFlashes is
 the curator's taste); the camera-attached fog art objects were considered and dropped (no vanilla MGEF uses them).
-Unverified in game. After wave 35 the theme bosses return. The Lightborn's death grants the blessing (Tick's
-cleared branch) and places the boss-wave caches as before. Their records:
+Unverified in game.
+
+**The spell temper (2026-11-20).** Tyr's Railbolt nearly killed the curator from range (600 Health, Adept). The
+records explain most of it: EGO sets Adept to 1.6x damage taken by the player, every Lightborn casts its pack's
+top spells (Chaos Furnace 180, Rupture Comet 240, Gale Fans 240, Absolution 180 a second, Grand Cross 180, Railbolt
+120 Health + 80 Magicka) and Enemy Threat adds up to 25% once the player holds Prophecy points. Curator: "all
+offensive spells the Lightborn use need toning way down", at least 75%, and "the average player at level 50 doesn't
+have 600+ health". So every Lightborn record and the double carry the hidden perk `ZFW_LB_SpellTemper` (`0x42E2`):
+Mod Spell Magnitude x0.25 (`SPELL_TEMPER` in tools/07) when the spell has no `ZFW_LB_Mechanic` keyword (tab 1) and
+the target is the player (`GetIsID Player`), a teammate or a commanded actor (tab 2), the shape of Enemy Threat's
+boss perk and vanilla Necromage. The keyword (`0x42E3`) sits on the `ZFW_LB_Slow` effect, so Chronal Drag and
+Binding Chains keep their slows; self-casts (Boon, Flash Heal, Chains of Light, the pillar ward) are untouched; the
+packs' records are not overridden, so the player's own copies of these spells keep their numbers. At Adept the
+beam is now 72 a second, the comet 96, Railbolt 48 + 32 Magicka. Not changed: the melee (`LB_DAMAGE_MULT` 1.6 on
+weapons of 48-70: Erodan's power attack is 576 before armor at Adept), the script damage in shares of base Health
+(marked strike 30%, blast 15%, sin 8%), and Tyr's soldiers, whose Enderal records carry `ActorTypeBoss`, so Enemy
+Threat gives the level-25 spectres its boss package. Unverified in game.
+
+After wave 35 the theme bosses return. The Lightborn's death grants the blessing (Tick's cleared branch) and places
+the boss-wave caches as before. Their records:
 
 | Kind / wave | Face + voice (Traits template) | Armour (Dread Sovereign, by FormID) | Weapon | Style | Magic |
 |---|---|---|---|---|---|
