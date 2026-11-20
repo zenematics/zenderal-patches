@@ -1,0 +1,28 @@
+FormKey: 0042A0:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_Tyr_arrive
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'I was Tyr. Father of the Lightborn, lord of Inodan at the edge of the world. The fog remembers my banners... so raise your blade, and let us see what it remembers of you.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 004220:Zenderal - Fog Wood.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 004200:Zenderal - Fog Wood.esp
+  ComparisonValue: 1

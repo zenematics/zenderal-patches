@@ -1,0 +1,23 @@
+FormKey: 0042CF:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_Lethani_death
+Flags: {}
+PreviousDialog: 0042C7:Zenderal - Fog Wood.esp
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Finally... quiet... tell them... the outcast... laughed...'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 004225:Zenderal - Fog Wood.esp
+  ComparisonValue: 1

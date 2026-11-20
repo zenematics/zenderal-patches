@@ -1,0 +1,23 @@
+FormKey: 0042D7:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_Malphas_death
+Flags: {}
+PreviousDialog: 0042CF:Zenderal - Fog Wood.esp
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Tell the Order... their god... was never there... only the fog... and the dark...'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 004226:Zenderal - Fog Wood.esp
+  ComparisonValue: 1

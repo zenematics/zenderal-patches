@@ -1,0 +1,9 @@
+FormKey: 004292:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_Attack
+Name:
+  TargetLanguage: English
+  Value: ZFW_LB_Attack
+Quest: 000804:Zenderal - Fog Wood.esp
+Category: Combat
+Subtype: Attack
+SubtypeName: ATCK

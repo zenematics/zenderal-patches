@@ -195,6 +195,84 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: RunMsg
       Object: 00081E:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LanternPost
+      Object: 004204:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Darkness
+      Object: 004203:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Lightborn
+      Object: 004201:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Blessings
+      Object: 004202:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SayGate
+      Object: 004200:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TopicArrive
+      Object: 004290:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TopicWounded
+      Object: 004291:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ManifestShader
+      Object: 004206:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ManifestSound
+      Object: 03F869:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ManifestBurst
+      Object: 0225AF:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ChronalDrag
+      Object: 00420B:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BindingChains
+      Object: 00420C:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PillarWard
+      Object: 00420A:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PillarBase
+      Object: 004248:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: StandardBase
+      Object: 004249:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: GrowthBase
+      Object: 00424A:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MarkLight
+      Object: 004209:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: QyraDouble
+      Object: 004227:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SpectralWarrior
+      Object: 107183:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SpectralArcher
+      Object: 04807E:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SpectralChampion
+      Object: 0B631B:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FutureStrike
+      Object: 03BC85:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: UnstableBlast
+      Object: 13C22B:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: RemembranceEffect
+      Object: 00425F:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: GhostAbility
+      Object: 0D2056:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: StaggerSpell
+      Object: 01E8E7:Enderal - Forgotten Stories.esm
   FileName: ''
   Aliases:
   - Property:
@@ -613,6 +691,7 @@ Name:
 Flags:
 - StartGameEnabled
 Type: Misc
+Priority: 80
 TextDisplayGlobals:
 - 00080F:Zenderal - Fog Wood.esp
 - 000819:Zenderal - Fog Wood.esp
@@ -948,6 +1027,48 @@ Objectives:
   DisplayText:
     TargetLanguage: English
     Value: 'Wave <Global=ZFW_CurrentWave>: <Alias=ZFW_Spawn01> leads <Global=ZFW_WaveSize> Restless Spirits'
+  Targets: []
+- Index: 90
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Wave <Global=ZFW_CurrentWave>: the fog takes the shape of Tyr, Father of the Lightborn.'
+  Targets: []
+- Index: 91
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Wave <Global=ZFW_CurrentWave>: the fog takes the shape of Eon, Keeper of the Hours.'
+  Targets: []
+- Index: 92
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Wave <Global=ZFW_CurrentWave>: the fog takes the shape of Morala, The Word of Kilé.'
+  Targets: []
+- Index: 93
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Wave <Global=ZFW_CurrentWave>: the fog takes the shape of Cuthbert, Judge of the Old Rites.'
+  Targets: []
+- Index: 94
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Wave <Global=ZFW_CurrentWave>: the fog takes the shape of Qyra, Seer of the Golden Rivers.'
+  Targets: []
+- Index: 95
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Wave <Global=ZFW_CurrentWave>: the fog takes the shape of Lethani, The Outcast.'
+  Targets: []
+- Index: 96
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Wave <Global=ZFW_CurrentWave>: the fog takes the shape of Malphas, Guardian of the Gods.'
   Targets: []
 Aliases:
 - ID: 0

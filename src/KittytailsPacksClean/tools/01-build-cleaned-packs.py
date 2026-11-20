@@ -39,6 +39,9 @@ PACKS = {
     # interiors, locations (FortSungardLocation 019185 override), and the Skyrim story: quests, dialogue, scenes.
     "KittyClass_DarkWarrior.esp": ("A Dark Warrior's Tale",
                                    ('NAVI', 'CELL', 'WRLD', 'LCTN', 'QUST', 'DIAL', 'DLBR', 'DLVW', 'SCEN'), (3078, 155), '1.39'),
+    # Dark Hierophant Magic (2026-11-20, the Fog Wood's Malphas casts it): CELL = its tomes placed in Dawnguard's
+    # DLC1FalmerTemple01 00384F, an override of a cell an empty stub ESM never defines here.
+    'Ghostlight.esl': ('Dark Hierophant Magic', ('CELL',), (22, 4), '1.43'),
 }
 # single records to drop from a group that stays: plugin -> {(group, raw FormID as stored, master index included)}.
 # KittySpellPack01's override of Skyrim NPC dunHagsEndHagraven 09D257 - a placed reference in Enderal (cell

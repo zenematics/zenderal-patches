@@ -1,0 +1,25 @@
+FormKey: 0042A2:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_Tyr_attack_1
+Flags:
+  Flags:
+  - Random
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Inodan!'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 004220:Zenderal - Fog Wood.esp
+  ComparisonValue: 1

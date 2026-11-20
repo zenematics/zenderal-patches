@@ -1,0 +1,20 @@
+FormKey: 004270:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_BlessTyr
+Name:
+  TargetLanguage: English
+  Value: 'Tyr''s Resolve'
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'The father of the gods stands at your shoulder: armor rating 300, Health 150.'
+BaseCost: 0
+Type: Ability
+ChargeTime: 0.5
+Effects:
+- BaseEffect: 004250:Zenderal - Fog Wood.esp
+  Data:
+    Magnitude: 300.0
+- BaseEffect: 004251:Zenderal - Fog Wood.esp
+  Data:
+    Magnitude: 150.0

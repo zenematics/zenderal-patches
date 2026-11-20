@@ -1,22 +1,27 @@
-"""Voice the Rogue's three lines from the curator's recordings (Motion Array voice-over, 2026-11-19).
+"""Voice the Fog Wood's lines from the curator's recordings (Motion Array voice-over, 2026-11-19).
 
-The Rogue (NPC 0x81F, voice type VT_Male_Bandit01 088CEB) speaks on the arena quest ZFW_Arena: five player topics
-(Take me / What is it / Who are you / What walks in the fog / Anything to gain), the god-mode refusal on "Take me",
-three random hellos and two goodbyes - 15 lines, LINES below (recording name -> INFO EditorID + response number;
---lines prints them with their texts). Each needs a .fuz (xWMA audio + FaceFX lip sync) at
-    Sound\\Voice\\Zenderal - Fog Wood.esp\\VT_Male_Bandit01\\<quest[:10]>_<topic[:25 - len(quest[:10])]>_<00 + local ID>_<n>.fuz
+Two sets (--set): `rogue` - Dakeyras (NPC 0x81F, voice type VT_Male_Bandit01 088CEB): five player topics (Take me /
+What is it / Who are you / What walks in the fog / Anything to gain), the god-mode refusal on "Take me", three random
+hellos and two goodbyes, 15 lines (ROGUE_LINES: recording name -> INFO EditorID + response number); `lightborn` - the
+seven Lightborn of tools/07, 8 lines each (<name>_arrive, _wounded, _attack_1, _attack_2, _power, _taunt_1, _taunt_2,
+_death), each in ITS OWN voice type's folder (the Traits template's: tools/07 LIGHTBORN[...]['voice']).
+--lines prints a set with its texts; --markdown writes them as a document for the recording session.
+
+Each line needs a .fuz (xWMA audio + FaceFX lip sync) at
+    Sound\\Voice\\Zenderal - Fog Wood.esp\\<voice type>\\<quest[:10]>_<topic[:25 - len(quest[:10])]>_<00 + local ID>_<n>.fuz
 The engine builds that name from the quest EditorID cut to 10 characters, the topic EditorID cut so both make 25, and
 the response's FormID with the plugin index as 00 (measured on 219 of Enderal's own files in L - Voices.bsa: quest
 BanditDialogue -> banditdial_ + 15 topic characters, FS_NQ01 -> 18, MQ05 -> 21). Without the file a line's subtitle
-flashes by in a moment (the list has no Fuz Ro D'oh); with it he speaks and his mouth moves.
+flashes by in a moment (the list has no Fuz Ro D'oh); with it the speaker talks and the mouth moves.
 
 Pipeline, all from the Creation Kit install (tools.json papyrusCompiler's Root/Tools): the recording to 44.1 kHz
 16-bit mono PCM (numpy), LipGenerator.exe (FaceFX, FonixData.cdf) with the record's own text -> .lip, xwmaencode.exe
 -> .xwm, LIPFuzer.exe -> .fuz, copied into the voice folder of Zenderal - Patch Collection (not committed).
 
 Usage:
-    python src/FogWood/tools/03-install-rogue-voice.py --lines              # print the lines to record
-    python src/FogWood/tools/03-install-rogue-voice.py --src <folder>       # <name>.wav or <name>.mp3 per line
+    python src/FogWood/tools/03-install-rogue-voice.py --lines [--set lightborn]      # print the lines to record
+    python src/FogWood/tools/03-install-rogue-voice.py --set lightborn --markdown arch-docs/patches/FogWoodLightbornLines.md
+    python src/FogWood/tools/03-install-rogue-voice.py --src <folder> [--set lightborn]   # <name>.wav or <name>.mp3 per line
         [--silent]        a line with no recording gets a silent .fuz of its reading time (subtitle stays up)
         [--target <MO2 mod folder>]   default <modlistRoot>/mods/Zenderal - Patch Collection
 WAV (PCM 8/16/24/32-bit, any rate, mono or stereo) is read directly; MP3/M4A/OGG/FLAC through imageio-ffmpeg's
@@ -24,11 +29,11 @@ bundled ffmpeg (installed here; Motion Array exports MP3).
 """
 import argparse
 import glob
+import importlib.util
 import json
 import os
 import re
 import shutil
-import struct
 import subprocess
 import sys
 import tempfile
@@ -45,8 +50,8 @@ LIPGEN = os.path.join(CK_TOOLS, 'LipGen', 'LipGenerator', 'LipGenerator.exe')
 LIPFUZER = os.path.join(CK_TOOLS, 'LipGen', 'LipFuzer', 'LIPFuzer.exe')
 XWMAENCODE = os.path.join(CK_TOOLS, 'Audio', 'xwmaencode.exe')
 PLUGIN = 'Zenderal - Fog Wood.esp'
-VOICE_TYPE = 'VT_Male_Bandit01'
-LINES = {                                   # recording name -> (INFO EditorID, response number)
+ROGUE_VOICE = 'VT_Male_Bandit01'
+ROGUE_LINES = {                             # recording name -> (INFO EditorID, response number)
     'take_1': ('ZFW_RogueTakeInfo', 1),       # Take me to the Fog Wood.
     'tgm_1': ('ZFW_RogueTakeRefuseInfo', 1),  #   ... with god mode on
     'what_1': ('ZFW_RogueWhatInfo', 1),       # What is the Fog Wood?
@@ -63,8 +68,32 @@ LINES = {                                   # recording name -> (INFO EditorID, 
     'bye_1': ('ZFW_RogueByeInfo1', 1),        # goodbyes (random)
     'bye_2': ('ZFW_RogueByeInfo2', 1),
 }
+SLOT_WHEN = {'arrive': 'as the fog takes their shape (scripted, 1.5 s after they appear)',
+             'wounded': 'at half Health (scripted, once)',
+             'attack_1': 'on an attack (random with attack_2)', 'attack_2': 'on an attack (random with attack_1)',
+             'power': 'on a power attack', 'taunt_1': 'a taunt (random with taunt_2)', 'taunt_2': 'a taunt (random with taunt_1)',
+             'death': 'dying'}
 SOURCE_EXTS = ('.wav', '.mp3', '.m4a', '.ogg', '.flac')   # anything but WAV goes through imageio-ffmpeg's ffmpeg
 RATE = 44100
+
+
+def lightborn_module():
+    spec = importlib.util.spec_from_file_location('zfw_lightborn', os.path.join(HERE, '07-build-lightborn.py'))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def line_table(which):
+    """recording name -> (INFO EditorID, response number, voice type folder)."""
+    if which == 'rogue':
+        return {name: (info, n, ROGUE_VOICE) for name, (info, n) in ROGUE_LINES.items()}
+    mod = lightborn_module()
+    out = {}
+    for lb in mod.LIGHTBORN:
+        for slot in mod.LINE_SLOTS:
+            out['%s_%s' % (lb['key'].lower(), slot)] = ('ZFW_LB_%s_%s' % (lb['key'], slot), 1, lb['voice'])
+    return out
 
 
 def read_yaml_scalar(text, key):
@@ -72,8 +101,8 @@ def read_yaml_scalar(text, key):
     return m.group(1).strip() if m else None
 
 
-def load_lines():
-    """From the Spriggit YAML: quest EditorID, and per recording name the topic EditorID, response FormID and text."""
+def load_lines(table):
+    """From the Spriggit YAML: per recording name the quest and topic EditorIDs, response FormID, number, text, voice."""
     quests = {}
     for f in glob.glob(os.path.join(ESP_DIR, 'Quests', '*.yaml')):
         t = open(f, encoding='utf-8').read()
@@ -89,9 +118,9 @@ def load_lines():
                      for n, value in re.findall(r"ResponseNumber: (\d+)\n(?:.*\n)*?\s+Value: '((?:[^']|'')*)'", rt)}
             infos[read_yaml_scalar(rt, 'EditorID')] = (quest, topic, local, texts)
     out = {}
-    for name, (info, n) in LINES.items():
+    for name, (info, n, voice) in table.items():
         quest, topic, local, texts = infos[info]
-        out[name] = (quest, topic, local, n, texts[n])
+        out[name] = (quest, topic, local, n, texts[n], voice)
     return out
 
 
@@ -171,28 +200,57 @@ def build_fuz(work, name, data, text):
     return fuz
 
 
+def markdown(lines, path):
+    """The Lightborn lines as a document for the recording session (one voice type folder per Lightborn)."""
+    mod = lightborn_module()
+    out = ['# The Fog Wood: the Lightborn\'s lines', '',
+           'Seven dead gods the fog gives a shape to, one every fifth wave (5, 10, ... 35), in this order. Record each line',
+           'as `<name>.mp3` (or `.wav`), then `python src/FogWood/tools/03-install-rogue-voice.py --set lightborn --src <folder>`',
+           'installs them. Lines are the texts in the records: change a line in `tools/07-build-lightborn.py` (LIGHTBORN)',
+           'and rebuild if the recording says something else, so the lip sync and the subtitle match.', '',
+           'Canon note: Enderal\'s own book of the Lightborn names Tyr, Irlanda, Saldrin, Morala, Esara, Erodan and Malphas;',
+           'Eon, Cuthbert, Qyra and Lethani are this list\'s names on the domains of Esara (the hours and memory), Erodan',
+           '(the old rites), Saldrin (knowledge, the land of Qyra) and the outcast.', '']
+    for kind, lb in enumerate(mod.LIGHTBORN):
+        out += ['## %d. %s, %s (wave %d)' % (kind + 1, lb['name'], lb['title'], (kind + 1) * 5), '',
+                'Voice folder `Sound\\Voice\\%s\\%s\\` (%s voice; the face is Enderal\'s own).' % (PLUGIN, lb['voice'], 'male' if lb['sex'] == 'M' else 'female'), '',
+                '| Recording | When | Line |', '|---|---|---|']
+        for slot in mod.LINE_SLOTS:
+            name = '%s_%s' % (lb['key'].lower(), slot)
+            text = lines[name][4]
+            out.append('| `%s` | %s | %s |' % (name, SLOT_WHEN[slot], text.replace('|', '\\|')))
+        out.append('')
+    with open(path, 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write('\n'.join(out))
+    print('wrote', path)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--set', default='rogue', choices=('rogue', 'lightborn'), help='whose lines (default: the Rogue)')
     ap.add_argument('--lines', action='store_true', help='print the lines to record and the file names they become')
-    ap.add_argument('--src', help='folder with take_1.wav, what_1.wav, what_2.wav')
+    ap.add_argument('--markdown', help='write the set as a markdown document (the Lightborn recording sheet)')
+    ap.add_argument('--src', help='folder with <name>.wav / <name>.mp3 per line')
     ap.add_argument('--silent', action='store_true', help='a line without a recording gets a silent .fuz of its reading time')
     ap.add_argument('--target', default=os.path.join(TOOLS['modlistRoot'], 'mods', 'Zenderal - Patch Collection'))
     args = ap.parse_args()
-    lines = load_lines()
+    lines = load_lines(line_table(args.set))
+    if args.markdown:
+        markdown(lines, args.markdown)
+        if not args.src:
+            return
     if args.lines or not args.src:
-        print('The Rogue (VT_Male_Bandit01). Record each as <name>.wav or <name>.mp3:\n')
-        for name, (quest, topic, local, n, text) in lines.items():
-            print('%-7s  %s\n         -> Sound\\Voice\\%s\\%s\\%s.fuz\n' % (name, text, PLUGIN, VOICE_TYPE, voice_name(quest, topic, local, n)))
+        print('%s. Record each as <name>.wav or <name>.mp3:\n' % ('The Rogue (VT_Male_Bandit01)' if args.set == 'rogue' else 'The Lightborn'))
+        for name, (quest, topic, local, n, text, voice) in lines.items():
+            print('%-18s  %s\n%s-> Sound\\Voice\\%s\\%s\\%s.fuz\n' % (name, text, ' ' * 20, PLUGIN, voice, voice_name(quest, topic, local, n)))
         if not args.src:
             return
     for exe in (LIPGEN, LIPFUZER, XWMAENCODE):
         assert os.path.isfile(exe), 'missing ' + exe
     assert os.path.isdir(args.target), args.target
-    out_dir = os.path.join(args.target, 'Sound', 'Voice', PLUGIN, VOICE_TYPE)
-    os.makedirs(out_dir, exist_ok=True)
-    work = tempfile.mkdtemp(prefix='rogue_voice_')
+    work = tempfile.mkdtemp(prefix='fogwood_voice_')
     done = 0
-    for name, (quest, topic, local, n, text) in lines.items():
+    for name, (quest, topic, local, n, text, voice) in lines.items():
         src = next((p for p in (os.path.join(args.src, name + ext) for ext in SOURCE_EXTS) if os.path.isfile(p)), None)
         if src:
             wav = src if src.lower().endswith('.wav') else decode_to_wav(src, os.path.join(work, name + '_src.wav'))
@@ -203,15 +261,17 @@ def main():
             data = np.zeros(int(seconds * RATE), dtype=np.float32)
             how = 'SILENT %.1f s' % seconds
         else:
-            print('%-7s  no %s, skipped (use --silent for a silent placeholder)' % (name, os.path.basename(src)))
+            print('%-18s  no %s, skipped (use --silent for a silent placeholder)' % (name, name + '.wav/.mp3'))
             continue
         fuz = build_fuz(work, name, data, text)
+        out_dir = os.path.join(args.target, 'Sound', 'Voice', PLUGIN, voice)
+        os.makedirs(out_dir, exist_ok=True)
         dst = os.path.join(out_dir, voice_name(quest, topic, local, n) + '.fuz')
         shutil.copyfile(fuz, dst)
-        print('%-7s  %s\n         -> %s (%d bytes)' % (name, how, dst, os.path.getsize(dst)))
+        print('%-18s  %s\n%s-> %s (%d bytes)' % (name, how, ' ' * 20, dst, os.path.getsize(dst)))
         done += 1
     shutil.rmtree(work, ignore_errors=True)
-    print('\n%d of %d lines voiced into %s' % (done, len(lines), out_dir))
+    print('\n%d of %d lines voiced into %s' % (done, len(lines), os.path.join(args.target, 'Sound', 'Voice', PLUGIN)))
 
 
 if __name__ == '__main__':

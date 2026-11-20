@@ -1,0 +1,19 @@
+FormKey: 004257:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_B_ResistFrost
+Name:
+  TargetLanguage: English
+  Value: 'Lightborn Frost Resistance'
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- Recover
+- NoDuration
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: ResistFrost
+SkillUsageMultiplier: 1
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''

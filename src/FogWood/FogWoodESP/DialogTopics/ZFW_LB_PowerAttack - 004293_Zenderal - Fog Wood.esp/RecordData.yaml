@@ -1,0 +1,9 @@
+FormKey: 004293:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_PowerAttack
+Name:
+  TargetLanguage: English
+  Value: ZFW_LB_PowerAttack
+Quest: 000804:Zenderal - Fog Wood.esp
+Category: Combat
+Subtype: PowerAttack
+SubtypeName: POAT

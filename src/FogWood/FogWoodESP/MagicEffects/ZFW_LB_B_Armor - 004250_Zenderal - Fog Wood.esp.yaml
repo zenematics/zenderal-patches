@@ -1,0 +1,19 @@
+FormKey: 004250:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_B_Armor
+Name:
+  TargetLanguage: English
+  Value: 'Lightborn Armor'
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- Recover
+- NoDuration
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: DamageResist
+SkillUsageMultiplier: 1
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''

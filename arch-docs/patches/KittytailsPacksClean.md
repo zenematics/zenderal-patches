@@ -50,3 +50,13 @@ plugins before `Zenderal - Prophecy.esp`.
 Rerun the tool after any of these packs updates. It refuses when the dropped groups or records no longer match.
 Prophecy's generator reads the cleaned plugins' YAML from `reference/mods/{AbyssalWindMagic, ObscureMagic,
 ElementalMasteryMagic, ConstellationMagic}` (gitignored), so re-serialize them there too. Unverified in game.
+
+## Ghostlight.esl (Dark Hierophant Magic, 2026-11-20)
+
+The Fog Wood's Malphas casts Dark Hierophant Magic (curator's pick; Kittytail's NPC variants `_BL_NPC_*` by
+`GetFormFromFile`, nothing mastered). Installed from the curator's download as the MO2 mod `Dark Hierophant Magic`
+(`Ghostlight.esl` + `Ghostlight.bsa` only: its `_DISTR.ini` filters Skyrim forms, its plugin ini lowers the particle
+limit), with the cleaned copy `Dark Hierophant Magic - Enderal cleaned plugin (Zenderal)` from `tools/01`: the CELL
+group (22 records, 4 subgroups) is its tomes placed in Dawnguard's `DLC1FalmerTemple01 00384F`, an override of a cell
+the empty stub ESM never defines here. HEDR 190 -> 163. Enabled in Ultra and the co-op profile after `Supernova.esl`.
+Wabbajack: needs the same Include rule as Iron Golem's cleaned copy. Unverified in game.

@@ -633,8 +633,16 @@ def main():
     for sub in ('Quests', 'Activators', 'Factions', 'FormLists', 'Globals', 'Messages', 'Npcs', 'Containers', 'Outfits', 'Colors',
                 'ArmorAddons', 'Armors', 'Packages',
                 'DialogBranches', 'DialogTopics'):
-        if os.path.isdir(os.path.join(OUT, sub)):
-            shutil.rmtree(os.path.join(OUT, sub))
+        d = os.path.join(OUT, sub)
+        if os.path.isdir(d):
+            for entry in os.listdir(d):
+                if entry.startswith(('ZFW_LB_', 'ZFW_Dark', 'ZFW_Lantern')):
+                    continue                    # tools/07's records (rerun 07 after this: it patches the quest written here)
+                p = os.path.join(d, entry)
+                if os.path.isdir(p):
+                    shutil.rmtree(p)
+                else:
+                    os.remove(p)
     assert os.path.isfile(WOLF_SRC), WOLF_SRC
 
     props = obj('PlayerRef', PLAYER_REF) + obj('EPFaction', EP_FACTION) + obj('ArenaFaction', fk(ID_FACTION))

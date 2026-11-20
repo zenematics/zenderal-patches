@@ -1,0 +1,19 @@
+FormKey: 004249:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_Standard
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZFW_LB_NodeScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Arena
+      Object: 000804:Zenderal - Fog Wood.esp
+ObjectBounds:
+  First: -80, -16, 0
+  Second: 79, 16, 422
+Name:
+  TargetLanguage: English
+  Value: 'Tyr''s Standard'
+Model:
+  File: Architecture\Farmhouse\FarmBannerPost01.nif
+  Data: 0x020000000000000000000000
+Flags: []

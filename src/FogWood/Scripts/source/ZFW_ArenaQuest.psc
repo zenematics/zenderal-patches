@@ -63,6 +63,38 @@ Message Property LeaveMsg Auto
 Message Property RunMsg Auto
 {The stone during a run: call the next wave now, leave, or stay (curator, 2026-11-15: waves that never came
  after the last visible kill). Saves made before it exist get it through the QUEST_VERSION restart.}
+Light Property LanternPost Auto
+{The second layer (tools/07, 2026-11-20): LIGH ZFW_LanternPost, three placed on free cache markers each wave.}
+FormList Property Darkness Auto
+{ZFW_LB_Darkness: the wood's own weather, then ZFW_Dark01-10, one tier a wave (ApplyDarkness).}
+FormList Property Lightborn Auto
+{ZFW_LB_Lightborn: the seven bases in wave order (Tyr, Eon, Morala, Cuthbert, Qyra, Lethani, Malphas).}
+FormList Property Blessings Auto
+{ZFW_LB_Blessings: the ability each one leaves the player who kills it, same order; all removed when the run ends.}
+GlobalVariable Property SayGate Auto
+{ZFW_LB_SayGate: 1 while a Lightborn says its arrival line, 2 its wounded line (the INFOs condition on it).}
+Topic Property TopicArrive Auto
+Topic Property TopicWounded Auto
+EffectShader Property ManifestShader Auto
+Sound Property ManifestSound Auto
+Explosion Property ManifestBurst Auto
+Spell Property ChronalDrag Auto
+Spell Property BindingChains Auto
+Spell Property PillarWard Auto
+Spell Property GhostAbility Auto
+Spell Property StaggerSpell Auto
+Activator Property PillarBase Auto
+Activator Property StandardBase Auto
+Activator Property GrowthBase Auto
+Light Property MarkLight Auto
+ActorBase Property QyraDouble Auto
+ActorBase Property SpectralWarrior Auto
+ActorBase Property SpectralArcher Auto
+ActorBase Property SpectralChampion Auto
+Explosion Property FutureStrike Auto
+Explosion Property UnstableBlast Auto
+MagicEffect Property RemembranceEffect Auto
+{Eon's blessing: while the player has it, every kill restores LB_HEALTH_ON_KILL of their Health (ProcessDeaths).}
 
 Int Property BOSS_EVERY = 5 AutoReadOnly
 Int Property MAX_SPAWNS = 30 AutoReadOnly
@@ -218,6 +250,16 @@ Int Property CHESTS_AT_START = 6 AutoReadOnly
 {Fogbound Caches: this many at the start of a run, CHESTS_PER_BOSS more after every boss wave, up to the array.
  Each sits on the navmesh within CHEST_SPREAD of a random spawn marker or the entry.}
 Int Property CHESTS_PER_BOSS = 3 AutoReadOnly
+Int Property LIGHTBORN_EVERY = 5 AutoReadOnly
+{Every this many waves, up to the seventh, the wave is one Lightborn instead of a horde (waves 5-35).}
+Int Property LANTERNS_PER_WAVE = 3 AutoReadOnly
+Int Property OBJ_LB0 = 90 AutoReadOnly
+{Objective OBJ_LB0 + kind: "the fog takes the shape of <name>".}
+Float Property LB_HEALTH_ON_KILL = 0.15 AutoReadOnly
+Float Property LB_DAMAGE_MULT = 1.6 AutoReadOnly
+{AttackDamageMult on every Lightborn (their weapons hit this much harder).}
+Float Property SIN_COOLDOWN = 8.0 AutoReadOnly
+{Cuthbert answers each kind of sin (healing, sorcery, dodging) at most once per this many seconds.}
 
 ObjectReference StoneRef                        ; the retired Vyn stone of saves from before the Rogue (RetireStone)
 ObjectReference RogueRef
@@ -268,6 +310,14 @@ Int[] StillFor
 Int[] FarFor
 Int SavedFriendHits = -1
 Int SavedFriendHitsNC = -1
+ObjectReference[] Lanterns                      ; this wave's lantern posts
+Int[] LanternMarkers                            ; their cache-marker indices (never a cache there, never twice running)
+Actor LightbornRef                              ; the Lightborn of the current wave, if any
+Int LightbornKind = -1
+Bool WoundedSaid = False
+Int DarkTier = -1                               ; the weather tier in force (-1 = none: Vyn's own)
+Float[] SinAt                                   ; Cuthbert: when each sin was last answered
+Int BlessingsGiven = 0
 
 Event OnInit()
 	Spawned = new Actor[40]
@@ -746,6 +796,17 @@ Function StartRun()
 	EndIf
 	ChestCount = 0
 	CacheUsed = new Bool[40]
+	If !LanternMarkers
+		Lanterns = new ObjectReference[3]
+		LanternMarkers = new Int[3]
+	EndIf
+	LanternMarkers[0] = -1
+	LanternMarkers[1] = -1
+	LanternMarkers[2] = -1
+	DarkTier = -1
+	LightbornRef = None
+	LightbornKind = -1
+	BlessingsGiven = 0
 	CurrentWave.SetValue(0)
 	ArenaFaction.SetAlly(ArenaFaction, True, True)    ; the record says so too; members of one faction are not allies by default
 	FriendlyFire(True)
@@ -758,6 +819,7 @@ Function StartRun()
 	Game.FadeOutGame(True, True, 0.0, 1.0)
 	Utility.Wait(1.0)
 	PlayerRef.MoveTo(EntryMarker)
+	ApplyDarkness(1)
 	Utility.Wait(1.0)
 	Game.FadeOutGame(False, True, 0.0, 1.5)
 	PlaceChests(CHESTS_AT_START)
@@ -784,6 +846,10 @@ Function EndRun(Bool abDied)
 	ClearCorpses()
 	ClearDrops()
 	ClearChests()
+	ClearLanterns()
+	LightbornCleanup()
+	RemoveBlessings()
+	ReleaseDarkness()
 	FriendlyFire(False)
 	PlayerRef.StopCombat()
 	PlayerRef.RestoreActorValue("Health", 100000.0)
@@ -881,6 +947,10 @@ Function Tick()
 		If alive == 0
 			WaveActive = False
 			Debug.Trace("ZFW: wave " + Wave + " cleared, " + CorpseCount + " corpses listed")
+			If LightbornKind >= 0
+				GrantBlessing(LightbornKind)
+				LightbornCleanup()
+			EndIf
 			ShowBanner(OBJ_CLEARED)
 			If Wave % BOSS_EVERY == 0
 				PlaceChests(CHESTS_PER_BOSS)
@@ -921,6 +991,9 @@ Int Function ProcessDeaths()
 		If a != None
 			If a.IsDead()
 				LastKillAt = Utility.GetCurrentRealTime()
+				If RemembranceEffect != None && PlayerRef.HasMagicEffect(RemembranceEffect)
+					PlayerRef.RestoreActorValue("Health", LB_HEALTH_ON_KILL * PlayerRef.GetBaseActorValue("Health"))
+				EndIf
 				GiveDrops(a, SpawnedElite[i], SpawnedBoss[i])
 				ClearSlot(i)
 				If CorpseCount < Corpses.Length
@@ -931,6 +1004,10 @@ Int Function ProcessDeaths()
 			Else
 				alive += 1
 				If a.GetActorValue("Health") > 0.0 ; dying: StartCombat on it only logs an error
+					If a == LightbornRef && !WoundedSaid && a.GetActorValuePercentage("Health") < 0.5
+						WoundedSaid = True
+						SayLine(a, 2, TopicWounded)
+					EndIf
 					If Outside(a)                   ; knocked through the edge wall: the player cannot follow
 						Relocate(a)
 					EndIf
@@ -1021,6 +1098,19 @@ Function SpawnWave(Int aiWave)
 	CurrentWave.SetValue(aiWave)
 	If aiWave > BestWave.GetValue() as Int
 		BestWave.SetValue(aiWave)
+	EndIf
+	ApplyDarkness(aiWave)
+	PlaceLanterns()
+	Int lb = -1
+	If Lightborn != None && (aiWave % LIGHTBORN_EVERY) == 0
+		lb = aiWave / LIGHTBORN_EVERY - 1
+		If lb >= Lightborn.GetSize()
+			lb = -1
+		EndIf
+	EndIf
+	If lb >= 0
+		SpawnLightborn(lb)
+		Return
 	EndIf
 	FormList theme = PickTheme(TierFor(aiWave))
 	FormList regulars = theme.GetAt(0) as FormList
@@ -1129,7 +1219,7 @@ Function PlaceChests(Int aiCount)
 	While i < aiCount && ChestCount < Chests.Length
 		Int pick = Utility.RandomInt(0, CacheMarkers.Length - 1)
 		Int tries = 0
-		While CacheUsed[pick] && tries < CacheMarkers.Length
+		While (CacheUsed[pick] || IsLanternMarker(pick)) && tries < CacheMarkers.Length
 			pick = (pick + 1) % CacheMarkers.Length
 			tries += 1
 		EndWhile
@@ -1477,6 +1567,7 @@ Function ClearSlot(Int aiIndex)
 EndFunction
 
 Function ClearSpawns()
+	LightbornCleanup()
 	Int i = 0
 	While i < Spawned.Length
 		Actor a = Spawned[i]
@@ -1620,3 +1711,482 @@ Function SweepType(Int aiFormType)
 		Debug.Trace("ZFW: swept " + swept + " loose refs of form type " + aiFormType)
 	EndIf
 EndFunction
+
+; ======================= The second layer (2026-11-20): darkness, lanterns, the Lightborn =======================
+
+Function ApplyDarkness(Int aiWave)
+	{One tier darker a wave: Darkness[0] is the wood's own weather, then ZFW_Dark01-10 (tools/07). The first is forced
+	 at once (the run starts in it), the rest fade in over the weather's transition.}
+	If Darkness == None || Darkness.GetSize() == 0
+		Return
+	EndIf
+	Int tier = aiWave - 1
+	If tier < 0
+		tier = 0
+	EndIf
+	If tier > Darkness.GetSize() - 1
+		tier = Darkness.GetSize() - 1
+	EndIf
+	If tier == DarkTier
+		Return
+	EndIf
+	Weather w = Darkness.GetAt(tier) as Weather
+	If w == None
+		Return
+	EndIf
+	If DarkTier < 0
+		w.ForceActive(True)
+	Else
+		w.SetActive(True, False)
+	EndIf
+	DarkTier = tier
+EndFunction
+
+Function ReleaseDarkness()
+	If DarkTier >= 0
+		Weather.ReleaseOverride()
+		DarkTier = -1
+	EndIf
+EndFunction
+
+Bool Function IsLanternMarker(Int aiPick)
+	If !LanternMarkers
+		Return False
+	EndIf
+	Return LanternMarkers[0] == aiPick || LanternMarkers[1] == aiPick || LanternMarkers[2] == aiPick
+EndFunction
+
+Function PlaceLanterns()
+	{Three lantern posts on free cache markers (no cache there, not last wave's spots), a lit place to hold the wave;
+	 the previous three go out as the new wave is called.}
+	If LanternPost == None || CacheMarkers == None || !CacheUsed
+		Return
+	EndIf
+	If !LanternMarkers
+		Lanterns = new ObjectReference[3]
+		LanternMarkers = new Int[3]
+	EndIf
+	Int[] previous = new Int[3]
+	Int i = 0
+	While i < 3
+		previous[i] = LanternMarkers[i]
+		i += 1
+	EndWhile
+	ClearLanterns()
+	LanternMarkers[0] = -1
+	LanternMarkers[1] = -1
+	LanternMarkers[2] = -1
+	i = 0
+	While i < LANTERNS_PER_WAVE && i < 3
+		Int pick = Utility.RandomInt(0, CacheMarkers.Length - 1)
+		Int tries = 0
+		While tries < CacheMarkers.Length && (CacheUsed[pick] || previous.Find(pick) >= 0 || IsLanternMarker(pick))
+			pick = (pick + 1) % CacheMarkers.Length
+			tries += 1
+		EndWhile
+		ObjectReference marker = CacheMarkers[pick]
+		ObjectReference l = marker.PlaceAtMe(LanternPost, 1, False, True)
+		If l != None
+			l.SetPosition(marker.GetPositionX(), marker.GetPositionY(), marker.GetPositionZ())
+			l.SetAngle(0.0, 0.0, Utility.RandomFloat(0.0, 360.0))
+			l.Enable()
+			Lanterns[i] = l
+			LanternMarkers[i] = pick
+		EndIf
+		i += 1
+	EndWhile
+EndFunction
+
+Function ClearLanterns()
+	If !Lanterns
+		Return
+	EndIf
+	Int i = 0
+	While i < Lanterns.Length
+		If Lanterns[i] != None
+			Lanterns[i].Disable()
+			Lanterns[i].Delete()
+			Lanterns[i] = None
+		EndIf
+		i += 1
+	EndWhile
+EndFunction
+
+Function SpawnLightborn(Int aiKind)
+	{Every LIGHTBORN_EVERY-th wave up to the seventh: the fog takes a dead god's shape - one actor in slot 1, no horde.
+	 Gear and spells by plugin + FormID (LightbornGear, generated); the kind's own script runs its fight
+	 (ZFW_LightbornScript.Begin); its death grants the kind's blessing (Tick).}
+	ActorBase base = Lightborn.GetAt(aiKind) as ActorBase
+	Int[] order = ShuffledMarkers()
+	ObjectReference marker = SpawnMarkers[order[0]]
+	Actor a = marker.PlaceAtMe(base, 1, False, True) as Actor
+	If a == None
+		Debug.Trace("ZFW: Lightborn " + aiKind + " could not be placed")
+		Return
+	EndIf
+	Prepare(a, False, False)
+	a.SetActorValue("AttackDamageMult", LB_DAMAGE_MULT)
+	LightbornGear(aiKind, a)
+	ReferenceAlias slot = GetAlias(1) as ReferenceAlias
+	If slot != None
+		slot.ForceRefTo(a)
+	EndIf
+	a.Enable()
+	a.SetScale(1.06)
+	a.IgnoreFriendlyHits()
+	a.RestoreActorValue("Health", 100000.0)
+	a.PlaceAtMe(ManifestBurst)
+	ManifestShader.Play(a, 4.0)
+	ManifestSound.Play(a)
+	a.StartCombat(PlayerRef)
+	Spawned[0] = a
+	SpawnedElite[0] = False
+	SpawnedBoss[0] = True
+	LastX[0] = a.GetPositionX()
+	LastY[0] = a.GetPositionY()
+	StillFor[0] = 0
+	FarFor[0] = 0
+	LightbornRef = a
+	LightbornKind = aiKind
+	WoundedSaid = False
+	(a as ZFW_LightbornScript).Begin(self, aiKind)
+	If aiKind == 3
+		RegisterForAnimationEvent(PlayerRef, "TKDodgeForward")
+		RegisterForAnimationEvent(PlayerRef, "TKDodgeBack")
+		RegisterForAnimationEvent(PlayerRef, "TKDodgeLeft")
+		RegisterForAnimationEvent(PlayerRef, "TKDodgeRight")
+	EndIf
+	WaveActive = True
+	LastKillAt = Utility.GetCurrentRealTime()
+	LastGatherAt = 0.0
+	StallTraces = 0
+	ForceNext = False
+	WaveSize.SetValue(1)
+	ShowBanner(OBJ_LB0 + aiKind)
+	Debug.Trace("ZFW: wave " + Wave + ": Lightborn " + aiKind + " (" + a.GetDisplayName() + ") manifests")
+	Utility.Wait(1.5)
+	SayLine(a, 1, TopicArrive)
+EndFunction
+
+Function SayLine(Actor akActor, Int aiGate, Topic akTopic)
+	{A scripted line: the gate global opens the INFO (Misc Idle topics, GetIsID + GetGlobalValue), Say picks it.}
+	If akActor == None || akTopic == None || akActor.IsDead() || SayGate == None
+		Return
+	EndIf
+	SayGate.SetValue(aiGate)
+	akActor.Say(akTopic)
+	Utility.Wait(0.5)
+	SayGate.SetValue(0)
+EndFunction
+
+Function GrantBlessing(Int aiKind)
+	Spell bless = Blessings.GetAt(aiKind) as Spell
+	If bless == None
+		Return
+	EndIf
+	If !PlayerRef.HasSpell(bless)
+		PlayerRef.AddSpell(bless, False)
+		BlessingsGiven += 1
+	EndIf
+	Debug.Notification("The fog yields a blessing: " + bless.GetName() + ".")
+	Debug.Trace("ZFW: blessing " + aiKind + " (" + bless.GetName() + ") granted; " + BlessingsGiven + " held")
+EndFunction
+
+Function RemoveBlessings()
+	If Blessings == None
+		Return
+	EndIf
+	Int i = 0
+	While i < Blessings.GetSize()
+		Spell bless = Blessings.GetAt(i) as Spell
+		If bless != None && PlayerRef.HasSpell(bless)
+			PlayerRef.RemoveSpell(bless)
+		EndIf
+		i += 1
+	EndWhile
+	BlessingsGiven = 0
+EndFunction
+
+Function LightbornCleanup()
+	If LightbornRef != None
+		(LightbornRef as ZFW_LightbornScript).Finish()
+	EndIf
+	If LightbornKind == 3
+		UnregisterForAnimationEvent(PlayerRef, "TKDodgeForward")
+		UnregisterForAnimationEvent(PlayerRef, "TKDodgeBack")
+		UnregisterForAnimationEvent(PlayerRef, "TKDodgeLeft")
+		UnregisterForAnimationEvent(PlayerRef, "TKDodgeRight")
+	EndIf
+	LightbornRef = None
+	LightbornKind = -1
+EndFunction
+
+Function PrepareMinion(Actor akActor, Float afHealth, Bool abGhost)
+	{A Lightborn's summon: the arena faction like every spawn, scaled Health, the ghost shader for memories.}
+	Prepare(akActor, False, False)
+	If afHealth != 1.0
+		akActor.SetActorValue("Health", akActor.GetBaseActorValue("Health") * afHealth)
+	EndIf
+	If abGhost && GhostAbility != None
+		akActor.AddSpell(GhostAbility, False)
+	EndIf
+EndFunction
+
+ActorBase Function MemoryBase()
+	{A regular of the theme fought last: what Qyra turns against the player.}
+	If LastTheme == None
+		Return None
+	EndIf
+	FormList regulars = LastTheme.GetAt(0) as FormList
+	If regulars == None || regulars.GetSize() == 0
+		Return None
+	EndIf
+	Return regulars.GetAt(Utility.RandomInt(0, regulars.GetSize() - 1)) as ActorBase
+EndFunction
+
+Function PlayerCastSpell(Form akSpell)
+	{The player alias reports every cast: Light Magic (Restoration) is the sin of healing, any other school sorcery.}
+	If LightbornKind != 3
+		Return
+	EndIf
+	Spell cast = akSpell as Spell
+	If cast == None
+		Return
+	EndIf
+	MagicEffect m = cast.GetNthEffectMagicEffect(0)
+	If m == None
+		Return
+	EndIf
+	String skill = m.GetAssociatedSkill()
+	If skill == "Restoration"
+		PlayerSinned(0)
+	ElseIf skill != ""
+		PlayerSinned(1)
+	EndIf
+EndFunction
+
+Function PlayerDrankPotion()
+	PlayerSinned(0)
+EndFunction
+
+Event OnAnimationEvent(ObjectReference akSource, String asEventName)
+	If akSource == PlayerRef
+		PlayerSinned(2)
+	EndIf
+EndEvent
+
+Function PlayerSinned(Int aiSin)
+	{Cuthbert's judgement: 0 healing (he takes the heal back), 1 sorcery (a judgement beam), 2 dodging (binding
+	 chains); each once per SIN_COOLDOWN.}
+	If LightbornKind != 3 || LightbornRef == None || LightbornRef.IsDead() || !Running
+		Return
+	EndIf
+	If !SinAt
+		SinAt = new Float[3]
+	EndIf
+	Float now = Utility.GetCurrentRealTime()
+	If now - SinAt[aiSin] < SIN_COOLDOWN
+		Return
+	EndIf
+	SinAt[aiSin] = now
+	If aiSin == 0
+		PlayerRef.PlaceAtMe(ManifestBurst)
+		PlayerRef.DamageActorValue("Health", 0.08 * PlayerRef.GetBaseActorValue("Health"))
+		LightbornRef.RestoreActorValue("Health", 0.08 * LightbornRef.GetBaseActorValue("Health"))
+		Debug.Notification("Cuthbert: Your healing is a sin. I take it back.")
+	ElseIf aiSin == 1
+		Spell beam = Game.GetFormFromFile(0xA3C, "Zenderal - Prophecy.esp") as Spell   ; Hallowed Flare
+		If beam == None
+			beam = Game.GetFormFromFile(0xDB6A, "Skyrim.esm") as Spell                ; Blazing Spark (Rank VI)
+		EndIf
+		If beam != None
+			beam.Cast(LightbornRef, PlayerRef)
+		EndIf
+		Debug.Notification("Cuthbert: Sorcery! Be judged.")
+	Else
+		BindingChains.Cast(LightbornRef, PlayerRef)
+		Debug.Notification("Cuthbert: You flee? Be bound.")
+	EndIf
+EndFunction
+
+Function Wear(Actor akActor, String asFile, Int aiId)
+	Form f = Game.GetFormFromFile(aiId, asFile)
+	If f == None
+		Return
+	EndIf
+	akActor.AddItem(f, 1, True)
+	akActor.EquipItem(f, True, True)
+EndFunction
+
+Function Arm(Actor akActor, String asFile, Int aiId, Int aiHand)
+	Weapon w = Game.GetFormFromFile(aiId, asFile) as Weapon
+	If w == None
+		Debug.Trace("ZFW: no weapon " + aiId + " in " + asFile)
+		Return
+	EndIf
+	akActor.AddItem(w, 1, True)
+	akActor.EquipItemEx(w, aiHand, True, False)
+EndFunction
+
+Function Give(Actor akActor, String asFile, Int aiId, Int aiCount)
+	Form f = Game.GetFormFromFile(aiId, asFile)
+	If f != None
+		akActor.AddItem(f, aiCount, True)
+	EndIf
+EndFunction
+
+Function Learn(Actor akActor, String asFile, Int aiId, String asFallbackFile, Int aiFallbackId)
+	Spell sp = Game.GetFormFromFile(aiId, asFile) as Spell
+	If sp == None
+		sp = Game.GetFormFromFile(aiFallbackId, asFallbackFile) as Spell
+	EndIf
+	If sp != None
+		akActor.AddSpell(sp, False)
+	EndIf
+EndFunction
+
+; === LIGHTBORN GEAR (generated by tools/07) BEGIN ===
+Function LightbornGear(Int aiKind, Actor akActor)
+	{GENERATED by tools/07 from LIGHTBORN: what each Lightborn wears, wields and casts, by plugin file and
+	 FormID (nothing mastered). Wear/Arm/Learn skip a missing plugin; Learn falls back on an Enderal spell.}
+	If aiKind == 0
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x801)   ; tyrant default body
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x80B)   ; tyrant default arm
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x80D)   ; tyrant default armor
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x80E)   ; tyrant default boots
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x80F)   ; tyrant default bracers
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x811)   ; tyrant default belt
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x812)   ; tyrant default mask
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x813)   ; tyrant default hip
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x814)   ; tyrant default legs
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x815)   ; tyrant default shoulders
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x817)   ; tyrant default gloves
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x819)   ; tyrant default helmet
+		Arm(akActor, "[FB] Dread Sovereign Armor.esp", 0x82B, 1)
+		Learn(akActor, "KittySpellPack02.esl", 0x82D, "Skyrim.esm", 0xDBB2)
+		Learn(akActor, "KittySpellPack02.esl", 0x82C, "Skyrim.esm", 0xDB7E)
+		Learn(akActor, "KittySpellPack02.esl", 0x804, "Skyrim.esm", 0xDB6A)
+		Learn(akActor, "KittySpellPack02.esl", 0x82F, "Skyrim.esm", 0xDB7E)
+	ElseIf aiKind == 1
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x801)   ; tyrant default body
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x80B)   ; tyrant default arm
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x80D)   ; tyrant default armor
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x80E)   ; tyrant default boots
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x80F)   ; tyrant default bracers
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x811)   ; tyrant default belt
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x813)   ; tyrant default hip
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x814)   ; tyrant default legs
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x815)   ; tyrant default shoulders
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x817)   ; tyrant default gloves
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x819)   ; tyrant default helmet
+		Arm(akActor, PLUGIN_FILE, 0x4240, 1)   ; Thread of Ages
+		Learn(akActor, "Supernova.esl", 0x814, "Skyrim.esm", 0xDB6A)
+		Learn(akActor, "Supernova.esl", 0x815, "Skyrim.esm", 0xDB7E)
+		Learn(akActor, "Supernova.esl", 0x817, "Skyrim.esm", 0xDB6A)
+		Learn(akActor, "Supernova.esl", 0x810, "Skyrim.esm", 0xDBB2)
+	ElseIf aiKind == 2
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE9E)   ; sovereign default body
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE9B)   ; sovereign default armor
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xEBB)   ; sovereign default boots
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE9C)   ; sovereign default helmet
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE9D)   ; sovereign default gloves
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xEA5)   ; sovereign default arm
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xEA7)   ; sovereign default shoulders
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xEA9)   ; sovereign default bracers
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xEAB)   ; sovereign default elbows
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xEAD)   ; sovereign default legs
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xEAF)   ; sovereign default hip
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xEB1)   ; sovereign default cloth
+		Arm(akActor, "[FB] Dread Sovereign Armor.esp", 0xE16, 1)
+		Learn(akActor, "Triumvirate - Mage Archetypes.esp", 0x27F3B2, "Skyrim.esm", 0xDB96)
+		Learn(akActor, "Triumvirate - Mage Archetypes.esp", 0x2A7C1B, "Skyrim.esm", 0xDB7E)
+		Learn(akActor, "Triumvirate - Mage Archetypes.esp", 0x27F3B4, "Skyrim.esm", 0xDB6A)
+		Learn(akActor, "Triumvirate - Mage Archetypes.esp", 0x423DB0, "Skyrim.esm", 0xDBB2)
+		Learn(akActor, "Skyrim.esm", 0xDB76, "Skyrim.esm", 0xDB76)
+		Learn(akActor, "Skyrim.esm", 0x47FFF, "Skyrim.esm", 0x47FFF)
+	ElseIf aiKind == 3
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x801)   ; tyrant bronze body
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x830)   ; tyrant bronze arm
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x834)   ; tyrant bronze armor
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x848)   ; tyrant bronze boots
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x84A)   ; tyrant bronze bracers
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x846)   ; tyrant bronze belt
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x850)   ; tyrant bronze hip
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x852)   ; tyrant bronze legs
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x854)   ; tyrant bronze shoulders
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x84C)   ; tyrant bronze gloves
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x821)   ; tyrant bronze helmet
+		Arm(akActor, PLUGIN_FILE, 0x4241, 1)   ; Rite of Cuthbert
+		Learn(akActor, "Zenderal - Prophecy.esp", 0xA3C, "Skyrim.esm", 0xDB6A)
+		Learn(akActor, "Zenderal - Prophecy.esp", 0xA3E, "Skyrim.esm", 0xDB7E)
+		Learn(akActor, "Zenderal - Prophecy.esp", 0xA40, "Skyrim.esm", 0xDB96)
+		Learn(akActor, "Zenderal - Prophecy.esp", 0xA3A, "Skyrim.esm", 0xF4FD)
+		Learn(akActor, "Zenderal - Prophecy.esp", 0xA43, "Skyrim.esm", 0xDBB2)
+		Learn(akActor, "Skyrim.esm", 0xF4FD, "Skyrim.esm", 0xF4FD)
+		Learn(akActor, "Skyrim.esm", 0xDB76, "Skyrim.esm", 0xDB76)
+	ElseIf aiKind == 4
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE9E)   ; sovereign bronze body
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE21)   ; sovereign bronze armor
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xEBD)   ; sovereign bronze boots
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE3B)   ; sovereign bronze helmet
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE33)   ; sovereign bronze gloves
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE1D)   ; sovereign bronze arm
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE49)   ; sovereign bronze shoulders
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE29)   ; sovereign bronze bracers
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE2D)   ; sovereign bronze elbows
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE45)   ; sovereign bronze legs
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xE41)   ; sovereign bronze hip
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0xEB1)   ; sovereign bronze cloth
+		Arm(akActor, PLUGIN_FILE, 0x4242, 1)   ; Golden River
+		Arm(akActor, "AdventurerFlintlockPack.esp", 0x838, 2)   ; Flintlock Pistol, left hand
+		Give(akActor, "Zenderal - Flintlock Overhaul.esp", 0x800, 60)   ; bullets
+		Learn(akActor, "KittySpellPack01.esl", 0x821, "Skyrim.esm", 0xDB7E)
+		Learn(akActor, "KittySpellPack01.esl", 0x827, "Skyrim.esm", 0xDBB2)
+		Learn(akActor, "KittySpellPack01.esl", 0x82A, "Skyrim.esm", 0xDB6A)
+		Learn(akActor, "KittySpellPack01.esl", 0x829, "Skyrim.esm", 0xDB7E)
+		Learn(akActor, "KittySpellPack01.esl", 0x82C, "Skyrim.esm", 0xDB6A)
+		Learn(akActor, "KittySpellPack01.esl", 0x831, "Skyrim.esm", 0xDBB2)
+	ElseIf aiKind == 5
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x801)   ; tyrant dark body
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x831)   ; tyrant dark arm
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x835)   ; tyrant dark armor
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x849)   ; tyrant dark boots
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x84B)   ; tyrant dark bracers
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x847)   ; tyrant dark belt
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x851)   ; tyrant dark hip
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x853)   ; tyrant dark legs
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x855)   ; tyrant dark shoulders
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x84D)   ; tyrant dark gloves
+		Arm(akActor, PLUGIN_FILE, 0x4243, 1)   ; Sentence
+		Learn(akActor, "Aero.esl", 0x867, "Skyrim.esm", 0xDB96)
+		Learn(akActor, "Aero.esl", 0x868, "Skyrim.esm", 0xDB7E)
+		Learn(akActor, "Aero.esl", 0x86F, "Skyrim.esm", 0xDBB2)
+		Learn(akActor, "Aero.esl", 0x86A, "Skyrim.esm", 0xDB6A)
+		Learn(akActor, "Skyrim.esm", 0xDB98, "Skyrim.esm", 0xDB98)
+		Learn(akActor, "Skyrim.esm", 0xDB96, "Skyrim.esm", 0xDB96)
+		Learn(akActor, "Skyrim.esm", 0xDB88, "Skyrim.esm", 0xDB88)
+	ElseIf aiKind == 6
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x801)   ; tyrant dark body
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x831)   ; tyrant dark arm
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x835)   ; tyrant dark armor
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x849)   ; tyrant dark boots
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x84B)   ; tyrant dark bracers
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x847)   ; tyrant dark belt
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x84F)   ; tyrant dark mask
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x851)   ; tyrant dark hip
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x853)   ; tyrant dark legs
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x855)   ; tyrant dark shoulders
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x84D)   ; tyrant dark gloves
+		Wear(akActor, "[FB] Dread Sovereign Armor.esp", 0x822)   ; tyrant dark helmet
+		Arm(akActor, PLUGIN_FILE, 0x4244, 1)   ; Guardian's Oath
+		Wear(akActor, "Skyrim.esm", 0x13C557)   ; shield
+		Learn(akActor, "Ghostlight.esl", 0x869, "Skyrim.esm", 0xDB6A)
+		Learn(akActor, "Ghostlight.esl", 0x86A, "Skyrim.esm", 0xDB7E)
+		Learn(akActor, "Ghostlight.esl", 0x86B, "Skyrim.esm", 0xDBB2)
+		Learn(akActor, "Ghostlight.esl", 0x86C, "Skyrim.esm", 0xDB7E)
+		Learn(akActor, "Ghostlight.esl", 0x828, "Skyrim.esm", 0xF4FD)
+		Learn(akActor, "Ghostlight.esl", 0x821, "Skyrim.esm", 0xDBB2)
+		Learn(akActor, "Skyrim.esm", 0xDB76, "Skyrim.esm", 0xDB76)
+	EndIf
+EndFunction
+; === LIGHTBORN GEAR END ===

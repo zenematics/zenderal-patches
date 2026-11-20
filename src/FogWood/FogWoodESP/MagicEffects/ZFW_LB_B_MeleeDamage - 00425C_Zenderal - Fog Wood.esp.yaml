@@ -1,0 +1,19 @@
+FormKey: 00425C:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_B_MeleeDamage
+Name:
+  TargetLanguage: English
+  Value: 'Lightborn Melee Damage'
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- Recover
+- NoDuration
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: MeleeDamage
+SkillUsageMultiplier: 1
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''

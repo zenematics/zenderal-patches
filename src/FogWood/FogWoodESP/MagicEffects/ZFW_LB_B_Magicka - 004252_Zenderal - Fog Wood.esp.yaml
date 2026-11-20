@@ -1,0 +1,19 @@
+FormKey: 004252:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_B_Magicka
+Name:
+  TargetLanguage: English
+  Value: 'Lightborn Mana'
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- Recover
+- NoDuration
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: Magicka
+SkillUsageMultiplier: 1
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''

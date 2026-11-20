@@ -1,0 +1,20 @@
+FormKey: 004272:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_BlessMorala
+Name:
+  TargetLanguage: English
+  Value: 'Morala''s Word'
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'The holy tongue speaks through you: Mana regenerates 150% faster, Mana 100.'
+BaseCost: 0
+Type: Ability
+ChargeTime: 0.5
+Effects:
+- BaseEffect: 004254:Zenderal - Fog Wood.esp
+  Data:
+    Magnitude: 150.0
+- BaseEffect: 004252:Zenderal - Fog Wood.esp
+  Data:
+    Magnitude: 100.0
