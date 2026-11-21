@@ -273,6 +273,9 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: StaggerSpell
       Object: 01E8E7:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LightbornMusic
+      Object: 0042F2:Zenderal - Fog Wood.esp
   FileName: ''
   Aliases:
   - Property:

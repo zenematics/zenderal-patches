@@ -71,6 +71,10 @@ FormList Property Lightborn Auto
 {ZFW_LB_Lightborn: the seven bases in wave order (Tyr, Esara, Morala, Irlanda, Saldrin, Erodan, Malphas).}
 FormList Property Blessings Auto
 {ZFW_LB_Blessings: the ability each one leaves the player who kills it, same order; all removed when the run ends.}
+MusicType Property LightbornMusic Auto
+{ZFW_LB_Music (tools/07, 2026-11-21): Enderal's epic battle theme "Prophet" for the Lightborn waves, on the music stack
+ from the first sign of the god to its death or the run's end (BossMusic) - the way SureAI's MQ08 / MQ11a / MQ13c / MQ16
+ fights Add() _00E_Music_Combat_Epic.}
 GlobalVariable Property SayGate Auto
 {ZFW_LB_SayGate: 1 while a Lightborn says its arrival line, 2 its wounded line (the INFOs condition on it).}
 Topic Property TopicArrive Auto
@@ -320,6 +324,7 @@ Bool InTick = False
 Bool Manifesting = False                        ; a Lightborn is emerging (SpawnLightborn): no wave logic until it lands
 Float ManifestStarted = 0.0                     ; (2026-11-20: wave 10's emergence outlasted TICK_TIMEOUT under Papyrus lag,
                                                 ; the loop "took over", saw no active wave and spawned wave 11 on top of Esara)
+Bool BossMusicOn = False                        ; LightbornMusic is on the music stack (BossMusic)
 Bool GatherAsked = False                        ; the stone asked for a gather; the loop acts on it (GatherToStone)
 ObjectReference GatherStone = None              ; the stone the player activated for it
 ObjectReference[] ManifestFX                    ; the mist swirls round a Lightborn's emergence; they stay with the fight (LightbornCleanup)
@@ -764,8 +769,13 @@ Function OnGameLoaded()
 		InTick = False
 		FriendlyFire(True)
 		RegisterForMenu("Console")
+		If BossMusicOn && LightbornMusic != None
+			LightbornMusic.Remove()             ; a load mid-Lightborn: the music stack is not trusted across it, so off
+			LightbornMusic.Add()                ; and on again, once
+		EndIf
 		RegisterForSingleUpdate(1.0)
 	Else
+		BossMusic(False)
 		RegisterForSingleUpdate(IDLE_TICK)
 	EndIf
 EndFunction
@@ -889,6 +899,7 @@ Function StartRun()
 	FriendlyFire(True)
 	EndNote = ""
 	Manifesting = False
+	BossMusic(False)
 	RegisterForMenu("Console")                  ; curator, 2026-11-06: no console and no god mode during a run
 	EPRank = PlayerRef.GetFactionRank(EPFaction)
 	PlayerRef.RemoveFromFaction(EPFaction)
@@ -2063,6 +2074,7 @@ Function SpawnLightborn(Int aiKind)
 	Manifesting = True                          ; Tick() leaves the waves alone until the landing (or MANIFEST_TIMEOUT)
 	ManifestStarted = Utility.GetCurrentRealTime()
 	Debug.Trace("ZFW: wave " + Wave + ": Lightborn " + aiKind + " (" + a.GetDisplayName() + ") manifests " + (spot.GetDistance(PlayerRef) as Int) + " units from the player")
+	BossMusic(True)                             ; "Prophet" cuts in as the fog closes, 9 s before the god lands
 	ManifestBegin(aiKind, spot)
 	Utility.Wait(1.5)
 	If ManifestAborted(a)
@@ -2150,6 +2162,7 @@ Bool Function ManifestAborted(Actor akShape)
 		Return False
 	EndIf
 	Debug.Trace("ZFW: the run ended during a Lightborn's emergence; the shape is unmade")
+	BossMusic(False)
 	ManifestEnd()
 	ClearManifestFX()
 	If akShape != None
@@ -2332,7 +2345,26 @@ Function RemoveBlessings()
 	BlessingsGiven = 0
 EndFunction
 
+Function BossMusic(Bool abOn)
+	{The Lightborn waves' music (curator, 2026-11-21): LightbornMusic goes on the music stack as the god starts to
+	 manifest and comes off when it dies or the run ends. Added once, removed once (BossMusicOn); Remove on a type that
+	 is not on the stack is harmless. OnGameLoaded puts it back after a load mid-fight.}
+	If LightbornMusic == None
+		Return
+	EndIf
+	If abOn && !BossMusicOn
+		LightbornMusic.Add()
+		BossMusicOn = True
+		Debug.Trace("ZFW: boss music on")
+	ElseIf !abOn && BossMusicOn
+		LightbornMusic.Remove()
+		BossMusicOn = False
+		Debug.Trace("ZFW: boss music off")
+	EndIf
+EndFunction
+
 Function LightbornCleanup()
+	BossMusic(False)
 	ClearManifestFX()
 	ManifestEnd()
 	If LightbornRef != None

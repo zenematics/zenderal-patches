@@ -714,6 +714,7 @@ an open design question, not a bug of this build.
 | `0x42D8`-`0x42E1` | The emergence (2026-11-20): WTHR `ZFW_LB_Manifest`, ACTI `ZFW_LB_Beam`, LIGH `ZFW_LB_ManifestLight<name>` x7 (`0x42DA`-`0x42E0`), FLST `ZFW_LB_ManifestLights`; fetched by FormID, no quest property |
 | `0x42E2`-`0x42E3` | The spell temper (2026-11-20): hidden PERK `ZFW_LB_SpellTemper` on all 8 NPC records (Mod Spell Magnitude x0.25 at the player / teammates / commanded actors, spells without the keyword), KYWD `ZFW_LB_Mechanic` on `ZFW_LB_Slow` |
 | `0x42E4`-`0x42F1` | The constant glow (2026-11-20): MGEF `ZFW_LB_Glow<name>` x7 (`0x42E4`-`0x42EA`, Light archetype on that god's `ZFW_LB_ManifestLight`), SPEL `ZFW_LB_AbGlow<name>` x7 (`0x42EB`-`0x42F1`, abilities on the 7 NPC records) |
+| `0x42F2` | Boss music (2026-11-21): MUSC `ZFW_LB_Music`, the shape of `_00E_Music_Combat_Epic_NoCond 046F7B` (abrupt in, loops, ducks 30 dB, fades out 6 s, priority 23) on `_00E_Battle_Epic_Prophet 0951F5` ("Prophet (Epic Battle Theme)"); quest property `LightbornMusic`. Next free: `0x42F3` |
 
 A regeneration with the same `SEED` and parameters gives the same IDs. **Changing the patch size, the tree
 rules or the seed renumbers the refs**: fine while nothing ships, never after.
@@ -937,6 +938,32 @@ Tyrant). The first build's Eon, Cuthbert, Qyra and Lethani were renamed the same
 
 Open: the Wabbajack side (an Include rule for `Dark Hierophant Magic - Enderal cleaned plugin (Zenderal)` like
 Iron Golem's; the armour and Dark Hierophant downloads are Nexus files). Unverified in game: every part.
+
+## Boss music on the Lightborn waves (2026-11-21)
+
+The curator: "can we add boss music and which enderal music would you recommend?" Enderal has one boss theme of its
+own: **"Prophet (Epic Battle Theme)"** (`_00E_Battle_Epic_Prophet 0951F5`), the only track of
+`_00E_Music_Combat_Epic 0951F7`, which SureAI's MQ08, MQ11a, MQ13c and MQ16 scripts `Add()` for their set-piece fights,
+and whose scripted twin `_00E_Music_Combat_Epic_NoCond 046F7B` sits in `_00E_MUS_AllCombatSoundtracks`. 2.1's bosses
+(Ash Widow, Yogosh, the dragon, Oorbaya) still carry `_00E_CombatSoundtrackScript` pointing at it, but that script is
+gone from 2.1's BSAs, so outside the main quest the theme is never heard: it is fresh for the gods, and its title is
+the player. Considered and left as alternatives (all shipped by the game, so a one-line swap of `LB_MUSIC_TRACK` in
+`tools/07`): "The Black Guardian" (`02F7B7`, MQ17's final boss: the heaviest, but its type plays once and it spoils
+the ending), "Battle of the Fleshless" (`02E2C3:FS`, Tharaêl's fight), "Bone Hunter (dark combat)" (`0B6E26`, the
+undead flavour) and "Bloodthirst" (`043343`, FS's own Rhalâta arena music `_00E_FS_NQR01_ArenaBattleMusic` - the
+natural pick if the ordinary waves ever get music of their own; today they play the generic combat music, or the
+wood's atmosphere under No Combat Music).
+
+Mechanism: MUSC `ZFW_LB_Music 0x42F2` is `_00E_Music_Combat_Epic_NoCond`'s record (AbruptTransition, CycleTracks,
+DucksCurrentTrack, DuckingDecibel 30, FadeDuration 6, priority 23 - above the generic combat music's 65 / No Combat
+Music's 100, the Dead Forest atmosphere's 95 and Combat_Epic's own 56) on the Prophet track; the quest script holds
+it as `LightbornMusic`. `BossMusic(True)` in `SpawnLightborn` right before `ManifestBegin`, so the theme cuts in as the
+fog closes, ~9 s before the god lands; `BossMusic(False)` at the top of `LightbornCleanup` (the god's death in `Tick`,
+every `EndRun`), in `ManifestAborted`, at `StartRun`, and when a load finds the run over. A load mid-fight takes the
+type off and puts it back once (`OnGameLoaded`: the engine's music stack is not trusted across a load). `BossMusicOn`
+keeps the add and the remove balanced; `Remove()` on a type not on the stack is harmless. Log: `ZFW: boss music on` /
+`off`. SureAI's own pattern (`MusicType.Add()` / `Remove()` from quest scripts, e.g. `_00E_MQ08_QuestFunctions`).
+Unverified in game.
 
 ## Postmortem: wave 10 skipped to 11 over Esara (2026-11-20)
 

@@ -79,6 +79,12 @@ MANIFEST_TIER, MANIFEST_FOG = 7, (900, 850)  # the manifest weather: tier 7's co
 ID_TEMPER_PERK, ID_MECHANIC_KYWD = 0x42E2, 0x42E3   # the spell temper perk; the keyword that exempts our mechanic spells from it
 ID_GLOW_MGEF0, ID_GLOW_SPEL0 = 0x42E4, 0x42EB     # the constant glow (2026-11-20): 7 Light-archetype MGEFs (..0x42EA) on the manifest lights, 7 abilities (..0x42F1)
 GLOW_RADIUS, GLOW_FADE = 1000, 2.0                # the manifest lights double as each god's aura: radius / brightness (were 700 / 1)
+ID_LB_MUSIC = 0x42F2                              # MUSC ZFW_LB_Music (2026-11-21): the Lightborn waves' boss music (next free: 0x42F3)
+LB_MUSIC_TRACK = '0951F5' + SK                    # _00E_Battle_Epic_Prophet, 'Prophet (Epic Battle Theme)': Enderal's own boss theme - the one
+                                                  # track of _00E_Music_Combat_Epic, which MQ08 / MQ11a / MQ13c / MQ16 Add() for their fights (2.1's
+                                                  # bosses' _00E_CombatSoundtrackScript is gone, so it is otherwise unheard). Alternatives, all shipped:
+                                                  # 02F7B7 The Black Guardian (MQ17 final boss; its type plays once, no loop), 02E2C3:FS Battle of the
+                                                  # Fleshless (Tharael's), 0B6E26 Bone Hunter (dark combat), 043343 Bloodthirst (FS's Rhalata arena)
 SPELL_TEMPER = 0.25                          # every Lightborn spell at the player lands at this share of its magnitude (curator: at least -75%)
 BEAM_MODEL = r'Zenderal\ArgentVerdict\VerdictSmiteBeam.nif'   # Argent Verdict tools/03's sky_beam, in Patch Collection
 MANIFEST_COLORS = dict(Tyr='#00FFB040', Esara='#0080B0FF', Morala='#0060E080', Irlanda='#00FFFFFF',
@@ -296,7 +302,7 @@ def scaled(color, f):
 def clean_outputs():
     """Our files only (02 wipes the rest of these folders and keeps ours)."""
     for sub in ('Weathers', 'Lights', 'EffectShaders', 'MagicEffects', 'Spells', 'Npcs', 'CombatStyles', 'Weapons', 'Activators',
-                'FormLists', 'Globals'):
+                'FormLists', 'Globals', 'MusicTypes'):
         for f in glob.glob(os.path.join(OUT, sub, 'ZFW_LB_*')) + glob.glob(os.path.join(OUT, sub, 'ZFW_Dark*')) + glob.glob(os.path.join(OUT, sub, 'ZFW_Lantern*')):
             os.remove(f)
     for d in glob.glob(os.path.join(OUT, 'DialogTopics', 'ZFW_LB_*')):
@@ -424,6 +430,14 @@ def spell(local, edid, name, desc, effects, ability=True, cost=0):
         if dur:
             lines += ['    Duration: %d' % dur]
     return lines
+
+
+def music_type(local, edid, track, priority=23):
+    """The shape of _00E_Music_Combat_Epic_NoCond 046F7B (the scripted epic type: cuts in at once, loops, ducks the
+    track under it 30 dB, fades out over 6 s) on one track. Priority 23 beats the generic combat music (65; No Combat
+    Music's 100), the wood's Dead Forest atmosphere (95) and Combat_Epic's own 56."""
+    return ['FormKey: ' + fk(local), 'EditorID: ' + edid, 'Flags:', '- AbruptTransition', '- CycleTracks', '- DucksCurrentTrack',
+            'Data:', '  Priority: %d' % priority, '  DuckingDecibel: 30', 'FadeDuration: 6', 'Tracks:', '- ' + track]
 
 
 def formlist(local, edid, items):
@@ -581,6 +595,7 @@ def patch_quest(dark_list):
     props += obj('SaldrinDouble', fk(ID_DOUBLE)) + obj('SpectralWarrior', '107183' + SK) + obj('SpectralArcher', '04807E' + SK) + obj('SpectralChampion', '0B631B' + SK)
     props += obj('FutureStrike', '03BC85' + SK) + obj('UnstableBlast', '13C22B' + SK) + obj('RemembranceEffect', fk(ID_MGEF0 + EFFECT_ORDER.index('Remembrance')))
     props += obj('GhostAbility', '0D2056' + SK) + obj('StaggerSpell', '01E8E7' + FS)     # GhostAbilityNew; _00E_FS_PsionicPushStaggerSP
+    props += obj('LightbornMusic', fk(ID_LB_MUSIC))
     marker = "\n  FileName: ''\n  Aliases:\n"
     assert q.count(marker) == 1
     q = q.replace(marker, '\n' + '\n'.join(props) + marker, 1)
@@ -626,7 +641,9 @@ def main():
         write(os.path.join(OUT, 'Spells', 'ZFW_LB_AbGlow%s - %06X_%s.yaml' % (lb['key'], ID_GLOW_SPEL0 + kind, PLUGIN)),
               spell(ID_GLOW_SPEL0 + kind, 'ZFW_LB_AbGlow' + lb['key'], lb['name'] + "'s Light", 'The fog lights a dead god from within.',
                     [(fk(ID_GLOW_MGEF0 + kind), 1, 0)]))
-    assert ID_GLOW_MGEF0 + len(LIGHTBORN) <= ID_GLOW_SPEL0 and ID_GLOW_SPEL0 + len(LIGHTBORN) <= 0x42F2
+    assert ID_GLOW_MGEF0 + len(LIGHTBORN) <= ID_GLOW_SPEL0 and ID_GLOW_SPEL0 + len(LIGHTBORN) <= ID_LB_MUSIC
+    # the boss music (curator 2026-11-21): on the stack as the god starts to manifest, off when it dies (ZFW_ArenaQuest.BossMusic)
+    write(os.path.join(OUT, 'MusicTypes', 'ZFW_LB_Music - %06X_%s.yaml' % (ID_LB_MUSIC, PLUGIN)), music_type(ID_LB_MUSIC, 'ZFW_LB_Music', LB_MUSIC_TRACK))
     write(os.path.join(OUT, 'FormLists', 'ZFW_LB_ManifestLights - %06X_%s.yaml' % (ID_MLIGHT_LIST, PLUGIN)),
           formlist(ID_MLIGHT_LIST, 'ZFW_LB_ManifestLights', mlights))
     write(os.path.join(OUT, 'Activators', 'ZFW_LB_Beam - %06X_%s.yaml' % (ID_BEAM, PLUGIN)),
