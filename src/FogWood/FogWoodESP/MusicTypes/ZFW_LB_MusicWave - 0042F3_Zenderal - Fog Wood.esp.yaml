@@ -1,0 +1,10 @@
+FormKey: 0042F3:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_MusicWave
+Flags:
+- AbruptTransition
+- CycleTracks
+Data:
+  Priority: 25
+FadeDuration: 0
+Tracks:
+- 043343:Skyrim.esm

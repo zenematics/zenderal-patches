@@ -714,7 +714,8 @@ an open design question, not a bug of this build.
 | `0x42D8`-`0x42E1` | The emergence (2026-11-20): WTHR `ZFW_LB_Manifest`, ACTI `ZFW_LB_Beam`, LIGH `ZFW_LB_ManifestLight<name>` x7 (`0x42DA`-`0x42E0`), FLST `ZFW_LB_ManifestLights`; fetched by FormID, no quest property |
 | `0x42E2`-`0x42E3` | The spell temper (2026-11-20): hidden PERK `ZFW_LB_SpellTemper` on all 8 NPC records (Mod Spell Magnitude x0.25 at the player / teammates / commanded actors, spells without the keyword), KYWD `ZFW_LB_Mechanic` on `ZFW_LB_Slow` |
 | `0x42E4`-`0x42F1` | The constant glow (2026-11-20): MGEF `ZFW_LB_Glow<name>` x7 (`0x42E4`-`0x42EA`, Light archetype on that god's `ZFW_LB_ManifestLight`), SPEL `ZFW_LB_AbGlow<name>` x7 (`0x42EB`-`0x42F1`, abilities on the 7 NPC records) |
-| `0x42F2` | Boss music (2026-11-21): MUSC `ZFW_LB_Music`, the shape of `_00E_Music_Combat_Epic_NoCond 046F7B` (abrupt in, loops, ducks 30 dB, fades out 6 s, priority 23) on `_00E_Battle_Epic_Prophet 0951F5` ("Prophet (Epic Battle Theme)"); quest property `LightbornMusic`. Next free: `0x42F3` |
+| `0x42F2` | Boss music (2026-11-21): MUSC `ZFW_LB_Music`, the shape of `_00E_Music_Combat_Epic_NoCond 046F7B` (abrupt in, loops, ducks 30 dB, fades out 6 s, priority 23) on `_00E_Battle_Epic_Prophet_NoCond 046F7A` ("Prophet (Epic Battle Theme)" without the generic track's IsInCombat condition); quest property `LightbornMusic` |
+| `0x42F3` | The run's fight music (2026-11-21): MUSC `ZFW_LB_MusicWave`, the shape of FS's arena type `_00E_FS_NQR01_ArenaBattleMusic 043BC7` (abrupt in, loops, priority 25, no fade) on `_00E_Battle_Regular_Bloodthirst 043343`, whose own IsInCombat condition keeps it to the fights; quest property `WaveMusic`. Next free: `0x42F4` |
 
 A regeneration with the same `SEED` and parameters gives the same IDs. **Changing the patch size, the tree
 rules or the seed renumbers the refs**: fine while nothing ships, never after.
@@ -956,14 +957,25 @@ wood's atmosphere under No Combat Music).
 
 Mechanism: MUSC `ZFW_LB_Music 0x42F2` is `_00E_Music_Combat_Epic_NoCond`'s record (AbruptTransition, CycleTracks,
 DucksCurrentTrack, DuckingDecibel 30, FadeDuration 6, priority 23 - above the generic combat music's 65 / No Combat
-Music's 100, the Dead Forest atmosphere's 95 and Combat_Epic's own 56) on the Prophet track; the quest script holds
-it as `LightbornMusic`. `BossMusic(True)` in `SpawnLightborn` right before `ManifestBegin`, so the theme cuts in as the
+Music's 100, the Dead Forest atmosphere's 95 and Combat_Epic's own 56) on the Prophet track's unconditional copy
+`_00E_Battle_Epic_Prophet_NoCond 046F7A` (the generic combat type's `0951F5` carries `IsInCombat` on the player, and the
+god emerges out of combat: on it the theme would have waited for the landing; SureAI's `_NoCond` twins exist for exactly
+this); the quest script holds it as `LightbornMusic`. `BossMusic(True)` in `SpawnLightborn` right before `ManifestBegin`, so the theme cuts in as the
 fog closes, ~9 s before the god lands; `BossMusic(False)` at the top of `LightbornCleanup` (the god's death in `Tick`,
 every `EndRun`), in `ManifestAborted`, at `StartRun`, and when a load finds the run over. A load mid-fight takes the
 type off and puts it back once (`OnGameLoaded`: the engine's music stack is not trusted across a load). `BossMusicOn`
 keeps the add and the remove balanced; `Remove()` on a type not on the stack is harmless. Log: `ZFW: boss music on` /
 `off`. SureAI's own pattern (`MusicType.Add()` / `Remove()` from quest scripts, e.g. `_00E_MQ08_QuestFunctions`).
 Unverified in game.
+
+The ordinary waves (curator, same day: "Yes, add it"): MUSC `ZFW_LB_MusicWave 0x42F3` is FS's own arena type
+`_00E_FS_NQR01_ArenaBattleMusic 043BC7` (AbruptTransition, CycleTracks, priority 25, FadeDuration 0) on
+`_00E_Battle_Regular_Bloodthirst 043343`, the track the Rhalâta arena fights play. `RunMusic(True)` once the player has
+arrived in the wood (`StartRun`, after the fade-in), `RunMusic(False)` at `EndRun` and at `StartRun`; a load mid-run
+takes it off and puts it back once, below the boss type. The track keeps its own `IsInCombat` condition, so it plays
+through the fights and the wood's Dead Forest atmosphere returns in the 8 s between waves; under a Lightborn the boss
+type's priority 23 outranks it and Prophet plays, Bloodthirst returning when the god dies. Log: `ZFW: run music on` /
+`off`. Unverified in game.
 
 ## Postmortem: wave 10 skipped to 11 over Esara (2026-11-20)
 

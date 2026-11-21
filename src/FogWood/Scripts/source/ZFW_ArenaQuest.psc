@@ -75,6 +75,10 @@ MusicType Property LightbornMusic Auto
 {ZFW_LB_Music (tools/07, 2026-11-21): Enderal's epic battle theme "Prophet" for the Lightborn waves, on the music stack
  from the first sign of the god to its death or the run's end (BossMusic) - the way SureAI's MQ08 / MQ11a / MQ13c / MQ16
  fights Add() _00E_Music_Combat_Epic.}
+MusicType Property WaveMusic Auto
+{ZFW_LB_MusicWave (tools/07, 2026-11-21): FS's Rhalata arena music "Bloodthirst" for the ordinary waves, on the stack
+ from the arrival in the wood to the run's end (RunMusic); its track plays only while the player is in combat, so the
+ wood's atmosphere returns between waves, and the boss type outranks it under a Lightborn.}
 GlobalVariable Property SayGate Auto
 {ZFW_LB_SayGate: 1 while a Lightborn says its arrival line, 2 its wounded line (the INFOs condition on it).}
 Topic Property TopicArrive Auto
@@ -325,6 +329,7 @@ Bool Manifesting = False                        ; a Lightborn is emerging (Spawn
 Float ManifestStarted = 0.0                     ; (2026-11-20: wave 10's emergence outlasted TICK_TIMEOUT under Papyrus lag,
                                                 ; the loop "took over", saw no active wave and spawned wave 11 on top of Esara)
 Bool BossMusicOn = False                        ; LightbornMusic is on the music stack (BossMusic)
+Bool RunMusicOn = False                         ; WaveMusic is on the music stack (RunMusic)
 Bool GatherAsked = False                        ; the stone asked for a gather; the loop acts on it (GatherToStone)
 ObjectReference GatherStone = None              ; the stone the player activated for it
 ObjectReference[] ManifestFX                    ; the mist swirls round a Lightborn's emergence; they stay with the fight (LightbornCleanup)
@@ -769,13 +774,18 @@ Function OnGameLoaded()
 		InTick = False
 		FriendlyFire(True)
 		RegisterForMenu("Console")
+		If RunMusicOn && WaveMusic != None
+			WaveMusic.Remove()                  ; a load mid-run: the music stack is not trusted across it, so off and on
+			WaveMusic.Add()                     ; again, once (the wave music first, the boss type above it)
+		EndIf
 		If BossMusicOn && LightbornMusic != None
-			LightbornMusic.Remove()             ; a load mid-Lightborn: the music stack is not trusted across it, so off
-			LightbornMusic.Add()                ; and on again, once
+			LightbornMusic.Remove()
+			LightbornMusic.Add()
 		EndIf
 		RegisterForSingleUpdate(1.0)
 	Else
 		BossMusic(False)
+		RunMusic(False)
 		RegisterForSingleUpdate(IDLE_TICK)
 	EndIf
 EndFunction
@@ -900,6 +910,7 @@ Function StartRun()
 	EndNote = ""
 	Manifesting = False
 	BossMusic(False)
+	RunMusic(False)
 	RegisterForMenu("Console")                  ; curator, 2026-11-06: no console and no god mode during a run
 	EPRank = PlayerRef.GetFactionRank(EPFaction)
 	PlayerRef.RemoveFromFaction(EPFaction)
@@ -911,6 +922,7 @@ Function StartRun()
 	ApplyDarkness(1)
 	Utility.Wait(1.0)
 	Game.FadeOutGame(False, True, 0.0, 1.5)
+	RunMusic(True)                              ; Bloodthirst from the first fight on (its track waits for combat)
 	PlaceChests(CHESTS_AT_START)
 	ShowBanner(OBJ_START)
 	Debug.Trace("ZFW: run started")
@@ -932,6 +944,7 @@ Function EndRun(Bool abDied)
 	Running = False
 	WaveActive = False
 	Manifesting = False
+	RunMusic(False)
 	UnregisterForMenu("Console")
 	HideBanner()
 	Game.FadeOutGame(True, True, 0.0, 1.0)
@@ -2360,6 +2373,23 @@ Function BossMusic(Bool abOn)
 		LightbornMusic.Remove()
 		BossMusicOn = False
 		Debug.Trace("ZFW: boss music off")
+	EndIf
+EndFunction
+
+Function RunMusic(Bool abOn)
+	{The run's fight music (curator, 2026-11-21: "Yes, add it"): WaveMusic goes on the music stack as the player arrives
+	 in the wood and comes off when the run ends. Added once, removed once (RunMusicOn).}
+	If WaveMusic == None
+		Return
+	EndIf
+	If abOn && !RunMusicOn
+		WaveMusic.Add()
+		RunMusicOn = True
+		Debug.Trace("ZFW: run music on")
+	ElseIf !abOn && RunMusicOn
+		WaveMusic.Remove()
+		RunMusicOn = False
+		Debug.Trace("ZFW: run music off")
 	EndIf
 EndFunction
 

@@ -276,6 +276,9 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: LightbornMusic
       Object: 0042F2:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: WaveMusic
+      Object: 0042F3:Zenderal - Fog Wood.esp
   FileName: ''
   Aliases:
   - Property:

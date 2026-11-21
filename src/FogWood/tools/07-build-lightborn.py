@@ -79,10 +79,14 @@ MANIFEST_TIER, MANIFEST_FOG = 7, (900, 850)  # the manifest weather: tier 7's co
 ID_TEMPER_PERK, ID_MECHANIC_KYWD = 0x42E2, 0x42E3   # the spell temper perk; the keyword that exempts our mechanic spells from it
 ID_GLOW_MGEF0, ID_GLOW_SPEL0 = 0x42E4, 0x42EB     # the constant glow (2026-11-20): 7 Light-archetype MGEFs (..0x42EA) on the manifest lights, 7 abilities (..0x42F1)
 GLOW_RADIUS, GLOW_FADE = 1000, 2.0                # the manifest lights double as each god's aura: radius / brightness (were 700 / 1)
-ID_LB_MUSIC = 0x42F2                              # MUSC ZFW_LB_Music (2026-11-21): the Lightborn waves' boss music (next free: 0x42F3)
-LB_MUSIC_TRACK = '0951F5' + SK                    # _00E_Battle_Epic_Prophet, 'Prophet (Epic Battle Theme)': Enderal's own boss theme - the one
+ID_LB_MUSIC, ID_LB_MUSIC_WAVE = 0x42F2, 0x42F3    # MUSC ZFW_LB_Music / ZFW_LB_MusicWave (2026-11-21): the Lightborn waves' boss music, the run's
+                                                  # fight music (next free: 0x42F4)
+LB_MUSIC_TRACK = '046F7A' + SK                    # _00E_Battle_Epic_Prophet_NoCond, 'Prophet (Epic Battle Theme)': Enderal's own boss theme - the one
                                                   # track of _00E_Music_Combat_Epic, which MQ08 / MQ11a / MQ13c / MQ16 Add() for their fights (2.1's
-                                                  # bosses' _00E_CombatSoundtrackScript is gone, so it is otherwise unheard). Alternatives, all shipped:
+                                                  # bosses' _00E_CombatSoundtrackScript is gone, so it is otherwise unheard). The _NoCond copy: the
+                                                  # generic type's 0951F5 carries IsInCombat on the player, and the god emerges out of combat.
+LB_WAVE_TRACK = '043343' + SK                     # _00E_Battle_Regular_Bloodthirst, FS's Rhalata arena music (_00E_FS_NQR01_ArenaBattleMusic 043BC7):
+                                                  # its own IsInCombat condition plays it in the fights and yields between waves. Alternatives, all shipped:
                                                   # 02F7B7 The Black Guardian (MQ17 final boss; its type plays once, no loop), 02E2C3:FS Battle of the
                                                   # Fleshless (Tharael's), 0B6E26 Bone Hunter (dark combat), 043343 Bloodthirst (FS's Rhalata arena)
 SPELL_TEMPER = 0.25                          # every Lightborn spell at the player lands at this share of its magnitude (curator: at least -75%)
@@ -432,12 +436,18 @@ def spell(local, edid, name, desc, effects, ability=True, cost=0):
     return lines
 
 
-def music_type(local, edid, track, priority=23):
-    """The shape of _00E_Music_Combat_Epic_NoCond 046F7B (the scripted epic type: cuts in at once, loops, ducks the
-    track under it 30 dB, fades out over 6 s) on one track. Priority 23 beats the generic combat music (65; No Combat
-    Music's 100), the wood's Dead Forest atmosphere (95) and Combat_Epic's own 56."""
-    return ['FormKey: ' + fk(local), 'EditorID: ' + edid, 'Flags:', '- AbruptTransition', '- CycleTracks', '- DucksCurrentTrack',
-            'Data:', '  Priority: %d' % priority, '  DuckingDecibel: 30', 'FadeDuration: 6', 'Tracks:', '- ' + track]
+def music_type(local, edid, track, priority=23, ducks=True, fade=6):
+    """Defaults = the shape of _00E_Music_Combat_Epic_NoCond 046F7B (the scripted epic type: cuts in at once, loops, ducks
+    the track under it 30 dB, fades out over 6 s) on one track; priority 23 beats the generic combat music (65; No Combat
+    Music's 100), the wood's Dead Forest atmosphere (95) and Combat_Epic's own 56. ducks=False, fade=0, priority 25 = FS's
+    arena type 043BC7 (the boss type outranks it while both are on the stack)."""
+    lines = ['FormKey: ' + fk(local), 'EditorID: ' + edid, 'Flags:', '- AbruptTransition', '- CycleTracks']
+    if ducks:
+        lines += ['- DucksCurrentTrack']
+    lines += ['Data:', '  Priority: %d' % priority]
+    if ducks:
+        lines += ['  DuckingDecibel: 30']
+    return lines + ['FadeDuration: %d' % fade, 'Tracks:', '- ' + track]
 
 
 def formlist(local, edid, items):
@@ -595,7 +605,7 @@ def patch_quest(dark_list):
     props += obj('SaldrinDouble', fk(ID_DOUBLE)) + obj('SpectralWarrior', '107183' + SK) + obj('SpectralArcher', '04807E' + SK) + obj('SpectralChampion', '0B631B' + SK)
     props += obj('FutureStrike', '03BC85' + SK) + obj('UnstableBlast', '13C22B' + SK) + obj('RemembranceEffect', fk(ID_MGEF0 + EFFECT_ORDER.index('Remembrance')))
     props += obj('GhostAbility', '0D2056' + SK) + obj('StaggerSpell', '01E8E7' + FS)     # GhostAbilityNew; _00E_FS_PsionicPushStaggerSP
-    props += obj('LightbornMusic', fk(ID_LB_MUSIC))
+    props += obj('LightbornMusic', fk(ID_LB_MUSIC)) + obj('WaveMusic', fk(ID_LB_MUSIC_WAVE))
     marker = "\n  FileName: ''\n  Aliases:\n"
     assert q.count(marker) == 1
     q = q.replace(marker, '\n' + '\n'.join(props) + marker, 1)
@@ -644,6 +654,11 @@ def main():
     assert ID_GLOW_MGEF0 + len(LIGHTBORN) <= ID_GLOW_SPEL0 and ID_GLOW_SPEL0 + len(LIGHTBORN) <= ID_LB_MUSIC
     # the boss music (curator 2026-11-21): on the stack as the god starts to manifest, off when it dies (ZFW_ArenaQuest.BossMusic)
     write(os.path.join(OUT, 'MusicTypes', 'ZFW_LB_Music - %06X_%s.yaml' % (ID_LB_MUSIC, PLUGIN)), music_type(ID_LB_MUSIC, 'ZFW_LB_Music', LB_MUSIC_TRACK))
+    # the run's fight music (curator 2026-11-21): on the stack from the arrival to the run's end (ZFW_ArenaQuest.RunMusic); the
+    # track's own IsInCombat condition leaves the wood's atmosphere to the gaps between waves
+    assert ID_LB_MUSIC_WAVE == ID_LB_MUSIC + 1
+    write(os.path.join(OUT, 'MusicTypes', 'ZFW_LB_MusicWave - %06X_%s.yaml' % (ID_LB_MUSIC_WAVE, PLUGIN)),
+          music_type(ID_LB_MUSIC_WAVE, 'ZFW_LB_MusicWave', LB_WAVE_TRACK, priority=25, ducks=False, fade=0))
     write(os.path.join(OUT, 'FormLists', 'ZFW_LB_ManifestLights - %06X_%s.yaml' % (ID_MLIGHT_LIST, PLUGIN)),
           formlist(ID_MLIGHT_LIST, 'ZFW_LB_ManifestLights', mlights))
     write(os.path.join(OUT, 'Activators', 'ZFW_LB_Beam - %06X_%s.yaml' % (ID_BEAM, PLUGIN)),
