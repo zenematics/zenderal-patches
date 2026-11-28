@@ -323,8 +323,11 @@ Float Property LB_WEAPON_SPEED = 1.4 AutoReadOnly
 Int Property OBJ_LB0 = 90 AutoReadOnly
 {Objective OBJ_LB0 + kind: "the fog takes the shape of <name>".}
 Float Property LB_HEALTH_ON_KILL = 0.15 AutoReadOnly
-Float Property LB_DAMAGE_MULT = 1.0 AutoReadOnly
-{AttackDamageMult on every Lightborn. 1.6 until 2026-11-20: EGO's Adept already makes the player take 1.6x, and with
+Float Property LB_DAMAGE_MULT = 0.77 AutoReadOnly
+{AttackDamageMult on every Lightborn: 1.0 / 1.3 since 2026-11-28, when the seven became ActorTypeBoss (curator: 'tag the
+ Lightborn as Bosses') and Enemy Threat's ZET_BossPerk began multiplying what they deal by 1.3 (tools/07 BOSS_DEALT;
+ the spell temper divides the same way), so a power attack still lands as the curator approved it below.
+ 1.6 until 2026-11-20: EGO's Adept already makes the player take 1.6x, and with
  skill 100 (+50%) and the power attack's x2 Erodan's 70-damage greatsword reached 576 before armor; the curator capped
  the melee. The weapons' own damage (tools/07 OWN_WEAPONS, 28-34) now carries the fight: a power attack is at most
  about 200 before armor at Adept, a light hit about 120.}

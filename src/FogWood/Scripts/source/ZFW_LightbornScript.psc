@@ -5,7 +5,9 @@ Scriptname ZFW_LightbornScript extends Actor
  Curator's table (2026-11-20): Tyr calls formations under standards and bends time (2026-11-28: the player at half
  speed and half swing for 4 s; the world and Tyr run on), Esara drags and rewinds and marks a strike,
  Morala plants growths that feed her, Irlanda judges sins (the quest), Saldrin doubles himself and raises memories,
- Erodan steps through shadow and bursts, Malphas stands behind blessed pillars.}
+ Erodan steps through shadow and bursts, Malphas stands behind blessed pillars. Every god rushes (2026-11-28, curator:
+ "Rush forward like Whirlwind Sprint... Gods with inhuman speed and strength"; RushTick): the melee gods onto their
+ target with a shock and a power attack, Morala to casting range, Esara away from a blade at her throat.}
 
 ZFW_ArenaQuest Property Arena Auto
 Int Property Kind Auto
@@ -22,6 +24,31 @@ Float Property BEND_EVERY = 20.0 AutoReadOnly
 Float Property BEND_FIRST = 12.0 AutoReadOnly
 Float Property BEND_RANGE = 700.0 AutoReadOnly
 {A bend only while the player is this close: it is for the hammer, not the spells.}
+Int Property ID_RUSH = 0x42F8 AutoReadOnly
+{The rush's shock: SPEL ZFW_LB_RushShock (tools/07), a Stagger on the one a melee god lands beside (ZFW_LB_Mechanic: whole
+ under the spell temper). The rush itself is a TranslateTo at RUSH_SPEED with the god restrained and half-seen, landed
+ with MoveTo on the target's bearing (the manifest's own pattern); a forward power attack follows. Whirlwind Sprint is
+ not in Enderal's Skyrim.esm (no SHOU, SPEL or MGEF survive; only MAGShoutSprintFire, its sound, does).}
+Float Property RUSH_EVERY = 8.0 AutoReadOnly
+Float Property RUSH_FIRST = 3.0 AutoReadOnly
+Float Property RUSH_MIN = 300.0 AutoReadOnly
+{A melee god rushes a target between RUSH_MIN and RUSH_MAX away (and in sight, when it is the player).}
+Float Property RUSH_MAX = 1600.0 AutoReadOnly
+Float Property RUSH_STOP = 110.0 AutoReadOnly
+{Where a melee god lands: a step out of reach; the forward power attack covers it.}
+Float Property RUSH_MAGE_FROM = 800.0 AutoReadOnly
+{Morala rushes from this far to RUSH_MAGE_STOP, her casting range.}
+Float Property RUSH_MAGE_STOP = 400.0 AutoReadOnly
+Float Property RUSH_FLEE_FROM = 280.0 AutoReadOnly
+{Esara, the archer, rushes AWAY from a target this close, RUSH_FLEE_TO out, onto a lattice cell centre (128 clear of every trunk).}
+Float Property RUSH_FLEE_TO = 700.0 AutoReadOnly
+Float Property RUSH_SPEED = 4000.0 AutoReadOnly
+{Units a second: 1200 units in 0.3 s.}
+Float Property RUSH_WINDUP = 0.25 AutoReadOnly
+{Seconds the god gathers itself (sound, shader, dust) before it moves.}
+Float Property RUSH_ALPHA = 0.3 AutoReadOnly
+Float Property RUSH_SHOCK_RANGE = 220.0 AutoReadOnly
+{The shock lands only if the target is still this close when the god does.}
 
 Bool Active = False
 ObjectReference[] Nodes
@@ -43,6 +70,8 @@ Float NextBlast = 0.0
 Float NextBless = 0.0
 Float NextCue = 0.0
 Float NextBend = 0.0
+Float NextRush = 0.0
+Bool Rushing = False
 Bool WardOn = False
 Spell Drain
 
@@ -73,6 +102,7 @@ Function Begin(ZFW_ArenaQuest akArena, Int aiKind)
 	NextBless = now + 20.0
 	NextCue = now + 4.0
 	NextBend = now + BEND_FIRST
+	NextRush = now + RUSH_FIRST
 	If Kind == 2
 		Drain = Game.GetFormFromFile(0x27F3B2, "Triumvirate - Mage Archetypes.esp") as Spell   ; Parasitic Growth
 		If Drain == None
@@ -110,6 +140,9 @@ Event OnUpdate()
 		LethaniTick(now, pct)
 	ElseIf Kind == 6
 		MalphasTick(now)
+	EndIf
+	If Active && !IsDead()
+		RushTick(Utility.GetCurrentRealTime())   ; fresh: a kind's tick may have waited (the bend, the rewind)
 	EndIf
 	If Active
 		RegisterForSingleUpdate(TICK)
@@ -272,6 +305,211 @@ Function Summon(ActorBase akBase, Int aiCount, Int aiTag, Float afHealth, Float 
 		EndIf
 		c += 1
 	EndWhile
+EndFunction
+
+; ---- every god: the rush (2026-11-28)
+
+Function RushTick(Float afNow)
+	{Curator: "Rush forward like Whirlwind Sprint... I want them to feel like Gods with inhuman speed and strength."
+	 Every RUSH_EVERY s at most (the first RUSH_FIRST s after the landing), a god in combat with a target it can reach
+	 crosses the ground to it in a breath: the melee gods (Tyr, Irlanda, Saldrin, Erodan, Malphas) land RUSH_STOP out,
+	 stagger it (ZFW_LB_RushShock) and power-attack; Morala closes to casting range; Esara leaps away from a target at
+	 her throat. Never while bleeding out, sitting, in a kill move or mid-rush.}
+	If afNow < NextRush || Rushing || IsBleedingOut() || GetSitState() != 0 || IsInKillMove() || GetCombatState() == 0
+		Return
+	EndIf
+	Actor target = GetCombatTarget()
+	If target == None || target.IsDead()
+		Return
+	EndIf
+	Float d = GetDistance(target)
+	If Kind == 1
+		If d > RUSH_FLEE_FROM
+			Return
+		EndIf
+		Flee(target)
+	Else
+		If target == Arena.PlayerRef && !HasLOS(target)   ; HasLOS only answers with the player on one end
+			Return
+		EndIf
+		If Kind == 2
+			If d < RUSH_MAGE_FROM || d > RUSH_MAX
+				Return
+			EndIf
+			Rush(target, RUSH_MAGE_STOP, False)
+		Else
+			If d < RUSH_MIN || d > RUSH_MAX
+				Return
+			EndIf
+			Rush(target, RUSH_STOP, True)
+		EndIf
+	EndIf
+	NextRush = Utility.GetCurrentRealTime() + RUSH_EVERY
+EndFunction
+
+Function Rush(Actor akTarget, Float afStop, Bool abStrike)
+	{The ground between the god and its target, crossed at RUSH_SPEED: restrained (its AI cannot fight the translation),
+	 half-seen, the sprint shout's sound and the gold shader, dust where it stood; landed with MoveTo afStop out on the
+	 target's current bearing (the translation's end is not trusted: the manifest's lesson), facing it, dust and a gust.
+	 abStrike: the shock on the target if it is still within RUSH_SHOCK_RANGE, then a forward power attack.}
+	Rushing = True
+	Float dx = akTarget.GetPositionX() - GetPositionX()
+	Float dy = akTarget.GetPositionY() - GetPositionY()
+	Float d = Math.Sqrt(dx * dx + dy * dy)
+	If d <= afStop + 1.0
+		Rushing = False
+		Return
+	EndIf
+	Float ux = dx / d
+	Float uy = dy / d
+	Float ex = akTarget.GetPositionX() - ux * afStop
+	Float ey = akTarget.GetPositionY() - uy * afStop
+	Float ez = akTarget.GetPositionZ()
+	Float travel = (d - afStop) / RUSH_SPEED
+	If travel < 0.12
+		travel = 0.12
+	ElseIf travel > 0.6
+		travel = 0.6
+	EndIf
+	Float yaw = GetAngleZ() + GetHeadingAngle(akTarget)
+	SetRestrained(True)
+	RushCue(travel)
+	Utility.Wait(RUSH_WINDUP)
+	If IsDead() || !Active
+		SetAlpha(1.0, True)
+		SetRestrained(False)
+		Rushing = False
+		Return
+	EndIf
+	SetAlpha(RUSH_ALPHA)
+	TranslateTo(ex, ey, ez, 0.0, 0.0, yaw, RUSH_SPEED, 1080.0)
+	Utility.Wait(travel + 0.05)
+	StopTranslation()
+	If IsDead() || !Active
+		SetAlpha(1.0, True)
+		SetRestrained(False)
+		Rushing = False
+		Return
+	EndIf
+	MoveTo(akTarget, -ux * afStop, -uy * afStop, 0.0, False)
+	SetAngle(0.0, 0.0, GetAngleZ() + GetHeadingAngle(akTarget))
+	SetAlpha(1.0, True)
+	SetRestrained(False)
+	RushLand()
+	If abStrike
+		If GetDistance(akTarget) <= RUSH_SHOCK_RANGE
+			Spell shock = Game.GetFormFromFile(ID_RUSH, Arena.PLUGIN_FILE) as Spell
+			If shock != None
+				shock.Cast(self, akTarget)
+			EndIf
+		EndIf
+		Debug.SendAnimationEvent(self, "attackPowerStartForward")
+	EndIf
+	Debug.Trace("ZFW: " + GetDisplayName() + " rushes " + (d as Int) + " units in " + travel + " s, lands " + (GetDistance(akTarget) as Int) + " from " + akTarget.GetDisplayName() + " (strike " + abStrike + ")")
+	Rushing = False
+EndFunction
+
+Function Flee(Actor akTarget)
+	{Esara's rush: away from the target, RUSH_FLEE_TO out onto a lattice cell centre (tools/01 puts the trunks on the
+	 vertices, so a centre is 128 clear of every tree), inside the wood; a leap to the side when the way out leaves it;
+	 the ground there by Prophecy's ZP_Aim.GroundBelow (GroundZ). She lands facing the target, bow up.}
+	Float x = GetPositionX()
+	Float y = GetPositionY()
+	Float dx = x - akTarget.GetPositionX()
+	Float dy = y - akTarget.GetPositionY()
+	Float d = Math.Sqrt(dx * dx + dy * dy)
+	Float ux = 1.0
+	Float uy = 0.0
+	If d > 1.0
+		ux = dx / d
+		uy = dy / d
+	EndIf
+	Float limit = Arena.BOUND - 400.0
+	Float ex = Arena.CellCentre(x + ux * RUSH_FLEE_TO)
+	Float ey = Arena.CellCentre(y + uy * RUSH_FLEE_TO)
+	If Math.Abs(ex) > limit || Math.Abs(ey) > limit
+		ex = Arena.CellCentre(x + uy * RUSH_FLEE_TO)
+		ey = Arena.CellCentre(y - ux * RUSH_FLEE_TO)
+	EndIf
+	If Math.Abs(ex) > limit || Math.Abs(ey) > limit
+		Return
+	EndIf
+	Rushing = True
+	Float ez = GroundZ(ex, ey, GetPositionZ())
+	Float dist = Math.Sqrt((ex - x) * (ex - x) + (ey - y) * (ey - y))
+	Float travel = dist / RUSH_SPEED
+	If travel < 0.12
+		travel = 0.12
+	ElseIf travel > 0.6
+		travel = 0.6
+	EndIf
+	SetRestrained(True)
+	RushCue(travel)
+	Utility.Wait(RUSH_WINDUP)
+	If IsDead() || !Active
+		SetAlpha(1.0, True)
+		SetRestrained(False)
+		Rushing = False
+		Return
+	EndIf
+	SetAlpha(RUSH_ALPHA)
+	TranslateTo(ex, ey, ez, 0.0, 0.0, GetAngleZ(), RUSH_SPEED, 1080.0)
+	Utility.Wait(travel + 0.05)
+	StopTranslation()
+	If !IsDead() && Active
+		SetPosition(ex, ey, ez)
+		SetAngle(0.0, 0.0, GetAngleZ() + GetHeadingAngle(akTarget))
+	EndIf
+	SetAlpha(1.0, True)
+	SetRestrained(False)
+	RushLand()
+	Debug.Trace("ZFW: " + GetDisplayName() + " leaps " + (dist as Int) + " units away from " + akTarget.GetDisplayName() + " to " + (ex as Int) + ", " + (ey as Int) + ", " + (ez as Int))
+	Rushing = False
+EndFunction
+
+Function RushCue(Float afTravel)
+	{Whirlwind Sprint's own fire sound (MAGShoutSprintFire, the one record of the shout Enderal kept), the gold shader for
+	 the dash, Enderal's dust burst where the god stood.}
+	Sound sprint = Game.GetFormFromFile(0x044681, "Skyrim.esm") as Sound      ; MAGShoutSprintFire
+	If sprint != None
+		sprint.Play(self)
+	EndIf
+	Arena.ManifestShader.Play(self, RUSH_WINDUP + afTravel + 0.8)
+	Explosion dust = Game.GetFormFromFile(0x0EEFB1, "Skyrim.esm") as Explosion   ; _00E_FXDustExplosion
+	If dust != None
+		PlaceAtMe(dust)
+	EndIf
+EndFunction
+
+Function RushLand()
+	{Dust and a gust where the god lands (High Hrothgar's pushback wind).}
+	Explosion dust = Game.GetFormFromFile(0x0EEFB1, "Skyrim.esm") as Explosion   ; _00E_FXDustExplosion
+	If dust != None
+		PlaceAtMe(dust)
+	EndIf
+	Sound gust = Game.GetFormFromFile(0x0A3DBE, "Skyrim.esm") as Sound          ; QSTWindHrothgarPushbackSD
+	If gust != None
+		gust.Play(self)
+	EndIf
+EndFunction
+
+Float Function GroundZ(Float afX, Float afY, Float afHint)
+	{The ground under a point: Prophecy's ZP_Aim.GroundBelow ray from a placed XMarkerHeading 300 above afHint (no collision
+	 of its own; the lantern posts' pattern); afHint when nothing answers.}
+	Float gz = afHint
+	Form probeBase = Game.GetFormFromFile(0x000034, "Skyrim.esm")   ; XMarkerHeading
+	If probeBase != None
+		ObjectReference probe = PlaceAtMe(probeBase, 1, False, True)
+		If probe != None
+			probe.SetPosition(afX, afY, afHint + 300.0)
+			Float[] ground = ZP_Aim.GroundBelow(probe, 50.0, 1200.0)
+			If ground && ground.Length >= 1
+				gz = ground[0]
+			EndIf
+			probe.Delete()
+		EndIf
+	EndIf
+	Return gz
 EndFunction
 
 ; ---- Tyr: shield wall, archer volley, cavalry charge, each under a standard; the time bend

@@ -35,6 +35,8 @@ ActorEffect:
 Perks:
 - Perk: 0042E2:Zenderal - Fog Wood.esp
   Rank: 1
+Keywords:
+- 090CA9:Skyrim.esm
 Items:
 - Item:
     Item: 13E219:Skyrim.esm

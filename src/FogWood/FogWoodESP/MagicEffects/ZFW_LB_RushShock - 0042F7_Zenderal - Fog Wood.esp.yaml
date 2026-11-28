@@ -1,0 +1,24 @@
+FormKey: 0042F7:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_RushShock
+Name:
+  TargetLanguage: English
+  Value: 'Godspeed'
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- Hostile
+- HideInUI
+- PowerAffectsMagnitude
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Stagger
+CastType: FireAndForget
+TargetType: TargetActor
+Keywords:
+- 0042E3:Zenderal - Fog Wood.esp
+SkillUsageMultiplier: 1
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: 'A god lands beside you in a breath: you reel.'

@@ -720,7 +720,9 @@ an open design question, not a bug of this build.
 | `0x4290`-`0x4295` | DIAL `ZFW_LB_Arrive`, `ZFW_LB_Wounded` (Misc Idle, gated), `ZFW_LB_Attack`, `ZFW_LB_PowerAttack`, `ZFW_LB_Taunt`, `ZFW_LB_Death` (Combat) |
 | `0x42A0`-`0x42D7` | INFO `ZFW_LB_<name>_<slot>`: 8 a Lightborn (arrive, wounded, attack_1/2, power, taunt_1/2, death), `0x42A0 + 8 * kind + slot` |
 | `0x42D8`-`0x42E1` | The emergence (2026-11-20): WTHR `ZFW_LB_Manifest`, ACTI `ZFW_LB_Beam`, LIGH `ZFW_LB_ManifestLight<name>` x7 (`0x42DA`-`0x42E0`), FLST `ZFW_LB_ManifestLights`; fetched by FormID, no quest property |
-| `0x42E2`-`0x42E3` | The spell temper (2026-11-20): hidden PERK `ZFW_LB_SpellTemper` on all 8 NPC records (Mod Spell Magnitude x0.25 at the player / teammates / commanded actors, spells without the keyword), KYWD `ZFW_LB_Mechanic` on `ZFW_LB_Slow` |
+| `0x42E2`-`0x42E3` | The spell temper (2026-11-20): hidden PERK `ZFW_LB_SpellTemper` on all 8 NPC records (Mod Spell Magnitude x0.25 at the player / teammates / commanded actors, spells without the keyword; **x0.192 since 2026-11-28, Enemy Threat's boss bonus x1.3 making the total 0.25**), KYWD `ZFW_LB_Mechanic` on `ZFW_LB_Slow` |
+| `0x42F4`-`0x42F6` | Tyr's Time Bend (2026-11-28): MGEFs `ZFW_LB_SlowHands` / `ZFW_LB_SlowLeftHand` (WeaponSpeedMult / LeftWeaponSpeedMult, Mechanic keyword), SPEL `ZFW_LB_TimeBend` on the player |
+| `0x42F7`-`0x42F8` | **The rush's shock (2026-11-28)**: Stagger MGEF `ZFW_LB_RushShock` (Hostile, HideInUI, PowerAffectsMagnitude, Mechanic keyword: whole under the temper) + the SPEL a melee god casts on the one it lands beside (magnitude `RUSH_STAGGER` 0.5). Next free `0x42F9`. **The seven NPC records carry `ActorTypeBoss 090CA9` since the same day** (the double does not) |
 | `0x42E4`-`0x42F1` | The constant glow (2026-11-20): MGEF `ZFW_LB_Glow<name>` x7 (`0x42E4`-`0x42EA`, Light archetype on that god's `ZFW_LB_ManifestLight`), SPEL `ZFW_LB_AbGlow<name>` x7 (`0x42EB`-`0x42F1`, abilities on the 7 NPC records) |
 | `0x42F2` | Boss music (2026-11-21): MUSC `ZFW_LB_Music`, the shape of `_00E_Music_Combat_Epic_NoCond 046F7B` (abrupt in, loops, ducks 30 dB, fades out 6 s, priority 23) on `_00E_Battle_Epic_Prophet_NoCond 046F7A` ("Prophet (Epic Battle Theme)" without the generic track's IsInCombat condition); quest property `LightbornMusic` |
 | `0x42F3` | The run's fight music (2026-11-21): MUSC `ZFW_LB_MusicWave`, the shape of FS's arena type `_00E_FS_NQR01_ArenaBattleMusic 043BC7` (abrupt in, loops, priority 25, no fade) on `_00E_Battle_Regular_Bloodthirst 043343`, whose own IsInCombat condition keeps it to the fights; quest property `WaveMusic`. Next free: `0x42F4` |
@@ -872,7 +874,9 @@ top spells (Chaos Furnace 180, Rupture Comet 240, Gale Fans 240, Absolution 180 
 120 Health + 80 Magicka) and Enemy Threat adds up to 25% once the player holds Prophecy points. Curator: "all
 offensive spells the Lightborn use need toning way down", at least 75%, and "the average player at level 50 doesn't
 have 600+ health". So every Lightborn record and the double carry the hidden perk `ZFW_LB_SpellTemper` (`0x42E2`):
-Mod Spell Magnitude x0.25 (`SPELL_TEMPER` in tools/07) when the spell has no `ZFW_LB_Mechanic` keyword (tab 1) and
+Mod Spell Magnitude x0.25 (`SPELL_TEMPER_TOTAL` in tools/07; since 2026-11-28 the perk itself is x0.192, `SPELL_TEMPER` =
+total / `BOSS_DEALT` 1.3, because the seven are `ActorTypeBoss` and Enemy Threat's ZET_BossPerk multiplies what they deal
+by 1.3 - the same division puts `LB_DAMAGE_MULT` at 0.77) when the spell has no `ZFW_LB_Mechanic` keyword (tab 1) and
 the target is the player (`GetIsID Player`), a teammate or a commanded actor (tab 2), the shape of Enemy Threat's
 boss perk and vanilla Necromage. The keyword (`0x42E3`) sits on the `ZFW_LB_Slow` effect, so Chronal Drag and
 Binding Chains keep their slows; self-casts (Boon, Flash Heal, Chains of Light, the pillar ward) are untouched; the
@@ -981,6 +985,53 @@ Tyrant). The first build's Eon, Cuthbert, Qyra and Lethani were renamed the same
 
 Open: the Wabbajack side (an Include rule for `Dark Hierophant Magic - Enderal cleaned plugin (Zenderal)` like
 Iron Golem's; the armour and Dark Hierophant downloads are Nexus files). Unverified in game: every part.
+
+### The rush (2026-11-28)
+
+Curator: "Can we give the Lightborn the ability to Rush forward like Whirlwind Sprint in Skyrim? I want them to feel
+like Gods with inhuman speed and strength." Whirlwind Sprint itself is gone from Enderal's `Skyrim.esm` (no SHOU, SPEL,
+MGEF or FX record carries the name; only its fire sound `MAGShoutSprintFire 044681` survives), and the engine's sprint
+would be the player's anyway, so the rush is the script's (`ZFW_LightbornScript.RushTick`, every tick after the kind's
+own tick, `RUSH_FIRST` 3 s after the landing and then every `RUSH_EVERY` 8 s at most). A god in combat with a living
+target (`GetCombatTarget`), not bleeding out, sitting, in a kill move or already rushing:
+
+- **The melee gods** (Tyr, Irlanda, Saldrin, Erodan, Malphas): a target `RUSH_MIN` 300 to `RUSH_MAX` 1600 away, in
+  sight when it is the player (`HasLOS` only answers with the player on one end). `Rush`: `SetRestrained(True)` so the
+  AI cannot fight the move, `RushCue` (the sprint shout's sound, the gold `ManifestShader`, Enderal's dust burst
+  `_00E_FXDustExplosion 0EEFB1` where it stood), `RUSH_WINDUP` 0.25 s, alpha `RUSH_ALPHA` 0.3, `TranslateTo` the point
+  `RUSH_STOP` 110 short of the target at `RUSH_SPEED` 4000 units a second (0.12-0.6 s), then **`MoveTo(target, -u * 110)`
+  on the target's current bearing** - the translation's end is never trusted (the manifest's lesson), facing it, alpha
+  back, unrestrained, `RushLand` (dust + High Hrothgar's pushback gust `0A3DBE`); if the target is still within
+  `RUSH_SHOCK_RANGE` 220, `ZFW_LB_RushShock` (`0x42F8`, a 0.5 stagger) is cast on it, and the god is sent
+  `attackPowerStartForward`. `ZFW: <god> rushes N units in T s, lands D from <target>` in the log.
+- **Morala** (a mage) rushes from `RUSH_MAGE_FROM` 800+ to `RUSH_MAGE_STOP` 400, her casting range; no shock, no swing.
+- **Esara** (the archer) rushes AWAY: a target within `RUSH_FLEE_FROM` 280 sends her `RUSH_FLEE_TO` 700 out on the
+  line away from it, onto the centre of that lattice cell (`Arena.CellCentre`: tools/01 puts the trunks on the
+  vertices, a centre is 128 clear of every tree), sideways instead when that leaves the wood (`Arena.BOUND` - 400),
+  the ground there from `GroundZ` (Prophecy's `ZP_Aim.GroundBelow` from a placed `XMarkerHeading`, the lantern posts'
+  pattern); `SetPosition` at the end, facing the target. `ZFW: Esara leaps N units away` in the log.
+
+The doubles never rush (no script on their record): another tell for the true Saldrin. Unverified in game.
+
+### Bosses (2026-11-28)
+
+Curator, the same hour: "make sure you tag the Lightborn as Bosses with Boss health bars." Two things:
+
+- **TrueHUD's boss bar** is not a keyword. TrueHUD.dll recognises bosses from `[BossRecognition]` sections in every
+  `.ini` under `SKSE/Plugins/TrueHUD/` (`Race =`, `NPC =`, `LocRefType =` lines, plugin file + local FormID; the list
+  ships two `TrueHUD_base.ini` copies, Enderal SE - TrueHUD's listing Enderal's bosses). tools/07 now writes
+  `src/FogWood/data/SKSE/Plugins/TrueHUD/TrueHUD_ZenderalFogWood.ini` with the seven NPC records (`0x4220`-`0x4226`;
+  the double left out), shipped through the manifest's `files` and deployed into Patch Collection beside the esp.
+- **`ActorTypeBoss 090CA9`** on the seven NPC records (`BOSS_KYWD` in tools/07's `npc()`): the list's boss tag. Enemy
+  Threat (ticked in Ultra) distributes its ZET_BossPerk + ZET_BossAbility by that keyword: half damage taken, x1.3
+  dealt, 3x Chocolate Poise poise, a 5 s stagger lockout after each stagger; its enrage checks the arena faction and
+  stays out. The x1.3 would have undone the curator's two balance calls, so our own multipliers divide by it
+  (`BOSS_DEALT`): `LB_DAMAGE_MULT` 1.0 -> 0.77 and the temper perk 0.25 -> 0.192, totals unchanged (a power attack
+  still about 200 before armor at Adept, spells at 25%). The halved incoming damage and the poise are left as the boss
+  package: the gods take twice as long to kill. With Enemy Threat unticked they would deal 23% less and die as before.
+
+Unverified in game: the bar, the perk's arrival (check `po3_SpellPerkItemDistributor.log` for the two boss lines
+reaching 98 bases, 91 + 7) and the totals.
 
 ## Boss music on the Lightborn waves (2026-11-21)
 

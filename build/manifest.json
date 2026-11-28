@@ -131,6 +131,10 @@
         {
           "from": "src/FogWood/Scripts/source",
           "to": "Scripts/Source"
+        },
+        {
+          "from": "src/FogWood/data",
+          "to": ""
         }
       ]
     },

@@ -7,7 +7,7 @@ Name:
   Value: 'Lightborn Temper'
 Description:
   TargetLanguage: English
-  Value: 'The fog holds back a dead god: every spell a Lightborn casts at you or your allies lands at 25% of its strength.'
+  Value: 'The fog holds back a dead god: every spell a Lightborn casts at you or your allies lands at 19% of its strength (25% with the boss bonus).'
 NumRanks: 1
 Hidden: True
 Effects:
@@ -42,4 +42,4 @@ Effects:
   EntryPoint: ModSpellMagnitude
   PerkConditionTabCount: 3
   Modification: Multiply
-  Value: 0.25
+  Value: 0.192

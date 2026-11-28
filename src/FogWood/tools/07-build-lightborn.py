@@ -52,6 +52,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 OUT = os.path.normpath(os.path.join(HERE, '..', 'FogWoodESP'))
+DATA = os.path.normpath(os.path.join(HERE, '..', 'data'))   # loose files shipped beside the plugin (TrueHUD's boss ini), manifest 'files'
 PSC = os.path.join(HERE, '..', 'Scripts', 'source', 'ZFW_ArenaQuest.psc')
 REF = os.path.join(ROOT, 'reference', 'base-2.1.4.4')
 EGO = os.path.join(ROOT, 'reference', 'mods', 'EGO')
@@ -78,7 +79,15 @@ ID_INFO0, INFO_STRIDE = 0x42A0, 8            # per Lightborn: arrive, wounded, a
 ID_MANIFEST_WTHR, ID_BEAM, ID_MLIGHT0, ID_MLIGHT_LIST = 0x42D8, 0x42D9, 0x42DA, 0x42E1   # the emergence: weather, beam, 7 lights (..0x42E0), list
 MANIFEST_TIER, MANIFEST_FOG = 7, (900, 850)  # the manifest weather: tier 7's colours, fog far day/night (the tiers end at 1100/1000)
 ID_TEMPER_PERK, ID_MECHANIC_KYWD = 0x42E2, 0x42E3   # the spell temper perk; the keyword that exempts our mechanic spells from it
-ID_SLOWHANDS_MGEF, ID_SLOWLEFT_MGEF, ID_TIMEBEND_SPEL = 0x42F4, 0x42F5, 0x42F6   # Tyr's time bend on the player (2026-11-28); next free 0x42F7
+ID_SLOWHANDS_MGEF, ID_SLOWLEFT_MGEF, ID_TIMEBEND_SPEL = 0x42F4, 0x42F5, 0x42F6   # Tyr's time bend on the player (2026-11-28)
+ID_RUSHSHOCK_MGEF, ID_RUSH_SPEL = 0x42F7, 0x42F8   # the rush's arrival shock (2026-11-28): Stagger MGEF + the spell a melee god casts on the one it
+                                                   # lands beside (ZFW_LightbornScript.Rush); next free 0x42F9
+RUSH_STAGGER = 0.5                           # the shock's stagger magnitude (0.25 a flinch, 1 a heavy stagger)
+BOSS_KYWD = '090CA9' + SK                    # ActorTypeBoss: the list's boss tag (curator 2026-11-28: 'tag the Lightborn as Bosses'). Enemy Threat's SPID
+                                             # gives every carrier ZET_BossPerk + ZET_BossAbility (half damage taken, +30% dealt, 3x poise, a 5 s stagger
+                                             # lockout; its enrage skips the arena faction). TrueHUD's boss bars come from our TrueHUD_ZenderalFogWood.ini
+BOSS_DEALT = 1.3                             # ZET_BossPerk's ModAttackDamage / ModSpellMagnitude: our own multipliers divide by it (SPELL_TEMPER here,
+                                             # LB_DAMAGE_MULT in ZFW_ArenaQuest) so the totals stay the ones the curator approved
 TIMEBEND_SLOW, TIMEBEND_HANDS, TIMEBEND_SECONDS = 50, 0.5, 4   # the player's SpeedMult -50, weapon speed -0.5 (base 1), for 4 s
 # every Lightborn style, relentless (curator 2026-11-28: 'hyper aggressive when using melee, attacking constantly and fast'):
 AGGRESSIVE = {'OffensiveMult': 1.0, 'DefensiveMult': 0.15, 'GroupOffensiveMult': 1.0, 'AvoidThreatChance': 0.0,
@@ -97,7 +106,8 @@ LB_WAVE_TRACK = '043343' + SK                     # _00E_Battle_Regular_Bloodthi
                                                   # its own IsInCombat condition plays it in the fights and yields between waves. Alternatives, all shipped:
                                                   # 02F7B7 The Black Guardian (MQ17 final boss; its type plays once, no loop), 02E2C3:FS Battle of the
                                                   # Fleshless (Tharael's), 0B6E26 Bone Hunter (dark combat), 043343 Bloodthirst (FS's Rhalata arena)
-SPELL_TEMPER = 0.25                          # every Lightborn spell at the player lands at this share of its magnitude (curator: at least -75%)
+SPELL_TEMPER_TOTAL = 0.25                    # every Lightborn spell at the player lands at this share of its magnitude (curator: at least -75%)...
+SPELL_TEMPER = round(SPELL_TEMPER_TOTAL / BOSS_DEALT, 3)   # ...Enemy Threat's boss bonus (BOSS_DEALT) included: the perk itself is 0.192
 LB_RESIST_MAGIC, LB_RESIST_ELEMENT = 60, 40  # the aura's resistances (curator 2026-11-28: 'good resistance to spells'; were 40 / 30): an elemental
                                              # spell lands at (1 - 0.6) x (1 - 0.4) = 24%, any other at 40%; the engine caps each at 85
 BEAM_MODEL = r'Zenderal\ArgentVerdict\VerdictSmiteBeam.nif'   # Argent Verdict tools/03's sky_beam, in Patch Collection
@@ -427,7 +437,8 @@ def temper_perk():
     lines = ['FormKey: ' + fk(ID_TEMPER_PERK), 'EditorID: ZFW_LB_SpellTemper', 'SkyrimMajorRecordFlags:', '- NotPlayable',
              'Name:', '  TargetLanguage: English', '  Value: ' + quoted('Lightborn Temper'),
              'Description:', '  TargetLanguage: English',
-             '  Value: ' + quoted('The fog holds back a dead god: every spell a Lightborn casts at you or your allies lands at %d%% of its strength.' % int(SPELL_TEMPER * 100)),
+             '  Value: ' + quoted('The fog holds back a dead god: every spell a Lightborn casts at you or your allies lands at %d%% of its strength (%d%% with the boss bonus).'
+                                 % (int(round(SPELL_TEMPER * 100)), int(round(SPELL_TEMPER_TOTAL * 100)))),
              'NumRanks: 1', 'Hidden: True', 'Effects:', '- MutagenObjectType: PerkEntryPointModifyValue', '  Conditions:',
              '  - RunOnTabIndex: 1', '    Conditions:']
     lines += cond(['MutagenObjectType: EPMagic_SpellHasKeywordConditionData', 'Keyword: ' + fk(ID_MECHANIC_KYWD)], 0)
@@ -547,6 +558,8 @@ def npc(local, edid, lb, kind, double=False):
     else:
         lines += ['ActorEffect:', '- 0D2056' + SK]                     # GhostAbilityNew: the doubles are see-through
     lines += ['Perks:', '- Perk: ' + fk(ID_TEMPER_PERK), '  Rank: 1']   # the spell temper: x SPELL_TEMPER on every spell at the player
+    if not double:
+        lines += ['Keywords:', '- ' + BOSS_KYWD]                      # the boss tag; the double has none: no boss bar, no boss perk - another tell
     if lb.get('items'):
         lines += ['Items:']
         for key, count in lb['items']:
@@ -653,6 +666,19 @@ def patch_quest(dark_list):
     write(path, q.rstrip('\n').split('\n'))
 
 
+def truehud_ini():
+    """TrueHUD's boss recognition (curator 2026-11-28: 'tag the Lightborn as Bosses with Boss health bars'): TrueHUD.dll reads every
+    .ini in SKSE/Plugins/TrueHUD/ (the list's two TrueHUD_base.ini copies are the same shape); an NPC line = plugin file + the
+    record's local FormID. Shipped from src/FogWood/data (manifest 'files'), deployed into Patch Collection beside the esp."""
+    lines = ['; Zenderal - Fog Wood (generated by src/FogWood/tools/07-build-lightborn.py, 2026-11-28): TrueHUD boss recognition for the',
+             '; seven Lightborn. TrueHUD reads every .ini in SKSE/Plugins/TrueHUD/; the NPC key takes the plugin file and the record\'s',
+             '; local FormID. The double (0x%04X) is left out on purpose: only the true Saldrin has a bar.' % ID_DOUBLE,
+             '[BossRecognition]']
+    for kind, lb in enumerate(LIGHTBORN):
+        lines.append('NPC = %s:0x%06X ; %s, %s' % (PLUGIN, ID_NPC0 + kind, lb['name'], lb['title']))
+    return lines
+
+
 def main():
     assert os.path.isfile(os.path.join(OUT, 'Quests', 'ZFW_Arena - %06X_%s.yaml' % (ID_QUEST, PLUGIN))), 'run tools/02 first'
     clean_outputs()
@@ -728,6 +754,15 @@ def main():
           spell(ID_TIMEBEND_SPEL, 'ZFW_LB_TimeBend', 'Time Bend', 'Tyr bends your hour: half speed, half the swing, for %d seconds.' % TIMEBEND_SECONDS,
                 [(fk(ID_SLOW_MGEF), TIMEBEND_SLOW, TIMEBEND_SECONDS), (fk(ID_SLOWHANDS_MGEF), TIMEBEND_HANDS, TIMEBEND_SECONDS),
                  (fk(ID_SLOWLEFT_MGEF), TIMEBEND_HANDS, TIMEBEND_SECONDS)], ability=False))
+    # the rush's shock (2026-11-28, curator: 'Rush forward like Whirlwind Sprint... feel like Gods with inhuman speed and strength'):
+    # a melee god landing its rush casts it on the one it rushed (ZFW_LightbornScript.Rush); the keyword keeps it whole under the temper
+    write(os.path.join(OUT, 'MagicEffects', 'ZFW_LB_RushShock - %06X_%s.yaml' % (ID_RUSHSHOCK_MGEF, PLUGIN)),
+          mgef(ID_RUSHSHOCK_MGEF, 'ZFW_LB_RushShock', 'Godspeed', None, desc='A god lands beside you in a breath: you reel.', timed=True,
+               flags=('Hostile', 'HideInUI', 'PowerAffectsMagnitude'),      # _00E_Spell_PsionicPushStaggerME's flags
+               archetype=['Archetype:', '  MutagenObjectType: MagicEffectArchetype', '  Type: Stagger'], extra=mech))
+    write(os.path.join(OUT, 'Spells', 'ZFW_LB_RushShock - %06X_%s.yaml' % (ID_RUSH_SPEL, PLUGIN)),
+          spell(ID_RUSH_SPEL, 'ZFW_LB_RushShock', 'Godspeed', 'A Lightborn crosses the ground in a breath and lands beside you: you reel.',
+                [(fk(ID_RUSHSHOCK_MGEF), RUSH_STAGGER, 0)], ability=False))
     write(os.path.join(OUT, 'Keywords', 'ZFW_LB_Mechanic - %06X_%s.yaml' % (ID_MECHANIC_KYWD, PLUGIN)),
           ['FormKey: ' + fk(ID_MECHANIC_KYWD), 'EditorID: ZFW_LB_Mechanic', "Color: '#00000000'"])
     write(os.path.join(OUT, 'Perks', 'ZFW_LB_SpellTemper - %06X_%s.yaml' % (ID_TEMPER_PERK, PLUGIN)), temper_perk())
@@ -772,6 +807,7 @@ def main():
     seer = next(lb for lb in LIGHTBORN if lb['key'] == 'Saldrin')
     write(os.path.join(OUT, 'Npcs', 'ZFW_LB_SaldrinDouble - %06X_%s.yaml' % (ID_DOUBLE, PLUGIN)), npc(ID_DOUBLE, 'ZFW_LB_SaldrinDouble', seer, LIGHTBORN.index(seer), double=True))
     write(os.path.join(OUT, 'FormLists', 'ZFW_LB_Lightborn - %06X_%s.yaml' % (ID_LB_LIST, PLUGIN)), formlist(ID_LB_LIST, 'ZFW_LB_Lightborn', npcs))
+    write(os.path.join(DATA, 'SKSE', 'Plugins', 'TrueHUD', 'TrueHUD_ZenderalFogWood.ini'), truehud_ini())
     # the nodes they raise
     write(os.path.join(OUT, 'Activators', 'ZFW_LB_Pillar - %06X_%s.yaml' % (ID_PILLAR, PLUGIN)),
           activator(ID_PILLAR, 'ZFW_LB_Pillar', 'Blessed Pillar', 'ZFW_LB_NodeScript',
@@ -806,7 +842,7 @@ def main():
                 prev = local
     patch_quest(dark)
     patch_script(gear_block())
-    print('Lightborn records written: %d weathers + manifest, lantern, %d effects, %d blessings, %d NPCs + double, %d weapons, 3 nodes, %d topics / %d lines; emergence beam + 7 lights; spell temper perk + keyword; time bend spell; quest patched, script gear block regenerated'
+    print('Lightborn records written: %d weathers + manifest, lantern, %d effects, %d blessings, %d NPCs + double, %d weapons, 3 nodes, %d topics / %d lines; emergence beam + 7 lights; spell temper perk + keyword; time bend spell; rush shock; boss keyword + TrueHUD boss ini; quest patched, script gear block regenerated'
           % (DARK_TIERS, len(EFFECT_ORDER) + 2, len(LIGHTBORN), len(LIGHTBORN), len(OWN_WEAPONS), len(topics), len(LIGHTBORN) * len(LINE_SLOTS)))
     return 0
 
