@@ -5,6 +5,15 @@
   before most plugins)
 - **FormID block:** _(none)_
 
+## Reading a Windows minidump instead (`tools/minidump_stack.py`, 2026-11-28)
+
+When a crash leaves no `crash-*.log` at all, WER usually kept a dump in `%LOCALAPPDATA%\CrashDumps` and a report
+under `C:\ProgramData\Microsoft\Windows\WER\ReportArchive`. `python -I src/ZenExceptionTrace/tools/minidump_stack.py
+[dump]` prints the exception record, the faulting thread's registers (with `RSP & 0xF`: an aligned SSE store to the
+stack faulting means a misaligned entry stack, i.e. a hook above the frame), the modules and the stack's return
+addresses as module+offset. No `minidump` package needed. Built for the 2026-11-28 load crash in
+`EngineFixes.dll+96E34` (testing-and-debugging.md, "When Crash Logger writes nothing").
+
 ## What it does
 
 Adds a vectored exception handler at SKSE load. Every first-chance exception whose stack holds a frame in `kTarget`

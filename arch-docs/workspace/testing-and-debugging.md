@@ -68,6 +68,21 @@ PC a crash in Better Third Person Selection left no `crash-*.log`. Two places st
   - Python's `minidump` package reads the exception record, the faulting thread's registers and every thread's
     stack. Resolve the stack values against the module list, and disassemble the module at the offset.
   - These dumps hold stacks and modules but **not the heap**, so they cannot name a reference or a node.
+  - `src/ZenExceptionTrace/tools/minidump_stack.py` reads such a dump with no extra package: the exception record, the
+    faulting thread's registers, the modules and the stack's return-address candidates as module+offset (stale values
+    included: the faulting frame's true return address sits at its entry RSP). SkyrimSE.exe offsets map to Address
+    Library IDs (`versionlib-1-7-104-0.bin` is format 5: `offs[id]` from byte 96, bisect); a DLL's offsets are read with
+    BuildTools' `dumpbin -DISASM` (VSROOT in `lib/rebuilds/_env.cmd`; under Git Bash set `MSYS2_ARG_CONV_EXCL="*"` or
+    `/NOLOGO` turns into a file path) plus its `.pdata` table (fold chained unwind entries into their primary function).
+  - **Exception parameters `(0, 0xFFFFFFFFFFFFFFFF)` are not a null read.** That is Windows reporting a #GP, and a #GP
+    on a `movdqa`/`movaps` with a stack operand means the function was ENTERED with a misaligned stack (entry RSP = 0
+    mod 16 instead of 8; recompute it from the fault RSP and the prologue). The culprit is a hook or trampoline somewhere
+    above that frame, never the data the function was handling, and never a plugin's records. **[verified 2026-11-28]**
+    `EngineFixes.dll+96E34` (7.0.21: string-less static TBB/CRT allocator code under its `bOverrideRenderPassCache`
+    patch, hook `+3A560` / `+64E80` = a `BSRenderPass` allocation) on the main thread 2 s after a save thawed, chained
+    render loop -> `CommunityShaders.dll+2AC3EC` (Bottled Shaders 1.0.27) -> game (IDs 106567 -> 106576 -> 107636)
+    -> Engine Fixes. Crash Logger wrote nothing; WER's report and dump had it. Two plugin builds had been deployed
+    minutes before (Fog Wood's race copies, Perk Overhaul's thief perks); neither was on the stack.
 
 The previous session's Papyrus log is `Papyrus.1.log`, kept after the relaunch, while every SKSE plugin log is
 rewritten.

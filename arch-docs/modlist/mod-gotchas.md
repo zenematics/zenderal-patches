@@ -158,6 +158,14 @@ List-wide traps that are not tied to one Zenderal patch.
   that counts atomically. Bottled Shaders 1.0.22 (source `f9a357c1`) lacked it; **1.0.27 has it** (RTTI
   `.?AVSharedBlob` in its `CommunityShaders.dll`), installed 2026-11-09. The thread-count advice above is moot from
   1.0.27 on. See the 1.0.27 entry below.
+  **A second, different crash through Bottled (2026-11-28 15:31, once):** a #GP in `EngineFixes.dll+96E34` (7.0.21, the
+  allocator under its render-pass-cache patch) on the main thread 2 s after the Honest Penny test save thawed, the stack
+  running render loop -> `CommunityShaders.dll+2AC3EC` -> game -> Engine Fixes with the stack misaligned at Engine
+  Fixes' entry, right after Bottled had compiled seven new CameraFX permutations and a `ReflectionsRayTracing` vertex
+  shader at launch (`overwrite/ShaderCache/DDC`, 15:31:00). No crash log; WER report + `%LOCALAPPDATA%\CrashDumps` dump
+  (how to read them: testing-and-debugging.md). Not a plugin's doing: the Fog Wood race copies and the Perk Overhaul
+  thief perks deployed minutes earlier are nowhere on the stack. The 14:41 launch of the same save had loaded fine. If it
+  repeats: Engine Fixes' `bOverrideRenderPassCache = false` for one boot, then Bottled's Camera FX off, to split the two.
 
 - **Random objects drawn flat white/grey (a sack, ground-cover plants, a different few each session) = Bottled
   Shaders' HiZ Occlusion Culling (v0.3.0, BETA). Off since 2026-10-30.** **[verified in game 2026-10-30]**
