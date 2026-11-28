@@ -70,7 +70,7 @@ ROGUE_HELLOS = ["The mist's creeping in... what do you want?",   # hello_1 the c
                 "The Fog's thick tonight..."]   # hello_3 the curator's words, 2026-11-19
 ROGUE_BYES = ['Mind the fog.', "Don't get lost in the woods now..."]   # bye_2 the curator's words, 2026-11-19
 ROGUE_REFUSE = 'No. The fog wants something it can take. Come back when you can bleed.'
-# Dakeyras (curator, 2026-11-19: "change his appearance to my preset Zen's Joseph Goatee", "rename him to: Dakeyras"):
+# Dakeyras (curator, 2026-11-19: "change his appearance to my preset Zen's Joseph Goatee", "rename him to: Dakeyras"; 2026-11-28: "Dakeyras the Fogwalker", so players read him as the guide to the Fog Wood):
 # the preset's head parts, morphs, tints, weight and hair colour written into the record, Traits template gone; the
 # facegen mesh + tint come from a RaceMenu head export installed by tools/04 (a record alone gives a dark face).
 # Head parts as the .jslot lists them (an ESL's formIdentifier carries the index bits: Beards of Power 032974 = 000974).
@@ -500,7 +500,7 @@ def rogue_yaml():
         '  Mood: Neutral\n  Assistance: HelpsNobody\n  AggroRadiusBehavior: False\n  Warn: 1300\n  WarnOrAttack: 800\n  Attack: 800\n')
     sub(r'^Packages:\n(?:- .*\n)+', 'Packages:\n' + ''.join('- %s\n' % (k or fk(ID_DAKEYRAS_SIT)) for k in ROGUE_PACKAGES))
     sub(r'^Class: .*$', 'Class: ' + ROGUE_CLASS)
-    sub(r'^Name:\n  TargetLanguage: English\n  Values:\n(?:  - .*\n|    .*\n)+', 'Name:\n  TargetLanguage: English\n  Value: Dakeyras\n')
+    sub(r'^Name:\n  TargetLanguage: English\n  Values:\n(?:  - .*\n|    .*\n)+', 'Name:\n  TargetLanguage: English\n  Value: Dakeyras the Fogwalker\n')
     sub(r'^DefaultOutfit: .*$', 'DefaultOutfit: ' + fk(ID_ROGUE_OUTFIT))
     assert 'Highwayman' not in s and '02F32B' not in s and '02A1BA' not in s and (chr(10) + '  Values:') not in s, 'bandit data left in the Rogue'
     lines = s.split('\n')

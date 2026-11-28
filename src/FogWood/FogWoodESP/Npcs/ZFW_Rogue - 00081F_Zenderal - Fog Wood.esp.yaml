@@ -34,7 +34,7 @@ Packages:
 Class: 013180:Skyrim.esm
 Name:
   TargetLanguage: English
-  Value: Dakeyras
+  Value: Dakeyras the Fogwalker
 PlayerSkills:
   SkillValues:
   - Key: OneHanded

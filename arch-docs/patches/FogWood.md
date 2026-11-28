@@ -420,6 +420,14 @@ or spacing the archers so the ring does not fire through itself).
 
 ## The Rogue at the signpost (2026-11-15) - Dakeyras since 2026-11-19
 
+**"Dakeyras the Fogwalker" (2026-11-28).** The curator wanted his name to tell players he is the guide to the Fog
+Wood. Enderal titles its role NPCs "Name the Role" or "Role of the Place" (Arveldhiin the Wanderer, Belend the Master
+Brewer, Belosh the Searcher, Burned Keeper, Chronicler of the Ishyian); from options in those shapes (the Fog Warden,
+Guide of the Fog Wood, the Fogbound, a role-only "Fog Wood Guide") he picked the Fogwalker, a nod to Enderal's own
+"Nebelschreiter" (fog strider) theme. The display name is the one `Value:` line `tools/02` writes onto his record;
+his hair record keeps its editor name and none of his recorded lines speak his name, so nothing else moves. An
+existing save shows it too: an actor's name comes from its base record at load. Unverified in game.
+
 The curator wanted a person instead of the Vyn stone: *a male Rogue wearing the Tracker armor, sat on a wall somewhere
 in Dark Valley, that you speak to*. Dark Valley is region `Jonas 0023A3` (123 Vyn cells; the Old Watermill, Bone Farm,
 Castle Bleakstar, the Alchemist's camp). Its only low walls are Whiterun-kit farm-fence bases (`WRFenceBase*`, 75 units
