@@ -126,7 +126,7 @@ FB_CHAIN, FB_FIREBALL, FB_SPARK, FB_BOON, FB_WARD, FB_DEATHSPARK, FB_DEATHSTORM,
 # (Traits template: race, sex, face, voice); the voice type names the recordings' folder.
 LIGHTBORN = [
     dict(key='Tyr', name='Tyr', title='Father of the Lightborn', sex='M', face='0F772B' + SK, voice='VT_Male_Keeper_01',
-         level=70, health=3000, magicka=900, stamina=600, cls='01CE15' + SK, style='csHumanBoss2H', magic_score=1.5,
+         level=70, health=3000, magicka=900, stamina=600, cls='01CE15' + SK, style='csHumanBoss2H', scores=(3.0, 1.0, 1.0, 1.0),
          armour=('tyrant', 'default', ('body', 'arm', 'armor', 'boots', 'bracers', 'belt', 'mask', 'hip', 'legs', 'shoulders', 'gloves', 'helmet')),
          weapon=('mod', CHORUS_OF_TORMENT), shield=None,
          spells=[('KittySpellPack02.esl', 0x82D, FB_FIREBALL), ('KittySpellPack02.esl', 0x82C, FB_CHAIN),
@@ -143,7 +143,7 @@ LIGHTBORN = [
                 "Break my standards if you can. My soldiers have no fear left to lose.",
                 "Dead again... and still no son to carry the banner. Take it... take it, then..."]),
     dict(key='Esara', name='Esara', title='Goddess of Memories', sex='F', face='0EA874' + SK, voice='VT_Female_Mage01',
-         level=75, health=3200, magicka=1200, stamina=500, cls='013181' + SK, style='csHumanMissile', magic_score=2.5,
+         level=75, health=3200, magicka=1200, stamina=500, cls='013181' + SK, style='csHumanMissile', scores=(0.5, 2.5, 3.2, 1.0),
          armour=('sovereign', 'default', ('body', 'armor', 'boots', 'helmet', 'gloves', 'arm', 'shoulders', 'bracers', 'elbows', 'legs', 'hip', 'cloth')),
          weapon=('own', 0), shield=None,
          spells=[('Supernova.esl', 0x814, FB_SPARK), ('Supernova.esl', 0x815, FB_CHAIN), ('Supernova.esl', 0x817, FB_SPARK),
@@ -157,7 +157,7 @@ LIGHTBORN = [
                 "Move, mortal. The strike is already falling.",
                 "So this is the hour the fog kept for me... I remember it now."]),
     dict(key='Morala', name='Morala', title='The Word of Kilé', sex='F', face='0F770C' + SK, voice='VT_Female_Noblewoman01',
-         level=80, health=3400, magicka=1500, stamina=500, cls='013177' + SK, style='csSpellsword', magic_score=3.0,
+         level=80, health=3400, magicka=1500, stamina=500, cls='013177' + SK, style='csSpellsword', scores=(1.0, 4.0, 1.0, 1.0),
          armour=('sovereign', 'default', ('body', 'armor', 'boots', 'helmet', 'gloves', 'arm', 'shoulders', 'bracers', 'elbows', 'legs', 'hip', 'cloth')),
          weapon=('mod', SOULBINDER), shield=None,
          spells=[(TRIUMVIRATE, 0x27F3B2, FB_DEATHSPARK), (TRIUMVIRATE, 0x2A7C1B, FB_CHAIN), (TRIUMVIRATE, 0x27F3B4, FB_SPARK),
@@ -171,7 +171,7 @@ LIGHTBORN = [
                 "I taught the world to speak. Not one of them ever said thank you.",
                 "The groves... fall silent... at last... no more words..."]),
     dict(key='Irlanda', name='Irlanda', title='Goddess of Judgement', sex='F', face='0F7705' + SK, voice='VT_Female_Keeper',
-         level=85, health=3800, magicka=1400, stamina=600, cls='013177' + SK, style='csSpellsword', magic_score=3.0,
+         level=85, health=3800, magicka=1400, stamina=600, cls='013177' + SK, style='csSpellsword', scores=(2.0, 1.5, 1.0, 1.0),
          armour=('sovereign', 'bronze', ('body', 'armor', 'boots', 'helmet', 'mask', 'gloves', 'arm', 'shoulders', 'bracers', 'elbows', 'legs', 'hip', 'cloth')),
          weapon=('own', 1), shield=None,
          spells=[(PROPHECY, 0xA3C, FB_SPARK), (PROPHECY, 0xA3E, FB_CHAIN), (PROPHECY, 0xA40, FB_DEATHSPARK), (PROPHECY, 0xA3A, FB_WARD),
@@ -185,7 +185,7 @@ LIGHTBORN = [
                 "Change your ways, mortal, or the chains find you again.",
                 "The verdict... was mine to give... not yours... the scales... fall..."]),
     dict(key='Saldrin', name='Saldrin', title='God of Knowledge and Progress', sex='M', face='132E83' + SK, voice='VT_Male_MyradWarden',
-         level=90, health=4200, magicka=1600, stamina=600, cls='013177' + SK, style='csSpellsword', magic_score=3.0,
+         level=90, health=4200, magicka=1600, stamina=600, cls='013177' + SK, style='csSpellsword', scores=(1.5, 2.0, 1.0, 3.0),
          armour=('tyrant', 'bronze', ('body', 'arm', 'armor', 'boots', 'bracers', 'belt', 'hip', 'legs', 'shoulders', 'gloves', 'helmet')),
          weapon=('own', 2), shield=None, pistol=True,
          spells=[('KittySpellPack01.esl', 0x821, FB_CHAIN), ('KittySpellPack01.esl', 0x827, FB_FIREBALL), ('KittySpellPack01.esl', 0x82A, FB_SPARK),
@@ -199,7 +199,7 @@ LIGHTBORN = [
                 "Listen, not look. The fog lies to the eye before it lies to the ear.",
                 "No illusion... this one... is true... I know... nothing..."]),
     dict(key='Erodan', name='Erodan', title='God of the Old Rites', sex='M', face='0A9622' + SK, voice='VT_Male_Nehrimese_Officer01',
-         level=95, health=4600, magicka=1500, stamina=700, cls='01CE15' + SK, style='csHumanBoss2H', magic_score=2.5,
+         level=95, health=4600, magicka=1500, stamina=700, cls='01CE15' + SK, style='csHumanBoss2H', scores=(3.0, 1.0, 1.0, 1.0),
          armour=('tyrant', 'dark', ('body', 'arm', 'armor', 'boots', 'bracers', 'belt', 'hip', 'legs', 'shoulders', 'gloves')),
          weapon=('own', 3), shield=None,
          spells=[('Aero.esl', 0x867, FB_DEATHSPARK), ('Aero.esl', 0x868, FB_CHAIN), ('Aero.esl', 0x86F, FB_FIREBALL), ('Aero.esl', 0x86A, FB_SPARK),
@@ -213,7 +213,7 @@ LIGHTBORN = [
                 "Wisdom is knowing it all ends in fire. The old rites only chose the hour.",
                 "Finally... quiet... tell Nehrim... its old god... laughed..."]),
     dict(key='Malphas', name='Malphas', title='Guardian of the Gods', sex='M', face='0BECF9' + SK, voice='VT_Male_Priest',
-         level=100, health=5500, magicka=1800, stamina=800, cls='013176' + SK, style='csHumanBoss1H', magic_score=3.0,
+         level=100, health=5500, magicka=1800, stamina=800, cls='013176' + SK, style='csHumanBoss1H', scores=(2.5, 1.2, 1.0, 1.0),
          armour=('tyrant', 'dark', ('body', 'arm', 'armor', 'boots', 'bracers', 'belt', 'mask', 'hip', 'legs', 'shoulders', 'gloves', 'helmet')),
          weapon=('own', 4), shield='13C557' + SK,          # Masterly Keeper Shield (EGO)
          spells=[('Ghostlight.esl', 0x869, FB_SPARK), ('Ghostlight.esl', 0x86A, FB_CHAIN), ('Ghostlight.esl', 0x86B, FB_FIREBALL),
@@ -462,12 +462,16 @@ def activator(local, edid, name, script, model, bounds):
             'Model:', '  File: ' + model, '  Data: 0x020000000000000000000000', 'Flags: []']
 
 
-def combat_style(local, edid, src, magic_score):
+def combat_style(local, edid, src, scores):
+    """The source style with its four equipment weights replaced: (melee, magic, ranged, staff). The combat AI scores
+    each weapon and spell it holds and multiplies by its kind's weight, so the ratio decides what it draws; a lone
+    magic weight over the source's melee (csHumanBoss2H 1, csSpellsword 10) had Tyr spamming spells (2026-11-28)."""
     s = read(glob.glob(os.path.join(REF, 'Skyrim', 'CombatStyles', '%s - %s_Skyrim.esm.yaml' % (src, STYLE_SRC[src])))[0])
     s = re.sub(r'^FormKey: .*$', 'FormKey: ' + fk(local), s, count=1, flags=re.M)
     s = re.sub(r'^EditorID: .*$', 'EditorID: ' + edid, s, count=1, flags=re.M)
-    s, k = re.subn(r'^EquipmentScoreMultMagic: .*$', 'EquipmentScoreMultMagic: %s' % magic_score, s, flags=re.M)
-    assert k == 1
+    for kind, value in zip(('Melee', 'Magic', 'Ranged', 'Staff'), scores):
+        s, k = re.subn(r'^EquipmentScoreMult%s: .*$' % kind, 'EquipmentScoreMult%s: %s' % (kind, value), s, flags=re.M)
+        assert k == 1, kind
     return s.rstrip('\n').split('\n')
 
 
@@ -717,7 +721,7 @@ def main():
     npcs = []
     for kind, lb in enumerate(LIGHTBORN):
         write(os.path.join(OUT, 'CombatStyles', 'ZFW_LB_cs%s - %06X_%s.yaml' % (lb['key'], ID_STYLE0 + kind, PLUGIN)),
-              combat_style(ID_STYLE0 + kind, 'ZFW_LB_cs' + lb['key'], lb['style'], lb['magic_score']))
+              combat_style(ID_STYLE0 + kind, 'ZFW_LB_cs' + lb['key'], lb['style'], lb['scores']))
         if lb['style'] == 'csHumanMissile':
             lb['items'] = [(arrow_key, 200)]
         write(os.path.join(OUT, 'Npcs', 'ZFW_LB_%s - %06X_%s.yaml' % (lb['key'], ID_NPC0 + kind, PLUGIN)), npc(ID_NPC0 + kind, 'ZFW_LB_' + lb['key'], lb, kind))

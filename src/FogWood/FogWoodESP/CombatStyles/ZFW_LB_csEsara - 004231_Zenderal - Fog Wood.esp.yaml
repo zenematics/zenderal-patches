@@ -4,12 +4,12 @@ Version2: 5
 OffensiveMult: 0.34
 DefensiveMult: 0.24
 GroupOffensiveMult: 0.61
-EquipmentScoreMultMelee: 0.83
+EquipmentScoreMultMelee: 0.5
 EquipmentScoreMultMagic: 2.5
 EquipmentScoreMultRanged: 3.2
 EquipmentScoreMultShout: 1
 EquipmentScoreMultUnarmed: 1
-EquipmentScoreMultStaff: 1
+EquipmentScoreMultStaff: 1.0
 AvoidThreatChance: 0.2
 Melee:
   AttackStaggeredMult: 0.42

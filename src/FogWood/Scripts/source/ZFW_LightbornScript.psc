@@ -2,7 +2,8 @@ Scriptname ZFW_LightbornScript extends Actor
 {Zenderal - Fog Wood: a Lightborn's fight (one script on each of the seven NPC records, Kind 0-6 in wave order:
  Tyr, Esara, Morala, Irlanda, Saldrin, Erodan, Malphas). ZFW_ArenaQuest.SpawnLightborn calls Begin; a 2 s tick runs the
  kind's mechanic; the nodes it raises (ZFW_LB_NodeScript) report back through NodeBroken; Finish cleans up.
- Curator's table (2026-11-20): Tyr calls formations under standards, Esara drags and rewinds and marks a strike,
+ Curator's table (2026-11-20): Tyr calls formations under standards and bends time (2026-11-28: the world at half
+ speed for 4 s while he moves and swings at full pace), Esara drags and rewinds and marks a strike,
  Morala plants growths that feed her, Irlanda judges sins (the quest), Saldrin doubles himself and raises memories,
  Erodan steps through shadow and bursts, Malphas stands behind blessed pillars.}
 
@@ -11,6 +12,15 @@ Int Property Kind Auto
 Float Property TICK = 2.0 AutoReadOnly
 Int Property LOG_SIZE = 6 AutoReadOnly
 {Esara: Health samples kept, one a tick: the rewind returns to the oldest (12 s ago).}
+Float Property BEND_SCALE = 0.5 AutoReadOnly
+{Tyr's Time Bend: the global time multiplier while it lasts; Tyr's SpeedMult and WeaponSpeedMult are divided by it, so
+ he alone keeps his pace. Script-driven: the engine's SlowTime archetype serves the player as caster only.}
+Float Property BEND_SECONDS = 4.0 AutoReadOnly
+{Real seconds a bend lasts (GetCurrentRealTime; Utility.Wait runs at the bent pace).}
+Float Property BEND_EVERY = 20.0 AutoReadOnly
+Float Property BEND_FIRST = 12.0 AutoReadOnly
+Float Property BEND_RANGE = 700.0 AutoReadOnly
+{A bend only while the player is this close: it is for the hammer, not the spells.}
 
 Bool Active = False
 ObjectReference[] Nodes
@@ -31,6 +41,9 @@ Float NextStep = 0.0
 Float NextBlast = 0.0
 Float NextBless = 0.0
 Float NextCue = 0.0
+Float NextBend = 0.0
+Bool TimeBent = False
+Float BendWeaponSpeedBase = 0.0
 Bool WardOn = False
 Spell Drain
 
@@ -60,6 +73,7 @@ Function Begin(ZFW_ArenaQuest akArena, Int aiKind)
 	NextBlast = now + 14.0
 	NextBless = now + 20.0
 	NextCue = now + 4.0
+	NextBend = now + BEND_FIRST
 	If Kind == 2
 		Drain = Game.GetFormFromFile(0x27F3B2, "Triumvirate - Mage Archetypes.esp") as Spell   ; Parasitic Growth
 		If Drain == None
@@ -86,7 +100,7 @@ Event OnUpdate()
 	Float now = Utility.GetCurrentRealTime()
 	Float pct = GetActorValuePercentage("Health")
 	If Kind == 0
-		TyrTick(pct)
+		TyrTick(now, pct)
 	ElseIf Kind == 1
 		EonTick(now, pct)
 	ElseIf Kind == 2
@@ -147,6 +161,7 @@ Function Finish()
 	 GatherMinions, it never ends the fight).}
 	Active = False
 	UnregisterForUpdate()
+	BendOff()
 	Int i = 0
 	While i < NodeCount
 		If Nodes[i] != None
@@ -260,9 +275,9 @@ Function Summon(ActorBase akBase, Int aiCount, Int aiTag, Float afHealth, Float 
 	EndWhile
 EndFunction
 
-; ---- Tyr: shield wall, archer volley, cavalry charge, each under a standard
+; ---- Tyr: shield wall, archer volley, cavalry charge, each under a standard; the time bend
 
-Function TyrTick(Float afPct)
+Function TyrTick(Float afNow, Float afPct)
 	If (Calls == 0 && afPct < 0.75) || (Calls == 1 && afPct < 0.5) || (Calls == 2 && afPct < 0.25)
 		Calls += 1
 		Raise(Arena.StandardBase, 240.0, 10, Calls, 1.0)
@@ -285,6 +300,60 @@ Function TyrTick(Float afPct)
 		EndIf
 		i += 1
 	EndWhile
+	If afNow >= NextBend && Arena.PlayerRef.GetDistance(self) < BEND_RANGE
+		TimeBend()
+		NextBend = Utility.GetCurrentRealTime() + BEND_EVERY
+	EndIf
+EndFunction
+
+Function TimeBend()
+	{Tyr's Time Bend (curator, 2026-11-28: "Tyr should slow time and melee as well as spells"): the world runs at
+	 BEND_SCALE for BEND_SECONDS real seconds while Tyr's SpeedMult and WeaponSpeedMult are divided by it, so the Father
+	 alone keeps his pace and closes with the hammer. Cued by the Slow Time shout's in/out sounds and the gold shader; no
+	 image space modifier (the curator's taste). An NPC's WeaponSpeedMult reads 0 and counts as 1: set, never modded.
+	 Time through ConsoleUtil's sgtm: vanilla Papyrus has no global time multiplier, and Dismembering Framework's own
+	 native is guarded by ZenDFSlowTimeGuard. DF's slow-mo on a kill may end a bend early.
+	 Finish ends a bend the run or his death cuts short.}
+	Debug.Notification("Tyr: Time bends to the Father.")
+	Sound bendIn = Game.GetFormFromFile(0x0ADE24, "Skyrim.esm") as Sound       ; VOCShoutFXSlowTimeIn
+	If bendIn != None
+		bendIn.Play(self)
+	EndIf
+	Arena.ManifestShader.Play(self, BEND_SECONDS + 0.5)
+	BendWeaponSpeedBase = GetActorValue("WeaponSpeedMult")
+	Float base = BendWeaponSpeedBase
+	If base <= 0.0
+		base = 1.0
+	EndIf
+	TimeBent = True
+	ConsoleUtil.ExecuteCommand("sgtm " + BEND_SCALE)
+	SetActorValue("SpeedMult", 100.0 / BEND_SCALE)
+	ModActorValue("CarryWeight", 1.0)
+	ModActorValue("CarryWeight", -1.0)
+	SetActorValue("WeaponSpeedMult", base / BEND_SCALE)
+	Debug.Trace("ZFW: Tyr bends time to " + BEND_SCALE + " for " + BEND_SECONDS + " s (player " + (Arena.PlayerRef.GetDistance(self) as Int) + " away)")
+	Float until = Utility.GetCurrentRealTime() + BEND_SECONDS
+	While Utility.GetCurrentRealTime() < until && Active && !IsDead() && Arena.Running
+		Utility.Wait(0.1)
+	EndWhile
+	BendOff()
+EndFunction
+
+Function BendOff()
+	{Time and Tyr's pace back to normal; nothing if no bend is on.}
+	If !TimeBent
+		Return
+	EndIf
+	TimeBent = False
+	ConsoleUtil.ExecuteCommand("sgtm 1")
+	SetActorValue("SpeedMult", 100.0)
+	ModActorValue("CarryWeight", 1.0)
+	ModActorValue("CarryWeight", -1.0)
+	SetActorValue("WeaponSpeedMult", BendWeaponSpeedBase)
+	Sound bendOut = Game.GetFormFromFile(0x03F594, "Skyrim.esm") as Sound      ; VOCShoutFXSlowTimeOutSD
+	If bendOut != None
+		bendOut.Play(self)
+	EndIf
 EndFunction
 
 Bool Function StandardStands(Int aiTag)

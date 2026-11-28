@@ -703,7 +703,7 @@ an open design question, not a bug of this build.
 | `0x420A`-`0x420C` | SPELs `ZFW_LB_AbPillarWard` (Malphas), `ZFW_LB_ChronalDrag` (Esara), `ZFW_LB_BindingChains` (Irlanda) |
 | `0x4210`-`0x4219` | WTHR `ZFW_Dark01`-`10` |
 | `0x4220`-`0x4227` | NPCs `ZFW_LB_Tyr`, `Esara`, `Morala`, `Irlanda`, `Saldrin`, `Erodan`, `Malphas`, `ZFW_LB_SaldrinDouble` |
-| `0x4230`-`0x4236` | CSTY `ZFW_LB_cs<name>` (copies of csHumanBoss2H / Missile / Spellsword / Boss1H, magic score raised) |
+| `0x4230`-`0x4236` | CSTY `ZFW_LB_cs<name>` (copies of csHumanBoss2H / Missile / Spellsword / Boss1H). **Since 2026-11-28 each carries explicit melee / magic / ranged / staff equipment weights** (`scores` in tools/07: Tyr 3 / 1 / 1 / 1, Esara 0.5 / 2.5 / 3.2 / 1, Morala 1 / 4 / 1 / 1, Irlanda 2 / 1.5 / 1 / 1, Saldrin 1.5 / 2 / 1 / 3 (the pistol is staff type), Erodan 3 / 1 / 1 / 1, Malphas 2.5 / 1.2 / 1 / 1). The combat AI scores every weapon and spell the actor holds and multiplies by its kind's weight, so the ratio decides what it draws (vanilla mages 1.3 : 7.05, spellswords 10 : 10). Until then only the magic weight was set over the source's own melee weight (csHumanBoss2H 1, csSpellsword 10): Tyr's hammer at 1 against spells at 1.5 meant he spammed spells and never swung (curator, 2026-11-28); the spellswords sat at 10 : 3 the other way |
 | `0x4240`-`0x4244` | WEAP Thread of Ages (Esara), Scales of Irlanda, Golden River (Saldrin), Last Rite (Erodan), Guardian's Oath (Malphas) |
 | `0x4248`-`0x424A` | ACTI `ZFW_LB_Pillar`, `ZFW_LB_Standard`, `ZFW_LB_Growth` (script `ZFW_LB_NodeScript`) |
 | `0x4250`-`0x425F` | MGEF `ZFW_LB_B_*`: the blessings' value modifiers (`0x425F` = Esara's Remembrance, a script-read marker) |
@@ -858,7 +858,7 @@ the boss-wave caches as before. Their records:
 
 | Kind / wave | Face + voice (Traits template) | Armour (Dread Sovereign, by FormID) | Weapon | Style | Magic |
 |---|---|---|---|---|---|
-| 0 Tyr, 5 | `_30E_SuntempleGuard02 0F772B`, `VT_Male_Keeper_01` | Tyrant default, helmet + mask | the mod's Chorus of Torment (`0x82B`) | csHumanBoss2H | Elemental Mastery (`KittySpellPack02.esl`): Flare Storm, Diamond Splash, Railbolt, Chaos Furnace |
+| 0 Tyr, 5 | `_30E_SuntempleGuard02 0F772B`, `VT_Male_Keeper_01` | Tyrant default, helmet + mask | the mod's Chorus of Torment (`0x82B`) | csHumanBoss2H, hammer 3 : spells 1 since 2026-11-28 | Elemental Mastery (`KittySpellPack02.esl`): Flare Storm, Diamond Splash, Railbolt, Chaos Furnace |
 | 1 Esara, 10 | `_00E_MQ11a_DalGalarDisciple02 0EA874`, `VT_Female_Mage01` | Sovereign default, helmet | Thread of Ages (Kiléan longbow, 28 since 2026-11-20, was 48, frost) + 200 Aeterna arrows | csHumanMissile | Constellation (`Supernova.esl`): Celestial Rays, Stardust, Gravity Diamond, Rupture Comet |
 | 2 Morala, 15 | `_00E_Suntemple_TaliaFlammentrunk 0F770C`, `VT_Female_Noblewoman01` | Sovereign default, helmet | the mod's Soulbinder (`0xE16`) | csSpellsword | Triumvirate Druid/Shaman: Parasitic Growth, Impenetrable Grove, Bramble Growth, Fissure; Boon VI, Flash Heal |
 | 3 Irlanda, 20 | `_30E_SuntempleGuard 0F7705`, `VT_Female_Keeper` | Sovereign bronze, helmet + mask | Scales of Irlanda (Selna's Rage mace model, 32 since 2026-11-20, was 52, absorb health) | csSpellsword | Prophecy's Holy Templar copies: Hallowed Flare, Sun Shards, Consecrate Dead, Sunlight Targe, Wrath of the Heavens; ward VI, Boon VI |
@@ -896,7 +896,16 @@ power attack two, zero = burst + `NodeBroken`):
 - Tyr: at 75 / 50 / 25% Health he raises a standard (`FarmBannerPost01`, 10 hits) and calls a formation - shield
   wall (3 Conjured Guardians `107183`), archer volley (3 ghost archers `04807E`), cavalry charge (2 Ancestral
   Spirits `0B631B` at SpeedMult 160); soldiers under a standing standard regain 6% a tick; the standard breaking
-  kills its call.
+  kills its call. **Time Bend** (curator, 2026-11-28: "Tyr should slow time and melee as well as spells"): 12 s
+  into the fight and every 20 s after, while the player is within 700 units, `TimeBend` runs the world at 0.5
+  (`BEND_SCALE`) for 4 real seconds (`GetCurrentRealTime`; `Utility.Wait` runs at the bent pace) while Tyr's
+  SpeedMult and WeaponSpeedMult are divided by it, so he alone keeps his pace and closes with the hammer; cued by
+  the Slow Time shout's in/out sounds (`VOCShoutFXSlowTimeIn 0ADE24`, `VOCShoutFXSlowTimeOutSD 03F594`) and the
+  gold shader, no image space modifier (the curator's taste), `[ZFW: Tyr bends time]` in the log. Script-driven:
+  the engine's SlowTime archetype serves the player as caster only, vanilla Papyrus has no global time multiplier
+  and Dismembering Framework's own native is guarded, so time goes through **ConsoleUtil's `sgtm`** (ConsoleUtilSSE
+  NG, in the list). An NPC's WeaponSpeedMult reads 0 and counts as 1, so it is set (base / 0.5), never modded, and
+  put back. `Finish` ends a bend his death or the run cuts short; DF's kill slow-mo may end one early. Unverified.
 - Esara: Chronal Drag on the player every 15 s (`ZFW_LB_Slow` -40% SpeedMult, 5 s); at 60% and 30% a rewind (shader
   tell, 3 s; three player hits break it and stagger her, else she returns to the Health she had 12 s before, a 6-sample
   log); every 14 s a marked strike: `ZFW_LB_MarkLight` at the player's feet, 2.5 s, then `ExplosionShockMass01ShockDamage`
