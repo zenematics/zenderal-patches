@@ -37,10 +37,10 @@ Clouds:
   XSpeed: 0
   YSpeed: 0
   Colors:
-    Sunrise: '#000A207E'
-    Day: '#00051E08'
-    Sunset: '#00074D1D'
-    Night: '#000535AD'
+    Sunrise: '#009E8D82'
+    Day: '#005B6481'
+    Sunset: '#00746663'
+    Night: '#00516370'
   Alphas:
     Sunrise: 1
     Day: 1
@@ -51,7 +51,7 @@ Clouds:
   YSpeed: 0
   Colors:
     Sunrise: '#00000000'
-    Day: '#0005297D'
+    Day: '#005B606E'
     Sunset: '#00000000'
     Night: '#00000000'
   Alphas:
@@ -76,10 +76,10 @@ Clouds:
   XSpeed: 0
   YSpeed: 0
   Colors:
-    Sunrise: '#00086594'
-    Day: '#00041C1D'
-    Sunset: '#00059E27'
-    Night: '#00034B7B'
+    Sunrise: '#00806D62'
+    Day: '#00444F62'
+    Sunset: '#00574541'
+    Night: '#003C4A54'
   Alphas:
     Sunrise: 1
     Day: 1
@@ -141,10 +141,10 @@ Clouds:
   XSpeed: 0.03464567
   YSpeed: 0.01023622
   Colors:
-    Sunrise: '#000A9797'
-    Day: '#00061EBA'
-    Sunset: '#0008678B'
-    Night: '#000535AD'
+    Sunrise: '#00A59A93'
+    Day: '#00666F87'
+    Sunset: '#008C8E8E'
+    Night: '#00516370'
   Alphas:
     Sunrise: 1
     Day: 1
@@ -154,10 +154,10 @@ Clouds:
   XSpeed: 0.035433073
   YSpeed: 0.01023622
   Colors:
-    Sunrise: '#000A9797'
-    Day: '#00061EBA'
-    Sunset: '#0008678B'
-    Night: '#000535AD'
+    Sunrise: '#00A59A93'
+    Day: '#00666F87'
+    Sunset: '#008C8E8E'
+    Night: '#00516370'
   Alphas:
     Sunrise: 1
     Day: 1
@@ -167,10 +167,10 @@ Clouds:
   XSpeed: 0.03464567
   YSpeed: 0.01023622
   Colors:
-    Sunrise: '#000A9797'
-    Day: '#00061EBA'
-    Sunset: '#0008678B'
-    Night: '#000535AD'
+    Sunrise: '#00A59A93'
+    Day: '#00666F87'
+    Sunset: '#008C8E8E'
+    Night: '#00516370'
   Alphas:
     Sunrise: 1
     Day: 1
@@ -180,10 +180,10 @@ Clouds:
   XSpeed: -0.035433073
   YSpeed: -0.01023622
   Colors:
-    Sunrise: '#000A9797'
-    Day: '#00061EBA'
-    Sunset: '#0008678B'
-    Night: '#000535AD'
+    Sunrise: '#00A59A93'
+    Day: '#00666F87'
+    Sunset: '#008C8E8E'
+    Night: '#00516370'
   Alphas:
     Sunrise: 1
     Day: 1
@@ -388,10 +388,10 @@ Clouds:
   XSpeed: -0.01023622
   YSpeed: -0.01496063
   Colors:
-    Sunrise: '#000A207E'
-    Day: '#0005B7A2'
-    Sunset: '#00084FAD'
-    Night: '#00049F94'
+    Sunrise: '#009E8D82'
+    Day: '#00586283'
+    Sunset: '#007F8581'
+    Night: '#004C626D'
   Alphas:
     Sunrise: 1
     Day: 1
@@ -401,10 +401,10 @@ Clouds:
   XSpeed: 0
   YSpeed: 0
   Colors:
-    Sunrise: '#00054027'
-    Day: '#000202B6'
-    Sunset: '#0003919D'
-    Night: '#0002859D'
+    Sunrise: '#005D5046'
+    Day: '#002C374C'
+    Sunset: '#0040413C'
+    Night: '#0029353B'
   Alphas:
     Sunrise: 1
     Day: 1
@@ -450,30 +450,30 @@ Clouds:
     Sunset: 1
     Night: 1
 SkyUpperColor:
-  Sunrise: '#000671A2'
-  Day: '#000671A2'
-  Sunset: '#000671A2'
-  Night: '#000671A2'
+  Sunrise: '#006B7981'
+  Day: '#006B7981'
+  Sunset: '#006B7981'
+  Night: '#006B7981'
 FogNearColor:
-  Sunrise: '#0002561B'
-  Day: '#0002561B'
-  Sunset: '#0002561B'
-  Night: '#0002561B'
+  Sunrise: '#0031393D'
+  Day: '#0031393D'
+  Sunset: '#0031393D'
+  Night: '#0031393D'
 UnknownColor:
   Sunrise: '#00000000'
   Day: '#00000000'
   Sunset: '#00000000'
   Night: '#00000000'
 AmbientColor:
-  Sunrise: '#00009B01'
-  Day: '#00009B01'
-  Sunset: '#00009B01'
-  Night: '#00009B01'
+  Sunrise: '#00141618'
+  Day: '#00141618'
+  Sunset: '#00141618'
+  Night: '#00141618'
 SunlightColor:
-  Sunrise: '#00025829'
-  Day: '#00025829'
-  Sunset: '#00025829'
-  Night: '#00025829'
+  Sunrise: '#00315062'
+  Day: '#00315062'
+  Sunset: '#00315062'
+  Night: '#00315062'
 SunColor:
   Sunrise: '#00000000'
   Day: '#00000000'
@@ -485,20 +485,20 @@ StarsColor:
   Sunset: '#00000000'
   Night: '#00000000'
 SkyLowerColor:
-  Sunrise: '#00026EAA'
-  Day: '#00026EAA'
-  Sunset: '#00026EAA'
-  Night: '#00026EAA'
+  Sunrise: '#0033414A'
+  Day: '#0033414A'
+  Sunset: '#0033414A'
+  Night: '#0033414A'
 HorizonColor:
-  Sunrise: '#0002619D'
-  Day: '#0002619D'
-  Sunset: '#0002619D'
-  Night: '#0002619D'
+  Sunrise: '#0027353C'
+  Day: '#0027353C'
+  Sunset: '#0027353C'
+  Night: '#0027353C'
 EffectLightingColor:
-  Sunrise: '#00040558'
-  Day: '#00040558'
-  Sunset: '#00040558'
-  Night: '#00040558'
+  Sunrise: '#00435360'
+  Day: '#00435360'
+  Sunset: '#00435360'
+  Night: '#00435360'
 CloudLodDiffuseColor:
   Sunrise: '#00000000'
   Day: '#00000000'
@@ -510,34 +510,34 @@ CloudLodAmbientColor:
   Sunset: '#00000000'
   Night: '#00000000'
 FogFarColor:
-  Sunrise: '#00027985'
-  Day: '#00027985'
-  Sunset: '#00027985'
-  Night: '#00027985'
+  Sunrise: '#0028343A'
+  Day: '#0028343A'
+  Sunset: '#0028343A'
+  Night: '#0028343A'
 SkyStaticsColor:
-  Sunrise: '#00054C41'
-  Day: '#00054C41'
-  Sunset: '#00054C41'
-  Night: '#00054C41'
+  Sunrise: '#00525D66'
+  Day: '#00525D66'
+  Sunset: '#00525D66'
+  Night: '#00525D66'
 WaterMultiplierColor:
-  Sunrise: '#0000B3B4'
-  Day: '#0000B3B4'
-  Sunset: '#0000B3B4'
-  Night: '#0000B3B4'
+  Sunrise: '#00152C34'
+  Day: '#00152C34'
+  Sunset: '#00152C34'
+  Night: '#00152C34'
 SunGlareColor:
   Sunrise: '#00000000'
   Day: '#00000000'
   Sunset: '#00000000'
   Night: '#00000000'
 MoonGlareColor:
-  Sunrise: '#000BBB37'
-  Day: '#000BBB37'
-  Sunset: '#000BBB37'
-  Night: '#000BBB37'
+  Sunrise: '#00B29F85'
+  Day: '#00B29F85'
+  Sunset: '#00B29F85'
+  Night: '#00B29F85'
 FogDistanceDayNear: 0
 FogDistanceNightNear: 0
-FogDistanceDayFar: 1940
-FogDistanceNightFar: 1750
+FogDistanceDayFar: 2500
+FogDistanceNightFar: 2250
 FogDistanceDayPower: 0.4
 FogDistanceNightPower: 0.375
 FogDistanceDayMax: 1
@@ -708,38 +708,38 @@ VolumetricLighting:
   Night: 000D5A:Update.esm
 DirectionalAmbientLightingColors:
   Sunrise:
-    DirectionalXPlus: '#00023E3E'
-    DirectionalXMinus: '#00023E03'
-    DirectionalYPlus: '#00024AA8'
-    DirectionalYMinus: '#00024A61'
-    DirectionalZPlus: '#0002614A'
-    DirectionalZMinus: '#00029E7B'
+    DirectionalXPlus: '#00303038'
+    DirectionalXMinus: '#00303838'
+    DirectionalYPlus: '#00313637'
+    DirectionalYMinus: '#00313237'
+    DirectionalZPlus: '#00273131'
+    DirectionalZMinus: '#00354A50'
     Specular: '#00000000'
     Scale: 1
   Day:
-    DirectionalXPlus: '#00023E3E'
-    DirectionalXMinus: '#00023E03'
-    DirectionalYPlus: '#00024AA8'
-    DirectionalYMinus: '#00024A61'
-    DirectionalZPlus: '#0002614A'
-    DirectionalZMinus: '#00029E7B'
+    DirectionalXPlus: '#00303038'
+    DirectionalXMinus: '#00303838'
+    DirectionalYPlus: '#00313637'
+    DirectionalYMinus: '#00313237'
+    DirectionalZPlus: '#00273131'
+    DirectionalZMinus: '#00354A50'
     Specular: '#00000000'
     Scale: 1
   Sunset:
-    DirectionalXPlus: '#00023E3E'
-    DirectionalXMinus: '#00023E03'
-    DirectionalYPlus: '#00024AA8'
-    DirectionalYMinus: '#00024A61'
-    DirectionalZPlus: '#0002614A'
-    DirectionalZMinus: '#00029E7B'
+    DirectionalXPlus: '#00303038'
+    DirectionalXMinus: '#00303838'
+    DirectionalYPlus: '#00313637'
+    DirectionalYMinus: '#00313237'
+    DirectionalZPlus: '#00273131'
+    DirectionalZMinus: '#00354A50'
     Specular: '#00000000'
     Scale: 1
   Night:
-    DirectionalXPlus: '#00023E3E'
-    DirectionalXMinus: '#00023E03'
-    DirectionalYPlus: '#00024AA8'
-    DirectionalYMinus: '#00024A61'
-    DirectionalZPlus: '#0002614A'
-    DirectionalZMinus: '#00029E7B'
+    DirectionalXPlus: '#00303038'
+    DirectionalXMinus: '#00303838'
+    DirectionalYPlus: '#00313637'
+    DirectionalYMinus: '#00313237'
+    DirectionalZPlus: '#00273131'
+    DirectionalZMinus: '#00354A50'
     Specular: '#00000000'
     Scale: 1

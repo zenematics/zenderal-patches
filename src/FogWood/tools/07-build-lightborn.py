@@ -65,6 +65,7 @@ ID_SAYGATE, ID_LB_LIST, ID_BLESS_LIST, ID_DARK_LIST = 0x4200, 0x4201, 0x4202, 0x
 ID_LANTERN, ID_AURA_LIGHT, ID_AURA_SHADER, ID_AURA_MGEF, ID_AB_LIGHTBORN = 0x4204, 0x4205, 0x4206, 0x4207, 0x4208
 ID_MARK_LIGHT, ID_WARD_SPEL, ID_SLOW_SPEL, ID_CHAINS_SPEL = 0x4209, 0x420A, 0x420B, 0x420C
 ID_DARK0, DARK_TIERS = 0x4210, 10
+DARK_STEP = 0.075                            # each tier scales every weather colour down by this much more (tier 10 = 25% of the wood's light)
 ID_NPC0, ID_DOUBLE = 0x4220, 0x4227
 ID_STYLE0 = 0x4230
 ID_WEAPON0 = 0x4240                          # Esara bow, Irlanda mace, Saldrin scimitar, Erodan greatsword, Malphas sword
@@ -301,8 +302,16 @@ def ego_key(folder, local):
 
 
 def scaled(color, f):
-    r, g, b = int(color[3:5], 16), int(color[5:7], 16), int(color[7:9], 16)
+    """A quoted Spriggit colour ('#00RRGGBB') scaled by f. Until 2026-11-28 the quote was counted as a digit, so every
+    tier colour was read one hex digit late ('#001D2023' -> r 01, g D2, b 02): the darkness tiers were random hues, not
+    darker (ambient #0000C101 at tier 1). Asserted on the base ambient below."""
+    h = color.strip("'")
+    assert h.startswith('#00') and len(h) == 9, color
+    r, g, b = int(h[3:5], 16), int(h[5:7], 16), int(h[7:9], 16)
     return "'#00%02X%02X%02X'" % (int(r * f), int(g * f), int(b * f))
+
+
+assert scaled("'#001D2023'", 0.5) == "'#000E1011'", scaled("'#001D2023'", 0.5)
 
 
 def clean_outputs():
@@ -322,7 +331,7 @@ def weathers():
     out = []
     tiers = {}
     for t in range(1, DARK_TIERS + 1):
-        f = 1.0 - 0.065 * t                      # tier 10 = 35% of the wood's own light
+        f = 1.0 - DARK_STEP * t                  # tier 10 = 25% of the wood's own light (2026-11-28; the 35% design never showed: scaled() bug)
         w = base
         lines = []
         for line in w.split('\n'):
@@ -335,8 +344,10 @@ def weathers():
         w = '\n'.join(lines)
         w = re.sub(r'^FormKey: .*$', 'FormKey: ' + fk(ID_DARK0 + t - 1), w, count=1, flags=re.M)
         w = re.sub(r'^EditorID: .*$', 'EditorID: ZFW_Dark%02d' % t, w, count=1, flags=re.M)
-        w = re.sub(r'^FogDistanceDayFar: .*$', 'FogDistanceDayFar: %d' % int(far - (far - 1100) * t / DARK_TIERS), w, flags=re.M)
-        w = re.sub(r'^FogDistanceNightFar: .*$', 'FogDistanceNightFar: %d' % int(nfar - (nfar - 1000) * t / DARK_TIERS), w, flags=re.M)
+        # the fog stays at the wood's own distance on every tier (2026-11-28, curator: 'lower the fog and have the
+        # darkness get more intense instead'; until then it closed from 2500 to 1100 over the tiers and hid the lanterns)
+        w = re.sub(r'^FogDistanceDayFar: .*$', 'FogDistanceDayFar: %d' % far, w, flags=re.M)
+        w = re.sub(r'^FogDistanceNightFar: .*$', 'FogDistanceNightFar: %d' % nfar, w, flags=re.M)
         write(os.path.join(OUT, 'Weathers', 'ZFW_Dark%02d - %06X_%s.yaml' % (t, ID_DARK0 + t - 1, PLUGIN)), w.rstrip('\n').split('\n'))
         out.append(fk(ID_DARK0 + t - 1))
         tiers[t] = w
@@ -634,7 +645,7 @@ def main():
     write(os.path.join(OUT, 'FormLists', 'ZFW_LB_Darkness - %06X_%s.yaml' % (ID_DARK_LIST, PLUGIN)), formlist(ID_DARK_LIST, 'ZFW_LB_Darkness', dark))
     write(os.path.join(OUT, 'Lights', 'ZFW_LanternPost - %06X_%s.yaml' % (ID_LANTERN, PLUGIN)),
           light(ID_LANTERN, 'ZFW_LanternPost', 1100, '#00FFC27A', ['Flicker'], model=r'Architecture\Riften\RTLampPost01.nif',
-                bounds=('-16, -107, -44', '16, 29, 277'), name='Lantern Post'))
+                bounds=('-16, -107, -44', '16, 29, 277'), name='Lantern Post', fade=1.25))   # fade 1.25 since 2026-11-28: a useful pool of light in the dark
     write(os.path.join(OUT, 'Lights', 'ZFW_LB_AuraLight - %06X_%s.yaml' % (ID_AURA_LIGHT, PLUGIN)),
           light(ID_AURA_LIGHT, 'ZFW_LB_AuraLight', 320, '#00FFD080', ['Flicker']))
     write(os.path.join(OUT, 'Lights', 'ZFW_LB_MarkLight - %06X_%s.yaml' % (ID_MARK_LIGHT, PLUGIN)),

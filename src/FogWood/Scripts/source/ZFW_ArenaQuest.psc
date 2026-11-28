@@ -64,7 +64,7 @@ Message Property RunMsg Auto
 {The stone during a run: call the next wave now, leave, or stay (curator, 2026-11-15: waves that never came
  after the last visible kill). Saves made before it exist get it through the QUEST_VERSION restart.}
 Light Property LanternPost Auto
-{The second layer (tools/07, 2026-11-20): LIGH ZFW_LanternPost, three placed on free cache markers each wave.}
+{The second layer (tools/07, 2026-11-20): LIGH ZFW_LanternPost, three placed round the player each wave (PlaceLanterns).}
 FormList Property Darkness Auto
 {ZFW_LB_Darkness: the wood's own weather, then ZFW_Dark01-10, one tier a wave (ApplyDarkness).}
 FormList Property Lightborn Auto
@@ -171,6 +171,13 @@ Float Property MANIFEST_MIN = 350.0 AutoReadOnly
 Float Property MANIFEST_MAX = 900.0 AutoReadOnly
 Float Property MANIFEST_HEIGHT = 160.0 AutoReadOnly
 Float Property MANIFEST_DESCENT = 3.5 AutoReadOnly
+Float Property MANIFEST_ENTER_CLIP = 5.0 AutoReadOnly
+{NocturnalRisingPool_Enter.hkx runs 5 s: the body rises out of Nocturnal's pool (below the actor) into its hover (above
+ it). The feet are measured only once it has finished, in the hover loop.}
+Float Property MANIFEST_SETTLE = 1.5 AutoReadOnly
+{Seconds for the last leg, the hovering feet down onto the ground.}
+Float Property MANIFEST_FOOT_HEIGHT = 7.5 AutoReadOnly
+{A standing foot node's height above the actor's origin, when the player's cannot be read.}
 Float Property MANIFEST_BEAM_LENGTH = 1024.0 AutoReadOnly
 Float Property MANIFEST_MIST_RING = 170.0 AutoReadOnly
 Int Property ID_MANIFEST_WEATHER = 0x42D8 AutoReadOnly
@@ -183,7 +190,13 @@ Int Property ID_MANIFEST_RUMBLE = 0x1080C9 AutoReadOnly
  height) between MANIFEST_MIN and MANIFEST_MAX from the player, the one most in front of them (ManifestSpot); the beam
  stands MANIFEST_BEAM_LENGTH above it (Argent Verdict's Smite: its strips run down onto the ground) and four mist
  swirls ring it at MANIFEST_MIST_RING. The shape fades in MANIFEST_HEIGHT up and TranslateTo-s down over
- MANIFEST_DESCENT s, then is MoveTo-d onto the vertex whatever the translation did. Forms by FormID, no quest
+ MANIFEST_DESCENT s, then is MoveTo-d onto the vertex whatever the translation did. The landing (2026-11-28): the
+ Nocturnal clips offset the body from the actor, Enter rising it out of the pool into a hover above the origin, Exit
+ sinking it back below; the exit on the ground put the body under the terrain and combat popped it out. So no exit:
+ once Enter has run (MANIFEST_ENTER_CLIP) the lowest foot's height over the origin is read (LowestFootZ, SKSE
+ NetImmerse), the actor is translated down by that less a standing foot (MANIFEST_SETTLE s) so the feet touch the
+ ground, then the origin is put back on the spot as the pose snaps to standing (IdleForceDefaultState) inside the
+ burst: the feet stay where they are. Forms by FormID, no quest
  property: ours in PLUGIN_FILE (tools/07: WTHR ZFW_LB_Manifest, ACTI ZFW_LB_Beam, FLST ZFW_LB_ManifestLights),
  Skyrim.esm's FXMistLowSwirls01Long, FXDragonPriestSmallExplosion (the Father fight's puff), QSTTG09NocturnalFloorRumbleSD.}
 Float Property STALL_SECONDS = 60.0 AutoReadOnly
@@ -296,6 +309,9 @@ Int Property CHESTS_PER_BOSS = 3 AutoReadOnly
 Int Property LIGHTBORN_EVERY = 5 AutoReadOnly
 {Every this many waves, up to the seventh, the wave is one Lightborn instead of a horde (waves 5-35).}
 Int Property LANTERNS_PER_WAVE = 3 AutoReadOnly
+Float Property LANTERN_RING = 300.0 AutoReadOnly
+{How far from the player the wave's lantern posts stand (2026-11-28; they stood on far cache markers before, lost in
+ the fog), before the snap to their lattice cell's centre.}
 Int Property OBJ_LB0 = 90 AutoReadOnly
 {Objective OBJ_LB0 + kind: "the fog takes the shape of <name>".}
 Float Property LB_HEALTH_ON_KILL = 0.15 AutoReadOnly
@@ -1958,9 +1974,13 @@ Bool Function IsLanternMarker(Int aiPick)
 EndFunction
 
 Function PlaceLanterns()
-	{Three lantern posts on free cache markers (no cache there, not last wave's spots), a lit place to hold the wave;
-	 the previous three go out as the new wave is called.}
-	If LanternPost == None || CacheMarkers == None || !CacheUsed
+	{Three lantern posts round the player, a lit place to hold the wave (curator, 2026-11-28: the posts on far cache
+	 markers were never seen, their light lost in the fog). Each stands LANTERN_RING out, 120 degrees apart from a random
+	 start, snapped to the centre of its navmesh lattice cell (tools/01: NSTEP 256, the entry at the origin, trunks on the
+	 vertices, so a centre is 128 clear of every tree; never the player's own cell) and set on the ground by Prophecy's
+	 ZP_Aim.GroundBelow ray from an XMarkerHeading (a marker has no collision to catch the ray; the player's height when
+	 it finds nothing). The previous three go out as the new wave is called.}
+	If LanternPost == None
 		Return
 	EndIf
 	If !LanternMarkers
@@ -1969,37 +1989,53 @@ Function PlaceLanterns()
 	If !Lanterns
 		Lanterns = new ObjectReference[3]       ; a save from before the lanterns ("Cannot cast from None to ObjectReference[]", 2026-11-20)
 	EndIf
-	Int[] previous = new Int[3]
-	Int i = 0
-	While i < 3
-		previous[i] = LanternMarkers[i]
-		i += 1
-	EndWhile
 	ClearLanterns()
-	LanternMarkers[0] = -1
+	LanternMarkers[0] = -1                      ; kept for the cache placement's IsLanternMarker; no post stands on a marker now
 	LanternMarkers[1] = -1
 	LanternMarkers[2] = -1
-	i = 0
+	Float px = PlayerRef.GetPositionX()
+	Float py = PlayerRef.GetPositionY()
+	Float pz = PlayerRef.GetPositionZ()
+	Float start = Utility.RandomFloat(0.0, 360.0)
+	Form probeBase = Game.GetFormFromFile(0x000034, "Skyrim.esm")   ; XMarkerHeading
+	Int i = 0
 	While i < LANTERNS_PER_WAVE && i < 3
-		Int pick = Utility.RandomInt(0, CacheMarkers.Length - 1)
-		Int tries = 0
-		While tries < CacheMarkers.Length && (CacheUsed[pick] || previous.Find(pick) >= 0 || IsLanternMarker(pick))
-			pick = (pick + 1) % CacheMarkers.Length
-			tries += 1
-		EndWhile
-		ObjectReference marker = CacheMarkers[pick]
-		ObjectReference l = marker.PlaceAtMe(LanternPost, 1, False, True)
+		Float ang = start + 120.0 * i
+		Float cx = CellCentre(px + LANTERN_RING * Math.Sin(ang))
+		Float cy = CellCentre(py + LANTERN_RING * Math.Cos(ang))
+		If Math.Abs(cx - px) < 128.0 && Math.Abs(cy - py) < 128.0
+			cx = CellCentre(px + (LANTERN_RING + 256.0) * Math.Sin(ang))
+			cy = CellCentre(py + (LANTERN_RING + 256.0) * Math.Cos(ang))
+		EndIf
+		Float gz = pz
+		If probeBase != None
+			ObjectReference probe = PlayerRef.PlaceAtMe(probeBase, 1, False, True)
+			If probe != None
+				probe.SetPosition(cx, cy, pz + 150.0)
+				Float[] ground = ZP_Aim.GroundBelow(probe, 50.0, 700.0)
+				If ground && ground.Length >= 1
+					gz = ground[0]
+				EndIf
+				probe.Delete()
+			EndIf
+		EndIf
+		ObjectReference l = PlayerRef.PlaceAtMe(LanternPost, 1, False, True)
 		If l != None
 			Float yaw = Utility.RandomFloat(0.0, 360.0)
-			l.SetPosition(marker.GetPositionX(), marker.GetPositionY(), marker.GetPositionZ())
+			l.SetPosition(cx, cy, gz)
 			l.SetAngle(0.0, 0.0, yaw)
 			l.Enable()
 			Lanterns[i] = l
-			LanternMarkers[i] = pick
 			HangLantern(l, yaw, i)
 		EndIf
 		i += 1
 	EndWhile
+	Debug.Trace("ZFW: wave " + Wave + ": lantern posts round the player at " + (px as Int) + ", " + (py as Int) + " (z " + (pz as Int) + ")")
+EndFunction
+
+Float Function CellCentre(Float afCoord)
+	{The centre of the 256-unit lattice cell holding afCoord; the lattice's origin is the entry at 0, 0.}
+	Return (Math.Floor(afCoord / 256.0) + 0.5) * 256.0
 EndFunction
 
 Function HangLantern(ObjectReference akPost, Float afYaw, Int aiSlot)
@@ -2064,7 +2100,8 @@ Function SpawnLightborn(Int aiKind)
 	 the god's own light and Kittytail's Absolution beam over a clear vertex in front of the player, ManifestSpot); a
 	 light bursts in it; the shape fades in MANIFEST_HEIGHT up inside the beam, half-seen, in Nocturnal's floating pose
 	 (the idles Enderal's Father fight sends: IdleNocturnalEnter + IdleNocturnal_Rise), drifts down MANIFEST_DESCENT s,
-	 lands (IdleNocturnal_Exit) in a burst and a dark puff, and only then fights. Restrained until it lands, so its AI
+	 settles its feet onto the ground and lands in a burst and a dark puff (standing pose forced; the exit clip would
+	 sink it into the terrain), and only then fights. Restrained until it lands, so its AI
 	 cannot cut the idle. The beam and light go as it lands, the mist stays with the fight, the wave's weather returns
 	 (RestoreDarkness). A run ending mid-emergence deletes the shape (ManifestAborted). Gear and spells by plugin +
 	 FormID (LightbornGear, generated); the kind's own script runs its fight (ZFW_LightbornScript.Begin); its death
@@ -2106,9 +2143,10 @@ Function SpawnLightborn(Int aiKind)
 	a.IgnoreFriendlyHits()
 	a.RestoreActorValue("Health", 100000.0)
 	a.SetAlpha(0.5, True)
-	ManifestShader.Play(a, MANIFEST_DESCENT + 2.5)
+	ManifestShader.Play(a, MANIFEST_ENTER_CLIP + MANIFEST_SETTLE + 3.0)
 	Debug.SendAnimationEvent(a, "IdleNocturnalEnter")
 	Debug.SendAnimationEvent(a, "IdleNocturnal_Rise")
+	Float enterAt = Utility.GetCurrentRealTime()
 	Float face = a.GetAngleZ() + a.GetHeadingAngle(PlayerRef)
 	a.MoveTo(spot, 0.0, 0.0, MANIFEST_HEIGHT, False)   ; lifted again: a restrained actor still falls, and the set-up above took
 	Float fromZ = a.GetPositionZ()                      ; seconds under load (wave 10's shape "descended from z 30.8", the ground)
@@ -2119,13 +2157,38 @@ Function SpawnLightborn(Int aiKind)
 	If ManifestAborted(a)
 		Return
 	EndIf
+	; the Enter clip must finish before the hover is measured: it is still lifting the body out of the pool until then
+	While Utility.GetCurrentRealTime() < enterAt + MANIFEST_ENTER_CLIP + 0.3 && !ManifestAborted(a)
+		Utility.Wait(0.1)
+	EndWhile
+	If !Running
+		Return
+	EndIf
+	Float ground = spot.GetPositionZ()
+	Float feet = LowestFootZ(a) - a.GetPositionZ()
+	Float stand = LowestFootZ(PlayerRef) - PlayerRef.GetPositionZ()
+	If stand < 0.0 || stand > 20.0
+		stand = MANIFEST_FOOT_HEIGHT
+	EndIf
+	Float settle = feet - stand
+	Debug.Trace("ZFW: the shape hovers with its feet " + feet + " above its origin (a standing foot " + stand + "); settling " + settle)
+	If settle > 2.0
+		a.TranslateTo(spot.GetPositionX(), spot.GetPositionY(), ground - settle, 0.0, 0.0, face, settle / MANIFEST_SETTLE, 60.0)
+		Utility.Wait(MANIFEST_SETTLE + 0.2)
+		a.StopTranslation()
+		If ManifestAborted(a)
+			Return
+		EndIf
+	EndIf
+	; the feet touch the ground: the origin jumps back onto the spot as the pose snaps to standing, inside the burst
+	a.PlaceAtMe(ManifestBurst)
 	a.MoveTo(spot)
 	a.SetAngle(0.0, 0.0, face)
-	Debug.SendAnimationEvent(a, "IdleNocturnal_Exit")
-	Utility.Wait(1.5)
+	Debug.SendAnimationEvent(a, "IdleForceDefaultState")
+	Utility.Wait(0.3)
+	Debug.Trace("ZFW: the shape landed: origin z " + a.GetPositionZ() + " (ground " + ground + "), feet " + (LowestFootZ(a) - a.GetPositionZ()) + " above it")
 	a.SetAlpha(1.0, True)
 	a.SetRestrained(False)
-	a.PlaceAtMe(ManifestBurst)
 	Explosion puff = Game.GetFormFromFile(ID_MANIFEST_PUFF, "Skyrim.esm") as Explosion
 	If puff != None
 		a.PlaceAtMe(puff)
@@ -2166,6 +2229,21 @@ Function SpawnLightborn(Int aiKind)
 	Debug.Trace("ZFW: wave " + Wave + ": " + a.GetDisplayName() + " has landed and fights")
 	Utility.Wait(1.0)
 	SayLine(a, 1, TopicArrive)
+EndFunction
+
+Float Function LowestFootZ(ObjectReference akRef)
+	{The lower of the two foot nodes' world Z (SKSE NetImmerse); the reference's own Z when it has neither. The Nocturnal
+	 idles offset the whole skeleton from the actor's position, so this is where the body really is.}
+	Float l = NetImmerse.GetNodeWorldPositionZ(akRef, "NPC L Foot [Lft ]", False)
+	Float r = NetImmerse.GetNodeWorldPositionZ(akRef, "NPC R Foot [Rft ]", False)
+	If l == 0.0 && r == 0.0
+		Return akRef.GetPositionZ()
+	ElseIf l == 0.0
+		Return r
+	ElseIf r == 0.0 || l < r
+		Return l
+	EndIf
+	Return r
 EndFunction
 
 Bool Function ManifestAborted(Actor akShape)
