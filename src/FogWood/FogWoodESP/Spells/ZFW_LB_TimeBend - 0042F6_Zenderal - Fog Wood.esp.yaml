@@ -1,0 +1,32 @@
+FormKey: 0042F6:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_TimeBend
+Name:
+  TargetLanguage: English
+  Value: 'Time Bend'
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'Tyr bends your hour: half speed, half the swing, for 4 seconds.'
+BaseCost: 0
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Spell
+ChargeTime: 0.5
+CastType: FireAndForget
+TargetType: TargetActor
+Range: 9999
+Effects:
+- BaseEffect: 004262:Zenderal - Fog Wood.esp
+  Data:
+    Magnitude: 50.0
+    Duration: 4
+- BaseEffect: 0042F4:Zenderal - Fog Wood.esp
+  Data:
+    Magnitude: 0.5
+    Duration: 4
+- BaseEffect: 0042F5:Zenderal - Fog Wood.esp
+  Data:
+    Magnitude: 0.5
+    Duration: 4

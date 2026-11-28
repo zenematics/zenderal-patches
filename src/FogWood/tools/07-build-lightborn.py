@@ -78,6 +78,13 @@ ID_INFO0, INFO_STRIDE = 0x42A0, 8            # per Lightborn: arrive, wounded, a
 ID_MANIFEST_WTHR, ID_BEAM, ID_MLIGHT0, ID_MLIGHT_LIST = 0x42D8, 0x42D9, 0x42DA, 0x42E1   # the emergence: weather, beam, 7 lights (..0x42E0), list
 MANIFEST_TIER, MANIFEST_FOG = 7, (900, 850)  # the manifest weather: tier 7's colours, fog far day/night (the tiers end at 1100/1000)
 ID_TEMPER_PERK, ID_MECHANIC_KYWD = 0x42E2, 0x42E3   # the spell temper perk; the keyword that exempts our mechanic spells from it
+ID_SLOWHANDS_MGEF, ID_SLOWLEFT_MGEF, ID_TIMEBEND_SPEL = 0x42F4, 0x42F5, 0x42F6   # Tyr's time bend on the player (2026-11-28); next free 0x42F7
+TIMEBEND_SLOW, TIMEBEND_HANDS, TIMEBEND_SECONDS = 50, 0.5, 4   # the player's SpeedMult -50, weapon speed -0.5 (base 1), for 4 s
+# every Lightborn style, relentless (curator 2026-11-28: 'hyper aggressive when using melee, attacking constantly and fast'):
+AGGRESSIVE = {'OffensiveMult': 1.0, 'DefensiveMult': 0.15, 'GroupOffensiveMult': 1.0, 'AvoidThreatChance': 0.0,
+              'SpecialAttackMult': 1.0, 'CircleMult': 0.0, 'FallbackMult': 0.0, 'FlankDistance': 0.1, 'StalkTime': 0.0,
+              'LongRangeStrafeMult': 0.1}
+ARCHER_KEEPS = ('CircleMult', 'FallbackMult', 'FlankDistance', 'StalkTime')   # Esara (csHumanMissile) keeps her distance rules
 ID_GLOW_MGEF0, ID_GLOW_SPEL0 = 0x42E4, 0x42EB     # the constant glow (2026-11-20): 7 Light-archetype MGEFs (..0x42EA) on the manifest lights, 7 abilities (..0x42F1)
 GLOW_RADIUS, GLOW_FADE = 1000, 2.0                # the manifest lights double as each god's aura: radius / brightness (were 700 / 1)
 ID_LB_MUSIC, ID_LB_MUSIC_WAVE = 0x42F2, 0x42F3    # MUSC ZFW_LB_Music / ZFW_LB_MusicWave (2026-11-21): the Lightborn waves' boss music, the run's
@@ -485,6 +492,14 @@ def combat_style(local, edid, src, scores):
     for kind, value in zip(('Melee', 'Magic', 'Ranged', 'Staff'), scores):
         s, k = re.subn(r'^EquipmentScoreMult%s: .*$' % kind, 'EquipmentScoreMult%s: %s' % (kind, value), s, flags=re.M)
         assert k == 1, kind
+    # relentless: the vanilla boss styles attack at half weight (OffensiveMult 0.5), circle and fall back a little and duel
+    for field, value in AGGRESSIVE.items():
+        if src == 'csHumanMissile' and field in ARCHER_KEEPS:
+            continue
+        s, k = re.subn(r'^(\s*)%s: .*$' % field, lambda m: '%s%s: %s' % (m.group(1), field, value), s, flags=re.M)
+        assert k == 1, (edid, field)
+    s, k = re.subn(r'^Flags:\n- Dueling$', 'Flags: []', s, flags=re.M)
+    assert k == 1, (edid, 'Dueling')
     return s.rstrip('\n').split('\n')
 
 
@@ -700,6 +715,19 @@ def main():
     write(os.path.join(OUT, 'MagicEffects', 'ZFW_LB_Slow - %06X_%s.yaml' % (ID_SLOW_MGEF, PLUGIN)),
           mgef(ID_SLOW_MGEF, 'ZFW_LB_Slow', 'Held', 'SpeedMult', desc='Slowed.', timed=True, flags=('Recover', 'Detrimental', 'Hostile'),
                extra=['Keywords:', '- ' + fk(ID_MECHANIC_KYWD)]))      # exempt from the spell temper: a slow is the mechanic, not damage
+    # Tyr's time bend (2026-11-28, curator: 'his time stop shouldn't affect his speed, only ours'): a spell on the player
+    # alone - movement and both hands' weapon speed halved for TIMEBEND_SECONDS; the world, and Tyr, run on
+    mech = ['Keywords:', '- ' + fk(ID_MECHANIC_KYWD)]
+    write(os.path.join(OUT, 'MagicEffects', 'ZFW_LB_SlowHands - %06X_%s.yaml' % (ID_SLOWHANDS_MGEF, PLUGIN)),
+          mgef(ID_SLOWHANDS_MGEF, 'ZFW_LB_SlowHands', 'Time Bent', 'WeaponSpeedMult', desc='Your hands move as if through water.', timed=True,
+               flags=('Recover', 'Detrimental', 'Hostile'), extra=mech))
+    write(os.path.join(OUT, 'MagicEffects', 'ZFW_LB_SlowLeftHand - %06X_%s.yaml' % (ID_SLOWLEFT_MGEF, PLUGIN)),
+          mgef(ID_SLOWLEFT_MGEF, 'ZFW_LB_SlowLeftHand', 'Time Bent', 'LeftWeaponSpeedMultiply', desc='Your hands move as if through water.', timed=True,
+               flags=('Recover', 'Detrimental', 'Hostile'), extra=mech))
+    write(os.path.join(OUT, 'Spells', 'ZFW_LB_TimeBend - %06X_%s.yaml' % (ID_TIMEBEND_SPEL, PLUGIN)),
+          spell(ID_TIMEBEND_SPEL, 'ZFW_LB_TimeBend', 'Time Bend', 'Tyr bends your hour: half speed, half the swing, for %d seconds.' % TIMEBEND_SECONDS,
+                [(fk(ID_SLOW_MGEF), TIMEBEND_SLOW, TIMEBEND_SECONDS), (fk(ID_SLOWHANDS_MGEF), TIMEBEND_HANDS, TIMEBEND_SECONDS),
+                 (fk(ID_SLOWLEFT_MGEF), TIMEBEND_HANDS, TIMEBEND_SECONDS)], ability=False))
     write(os.path.join(OUT, 'Keywords', 'ZFW_LB_Mechanic - %06X_%s.yaml' % (ID_MECHANIC_KYWD, PLUGIN)),
           ['FormKey: ' + fk(ID_MECHANIC_KYWD), 'EditorID: ZFW_LB_Mechanic', "Color: '#00000000'"])
     write(os.path.join(OUT, 'Perks', 'ZFW_LB_SpellTemper - %06X_%s.yaml' % (ID_TEMPER_PERK, PLUGIN)), temper_perk())
@@ -778,7 +806,7 @@ def main():
                 prev = local
     patch_quest(dark)
     patch_script(gear_block())
-    print('Lightborn records written: %d weathers + manifest, lantern, %d effects, %d blessings, %d NPCs + double, %d weapons, 3 nodes, %d topics / %d lines; emergence beam + 7 lights; spell temper perk + keyword; quest patched, script gear block regenerated'
+    print('Lightborn records written: %d weathers + manifest, lantern, %d effects, %d blessings, %d NPCs + double, %d weapons, 3 nodes, %d topics / %d lines; emergence beam + 7 lights; spell temper perk + keyword; time bend spell; quest patched, script gear block regenerated'
           % (DARK_TIERS, len(EFFECT_ORDER) + 2, len(LIGHTBORN), len(LIGHTBORN), len(OWN_WEAPONS), len(topics), len(LIGHTBORN) * len(LINE_SLOTS)))
     return 0
 

@@ -1,16 +1,16 @@
 FormKey: 004233:Zenderal - Fog Wood.esp
 EditorID: ZFW_LB_csIrlanda
 Version2: 1
-OffensiveMult: 0.65
-DefensiveMult: 0.5
-GroupOffensiveMult: 0.64
+OffensiveMult: 1.0
+DefensiveMult: 0.15
+GroupOffensiveMult: 1.0
 EquipmentScoreMultMelee: 2.0
 EquipmentScoreMultMagic: 1.5
 EquipmentScoreMultRanged: 1.0
 EquipmentScoreMultShout: 1
 EquipmentScoreMultUnarmed: 1
 EquipmentScoreMultStaff: 1.0
-AvoidThreatChance: 0.2
+AvoidThreatChance: 0.0
 Melee:
   AttackStaggeredMult: 1
   PowerAttackStaggeredMult: 1
@@ -19,13 +19,13 @@ Melee:
   BashRecoilMult: 1
   BashAttackMult: 1
   BashPowerAttackMult: 1
-  SpecialAttackMult: 0.1
+  SpecialAttackMult: 1.0
 CloseRange:
-  CircleMult: 0.3
-  FallbackMult: 0.5
-  FlankDistance: 0.2
-  StalkTime: 0.2
-LongRangeStrafeMult: 0.2
+  CircleMult: 0.0
+  FallbackMult: 0.0
+  FlankDistance: 0.1
+  StalkTime: 0.0
+LongRangeStrafeMult: 0.1
 Flight:
   HoverChance: 0.33
   DiveBombChance: 1
@@ -35,5 +35,4 @@ Flight:
   PerchAttackChance: 0.5
   PerchAttackTime: 0.5
   FlyingAttackChance: 0.75
-Flags:
-- Dueling
+Flags: []

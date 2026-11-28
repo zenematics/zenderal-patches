@@ -703,7 +703,7 @@ an open design question, not a bug of this build.
 | `0x420A`-`0x420C` | SPELs `ZFW_LB_AbPillarWard` (Malphas), `ZFW_LB_ChronalDrag` (Esara), `ZFW_LB_BindingChains` (Irlanda) |
 | `0x4210`-`0x4219` | WTHR `ZFW_Dark01`-`10` |
 | `0x4220`-`0x4227` | NPCs `ZFW_LB_Tyr`, `Esara`, `Morala`, `Irlanda`, `Saldrin`, `Erodan`, `Malphas`, `ZFW_LB_SaldrinDouble` |
-| `0x4230`-`0x4236` | CSTY `ZFW_LB_cs<name>` (copies of csHumanBoss2H / Missile / Spellsword / Boss1H). **Since 2026-11-28 each carries explicit melee / magic / ranged / staff equipment weights** (`scores` in tools/07: Tyr 3 / 1 / 1 / 1, Esara 0.5 / 2.5 / 3.2 / 1, Morala 1 / 4 / 1 / 1, Irlanda 2 / 1.5 / 1 / 1, Saldrin 1.5 / 2 / 1 / 3 (the pistol is staff type), Erodan 3 / 1 / 1 / 1, Malphas 2.5 / 1.2 / 1 / 1). The combat AI scores every weapon and spell the actor holds and multiplies by its kind's weight, so the ratio decides what it draws (vanilla mages 1.3 : 7.05, spellswords 10 : 10). Until then only the magic weight was set over the source's own melee weight (csHumanBoss2H 1, csSpellsword 10): Tyr's hammer at 1 against spells at 1.5 meant he spammed spells and never swung (curator, 2026-11-28); the spellswords sat at 10 : 3 the other way |
+| `0x4230`-`0x4236` | CSTY `ZFW_LB_cs<name>` (copies of csHumanBoss2H / Missile / Spellsword / Boss1H). **Since 2026-11-28 each carries explicit melee / magic / ranged / staff equipment weights** (`scores` in tools/07: Tyr 3 / 1 / 1 / 1, Esara 0.5 / 2.5 / 3.2 / 1, Morala 1 / 4 / 1 / 1, Irlanda 2 / 1.5 / 1 / 1, Saldrin 1.5 / 2 / 1 / 3 (the pistol is staff type), Erodan 3 / 1 / 1 / 1, Malphas 2.5 / 1.2 / 1 / 1) **and is relentless** (same day, curator: "hyper aggressive when using melee, attacking constantly and fast", Tyr "doesn't really attack often"; `AGGRESSIVE` in tools/07): OffensiveMult 0.5 -> 1.0, DefensiveMult -> 0.15, GroupOffensiveMult 1.0, AvoidThreatChance 0, SpecialAttackMult 1.0, CloseRange CircleMult / FallbackMult / StalkTime 0 and FlankDistance 0.1 (Esara, the archer, keeps her distance rules), LongRangeStrafeMult 0.1, the `Dueling` flag off; and every Lightborn (and Saldrin's doubles) swings at `LB_WEAPON_SPEED` 1.4 (`WeaponSpeedMult` + `LeftWeaponSpeedMult` set at the spawn: an NPC's reads 0 and counts as 1, never modded). The combat AI scores every weapon and spell the actor holds and multiplies by its kind's weight, so the ratio decides what it draws (vanilla mages 1.3 : 7.05, spellswords 10 : 10). Until then only the magic weight was set over the source's own melee weight (csHumanBoss2H 1, csSpellsword 10): Tyr's hammer at 1 against spells at 1.5 meant he spammed spells and never swung (curator, 2026-11-28); the spellswords sat at 10 : 3 the other way |
 | `0x4240`-`0x4244` | WEAP Thread of Ages (Esara), Scales of Irlanda, Golden River (Saldrin), Last Rite (Erodan), Guardian's Oath (Malphas) |
 | `0x4248`-`0x424A` | ACTI `ZFW_LB_Pillar`, `ZFW_LB_Standard`, `ZFW_LB_Growth` (script `ZFW_LB_NodeScript`) |
 | `0x4250`-`0x425F` | MGEF `ZFW_LB_B_*`: the blessings' value modifiers (`0x425F` = Esara's Remembrance, a script-read marker) |
@@ -801,14 +801,19 @@ half is now asserted in tools/07. `ApplyDarkness(wave)` forces tier 0 as the run
 `EndRun` releases the override so Vyn's climate resumes at the Rogue.
 
 **Lantern posts.** LIGH `ZFW_LanternPost` = Riften's `RTLampPost01.nif` on a flickering 1100-unit warm light (no
-shadow; fade 1.25 since 2026-11-28). **Since 2026-11-28 `PlaceLanterns` puts the three round the player** (curator:
-"not seeing the lantern / posts appear and supply a useful radius of light"; on far cache markers they stood in the
-fog): `LANTERN_RING` 300 out, 120 degrees apart from a random start, each snapped to the centre of its 256-unit lattice
-cell (`CellCentre`; tools/01 puts the trunks on the vertices, so a centre is 128 clear of every tree; never the player's
-own cell) and set on the ground by Prophecy's `ZP_Aim.GroundBelow` ray cast from a placed `XMarkerHeading` (no
-collision of its own; the player's height when the ray finds nothing; `ZP_Aim.pex` + `ZenProphecyRage.dll` ship in
-Patch Collection). The previous three go out as the wave is called (`DoomRef`: disabled now, deleted on a later tick);
-`LanternMarkers` stays all -1 so `PlaceChests`' `IsLanternMarker` is inert. **The lantern itself (curator, 2026-11-20: "lantern posts spawn but no lanterns
+shadow; fade 1.25 since 2026-11-28). **Since 2026-11-28 `PlaceLanterns` plants ONE post a wave, further out into the
+wood each time, and they all stay lit until the run ends** (curator, after a first build had three round the player:
+"don't spawn lantern posts next to each other, 1 should spawn per wave spanning further out"; before that day three
+stood on far cache markers, lost in the fog): wave w's post is `LANTERN_FIRST` 450 + `LANTERN_STEP` 160 x w from the
+entry (`LANTERN_MAX` 2400 from wave 13), on a golden-angle spiral (w x 137.5 degrees) so no two neighbours share a
+direction, the angle stepping 47 degrees on until the spot is `LANTERN_APART` 450 from every standing post
+(`FarFromPosts`), snapped to the centre of its 256-unit lattice cell (`CellCentre`; tools/01 puts the trunks on the
+vertices, so a centre is 128 clear of every tree) and set on the ground by Prophecy's `ZP_Aim.GroundBelow` ray cast
+from a placed `XMarkerHeading` (no collision of its own; the entry's height when the ray finds nothing; `ZP_Aim.pex` +
+`ZenProphecyRage.dll` ship in Patch Collection). `LanternPosts` holds 40 slots (`LanternPartRefs` 80, the hanging
+lantern + flame), the 41st post recycles the first's; `ClearLanterns` at the run's end (`DoomRef`: disabled now,
+deleted on a later tick) also empties the 2026-11-20 `Lanterns` / `LanternParts` of older saves; `LanternMarkers`
+stays all -1 so `PlaceChests`' `IsLanternMarker` is inert. `ZFW: wave N: lantern post` in the log. **The lantern itself (curator, 2026-11-20: "lantern posts spawn but no lanterns
 connected to them"):** the Riften mesh is a bare pole with a hook (its arm ends at local (0, -107, 243)). Enderal's
 own Riverville cells hang STAT `Lantern 09151C` (`Clutter\Common\CandleLantern01.nif`) at local (0, -95, 189) and the
 candle flame MSTT `TESTCandleFlame01 0B9FAD` at (0, -93, 191) under it (33 posts in 16 cells measured; the offsets only
@@ -915,16 +920,17 @@ power attack two, zero = burst + `NodeBroken`):
 - Tyr: at 75 / 50 / 25% Health he raises a standard (`FarmBannerPost01`, 10 hits) and calls a formation - shield
   wall (3 Conjured Guardians `107183`), archer volley (3 ghost archers `04807E`), cavalry charge (2 Ancestral
   Spirits `0B631B` at SpeedMult 160); soldiers under a standing standard regain 6% a tick; the standard breaking
-  kills its call. **Time Bend** (curator, 2026-11-28: "Tyr should slow time and melee as well as spells"): 12 s
-  into the fight and every 20 s after, while the player is within 700 units, `TimeBend` runs the world at 0.5
-  (`BEND_SCALE`) for 4 real seconds (`GetCurrentRealTime`; `Utility.Wait` runs at the bent pace) while Tyr's
-  SpeedMult and WeaponSpeedMult are divided by it, so he alone keeps his pace and closes with the hammer; cued by
-  the Slow Time shout's in/out sounds (`VOCShoutFXSlowTimeIn 0ADE24`, `VOCShoutFXSlowTimeOutSD 03F594`) and the
-  gold shader, no image space modifier (the curator's taste), `[ZFW: Tyr bends time]` in the log. Script-driven:
-  the engine's SlowTime archetype serves the player as caster only, vanilla Papyrus has no global time multiplier
-  and Dismembering Framework's own native is guarded, so time goes through **ConsoleUtil's `sgtm`** (ConsoleUtilSSE
-  NG, in the list). An NPC's WeaponSpeedMult reads 0 and counts as 1, so it is set (base / 0.5), never modded, and
-  put back. `Finish` ends a bend his death or the run cuts short; DF's kill slow-mo may end one early. Unverified.
+  kills its call. **Time Bend** (curator, 2026-11-28: "Tyr should slow time and melee as well as spells", then "his
+  time stop shouldn't affect his speed, only ours"): 12 s into the fight and every 20 s after, while the player is
+  within 700 units, `TimeBend` casts SPEL `ZFW_LB_TimeBend 0x42F6` on the player: `ZFW_LB_Slow` -50 SpeedMult and
+  the new `ZFW_LB_SlowHands 0x42F4` / `ZFW_LB_SlowLeftHand 0x42F5` -0.5 WeaponSpeedMult / LeftWeaponSpeedMult
+  (Mutagen names the latter `LeftWeaponSpeedMultiply`) for 4 s, all three carrying `ZFW_LB_Mechanic` so the spell
+  temper leaves them whole; the world and Tyr run on. Cued by the Slow Time shout's in/out sounds
+  (`VOCShoutFXSlowTimeIn 0ADE24`, `VOCShoutFXSlowTimeOutSD 03F594`) on the player and the gold shader on Tyr, no
+  image space modifier (the curator's taste); `ZFW: Tyr bends the player's time` in the log; `BendOff` dispels it when
+  his death or the run's end cuts a bend short. The first build (same morning) slowed the world through ConsoleUtil's
+  `sgtm 0.5` and doubled Tyr's SpeedMult / WeaponSpeedMult to match: the curator saw Tyr slowed too (his AI, casts and
+  projectiles ran at the bent pace). The engine's own SlowTime archetype serves the player as caster only. Unverified.
 - Esara: Chronal Drag on the player every 15 s (`ZFW_LB_Slow` -40% SpeedMult, 5 s); at 60% and 30% a rewind (shader
   tell, 3 s; three player hits break it and stagger her, else she returns to the Health she had 12 s before, a 6-sample
   log); every 14 s a marked strike: `ZFW_LB_MarkLight` at the player's feet, 2.5 s, then `ExplosionShockMass01ShockDamage`

@@ -2,8 +2,8 @@ Scriptname ZFW_LightbornScript extends Actor
 {Zenderal - Fog Wood: a Lightborn's fight (one script on each of the seven NPC records, Kind 0-6 in wave order:
  Tyr, Esara, Morala, Irlanda, Saldrin, Erodan, Malphas). ZFW_ArenaQuest.SpawnLightborn calls Begin; a 2 s tick runs the
  kind's mechanic; the nodes it raises (ZFW_LB_NodeScript) report back through NodeBroken; Finish cleans up.
- Curator's table (2026-11-20): Tyr calls formations under standards and bends time (2026-11-28: the world at half
- speed for 4 s while he moves and swings at full pace), Esara drags and rewinds and marks a strike,
+ Curator's table (2026-11-20): Tyr calls formations under standards and bends time (2026-11-28: the player at half
+ speed and half swing for 4 s; the world and Tyr run on), Esara drags and rewinds and marks a strike,
  Morala plants growths that feed her, Irlanda judges sins (the quest), Saldrin doubles himself and raises memories,
  Erodan steps through shadow and bursts, Malphas stands behind blessed pillars.}
 
@@ -12,11 +12,12 @@ Int Property Kind Auto
 Float Property TICK = 2.0 AutoReadOnly
 Int Property LOG_SIZE = 6 AutoReadOnly
 {Esara: Health samples kept, one a tick: the rewind returns to the oldest (12 s ago).}
-Float Property BEND_SCALE = 0.5 AutoReadOnly
-{Tyr's Time Bend: the global time multiplier while it lasts; Tyr's SpeedMult and WeaponSpeedMult are divided by it, so
- he alone keeps his pace. Script-driven: the engine's SlowTime archetype serves the player as caster only.}
+Int Property ID_TIMEBEND = 0x42F6 AutoReadOnly
+{Tyr's Time Bend: SPEL ZFW_LB_TimeBend (tools/07) on the player alone - SpeedMult -50 and both hands' weapon speed -0.5
+ for BEND_SECONDS; the world and Tyr run on. The first build (same day) slowed the world with sgtm and sped Tyr up to
+ match, and the curator saw Tyr slowed too: his AI, casts and projectiles ran at the bent pace. The engine's own
+ SlowTime archetype serves the player as caster only.}
 Float Property BEND_SECONDS = 4.0 AutoReadOnly
-{Real seconds a bend lasts (GetCurrentRealTime; Utility.Wait runs at the bent pace).}
 Float Property BEND_EVERY = 20.0 AutoReadOnly
 Float Property BEND_FIRST = 12.0 AutoReadOnly
 Float Property BEND_RANGE = 700.0 AutoReadOnly
@@ -42,8 +43,6 @@ Float NextBlast = 0.0
 Float NextBless = 0.0
 Float NextCue = 0.0
 Float NextBend = 0.0
-Bool TimeBent = False
-Float BendWeaponSpeedBase = 0.0
 Bool WardOn = False
 Spell Drain
 
@@ -307,52 +306,35 @@ Function TyrTick(Float afNow, Float afPct)
 EndFunction
 
 Function TimeBend()
-	{Tyr's Time Bend (curator, 2026-11-28: "Tyr should slow time and melee as well as spells"): the world runs at
-	 BEND_SCALE for BEND_SECONDS real seconds while Tyr's SpeedMult and WeaponSpeedMult are divided by it, so the Father
-	 alone keeps his pace and closes with the hammer. Cued by the Slow Time shout's in/out sounds and the gold shader; no
-	 image space modifier (the curator's taste). An NPC's WeaponSpeedMult reads 0 and counts as 1: set, never modded.
-	 Time through ConsoleUtil's sgtm: vanilla Papyrus has no global time multiplier, and Dismembering Framework's own
-	 native is guarded by ZenDFSlowTimeGuard. DF's slow-mo on a kill may end a bend early.
-	 Finish ends a bend the run or his death cuts short.}
+	{Tyr's Time Bend (curator, 2026-11-28: "Tyr should slow time and melee as well as spells", then "his time stop
+	 shouldn't affect his speed, only ours"): ZFW_LB_TimeBend on the player - half speed and half swing for BEND_SECONDS -
+	 while Tyr and the world run on. Cued by the Slow Time shout's in/out sounds and the gold shader, no image space
+	 modifier (the curator's taste). The effects carry ZFW_LB_Mechanic, so the spell temper leaves them whole.}
+	Spell bend = Game.GetFormFromFile(ID_TIMEBEND, Arena.PLUGIN_FILE) as Spell
+	If bend == None
+		Debug.Trace("ZFW: Tyr's time bend spell is missing")
+		Return
+	EndIf
 	Debug.Notification("Tyr: Time bends to the Father.")
 	Sound bendIn = Game.GetFormFromFile(0x0ADE24, "Skyrim.esm") as Sound       ; VOCShoutFXSlowTimeIn
 	If bendIn != None
-		bendIn.Play(self)
+		bendIn.Play(Arena.PlayerRef)
 	EndIf
 	Arena.ManifestShader.Play(self, BEND_SECONDS + 0.5)
-	BendWeaponSpeedBase = GetActorValue("WeaponSpeedMult")
-	Float base = BendWeaponSpeedBase
-	If base <= 0.0
-		base = 1.0
+	bend.Cast(self, Arena.PlayerRef)
+	Debug.Trace("ZFW: Tyr bends the player's time for " + BEND_SECONDS + " s (player " + (Arena.PlayerRef.GetDistance(self) as Int) + " away)")
+	Utility.Wait(BEND_SECONDS)
+	Sound bendOut = Game.GetFormFromFile(0x03F594, "Skyrim.esm") as Sound      ; VOCShoutFXSlowTimeOutSD
+	If bendOut != None
+		bendOut.Play(Arena.PlayerRef)
 	EndIf
-	TimeBent = True
-	ConsoleUtil.ExecuteCommand("sgtm " + BEND_SCALE)
-	SetActorValue("SpeedMult", 100.0 / BEND_SCALE)
-	ModActorValue("CarryWeight", 1.0)
-	ModActorValue("CarryWeight", -1.0)
-	SetActorValue("WeaponSpeedMult", base / BEND_SCALE)
-	Debug.Trace("ZFW: Tyr bends time to " + BEND_SCALE + " for " + BEND_SECONDS + " s (player " + (Arena.PlayerRef.GetDistance(self) as Int) + " away)")
-	Float until = Utility.GetCurrentRealTime() + BEND_SECONDS
-	While Utility.GetCurrentRealTime() < until && Active && !IsDead() && Arena.Running
-		Utility.Wait(0.1)
-	EndWhile
-	BendOff()
 EndFunction
 
 Function BendOff()
-	{Time and Tyr's pace back to normal; nothing if no bend is on.}
-	If !TimeBent
-		Return
-	EndIf
-	TimeBent = False
-	ConsoleUtil.ExecuteCommand("sgtm 1")
-	SetActorValue("SpeedMult", 100.0)
-	ModActorValue("CarryWeight", 1.0)
-	ModActorValue("CarryWeight", -1.0)
-	SetActorValue("WeaponSpeedMult", BendWeaponSpeedBase)
-	Sound bendOut = Game.GetFormFromFile(0x03F594, "Skyrim.esm") as Sound      ; VOCShoutFXSlowTimeOutSD
-	If bendOut != None
-		bendOut.Play(self)
+	{A bend his death or the run's end cuts short comes off the player at once.}
+	Spell bend = Game.GetFormFromFile(ID_TIMEBEND, Arena.PLUGIN_FILE) as Spell
+	If bend != None && Arena != None
+		Arena.PlayerRef.DispelSpell(bend)
 	EndIf
 EndFunction
 
@@ -471,6 +453,8 @@ Function Doubles(Int aiCount)
 		If m != None
 			Arena.LightbornGear(Kind, m)
 			m.SetActorValue("AttackDamageMult", 0.4)
+			m.SetActorValue("WeaponSpeedMult", Arena.LB_WEAPON_SPEED)   ; an NPC's reads 0 (= 1): set, never modded
+			m.SetActorValue("LeftWeaponSpeedMult", Arena.LB_WEAPON_SPEED)
 		EndIf
 		i += 1
 	EndWhile

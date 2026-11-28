@@ -64,7 +64,8 @@ Message Property RunMsg Auto
 {The stone during a run: call the next wave now, leave, or stay (curator, 2026-11-15: waves that never came
  after the last visible kill). Saves made before it exist get it through the QUEST_VERSION restart.}
 Light Property LanternPost Auto
-{The second layer (tools/07, 2026-11-20): LIGH ZFW_LanternPost, three placed round the player each wave (PlaceLanterns).}
+{The second layer (tools/07, 2026-11-20): LIGH ZFW_LanternPost, one placed a wave, further out into the wood each time
+ (PlaceLanterns).}
 FormList Property Darkness Auto
 {ZFW_LB_Darkness: the wood's own weather, then ZFW_Dark01-10, one tier a wave (ApplyDarkness).}
 FormList Property Lightborn Auto
@@ -308,10 +309,17 @@ Int Property CHESTS_AT_START = 6 AutoReadOnly
 Int Property CHESTS_PER_BOSS = 3 AutoReadOnly
 Int Property LIGHTBORN_EVERY = 5 AutoReadOnly
 {Every this many waves, up to the seventh, the wave is one Lightborn instead of a horde (waves 5-35).}
-Int Property LANTERNS_PER_WAVE = 3 AutoReadOnly
-Float Property LANTERN_RING = 300.0 AutoReadOnly
-{How far from the player the wave's lantern posts stand (2026-11-28; they stood on far cache markers before, lost in
- the fog), before the snap to their lattice cell's centre.}
+Float Property LANTERN_FIRST = 450.0 AutoReadOnly
+{Lantern posts (curator, 2026-11-28: one a wave, spanning further out into the wood, never next to each other): wave
+ w's post stands LANTERN_FIRST + LANTERN_STEP * w from the entry, LANTERN_MAX at most, on a golden-angle spiral
+ (w * 137.5 degrees), at least LANTERN_APART from every standing post; the posts stay lit until the run ends.}
+Float Property LANTERN_STEP = 160.0 AutoReadOnly
+Float Property LANTERN_MAX = 2400.0 AutoReadOnly
+Float Property LANTERN_APART = 450.0 AutoReadOnly
+Float Property LB_WEAPON_SPEED = 1.4 AutoReadOnly
+{Every Lightborn's WeaponSpeedMult / LeftWeaponSpeedMult (curator, 2026-11-28: 'hyper aggressive when using melee,
+ attacking constantly and fast'; the styles' offensive weights carry the rest). An NPC's reads 0 and counts as 1, so
+ it is set, never modded.}
 Int Property OBJ_LB0 = 90 AutoReadOnly
 {Objective OBJ_LB0 + kind: "the fog takes the shape of <name>".}
 Float Property LB_HEALTH_ON_KILL = 0.15 AutoReadOnly
@@ -383,8 +391,11 @@ Int[] StillFor
 Int[] FarFor
 Int SavedFriendHits = -1
 Int SavedFriendHitsNC = -1
-ObjectReference[] Lanterns                      ; this wave's lantern posts
+ObjectReference[] Lanterns                      ; 2026-11-20 to 11-28: the wave's three posts (cleared on old saves by ClearLanterns)
 ObjectReference[] LanternParts                  ; their hanging lanterns + candle flames (2 per post), placed at the hook
+ObjectReference[] LanternPosts                  ; since 2026-11-28: every post of the run, one a wave (40 slots, the oldest recycled)
+ObjectReference[] LanternPartRefs               ; their hanging lanterns + flames, 2 per slot
+Int LanternCount = 0
 Int[] LanternMarkers                            ; their cache-marker indices (never a cache there, never twice running)
 Actor LightbornRef                              ; the Lightborn of the current wave, if any
 Int LightbornKind = -1
@@ -1974,63 +1985,100 @@ Bool Function IsLanternMarker(Int aiPick)
 EndFunction
 
 Function PlaceLanterns()
-	{Three lantern posts round the player, a lit place to hold the wave (curator, 2026-11-28: the posts on far cache
-	 markers were never seen, their light lost in the fog). Each stands LANTERN_RING out, 120 degrees apart from a random
-	 start, snapped to the centre of its navmesh lattice cell (tools/01: NSTEP 256, the entry at the origin, trunks on the
-	 vertices, so a centre is 128 clear of every tree; never the player's own cell) and set on the ground by Prophecy's
-	 ZP_Aim.GroundBelow ray from an XMarkerHeading (a marker has no collision to catch the ray; the player's height when
-	 it finds nothing). The previous three go out as the new wave is called.}
+	{One lantern post a wave, further out into the wood each time (curator, 2026-11-28: "don't spawn lantern posts next
+	 to each other, 1 should spawn per wave spanning further out"): LANTERN_FIRST + LANTERN_STEP * wave from the entry
+	 (LANTERN_MAX at most), on a golden-angle spiral (wave * 137.5 degrees, no two neighbours in one direction), the angle
+	 stepping on until the spot is LANTERN_APART from every standing post, snapped to the centre of its 256-unit lattice
+	 cell (tools/01: the entry at the origin, trunks on the vertices, so a centre is 128 clear of every tree) and set on
+	 the ground by Prophecy's ZP_Aim.GroundBelow ray from a placed XMarkerHeading (no collision of its own; the entry's
+	 height when the ray finds nothing). Posts stay lit until the run ends; past 40 the oldest goes out.}
 	If LanternPost == None
 		Return
 	EndIf
+	If !LanternPosts
+		LanternPosts = new ObjectReference[40]
+		LanternPartRefs = new ObjectReference[80]
+		LanternCount = 0
+	EndIf
 	If !LanternMarkers
 		LanternMarkers = new Int[3]
+		LanternMarkers[0] = -1                  ; kept for the cache placement's IsLanternMarker; no post stands on a marker now
+		LanternMarkers[1] = -1
+		LanternMarkers[2] = -1
 	EndIf
-	If !Lanterns
-		Lanterns = new ObjectReference[3]       ; a save from before the lanterns ("Cannot cast from None to ObjectReference[]", 2026-11-20)
+	Float cx0 = 0.0
+	Float cy0 = 0.0
+	Float cz0 = 72.0
+	If EntryMarker != None
+		cx0 = EntryMarker.GetPositionX()
+		cy0 = EntryMarker.GetPositionY()
+		cz0 = EntryMarker.GetPositionZ()
 	EndIf
-	ClearLanterns()
-	LanternMarkers[0] = -1                      ; kept for the cache placement's IsLanternMarker; no post stands on a marker now
-	LanternMarkers[1] = -1
-	LanternMarkers[2] = -1
-	Float px = PlayerRef.GetPositionX()
-	Float py = PlayerRef.GetPositionY()
-	Float pz = PlayerRef.GetPositionZ()
-	Float start = Utility.RandomFloat(0.0, 360.0)
+	Float dist = LANTERN_FIRST + LANTERN_STEP * Wave
+	If dist > LANTERN_MAX
+		dist = LANTERN_MAX
+	EndIf
+	Float ang = Wave * 137.5
+	Float cx = CellCentre(cx0 + dist * Math.Sin(ang))
+	Float cy = CellCentre(cy0 + dist * Math.Cos(ang))
+	Int tries = 0
+	While !FarFromPosts(cx, cy) && tries < 8
+		ang += 47.0
+		cx = CellCentre(cx0 + dist * Math.Sin(ang))
+		cy = CellCentre(cy0 + dist * Math.Cos(ang))
+		tries += 1
+	EndWhile
+	Float gz = cz0
 	Form probeBase = Game.GetFormFromFile(0x000034, "Skyrim.esm")   ; XMarkerHeading
-	Int i = 0
-	While i < LANTERNS_PER_WAVE && i < 3
-		Float ang = start + 120.0 * i
-		Float cx = CellCentre(px + LANTERN_RING * Math.Sin(ang))
-		Float cy = CellCentre(py + LANTERN_RING * Math.Cos(ang))
-		If Math.Abs(cx - px) < 128.0 && Math.Abs(cy - py) < 128.0
-			cx = CellCentre(px + (LANTERN_RING + 256.0) * Math.Sin(ang))
-			cy = CellCentre(py + (LANTERN_RING + 256.0) * Math.Cos(ang))
-		EndIf
-		Float gz = pz
-		If probeBase != None
-			ObjectReference probe = PlayerRef.PlaceAtMe(probeBase, 1, False, True)
-			If probe != None
-				probe.SetPosition(cx, cy, pz + 150.0)
-				Float[] ground = ZP_Aim.GroundBelow(probe, 50.0, 700.0)
-				If ground && ground.Length >= 1
-					gz = ground[0]
-				EndIf
-				probe.Delete()
+	If probeBase != None
+		ObjectReference probe = PlayerRef.PlaceAtMe(probeBase, 1, False, True)
+		If probe != None
+			probe.SetPosition(cx, cy, cz0 + 300.0)
+			Float[] ground = ZP_Aim.GroundBelow(probe, 50.0, 1200.0)
+			If ground && ground.Length >= 1
+				gz = ground[0]
 			EndIf
+			probe.Delete()
 		EndIf
-		ObjectReference l = PlayerRef.PlaceAtMe(LanternPost, 1, False, True)
-		If l != None
-			Float yaw = Utility.RandomFloat(0.0, 360.0)
-			l.SetPosition(cx, cy, gz)
-			l.SetAngle(0.0, 0.0, yaw)
-			l.Enable()
-			Lanterns[i] = l
-			HangLantern(l, yaw, i)
+	EndIf
+	Int slot = LanternCount % 40
+	DoomRef(LanternPosts[slot], False)           ; the 41st post takes the first one's slot
+	DoomRef(LanternPartRefs[slot * 2], False)
+	DoomRef(LanternPartRefs[slot * 2 + 1], False)
+	LanternPosts[slot] = None
+	LanternPartRefs[slot * 2] = None
+	LanternPartRefs[slot * 2 + 1] = None
+	ObjectReference l = PlayerRef.PlaceAtMe(LanternPost, 1, False, True)
+	If l != None
+		Float yaw = Utility.RandomFloat(0.0, 360.0)
+		l.SetPosition(cx, cy, gz)
+		l.SetAngle(0.0, 0.0, yaw)
+		l.Enable()
+		LanternPosts[slot] = l
+		HangLantern(l, yaw, slot)
+		LanternCount += 1
+	EndIf
+	Debug.Trace("ZFW: wave " + Wave + ": lantern post " + LanternCount + " at " + (cx as Int) + ", " + (cy as Int) + ", " + (gz as Int) + " (" + (dist as Int) + " from the entry, " + tries + " angle steps)")
+EndFunction
+
+Bool Function FarFromPosts(Float afX, Float afY)
+	{True when no standing lantern post is within LANTERN_APART of the spot (flat distance).}
+	If !LanternPosts
+		Return True
+	EndIf
+	Int i = 0
+	While i < LanternPosts.Length
+		ObjectReference p = LanternPosts[i]
+		If p != None
+			Float dx = p.GetPositionX() - afX
+			Float dy = p.GetPositionY() - afY
+			If dx * dx + dy * dy < LANTERN_APART * LANTERN_APART
+				Return False
+			EndIf
 		EndIf
 		i += 1
 	EndWhile
-	Debug.Trace("ZFW: wave " + Wave + ": lantern posts round the player at " + (px as Int) + ", " + (py as Int) + " (z " + (pz as Int) + ")")
+	Return True
 EndFunction
 
 Float Function CellCentre(Float afCoord)
@@ -2043,8 +2091,8 @@ Function HangLantern(ObjectReference akPost, Float afYaw, Int aiSlot)
 	 (2026-11-20). Enderal's own Riverville cells hang STAT Lantern 09151C at local (0, -95, 189) and the candle flame
 	 MSTT TESTCandleFlame01 0B9FAD at (0, -93, 191) under that hook (33 posts measured, clockwise yaw), so each post
 	 gets the same two, turned with it. Forms by FormID from Skyrim.esm, nothing new mastered.}
-	If !LanternParts
-		LanternParts = new ObjectReference[6]
+	If !LanternPartRefs
+		LanternPartRefs = new ObjectReference[80]
 	EndIf
 	Form lantern = Game.GetFormFromFile(0x09151C, "Skyrim.esm")
 	Form flame = Game.GetFormFromFile(0x0B9FAD, "Skyrim.esm")
@@ -2059,7 +2107,7 @@ Function HangLantern(ObjectReference akPost, Float afYaw, Int aiSlot)
 			r.SetPosition(x + (-95.0) * sinY, y + (-95.0) * cosY, z + 189.0)   ; local (0, -95): x += ly sin, y += ly cos
 			r.SetAngle(0.0, 0.0, afYaw)
 			r.Enable()
-			LanternParts[aiSlot * 2] = r
+			LanternPartRefs[aiSlot * 2] = r
 		EndIf
 	EndIf
 	If flame != None
@@ -2068,14 +2116,32 @@ Function HangLantern(ObjectReference akPost, Float afYaw, Int aiSlot)
 			f.SetPosition(x + (-93.0) * sinY, y + (-93.0) * cosY, z + 191.0)
 			f.SetAngle(0.0, 0.0, afYaw)
 			f.Enable()
-			LanternParts[aiSlot * 2 + 1] = f
+			LanternPartRefs[aiSlot * 2 + 1] = f
 		EndIf
 	EndIf
 EndFunction
 
 Function ClearLanterns()
-	{Posts, lanterns and flames go out now and are deleted on a later tick (DoomRef: the flame is a particle effect).}
+	{Every post, lantern and flame of the run goes out now and is deleted on a later tick (DoomRef: the flame is a
+	 particle effect); the run's end calls it. Lanterns / LanternParts are the 2026-11-20 arrays of older saves.}
 	Int i = 0
+	If LanternPosts
+		While i < LanternPosts.Length
+			DoomRef(LanternPosts[i], False)
+			LanternPosts[i] = None
+			i += 1
+		EndWhile
+	EndIf
+	If LanternPartRefs
+		i = 0
+		While i < LanternPartRefs.Length
+			DoomRef(LanternPartRefs[i], False)
+			LanternPartRefs[i] = None
+			i += 1
+		EndWhile
+	EndIf
+	LanternCount = 0
+	i = 0
 	If Lanterns
 		While i < Lanterns.Length
 			DoomRef(Lanterns[i], False)
@@ -2115,6 +2181,8 @@ Function SpawnLightborn(Int aiKind)
 	EndIf
 	Prepare(a, False, False)
 	a.SetActorValue("AttackDamageMult", LB_DAMAGE_MULT)
+	a.SetActorValue("WeaponSpeedMult", LB_WEAPON_SPEED)
+	a.SetActorValue("LeftWeaponSpeedMult", LB_WEAPON_SPEED)
 	LightbornGear(aiKind, a)
 	ReferenceAlias slot = GetAlias(1) as ReferenceAlias
 	If slot != None

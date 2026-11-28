@@ -1,0 +1,24 @@
+FormKey: 0042F4:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_SlowHands
+Name:
+  TargetLanguage: English
+  Value: 'Time Bent'
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- Recover
+- Detrimental
+- Hostile
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: WeaponSpeedMult
+CastType: FireAndForget
+TargetType: TargetActor
+Keywords:
+- 0042E3:Zenderal - Fog Wood.esp
+SkillUsageMultiplier: 1
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: 'Your hands move as if through water.'
