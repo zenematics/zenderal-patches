@@ -90,6 +90,8 @@ LB_WAVE_TRACK = '043343' + SK                     # _00E_Battle_Regular_Bloodthi
                                                   # 02F7B7 The Black Guardian (MQ17 final boss; its type plays once, no loop), 02E2C3:FS Battle of the
                                                   # Fleshless (Tharael's), 0B6E26 Bone Hunter (dark combat), 043343 Bloodthirst (FS's Rhalata arena)
 SPELL_TEMPER = 0.25                          # every Lightborn spell at the player lands at this share of its magnitude (curator: at least -75%)
+LB_RESIST_MAGIC, LB_RESIST_ELEMENT = 60, 40  # the aura's resistances (curator 2026-11-28: 'good resistance to spells'; were 40 / 30): an elemental
+                                             # spell lands at (1 - 0.6) x (1 - 0.4) = 24%, any other at 40%; the engine caps each at 85
 BEAM_MODEL = r'Zenderal\ArgentVerdict\VerdictSmiteBeam.nif'   # Argent Verdict tools/03's sky_beam, in Patch Collection
 MANIFEST_COLORS = dict(Tyr='#00FFB040', Esara='#0080B0FF', Morala='#0060E080', Irlanda='#00FFFFFF',
                        Saldrin='#00B060FF', Erodan='#00FF7030', Malphas='#00FFE080')   # war gold, pale blue, green, white, violet, ember, holy gold
@@ -693,8 +695,10 @@ def main():
     ab = {tag: fk(ID_MGEF0 + n) for n, tag in enumerate(EFFECT_ORDER)}
     # the Lightborn's own ability: the gold aura + resistances; the pillar ward; Esara's drag; Irlanda's chains
     write(os.path.join(OUT, 'Spells', 'ZFW_LB_AbLightborn - %06X_%s.yaml' % (ID_AB_LIGHTBORN, PLUGIN)),
-          spell(ID_AB_LIGHTBORN, 'ZFW_LB_AbLightborn', 'Lightborn', 'A shape the fog gave a dead god.',
-                [(fk(ID_AURA_FX_MGEF), 1, 0), (ab['ResistMagic'], 40, 0), (ab['ResistFire'], 30, 0), (ab['ResistFrost'], 30, 0), (ab['ResistShock'], 30, 0)]))
+          spell(ID_AB_LIGHTBORN, 'ZFW_LB_AbLightborn', 'Lightborn',
+                'A shape the fog gave a dead god: %d%% magic resistance, %d%% to fire, frost and shock.' % (LB_RESIST_MAGIC, LB_RESIST_ELEMENT),
+                [(fk(ID_AURA_FX_MGEF), 1, 0), (ab['ResistMagic'], LB_RESIST_MAGIC, 0), (ab['ResistFire'], LB_RESIST_ELEMENT, 0),
+                 (ab['ResistFrost'], LB_RESIST_ELEMENT, 0), (ab['ResistShock'], LB_RESIST_ELEMENT, 0)]))
     write(os.path.join(OUT, 'Spells', 'ZFW_LB_AbPillarWard - %06X_%s.yaml' % (ID_WARD_SPEL, PLUGIN)),
           spell(ID_WARD_SPEL, 'ZFW_LB_AbPillarWard', 'Blessing of the Pillars', 'While a blessed pillar stands, Malphas is almost beyond harm.',
                 [(ab['Armor'], 600, 0), (ab['ResistMagic'], 60, 0)]))

@@ -868,7 +868,7 @@ the boss-wave caches as before. Their records:
 
 Levels 70-100, HealthOffset 3,000-5,500, Mana 900-1,800, every skill 100; ability `ZFW_LB_AbLightborn` = the
 aura (Light archetype on `ZFW_LB_AuraLight` + `ZFW_LB_AuraShader`, GhostFXShaderNew recoloured gold with its
-grayscale flags off so the colour keys count) + 40 magic / 30 elemental resistance. **The constant glow (curator,
+grayscale flags off so the colour keys count) + **60 magic / 40 elemental resistance** (`LB_RESIST_MAGIC` / `LB_RESIST_ELEMENT` in tools/07; 40 / 30 until 2026-11-28, curator: "good resistance to spells"; an elemental spell lands at 0.4 x 0.6 = 24%, any other at 40%; the engine caps each resistance at 85, which Malphas' pillar ward reaches). **The constant glow (curator,
 2026-11-20: "the lightborn need to constantly have a Glowing Aura, the darkness makes it so you can't find them in the
 fog"):** the 320-unit gold flicker and the near-transparent membrane were not enough under the darkness tiers. Each
 NPC record now also carries `ZFW_LB_AbGlow<name>`, an ability whose effect is the Light archetype on that god's own
