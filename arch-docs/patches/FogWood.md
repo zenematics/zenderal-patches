@@ -722,7 +722,8 @@ an open design question, not a bug of this build.
 | `0x42D8`-`0x42E1` | The emergence (2026-11-20): WTHR `ZFW_LB_Manifest`, ACTI `ZFW_LB_Beam`, LIGH `ZFW_LB_ManifestLight<name>` x7 (`0x42DA`-`0x42E0`), FLST `ZFW_LB_ManifestLights`; fetched by FormID, no quest property |
 | `0x42E2`-`0x42E3` | The spell temper (2026-11-20): hidden PERK `ZFW_LB_SpellTemper` on all 8 NPC records (Mod Spell Magnitude x0.25 at the player / teammates / commanded actors, spells without the keyword; **x0.192 since 2026-11-28, Enemy Threat's boss bonus x1.3 making the total 0.25**), KYWD `ZFW_LB_Mechanic` on `ZFW_LB_Slow` |
 | `0x42F4`-`0x42F6` | Tyr's Time Bend (2026-11-28): MGEFs `ZFW_LB_SlowHands` / `ZFW_LB_SlowLeftHand` (WeaponSpeedMult / LeftWeaponSpeedMult, Mechanic keyword), SPEL `ZFW_LB_TimeBend` on the player |
-| `0x42F7`-`0x42F8` | **The rush's shock (2026-11-28)**: Stagger MGEF `ZFW_LB_RushShock` (Hostile, HideInUI, PowerAffectsMagnitude, Mechanic keyword: whole under the temper) + the SPEL a melee god casts on the one it lands beside (magnitude `RUSH_STAGGER` 0.5). Next free `0x42F9`. **The seven NPC records carry `ActorTypeBoss 090CA9` since the same day** (the double does not) |
+| `0x42F7`-`0x42F8` | **The rush's shock (2026-11-28)**: Stagger MGEF `ZFW_LB_RushShock` (Hostile, HideInUI, PowerAffectsMagnitude, Mechanic keyword: whole under the temper) + the SPEL a melee god casts on the one it lands beside (magnitude `RUSH_STAGGER` 0.5). **The seven NPC records carry `ActorTypeBoss 090CA9` since the same day** (the double does not) |
+| `0x42F9`-`0x42FD` | **Knockdown immunity (2026-11-28)**: RACE copies `ZFW_LB_Race_ImperialRace` / `HighElfRace` / `RedguardRace` / `ElderRace` (the winning record of each race the seven faces use, verbatim, minus `Playable`, plus `NoKnockdowns`, `ArmorRace` DefaultRace `000019`) + FLST `ZFW_LB_Races` (kind -> copy; `SpawnLightborn` SetRace-s each god onto it). **Never reuse: `SetRace` marks the base changed, so a save keeps each god's base on its copy.** Next free `0x42FE` |
 | `0x42E4`-`0x42F1` | The constant glow (2026-11-20): MGEF `ZFW_LB_Glow<name>` x7 (`0x42E4`-`0x42EA`, Light archetype on that god's `ZFW_LB_ManifestLight`), SPEL `ZFW_LB_AbGlow<name>` x7 (`0x42EB`-`0x42F1`, abilities on the 7 NPC records) |
 | `0x42F2` | Boss music (2026-11-21): MUSC `ZFW_LB_Music`, the shape of `_00E_Music_Combat_Epic_NoCond 046F7B` (abrupt in, loops, ducks 30 dB, fades out 6 s, priority 23) on `_00E_Battle_Epic_Prophet_NoCond 046F7A` ("Prophet (Epic Battle Theme)" without the generic track's IsInCombat condition); quest property `LightbornMusic` |
 | `0x42F3` | The run's fight music (2026-11-21): MUSC `ZFW_LB_MusicWave`, the shape of FS's arena type `_00E_FS_NQR01_ArenaBattleMusic 043BC7` (abrupt in, loops, priority 25, no fade) on `_00E_Battle_Regular_Bloodthirst 043343`, whose own IsInCombat condition keeps it to the fights; quest property `WaveMusic`. Next free: `0x42F4` |
@@ -774,7 +775,8 @@ python -I src/FogWood/tools/01-build-wood.py
 python -I src/FogWood/tools/02-build-arena.py
 ```
 
-Then compile `Scripts/source/` with the `papyrus-compile` recipe (Papyrus Extender's source must be on the import path;
+Then compile `Scripts/source/` with the `papyrus-compile` recipe (Papyrus Extender's source and Prophecy's
+`src/Prophecy/Scripts/source` (`ZP_Aim`, since the lantern posts) must be on the import path;
 `IgnoreFriendlyHits` is on `ObjectReference` in Enderal's and SKSE's source). `tools/02` reads the Snow Wolf's record
 from `reference/base-2.1.4.4/Skyrim/Npcs/` and the creature overriders from `reference/mods/`, so both must be
 serialized. Deploy: the `.esp` and the four `.pex` into **`mods/Zenderal - Patch Collection`** (the plugin loads after
@@ -844,13 +846,15 @@ god's own flickering light 140 above it (`ZFW_LB_ManifestLight<kind>`, radius 70
 Morala green, Irlanda white, Saldrin violet, Erodan ember, Malphas holy gold) and `ZFW_LB_Beam` 1024 above it, the
 way Argent Verdict's Smite stands Kittytail's Absolution beam (`VerdictSmiteBeam.nif`, in Patch Collection; our
 own ACTI on the same path). 1.5 s: `ExplosionIllusionMassiveLight01` at the spot. 3 s: the shape is `MoveTo`-d
-160 above the spot, `SetRestrained` (its AI must not cut the idle), `Enable(True)` fades it in, alpha 0.5, the
+onto the spot itself (origin at ground height since 2026-11-28 afternoon; 160 above it until then, see the section on the
+rise below), `SetRestrained` (its AI must not cut the idle), `Enable(True)` fades it in, alpha 0.5, the
 ghost shader, then `IdleNocturnalEnter` + `IdleNocturnal_Rise` - the vanilla Nocturnal idles Enderal's own Father
 fight (`_00E_FS_NQR05_BossFight_FatherSC.Levitate`) sends to float a humanoid NPC; all five Nocturnal events are
 in the list's Pandora graphs (checked 2026-11-20; the Dragonborn `IdleTelvanniTowerFloatUp/Down` are too, kept as
-the gentler alternative) - and `TranslateTo` the spot over 3.5 s, turning to face the player. Then
-`StopTranslation` + `MoveTo(spot)` (the shape stands on the vertex whatever the translation did; the descent's z
-is logged), **the landing (2026-11-28, curator: "floated down and then raised out of the ground")**: the Nocturnal
+the gentler alternative) - then `MoveTo(spot)` once more (the set-up took seconds under load) and `SetAngle` to face
+the player, and the Enter clip lifts the body up through the earth (`ZFW: the shape rises out of the ground` logs the
+lowest foot 0.5 s in; until 2026-11-28 afternoon a 3.5 s `TranslateTo` drifted the shape down from 160 up instead),
+**the landing (2026-11-28 morning, curator: "floated down and then raised out of the ground")**: the Nocturnal
 clips (`NocturnalRisingPool_Enter/Idle01/Exit.hkx`, read out of `Skyrim - Animations.bsa`: 5 / 3 / 5 s, no extracted
 root motion, the offset lives in the bone tracks) move the body, not the actor - Enter rises it out of the pool from
 below the actor into a hover above, Exit sinks it back below; the exit played on the ground and cut after 1.5 s left
@@ -1032,6 +1036,52 @@ Curator, the same hour: "make sure you tag the Lightborn as Bosses with Boss hea
 
 Unverified in game: the bar, the perk's arrival (check `po3_SpellPerkItemDistributor.log` for the two boss lines
 reaching 98 bases, 91 + 7) and the totals.
+
+## The god rises out of the ground, and nothing knocks it down (2026-11-28)
+
+Curator, with a 30 s recording (14:42:15-14:42:45): "Tyr does not rise from the ground like Nocturnal, also make all the
+Lightborn knockdown immune as it causes issues."
+
+**The rise.** The recording starts 5 s after Tyr's landing (log 14:42:10), so the first sentence is the emergence
+watched live: the shape faded in 160 units above the vertex and drifted down over 3.5 s, with Nocturnal's Enter clip -
+which lifts the body out of her pool, from below the actor's origin into a hover above it - playing in mid-air inside
+the fog: a descent from the sky, the rise lost. SureAI's own `Levitate` only puts the Father on his marker and sends the
+two idles. Now the origin is set on the vertex itself (`MoveTo(spot)` before `Enable`, again after the set-up, with
+`SetAngle` to the player), so the clip's pool is the earth: the body starts under the terrain and rises up through it,
+half-seen, inside the beam. The settle (lowest foot read once `MANIFEST_ENTER_CLIP` has run, translated down by it less a
+standing foot, `MoveTo(spot)` + `IdleForceDefaultState` inside the burst) is unchanged; `MANIFEST_HEIGHT` and
+`MANIFEST_DESCENT` are gone. New log line 0.5 s into the clip: `ZFW: the shape rises out of the ground: lowest foot <z>
+over the vertex` - expected well below 0; `hovers with its feet` / `landed` follow as before. How deep the clip starts
+the body is not measured offline (the offset lives in the bone tracks, no extracted root motion); if the head shows at
+the start, the fade-in and the fog cover it, and the trace says how deep it was.
+
+**The knockdown.** Frames 22-30 s of the recording: Tyr is blasted off his feet at a trunk (airborne at 14:42:37), the
+log's `Tyr rushes 358 units in 0.12 s, lands 85 from Lionel` fires at 14:42:38 on the ragdoll - `RushTick` checked
+bleedout, sitting, kill move and combat state, not the knock state - and the rush's `MoveTo` lays the body down at the
+player's feet, where it stays to the end of the clip (health 2530/3055 throughout; the next rush, 14:42:56, moved him
+again). A moved ragdoll never got its `GetUpBegin`. Two fixes:
+
+1. **The seven are on races the engine never knocks down.** `NoKnockdowns` is a RACE flag (atronachs, dragon priests,
+   centurions, mammoths, skeletons, wisps, Enderal's Father's Shadow and golems carry it); there is no per-actor switch,
+   and a Traits template hands each god its face AND its race at load, so a record's own `Race:` is not enough.
+   `tools/07` now copies the WINNING record of each race the seven faces use (`RACE_WINNERS`: EGO 2.1 Compatibility for
+   `013748`, DS Unique Races for `013744` / `013743` / `067CD8`) verbatim as `ZFW_LB_Race_<original>` `0x42F9`-`0x42FC`,
+   drops `Playable`, adds `NoKnockdowns` and sets `ArmorRace` = DefaultRace `000019`: the primary race (RNAM) of all 31
+   Dread Sovereign addons (read out of `[FB] Dread Sovereign Armor.esp`) and of the vanilla skin addons, so the armor
+   and the body fit the copy through the parent race; head data, tint masks and presets are the original's, so the
+   template's facegen reads the same. Every reference is asserted Skyrim.esm / Update.esm / FS (Fog Wood masters no
+   EGO). FLST `ZFW_LB_Races 0x42FD` maps kind -> copy; `SpawnLightborn` calls `SetRace` on the placed, still disabled
+   actor (`LightbornRace`, by FormID, no quest property), the way Prophecy's Starling ride does on the player; each
+   record's `Race:` names the copy too (the double keeps its template's race). Built plugin checked: RACE DATA flags
+   carry `0x400000`, Playable off, RNAM `000019`. **Never reuse the five IDs: `SetRace` marks the base changed, so a
+   save keeps each god's base on its copy.** Not covered: paralysis (another mechanism; Clockwork Thunder's stun only
+   takes enemies below the player's level). The record-level alternative (drop Traits, copy the face data, ship facegen
+   head + tint files under our FormIDs, the Pathless Hand's way) was not needed; a DLL hook on the knockdown not wanted.
+2. **No rush and no shadow step from a ragdoll:** `RushTick` and Erodan's `ShadowStep` trigger also ask PO3's
+   `GetActorKnockState(self) == 0` (0 = on its feet) - the belt to those braces, should a knockdown ever land.
+
+Unverified in game. To check: the `rises out of the ground` line and the head coming up through the grass inside the
+beam; Seismic Stomp or an explosion on a Lightborn staggers at most, never ragdolls; `ZFW: <god> rushes` never while down.
 
 ## Boss music on the Lightborn waves (2026-11-21)
 

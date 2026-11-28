@@ -170,11 +170,12 @@ Float Property GATHER_DROP = 64.0 AutoReadOnly
  of the entry, so the outer ring stays inside it. Nodes (standards, growths, pillars) stay where they are.}
 Float Property MANIFEST_MIN = 350.0 AutoReadOnly
 Float Property MANIFEST_MAX = 900.0 AutoReadOnly
-Float Property MANIFEST_HEIGHT = 160.0 AutoReadOnly
-Float Property MANIFEST_DESCENT = 3.5 AutoReadOnly
 Float Property MANIFEST_ENTER_CLIP = 5.0 AutoReadOnly
-{NocturnalRisingPool_Enter.hkx runs 5 s: the body rises out of Nocturnal's pool (below the actor) into its hover (above
- it). The feet are measured only once it has finished, in the hover loop.}
+{NocturnalRisingPool_Enter.hkx runs 5 s: the body rises out of Nocturnal's pool (below the actor's origin) into its hover
+ (above it). With the origin on the ground that pool is the earth itself, so the god rises out of the ground (curator,
+ 2026-11-28: "Tyr does not rise from the ground like Nocturnal"; until then the origin was lifted 160 up and the shape
+ drifted down, a descent from the sky with the rise lost in mid-air). The feet are measured only once it has finished,
+ in the hover loop.}
 Float Property MANIFEST_SETTLE = 1.5 AutoReadOnly
 {Seconds for the last leg, the hovering feet down onto the ground.}
 Float Property MANIFEST_FOOT_HEIGHT = 7.5 AutoReadOnly
@@ -187,19 +188,21 @@ Int Property ID_MANIFEST_LIGHTS = 0x42E1 AutoReadOnly
 Int Property ID_MANIFEST_MIST = 0x0B9456 AutoReadOnly
 Int Property ID_MANIFEST_PUFF = 0x0EBB73 AutoReadOnly
 Int Property ID_MANIFEST_RUMBLE = 0x1080C9 AutoReadOnly
+Int Property ID_LB_RACES = 0x42FD AutoReadOnly
 {A Lightborn's emergence (curator, 2026-11-20). The spot: a cache or spawn marker (a clear lattice vertex at ground
  height) between MANIFEST_MIN and MANIFEST_MAX from the player, the one most in front of them (ManifestSpot); the beam
  stands MANIFEST_BEAM_LENGTH above it (Argent Verdict's Smite: its strips run down onto the ground) and four mist
- swirls ring it at MANIFEST_MIST_RING. The shape fades in MANIFEST_HEIGHT up and TranslateTo-s down over
- MANIFEST_DESCENT s, then is MoveTo-d onto the vertex whatever the translation did. The landing (2026-11-28): the
+ swirls ring it at MANIFEST_MIST_RING. The shape's origin is set on the vertex itself and the Enter clip lifts the
+ body up out of the ground (2026-11-28, curator: like Nocturnal; the first build lifted the origin 160 up and drifted
+ it down, so the rise happened in mid-air and read as a descent). The landing (2026-11-28, earlier the same day): the
  Nocturnal clips offset the body from the actor, Enter rising it out of the pool into a hover above the origin, Exit
  sinking it back below; the exit on the ground put the body under the terrain and combat popped it out. So no exit:
  once Enter has run (MANIFEST_ENTER_CLIP) the lowest foot's height over the origin is read (LowestFootZ, SKSE
  NetImmerse), the actor is translated down by that less a standing foot (MANIFEST_SETTLE s) so the feet touch the
  ground, then the origin is put back on the spot as the pose snaps to standing (IdleForceDefaultState) inside the
  burst: the feet stay where they are. Forms by FormID, no quest
- property: ours in PLUGIN_FILE (tools/07: WTHR ZFW_LB_Manifest, ACTI ZFW_LB_Beam, FLST ZFW_LB_ManifestLights),
- Skyrim.esm's FXMistLowSwirls01Long, FXDragonPriestSmallExplosion (the Father fight's puff), QSTTG09NocturnalFloorRumbleSD.}
+ property: ours in PLUGIN_FILE (tools/07: WTHR ZFW_LB_Manifest, ACTI ZFW_LB_Beam, FLST ZFW_LB_ManifestLights, FLST
+ ZFW_LB_Races: the knockdown-immune race copies, LightbornRace), Skyrim.esm's FXMistLowSwirls01Long, FXDragonPriestSmallExplosion (the Father fight's puff), QSTTG09NocturnalFloorRumbleSD.}
 Float Property STALL_SECONDS = 60.0 AutoReadOnly
 {No kill for this long with LAST_FEW or fewer alive: every remaining spawn that cannot see the player is brought
  to them, wherever it stands (NO_KILL_SECONDS only fetches the far ones), and a spawn bleeding out at 0 Health is
@@ -2167,11 +2170,11 @@ Function SpawnLightborn(Int aiKind)
 	 The emergence (curator, 2026-11-20: "emerge from the darkness with flourishes of light and heavy fog", levitating):
 	 the banner names the god; the fog closes (ManifestBegin: the ZFW_LB_Manifest weather, a rumble, four mist swirls,
 	 the god's own light and Kittytail's Absolution beam over a clear vertex in front of the player, ManifestSpot); a
-	 light bursts in it; the shape fades in MANIFEST_HEIGHT up inside the beam, half-seen, in Nocturnal's floating pose
-	 (the idles Enderal's Father fight sends: IdleNocturnalEnter + IdleNocturnal_Rise), drifts down MANIFEST_DESCENT s,
-	 settles its feet onto the ground and lands in a burst and a dark puff (standing pose forced; the exit clip would
-	 sink it into the terrain), and only then fights. Restrained until it lands, so its AI
-	 cannot cut the idle. The beam and light go as it lands, the mist stays with the fight, the wave's weather returns
+	 light bursts in it; the shape rises up out of the ground inside the beam, half-seen, the way Nocturnal rises from
+	 her pool (the idles Enderal's Father fight sends: IdleNocturnalEnter + IdleNocturnal_Rise, with the origin on the
+	 vertex so the clip's pool is the earth; curator 2026-11-28), hovers, settles its feet onto the ground and lands in
+	 a burst and a dark puff (standing pose forced; the exit clip would sink it into the terrain), and only then fights.
+	 Restrained until it lands, so its AI cannot cut the idle. Knockdown-immune from the placing (LightbornRace). The beam and light go as it lands, the mist stays with the fight, the wave's weather returns
 	 (RestoreDarkness). A run ending mid-emergence deletes the shape (ManifestAborted). Gear and spells by plugin +
 	 FormID (LightbornGear, generated); the kind's own script runs its fight (ZFW_LightbornScript.Begin); its death
 	 grants the kind's blessing (Tick).}
@@ -2182,6 +2185,10 @@ Function SpawnLightborn(Int aiKind)
 		Debug.Trace("ZFW: Lightborn " + aiKind + " could not be placed")
 		Return
 	EndIf
+	Race immune = LightbornRace(aiKind)
+	If immune != None && a.GetRace() != immune
+		a.SetRace(immune)                       ; knockdown immunity (curator 2026-11-28): the copy of its face's race with NoKnockdowns;
+	EndIf                                       ; the Traits template hands the original on at load, so the placed actor is moved onto the copy
 	Prepare(a, False, False)
 	a.SetActorValue("AttackDamageMult", LB_DAMAGE_MULT)
 	a.SetActorValue("WeaponSpeedMult", LB_WEAPON_SPEED)
@@ -2206,7 +2213,7 @@ Function SpawnLightborn(Int aiKind)
 	If ManifestAborted(a)
 		Return
 	EndIf
-	a.MoveTo(spot, 0.0, 0.0, MANIFEST_HEIGHT, False)
+	a.MoveTo(spot)                              ; the origin on the vertex, at ground height: the Enter clip starts the body below it
 	a.SetRestrained(True)
 	a.Enable(True)
 	Utility.Wait(0.5)
@@ -2219,12 +2226,10 @@ Function SpawnLightborn(Int aiKind)
 	Debug.SendAnimationEvent(a, "IdleNocturnal_Rise")
 	Float enterAt = Utility.GetCurrentRealTime()
 	Float face = a.GetAngleZ() + a.GetHeadingAngle(PlayerRef)
-	a.MoveTo(spot, 0.0, 0.0, MANIFEST_HEIGHT, False)   ; lifted again: a restrained actor still falls, and the set-up above took
-	Float fromZ = a.GetPositionZ()                      ; seconds under load (wave 10's shape "descended from z 30.8", the ground)
-	a.TranslateTo(spot.GetPositionX(), spot.GetPositionY(), spot.GetPositionZ(), 0.0, 0.0, face, MANIFEST_HEIGHT / MANIFEST_DESCENT, 60.0)
-	Utility.Wait(MANIFEST_DESCENT)
-	Debug.Trace("ZFW: the shape descended from z " + fromZ + " to " + a.GetPositionZ() + " (ground " + spot.GetPositionZ() + ")")
-	a.StopTranslation()
+	a.MoveTo(spot)                              ; set down again (the set-up above took seconds under load: wave 10's shape had
+	a.SetAngle(0.0, 0.0, face)                  ; drifted) and turned to the player: it rises facing them
+	Utility.Wait(0.5)
+	Debug.Trace("ZFW: the shape rises out of the ground: lowest foot " + (LowestFootZ(a) - spot.GetPositionZ()) + " over the vertex 0.5 s into the Enter clip")
 	If ManifestAborted(a)
 		Return
 	EndIf
@@ -2300,6 +2305,19 @@ Function SpawnLightborn(Int aiKind)
 	Debug.Trace("ZFW: wave " + Wave + ": " + a.GetDisplayName() + " has landed and fights")
 	Utility.Wait(1.0)
 	SayLine(a, 1, TopicArrive)
+EndFunction
+
+Race Function LightbornRace(Int aiKind)
+	{The knockdown-immune race a Lightborn of this kind is placed on (curator, 2026-11-28: "make all the Lightborn knockdown
+	 immune as it causes issues" - Tyr, blasted off his feet at a trunk, was rushed while ragdolled and lay 20 s at the
+	 player's feet, recording 14:42): FLST ZFW_LB_Races (tools/07) = kind -> a verbatim copy of the race its face's
+	 template NPC uses, with the engine's NoKnockdowns flag (atronachs, dragon priests, centurions, Enderal's Father's
+	 Shadow) and ArmorRace DefaultRace so the armor still fits. By FormID, no quest property; None without the list.}
+	FormList races = Game.GetFormFromFile(ID_LB_RACES, PLUGIN_FILE) as FormList
+	If races == None || aiKind < 0 || aiKind >= races.GetSize()
+		Return None
+	EndIf
+	Return races.GetAt(aiKind) as Race
 EndFunction
 
 Float Function LowestFootZ(ObjectReference akRef)

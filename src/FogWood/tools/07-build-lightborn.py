@@ -35,6 +35,15 @@ Writes, all in the 0x4200 block (FogWood.md has the table):
     Morala Triumvirate's Druid, Irlanda Prophecy's Holy Templar copies, Saldrin Obscure Magic, Erodan Abyssal Wind +
     Entropy, Malphas Dark Hierophant (Ghostlight.esl; curator's pick). Weapons: Tyr the mod's Chorus of Torment,
     Morala its Soulbinder, the other five our own records on open Enderal/EGO models (ZFW_LB_*Weapon).
+  * knockdown immunity (curator 2026-11-28, "make all the Lightborn knockdown immune as it causes issues": Tyr, blasted off his
+    feet at a trunk, was rushed while ragdolled - the rush's MoveTo laid the body down beside the player - and lay there 20 s;
+    recording 14:42): RACE copies ZFW_LB_Race_<original> = the WINNING record of each race the seven faces use (RACE_WINNERS:
+    EGO 2.1 Compatibility, DS Unique Races, EGO, base 2.1.4.4, first hit) verbatim, minus Playable, plus the engine's own
+    NoKnockdowns flag (atronachs, dragon priests, centurions, mammoths, Enderal's Father's Shadow carry it) and ArmorRace =
+    DefaultRace (every Dread Sovereign addon and vanilla skin addon has DefaultRace as its primary race, so the armor and the
+    body fit the copy through the parent race), + FLST ZFW_LB_Races (kind -> copy). The Traits template hands each god its
+    face AND its race at load, so the quest script SetRace-s the placed actor onto the copy before it is enabled
+    (ZFW_ArenaQuest.SpawnLightborn / LightbornRace); each record's own Race: names the copy too. The double keeps its template's race.
   * their fight mechanics live in ZFW_LightbornScript (one per NPC record, Kind 0-6) with the nodes they raise as
     ACTIs ZFW_LB_Pillar / Standard / Growth (ZFW_LB_NodeScript counts the player's hits).
   * 7 blessings ZFW_LB_Bless<name> (abilities on the player until the run ends) + their effects.
@@ -81,7 +90,15 @@ MANIFEST_TIER, MANIFEST_FOG = 7, (900, 850)  # the manifest weather: tier 7's co
 ID_TEMPER_PERK, ID_MECHANIC_KYWD = 0x42E2, 0x42E3   # the spell temper perk; the keyword that exempts our mechanic spells from it
 ID_SLOWHANDS_MGEF, ID_SLOWLEFT_MGEF, ID_TIMEBEND_SPEL = 0x42F4, 0x42F5, 0x42F6   # Tyr's time bend on the player (2026-11-28)
 ID_RUSHSHOCK_MGEF, ID_RUSH_SPEL = 0x42F7, 0x42F8   # the rush's arrival shock (2026-11-28): Stagger MGEF + the spell a melee god casts on the one it
-                                                   # lands beside (ZFW_LightbornScript.Rush); next free 0x42F9
+                                                   # lands beside (ZFW_LightbornScript.Rush)
+ID_LB_RACE0, ID_LB_RACE_LIST = 0x42F9, 0x42FD      # knockdown immunity (2026-11-28): RACE copies ZFW_LB_Race_<original> (..0x42FC, one per race the
+                                                   # seven faces use) with NoKnockdowns + ArmorRace DefaultRace, FLST ZFW_LB_Races (kind -> copy) the
+                                                   # quest script SetRace-s each god onto (LightbornRace); next free 0x42FE
+RACE_WINNERS = [os.path.join(ROOT, 'src', 'EGO21Compat', 'EGO21CompatESP', 'Races'),   # Zenderal - EGO 2.1 Compatibility.esp (Ultra 280): 013748
+                os.path.join(ROOT, 'reference', 'mods', 'EGODSRaces', 'Races'),         # EGO SE - DS Movement Stamina UNIQUE RACES.esp (279)
+                os.path.join(EGO, 'Races'),                                              # Enderal SE - Gameplay Overhaul.esp (62)
+                os.path.join(REF, 'Skyrim', 'Races')]                                    # base Enderal 2.1.4.4
+RACE_MASTERS = ('Skyrim.esm', 'Update.esm', 'Enderal - Forgotten Stories.esm')          # all a race copy may reference (Fog Wood masters no EGO)
 RUSH_STAGGER = 0.5                           # the shock's stagger magnitude (0.25 a flinch, 1 a heavy stagger)
 BOSS_KYWD = '090CA9' + SK                    # ActorTypeBoss: the list's boss tag (curator 2026-11-28: 'tag the Lightborn as Bosses'). Enemy Threat's SPID
                                              # gives every carrier ZET_BossPerk + ZET_BossAbility (half damage taken, +30% dealt, 3x poise, a 5 s stagger
@@ -334,7 +351,7 @@ assert scaled("'#001D2023'", 0.5) == "'#000E1011'", scaled("'#001D2023'", 0.5)
 def clean_outputs():
     """Our files only (02 wipes the rest of these folders and keeps ours)."""
     for sub in ('Weathers', 'Lights', 'EffectShaders', 'MagicEffects', 'Spells', 'Npcs', 'CombatStyles', 'Weapons', 'Activators',
-                'FormLists', 'Globals', 'MusicTypes'):
+                'FormLists', 'Globals', 'MusicTypes', 'Races'):
         for f in glob.glob(os.path.join(OUT, sub, 'ZFW_LB_*')) + glob.glob(os.path.join(OUT, sub, 'ZFW_Dark*')) + glob.glob(os.path.join(OUT, sub, 'ZFW_Lantern*')):
             os.remove(f)
     for d in glob.glob(os.path.join(OUT, 'DialogTopics', 'ZFW_LB_*')):
@@ -485,6 +502,49 @@ def formlist(local, edid, items):
     return ['FormKey: ' + fk(local), 'EditorID: ' + edid, 'Items:'] + ['- ' + k for k in items]
 
 
+def face_race(face_key):
+    """The race of the Enderal NPC a Lightborn's face comes from (base 2.1.4.4): the Traits template hands it on at load."""
+    local = face_key.split(':', 1)[0]
+    hits = glob.glob(os.path.join(REF, 'Skyrim', 'Npcs', '* - %s_Skyrim.esm.yaml' % local))
+    assert len(hits) == 1, (face_key, hits)
+    m = re.search(r'^Race: (\S+)$', read(hits[0]), re.M)
+    assert m, hits[0]
+    return m.group(1)
+
+
+def race_copy(local, orig_key):
+    """RACE ZFW_LB_Race_<original>: the original's winning record (RACE_WINNERS, last-loading first) verbatim, not Playable, with
+    NoKnockdowns and ArmorRace = DefaultRace 000019 (the primary race of every Dread Sovereign and vanilla skin addon: armor and
+    body fit through the parent). Head data, tint masks and presets are the original's, so the template's face reads the same.
+    Every reference must be Skyrim.esm / Update.esm / FS (asserted). Returns (lines, original EditorID)."""
+    orig_local = orig_key.split(':', 1)[0]
+    src = None
+    for folder in RACE_WINNERS:
+        hits = glob.glob(os.path.join(folder, '* - %s_Skyrim.esm.yaml' % orig_local))
+        if hits:
+            assert len(hits) == 1, hits
+            src = hits[0]
+            break
+    assert src, orig_key
+    s = read(src)
+    edid = re.search(r'^EditorID: (\S+)$', s, re.M).group(1)
+    s, k = re.subn(r'^FormKey: .*$', 'FormKey: ' + fk(local), s, count=1, flags=re.M)
+    assert k == 1, src
+    s, k = re.subn(r'^EditorID: .*$', 'EditorID: ZFW_LB_Race_' + edid, s, count=1, flags=re.M)
+    assert k == 1, src
+    flags = list(re.finditer(r'^Flags:\n((?:- \S+\n)+)', s, re.M))          # the race data flags: the one top-level Flags: list
+    assert len(flags) == 1, (src, len(flags))
+    block = flags[0].group(1)
+    assert 'NoKnockdowns' not in block and 'FaceGenHead' in block, (src, block)
+    kept = [l for l in block.rstrip('\n').split('\n') if l != '- Playable']
+    s = s[:flags[0].start(1)] + ''.join(l + '\n' for l in kept) + '- NoKnockdowns\n' + s[flags[0].end(1):]
+    assert not re.search(r'^ArmorRace:', s, re.M), src                       # none of the four has one; Spriggit writes it last
+    s = s.rstrip('\n') + '\nArmorRace: 000019' + SK + '\n'
+    masters = set(re.findall(r'[0-9A-F]{6}:(.+?\.es[mpl])\b', s))
+    assert masters <= set(RACE_MASTERS) | {PLUGIN}, (src, masters - set(RACE_MASTERS) - {PLUGIN})   # + the copy's own FormKey
+    return s.rstrip('\n').split('\n'), edid
+
+
 def activator(local, edid, name, script, model, bounds):
     return ['FormKey: ' + fk(local), 'EditorID: ' + edid, 'VirtualMachineAdapter:', '  Scripts:', '  - Name: ' + script,
             '    Properties:'] + obj('Arena', fk(ID_QUEST)) + [
@@ -552,7 +612,7 @@ def npc(local, edid, lb, kind, double=False):
               'Configuration:', '  Flags:', '  - Unique', '  MagickaOffset: %d' % lb['magicka'], '  StaminaOffset: %d' % lb['stamina'],
               '  Level:', '    MutagenObjectType: NpcLevel', '    Level: %d' % lb['level'], '  SpeedMultiplier: 100', '  DispositionBase: 35',
               '  HealthOffset: %d' % health, '  TemplateFlags:', '  - Traits',
-              'Template: ' + lb['face'], 'Race: 013744' + SK, 'AttackRace: 013744' + SK]
+              'Template: ' + lb['face'], 'Race: ' + (lb['race_copy'] if not double else '013744' + SK), 'AttackRace: 013744' + SK]
     if not double:
         lines += ['ActorEffect:', '- ' + fk(ID_AB_LIGHTBORN), '- ' + fk(ID_GLOW_SPEL0 + kind)]   # + the god's own constant light
     else:
@@ -796,6 +856,23 @@ def main():
     arrows = glob.glob(os.path.join(EGO, 'Ammunitions', '*Aeterna*.yaml')) or glob.glob(os.path.join(EGO, 'Ammunitions', '*.yaml'))
     arrow_key = os.path.basename(sorted(arrows)[0]).split(' - ', 1)[1].rsplit('.yaml', 1)[0].replace('_', ':', 1)
     assert arrow_key.endswith((SK, FS)), arrow_key
+    # knockdown immunity (curator 2026-11-28): one RACE copy per race the seven faces use; each god's record names its copy and
+    # the quest script SetRace-s the placed actor onto it (the Traits template hands the original on at load)
+    race_keys = {}
+    race_list = []
+    for lb in LIGHTBORN:
+        orig = face_race(lb['face'])
+        if orig not in race_keys:
+            local = ID_LB_RACE0 + len(race_keys)
+            assert local < ID_LB_RACE_LIST, 'more races among the faces than the block holds'
+            lines, edid = race_copy(local, orig)
+            write(os.path.join(OUT, 'Races', 'ZFW_LB_Race_%s - %06X_%s.yaml' % (edid, local, PLUGIN)), lines)
+            race_keys[orig] = fk(local)
+            print('race copy %s <- %s (%s)' % (fk(local), orig, edid))
+        lb['race_copy'] = race_keys[orig]
+        race_list.append(race_keys[orig])
+    assert len(race_list) == len(LIGHTBORN)
+    write(os.path.join(OUT, 'FormLists', 'ZFW_LB_Races - %06X_%s.yaml' % (ID_LB_RACE_LIST, PLUGIN)), formlist(ID_LB_RACE_LIST, 'ZFW_LB_Races', race_list))
     npcs = []
     for kind, lb in enumerate(LIGHTBORN):
         write(os.path.join(OUT, 'CombatStyles', 'ZFW_LB_cs%s - %06X_%s.yaml' % (lb['key'], ID_STYLE0 + kind, PLUGIN)),

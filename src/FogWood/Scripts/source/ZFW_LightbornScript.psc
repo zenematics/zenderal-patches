@@ -314,8 +314,10 @@ Function RushTick(Float afNow)
 	 Every RUSH_EVERY s at most (the first RUSH_FIRST s after the landing), a god in combat with a target it can reach
 	 crosses the ground to it in a breath: the melee gods (Tyr, Irlanda, Saldrin, Erodan, Malphas) land RUSH_STOP out,
 	 stagger it (ZFW_LB_RushShock) and power-attack; Morala closes to casting range; Esara leaps away from a target at
-	 her throat. Never while bleeding out, sitting, in a kill move or mid-rush.}
-	If afNow < NextRush || Rushing || IsBleedingOut() || GetSitState() != 0 || IsInKillMove() || GetCombatState() == 0
+	 her throat. Never while bleeding out, sitting, in a kill move, mid-rush, or knocked down (PO3's knock state, 0 =
+	 on its feet; 2026-11-28 14:42: a rush fired on Tyr's ragdoll and its MoveTo laid the body down beside the player,
+	 where it stayed 20 s - the seven are knockdown-immune since, this is the belt to those braces).}
+	If afNow < NextRush || Rushing || IsBleedingOut() || GetSitState() != 0 || IsInKillMove() || GetCombatState() == 0 || PO3_SKSEFunctions.GetActorKnockState(self) != 0
 		Return
 	EndIf
 	Actor target = GetCombatTarget()
@@ -712,7 +714,7 @@ EndFunction
 ; ---- Erodan: the shadow step, the unstable blast
 
 Function LethaniTick(Float afNow, Float afPct)
-	If afNow >= NextStep
+	If afNow >= NextStep && PO3_SKSEFunctions.GetActorKnockState(self) == 0   ; never from a ragdoll (2026-11-28): a MoveTo lays the body down
 		ShadowStep()
 		NextStep = afNow + 10.0
 	EndIf
