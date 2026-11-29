@@ -2244,6 +2244,7 @@ Function SpawnLightborn(Int aiKind)
 	a.SetScale(1.06)
 	a.IgnoreFriendlyHits()
 	a.RestoreActorValue("Health", 100000.0)
+	SyncHands(a, a.GetDisplayName())            ; the graph's hand types from the weapons, now that there is a graph (2026-11-29)
 	Float face = a.GetAngleZ() + a.GetHeadingAngle(PlayerRef)
 	a.MoveTo(spot)                              ; set down again (the set-up above took seconds under load: wave 10's shape had
 	a.SetAngle(0.0, 0.0, face)                  ; drifted) and turned to the player: it rises facing them
@@ -2332,9 +2333,51 @@ Function SpawnLightborn(Int aiKind)
 	GatherAsked = False
 	WaveSize.SetValue(1)
 	Manifesting = False
-	Debug.Trace("ZFW: wave " + Wave + ": " + a.GetDisplayName() + " has landed and fights")
+	Debug.Trace("ZFW: wave " + Wave + ": " + a.GetDisplayName() + " has landed and fights; graph hands right " + a.GetAnimationVariableInt("iRightHandType") + " / left " + a.GetAnimationVariableInt("iLeftHandType") + " (0 = fists), weapon " + a.GetEquippedWeapon(False) + ", drawn " + a.IsWeaponDrawn())
 	Utility.Wait(1.0)
 	SayLine(a, 1, TopicArrive)
+	If a.GetEquippedWeapon(False) != None && a.GetAnimationVariableInt("iRightHandType") == 0 && !ManifestAborted(a)
+		SyncHands(a, a.GetDisplayName() + " (after the landing, right hand still fists)")   ; the backstop: sync again and redraw
+		a.SheatheWeapon()
+		Utility.Wait(0.6)
+		If !ManifestAborted(a)
+			a.DrawWeapon()
+		EndIf
+	EndIf
+EndFunction
+
+Function SyncHands(Actor akActor, String asWho)
+	{The graph's hand types re-read from the equipped weapons, with the 3D loaded. Curator, 2026-11-29, recording 16:15:
+	 "the hammer was in the hand but Tyr didn't do anything and treated the idle animation as raised unarmed fists" -
+	 every idle and attack of his was a fist animation with the hammer stuck in the raised right fist. LightbornGear
+	 equips the weapons while the actor is still disabled (no 3D, no graph); the engine writes iRightHandType /
+	 iLeftHandType on an equip with the 3D there, and the AI's own spell-and-hammer swapping had re-equipped the hammer
+	 on every earlier recording, hiding it (his AI learns no spell since the morning). Each hand's weapon, and a shield,
+	 is taken off and put back once the 3D is loaded; the types before and after go to the log (warhammer = 6).}
+	Int tries = 0
+	While !akActor.Is3DLoaded() && tries < 20
+		Utility.Wait(0.1)
+		tries += 1
+	EndWhile
+	Weapon r = akActor.GetEquippedWeapon(False)
+	Weapon l = akActor.GetEquippedWeapon(True)
+	Armor s = akActor.GetEquippedShield()
+	Int rBefore = akActor.GetAnimationVariableInt("iRightHandType")
+	Int lBefore = akActor.GetAnimationVariableInt("iLeftHandType")
+	If r != None
+		akActor.UnequipItemEx(r, 1, False)
+		akActor.EquipItemEx(r, 1, True, False)
+	EndIf
+	If l != None && l != r
+		akActor.UnequipItemEx(l, 2, False)
+		akActor.EquipItemEx(l, 2, True, False)
+	EndIf
+	If s != None
+		akActor.UnequipItem(s, False, True)
+		akActor.EquipItem(s, True, True)
+	EndIf
+	Utility.Wait(0.2)
+	Debug.Trace("ZFW: " + asWho + " hands synced: right " + r + " graph type " + rBefore + " -> " + akActor.GetAnimationVariableInt("iRightHandType") + ", left " + l + " graph type " + lBefore + " -> " + akActor.GetAnimationVariableInt("iLeftHandType") + ", shield " + s + ", 3D " + akActor.Is3DLoaded() + ", drawn " + akActor.IsWeaponDrawn())
 EndFunction
 
 Race Function LightbornRace(Int aiKind)

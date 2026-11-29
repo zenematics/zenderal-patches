@@ -9,9 +9,9 @@ Scriptname ZFW_LightbornScript extends Actor
  "Rush forward like Whirlwind Sprint... Gods with inhuman speed and strength"; RushTick): the melee gods onto their
  target with a shock and a power attack, Morala to casting range, Esara away from a blade at her throat. Tyr's spells
  are the script's since 2026-11-29 (BoltTick): his AI learns none, so the hammer never leaves his hands for a cast.
- The melee gods press the attack (PressTick, 2026-11-29): one standing in a block within reach of its target, no swing
- of its own for PRESS_IDLE s, drops the block and swings - the vanilla melee AI had held Tyr's hammer across his chest
- for most of a fight against a pistol.}
+ The melee gods press the attack (PressTick, 2026-11-29): one within reach of its target with no swing of its own for
+ PRESS_IDLE s drops any block and swings, a backstop for a dawdling AI. Tyr's fists-up fight of 16:15 was his graph in
+ the unarmed stance with the hammer in his hand (ZFW_ArenaQuest.SyncHands), not the AI.}
 
 ZFW_ArenaQuest Property Arena Auto
 Int Property Kind Auto
@@ -65,13 +65,12 @@ Float Property BOLT_MIN = 160.0 AutoReadOnly
 Float Property BOLT_MAX = 1400.0 AutoReadOnly
 Float Property BOLT_TELL = 0.8 AutoReadOnly
 Float Property PRESS_RANGE = 200.0 AutoReadOnly
-{The melee gods press the attack (curator, 2026-11-29, recording 16:15: "Tyr now does nothing but hold his fists up" - his
- hammer held across his chest in a two-handed block for most of 20 s at 95-105 units from a player firing a pistol, two
- swings in that time; the vanilla melee AI blocks against an attacker it is not swinging at, however low the style's
- DefensiveMult (0.15)). Every tick a melee god on its feet, weapon out, its target within PRESS_RANGE and no swing of its
- own for PRESS_IDLE s drops any block and attacks: a forward power attack PRESS_POWER of the time (the rush's own event),
- a standard attack otherwise. LastSwing is kept by OnAnimationEvent (weaponSwing / HitFrame), so a god already swinging
- is left alone.}
+{The melee gods press the attack: a backstop for a god whose AI dawdles in reach (built on the curator's recording of
+ 2026-11-29 16:15, "Tyr now does nothing but hold his fists up", first read as a block; the curator's correction: the
+ hammer was in his hand and his graph in the unarmed stance, fixed by ZFW_ArenaQuest.SyncHands). Every tick a melee god
+ on its feet, weapon out, its target within PRESS_RANGE and no swing of its own for PRESS_IDLE s drops any block and
+ attacks: a forward power attack PRESS_POWER of the time (the rush's own event), a standard attack otherwise. LastSwing
+ is kept by OnAnimationEvent (weaponSwing / HitFrame), so a god already swinging is left alone.}
 Float Property PRESS_IDLE = 3.0 AutoReadOnly
 Float Property PRESS_POWER = 0.35 AutoReadOnly
 
@@ -804,6 +803,7 @@ Function Doubles(Int aiCount)
 		Actor m = Minions[i]
 		If m != None
 			Arena.LightbornGear(Kind, m)
+			Arena.SyncHands(m, "Saldrin's double")
 			m.SetActorValue("AttackDamageMult", 0.4)
 			m.SetActorValue("WeaponSpeedMult", Arena.LB_WEAPON_SPEED)   ; an NPC's reads 0 (= 1): set, never modded
 			m.SetActorValue("LeftWeaponSpeedMult", Arena.LB_WEAPON_SPEED)

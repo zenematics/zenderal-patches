@@ -1129,22 +1129,29 @@ back with `SetActive(True, False)` - the weather's own pace, minutes - so the 30
 dark murk, the beam and the god's own light gone with the landing. Fixed two ways: a Lightborn wave is tier 0, the
 wood's own light (`ApplyDarkness` via `LightbornWave`), and the restore is accelerated (`SetActive(True, True)`, the
 same call `ManifestBegin` uses, which closed the fog within ~3 s on the recording). The manifest weather itself keeps
-tier 7's colours: the emergence is "from the darkness", 12 s of it. **"Fists up":** the hammer was in his hands the
-whole time (frames at 24, 41, 49 s); he held it across his chest in the two-handed block for most of the 20 s of fight,
-95-105 units from a player firing a pistol, with two swings (40.5 and 49.5 s), no rush (inside `RUSH_MIN`) and no bolt
-(inside `BOLT_MIN`) - and so "did nothing". The vanilla melee AI blocks against an attacker it is not swinging at, and
-the style's `DefensiveMult` 0.15 did not stop it (whether that block is the AI's or FHR's NPC parry is open; the fix
-covers both). `ZFW_LightbornScript.PressTick`, on the 2 s tick: a melee god (not Esara, not Morala) on its feet, weapon
-out, in combat, its target within `PRESS_RANGE` 200 and no swing of its own for `PRESS_IDLE` 3 s (`OnAnimationEvent`
-on `weaponSwing` / `weaponLeftSwing` / `HitFrame`, registered in `Begin`) sends `blockStop` if `IsBlocking`, waits
-0.1 s, then `attackPowerStartForward` (`PRESS_POWER` 35%, the rush's own event) or `attackStart`; the press counts as
-the swing, so a graph that reports none still gets a tick's pace. Log: `ZFW: Tyr presses the attack (<d> from <target>,
-was blocking True, power False; press N)`. The `Cannot cast from None to Int[]` / `Cannot create an array into a
-non-array variable` errors every 10 s in that log are the Pathless Hand's `PH_JobsQuest.Ensure`, not the Fog Wood's.
-Records unchanged; both pex in Patch Collection. Unverified in game. To check: the wood staying pale through the god's
-fight and the murk lifting within seconds of the landing; `presses the attack` lines and Tyr swinging rather than
-guarding (a bash in place of a swing would mean the block state swallows `attackStart`: then send the power attack
-only); whether the two swings a tick are too many.
+tier 7's colours: the emergence is "from the darkness", 12 s of it. **"Fists up" (the curator's correction, same day: "the hammer was in the hand but Tyr didn't do anything and treated the
+idle animation as raised unarmed fists", and no pistol was used - the first reading here, a two-handed block against a
+pistol, was wrong on both counts):** his animation graph was in the unarmed stance with the hammer in his hand, so the
+raised-fists idle, fist jabs and fist power attacks played with the hammer stuck out of the right fist (frames at 24,
+41, 49 s), no rush (inside `RUSH_MIN`) and no bolt (inside `BOLT_MIN`). `LightbornGear` equips the weapons while the
+actor is still disabled - no 3D, no graph - and the engine writes the graph's `iRightHandType` / `iLeftHandType` on an
+equip made with the 3D there; on every earlier recording his AI's own spell-and-hammer swapping re-equipped the hammer
+with the 3D loaded and hid it, and the morning's `ai_spells=False` took that away. **`ZFW_ArenaQuest.SyncHands`** (after
+the `Is3DLoaded` wait, before the idles; also on Saldrin's doubles): each hand's weapon, and a shield, taken off and put
+back (`UnequipItemEx` / `EquipItemEx`), the graph's two hand types logged before and after (`ZFW: Tyr hands synced:
+right <weapon> graph type 0 -> 6 ...`; warhammer = 6); the `has landed and fights` line now carries the two types,
+the weapon and `IsWeaponDrawn`, and if the right hand still reads 0 with a weapon equipped the sync runs again followed
+by `SheatheWeapon` / `DrawWeapon`. A `0 -> 6` in the first line is the proof of the mechanism; a `6 -> 6` means the
+graph had the type all along and the cause is elsewhere (the Nocturnal idles or `IdleForceDefaultState`, which the
+landing line would then show). `ZFW_LightbornScript.PressTick` (same day, built on the wrong reading) stays as a
+backstop: a melee god (not Esara, not Morala) on its feet, weapon out, in combat, its target within `PRESS_RANGE` 200
+and no swing of its own for `PRESS_IDLE` 3 s (`OnAnimationEvent` on `weaponSwing` / `weaponLeftSwing` / `HitFrame`)
+sends `blockStop` if `IsBlocking`, then `attackPowerStartForward` (`PRESS_POWER` 35%) or `attackStart`; log `ZFW: Tyr
+presses the attack (...)`. The `Cannot cast from None to Int[]` / `Cannot create an array into a non-array variable`
+errors every 10 s in that log are the Pathless Hand's `PH_JobsQuest.Ensure`, not the Fog Wood's. Records unchanged;
+both pex in Patch Collection. Unverified in game. To check: `hands synced ... 0 -> 6` and a right hand of 6 at the
+landing; the 2H draw, idle and swings; the wood staying pale through the god's fight and the murk lifting within
+seconds of the landing.
 
 ## Boss music on the Lightborn waves (2026-11-21)
 
