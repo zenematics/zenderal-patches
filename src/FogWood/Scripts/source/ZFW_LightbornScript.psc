@@ -77,16 +77,29 @@ Float Property GROWTH_AT = 0.25 AutoReadOnly
 {Morala plants her Spore Growths once per GROWTH_AT of her Health lost: at 75%, 50% and 25% (curator, 2026-11-29,
  recording 17:39: "the 3rd Lightborn is overpowered the healing is too aggressive with the Spore Growths ... only
  triggers the Spore Growths once every 25% health" - until then one grew every 18 s, up to four at a time, each
- healing her 1% a second, and six hits took one down). A planting is GROWTH_COUNT growths GROWTH_FROM-GROWTH_TO from
- THE PLAYER on bearings a third of a circle apart (round her until the evening of 2026-11-29: the 17:39 recording left four
- standing for its last 110 s, unhit, after she had rushed 800-1450 units across the wood - "she still just infinitely heals",
- "I can't even deal enough damage to remove 5% of her health" on the save that kept them), each gone at one hit or a touch
- (ZFW_LB_NodeScript), each feeding her GROWTH_HEAL of her base Health a tick while it stands (0.02 until the same evening),
- each lit by Arena.GrowthLight (her manifest green) on tools/08's re-lit mesh. Calls counts the plantings.}
-Int Property GROWTH_COUNT = 3 AutoReadOnly
-Float Property GROWTH_HEAL = 0.01 AutoReadOnly
-Float Property GROWTH_FROM = 180.0 AutoReadOnly
-Float Property GROWTH_TO = 320.0 AutoReadOnly
+ healing her 1% a second, and six hits took one down). The curator's design of the same evening ("Add 4 Spores in
+ proximity to where she is ... if the player doesn't remove all 4 spores within 10 seconds she heals 25% of her
+ health"): a planting is GROWTH_COUNT growths GROWTH_FROM-GROWTH_TO from HER, a quarter of a circle apart, each gone at
+ one hit by an actor or a touch (ZFW_LB_NodeScript; hazards and explosions do not count), each lit by Arena.GrowthLight
+ (her manifest green) on tools/08's re-lit mesh; GROWTH_WINDOW s after the planting any growth still standing feeds
+ her GROWTH_FEED of her base Health at once and the rest wither (GrowthsFeed); all four torn out in time = nothing.
+ The per-tick heal of the earlier builds is gone. Calls counts the plantings. (An intermediate build planted them round
+ the player and had two of three die to a hazard and the third to our own burst explosion within a second: Counts.)}
+Int Property GROWTH_COUNT = 4 AutoReadOnly
+Float Property GROWTH_FROM = 150.0 AutoReadOnly
+Float Property GROWTH_TO = 260.0 AutoReadOnly
+Float Property GROWTH_WINDOW = 10.0 AutoReadOnly
+Float Property GROWTH_FEED = 0.25 AutoReadOnly
+Float Property GROVE_FIRST = 8.0 AutoReadOnly
+{Morala's grove (curator, same evening: "have her attack more and summon spriggans periodically" - "wood elementals"):
+ GROVE_COUNT Wood Elementals (Arena.WoodElemental, Enderal's _26E_ForestElemental) GROVE_FIRST s after the landing and
+ every GROVE_EVERY s after, while fewer than GROVE_MAX of her minions live, at GROVE_HEALTH of their Health (Summon's
+ ring round her). Her own bolt (Arena.LightbornBolt: ZFW_LB_SporeBolt, the Myrad's poison ball under the Mechanic
+ keyword, so the spell temper leaves it whole) goes with BoltTick, BOLT_EVERY s, on top of her AI's spells.}
+Float Property GROVE_EVERY = 25.0 AutoReadOnly
+Int Property GROVE_COUNT = 2 AutoReadOnly
+Int Property GROVE_MAX = 4 AutoReadOnly
+Float Property GROVE_HEALTH = 1.5 AutoReadOnly
 
 Bool Active = False
 ObjectReference[] Nodes
@@ -119,6 +132,8 @@ Bool Unlearned = False
 Bool Audited = False
 Float LastHealth = -1.0
 Float LastHitLog = 0.0
+Float GrowthDeadline = 0.0
+Float NextGrove = 0.0
 
 Function Begin(ZFW_ArenaQuest akArena, Int aiKind)
 	Arena = akArena
@@ -148,6 +163,7 @@ Function Begin(ZFW_ArenaQuest akArena, Int aiKind)
 	NextBend = now + BEND_FIRST
 	NextRush = now + RUSH_FIRST
 	NextBolt = now + BOLT_FIRST
+	NextGrove = now + GROVE_FIRST
 	Bolt = Arena.LightbornBolt(Kind)
 	LastSwing = now
 	RegisterForAnimationEvent(self, "weaponSwing")      ; PressTick: a swing of the god's own resets its idle clock
@@ -210,7 +226,17 @@ Event OnUpdate()
 		PressTick(Utility.GetCurrentRealTime())
 	EndIf
 	If Active
-		RegisterForSingleUpdate(TICK)
+		Float next = TICK
+		If Kind == 2 && GrowthDeadline > 0.0
+			Float left = GrowthDeadline - Utility.GetCurrentRealTime()
+			If left < next
+				next = left
+			EndIf
+			If next < 0.25
+				next = 0.25
+			EndIf
+		EndIf
+		RegisterForSingleUpdate(next)
 	EndIf
 EndEvent
 
@@ -345,7 +371,9 @@ ObjectReference Function Raise(Activator akBase, Float afDistance, Int aiHits, I
 	 on bearing afAngle (random below 0), set down on the ground under it (ZP_Aim.GroundBelow, as the lantern posts: the god's
 	 own height put a growth on a slope in the air or the earth), with akGlow placed 40 above its base when given (the node
 	 owns the light and takes it away).}
-	If NodeCount >= Nodes.Length
+	Int slot = FreeNodeSlot()
+	If slot < 0
+		Debug.Trace("ZFW: " + GetDisplayName() + " raises nothing: all " + Nodes.Length + " node slots stand")
 		Return None
 	EndIf
 	ObjectReference n = PlaceAtMe(akBase, 1, False, True)
@@ -385,9 +413,24 @@ ObjectReference Function Raise(Activator akBase, Float afDistance, Int aiHits, I
 	If glow != None
 		glow.Enable()
 	EndIf
-	Nodes[NodeCount] = n
-	NodeCount += 1
+	Nodes[slot] = n
+	If slot >= NodeCount
+		NodeCount = slot + 1
+	EndIf
 	Return n
+EndFunction
+
+Int Function FreeNodeSlot()
+	{The first empty slot of Nodes (a broken node leaves None behind). Until 2026-11-29 evening Raise only appended, so after
+	 eight raises a god raised nothing more: Morala's second and third plantings of that evening's test raised 0 of 3.}
+	Int i = 0
+	While i < Nodes.Length
+		If Nodes[i] == None
+			Return i
+		EndIf
+		i += 1
+	EndWhile
+	Return -1
 EndFunction
 
 Function NodeBroken(ObjectReference akNode, Int aiTag)
@@ -414,6 +457,11 @@ Function NodeBroken(ObjectReference akNode, Int aiTag)
 		Arena.AbilityBanner("malphas_open")
 	ElseIf Kind == 2
 		Debug.Notification("A growth withers.")
+		If GrowthDeadline > 0.0 && AliveNodes() == 0
+			GrowthDeadline = 0.0
+			Arena.AbilityBanner("morala_withered")
+			Debug.Trace("ZFW: Morala's growths all torn out in time; no feeding")
+		EndIf
 	EndIf
 EndFunction
 
@@ -856,48 +904,84 @@ EndFunction
 
 Function MoralaTick(Float afNow, Float afPct)
 	{A planting of growths once per GROWTH_AT of Health lost (Calls: 1 below 75%, 2 below 50%, 3 below 25%; one planting a
-	 tick, so a fall through two quarters plants twice); each standing growth feeds her GROWTH_HEAL of her base Health a
-	 tick; every 12 s Parasitic Growth at the player.}
+	 tick, so a fall through two quarters plants twice), the feed GROWTH_WINDOW s later if any growth stands; wood
+	 elementals every GROVE_EVERY s; every 12 s Parasitic Growth at the player.}
 	Int due = ((1.0 - afPct) / GROWTH_AT) as Int
 	If due > 3
 		due = 3
 	EndIf
-	If Calls < due
+	If GrowthDeadline > 0.0 && afNow >= GrowthDeadline
+		GrowthsFeed()
+	ElseIf Calls < due && GrowthDeadline <= 0.0
 		Calls += 1
-		PlantGrowths()
+		PlantGrowths(afNow)
 	EndIf
 	Int n = AliveNodes()
 	Float h = GetActorValue("Health")
 	If LastHealth >= 0.0
-		Debug.Trace("ZFW: Morala Health " + (h as Int) + " (" + ((h - LastHealth) as Int) + " this tick), " + n + " growths standing, planting " + Calls + " of 3, " + ((afPct * 100.0) as Int) + "%")
+		Debug.Trace("ZFW: Morala Health " + (h as Int) + " (" + ((h - LastHealth) as Int) + " this tick), " + n + " growths standing, planting " + Calls + " of 3, " + ((afPct * 100.0) as Int) + "%, " + LivingMinions() + " elementals")
 	EndIf
-	If n > 0
-		RestoreActorValue("Health", GROWTH_HEAL * n * GetBaseActorValue("Health"))
+	LastHealth = h
+	If afNow >= NextGrove && LivingMinions() < GROVE_MAX && !IsBleedingOut()
+		NextGrove = afNow + GROVE_EVERY
+		Int before = MinionCount
+		Summon(Arena.WoodElemental, GROVE_COUNT, 2, GROVE_HEALTH, 100.0, False)
+		Arena.AbilityBanner("morala_elementals")
+		Debug.Trace("ZFW: Morala calls " + (MinionCount - before) + " wood elementals (" + LivingMinions() + " of her minions live)")
 	EndIf
-	LastHealth = GetActorValue("Health")
 	If afNow >= NextDrain && Drain != None
 		Drain.Cast(self, Arena.PlayerRef)
 		NextDrain = afNow + 12.0
 	EndIf
 EndFunction
 
-Function PlantGrowths()
-	{GROWTH_COUNT Spore Growths round THE PLAYER (so they are in reach and in sight whatever her rushes do), the first
-	 bearing random and the rest a third of a circle on, each with its glow light; one hit or a touch takes one.}
+Function GrowthsFeed()
+	{The window closed with a growth standing: she mends GROWTH_FEED of her base Health at once and the rest wither.}
+	GrowthDeadline = 0.0
+	Int standing = AliveNodes()
+	If standing <= 0
+		Return
+	EndIf
+	Float before = GetActorValue("Health")
+	RestoreActorValue("Health", GROWTH_FEED * GetBaseActorValue("Health"))
+	Arena.AbilityBanner("morala_feeds")
+	Debug.Trace("ZFW: " + standing + " growths feed Morala: Health " + (before as Int) + " -> " + (GetActorValue("Health") as Int))
+	Int i = 0
+	While i < NodeCount
+		ObjectReference n = Nodes[i]
+		If n != None
+			ZFW_LB_NodeScript node = n as ZFW_LB_NodeScript
+			If node != None
+				node.Remove()
+			Else
+				n.Disable()
+				n.Delete()
+			EndIf
+			Nodes[i] = None
+		EndIf
+		i += 1
+	EndWhile
+EndFunction
+
+Function PlantGrowths(Float afNow)
+	{GROWTH_COUNT Spore Growths round HER, the first bearing random and the rest a quarter of a circle on, each with its glow
+	 light; one hit by an actor or a touch takes one; the window closes GROWTH_WINDOW s from now (GrowthsFeed).}
 	Float a = Utility.RandomFloat(0.0, 360.0)
-	Int first = NodeCount
 	Int planted = 0
 	Int i = 0
 	While i < GROWTH_COUNT
-		If Raise(Arena.GrowthBase, Utility.RandomFloat(GROWTH_FROM, GROWTH_TO), 1, 0, 1.0, a + i * (360.0 / GROWTH_COUNT), Arena.GrowthLight, Arena.PlayerRef) != None
+		If Raise(Arena.GrowthBase, Utility.RandomFloat(GROWTH_FROM, GROWTH_TO), 1, 0, 1.0, a + i * (360.0 / GROWTH_COUNT), Arena.GrowthLight) != None
 			planted += 1
 		EndIf
 		i += 1
 	EndWhile
+	If planted > 0
+		GrowthDeadline = afNow + GROWTH_WINDOW
+	EndIf
 	Arena.AbilityBanner("morala_growths")
-	Debug.Trace("ZFW: Morala plants " + planted + " growths at " + ((GetActorValuePercentage("Health") * 100.0) as Int) + "% Health (planting " + Calls + ")")
+	Debug.Trace("ZFW: Morala plants " + planted + " growths at " + ((GetActorValuePercentage("Health") * 100.0) as Int) + "% Health (planting " + Calls + "); the window closes in " + GROWTH_WINDOW + " s")
 	Utility.Wait(0.5)
-	i = first
+	i = 0
 	While i < NodeCount
 		ObjectReference g = Nodes[i]
 		If g != None

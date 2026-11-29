@@ -262,6 +262,9 @@ VirtualMachineAdapter:
       Name: SpectralChampion
       Object: 0B631B:Skyrim.esm
     - MutagenObjectType: ScriptObjectProperty
+      Name: WoodElemental
+      Object: 11AAC6:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
       Name: FutureStrike
       Object: 03BC85:Skyrim.esm
     - MutagenObjectType: ScriptObjectProperty
@@ -1143,7 +1146,7 @@ Objectives:
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Morala plants her Spore Growths. Tear them out before they feed her.'
+    Value: 'Morala plants four Spore Growths. Tear them all out within ten seconds!'
   Targets: []
 - Index: 111
   Flags: []
@@ -1210,6 +1213,24 @@ Objectives:
   DisplayText:
     TargetLanguage: English
     Value: 'Malphas blesses a pillar and mends.'
+  Targets: []
+- Index: 122
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'The last growth withers. Morala''s harvest fails.'
+  Targets: []
+- Index: 123
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'The growths feed Morala. She mends a quarter of her wounds.'
+  Targets: []
+- Index: 124
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Morala calls wood elementals from the grove.'
   Targets: []
 Aliases:
 - ID: 0

@@ -22,9 +22,15 @@ Function Setup(ZFW_LightbornScript akOwner, Int aiHits, Int aiTag, ObjectReferen
 EndFunction
 
 Bool Function Counts(ObjectReference akWho)
-	{The player and anyone outside the arena faction; the horde and the Lightborn's own never count.}
+	{An actor outside the arena faction (the player, a follower, a summon); the horde and the Lightborn's own never count, and
+	 neither does a hit with no actor behind it: a hazard on the ground or an explosion (2026-11-29 evening: two growths died
+	 to a hazard and the third to our own burst, ExplosionIllusionMassiveLight01's 5333-unit reach, within a second of the
+	 planting).}
 	Actor who = akWho as Actor
-	If who != None && who != Arena.PlayerRef && who.IsInFaction(Arena.ArenaFaction)
+	If who == None
+		Return False
+	EndIf
+	If who != Arena.PlayerRef && who.IsInFaction(Arena.ArenaFaction)
 		Return False
 	EndIf
 	Return True

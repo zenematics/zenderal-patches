@@ -55,6 +55,9 @@ Writes, all in the 0x4200 block (FogWood.md has the table):
   * Ability banners (2026-11-29): objectives OBJ_ABILITY0.. from ABILITY_BANNERS, shown by the generated AbilityBanner(key)
     (ZFW_ArenaQuest.ShowAbility): the large wave-style text for every Lightborn ability. Morala's AI heals (Boon VI, Flash
     Heal) are gone, and taken off a save-loaded Morala (LightbornUnlearn, generated from a kind's 'unlearn').
+  * Morala, same evening: four growths round her, a 10 s window, 25% feed (ZFW_LightbornScript); her own Spore Burst bolt (MGEF
+    ZFW_LB_SporeBurst = the Myrad poison ball under the Mechanic keyword, SPEL ZFW_LB_SporeBolt, 'bolt' -> LightbornBolt); wood
+    elementals (quest property WoodElemental = _26E_ForestElemental 11AAC6) summoned periodically; three more banners.
   * 7 blessings ZFW_LB_Bless<name> (abilities on the player until the run ends) + their effects.
   * dialogue: Misc topics ZFW_LB_Arrive / ZFW_LB_Wounded (script Say, gated by GLOB ZFW_LB_SayGate) and Combat
     topics Attack / PowerAttack / Taunt / Death, 8 lines a Lightborn, each INFO on GetIsID.
@@ -104,7 +107,10 @@ ID_LB_RACE0, ID_LB_RACE_LIST = 0x42F9, 0x42FD      # knockdown immunity (2026-11
                                                    # seven faces use) with NoKnockdowns + ArmorRace DefaultRace, FLST ZFW_LB_Races (kind -> copy) the
                                                    # quest script SetRace-s each god onto (LightbornRace)
 ID_GROWTH_LIGHT = 0x42FE                           # Morala's Spore Growth glow (2026-11-29): LIGH ZFW_LB_GrowthLight in her manifest green, placed
-                                                   # 40 above each growth by ZFW_LightbornScript.Raise, gone with it; next free 0x42FF
+                                                   # 40 above each growth by ZFW_LightbornScript.Raise, gone with it
+ID_SPOREBOLT_MGEF, ID_SPOREBOLT_SPEL = 0x42FF, 0x4300   # Morala's Spore Burst (2026-11-29 evening): a copy of Enderal's Myrad poison ball effect
+                                                   # _00E_VoiceMyradPoisonBall 149754 under the Mechanic keyword (untempered) + the SPEL her script
+                                                   # throws (LightbornBolt); next free 0x4301
 RACE_WINNERS = [os.path.join(ROOT, 'src', 'EGO21Compat', 'EGO21CompatESP', 'Races'),   # Zenderal - EGO 2.1 Compatibility.esp (Ultra 280): 013748
                 os.path.join(ROOT, 'reference', 'mods', 'EGODSRaces', 'Races'),         # EGO SE - DS Movement Stamina UNIQUE RACES.esp (279)
                 os.path.join(EGO, 'Races'),                                              # Enderal SE - Gameplay Overhaul.esp (62)
@@ -157,7 +163,7 @@ ABILITY_BANNERS = [
     ('esara_rewind_broken', "Esara's rewind breaks. She reels."),
     ('esara_rewind_done', 'Esara: The hour returns to me.'),
     ('esara_mark', 'Esara marks where you stand. Move!'),
-    ('morala_growths', 'Morala plants her Spore Growths. Tear them out before they feed her.'),
+    ('morala_growths', 'Morala plants four Spore Growths. Tear them all out within ten seconds!'),
     ('irlanda_heal', 'Irlanda: Your healing is a sin. I take it back.'),
     ('irlanda_sorcery', 'Irlanda: Sorcery! Be judged.'),
     ('irlanda_flee', 'Irlanda: You flee? Be bound.'),
@@ -169,6 +175,9 @@ ABILITY_BANNERS = [
     ('malphas_open', 'The last pillar falls silent. Malphas is open to your blade.'),
     ('malphas_bless_far', 'Malphas blesses a pillar. You kept your distance: he mends the more.'),
     ('malphas_bless', 'Malphas blesses a pillar and mends.'),
+    ('morala_withered', "The last growth withers. Morala's harvest fails."),
+    ('morala_feeds', 'The growths feed Morala. She mends a quarter of her wounds.'),
+    ('morala_elementals', 'Morala calls wood elementals from the grove.'),
 ]
 
 MENU_OBJECT = '0435A5' + SK                  # MenuDisplayObject every ability uses
@@ -243,6 +252,7 @@ LIGHTBORN = [
          spells=[(TRIUMVIRATE, 0x27F3B2, FB_DEATHSPARK), (TRIUMVIRATE, 0x2A7C1B, FB_CHAIN), (TRIUMVIRATE, 0x27F3B4, FB_SPARK),
                  (TRIUMVIRATE, 0x423DB0, FB_FIREBALL)],   # Boon VI + Flash Heal dropped 2026-11-29 (curator: "she just infinitely heals"): her healing is the growths' alone
          unlearn=[(SKY, FB_BOON), (SKY, FB_FLASHHEAL)],   # taken off a save-loaded Morala by the generated LightbornUnlearn
+         bolt=(PLUGIN, 0x4300, FB_SPARK),   # ZFW_LB_SporeBolt (ID_SPOREBOLT_SPEL), thrown by the script every BOLT_EVERY s on top of her AI's casts (2026-11-29 evening: "her spell seems pretty weak")
          bless=('Morala\'s Word', 'The holy tongue speaks through you: Mana regenerates 150% faster, Mana 100.',
                 [('MagickaRegen', 150), ('Magicka', 100)]),
          lines=["Every soul on Vyn speaks because of me. I gave them the Word... and they used it to pray to a corpse. I am Morala. Let the groves of Kilé grow once more.",
@@ -511,21 +521,42 @@ def temper_perk():
     return lines
 
 
-def spell(local, edid, name, desc, effects, ability=True, cost=0):
+def spell(local, edid, name, desc, effects, ability=True, cost=0, target='TargetActor', flags=('IgnoreResistance', 'NoAbsorbOrReflect')):
     lines = ['FormKey: ' + fk(local), 'EditorID: ' + edid, 'Name:', '  TargetLanguage: English', '  Value: ' + quoted(name),
              'MenuDisplayObject: ' + MENU_OBJECT, 'EquipmentType: ' + EQUIP_TYPE_BOTH, 'Description:', '  TargetLanguage: English',
              '  Value: ' + quoted(desc), 'BaseCost: %d' % cost]
     if ability:
         lines += ['Type: Ability', 'ChargeTime: 0.5']
     else:
-        lines += ['Flags:', '- IgnoreResistance', '- NoAbsorbOrReflect', 'Type: Spell', 'ChargeTime: 0.5', 'CastType: FireAndForget',
-                  'TargetType: TargetActor', 'Range: 9999']
+        lines += (['Flags:'] + ['- ' + f for f in flags] if flags else ['Flags: []']) + ['Type: Spell', 'ChargeTime: 0.5', 'CastType: FireAndForget',
+                  'TargetType: ' + target, 'Range: 9999']
     lines += ['Effects:']
     for key, mag, dur in effects:
         lines += ['- BaseEffect: ' + key, '  Data:', '    Magnitude: ' + repr(float(mag))]
         if dur:
             lines += ['    Duration: %d' % dur]
     return lines
+
+
+def spore_bolt_mgef():
+    """Morala's Spore Burst effect: Enderal's Myrad poison ball (_00E_VoiceMyradPoisonBall 149754: an aimed FireAndForget
+    projectile 149753 with explosion 0A036F, poison Health damage over its duration, PoisonResist) copied under our FormKey with
+    the Mechanic keyword, so the spell temper perk (x0.192 at the player) leaves it whole; the localized Name/Description
+    blocks of the Skyrim.esm record become plain ones (our plugin is not localized)."""
+    src = os.path.join(REF, 'Skyrim', 'MagicEffects', '_00E_VoiceMyradPoisonBall - 149754_Skyrim.esm.yaml')
+    if not os.path.isfile(src):
+        src = os.path.join(ROOT, 'reference', 'base', 'Skyrim', 'MagicEffects', '_00E_VoiceMyradPoisonBall - 149754_Skyrim.esm.yaml')
+    s = read(src)
+    s = re.sub(r'^FormKey: .*$', 'FormKey: ' + fk(ID_SPOREBOLT_MGEF), s, count=1, flags=re.M)
+    s = re.sub(r'^EditorID: .*$', 'EditorID: ZFW_LB_SporeBurst', s, count=1, flags=re.M)
+    s, k = re.subn(r'^Name:\n(?:  .*\n)+', 'Name:\n  TargetLanguage: English\n  Value: ' + quoted('Spore Burst') + '\n', s, count=1, flags=re.M)
+    assert k == 1, 'Name'
+    s, k = re.subn(r'^Description:\n(?:  .*\n)+', 'Description:\n  TargetLanguage: English\n  Value: ' + quoted("Morala's spores burst in the target: <mag> poison damage a second for <dur> seconds.") + '\n', s, count=1, flags=re.M)
+    assert k == 1, 'Description'
+    s, k = re.subn(r'^Keywords:\n', 'Keywords:\n- ' + fk(ID_MECHANIC_KYWD) + '\n', s, count=1, flags=re.M)
+    assert k == 1, 'Keywords'
+    assert chr(10) + '  Values:' not in s, 'a localized block left'
+    return s.rstrip('\n').split('\n')
 
 
 def music_type(local, edid, track, priority=23, ducks=True, fade=6):
@@ -790,7 +821,7 @@ def patch_quest(dark_list):
     props += obj('ManifestShader', fk(ID_AURA_SHADER)) + obj('ManifestSound', '02095F' + SK) + obj('ManifestBurst', '0225AF' + SK)
     props += obj('ChronalDrag', fk(ID_SLOW_SPEL)) + obj('BindingChains', fk(ID_CHAINS_SPEL)) + obj('PillarWard', fk(ID_WARD_SPEL))
     props += obj('PillarBase', fk(ID_PILLAR)) + obj('StandardBase', fk(ID_STANDARD)) + obj('GrowthBase', fk(ID_GROWTH)) + obj('GrowthLight', fk(ID_GROWTH_LIGHT)) + obj('MarkLight', fk(ID_MARK_LIGHT))
-    props += obj('SaldrinDouble', fk(ID_DOUBLE)) + obj('SpectralWarrior', '107183' + SK) + obj('SpectralArcher', '04807E' + SK) + obj('SpectralChampion', '0B631B' + SK)
+    props += obj('SaldrinDouble', fk(ID_DOUBLE)) + obj('SpectralWarrior', '107183' + SK) + obj('SpectralArcher', '04807E' + SK) + obj('SpectralChampion', '0B631B' + SK) + obj('WoodElemental', '11AAC6' + SK)   # _26E_ForestElemental, Morala's grove (2026-11-29 evening)
     props += obj('FutureStrike', '03BC85' + SK) + obj('UnstableBlast', '13C22B' + SK) + obj('RemembranceEffect', fk(ID_MGEF0 + EFFECT_ORDER.index('Remembrance')))
     props += obj('GhostAbility', '0D2056' + SK) + obj('StaggerSpell', '01E8E7' + FS)     # GhostAbilityNew; _00E_FS_PsionicPushStaggerSP
     props += obj('LightbornMusic', fk(ID_LB_MUSIC)) + obj('WaveMusic', fk(ID_LB_MUSIC_WAVE))
@@ -911,6 +942,10 @@ def main():
     write(os.path.join(OUT, 'Spells', 'ZFW_LB_RushShock - %06X_%s.yaml' % (ID_RUSH_SPEL, PLUGIN)),
           spell(ID_RUSH_SPEL, 'ZFW_LB_RushShock', 'Godspeed', 'A Lightborn crosses the ground in a breath and lands beside you: you reel.',
                 [(fk(ID_RUSHSHOCK_MGEF), RUSH_STAGGER, 0)], ability=False))
+    write(os.path.join(OUT, 'MagicEffects', 'ZFW_LB_SporeBurst - %06X_%s.yaml' % (ID_SPOREBOLT_MGEF, PLUGIN)), spore_bolt_mgef())
+    write(os.path.join(OUT, 'Spells', 'ZFW_LB_SporeBolt - %06X_%s.yaml' % (ID_SPOREBOLT_SPEL, PLUGIN)),
+          spell(ID_SPOREBOLT_SPEL, 'ZFW_LB_SporeBolt', 'Spore Burst', "Morala's spores: 35 poison damage a second for 2 seconds.",
+                [(fk(ID_SPOREBOLT_MGEF), 35, 2)], ability=False, target='Aimed', flags=()))   # her own bolt (2026-11-29 evening), BoltTick
     write(os.path.join(OUT, 'Keywords', 'ZFW_LB_Mechanic - %06X_%s.yaml' % (ID_MECHANIC_KYWD, PLUGIN)),
           ['FormKey: ' + fk(ID_MECHANIC_KYWD), 'EditorID: ZFW_LB_Mechanic', "Color: '#00000000'"])
     write(os.path.join(OUT, 'Perks', 'ZFW_LB_SpellTemper - %06X_%s.yaml' % (ID_TEMPER_PERK, PLUGIN)), temper_perk())

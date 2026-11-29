@@ -104,6 +104,10 @@ ActorBase Property SaldrinDouble Auto
 ActorBase Property SpectralWarrior Auto
 ActorBase Property SpectralArcher Auto
 ActorBase Property SpectralChampion Auto
+ActorBase Property WoodElemental Auto
+{Morala's grove (2026-11-29 evening, curator: "summon spriggans periodically" - "wood elementals"): Enderal's _26E_ForestElemental
+ 11AAC6 ("Wood Elemental", level 26; EGO's record wins), ZFW_LightbornScript.MoralaTick summons GROVE_COUNT every GROVE_EVERY s
+ while fewer than GROVE_MAX of her minions live.}
 Explosion Property FutureStrike Auto
 Explosion Property UnstableBlast Auto
 MagicEffect Property RemembranceEffect Auto
@@ -2966,6 +2970,8 @@ Spell Function LightbornBolt(Int aiKind)
 	 its AI learning no spell (ai_spells False). None for the other kinds. By plugin file and FormID, Enderal fallback.}
 	If aiKind == 0
 		Return SpellOf("KittySpellPack02.esl", 0x804, "Enderal - Forgotten Stories.esm", 0xDB7E)
+	ElseIf aiKind == 2
+		Return SpellOf("Zenderal - Fog Wood.esp", 0x4300, "Enderal - Forgotten Stories.esm", 0xDB6A)
 	EndIf
 	Return None
 EndFunction
@@ -3026,6 +3032,12 @@ Function AbilityBanner(String asKey)
 		ShowAbility(120)
 	ElseIf asKey == "malphas_bless"
 		ShowAbility(121)
+	ElseIf asKey == "morala_withered"
+		ShowAbility(122)
+	ElseIf asKey == "morala_feeds"
+		ShowAbility(123)
+	ElseIf asKey == "morala_elementals"
+		ShowAbility(124)
 	Else
 		Debug.Trace("ZFW: no banner for " + asKey)
 	EndIf
