@@ -962,9 +962,10 @@ power attack two, zero = burst + `NodeBroken`):
   log); every 14 s a marked strike: `ZFW_LB_MarkLight` at the player's feet, 2.5 s, then `ExplosionShockMass01ShockDamage`
   and 30% of the player's Health if still within 220.
 - Morala: **since 2026-11-29 evening one planting of three Spore Growths per quarter of her Health lost (below 75%, 50%
-  and 25%; `GROWTH_AT`, `Calls` counts the plantings), 180-320 units out on bearings a third of a circle apart, each
-  gone at one hit or a touch ("Tear out"), each healing her 1% a second while it stands (`GROWTH_HEAL` 0.02 of base a
-  tick), each lit by LIGH `ZFW_LB_GrowthLight 0x42FE` (her manifest green) on tools/08's re-lit copy of the mesh; until
+  and 25%; `GROWTH_AT`, `Calls` counts the plantings), 180-320 units out from THE PLAYER on bearings a third of a circle
+  apart (round her until 19:35 the same evening: her rushes left them behind in the fog), each gone at one hit or a touch
+  ("Tear out"), each healing her 0.5% a second while it stands (`GROWTH_HEAL` 0.01 of base a tick; 0.02 until 19:35),
+  each lit by LIGH `ZFW_LB_GrowthLight 0x42FE` (her manifest green) on tools/08's re-lit copy of the mesh; until
   then a growth (6 hits) every 18 s up to four, which out-healed the player (recording 17:39). Her AI holds no healing
   spell since the same evening (Boon VI `_40E_SpellBoon_NPC 0DB76` and Flash Heal `_55E_SpellFlashHeal_NPC 047FFF` were
   in her list: "she just infinitely heals now" above 75% with no growth in sight); the growths are her only healing**;
@@ -1215,6 +1216,28 @@ and hidden when the next banner of either kind shows (`ShownAbility`; `ShowBanne
 The `Debug.Notification` calls are gone except the hit counters on pillars and standards and "A growth withers".
 Unverified in game. To check: `ZFW: Morala unlearns ...` twice on a loaded save; her Health falling under steady
 hits with no gold bursts; the large text at each ability; the `growth ... 3D` lines.
+
+**19:25, the same save again: "she still just infinitely heals", "is it absorb health on hit from her weapon?", "I can't
+even deal enough damage to remove 5% of her health".** The log: `ZFW: Morala unlearns Flash Heal` (Boon she did not
+have), nothing else in a minute. Her gear is clean: the Dread Sovereign plugin parsed record by record has no
+enchantment on the Soulbinder Sword or on any of her twelve armour pieces (none in the whole plugin), and her four
+Triumvirate spells (Parasitic Growth = bleed + poison + a goodberry on the target, Impenetrable Grove, Bramble Growth,
+Fissure) heal nobody; the race copy regenerates 0.1% a second. What the 17:39 recording's notification strip shows is
+the answer: from about 130 s into that fight to its end, 110 s, no `Spore Growth: N more`, no `withers` and no `Morala
+plants` - the old cap of four was full, so four growths stood on her books unhit, left behind where she had planted
+them before her rushes (800-1450 units at a time); Save95 was made at that moment and carries them, and `AliveNodes`
+counted them on every tick of both loads: 2% of her Health a second, more than the player's hits took off through
+Enemy Threat's halving. Three changes, script only: (1) `AuditNodes` on a Lightborn's first tick (a saved `Audited`
+flag, so once per instance: an older build's instance has it unset) logs every node still on the books - what, where,
+`Is3DLoaded`, enabled, deleted, distance to the player - and removes Morala's (`Remove`); a Morala of this build has
+none at her first tick. (2) The growths are planted round THE PLAYER (`Raise(..., akAround)`), 180-320 out, so her
+rushes cannot strand them: the player can always see and reach them. (3) `GROWTH_HEAL` 0.02 -> 0.01 a tick (0.5% a
+second a growth, 1.5% for a full planting; the curator: "the healing is too aggressive"). Also a `ZFW: Morala Health
+X (+-Y this tick), N growths standing, planting K of 3, P%` line every tick and a `ZFW: Morala hit by ... Health X`
+line at most once a second, so the next log gives her heal and damage rates directly. Only
+`ZFW_LightbornScript.pex` rebuilt (no record changed), in Patch Collection. Unverified in game. To check: four
+`node i: Spore Growth ... removed at the audit` lines on loading Save95; then her Health falling tick by tick; growths
+appearing round the player below 75% and their `3D True`.
 
 ## Boss music on the Lightborn waves (2026-11-21)
 

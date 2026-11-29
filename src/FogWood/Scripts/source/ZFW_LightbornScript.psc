@@ -78,11 +78,13 @@ Float Property GROWTH_AT = 0.25 AutoReadOnly
  recording 17:39: "the 3rd Lightborn is overpowered the healing is too aggressive with the Spore Growths ... only
  triggers the Spore Growths once every 25% health" - until then one grew every 18 s, up to four at a time, each
  healing her 1% a second, and six hits took one down). A planting is GROWTH_COUNT growths GROWTH_FROM-GROWTH_TO from
- her on bearings a third of a circle apart, each gone at one hit or a touch (ZFW_LB_NodeScript), each feeding her
- GROWTH_HEAL of her base Health a tick while it stands, each lit by Arena.GrowthLight (her manifest green) on tools/08's
- re-lit mesh. Calls counts the plantings.}
+ THE PLAYER on bearings a third of a circle apart (round her until the evening of 2026-11-29: the 17:39 recording left four
+ standing for its last 110 s, unhit, after she had rushed 800-1450 units across the wood - "she still just infinitely heals",
+ "I can't even deal enough damage to remove 5% of her health" on the save that kept them), each gone at one hit or a touch
+ (ZFW_LB_NodeScript), each feeding her GROWTH_HEAL of her base Health a tick while it stands (0.02 until the same evening),
+ each lit by Arena.GrowthLight (her manifest green) on tools/08's re-lit mesh. Calls counts the plantings.}
 Int Property GROWTH_COUNT = 3 AutoReadOnly
-Float Property GROWTH_HEAL = 0.02 AutoReadOnly
+Float Property GROWTH_HEAL = 0.01 AutoReadOnly
 Float Property GROWTH_FROM = 180.0 AutoReadOnly
 Float Property GROWTH_TO = 320.0 AutoReadOnly
 
@@ -114,6 +116,9 @@ Float NextBolt = 0.0
 Float LastSwing = 0.0
 Int Presses = 0
 Bool Unlearned = False
+Bool Audited = False
+Float LastHealth = -1.0
+Float LastHitLog = 0.0
 
 Function Begin(ZFW_ArenaQuest akArena, Int aiKind)
 	Arena = akArena
@@ -176,6 +181,10 @@ Event OnUpdate()
 		Arena.LightbornUnlearn(Kind, self)      ; spells this kind's AI no longer holds, off a save-loaded god too (2026-11-29: Morala's heals)
 		Unlearned = True
 	EndIf
+	If !Audited
+		AuditNodes()                            ; the nodes a save brought along (2026-11-29 evening: four old growths fed Morala from the fog)
+		Audited = True
+	EndIf
 	Float now = Utility.GetCurrentRealTime()
 	Float pct = GetActorValuePercentage("Health")
 	If Kind == 0
@@ -215,7 +224,42 @@ Event OnHit(ObjectReference akAggressor, Form akSource, Projectile akProjectile,
 	If Rewinding && akAggressor == Arena.PlayerRef
 		RewindHits += 1
 	EndIf
+	If Kind == 2
+		Float t = Utility.GetCurrentRealTime()
+		If t - LastHitLog >= 1.0                 ; at most one line a second: what lands on her and what it leaves
+			LastHitLog = t
+			Debug.Trace("ZFW: Morala hit by " + akAggressor + " with " + akSource + " (power attack " + abPowerAttack + ", blocked " + abHitBlocked + "), Health " + (GetActorValue("Health") as Int))
+		EndIf
+	EndIf
 EndEvent
+
+Function AuditNodes()
+	{Once per instance, on its first tick after Begin or after a save made by an older build: every node still on the books is
+	 logged (what, where, 3D, enabled, how far from the player) and Morala's are removed - an older build raised six-hit
+	 growths round her, up to four, and the 17:39 recording of 2026-11-29 left four standing in the fog for its last 110 s,
+	 unhit, after she had rushed across the wood; Save95 kept them and they healed her 2% a second through two more loads
+	 ("she still just infinitely heals", nothing planted in either session). A Morala of this build starts with none, so the
+	 removal costs her nothing; the quarters rule plants afresh.}
+	Int i = 0
+	While i < NodeCount
+		ObjectReference n = Nodes[i]
+		If n != None
+			Debug.Trace("ZFW: " + GetDisplayName() + " node " + i + ": " + n.GetBaseObject().GetName() + " " + n + " at (" + (n.GetPositionX() as Int) + ", " + (n.GetPositionY() as Int) + ", " + (n.GetPositionZ() as Int) + "), 3D " + n.Is3DLoaded() + ", enabled " + !n.IsDisabled() + ", deleted " + n.IsDeleted() + ", " + (n.GetDistance(Arena.PlayerRef) as Int) + " from the player")
+			If Kind == 2
+				ZFW_LB_NodeScript node = n as ZFW_LB_NodeScript
+				If node != None
+					node.Remove()
+				Else
+					n.Disable()
+					n.Delete()
+				EndIf
+				Nodes[i] = None
+				Debug.Trace("ZFW: Morala's growth " + i + " removed at the audit (an older build's)")
+			EndIf
+		EndIf
+		i += 1
+	EndWhile
+EndFunction
 
 Event OnDeath(Actor akKiller)
 	Finish()
@@ -296,10 +340,11 @@ EndFunction
 
 ; ---- shared
 
-ObjectReference Function Raise(Activator akBase, Float afDistance, Int aiHits, Int aiTag, Float afScale, Float afAngle = -1.0, Light akGlow = None)
-	{A node afDistance from the god on bearing afAngle (random below 0), set down on the ground under it (ZP_Aim.GroundBelow,
-	 as the lantern posts: the god's own height put a growth on a slope in the air or the earth), with akGlow placed 40
-	 above its base when given (2026-11-29: Morala's growths; the node owns the light and takes it away).}
+ObjectReference Function Raise(Activator akBase, Float afDistance, Int aiHits, Int aiTag, Float afScale, Float afAngle = -1.0, Light akGlow = None, ObjectReference akAround = None)
+	{A node afDistance from the god - or from akAround when given (Morala's growths round the player since 2026-11-29 evening) -
+	 on bearing afAngle (random below 0), set down on the ground under it (ZP_Aim.GroundBelow, as the lantern posts: the god's
+	 own height put a growth on a slope in the air or the earth), with akGlow placed 40 above its base when given (the node
+	 owns the light and takes it away).}
 	If NodeCount >= Nodes.Length
 		Return None
 	EndIf
@@ -307,13 +352,17 @@ ObjectReference Function Raise(Activator akBase, Float afDistance, Int aiHits, I
 	If n == None
 		Return None
 	EndIf
+	ObjectReference centre = akAround
+	If centre == None
+		centre = self
+	EndIf
 	Float a = afAngle
 	If a < 0.0
 		a = Utility.RandomFloat(0.0, 360.0)
 	EndIf
-	Float px = GetPositionX() + afDistance * Math.Sin(a)      ; never x / y / z: the compiler reads those as the actor's own (CLAUDE.md)
-	Float py = GetPositionY() + afDistance * Math.Cos(a)
-	Float pz = GetPositionZ()
+	Float px = centre.GetPositionX() + afDistance * Math.Sin(a)      ; never x / y / z: the compiler reads those as the actor's own (CLAUDE.md)
+	Float py = centre.GetPositionY() + afDistance * Math.Cos(a)
+	Float pz = centre.GetPositionZ()
 	n.SetPosition(px, py, pz + 300.0)
 	Float[] ground = ZP_Aim.GroundBelow(n, 50.0, 1200.0)
 	If ground && ground.Length >= 1
@@ -818,9 +867,14 @@ Function MoralaTick(Float afNow, Float afPct)
 		PlantGrowths()
 	EndIf
 	Int n = AliveNodes()
+	Float h = GetActorValue("Health")
+	If LastHealth >= 0.0
+		Debug.Trace("ZFW: Morala Health " + (h as Int) + " (" + ((h - LastHealth) as Int) + " this tick), " + n + " growths standing, planting " + Calls + " of 3, " + ((afPct * 100.0) as Int) + "%")
+	EndIf
 	If n > 0
 		RestoreActorValue("Health", GROWTH_HEAL * n * GetBaseActorValue("Health"))
 	EndIf
+	LastHealth = GetActorValue("Health")
 	If afNow >= NextDrain && Drain != None
 		Drain.Cast(self, Arena.PlayerRef)
 		NextDrain = afNow + 12.0
@@ -828,14 +882,14 @@ Function MoralaTick(Float afNow, Float afPct)
 EndFunction
 
 Function PlantGrowths()
-	{GROWTH_COUNT Spore Growths round her, the first bearing random and the rest a third of a circle on, each with its
-	 glow light; one hit or a touch takes one.}
+	{GROWTH_COUNT Spore Growths round THE PLAYER (so they are in reach and in sight whatever her rushes do), the first
+	 bearing random and the rest a third of a circle on, each with its glow light; one hit or a touch takes one.}
 	Float a = Utility.RandomFloat(0.0, 360.0)
 	Int first = NodeCount
 	Int planted = 0
 	Int i = 0
 	While i < GROWTH_COUNT
-		If Raise(Arena.GrowthBase, Utility.RandomFloat(GROWTH_FROM, GROWTH_TO), 1, 0, 1.0, a + i * (360.0 / GROWTH_COUNT), Arena.GrowthLight) != None
+		If Raise(Arena.GrowthBase, Utility.RandomFloat(GROWTH_FROM, GROWTH_TO), 1, 0, 1.0, a + i * (360.0 / GROWTH_COUNT), Arena.GrowthLight, Arena.PlayerRef) != None
 			planted += 1
 		EndIf
 		i += 1
