@@ -1,0 +1,19 @@
+FormKey: 0009E5:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_DustPitBrawler_MarkerII
+Name:
+  TargetLanguage: English
+  Value: 'Dust Pit Brawler: Set Bonus (II)'
+Flags:
+- Recover
+- NoDuration
+- NoMagnitude
+- NoArea
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+DualCastScale: 1
+CastingSoundLevel: Normal
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: 'Iron Fist adds 15% of your Stamina instead of 10%, and Invoker strikes every 5th unarmed hit instead of every 7th.'

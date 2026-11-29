@@ -1,0 +1,54 @@
+FormKey: 000B34:Zenderal - Pathless Hand.esp
+EditorID: PH3KillDoneI1
+VirtualMachineAdapter:
+  Scripts:
+  - Name: PH_TIF_Jobs
+    Properties:
+    - MutagenObjectType: ScriptIntProperty
+      Name: Step
+      Data: 33
+  ScriptFragments:
+    MutagenObjectType: ScriptFragments
+    FileName: PH_TIF_Jobs
+    OnEnd:
+      ExtraBindDataVersion: 1
+      ScriptName: PH_TIF_Jobs
+      FragmentName: Fragment_0
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Quiet as a prayer. That''s how I like it. Here''s your cut.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 0008A0:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetInFactionConditionData
+    RunOnType: Reference
+    Reference: 000014:Skyrim.esm
+    Faction: 000800:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 0008D2:Zenderal - Pathless Hand.esp
+  ComparisonValue: 2
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 0008D7:Zenderal - Pathless Hand.esp
+  ComparisonValue: 0

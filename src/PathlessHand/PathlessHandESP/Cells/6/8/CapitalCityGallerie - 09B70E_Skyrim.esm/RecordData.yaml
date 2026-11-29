@@ -1,0 +1,51 @@
+FormKey: 09B70E:Skyrim.esm
+EditorID: CapitalCityGallerie
+Version2: 12
+Name:
+  TargetLanguage: English
+  Value: Ark, Lateral View
+Flags:
+- IsInteriorCell
+- PublicArea
+Lighting:
+  AmbientColor: '#001A170F'
+  DirectionalColor: '#00131311'
+  FogNearColor: '#00000000'
+  FogFar: 4500
+  FogClipDistance: 4500
+  FogPower: 0.7
+  AmbientColors:
+    DirectionalXPlus: '#001C170F'
+    DirectionalXMinus: '#0017170E'
+    DirectionalYPlus: '#001A180F'
+    DirectionalYMinus: '#001A150F'
+    DirectionalZPlus: '#000C0A06'
+    DirectionalZMinus: '#00272317'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#00000000'
+  FogMax: 1
+  Inherits:
+  - FogColor
+LightingTemplate: 0B2157:Skyrim.esm
+WaterHeight: 0
+Location: 0BEDC5:Skyrim.esm
+Owner: 0BEDC4:Skyrim.esm
+LockList: 0BEDB4:Skyrim.esm
+Music: 0B3671:Skyrim.esm
+ImageSpace: 0A2687:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 09CBA1:Skyrim.esm
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 0892C9:Skyrim.esm
+  Scale: 1.09
+  Lock:
+    Level: Expert
+    Unused: 0x000000
+    Unused2: 0x0000000000000000000000
+  Placement:
+    Position: -399.1271, -1445.8008, 155.21178
+    Rotation: 0, -0, 6.023187

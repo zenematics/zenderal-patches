@@ -1,0 +1,46 @@
+FormKey: 0E495B:Skyrim.esm
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
+EditorID: UndercityBarracks4OldWaterwork
+SkyrimMajorRecordFlags:
+- Compressed
+Name:
+  TargetLanguage: English
+  Value: Undercity, Old Waterworks
+Flags:
+- IsInteriorCell
+- HasWater
+Lighting:
+  AmbientColor: '#0016171D'
+  DirectionalColor: '#00161616'
+  FogNearColor: '#00111213'
+  FogFar: 4000
+  FogClipDistance: 4100
+  FogPower: 2
+  AmbientColors:
+    DirectionalXPlus: '#0018171E'
+    DirectionalXMinus: '#0013171B'
+    DirectionalYPlus: '#0016181D'
+    DirectionalYMinus: '#0016151D'
+    DirectionalZPlus: '#000A0A0D'
+    DirectionalZMinus: '#0021232C'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#000D0C0E'
+  FogMax: 1
+WaterHeight: 0
+AcousticSpace: 00081A:Reverb and Ambiance Overhaul - Enderal.esp
+Music: 074A75:Skyrim.esm
+ImageSpace: 0DEC0D:Skyrim.esm
+MajorFlags:
+- 0x40000
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 0009D1:Zenderal - Pathless Hand.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: -1099.0, -1272.0, 78.0
+    Rotation: 0, 0, 0.000000

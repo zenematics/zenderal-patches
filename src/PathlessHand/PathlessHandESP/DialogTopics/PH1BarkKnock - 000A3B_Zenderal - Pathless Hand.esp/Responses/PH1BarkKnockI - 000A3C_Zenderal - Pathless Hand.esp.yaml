@@ -1,0 +1,23 @@
+FormKey: 000A3C:Zenderal - Pathless Hand.esp
+EditorID: PH1BarkKnockI
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Here we are. Knock twice. No, three times. Oh, let me.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 000998:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1

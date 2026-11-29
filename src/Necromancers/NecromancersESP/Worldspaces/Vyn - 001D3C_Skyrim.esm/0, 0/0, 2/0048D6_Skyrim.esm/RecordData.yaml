@@ -1,0 +1,215 @@
+FormKey: 0048D6:Skyrim.esm
+Version2: 14
+Flags:
+- HasWater
+Grid:
+  Point: 0, 16
+  Flags: -2065301248
+OcclusionData: 0x07000000000000000000000000000000000000000000000000000000000000000C0A0041AF7FEAA0FEFFFF0000000000000000000020000000000000002000A0FFC1FF41EAFFFFFFFFFFFF41CC7FFFFFFFFFFFFFFF1F0000000000000000000004000063FD1F0000000000000000000000000000000000000000000000000000FEFF19FF07FF0100000080FFFFFFFFFF2F1780FF83030000000000000000000000000000000000000000C0030062003218FFFFFFFE3F00000000000118000000FCFFFFFFFFFFFFFFFFFFFF17D8000000FCE003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000FEFFFFFFFFFFFFF7FFFFFF3FF8000000FCE00300003028003C1F0000000000005E0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+MaxHeightData:
+  HeightMap:
+  - [0, 0, 0, 1, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+  - [0, 0, 1, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+  - [0, 0, 1, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5]
+  - [0, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5]
+  - [0, 1, 1, 1, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5]
+  - [1, 1, 1, 2, 3, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+  - [1, 1, 1, 2, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6]
+  - [1, 1, 1, 2, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6]
+  - [1, 1, 1, 2, 5, 5, 5, 5, 5, 4, 5, 5, 6, 6, 6, 6, 6, 5, 4, 4, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6]
+  - [1, 1, 1, 2, 5, 5, 5, 5, 6, 7, 7, 7, 6, 6, 6, 6, 6, 6, 4, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 7]
+  - [1, 1, 2, 2, 3, 5, 5, 5, 6, 7, 7, 7, 6, 6, 6, 6, 6, 6, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 7, 7]
+  - [1, 1, 2, 2, 2, 4, 4, 6, 6, 7, 7, 7, 6, 6, 6, 6, 6, 6, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7]
+  - [1, 1, 2, 2, 2, 2, 3, 6, 7, 8, 8, 8, 7, 6, 6, 6, 6, 6, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7]
+  - [1, 1, 2, 2, 2, 2, 3, 6, 7, 8, 8, 8, 8, 7, 6, 6, 6, 5, 5, 5, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7]
+  - [1, 1, 2, 2, 2, 3, 3, 6, 7, 8, 8, 8, 7, 7, 6, 6, 5, 5, 5, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+  - [1, 1, 2, 2, 2, 3, 4, 5, 7, 8, 8, 7, 7, 7, 6, 5, 5, 5, 5, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7]
+  - [1, 1, 2, 2, 2, 3, 5, 5, 5, 7, 7, 7, 7, 6, 5, 5, 5, 5, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7]
+  - [1, 1, 2, 2, 2, 3, 5, 5, 5, 6, 7, 7, 6, 5, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7]
+  - [1, 1, 2, 2, 2, 3, 5, 5, 5, 5, 6, 6, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8]
+  - [1, 2, 2, 2, 2, 3, 3, 5, 5, 5, 4, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8]
+  - [1, 2, 2, 2, 2, 3, 3, 4, 5, 4, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8]
+  - [1, 2, 2, 2, 4, 4, 4, 4, 4, 4, 5, 5, 5, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8]
+  - [2, 2, 3, 3, 4, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8]
+  - [2, 2, 3, 3, 4, 5, 5, 5, 5, 5, 5, 6, 6, 6, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]
+  - [2, 3, 3, 4, 5, 5, 5, 5, 5, 5, 5, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]
+  - [2, 3, 3, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8, 8, 8, 9, 9, 9, 8, 8, 8, 8, 8, 8, 8, 8]
+  - [2, 3, 3, 5, 5, 5, 5, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 8, 8, 8, 8, 8, 8, 8]
+  - [2, 2, 3, 5, 5, 5, 5, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 8, 8, 8, 9, 9, 9, 9]
+  - [2, 2, 3, 5, 5, 4, 5, 5, 5, 6, 6, 7, 7, 7, 8, 8, 8, 8, 8, 8, 9, 9, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9]
+  - [3, 3, 3, 5, 4, 4, 5, 5, 5, 6, 6, 7, 7, 7, 8, 9, 9, 9, 8, 9, 9, 9, 8, 8, 9, 9, 9, 9, 9, 9, 9, 8]
+  - [3, 3, 3, 4, 4, 4, 5, 5, 6, 6, 6, 7, 7, 7, 8, 9, 9, 9, 9, 9, 9, 9, 8, 8, 9, 9, 9, 9, 9, 9, 8, 8]
+  - [3, 3, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 7, 8, 8, 9, 9, 9, 9, 9, 9, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]
+WaterHeight: 3.4028235E+38
+Regions:
+- 035CCA:Skyrim.esm
+Temporary:
+- MutagenObjectType: PlacedNpc
+  FormKey: 000C6A:Zenderal - Necromancers.esp
+  Base: 000908:Zenderal - Necromancers.esp
+  Placement:
+    Position: 586.7, 67935.7, 500.1
+    Rotation: 0, 0, 4.4701
+- MutagenObjectType: PlacedNpc
+  FormKey: 000C6B:Zenderal - Necromancers.esp
+  Base: 000906:Zenderal - Necromancers.esp
+  Placement:
+    Position: 417.7, 68129.3, 493.9
+    Rotation: 0, 0, 3.5777
+- MutagenObjectType: PlacedNpc
+  FormKey: 000C6C:Zenderal - Necromancers.esp
+  Base: 000920:Zenderal - Necromancers.esp
+  Placement:
+    Position: 78.8, 68052.7, 496.9
+    Rotation: 0, 0, 2.293
+- MutagenObjectType: PlacedNpc
+  FormKey: 000C6D:Zenderal - Necromancers.esp
+  Base: 000921:Zenderal - Necromancers.esp
+  Placement:
+    Position: 2.6, 67870.3, 500.1
+    Rotation: 0, 0, 1.5948
+- MutagenObjectType: PlacedNpc
+  FormKey: 000C6E:Zenderal - Necromancers.esp
+  Base: 0C6760:Skyrim.esm
+  Placement:
+    Position: 204.3, 67644.0, 494.3
+    Rotation: 0, 0, 0.3875
+- MutagenObjectType: PlacedNpc
+  FormKey: 000C6F:Zenderal - Necromancers.esp
+  Base: 09286C:Skyrim.esm
+  Placement:
+    Position: 425.2, 67716.6, 486.4
+    Rotation: 0, 0, 5.5527
+- MutagenObjectType: PlacedObject
+  FormKey: 000C70:Zenderal - Necromancers.esp
+  Base: 14F4AE:Skyrim.esm
+  Placement:
+    Position: 293.8, 67863.3, 483.4
+    Rotation: 0.0256, 0.0372, 2.9381
+- MutagenObjectType: PlacedObject
+  FormKey: 000C71:Zenderal - Necromancers.esp
+  Base: 0EB094:Skyrim.esm
+  Placement:
+    Position: 293.8, 67863.3, 486.4
+    Rotation: 0.0372, -0.0256, 1.3682
+- MutagenObjectType: PlacedObject
+  FormKey: 000C72:Zenderal - Necromancers.esp
+  Base: 088238:Skyrim.esm
+  Placement:
+    Position: 293.8, 67863.3, 546.4
+    Rotation: 0.0, 0.0, 2.9385
+- MutagenObjectType: PlacedObject
+  FormKey: 000C73:Zenderal - Necromancers.esp
+  Base: 0368B8:Skyrim.esm
+  Placement:
+    Position: 327.1, 67701.7, 482.2
+    Rotation: 0.0, 0.0, 2.9385
+- MutagenObjectType: PlacedObject
+  FormKey: 000C74:Zenderal - Necromancers.esp
+  Base: 0368B8:Skyrim.esm
+  Placement:
+    Position: 450.6, 67810.9, 481.1
+    Rotation: 0.0, 0.0, 2.9385
+- MutagenObjectType: PlacedObject
+  FormKey: 000C75:Zenderal - Necromancers.esp
+  Base: 0368B8:Skyrim.esm
+  Placement:
+    Position: 417.3, 67972.5, 483.2
+    Rotation: 0.0, 0.0, 2.9385
+- MutagenObjectType: PlacedObject
+  FormKey: 000C76:Zenderal - Necromancers.esp
+  Base: 0368B8:Skyrim.esm
+  Placement:
+    Position: 260.5, 68024.9, 490.7
+    Rotation: 0.0, 0.0, 2.9385
+- MutagenObjectType: PlacedObject
+  FormKey: 000C77:Zenderal - Necromancers.esp
+  Base: 0368B8:Skyrim.esm
+  Placement:
+    Position: 137.0, 67915.8, 493.4
+    Rotation: 0.0, 0.0, 2.9385
+- MutagenObjectType: PlacedObject
+  FormKey: 000C78:Zenderal - Necromancers.esp
+  Base: 0368B8:Skyrim.esm
+  Placement:
+    Position: 170.5, 67753.2, 489.6
+    Rotation: 0.0, 0.0, 2.9385
+- MutagenObjectType: PlacedObject
+  FormKey: 000C79:Zenderal - Necromancers.esp
+  Base: 0C49EF:Skyrim.esm
+  Placement:
+    Position: 357.0, 67779.4, 482.3
+    Rotation: -0.0368, -0.0262, 5.7306
+- MutagenObjectType: PlacedObject
+  FormKey: 000C7A:Zenderal - Necromancers.esp
+  Base: 0C49EF:Skyrim.esm
+  Placement:
+    Position: 226.7, 67941.4, 490.6
+    Rotation: 0.0407, 0.0194, 2.4145
+- MutagenObjectType: PlacedObject
+  FormKey: 000C7B:Zenderal - Necromancers.esp
+  Base: 0C49ED:Skyrim.esm
+  Placement:
+    Position: 341.2, 67980.3, 486.5
+    Rotation: 0.0194, -0.0407, 0.8445
+- MutagenObjectType: PlacedObject
+  FormKey: 000C7C:Zenderal - Necromancers.esp
+  Base: 14DA95:Skyrim.esm
+  Placement:
+    Position: 237.3, 68137.6, 481.8
+    Rotation: 0.0, 0.0, 2.9385
+- MutagenObjectType: PlacedObject
+  FormKey: 000C7D:Zenderal - Necromancers.esp
+  Base: 035F47:Skyrim.esm
+  Scale: 0.78
+  Placement:
+    Position: 366.4, 67510.7, 462.9
+    Rotation: 0.0, 0.0, 2.9385
+- MutagenObjectType: PlacedObject
+  FormKey: 000C7E:Zenderal - Necromancers.esp
+  Base: 0AF8BA:Skyrim.esm
+  Placement:
+    Position: 357.0, 67506.7, 590.5
+    Rotation: 0.0, 0.0, 2.9385
+- MutagenObjectType: PlacedObject
+  FormKey: 000C7F:Zenderal - Necromancers.esp
+  Base: 0C4EFD:Skyrim.esm
+  Placement:
+    Position: 503.5, 67539.0, 479.7
+    Rotation: 0.0, 0.0, 4.5093
+- MutagenObjectType: PlacedObject
+  FormKey: 000C80:Zenderal - Necromancers.esp
+  Base: 0C4EFD:Skyrim.esm
+  Placement:
+    Position: 229.3, 67482.5, 473.0
+    Rotation: 0.0, 0.0, 1.3677
+- MutagenObjectType: PlacedObject
+  FormKey: 000C81:Zenderal - Necromancers.esp
+  Base: 0B8371:Skyrim.esm
+  Placement:
+    Position: 541.8, 67352.9, 459.5
+    Rotation: -0.0711, 0.0519, 5.4469
+- MutagenObjectType: PlacedObject
+  FormKey: 000C82:Zenderal - Necromancers.esp
+  Base: 0B8371:Skyrim.esm
+  Placement:
+    Position: 383.4, 67279.4, 453.5
+    Rotation: -0.0754, 0.0524, 6.2118
+- MutagenObjectType: PlacedObject
+  FormKey: 000C83:Zenderal - Necromancers.esp
+  Base: 0B8371:Skyrim.esm
+  Placement:
+    Position: 212.6, 67315.7, 447.2
+    Rotation: -0.1168, -0.0912, 0.6625
+- MutagenObjectType: PlacedObject
+  FormKey: 000C84:Zenderal - Necromancers.esp
+  Base: 0185B6:Skyrim.esm
+  Placement:
+    Position: 570.6, 67460.9, 468.3
+    Rotation: 0.0443, -0.076, 1.893
+- MutagenObjectType: PlacedObject
+  FormKey: 000C85:Zenderal - Necromancers.esp
+  Base: 005214:Skyrim.esm
+  Placement:
+    Position: 118.9, 67572.1, 482.9
+    Rotation: 0.0279, -0.083, 1.815

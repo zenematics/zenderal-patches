@@ -16,13 +16,22 @@ conditions are evaluated when the player picks the topic, after the menu has ope
 Sound\Voice\<plugin file name>\<voice type EditorID>\<quest>_<topic>_<FormID>_<n>.fuz
 ```
 
-- `<quest>` = the INFO's quest EditorID cut to **10** characters.
-- `<topic>` = the topic EditorID cut so that quest + topic make **25** characters (`topic[:25 - len(quest[:10])]`).
-  Measured on 219 of Enderal's own files in `L - Voices.bsa`: `BanditDialogue` -> `banditdial_` + 15 topic characters,
-  `FS_NQ01` (7) -> 18, `MQ05` (4) -> 21. Not a flat 15.
+- `<quest>_<topic>` = the INFO's quest EditorID and its topic's EditorID, **cut only when together they pass 25
+  characters**: then the quest to **10** and the topic to fill 25 (`topic[:25 - len(quest[:10])]`). Uncut otherwise,
+  even when the quest is longer than 10.
+  Measured 2026-11-21 on all 8,046 voiced lines in `L - Voices.bsa` (the 27 misses are topics renamed after
+  recording): `BanditDialogue` + `TargetLost` (24) -> `banditdialogue_targetlost_`, but `BanditDialogue` + a long topic
+  -> `banditdial_` + 15 topic characters; `FS_NQ01` (7) -> 18, `MQ05` (4) -> 21.
+  **The first rule here always cut the quest to 10** (219 files measured, none with a long quest and a short topic).
+  It wrote every line of the Pathless Hand's `PH00_Hideout` (12) as `ph00_hideo_...`: 82 files the game never read, so
+  Tilda, Odo and Benno, and the hideout lines of Halfcrown and the twins, flashed by silent through three tests.
+  `voice_name` in `src/FogWood/tools/03-install-rogue-voice.py` is the one implementation; both install tools use it.
 - `<FormID>` = the INFO's FormID, 8 hex digits, **plugin index as 00** (an ESL's local ID padded likewise).
 - `<n>` = the response number inside the INFO (1-based). Case does not matter.
 - Keep quest and topic EditorIDs short enough that nothing is cut, or compute the cut exactly as above.
+- **A missing voice file does not stop a line**: its subtitle flashes by and the dialogue goes on, so a misnamed file
+  reads in game as "this NPC has no dialogue". Check the deployed names against the plugin
+  (`03-install-voice.py --rename-old` asserts none is left under the old rule).
 
 ## Recipe (what `src/FogWood/tools/03-install-rogue-voice.py` does)
 

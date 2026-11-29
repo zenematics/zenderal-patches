@@ -1,0 +1,82 @@
+{
+ "Tunic": {
+  "diffuse": "Zenderal\\Necromancers\\BeltTunic_d.dds",
+  "normal": "Zenderal\\Necromancers\\BeltTunic_n.dds",
+  "envmask": "Zenderal\\Necromancers\\BeltTunic_m.dds",
+  "env": "cubemaps\\ShinyContrast_e.dds",
+  "models": {
+   "leiteuhtdkmeshes\\m\\darkknighttunicm_0.nif": {
+    "name": "belt",
+    "index": 1
+   },
+   "leiteuhtdkmeshes\\f\\darkknighttunicf_0.nif": {
+    "name": "REFbelt",
+    "index": 3
+   },
+   "leiteuhtdkmeshes\\go\\tunicgo.nif": {
+    "name": "belt",
+    "index": 1
+   }
+  }
+ },
+ "Mail": {
+  "diffuse": "Zenderal\\Necromancers\\BeltMail_d.dds",
+  "normal": "Zenderal\\Necromancers\\BeltMail_n.dds",
+  "envmask": "Zenderal\\Necromancers\\BeltMail_m.dds",
+  "env": "cubemaps\\ShinyContrast_e.dds",
+  "models": {
+   "leiteuhtdkmeshes\\m\\darkknighmailm_0.nif": {
+    "name": "belt",
+    "index": 3
+   },
+   "leiteuhtdkmeshes\\f\\darkknighmailf_0.nif": {
+    "name": "belt_2",
+    "index": 4
+   },
+   "leiteuhtdkmeshes\\go\\mail_go.nif": {
+    "name": "belt",
+    "index": 1
+   }
+  }
+ },
+ "HalfPlate": {
+  "diffuse": "Zenderal\\Necromancers\\BeltHalfPlate_d.dds",
+  "normal": "Zenderal\\Necromancers\\BeltHalfPlate_n.dds",
+  "envmask": "Zenderal\\Necromancers\\BeltHalfPlate_m.dds",
+  "env": "cubemaps\\ShinyContrast_e.dds",
+  "models": {
+   "leiteuhtdkmeshes\\m\\darkknighplatem_0.nif": {
+    "name": "belt",
+    "index": 2
+   },
+   "leiteuhtdkmeshes\\f\\darkknighplatef_0.nif": {
+    "name": "belt",
+    "index": 5
+   },
+   "leiteuhtdkmeshes\\go\\plate_go.nif": {
+    "name": "belt",
+    "index": 0
+   }
+  }
+ },
+ "Plate": {
+  "diffuse": "Zenderal\\Necromancers\\BeltPlate_d.dds",
+  "normal": "Zenderal\\Necromancers\\BeltPlate_n.dds",
+  "envmask": "Zenderal\\Necromancers\\BeltPlate_m.dds",
+  "env": "cubemaps\\ShinyContrast_e.dds",
+  "models": {
+   "leiteuhtdkmeshes\\m\\darklordarmorm_0.nif": {
+    "name": "belt",
+    "index": 4
+   },
+   "leiteuhtdkmeshes\\f\\darklordarmorf_0.nif": {
+    "name": "belt",
+    "index": 4
+   },
+   "leiteuhtdkmeshes\\go\\lord_go.nif": {
+    "name": "belt",
+    "index": 1
+   }
+  }
+ }
+}

@@ -1,0 +1,7 @@
+FormKey: 000AD4:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_StarlingTinker_TexSteamCenturion
+Diffuse: Zenderal\ProphecySets\StarlingTinker\SteamCenturion_d.dds
+NormalOrGloss: Zenderal\ProphecySets\StarlingTinker\SteamCenturion_n.dds
+EnvironmentMaskOrSubsurfaceTint: Zenderal\ProphecySets\StarlingTinker\SteamCenturion_m.dds
+Environment: Zenderal\StingAndRise\RiseGold_e.dds
+Flags: []

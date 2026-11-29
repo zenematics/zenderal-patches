@@ -1,0 +1,19 @@
+FormKey: 000A66:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_StarlingTinker_MarkerIII
+Name:
+  TargetLanguage: English
+  Value: 'Starling Tinker: Set Bonus (III)'
+Flags:
+- Recover
+- NoDuration
+- NoMagnitude
+- NoArea
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+DualCastScale: 1
+CastingSoundLevel: Normal
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: 'The Utility Droid heals twice as much, and Clockwork Turrets fire 25% faster.'

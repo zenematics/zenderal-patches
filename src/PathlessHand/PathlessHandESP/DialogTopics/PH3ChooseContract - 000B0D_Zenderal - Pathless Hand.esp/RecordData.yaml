@@ -1,0 +1,8 @@
+FormKey: 000B0D:Zenderal - Pathless Hand.esp
+EditorID: PH3ChooseContract
+Name:
+  TargetLanguage: English
+  Value: 'Someone who needs to disappear.'
+Branch: 000B0C:Zenderal - Pathless Hand.esp
+Quest: 0009A0:Zenderal - Pathless Hand.esp
+SubtypeName: CUST

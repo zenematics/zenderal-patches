@@ -1,0 +1,12 @@
+FormKey: 03F204:Skyrim.esm
+EditorID: FXFireCampfireLPSD
+Type: Standard
+Category: 09F254:Skyrim.esm
+SoundFiles:
+- fx\fx\fire\fx_fire_campfire_lp.wav
+OutputModel: 07E5DC:Skyrim.esm
+LoopAndRumble:
+  Unknown: 1
+  Loop: Loop
+Priority: 128
+StaticAttenuation: 17

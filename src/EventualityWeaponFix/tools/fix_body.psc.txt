@@ -1,0 +1,103 @@
+
+;=====================================================================================
+;        ZP (Zenderal - Eventuality Weapon Fix): the dead player copy's dropped weapons
+;=====================================================================================
+; StartSC04 gives the player copy a copy of both equipped weapons; a dying actor drops the weapons in its
+; hands as new references, and StopSC04 deleted only the copy, so the player could pick up a duplicate
+; (reports 2026-11-28). Dropped references of the copy's weapons/shield near it are blocked from activation
+; after the kill and deleted with the copy. Only created (FF) references are touched. No property added.
+
+Form zpGivenLeft
+Form zpGivenRight
+Form zpGivenShield
+ObjectReference[] zpDropped
+int iZPDropped
+
+Function ZP_Remember(Form akLeft, Form akRight, Form akShield)
+
+	zpGivenLeft = akLeft
+	zpGivenRight = akRight
+	zpGivenShield = akShield
+	zpDropped = new ObjectReference[16]
+	iZPDropped = 0
+	Debug.Trace("[ZP Eventuality weapons] copy gets L=" + akLeft + " R=" + akRight + " shield=" + akShield)
+
+EndFunction
+
+bool Function ZP_IsGiven(Form akBase)
+
+	Return akBase && (akBase == zpGivenLeft || akBase == zpGivenRight || akBase == zpGivenShield)
+
+EndFunction
+
+Function ZP_Collect(ObjectReference akCenter, int aiType)
+
+	ObjectReference[] akFound = PO3_SKSEFunctions.FindAllReferencesOfFormType(akCenter, aiType, 600.0)
+	int i = 0
+	While i < akFound.Length
+		ObjectReference akRef = akFound[i]
+		If akRef && Math.LogicalAnd(akRef.GetFormID(), 0xFF000000) == 0xFF000000 && ZP_IsGiven(akRef.GetBaseObject()) && zpDropped.Find(akRef) < 0
+			akRef.BlockActivation(True)
+			If iZPDropped < zpDropped.Length
+				zpDropped[iZPDropped] = akRef
+				iZPDropped += 1
+				Debug.Trace("[ZP Eventuality weapons] dropped " + akRef + " (" + akRef.GetBaseObject() + "): activation blocked")
+			EndIf
+		EndIf
+		i += 1
+	EndWhile
+
+EndFunction
+
+Function ZP_Scan()
+
+	If !zpDropped
+		zpDropped = new ObjectReference[16]
+		iZPDropped = 0
+	EndIf
+	ObjectReference akCenter = SC04_PlayerCopy
+	If !akCenter
+		akCenter = FS_NQ01_SC04_PlayerCopySpawnMarkerREF
+	EndIf
+	If !zpGivenLeft && !zpGivenRight && !zpGivenShield
+		; a save made before this fork: the copy got what the player has equipped now
+		zpGivenLeft = PlayerREF.GetEquippedWeapon(true)
+		zpGivenRight = PlayerREF.GetEquippedWeapon(false)
+		zpGivenShield = PlayerREF.GetEquippedShield()
+	EndIf
+	If akCenter
+		ZP_Collect(akCenter, 41) ; WEAP
+		ZP_Collect(akCenter, 26) ; ARMO (shield)
+	EndIf
+
+EndFunction
+
+Function ZP_LockDropped()
+
+	; the drop follows the death within a frame or two; watch 3 s for anything thrown out late
+	int i = 0
+	While i < 15
+		ZP_Scan()
+		Utility.Wait(0.2)
+		i += 1
+	EndWhile
+	Debug.Trace("[ZP Eventuality weapons] after the kill: " + iZPDropped + " dropped reference(s) locked")
+
+EndFunction
+
+Function ZP_DeleteDropped()
+
+	ZP_Scan()
+	int i = 0
+	While i < iZPDropped
+		If zpDropped[i]
+			zpDropped[i].Disable()
+			zpDropped[i].Delete()
+			zpDropped[i] = None
+		EndIf
+		i += 1
+	EndWhile
+	Debug.Trace("[ZP Eventuality weapons] vision over: " + iZPDropped + " dropped reference(s) deleted")
+	iZPDropped = 0
+
+EndFunction

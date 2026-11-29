@@ -1,0 +1,33 @@
+FormKey: 00092F:Zenderal - Pathless Hand.esp
+EditorID: PHTil01I1
+VirtualMachineAdapter:
+  Scripts:
+  - Name: PH_TIF_Barter
+  ScriptFragments:
+    MutagenObjectType: ScriptFragments
+    FileName: PH_TIF_Barter
+    OnEnd:
+      ExtraBindDataVersion: 1
+      ScriptName: PH_TIF_Barter
+      FragmentName: Fragment_0
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Food, drink, and nothing that came out of the river. Mostly.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 0008A5:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1

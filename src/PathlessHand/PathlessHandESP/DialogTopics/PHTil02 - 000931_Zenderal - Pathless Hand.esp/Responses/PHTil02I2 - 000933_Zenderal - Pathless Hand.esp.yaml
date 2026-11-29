@@ -1,0 +1,23 @@
+FormKey: 000933:Zenderal - Pathless Hand.esp
+EditorID: PHTil02I2
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'A guard walks into the Penny. That''s it. That''s the joke. Brakk walks him back out.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 0008A5:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1

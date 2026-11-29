@@ -1,0 +1,10 @@
+FormKey: 000856:Zenderal - Necromancers.esp
+EditorID: ZNC_DKClaymore1P
+FormVersion: 39
+Model:
+  File: LeiteUHTDKmeshes\weapons\claymore.nif
+  Data: '[]'
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

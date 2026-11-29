@@ -1,0 +1,57 @@
+FormKey: 069D39:Skyrim.esm
+EditorID: _00E_Class_Infiltrator_P08_A_Pickpocket
+Name:
+  TargetLanguage: English
+  Value: 'Infiltrator: Taschendieb'
+Description:
+  TargetLanguage: English
+  Value: 'Taschendiebstahl fällt Euch um 20 Prozent leichter. '
+NumRanks: 1
+Playable: True
+Effects:
+- MutagenObjectType: PerkEntryPointModifyValue
+  Conditions:
+  - Conditions:
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: WornHasKeywordConditionData
+        Keyword: 06727B:Skyrim.esm
+      ComparisonValue: 1
+  EntryPoint: ModDetectionSneakSkill
+  PerkConditionTabCount: 2
+  Modification: Add
+  Value: 12
+- MutagenObjectType: PerkEntryPointModifyValue
+  Conditions:
+  - RunOnTabIndex: 1
+    Conditions:
+    - MutagenObjectType: ConditionFloat
+      CompareOperator: LessThan
+      Data:
+        MutagenObjectType: GetDistanceConditionData
+        Target: 000014:Skyrim.esm
+      ComparisonValue: 320
+  EntryPoint: ModDetectionSneakSkill
+  PerkConditionTabCount: 2
+  Modification: Add
+  Value: 30
+- MutagenObjectType: PerkEntryPointModifyValue
+  Conditions:
+  - RunOnTabIndex: 1
+    Conditions:
+    - MutagenObjectType: ConditionFloat
+      CompareOperator: GreaterThanOrEqualTo
+      Data:
+        MutagenObjectType: GetDistanceConditionData
+        Target: 000014:Skyrim.esm
+      ComparisonValue: 320
+    - MutagenObjectType: ConditionFloat
+      CompareOperator: LessThan
+      Data:
+        MutagenObjectType: GetDistanceConditionData
+        Target: 000014:Skyrim.esm
+      ComparisonValue: 640
+  EntryPoint: ModDetectionSneakSkill
+  PerkConditionTabCount: 2
+  Modification: Add
+  Value: 15

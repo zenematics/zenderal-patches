@@ -1,0 +1,21 @@
+FormKey: 0009E2:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_DustPitBrawler_BonusI
+Name:
+  TargetLanguage: English
+  Value: 'Dust Pit Brawler: Set Bonus (I)'
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'Unarmed attacks do 8 more damage, and Stamina regenerates 25% faster.'
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Ability
+CastType: ConstantEffect
+Effects:
+- BaseEffect: 0424E2:Skyrim.esm
+  Data:
+    Magnitude: 8
+- BaseEffect: 07A105:Skyrim.esm
+  Data:
+    Magnitude: 25

@@ -1,0 +1,42 @@
+FormKey: 000A52:Zenderal - Pathless Hand.esp
+EditorID: PH2Ost01I1
+VirtualMachineAdapter:
+  Scripts:
+  - Name: PH_TIF_Trial
+    Properties:
+    - MutagenObjectType: ScriptIntProperty
+      Name: Step
+      Data: 2
+  ScriptFragments:
+    MutagenObjectType: ScriptFragments
+    FileName: PH_TIF_Trial
+    OnEnd:
+      ExtraBindDataVersion: 1
+      ScriptName: PH_TIF_Trial
+      FragmentName: Fragment_0
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Of course you didn''t. Of course.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 000998:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetStageConditionData
+    Quest: 000988:Zenderal - Pathless Hand.esp
+  ComparisonValue: 35

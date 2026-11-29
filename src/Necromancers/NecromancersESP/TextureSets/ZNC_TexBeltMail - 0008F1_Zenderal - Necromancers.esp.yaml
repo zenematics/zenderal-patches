@@ -1,0 +1,7 @@
+FormKey: 0008F1:Zenderal - Necromancers.esp
+EditorID: ZNC_TexBeltMail
+Diffuse: Zenderal\Necromancers\BeltMail_d.dds
+NormalOrGloss: Zenderal\Necromancers\BeltMail_n.dds
+EnvironmentMaskOrSubsurfaceTint: Zenderal\Necromancers\BeltMail_m.dds
+Environment: cubemaps\ShinyContrast_e.dds
+Flags: []

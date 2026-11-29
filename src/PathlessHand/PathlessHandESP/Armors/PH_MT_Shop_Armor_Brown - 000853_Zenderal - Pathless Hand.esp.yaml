@@ -1,0 +1,81 @@
+FormKey: 000853:Zenderal - Pathless Hand.esp
+EditorID: PH_MT_Shop_Armor_Brown
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _00E_ArmorSetScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: __Config_SetBonusesList
+      Object: 0008E4:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: __Config_SetGlobal
+      Object: 0008E5:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: __Config_SetList
+      Object: 0008E3:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ArmorSetListener
+      Object: 0493BF:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerRef
+      Object: 000014:Skyrim.esm
+Name:
+  TargetLanguage: English
+  Value: '(Set of the Pathless Hand) Pathless Hand Armor'
+ObjectEffect: 0008DA:Zenderal - Pathless Hand.esp
+WorldModel:
+  Male:
+    Model:
+      File: Fafny stash\Master Thief\GO_Armor.nif
+      Data: 0x020000000000000000000000
+      AlternateTextures:
+      - Name: Jacket1
+        NewTexture: 000832:Zenderal - Pathless Hand.esp
+        Index: 5
+      - Name: Hoods
+        NewTexture: 000832:Zenderal - Pathless Hand.esp
+        Index: 4
+      - Name: Corset
+        NewTexture: 000832:Zenderal - Pathless Hand.esp
+        Index: 3
+      - Name: Cloth1
+        NewTexture: 000832:Zenderal - Pathless Hand.esp
+        Index: 2
+      - Name: Belts2
+        NewTexture: 000832:Zenderal - Pathless Hand.esp
+        Index: 1
+  Female:
+    Model:
+      File: Fafny stash\Master Thief\GO_Armor.nif
+      Data: 0x020000000000000000000000
+      AlternateTextures:
+      - Name: Jacket1
+        NewTexture: 000832:Zenderal - Pathless Hand.esp
+        Index: 5
+      - Name: Hoods
+        NewTexture: 000832:Zenderal - Pathless Hand.esp
+        Index: 4
+      - Name: Corset
+        NewTexture: 000832:Zenderal - Pathless Hand.esp
+        Index: 3
+      - Name: Cloth1
+        NewTexture: 000832:Zenderal - Pathless Hand.esp
+        Index: 2
+      - Name: Belts2
+        NewTexture: 000832:Zenderal - Pathless Hand.esp
+        Index: 1
+BodyTemplate:
+  FirstPersonFlags:
+  - Body
+  ActsLike44: True
+Race: 000019:Skyrim.esm
+Keywords:
+- 06BBD3:Skyrim.esm
+- 06C0EC:Skyrim.esm
+- 08F959:Skyrim.esm
+- 06BBDB:Skyrim.esm
+Armature:
+- 000831:Zenderal - Pathless Hand.esp
+Value: 78
+Weight: 7
+ArmorRating: 23.85

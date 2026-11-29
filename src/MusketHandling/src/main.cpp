@@ -78,6 +78,11 @@ namespace
 	std::uint32_t            g_maxLockMs{ 5000 };  // a stuck attack state never locks the dodge for longer
 	std::vector<std::string> g_blockedEventPrefixes{ "TKDodge" };
 	float                    g_speedMultPenalty{ 35.0f };
+	// 1.6.0 (AmiableGlobe 2026-11-20: Prophecy's Run and Gun says full speed while aiming, and this penalty still
+	// applied): [Aim] NoPenaltyPerk = "<plugin>|<hex id>"; with that perk the player keeps full speed while aiming
+	std::string              g_noPenaltyPerkSpec;
+	RE::BGSPerk*             g_noPenaltyPerk{ nullptr };
+	bool                     g_noPenaltyPerkLooked{ false };
 	std::vector<std::string> g_musketPlugins{ "OrdoLegionisMuskets.esp" };
 	bool                     g_log{ true };
 	bool                     g_onDemand{ true };
@@ -263,7 +268,18 @@ namespace
 		}
 
 		const bool aiming = musket && (attack == RE::ATTACK_STATE_ENUM::kBowDraw || attack == RE::ATTACK_STATE_ENUM::kBowDrawn);
-		SetPenalty(a_player, aiming ? g_speedMultPenalty : 0.0f);
+		if (!g_noPenaltyPerkLooked && !g_noPenaltyPerkSpec.empty()) {
+			g_noPenaltyPerkLooked = true;
+			const auto bar = g_noPenaltyPerkSpec.find('|');
+			if (bar != std::string::npos) {
+				const auto plugin = g_noPenaltyPerkSpec.substr(0, bar);
+				const auto id = std::strtoul(g_noPenaltyPerkSpec.substr(bar + 1).c_str(), nullptr, 16);
+				g_noPenaltyPerk = RE::TESDataHandler::GetSingleton()->LookupForm<RE::BGSPerk>(id, plugin);
+			}
+			SKSE::log::info("NoPenaltyPerk {} -> {}", g_noPenaltyPerkSpec, g_noPenaltyPerk ? "found" : "NOT found");
+		}
+		const bool exempt = g_noPenaltyPerk && a_player->HasPerk(g_noPenaltyPerk);
+		SetPenalty(a_player, (aiming && !exempt) ? g_speedMultPenalty : 0.0f);
 	}
 
 	// Actor::Update (vfunc 0xAD) on the player's vtable: once per frame while the game runs.
@@ -579,6 +595,7 @@ namespace
 		g_maxLockMs = std::max(g_lockAfterShotMs, ReadIniNumber<std::uint32_t>("Dodge"sv, "MaxLockMs"sv, 5000));
 		g_blockedEventPrefixes = ReadIniList("Dodge"sv, "BlockedEvents"sv, { "TKDodge" });
 		g_speedMultPenalty = std::max(0.0f, ReadIniNumber<float>("Aim"sv, "SpeedMultPenalty"sv, 35.0f));
+		g_noPenaltyPerkSpec = ReadIniValue(kIniPath, "Aim"sv, "NoPenaltyPerk"sv).value_or("");
 		g_log = ReadIniNumber<std::uint32_t>("General"sv, "Log"sv, 1) != 0;
 		g_onDemand = ReadIniNumber<std::uint32_t>("Reload"sv, "OnDemand"sv, 1) != 0;
 		g_attackEvents = ReadIniList("Reload"sv, "AttackEvents"sv, { "crossbowAttackStart" });
@@ -598,7 +615,7 @@ namespace
 SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse);
-	SKSE::log::info("ZenMusketHandling 1.5.0 loading, runtime {}", REL::Module::get().version().string());
+	SKSE::log::info("ZenMusketHandling 1.6.0 loading, runtime {}", REL::Module::get().version().string());
 	LoadSettings();
 
 	REL::Relocation<std::uintptr_t> vtbl{ RE::VTABLE_PlayerCharacter[0] };

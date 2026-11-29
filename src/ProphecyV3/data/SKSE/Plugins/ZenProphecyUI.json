@@ -523,7 +523,7 @@
      "index": 14,
      "perk": 2070,
      "name": "Elemental Rounds",
-     "description": "Your musket hits deal 10 extra fire damage.",
+     "description": "Your musket hits deal 10 extra fire damage (your pistol shots too, once you know Hair Trigger).",
      "image": "Data\\Interface\\ProphecyPics\\ZP_Prophecy_ElementalRounds.dds",
      "parents": [
       12
@@ -557,7 +557,7 @@
      "index": 16,
      "perk": 2071,
      "name": "Bleeding Shot",
-     "description": "Your musket hits make living targets bleed for 50 damage over 5 seconds.",
+     "description": "Your musket hits make living targets bleed for 50 damage over 5 seconds (your pistol shots too, once you know Hair Trigger).",
      "image": "Data\\Interface\\ProphecyPics\\ZP_Prophecy_BleedingShot.dds",
      "parents": [
       12
@@ -1828,7 +1828,7 @@
      "index": 69,
      "perk": 2327,
      "name": "Second Wind",
-     "description": "While you are at or below half Health, every hit you take restores 20 Stamina.",
+     "description": "While you are at or below half Health, every hit you take restores 20 Stamina. Poison never drains your Stamina.",
      "image": "Data\\Interface\\ProphecyPics\\ZP_Prophecy_SecondWind.dds",
      "parents": [
       67
@@ -2546,7 +2546,7 @@
      "index": 98,
      "perk": 2695,
      "name": "Bramble Growth",
-     "description": "Grants the \"Bramble Growth\" spell: a bed of brambles that deals 10 bleed and poison damage for 15 seconds. A target that dies on it sprouts a Goodberry.",
+     "description": "Grants the \"Bramble Growth\" spell: aim it at the ground and a bed of brambles grows there, dealing 10 bleed and poison damage for 15 seconds to all who stand in it. A target that dies on it sprouts a Goodberry. Aimed straight at a body it only pricks.",
      "image": "Data\\Interface\\ProphecyPics\\ZP_Prophecy_BrambleGrowth.dds",
      "parents": [
       95
@@ -2563,7 +2563,7 @@
      "index": 99,
      "perk": 2718,
      "name": "Twister",
-     "description": "Grants the \"Twister\" spell (97 Mana): a column of deadly wind that deals 40 damage per second for 10 seconds and staggers those caught in it.",
+     "description": "Grants the \"Twister\" spell (97 Mana): aim it at the ground and a column of deadly wind rises there, dealing 40 damage per second for 10 seconds and staggering those caught in it. Aimed straight at a body it only strikes once.",
      "image": "Data\\Interface\\ProphecyPics\\ZP_Prophecy_Twister.dds",
      "parents": [
       93

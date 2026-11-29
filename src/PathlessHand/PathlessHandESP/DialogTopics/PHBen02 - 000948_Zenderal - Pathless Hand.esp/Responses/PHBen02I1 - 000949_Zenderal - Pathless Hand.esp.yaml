@@ -1,0 +1,28 @@
+FormKey: 000949:Zenderal - Pathless Hand.esp
+EditorID: PHBen02I1
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+LinkTo:
+- 00094B:Zenderal - Pathless Hand.esp
+- 00094E:Zenderal - Pathless Hand.esp
+- 000951:Zenderal - Pathless Hand.esp
+- 000957:Zenderal - Pathless Hand.esp
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Maren Vosk. She pays half of every crown she owes, and somehow they thank her for it. Smartest woman in Ark, and she knows it. That''s the dangerous part.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 0008A2:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1

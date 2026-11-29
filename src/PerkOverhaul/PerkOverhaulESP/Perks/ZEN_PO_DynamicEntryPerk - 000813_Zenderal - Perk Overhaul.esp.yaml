@@ -1,0 +1,16 @@
+FormKey: 000813:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_DynamicEntryPerk
+Name:
+  TargetLanguage: English
+  Value: Dynamic Entry
+Description:
+  TargetLanguage: English
+  Value: ''
+NumRanks: 1
+Playable: True
+Hidden: True
+Effects:
+- MutagenObjectType: PerkEntryPointModifyValue
+  PerkConditionTabCount: 3
+  Modification: Multiply
+  Value: 1.5

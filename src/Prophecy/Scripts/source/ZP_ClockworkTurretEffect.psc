@@ -9,7 +9,9 @@ chest (AimHeight of its height) and fires the shell at it:
 Valid = alive, loaded, hostile to the player and already in combat, so a turret never starts a fight or breaks
 stealth. No target: no shot. It fires wherever the player is (curator 2026-10-23): Ordinator's rule that it fires
 only while the player stands within ORD_RemoteControlDist (12 ft) is gone; the property stays for the record's VMAD.
-Kept from Ordinator: Overclock's second turret (ORD_AngleDelta) and its spin-up, now only on shots.}
+Kept from Ordinator: Overclock's second turret (ORD_AngleDelta) and its spin-up, now only on shots.
+Set of the Starling Tinker (Prophecy Armor Sets, 2026-11-19): with 4 pieces worn (ZP_SetCount_Gadgets, read by
+form ID) the turret fires 25% faster.}
 
 Activator Property FXEmptyActivator Auto
 MiscObject Property ORD_Smh_DwarvenAutocannon_Misc Auto
@@ -46,10 +48,16 @@ Float ShootRate
 Int ShotCount
 Bool SpinUp
 Bool IsRemoteControl
+GlobalVariable SetCount
+
+Int Property kSetCountGadgets = 0x000B7D AutoReadOnly
+Int Property kSetFullPieces = 4 AutoReadOnly
+Float Property kSetRateMult = 0.8 AutoReadOnly
 
 Event OnEffectStart(Actor akTarget, Actor akCaster)
 	player = akTarget
 	ShootRate = ORD_UpdateRate
+	SetCount = Game.GetFormFromFile(kSetCountGadgets, "Zenderal - Prophecy.esp") as GlobalVariable
 	If player.HasPerk(ORD_Smh50_Electrobolt_Perk_50)
 		ShotCount = 0
 	Else
@@ -81,7 +89,7 @@ Event OnUpdate()
 	If !TheCannon
 		Return
 	EndIf
-	RegisterForSingleUpdate(ShootRate)
+	RegisterForSingleUpdate(NextWait())
 	Actor t = PickTarget()
 	If !t
 		Return
@@ -126,6 +134,13 @@ EndFunction
 
 Bool Function IsValidTarget(Actor a)
 	Return a != player && !a.IsDead() && a.Is3DLoaded() && a.IsHostileToActor(player) && a.IsInCombat()
+EndFunction
+
+Float Function NextWait()
+	If SetCount && SetCount.GetValueInt() >= kSetFullPieces
+		Return ShootRate * kSetRateMult
+	EndIf
+	Return ShootRate
 EndFunction
 
 Event OnEffectFinish(Actor akTarget, Actor akCaster)

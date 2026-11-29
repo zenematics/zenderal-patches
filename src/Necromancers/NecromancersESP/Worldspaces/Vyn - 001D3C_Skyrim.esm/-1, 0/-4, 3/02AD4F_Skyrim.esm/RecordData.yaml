@@ -1,0 +1,184 @@
+FormKey: 02AD4F:Skyrim.esm
+Flags:
+- HasWater
+Grid:
+  Point: -28, 29
+WaterHeight: 3.4028235E+38
+Regions:
+- 0823E4:Skyrim.esm
+Temporary:
+- MutagenObjectType: PlacedNpc
+  FormKey: 000A56:Zenderal - Necromancers.esp
+  Base: 000912:Zenderal - Necromancers.esp
+  Placement:
+    Position: -112618.9, 120861.5, 34893.5
+    Rotation: 0, 0, 4.5311
+- MutagenObjectType: PlacedNpc
+  FormKey: 000A57:Zenderal - Necromancers.esp
+  Base: 00090E:Zenderal - Necromancers.esp
+  Placement:
+    Position: -112735.1, 121065.9, 34870.0
+    Rotation: 0, 0, 3.704
+- MutagenObjectType: PlacedNpc
+  FormKey: 000A58:Zenderal - Necromancers.esp
+  Base: 000927:Zenderal - Necromancers.esp
+  Placement:
+    Position: -113001.8, 121141.4, 34902.6
+    Rotation: 0, 0, 2.832
+- MutagenObjectType: PlacedNpc
+  FormKey: 000A59:Zenderal - Necromancers.esp
+  Base: 000924:Zenderal - Necromancers.esp
+  Placement:
+    Position: -113164.3, 120892.2, 34923.2
+    Rotation: 0, 0, 1.8657
+- MutagenObjectType: PlacedNpc
+  FormKey: 000A5A:Zenderal - Necromancers.esp
+  Base: 00092E:Zenderal - Necromancers.esp
+  Placement:
+    Position: -113100.8, 120667.4, 34934.3
+    Rotation: 0, 0, 0.9604
+- MutagenObjectType: PlacedNpc
+  FormKey: 000A5B:Zenderal - Necromancers.esp
+  Base: 090BBE:Skyrim.esm
+  Placement:
+    Position: -112937.3, 120553.7, 34933.7
+    Rotation: 0, 0, 0.1593
+- MutagenObjectType: PlacedNpc
+  FormKey: 000A5C:Zenderal - Necromancers.esp
+  Base: 11C3F4:Skyrim.esm
+  Placement:
+    Position: -112649.8, 120781.9, 34915.3
+    Rotation: 0, 0, 4.8287
+- MutagenObjectType: PlacedObject
+  FormKey: 000A5D:Zenderal - Necromancers.esp
+  Base: 14F4AE:Skyrim.esm
+  Placement:
+    Position: -112896.0, 120810.7, 34911.6
+    Rotation: -0.0751, 0.0413, 2.3754
+- MutagenObjectType: PlacedObject
+  FormKey: 000A5E:Zenderal - Necromancers.esp
+  Base: 0EB094:Skyrim.esm
+  Placement:
+    Position: -112896.0, 120810.7, 34915.0
+    Rotation: 0.0219, 0.112, 0.8018
+- MutagenObjectType: PlacedObject
+  FormKey: 000A5F:Zenderal - Necromancers.esp
+  Base: 088238:Skyrim.esm
+  Placement:
+    Position: -112896.0, 120810.7, 34974.7
+    Rotation: 0.0, 0.0, 2.3739
+- MutagenObjectType: PlacedObject
+  FormKey: 000A60:Zenderal - Necromancers.esp
+  Base: 0368B8:Skyrim.esm
+  Placement:
+    Position: -112781.4, 120692.0, 34925.1
+    Rotation: 0.0, 0.0, 2.3739
+- MutagenObjectType: PlacedObject
+  FormKey: 000A61:Zenderal - Necromancers.esp
+  Base: 0368B8:Skyrim.esm
+  Placement:
+    Position: -112735.5, 120850.3, 34906.9
+    Rotation: 0.0, 0.0, 2.3739
+- MutagenObjectType: PlacedObject
+  FormKey: 000A62:Zenderal - Necromancers.esp
+  Base: 0368B8:Skyrim.esm
+  Placement:
+    Position: -112850.1, 120969.0, 34902.8
+    Rotation: 0.0, 0.0, 2.3739
+- MutagenObjectType: PlacedObject
+  FormKey: 000A63:Zenderal - Necromancers.esp
+  Base: 0368B8:Skyrim.esm
+  Placement:
+    Position: -113010.6, 120929.4, 34904.5
+    Rotation: 0.0, 0.0, 2.3739
+- MutagenObjectType: PlacedObject
+  FormKey: 000A64:Zenderal - Necromancers.esp
+  Base: 0368B8:Skyrim.esm
+  Placement:
+    Position: -113056.5, 120771.1, 34917.2
+    Rotation: 0.0, 0.0, 2.3739
+- MutagenObjectType: PlacedObject
+  FormKey: 000A65:Zenderal - Necromancers.esp
+  Base: 0368B8:Skyrim.esm
+  Placement:
+    Position: -112941.2, 120651.6, 34926.7
+    Rotation: 0.0, 0.0, 2.3739
+- MutagenObjectType: PlacedObject
+  FormKey: 000A66:Zenderal - Necromancers.esp
+  Base: 0C49EF:Skyrim.esm
+  Placement:
+    Position: -112797.6, 120773.6, 34925.3
+    Rotation: 0.1066, -0.0544, 5.1693
+- MutagenObjectType: PlacedObject
+  FormKey: 000A67:Zenderal - Necromancers.esp
+  Base: 0C49EF:Skyrim.esm
+  Placement:
+    Position: -112994.5, 120840.7, 34909.3
+    Rotation: 0.0345, 0.0768, 1.8489
+- MutagenObjectType: PlacedObject
+  FormKey: 000A68:Zenderal - Necromancers.esp
+  Base: 0C49ED:Skyrim.esm
+  Placement:
+    Position: -112918.6, 120934.8, 34901.3
+    Rotation: 0.0742, 0.0778, 0.2766
+- MutagenObjectType: PlacedObject
+  FormKey: 000A69:Zenderal - Necromancers.esp
+  Base: 14DA95:Skyrim.esm
+  Placement:
+    Position: -113090.5, 121012.1, 34892.5
+    Rotation: 0.0, 0.0, 2.3739
+- MutagenObjectType: PlacedObject
+  FormKey: 000A6A:Zenderal - Necromancers.esp
+  Base: 035F47:Skyrim.esm
+  Scale: 0.78
+  Placement:
+    Position: -112646.0, 120551.6, 34899.0
+    Rotation: 0.0, 0.0, 2.3739
+- MutagenObjectType: PlacedObject
+  FormKey: 000A6B:Zenderal - Necromancers.esp
+  Base: 0AF8BA:Skyrim.esm
+  Placement:
+    Position: -112651.8, 120543.3, 35022.0
+    Rotation: 0.0, 0.0, 2.3739
+- MutagenObjectType: PlacedObject
+  FormKey: 000A6C:Zenderal - Necromancers.esp
+  Base: 0C4EFD:Skyrim.esm
+  Placement:
+    Position: -112545.3, 120648.9, 34903.9
+    Rotation: 0.0, 0.0, 3.9447
+- MutagenObjectType: PlacedObject
+  FormKey: 000A6D:Zenderal - Necromancers.esp
+  Base: 0C4EFD:Skyrim.esm
+  Placement:
+    Position: -112746.7, 120454.4, 34910.1
+    Rotation: 0.0, 0.0, 0.8031
+- MutagenObjectType: PlacedObject
+  FormKey: 000A6E:Zenderal - Necromancers.esp
+  Base: 0B8371:Skyrim.esm
+  Placement:
+    Position: -112413.3, 120512.2, 34892.2
+    Rotation: -0.0506, 0.0304, 4.8812
+- MutagenObjectType: PlacedObject
+  FormKey: 000A6F:Zenderal - Necromancers.esp
+  Base: 0B8371:Skyrim.esm
+  Placement:
+    Position: -112507.8, 120365.3, 34890.5
+    Rotation: -0.067, -0.0132, 5.6447
+- MutagenObjectType: PlacedObject
+  FormKey: 000A70:Zenderal - Necromancers.esp
+  Base: 0B8371:Skyrim.esm
+  Placement:
+    Position: -112671.6, 120304.6, 34897.2
+    Rotation: -0.039, -0.0762, 0.1017
+- MutagenObjectType: PlacedObject
+  FormKey: 000A71:Zenderal - Necromancers.esp
+  Base: 0185B6:Skyrim.esm
+  Placement:
+    Position: -112446.8, 120618.8, 34896.7
+    Rotation: 0.1008, -0.0132, 1.3273
+- MutagenObjectType: PlacedObject
+  FormKey: 000A72:Zenderal - Necromancers.esp
+  Base: 08F3B9:Skyrim.esm
+  Placement:
+    Position: -112887.9, 120471.1, 34921.6
+    Rotation: 0.0414, -0.0562, 1.2503

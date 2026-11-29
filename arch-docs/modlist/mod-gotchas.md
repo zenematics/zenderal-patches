@@ -403,6 +403,21 @@ List-wide traps that are not tied to one Zenderal patch.
   claim hides your partition"). The mod is redundant on 2.1, whose playable half races are `013746`/`013748`.
   **Rule: when an armor piece draws only partly, compare each partition's slot with the addon's `FirstPersonFlags`, and
   check which plugin last overrode that addon.**
+- **Show Player In Inventory makes FSMP simulate inside the paused inventory** (found 2026-11-19 from a player's crash,
+  `hdtsmp64.dll+0010ED6`, SMP armor + SMP hair, in the inventory). FSMP suspends itself while `GameIsPaused`. Show
+  Player In Inventory opens a FLICK camera session with `kRunPhysics`, and FLICK (`src/System/Physics.cpp`) hooks both
+  sides of FSMP's frame hook to zero `numPausesGame` for it, so FSMP keeps stepping the player's SMP parts while gear
+  changes in the menu. FLICK newer than 1.7.3 (its commit of 2026-11-07; Nexus 1.8.2) skips this while a FLICK freeze
+  holds the shown actor, and Show Player In Inventory freezes the player when *Animate Character* is off. So
+  `Zenderal - Settings` ships `FUCKs/ShowPlayerInInventory/settings.ini` with `bAnimateCharacter = false` (the default
+  layer FLICK reads before the player's `settings_user.ini`; Settings outranks the mod). It needs FLICK 1.8.x and Show
+  Player In Inventory 3.x installed; with 1.7.3 the character only stands still. **Installed 2026-11-19: FLICK 1.8.2 +
+  Show Player In Inventory 3.0.5 (ships no `settings.ini` of its own). Read in the binaries:** FLICK's PDB names
+  `Physics::IsWanted` (`FUCK.dll+13B2B0`), which returns false when any freeze hold carries hold-physics, and
+  `SetActorFrozen_Impl` passes hold-physics 1; 3.0.5's one freeze call (`+0x25AC0`) goes through `SetActorFrozenEx`
+  (API table `+0x9E4`) with `r9b = 1`. Menu Studio and Fitting Room drive
+  FSMP in menus the same way and are unticked. **Check after updating either mod: SMP hair must hang still in the
+  inventory.** Crash row in [`testing-and-debugging.md`](../workspace/testing-and-debugging.md).
 - **CINEMACAM 2.0.1 changes the FOV around sprinting, in first person too.** Its Camera Noise sections carry *Sprint
   Effects*: `SprintZoomEnabled` / `SprintZoom=5` (a 5-degree FOV kick when a sprint starts, 0.15 s in, 0.35 s back) and
   `IdleZoomEnabled` / `IdleZoom=3` (a 3-degree zoom-in when a sprint stops straight to standing), each in

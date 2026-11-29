@@ -1,0 +1,13 @@
+FormKey: 000870:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_BannerBearer_PerkII
+Description:
+  TargetLanguage: English
+  Value: ''
+NumRanks: 1
+Hidden: True
+Effects:
+- MutagenObjectType: PerkEntryPointModifyValue
+  EntryPoint: ModPowerAttackStamina
+  PerkConditionTabCount: 2
+  Modification: Multiply
+  Value: 0.8

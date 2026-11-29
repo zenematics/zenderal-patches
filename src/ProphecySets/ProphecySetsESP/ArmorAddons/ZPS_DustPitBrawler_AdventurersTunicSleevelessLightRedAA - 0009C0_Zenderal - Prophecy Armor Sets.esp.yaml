@@ -1,0 +1,79 @@
+FormKey: 0009C0:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_DustPitBrawler_AdventurersTunicSleevelessLightRedAA
+FormVersion: 40
+BodyTemplate:
+  FirstPersonFlags:
+  - Body
+  - Forearms
+  - Calves
+  Flags:
+  - 0x200
+  - 0x2000
+  - 0x8000
+  - 0x10000
+  - 0x20000
+  - 0x80000
+  - 0x400000
+  - 0x800000
+Race: 000019:Skyrim.esm
+Priority:
+  Male: 5
+  Female: 5
+WeightSliderEnabled:
+  Male: True
+  Female: True
+Unknown2: 24
+WorldModel:
+  Male:
+    File: ghouls\AdventurersTunic\AdventurersTunicSleeveless_Light_m_1.nif
+    Data: 0x020000000600000000000000FA990CD3646473007FE51393318DAD4E6464730016FAEAE676F00CEC646473000FD3010C224CE083646473000FD3010CF042E4F4646473000FD3010C8FD747020000000000000000
+    AlternateTextures:
+    - Name: Tunic
+      NewTexture: 0009F9:Zenderal - Prophecy Armor Sets.esp
+      Index: 1
+  Female:
+    File: ghouls\AdventurersTunic\AdventurersTunicSleeveless_Light_f_1.nif
+    Data: 0x020000000600000000000000FA990CD364647300F73CC104F0D30937646473009E233871E403E00A6464730066BB204C295389986464730066BB204CA5325E9C6464730066BB204CAF0C34576464730066BB204C
+    AlternateTextures:
+    - Name: Tunic
+      NewTexture: 0009F9:Zenderal - Prophecy Armor Sets.esp
+      Index: 1
+FirstPersonModel:
+  Male:
+    File: ghouls\AdventurersTunic\1stAdventurersTunicSleeveless_m_1.nif
+    Data: 0x020000000000000000000000
+    AlternateTextures:
+    - Name: Tunic
+      NewTexture: 0009F9:Zenderal - Prophecy Armor Sets.esp
+      Index: 1
+  Female:
+    File: ghouls\AdventurersTunic\1stAdventurersTunicSleeveless_f_1.nif
+    Data: 0x020000000000000000000000
+    AlternateTextures:
+    - Name: Tunic
+      NewTexture: 0009F9:Zenderal - Prophecy Armor Sets.esp
+      Index: 1
+AdditionalRaces:
+- 013740:Skyrim.esm
+- 013741:Skyrim.esm
+- 013742:Skyrim.esm
+- 013743:Skyrim.esm
+- 013744:Skyrim.esm
+- 013745:Skyrim.esm
+- 013746:Skyrim.esm
+- 013747:Skyrim.esm
+- 013748:Skyrim.esm
+- 013749:Skyrim.esm
+- 067CD8:Skyrim.esm
+- 088794:Skyrim.esm
+- 08883A:Skyrim.esm
+- 08883C:Skyrim.esm
+- 08883D:Skyrim.esm
+- 088840:Skyrim.esm
+- 088844:Skyrim.esm
+- 088845:Skyrim.esm
+- 088846:Skyrim.esm
+- 088884:Skyrim.esm
+- 0A82B9:Skyrim.esm
+- 0A82BA:Skyrim.esm
+- 10760A:Skyrim.esm

@@ -1,0 +1,26 @@
+FormKey: 00091C:Zenderal - Pathless Hand.esp
+EditorID: PHByeI4
+Flags:
+  Flags:
+  - Random
+  - RandomEnd
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Pay on your way out. Oh, you did? Look at you, all honest.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 0008A5:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1

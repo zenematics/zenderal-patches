@@ -1,0 +1,71 @@
+FormKey: 0098FC:Skyrim.esm
+EditorID: CapitalCityJail01
+Version2: 7
+Name:
+  TargetLanguage: English
+  Value: Ark, Prison
+Flags:
+- IsInteriorCell
+- HasWater
+- PublicArea
+Lighting:
+  AmbientColor: '#001B1B12'
+  DirectionalColor: '#00302925'
+  FogNearColor: '#003F5E81'
+  FogFar: 5000
+  FogClipDistance: 3200
+  FogPower: 0.7
+  AmbientColors:
+    DirectionalXPlus: '#001D1B12'
+    DirectionalXMinus: '#00181B11'
+    DirectionalYPlus: '#001B1C12'
+    DirectionalYMinus: '#001B1912'
+    DirectionalZPlus: '#000C0C08'
+    DirectionalZMinus: '#0029291B'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#00325F65'
+  FogMax: 0.8
+  LightFadeBegin: 5000
+  LightFadeEnd: 6000
+LightingTemplate: 06AB01:Skyrim.esm
+WaterHeight: 0
+Location: 0A1A12:Skyrim.esm
+Owner: 08D90C:Skyrim.esm
+AcousticSpace: 04075D:Skyrim.esm
+Music: 0B3674:Skyrim.esm
+ImageSpace: 0A2687:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 00E2C4:Skyrim.esm
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 05E91D:Skyrim.esm
+  Placement:
+    Position: 1772.8304, 1888.8407, -575.9999
+    Rotation: 1.5430149, 1.5707964, 3.1138108
+- MutagenObjectType: PlacedObject
+  FormKey: 0009DC:Zenderal - Pathless Hand.esp
+  MajorRecordFlagsRaw: 3072
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 05E91D:Skyrim.esm
+  Lock:
+    Level: Adept
+    Unused: 0x000000
+    Key: 0009DA:Zenderal - Pathless Hand.esp
+    Unused2: 0x0000000000000000000000
+  Placement:
+    Position: 1772.8304, 1888.8407, -575.9999
+    Rotation: 1.5430149, 1.5707964, 3.1138108
+- MutagenObjectType: PlacedObject
+  FormKey: 0009D5:Zenderal - Pathless Hand.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 1948.0, 1889.1, -575.9
+    Rotation: 0, 0, 0.000000

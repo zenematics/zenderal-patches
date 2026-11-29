@@ -27,4 +27,4 @@ CastingSoundLevel: Silent
 Sounds: []
 Description:
   TargetLanguage: English
-  Value: 'While at or below half Health, every hit you take restores 20 Stamina.'
+  Value: 'While at or below half Health, every hit you take restores 20 Stamina. Poison never drains your Stamina.'

@@ -397,3 +397,35 @@ spawned copy has no linked chair, so in combat she stood where she was, target s
 (Fog Wood, 2026-11-09). Before reusing an Enderal NPC base by `PlaceAtMe`, read its effective packages (own, or
 the template's when `AIPackages` is set) for an override; a quest alias package (`PackageData:` on the alias)
 outranks the actor's own list and is the cheapest cure ([`patches/FogWood.md`](patches/FogWood.md)).
+
+## `_DefaultHoldPosition*` packages are combat packages: never an ambient NPC's (2026-11-20)
+
+Every `_DefaultHoldPosition*` package in Enderal's `Skyrim.esm` (`EditorLoc128 0B8178`, `EditorLoc256 073FDA`,
+`CurrentLoc128 0296AE`, ...) is built for a combat-override list: `Flags: WeaponDrawn`, `InterruptOverride: Combat`
+and **no `InteruptFlags` at all** (no `HellosToPlayer`, no `RandomConversations`, no `AllowIdleChatter`...).
+Enderal's tavern NPCs instead run packages with the full set of 15 (`_DefaultSandboxEditorLocation256 09361E`,
+`_DefaultSitLinkedRef 0DD723`, the Drunken Bee innkeeper's `FL_MatressaCora_Work 07062C`). The Pathless Hand's
+cast stood on `0B8178` "to stay put" (no hellos, no chatter). To keep an NPC near a spot, use a sandbox at the
+editor location, a sit/use package on a linked furniture ref, or this package with Weapon Drawn and the Combat
+override removed and the sandbox's interrupt flags added (`PH_GuardStand`,
+[`patches/PathlessHand.md`](patches/PathlessHand.md)). Its missing dialogue had another cause (next entry).
+
+**A `HoldPosition` package moves nobody.** The template these packages sit on (`HoldPosition 0503D0`) has a single
+procedure, HoldPosition, which keeps the actor where he already stands. Pointing its location at another marker
+changes nothing: the Pathless Hand's Brakk was meant to step 115 units aside after a scene and never left the door
+(2026-11-21). The editor-location packages only appear to work because the actor starts there. To send an actor to a
+spot and keep him there, use a `HoldPositionWithTravel*` template (`16 0EE526`, `512 02A85F`, `1024 10FAAF`): a
+Travel procedure while farther than the template's distance from data input 12, then HoldPosition. Copy
+`_DefaultHoldPositionLinkedRef512WithTravel 101C01` and set inputs 0 and 12 (input 12 as a
+`PackageTargetSpecificReference` when there is no linked ref).
+
+## A "silent" NPC: check the voice file names before the conditions (2026-11-21)
+
+**Retracted:** this entry first said `GetIsID` fails on a Traits-templated speaker (the Pathless Hand's Tilda, Odo
+and Benno had "no dialogue" in three tests, and SureAI never uses `GetIsID` on one). The next trace showed each actor's
+base object, actor base and leveled base = our own NPC record (`FE159815` for Tilda), so `GetIsID` would match.
+The real cause was the `.fuz` names: every line of their quest `PH00_Hideout` was installed as `ph00_hideo_...`, while
+the engine cuts quest + topic only past 25 characters and so asks for `ph00_hideout_...`
+([`workspace/voice-files.md`](workspace/voice-files.md)). A line without its file flashes its subtitle and moves on,
+which reads in game as an NPC with nothing to say. The lines now use `GetIsReference` on the placed ref (and
+`GetIsAliasRef` for the spawned thug), which also works; keep it, but do not cite this as a reason to avoid `GetIsID`.

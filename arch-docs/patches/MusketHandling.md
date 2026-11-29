@@ -160,3 +160,7 @@ turned into reloads, each loaded on `reloadStop` 2.46 s later; no shot fired emp
 - Dodge still cuts the reload: check the log. No "Musket shot" line → the weapon is not matched (check
   `Plugins`). Shot logged but no "Dropped" line → the dodge came after `LockAfterShotMs`; raise it.
 - Speed stays low after aiming: check `player.getav speedmult` (100 expected with no other effects).
+
+## 1.6.0 (2026-11-20): no aim penalty with Run and Gun
+
+AmiableGlobe: Prophecy's Run and Gun promises full speed while aiming a musket, but this plugin's `[Aim] SpeedMultPenalty` (35) still applied on top of the graph flag the talent sets. New ini key `[Aim] NoPenaltyPerk = <plugin>|<hex id>` (shipped as `Zenderal - Prophecy.esp|000818`): with that perk on the player the penalty is 0. The perk is looked up once, on the first aim check after data load (`NoPenaltyPerk ... -> found` in the log). Unverified in game.

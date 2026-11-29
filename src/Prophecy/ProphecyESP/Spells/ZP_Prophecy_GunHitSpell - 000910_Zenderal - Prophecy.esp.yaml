@@ -109,6 +109,34 @@ Effects:
       RunOnType: Target
       ItemSource: Right
     ComparisonValue: 7
+- BaseEffect: 04605A:Skyrim.esm
+  Data:
+    Magnitude: 5
+    Duration: 0
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      RunOnType: Target
+      Perk: 00094E:Zenderal - Prophecy.esp
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 000956:Zenderal - Prophecy.esp
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetEquippedItemTypeConditionData
+      RunOnType: Target
+      ItemSource: Right
+    ComparisonValue: 7
+  - MutagenObjectType: ConditionFloat
+    CompareOperator: GreaterThanOrEqualTo
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 000B83:Zenderal - Prophecy.esp
+    ComparisonValue: 4
 - BaseEffect: 04605B:Skyrim.esm
   Data:
     Magnitude: 10
@@ -131,6 +159,34 @@ Effects:
       RunOnType: Target
       ItemSource: Right
     ComparisonValue: 7
+- BaseEffect: 04605B:Skyrim.esm
+  Data:
+    Magnitude: 5
+    Duration: 0
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      RunOnType: Target
+      Perk: 00094E:Zenderal - Prophecy.esp
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 000956:Zenderal - Prophecy.esp
+    ComparisonValue: 2
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetEquippedItemTypeConditionData
+      RunOnType: Target
+      ItemSource: Right
+    ComparisonValue: 7
+  - MutagenObjectType: ConditionFloat
+    CompareOperator: GreaterThanOrEqualTo
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 000B83:Zenderal - Prophecy.esp
+    ComparisonValue: 4
 - BaseEffect: 04605C:Skyrim.esm
   Data:
     Magnitude: 10
@@ -153,6 +209,34 @@ Effects:
       RunOnType: Target
       ItemSource: Right
     ComparisonValue: 7
+- BaseEffect: 04605C:Skyrim.esm
+  Data:
+    Magnitude: 5
+    Duration: 0
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      RunOnType: Target
+      Perk: 00094E:Zenderal - Prophecy.esp
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 000956:Zenderal - Prophecy.esp
+    ComparisonValue: 3
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetEquippedItemTypeConditionData
+      RunOnType: Target
+      ItemSource: Right
+    ComparisonValue: 7
+  - MutagenObjectType: ConditionFloat
+    CompareOperator: GreaterThanOrEqualTo
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 000B83:Zenderal - Prophecy.esp
+    ComparisonValue: 4
 - BaseEffect: 000967:Zenderal - Prophecy.esp
   Data:
     Duration: 1

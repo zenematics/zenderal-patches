@@ -15,7 +15,9 @@ trigger a volcanic eruption (look for a spell effect or 2 to combine)").
                                          at the swing, 81B)
   804 MGEF ZP_CalderaBurnEffect       "Burning": Enderal's Fire Arrow burn _00E_A1_FireArrowEnchME 067252 (Flame Shot's
                                          copy, the winner) as Sting and Rise's Sunrise has it: no NoRecast (a new hit
-                                         refreshes the burn), the fire hit shader FireFXShader 01B212; BURN
+                                         refreshes the burn), the fire hit shader FireFXShader 01B212; BURN; and
+                                         the head's flames: EnchantArt 81D + EnchantShader 81E (the costliest
+                                         effect: the enchanted weapon's look comes from it, as Sunrise's 806)
   805 MGEF ZP_CalderaChargeMGEF       a charge: an instant script effect (ZP_CalderaChargeScript), hidden
   806 MGEF ZP_CalderaEruptionEffect   "Eruption": the release on a hit (ZP_CalderaEruptionScript), with the item
                                          card's text; the fallback for a swing the game never reported
@@ -70,6 +72,13 @@ trigger a volcanic eruption (look for a spell effect or 2 to combine)").
                                          self spell shape, Prophecy B76)
   81C MGEF ZP_CalderaEruptionSwingEffect  the same eruption script as 806 on the player (Self, hidden): it erupts
                                          under the enemy swung at, or in front of the player, and spends MANA_COST
+  81D ARTO ZP_CalderaFlameFX          the head's flames (curator 2026-11-19: "add a flame effect on the hammer like
+                                         Sunrise as it get more and more charged"): Chillrend's enchant art
+                                         10A045 on tools/01's CalderaFlames.nif, shown while the hammer is drawn;
+                                         ZP_CalderaTiersScript sizes its flames with the charge
+  81E EFSH ZP_CalderaFlameCarrierFXS  Chillrend's enchant shader 10A043 with every colour, alpha and its sound
+                                         taken out (Sunrise's 813): enchant art shows only with an enchant shader.
+                                         Glow Be Gone must spare 804 (StingAndRise tools/03 KEEP)
 
 Masters Apocalypse (its volcano's script, meshes and effects run as they are). The scripts' constants are checked
 against the ones here (HITS, TIERS, SHOCK_RADIUS, MANA_COST).
@@ -132,6 +141,7 @@ SHOCK_RADIUS = 350                 # the eruption script's ShockRadius (checked;
 ERUPT = 6                          # seconds the volcano spits (Apocalypse's 10)
 ERUPT_RADIUS = 450                 # bombs land within this of it (Apocalypse's 750)
 BOMB_STAGGER = 0.25
+FLAME_MODEL = r'Zenderal\Caldera\CalderaFlames.nif'                   # tools/01 OUT_FLAMES (checked)
 VENT_MODEL = r'Zenderal\Caldera\CalderaVent.nif'                       # tools/01 OUT_VENT (checked)
 VENT_ERUPT = 4                     # seconds a small volcano spits
 VENT_RATE = 0.5                    # seconds between its bombs (the volcano's 0.125)
@@ -260,6 +270,14 @@ def check_constants():
                         ('BombPerPoint', BOMB[1]), ('SkillCap', SKILL_CAP)):
         if abs(script_const(const, 'ZP_CalderaEruptionScript.psc', 'Float') - want) > 1e-6:
             sys.exit('the eruption script\'s %s is not %g' % (const, want))
+    out_flames = re.search(r"^OUT_FLAMES = '([^']*)'", tools01, re.M).group(1)
+    if out_flames.replace('/', chr(92)) != 'meshes' + chr(92) + FLAME_MODEL:
+        sys.exit('tools/01 writes %s, the flame art shows %s' % (out_flames, FLAME_MODEL))
+    hidden = re.search(r'^FLAME_HIDDEN = ([\d.]+)', tools01, re.M).group(1)
+    tiers = read(os.path.join(SCRIPTS, 'ZP_CalderaTiersScript.psc'))
+    m = re.search(r'^Float Function FlameScale\(Int aiTier\) Global\n\tIf aiTier <= 0\n\t\tReturn ([\d.]+)$', tiers, re.M)
+    if not m or float(m.group(1)) != float(hidden):
+        sys.exit('the tier script hides the flames at %s, tools/01 builds them at %s' % (m and m.group(1), hidden))
     out_vent = re.search(r"^OUT_VENT = '(.*)'", tools01, re.M).group(1)
     if out_vent.replace('/', chr(92)) != 'meshes' + chr(92) + VENT_MODEL:
         sys.exit('tools/01 writes %s, the fountain shows %s' % (out_vent, VENT_MODEL))
@@ -420,6 +438,8 @@ def main():
     f = english(f, 'Name', 'Burning')
     f = sub1(f, r'^- NoRecast\n', '')
     f = sub1(f, r'^(TaperWeight: .*\n)', r'\g<1>HitShader: 01B212:Skyrim.esm\n')     # FireFXShader
+    f = sub1(f, r'^(DualCastScale: .*\n)', r'\g<1>EnchantArt: 00081D:%s\n' % ME)        # the head's flames
+    f = sub1(f, r'^(HitShader: .*\n)', r'\g<1>EnchantShader: 00081E:%s\n' % ME)        # which need a shader
     f = english(f, 'Description', 'Sets the enemy ablaze, <mag> fire damage a second for <dur> seconds.')
     assert 'NoRecast' not in f and 'Chinese' not in f
     rec('MagicEffects', 'ZP_CalderaBurnEffect', '000804', f)
@@ -587,6 +607,25 @@ def main():
     sp = sub1(sp, r'^Effects:\n(?:- .*\n?|  .*\n?)+', 'Effects:\n- BaseEffect: 00081C:%s\n  Data: {}\n' % ME)
     assert sp.endswith('Effects:\n- BaseEffect: 00081C:%s\n  Data: {}\n' % ME) and 'Duration' not in sp, sp
     rec('Spells', 'ZP_CalderaEruptionSwing', '00081B', sp)
+    # 81D/81E the head's flames: Sunrise's enchant art and its invisible carrier shader (StingAndRise 807/813)
+    a = one(os.path.join(BASE, 'ArtObjects'), '10A045_Skyrim.esm')
+    assert 'EditorID: ChillrendEnchFX' in a
+    a = sub1(a, r'^FormKey: .*$', 'FormKey: 00081D:' + ME)
+    a = sub1(a, r'^EditorID: .*$', 'EditorID: ZP_CalderaFlameFX')
+    a = sub1(a, r'^(Model:\n  File: ).*$', lambda m: m.group(1) + FLAME_MODEL)
+    a = sub1(a, r'^(Model:\n  File: .*\n)  Data: .*\n', r'\g<1>')
+    rec('ArtObjects', 'ZP_CalderaFlameFX', '00081D', a)
+    fx = one(os.path.join(BASE, 'EffectShaders'), '10A043_Skyrim.esm')
+    assert 'EditorID: FrostChillrendFXShader' in fx and '- NoParticleShader' in fx
+    fx = sub1(fx, r'^FormKey: .*$', 'FormKey: 00081E:' + ME)
+    fx = sub1(fx, r'^EditorID: .*$', 'EditorID: ZP_CalderaFlameCarrierFXS')
+    for field in ('FillColorKey1', 'FillColorKey2', 'FillColorKey3', 'EdgeEffectColor', 'EdgeColor'):
+        fx = sub1(fx, r"^%s: .*$" % field, "%s: '#00000000'" % field)
+    for field in ('FillPersistentAlphaRatio', 'FillFullAlphaRatio', 'EdgeEffectPersistentAlphaRatio',
+                  'EdgeEffectFullAlphaRatio', 'ColorKey2Alpha', 'ParticleFullBirthRatio', 'ParticlePeristentCount'):
+        fx = sub1(fx, r'^%s: .*\n' % field, '')       # Spriggit writes no float that is 0
+    fx = sub1(fx, r'^AmbientSound: .*\n', '')          # Chillrend's frost hum
+    rec('EffectShaders', 'ZP_CalderaFlameCarrierFXS', '00081E', fx)
     print('small volcanoes: fountain x%g, bounds %s..%s, %d s, a bomb every %g s within %d (%d fire)' % (
         scale, lo, hi, VENT_ERUPT, VENT_RATE, VENT_RADIUS, VENT_BOMB))
     print('records written to', OUT)

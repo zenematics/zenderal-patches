@@ -1,0 +1,283 @@
+FormKey: 000987:Zenderal - Pathless Hand.esp
+EditorID: PH01_Intro
+VirtualMachineAdapter:
+  Scripts:
+  - Name: PH_IntroQuest
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: OstricAlias
+      Object: 000987:Zenderal - Pathless Hand.esp
+      Alias: 0
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ThugAlias
+      Object: 000987:Zenderal - Pathless Hand.esp
+      Alias: 6
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerRef
+      Object: 000014:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MarketDoor
+      Object: 0CC545:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: HalfcrownRef
+      Object: 0008A0:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BrakkRef
+      Object: 0008A3:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: OstricChair
+      Object: 0008BF:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BoothStand
+      Object: 0008B9:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PennySetDown
+      Object: 0008B8:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BoothSeatedScene
+      Object: 000997:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BramRef
+      Object: 0008A4:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BramMeet
+      Object: 0008B7:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BramScene
+      Object: 000995:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FatLeoranCell
+      Object: 009906:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MainCavernCell
+      Object: 0813CB:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MarketCell
+      Object: 0813CC:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: HonestPennyCell
+      Object: 000806:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ThugBase
+      Object: 000982:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AmbushMarker
+      Object: 0008A8:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: AmbushGang
+      Objects:
+      - Name: ''
+        Object: 0008C8:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0008C9:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0008CA:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DoorScene
+      Object: 000991:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BoothScene
+      Object: 000992:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AmbushScene
+      Object: 000990:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BarkGreet
+      Object: 000A29:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BarkLeave
+      Object: 000A2B:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: BarkStreets
+      Objects:
+      - Name: ''
+        Object: 000A2D:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 000A2F:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 000A31:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BarkGate
+      Object: 000A33:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BarkEnter
+      Object: 000A35:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: BarkWander
+      Objects:
+      - Name: ''
+        Object: 000A37:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 000A39:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BarkKnock
+      Object: 000A3B:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BarkAfterFight
+      Object: 000A3D:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BarkOstricKill
+      Object: 000A3F:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BarkWait
+      Object: 000A41:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Appointment
+      Object: 000985:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Gold
+      Object: 00000F:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TrialQuest
+      Object: 000988:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: HideoutQuest
+      Object: 000804:Zenderal - Pathless Hand.esp
+  FileName: ''
+  Aliases:
+  - Property:
+      Name: ''
+      Object: 000987:Zenderal - Pathless Hand.esp
+      Alias: 6
+    Scripts:
+    - Name: PH_ThugAlias
+Name:
+  TargetLanguage: English
+  Value: 'A Nervous Patron'
+Flags:
+- StartGameEnabled
+Priority: 70
+Type: SideQuest
+Stages:
+- Index: 0
+  Flags:
+  - StartUpStage
+- Index: 20
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Value: 'Mysir Ostric Dal''Penn, a jumpy Sublime in The Fat Leoran, has hired me to walk him down to the Undercity Marketplace. Fifty now, fifty when we arrive.'
+- Index: 22
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Value: 'A thug stepped out of the dark in the Undercity Marketplace. Ostric said something I was not meant to hear.'
+- Index: 25
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Value: 'Ostric wants to go through the door behind the drinks stall in the Undercity Marketplace.'
+- Index: 30
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Value: 'Behind the door: a bar called The Honest Penny, and a doorman who knows Ostric by name.'
+- Index: 33
+- Index: 35
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Value: 'Ostric has business in the booth at the back of the bar.'
+- Index: 36
+- Index: 40
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Value: 'The woman in the booth, Halfcrown, runs the Pathless Hand. Ostric wants one last contract from them: a sealed casket, carried by someone with no ties. Me.'
+- Index: 50
+  LogEntries:
+  - Flags:
+    - CompleteQuest
+    Entry:
+      TargetLanguage: English
+      Value: 'I took the job. If I do it clean, there is a seat for me at the Pathless Hand''s table.'
+Objectives:
+- Index: 20
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Escort Ostric Dal''Penn to the Undercity Marketplace'
+  Targets:
+  - AliasID: 2
+    Flags: []
+- Index: 25
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Take Ostric through the door behind the drinks stall'
+  Targets:
+  - AliasID: 2
+    Flags: []
+- Index: 35
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Follow Ostric to the booth at the back of The Honest Penny'
+  Targets:
+  - AliasID: 5
+    Flags: []
+- Index: 36
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Take a seat at Halfcrown''s table'
+  Targets:
+  - AliasID: 5
+    Flags: []
+- Index: 40
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Hear Halfcrown''s offer'
+  Targets:
+  - AliasID: 5
+    Flags: []
+NextAliasID: 7
+Aliases:
+- ID: 0
+  Name: Ostric
+  Flags: []
+  ForcedReference: 000998:Zenderal - Pathless Hand.esp
+  PackageData:
+  - 000989:Zenderal - Pathless Hand.esp
+  - 000996:Zenderal - Pathless Hand.esp
+  - 00099C:Zenderal - Pathless Hand.esp
+  - 00098A:Zenderal - Pathless Hand.esp
+  - 00098B:Zenderal - Pathless Hand.esp
+  VoiceTypes: Null
+- ID: 1
+  Name: Player
+  Flags: []
+  UniqueActor: 000007:Skyrim.esm
+  VoiceTypes: Null
+- ID: 2
+  Name: MarketDoor
+  Flags: []
+  ForcedReference: 0CC545:Skyrim.esm
+  VoiceTypes: Null
+- ID: 3
+  Name: Brakk
+  Flags: []
+  ForcedReference: 0008A3:Zenderal - Pathless Hand.esp
+  VoiceTypes: Null
+- ID: 4
+  Name: Bram
+  Flags: []
+  ForcedReference: 0008A4:Zenderal - Pathless Hand.esp
+  VoiceTypes: Null
+- ID: 5
+  Name: Halfcrown
+  Flags: []
+  ForcedReference: 0008A0:Zenderal - Pathless Hand.esp
+  VoiceTypes: Null
+- ID: 6
+  Name: Thug
+  Flags:
+  - Optional
+  VoiceTypes: Null

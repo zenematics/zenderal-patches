@@ -1,0 +1,46 @@
+FormKey: 069D37:Skyrim.esm
+EditorID: _00E_Class_Infiltrator_P06_SilentFeet
+Name:
+  TargetLanguage: English
+  Value: 'Infiltrator: Leise Füße'
+Description:
+  TargetLanguage: English
+  Value: Gehen oder laufen haben keine Auswirkung mehr darauf, ob du entdeckt wirst.
+NumRanks: 1
+Playable: True
+Effects:
+- MutagenObjectType: PerkAbilityEffect
+  Ability: 105F25:Skyrim.esm
+- MutagenObjectType: PerkEntryPointModifyValue
+  Conditions:
+  - RunOnTabIndex: 1
+    Conditions:
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: IsInCombatConditionData
+      ComparisonValue: 1
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: GetCombatTargetHasKeywordConditionData
+        Keyword: 099306:Skyrim.esm
+      ComparisonValue: 1
+  EntryPoint: ModDetectionSneakSkill
+  PerkConditionTabCount: 2
+  Modification: Add
+  Value: 15
+- MutagenObjectType: PerkEntryPointModifyValue
+  Conditions:
+  - RunOnTabIndex: 1
+    Conditions:
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: IsInCombatConditionData
+      ComparisonValue: 1
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: GetCombatTargetHasKeywordConditionData
+        Keyword: 099306:Skyrim.esm
+  EntryPoint: ModDetectionSneakSkill
+  PerkConditionTabCount: 2
+  Modification: Add
+  Value: 30

@@ -1,0 +1,511 @@
+{
+ "allWardSpells": {
+  "00080A:Deflection.esp": {
+   "castType": "Concentration",
+   "editorId": "FL_Ward",
+   "winner": "Deflection.esp"
+  },
+  "00F227:Apocalypse - Magic of Skyrim.esp": {
+   "castType": "Concentration",
+   "editorId": "WB_Con_Xivilai3_Spell_ConjureXivilaiSorcerer_XivilaiWard_LeftHand",
+   "winner": "Apocalypse - Magic of Skyrim.esp"
+  },
+  "00F4F9:Enderal - Forgotten Stories.esm": {
+   "castType": "Concentration",
+   "editorId": "_30E_SpellSpellWard_NPC",
+   "winner": "Enderal - Forgotten Stories.esm"
+  },
+  "00F4FA:Enderal - Forgotten Stories.esm": {
+   "castType": "Concentration",
+   "editorId": "_40E_SpellSpellWard_NPC",
+   "winner": "Enderal - Forgotten Stories.esm"
+  },
+  "00F4FD:Enderal - Forgotten Stories.esm": {
+   "castType": "Concentration",
+   "editorId": "_50E_SpellSpellWard_NPC",
+   "winner": "Enderal - Forgotten Stories.esm"
+  },
+  "013018:Skyrim.esm": {
+   "castType": "Concentration",
+   "editorId": "NPCWard1",
+   "winner": "Enderal SE - Gameplay Overhaul.esp"
+  },
+  "0211F0:Skyrim.esm": {
+   "castType": "Concentration",
+   "editorId": "NPCWard3",
+   "winner": "Enderal SE - Gameplay Overhaul.esp"
+  },
+  "047FF5:Skyrim.esm": {
+   "castType": "Concentration",
+   "editorId": "_10E_SpellSpellWard_NPC",
+   "winner": "Skyrim.esm"
+  },
+  "048013:Skyrim.esm": {
+   "castType": "Concentration",
+   "editorId": "_01E_SpellSpellWard_NPC",
+   "winner": "Skyrim.esm"
+  },
+  "072319:Skyrim.esm": {
+   "castType": "Concentration",
+   "editorId": "NPCWard2",
+   "winner": "Enderal SE - Gameplay Overhaul.esp"
+  },
+  "07231A:Skyrim.esm": {
+   "castType": "Concentration",
+   "editorId": "WardSteadfastLeftHandUNUSED",
+   "winner": "Enderal SE - Gameplay Overhaul.esp"
+  },
+  "07231B:Skyrim.esm": {
+   "castType": "Concentration",
+   "editorId": "NPCWard4",
+   "winner": "Enderal SE - Gameplay Overhaul.esp"
+  },
+  "085607:Skyrim.esm": {
+   "castType": "FireAndForget",
+   "editorId": "_01E_SpellSpellWard",
+   "winner": "WardsShellVariantEnderal.esp"
+  },
+  "085654:Skyrim.esm": {
+   "castType": "FireAndForget",
+   "editorId": "_10E_SpellSpellWard",
+   "winner": "WardsShellVariantEnderal.esp"
+  },
+  "085655:Skyrim.esm": {
+   "castType": "FireAndForget",
+   "editorId": "_20E_SpellSpellWard",
+   "winner": "WardsShellVariantEnderal.esp"
+  },
+  "0F858C:Skyrim.esm": {
+   "castType": "FireAndForget",
+   "editorId": "_30E_SpellSpellWard",
+   "winner": "WardsShellVariantEnderal.esp"
+  },
+  "0F858D:Skyrim.esm": {
+   "castType": "FireAndForget",
+   "editorId": "_50E_SpellSpellWard",
+   "winner": "WardsShellVariantEnderal.esp"
+  },
+  "0F858E:Skyrim.esm": {
+   "castType": "FireAndForget",
+   "editorId": "_40E_SpellSpellWard",
+   "winner": "WardsShellVariantEnderal.esp"
+  },
+  "0FCC61:Skyrim.esm": {
+   "castType": "Concentration",
+   "editorId": "ShieldLesserUNUSED",
+   "winner": "Enderal SE - Gameplay Overhaul.esp"
+  }
+ },
+ "chains": {
+  "00014C:Skyrim.esm": [
+   "Skyrim.esm"
+  ],
+  "000800:WardsShellVariantEnderal.esp": [
+   "WardsShellVariantEnderal.esp"
+  ],
+  "000803:WardsShellVariantEnderal.esp": [
+   "WardsShellVariantEnderal.esp"
+  ],
+  "000805:WardsShellVariantEnderal.esp": [
+   "WardsShellVariantEnderal.esp"
+  ],
+  "00F4F9:Enderal - Forgotten Stories.esm": [
+   "Enderal - Forgotten Stories.esm"
+  ],
+  "00F4FA:Enderal - Forgotten Stories.esm": [
+   "Enderal - Forgotten Stories.esm"
+  ],
+  "00F4FD:Enderal - Forgotten Stories.esm": [
+   "Enderal - Forgotten Stories.esm"
+  ],
+  "013018:Skyrim.esm": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "0211F0:Skyrim.esm": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "047FF5:Skyrim.esm": [
+   "Skyrim.esm"
+  ],
+  "048013:Skyrim.esm": [
+   "Skyrim.esm"
+  ],
+  "05AD61:Skyrim.esm": [
+   "Skyrim.esm"
+  ],
+  "072319:Skyrim.esm": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "07231B:Skyrim.esm": [
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "085607:Skyrim.esm": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp",
+   "WardsShellVariantEnderal.esp"
+  ],
+  "085654:Skyrim.esm": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp",
+   "WardsShellVariantEnderal.esp"
+  ],
+  "085655:Skyrim.esm": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp",
+   "WardsShellVariantEnderal.esp"
+  ],
+  "0F858C:Skyrim.esm": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp",
+   "WardsShellVariantEnderal.esp"
+  ],
+  "0F858D:Skyrim.esm": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp",
+   "WardsShellVariantEnderal.esp"
+  ],
+  "0F858E:Skyrim.esm": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp",
+   "WardsShellVariantEnderal.esp"
+  ],
+  "0FCC62:Skyrim.esm": [
+   "Skyrim.esm"
+  ]
+ },
+ "spells": {
+  "00F4F9:Enderal - Forgotten Stories.esm": {
+   "baseCost": 40,
+   "castType": "Concentration",
+   "chargeTime": 0.0,
+   "editorId": "_30E_SpellSpellWard_NPC",
+   "effects": [
+    {
+     "baseEffect": "00014C:Skyrim.esm",
+     "duration": 0,
+     "magnitude": 110.0
+    },
+    {
+     "baseEffect": "0FCC62:Skyrim.esm",
+     "duration": 0,
+     "magnitude": 110.0
+    }
+   ]
+  },
+  "00F4FA:Enderal - Forgotten Stories.esm": {
+   "baseCost": 58,
+   "castType": "Concentration",
+   "chargeTime": 0.0,
+   "editorId": "_40E_SpellSpellWard_NPC",
+   "effects": [
+    {
+     "baseEffect": "00014C:Skyrim.esm",
+     "duration": 0,
+     "magnitude": 140.0
+    },
+    {
+     "baseEffect": "0FCC62:Skyrim.esm",
+     "duration": 0,
+     "magnitude": 140.0
+    }
+   ]
+  },
+  "00F4FD:Enderal - Forgotten Stories.esm": {
+   "baseCost": 80,
+   "castType": "Concentration",
+   "chargeTime": 0.0,
+   "editorId": "_50E_SpellSpellWard_NPC",
+   "effects": [
+    {
+     "baseEffect": "00014C:Skyrim.esm",
+     "duration": 0,
+     "magnitude": 180.0
+    },
+    {
+     "baseEffect": "0FCC62:Skyrim.esm",
+     "duration": 0,
+     "magnitude": 180.0
+    }
+   ]
+  },
+  "013018:Skyrim.esm": {
+   "baseCost": 6,
+   "castType": "Concentration",
+   "chargeTime": 0.0,
+   "editorId": "NPCWard1",
+   "effects": [
+    {
+     "baseEffect": "00014C:Skyrim.esm",
+     "duration": 0,
+     "magnitude": 75.0
+    },
+    {
+     "baseEffect": "0FCC62:Skyrim.esm",
+     "duration": 0,
+     "magnitude": 75.0
+    }
+   ]
+  },
+  "0211F0:Skyrim.esm": {
+   "baseCost": 15,
+   "castType": "Concentration",
+   "chargeTime": 0.0,
+   "editorId": "NPCWard3",
+   "effects": [
+    {
+     "baseEffect": "05AD61:Skyrim.esm",
+     "duration": 0,
+     "magnitude": 130.0
+    },
+    {
+     "baseEffect": "0FCC62:Skyrim.esm",
+     "duration": 0,
+     "magnitude": 130.0
+    }
+   ]
+  },
+  "047FF5:Skyrim.esm": {
+   "baseCost": 16,
+   "castType": "Concentration",
+   "chargeTime": 0.0,
+   "editorId": "_10E_SpellSpellWard_NPC",
+   "effects": [
+    {
+     "baseEffect": "00014C:Skyrim.esm",
+     "duration": 0,
+     "magnitude": 53.0
+    },
+    {
+     "baseEffect": "0FCC62:Skyrim.esm",
+     "duration": 0,
+     "magnitude": 53.0
+    }
+   ]
+  },
+  "048013:Skyrim.esm": {
+   "baseCost": 9,
+   "castType": "Concentration",
+   "chargeTime": 0.0,
+   "editorId": "_01E_SpellSpellWard_NPC",
+   "effects": [
+    {
+     "baseEffect": "00014C:Skyrim.esm",
+     "duration": 0,
+     "magnitude": 35.0
+    },
+    {
+     "baseEffect": "0FCC62:Skyrim.esm",
+     "duration": 0,
+     "magnitude": 35.0
+    }
+   ]
+  },
+  "072319:Skyrim.esm": {
+   "baseCost": 10,
+   "castType": "Concentration",
+   "chargeTime": 0.0,
+   "editorId": "NPCWard2",
+   "effects": [
+    {
+     "baseEffect": "00014C:Skyrim.esm",
+     "duration": 0,
+     "magnitude": 100.0
+    },
+    {
+     "baseEffect": "0FCC62:Skyrim.esm",
+     "duration": 0,
+     "magnitude": 100.0
+    }
+   ]
+  },
+  "07231B:Skyrim.esm": {
+   "baseCost": 21,
+   "castType": "Concentration",
+   "chargeTime": 0.0,
+   "editorId": "NPCWard4",
+   "effects": [
+    {
+     "baseEffect": "05AD61:Skyrim.esm",
+     "duration": 0,
+     "magnitude": 170.0
+    },
+    {
+     "baseEffect": "0FCC62:Skyrim.esm",
+     "duration": 0,
+     "magnitude": 170.0
+    }
+   ]
+  },
+  "085607:Skyrim.esm": {
+   "baseCost": 32,
+   "castType": "FireAndForget",
+   "chargeTime": 0.3,
+   "editorId": "_01E_SpellSpellWard",
+   "effects": [
+    {
+     "baseEffect": "000800:WardsShellVariantEnderal.esp",
+     "duration": 10,
+     "magnitude": 38.0
+    },
+    {
+     "baseEffect": "000803:WardsShellVariantEnderal.esp",
+     "duration": 10,
+     "magnitude": 38.0
+    },
+    {
+     "baseEffect": "000801:WardsShellVariantEnderal.esp",
+     "duration": 10,
+     "magnitude": 43.0
+    },
+    {
+     "baseEffect": "000802:WardsShellVariantEnderal.esp",
+     "duration": 10,
+     "magnitude": 48.0
+    }
+   ]
+  },
+  "085654:Skyrim.esm": {
+   "baseCost": 56,
+   "castType": "FireAndForget",
+   "chargeTime": 0.3,
+   "editorId": "_10E_SpellSpellWard",
+   "effects": [
+    {
+     "baseEffect": "000807:WardsShellVariantEnderal.esp",
+     "duration": 11,
+     "magnitude": 58.0
+    },
+    {
+     "baseEffect": "000803:WardsShellVariantEnderal.esp",
+     "duration": 11,
+     "magnitude": 58.0
+    },
+    {
+     "baseEffect": "000809:WardsShellVariantEnderal.esp",
+     "duration": 11,
+     "magnitude": 66.0
+    },
+    {
+     "baseEffect": "00080D:WardsShellVariantEnderal.esp",
+     "duration": 11,
+     "magnitude": 73.0
+    }
+   ]
+  },
+  "085655:Skyrim.esm": {
+   "baseCost": 98,
+   "castType": "FireAndForget",
+   "chargeTime": 0.3,
+   "editorId": "_20E_SpellSpellWard",
+   "effects": [
+    {
+     "baseEffect": "000805:WardsShellVariantEnderal.esp",
+     "duration": 12,
+     "magnitude": 86.0
+    },
+    {
+     "baseEffect": "000803:WardsShellVariantEnderal.esp",
+     "duration": 12,
+     "magnitude": 86.0
+    },
+    {
+     "baseEffect": "00080A:WardsShellVariantEnderal.esp",
+     "duration": 12,
+     "magnitude": 97.0
+    },
+    {
+     "baseEffect": "00080E:WardsShellVariantEnderal.esp",
+     "duration": 12,
+     "magnitude": 108.0
+    }
+   ]
+  },
+  "0F858C:Skyrim.esm": {
+   "baseCost": 140,
+   "castType": "FireAndForget",
+   "chargeTime": 0.3,
+   "editorId": "_30E_SpellSpellWard",
+   "effects": [
+    {
+     "baseEffect": "000806:WardsShellVariantEnderal.esp",
+     "duration": 13,
+     "magnitude": 121.0
+    },
+    {
+     "baseEffect": "000803:WardsShellVariantEnderal.esp",
+     "duration": 13,
+     "magnitude": 121.0
+    },
+    {
+     "baseEffect": "00080B:WardsShellVariantEnderal.esp",
+     "duration": 13,
+     "magnitude": 138.0
+    },
+    {
+     "baseEffect": "00080F:WardsShellVariantEnderal.esp",
+     "duration": 13,
+     "magnitude": 152.0
+    }
+   ]
+  },
+  "0F858D:Skyrim.esm": {
+   "baseCost": 240,
+   "castType": "FireAndForget",
+   "chargeTime": 0.3,
+   "editorId": "_50E_SpellSpellWard",
+   "effects": [
+    {
+     "baseEffect": "000808:WardsShellVariantEnderal.esp",
+     "duration": 15,
+     "magnitude": 198.0
+    },
+    {
+     "baseEffect": "000803:WardsShellVariantEnderal.esp",
+     "duration": 15,
+     "magnitude": 198.0
+    },
+    {
+     "baseEffect": "00080C:WardsShellVariantEnderal.esp",
+     "duration": 15,
+     "magnitude": 226.0
+    },
+    {
+     "baseEffect": "000810:WardsShellVariantEnderal.esp",
+     "duration": 15,
+     "magnitude": 250.0
+    }
+   ]
+  },
+  "0F858E:Skyrim.esm": {
+   "baseCost": 203,
+   "castType": "FireAndForget",
+   "chargeTime": 0.3,
+   "editorId": "_40E_SpellSpellWard",
+   "effects": [
+    {
+     "baseEffect": "000806:WardsShellVariantEnderal.esp",
+     "duration": 14,
+     "magnitude": 154.0
+    },
+    {
+     "baseEffect": "000803:WardsShellVariantEnderal.esp",
+     "duration": 14,
+     "magnitude": 154.0
+    },
+    {
+     "baseEffect": "00080B:WardsShellVariantEnderal.esp",
+     "duration": 14,
+     "magnitude": 175.0
+    },
+    {
+     "baseEffect": "00080F:WardsShellVariantEnderal.esp",
+     "duration": 14,
+     "magnitude": 194.0
+    }
+   ]
+  }
+ }
+}

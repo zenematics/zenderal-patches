@@ -97,6 +97,21 @@ OUT_SHOCK = 'meshes/Zenderal/Caldera/CalderaShockwave.nif'
 VENT_SRC = 'meshes/ApocNew/DestructionFire_Static_VolcanoNew_Fountain.nif'   # Apocalypse's volcano (Skyrim LE format)
 VENT_BSA = os.path.join('Apocalypse - Magic of Skyrim', 'Apocalypse - Magic of Skyrim.bsa')     # under <mods>
 OUT_VENT = 'meshes/Zenderal/Caldera/CalderaVent.nif'
+OUT_FLAMES = 'meshes/Zenderal/Caldera/CalderaFlames.nif'   # the head's flames: enchant art (02-build-records.py 81D)
+FLAME_NODE = 'ZP_CalderaFlames'    # the flames' node: ZP_CalderaTiersScript scales it with the charge
+FLAME_HIDDEN = 0.001               # its scale with no flames (tier 0, and the file's): a local-space particle system
+#                                    under it renders at this size, so 0.001 hides it; exactly 0 would make the
+#                                    emitter-to-system transform singular (the script's FlameScale(0), checked by 02)
+FLAME_BOX = 1.0                    # the emitter box = the head (HEAD_SIZE) times this: born in and on the head
+FLAME_RADIUS = 4.0                 # particle radius at a full charge (node scale 1; Sunrise's dagger flames 2.2)
+FLAME_RADIUS_VAR = 0.8
+FLAME_LIFE = 0.45                  # s (Sunrise's 0.35)
+FLAME_LIFE_VAR = 0.1
+FLAME_SPEED = 6.0
+FLAME_SPEED_VAR = 3.0
+FLAME_GRAVITY = 120.0              # world up: at a full charge they lick ~12 above the head (Sunrise's 90, ~5)
+FLAME_BIRTH = 48.0                 # a second: ~22 flames alive on the head
+FLAME_MAX = 48                     # the particle data's cap
 VENT_SCALE = 0.4                   # the small volcanoes (02-build-records.py reads it for the fountain's bounds)
 VENT_EMITTER = (420.0, 479.8)      # Apocalypse's spray: speed, speed variation (units a second; asserted)
 VENT_GRAVITY = 810.0               # its planar gravity's strength (asserted)
@@ -782,6 +797,79 @@ def build_vent(nif):
     return nif
 
 
+def build_flames(template, torch, centre):
+    """The head's flames: Sunrise's enchant art (Chillrend's ChillrendEnchFX.nif with the held torch's flame look,
+    StingAndRise tools/01 build_rise) with the emitter box on the sledge head, bigger flames, and the particle system
+    under its own node FLAME_NODE at the head's centre, at FLAME_HIDDEN. Chillrend's particle system is local space
+    (world flag 0), so scaling that node sizes the flames (their radius, rise and speed) while new flames are still
+    born in the box: ZP_CalderaTiersScript scales it with the charge, as it swaps the cracked heads."""
+    art = nifse.Nif(template)
+    orig = nifse.Nif(template)
+    assert art.string(0) == 'ChillrendEnchFX'
+    art.strings[0] = b'CalderaFlames'
+    root = art.roots[0]
+    (psys,) = art.find('NiParticleSystem')
+    f, mods, ectl = sr.psys_parts(art, psys)
+    assert f['world'] == 0, 'Chillrend\'s particle system is no longer local space: scaling would not size it'
+    tsys = [k for k in torch.find('NiParticleSystem') if sr.name_of(torch, k) == sr.FLAME_PSYS]
+    assert len(tsys) == 1, tsys
+    tf, tmods, _ = sr.psys_parts(torch, tsys[0])
+    changed = set()
+
+    def put(k, b):
+        art.blocks[k] = bytearray(b)
+        changed.add(k)
+
+    # the torch flame's look: shader, alpha, particle data (8-frame atlas, cap raised), colour and size curves
+    for k, tk in ((f['shader'], tf['shader']), (f['alpha'], tf['alpha'])):
+        assert art.btype(k) == torch.btype(tk) and nifse.net_end(torch.blocks[tk]) == 12
+        put(k, torch.blocks[tk])
+    data = bytearray(torch.blocks[tf['data']])
+    assert struct.unpack_from('<i', data, 0)[0] == 0 and 0 < struct.unpack_from('<H', data, 4)[0] < FLAME_MAX
+    struct.pack_into('<H', data, 4, FLAME_MAX)
+    put(f['data'], data)
+    (col,), (tcol,) = mods['BSPSysSimpleColorModifier'], tmods['BSPSysSimpleColorModifier']
+    put(col, nifse.set_simple_color_values(art.blocks[col], nifse.simple_color_values(torch.blocks[tcol])))
+    (scl,), (tscl,) = mods['BSPSysScaleModifier'], tmods['BSPSysScaleModifier']
+    put(scl, nifse.set_scale_values(art.blocks[scl], nifse.scale_values(torch.blocks[tscl])))
+    # flames anywhere in the head, pushed up in world space
+    whd = tuple(float(x) * FLAME_BOX for x in HEAD_SIZE)
+    (emi,) = mods['NiPSysBoxEmitter']
+    e = nifse.box_emitter(art.blocks[emi])
+    e.update(speed=FLAME_SPEED, speedvar=FLAME_SPEED_VAR, decl=0.0, declvar=math.pi, planar=0.0, planarvar=2 * math.pi,
+             radius=FLAME_RADIUS, radiusvar=FLAME_RADIUS_VAR, life=FLAME_LIFE, lifevar=FLAME_LIFE_VAR, whd=whd)
+    put(emi, nifse.set_box_emitter(art.blocks[emi], e))
+    (spn,) = mods['NiPSysSpawnModifier']
+    put(spn, nifse.set_spawn_life(art.blocks[spn], FLAME_LIFE, FLAME_LIFE_VAR))
+    (rot,) = mods['NiPSysRotationModifier']
+    put(rot, nifse.set_rotation_speed(art.blocks[rot], 0.0, 0.0))        # flames stay upright
+    (grv,) = mods['NiPSysGravityModifier']
+    gobj = struct.unpack_from('<i', art.blocks[grv], nifse.MOD_BASE)[0]
+    put(grv, nifse.set_gravity(art.blocks[grv], (0.0, 0.0, 1.0), FLAME_GRAVITY, 1))
+    t, R, sc = nifse.transform(art.blocks[gobj])
+    put(gobj, nifse.set_transform(art.blocks[gobj], t, np.eye(3), sc))      # the gravity node keeps +Z
+    interp = struct.unpack_from('<i', art.blocks[ectl], 26)[0]
+    assert art.btype(interp) == 'NiFloatInterpolator' and struct.unpack_from('<i', art.blocks[interp], 4)[0] == -1
+    b = bytearray(art.blocks[interp])
+    struct.pack_into('<f', b, 0, FLAME_BIRTH)
+    put(interp, b)
+    # the emitter node on the head's centre; the particle system under the flame node there, which the tier scales
+    put(e['obj'], nifse.set_transform(art.blocks[e['obj']], centre, np.eye(3), 1.0))
+    put(psys, nifse.set_transform(art.blocks[psys], np.zeros(3), np.eye(3), 1.0))
+    _, kids = nifse.node_children(art.blocks[root])
+    assert psys in kids and e['obj'] in kids, kids
+    node = _node(art, FLAME_NODE, 14, centre, FLAME_HIDDEN, [psys])
+    put(root, nifse.set_children(art.blocks[root], [node if k == psys else k for k in kids]))
+    changed.add(node)
+    for k in range(len(orig.blocks)):
+        if k not in changed:
+            assert art.blocks[k] == orig.blocks[k], 'block %d changed' % k
+    print('caldera flames: box %s at %s, radius %.1f, %d a second, %.2f s, gravity %.0f; node %s at %g; %d of %d blocks '
+          'changed' % (np.round(whd, 2), np.round(centre, 2), FLAME_RADIUS, FLAME_BIRTH, FLAME_LIFE, FLAME_GRAVITY,
+                       FLAME_NODE, FLAME_HIDDEN, len(changed), len(art.blocks)))
+    return art
+
+
 def build_shockwave(nif):
     """Fire Storm's ring scaled so its reach (BlastRadiusNode) is the eruption script's ShockRadius."""
     import re
@@ -840,6 +928,27 @@ def main():
     out = build_vent(vent).tobytes()
     assert ns.Nif(out).tobytes() == out
     p = os.path.join(out_root, *OUT_VENT.split('/'))
+    with open(p, 'wb') as fh:
+        fh.write(out)
+    print('wrote %s (%d bytes)' % (p, len(out)))
+    # the head's flames: centred on the head as the mesh has it (the shape's top 2 units are the haft's stub)
+    heads = [k for k in nif.find('BSTriShape') if sr.name_of(nif, k) == 'ZP_CalderaHead0']
+    assert len(heads) == 1, heads
+    hs = nifse.read_trishape(nif.blocks[heads[0]])
+    ht, hR, hsc = nifse.transform(nif.blocks[heads[0]])
+    HP = (hs['pos'][np.unique(hs['tris'])] * hsc) @ hR.T + ht
+    lo, hi = HP.min(0), HP.max(0)
+    head_centre = np.array([(lo[0] + hi[0]) / 2, lo[1] + HEAD_SIZE[1] / 2, (lo[2] + hi[2]) / 2])
+    assert abs((hi[0] - lo[0]) - HEAD_SIZE[0]) < 0.1 and abs((hi[2] - lo[2]) - HEAD_SIZE[2]) < 0.1, (lo, hi)
+    t_src, template = sr.winner(args.mods, mods, sr.ART_TEMPLATE)
+    assert nifse.Nif(template).tobytes() == template
+    print('%-48s from %s' % (sr.ART_TEMPLATE, t_src))
+    _, torch = sr.load(args.mods, mods, sr.TORCH_MESH)
+    out = build_flames(template, torch, head_centre).tobytes()
+    back = nifse.Nif(out)
+    assert back.tobytes() == out
+    sr.check_refs(back)
+    p = os.path.join(out_root, *OUT_FLAMES.split('/'))
     with open(p, 'wb') as fh:
         fh.write(out)
     print('wrote %s (%d bytes)' % (p, len(out)))

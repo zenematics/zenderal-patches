@@ -1,0 +1,9 @@
+FormKey: 0009B7:Zenderal - Pathless Hand.esp
+EditorID: PH_EvidencePage
+Name:
+  TargetLanguage: English
+  Value: 'Torn Ledger Page'
+Model:
+  File: Clutter\Books\NoteTornPaper.nif
+Value: 0
+Weight: 0.5

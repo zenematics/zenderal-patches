@@ -2,7 +2,8 @@ Scriptname ZP_OwlBowQuiverEffect extends ActiveMagicEffect
 {Owl Bow (Zenderal): on the player while the bow is equipped. The endless quiver (Refill); the draw sound, one of
 three air swells in turn, started on arrowAttach (cut to peak at BowDrawn), stopped on a cancelled draw or the next
 draw; on the shot a wing beat, or on every 5th shot the owl's hoot and a guaranteed critical hit (CritReady = 1
-until the next shot; perk CritPerk reads it). Setup() repairs an effect carried over in a save from an older build.}
+until the next shot; perk CritPerk reads it); the arrow right after it, fired SkyPitch degrees or more up, rains ice
+on the nearest enemy (IceRain; skyReady). Setup() repairs an effect carried over in a save from an older build.}
 
 Ammo Property IceArrow Auto
 Sound Property ReleaseHoot Auto
@@ -12,6 +13,16 @@ Sound Property DrawAir3 Auto
 Sound Property ShotFlap Auto
 GlobalVariable Property CritReady Auto
 Perk Property CritPerk Auto
+Spell Property IceShard Auto
+Activator Property EmptyActivator Auto
+Float Property SkyPitch = -40.0 AutoReadOnly       ; GetAngleX: negative is up
+Float Property RainRange = 4000.0 AutoReadOnly
+Float Property RainRadius = 300.0 AutoReadOnly
+Float Property RainSeconds = 4.0 AutoReadOnly
+Float Property RainEvery = 0.12 AutoReadOnly
+Float Property RainHeight = 700.0 AutoReadOnly
+Float Property RainAimed = 0.7 AutoReadOnly          ; share of shards aimed at a hostile in the storm
+Int Property RainRefresh = 4 AutoReadOnly             ; shards between rescans of who is in the storm
 Int Property CritEvery = 5 AutoReadOnly
 Int Property Stock = 50 AutoReadOnly
 
@@ -21,6 +32,7 @@ Int airID = 0
 Int airNext = 0
 Bool drawing = False
 Int shots = 0
+Bool skyReady = False
 
 Event OnEffectStart(Actor akTarget, Actor akCaster)
 	wielder = akTarget
@@ -31,10 +43,10 @@ EndEvent
 ; an effect already running when a save was made keeps that build's registrations and property values
 ; (2026-11-17: every Sound was None), so every event checks this first
 Function Setup()
-	If setupVersion >= 5
+	If setupVersion >= 6
 		Return
 	EndIf
-	setupVersion = 5
+	setupVersion = 6
 	If !wielder
 		wielder = GetTargetActor()
 	EndIf
@@ -64,6 +76,12 @@ Function Setup()
 	EndIf
 	If !CritPerk
 		CritPerk = Game.GetFormFromFile(0x81B, "Zenderal - Owl Bow.esp") as Perk
+	EndIf
+	If !IceShard
+		IceShard = Game.GetFormFromFile(0x81D, "Zenderal - Owl Bow.esp") as Spell
+	EndIf
+	If !EmptyActivator
+		EmptyActivator = Game.GetFormFromFile(0x0B79FF, "Skyrim.esm") as Activator
 	EndIf
 	If CritPerk && !wielder.HasPerk(CritPerk)
 		wielder.AddPerk(CritPerk)
@@ -95,15 +113,128 @@ Event OnAnimationEvent(ObjectReference akSource, String asEventName)
 			shots = 0
 			CritReady.SetValue(1)
 			ReleaseHoot.Play(wielder)
+			skyReady = True                            ; the hoot readies the next arrow's sky shot
 		Else
 			CritReady.SetValue(0)
 			ShotFlap.Play(wielder)
+			If skyReady
+				skyReady = False
+				Float pitch = wielder.GetAngleX()
+				If pitch <= SkyPitch
+					RegisterForSingleUpdate(0.25)      ; the refill first: the rain takes ~5 s on this thread
+					IceRain(pitch)
+				EndIf
+			EndIf
 		EndIf
 		RegisterForSingleUpdate(0.25)
 	ElseIf asEventName == "BowDraw"
 		RegisterForSingleUpdate(0.25)
 	EndIf
 EndEvent
+
+; the sky shot: for RainSeconds, one shard each RainEvery around the nearest hostile actor within RainRange (none:
+; nothing), following it while it lives. RainAimed of them aim at a hostile inside the storm (the target or any other
+; within RainRadius + 100, refreshed every RainRefresh shards), the rest at a random spot within RainRadius (looks).
+; Each is RemoteCast, blamed on the wielder, from an empty activator RainHeight above (never from an actor: an
+; actor casts along its facing); its markers go once the next ten have fallen.
+Function IceRain(Float afPitch)
+	Actor target = NearestHostile(wielder, RainRange)
+	Debug.Trace("[ZP Snowveil rain] sky shot at pitch " + afPitch + ", target " + target)
+	If !target || !IceShard || !EmptyActivator
+		Return
+	EndIf
+	ObjectReference[] marks = new ObjectReference[22]
+	Actor[] inStorm = new Actor[16]
+	Float cx = target.GetPositionX()
+	Float cy = target.GetPositionY()
+	Float cz = target.GetPositionZ()
+	Int count = (RainSeconds / RainEvery) as Int
+	Int k = 0
+	Int nIn = 0
+	While k < count
+		If !target.IsDead()
+			cx = target.GetPositionX()
+			cy = target.GetPositionY()
+			cz = target.GetPositionZ()
+		EndIf
+		If k % RainRefresh == 0
+			nIn = HostilesNear(target, RainRadius + 100.0, inStorm)
+		EndIf
+		Int slot = (k % 11) * 2
+		If marks[slot]
+			marks[slot].Delete()
+			marks[slot + 1].Delete()
+		EndIf
+		ObjectReference top = wielder.PlaceAtMe(EmptyActivator, 1, False, False)
+		ObjectReference ground = wielder.PlaceAtMe(EmptyActivator, 1, False, False)
+		marks[slot] = top
+		marks[slot + 1] = ground
+		Actor victim = None
+		If nIn > 0 && Utility.RandomFloat(0.0, 1.0) < RainAimed
+			victim = inStorm[Utility.RandomInt(0, nIn - 1)]
+			If victim.IsDead() || victim.IsDisabled()
+				victim = None
+			EndIf
+		EndIf
+		If victim
+			top.SetPosition(victim.GetPositionX() + Utility.RandomFloat(-60.0, 60.0), victim.GetPositionY() + Utility.RandomFloat(-60.0, 60.0), victim.GetPositionZ() + RainHeight)
+			IceShard.RemoteCast(top, wielder, victim)
+		Else
+			Float r = RainRadius * Math.Sqrt(Utility.RandomFloat(0.0, 1.0))
+			Float ang = Utility.RandomFloat(0.0, 360.0)
+			Float px = cx + r * Math.Cos(ang)
+			Float py = cy + r * Math.Sin(ang)
+			top.SetPosition(px + Utility.RandomFloat(-40.0, 40.0), py + Utility.RandomFloat(-40.0, 40.0), cz + RainHeight)
+			ground.SetPosition(px, py, cz)
+			IceShard.RemoteCast(top, wielder, ground)
+		EndIf
+		Utility.Wait(RainEvery)
+		k += 1
+	EndWhile
+	Utility.Wait(1.5)
+	Int i = 0
+	While i < marks.Length
+		If marks[i]
+			marks[i].Delete()
+		EndIf
+		i += 1
+	EndWhile
+EndFunction
+
+; the living hostiles within afRange of akCentre into akOut (at most its length); returns how many
+Int Function HostilesNear(Actor akCentre, Float afRange, Actor[] akOut)
+	ObjectReference[] near = PO3_SKSEFunctions.FindAllReferencesOfFormType(akCentre, 62, afRange)   ; 62 = Character
+	Int n = 0
+	Int i = 0
+	While near && i < near.Length && n < akOut.Length
+		Actor a = near[i] as Actor
+		If a && a != wielder && !a.IsDead() && !a.IsDisabled() && !a.IsPlayerTeammate() && a.IsHostileToActor(wielder)
+			akOut[n] = a
+			n += 1
+		EndIf
+		i += 1
+	EndWhile
+	Return n
+EndFunction
+
+Actor Function NearestHostile(Actor akFrom, Float afRange)
+	ObjectReference[] near = PO3_SKSEFunctions.FindAllReferencesOfFormType(akFrom, 62, afRange)   ; 62 = Character
+	Actor best = None
+	Float bestDistance = afRange + 1.0
+	Int i = 0
+	While near && i < near.Length
+		Actor a = near[i] as Actor
+		If a && a != wielder && !a.IsDead() && !a.IsDisabled() && !a.IsPlayerTeammate() && a.IsHostileToActor(wielder)
+			Float d = a.GetDistance(akFrom)
+			If d < bestDistance
+				best = a
+				bestDistance = d
+			EndIf
+		EndIf
+		i += 1
+	EndWhile
+	Return best
+EndFunction
 
 Function StopAir()
 	If airID

@@ -178,6 +178,17 @@ still going: the Fog Wood spawned two themes at once. Re-arm first, then run the
 with a timeout (an aborted tick never clears its flag), as `ZFW_ArenaQuest.OnUpdate` does
 ([`patches/FogWood.md`](../patches/FogWood.md)).
 
+## `GetCurrentRealTime()` restarts at every launch; a saved timestamp does not (2026-11-21)
+
+`Utility.GetCurrentRealTime()` counts seconds since the game was started, from 0 each launch, while a script's
+`Float` timestamps are saved. After a load, `now - since > 2.0` compares two sessions: a wait saved at 3000 s holds
+for 50 minutes, and a timestamp the save lacks (a variable newer than the save, 0) fires at once. The Pathless Hand's
+door opened 2 s after a load because the save knew Ostric had knocked but not when. Its quest scripts read the time
+through a `Clock()` that notices a new session (time going back, or 30 s with no tick) and restarts every running
+wait from now (`PH_IntroQuest`, `PH_TrialQuest`, `PH_JobsQuest`;
+[`patches/PathlessHand.md`](../patches/PathlessHand.md)). Use game time (`GetCurrentGameTime`) when the wait may be
+game time anyway.
+
 ## Never compare an array to None (2026-11-06)
 
 `If myArray == None` compiles but is a **fatal runtime error** (`Error: Cannot cast from None to Actor[]` in the
@@ -193,7 +204,11 @@ it, and a rebuilt plugin with a new value changes nothing for an existing save. 
 to change (a position, a FormID, a version number) belongs in an `AutoReadOnly` property, which the compiler bakes
 into the `.pex` as a literal, and a form looked up by `Game.GetFormFromFile`. New properties (absent from the save)
 do initialise from the plugin. Found when the Fog Wood stone would not move
-([`patches/FogWood.md`](../patches/FogWood.md)).
+([`patches/FogWood.md`](../patches/FogWood.md)). **Again 2026-11-20:** the Pathless Hand's Penny moved to a new
+cell, but saves kept `PH_IntroQuest.PennyCell` on the old one, so the intro never saw the player arrive and the
+gates stayed shut. For an object property whose target changes, **renaming the property** is the quick cure: the new
+name is a new property, read from the plugin, and the save's old value is dropped
+([`patches/PathlessHand.md`](../patches/PathlessHand.md)).
 
 ## `<Global=...>` in objective text needs `UpdateCurrentInstanceGlobal` (2026-11-06)
 

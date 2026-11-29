@@ -1,0 +1,13 @@
+FormKey: 000970:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_Grovewarden_PerkIII
+Description:
+  TargetLanguage: English
+  Value: ''
+NumRanks: 1
+Hidden: True
+Effects:
+- MutagenObjectType: PerkEntryPointModifyValue
+  EntryPoint: ModCommandedActorLimit
+  PerkConditionTabCount: 2
+  Modification: Add
+  Value: 1

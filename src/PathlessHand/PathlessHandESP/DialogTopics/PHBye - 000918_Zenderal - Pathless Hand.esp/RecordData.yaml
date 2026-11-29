@@ -1,0 +1,9 @@
+FormKey: 000918:Zenderal - Pathless Hand.esp
+EditorID: PHBye
+Name:
+  TargetLanguage: English
+  Value: 'PHBye'
+Quest: 000804:Zenderal - Pathless Hand.esp
+Category: Misc
+Subtype: Goodbye
+SubtypeName: GBYE

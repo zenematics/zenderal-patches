@@ -1,0 +1,15 @@
+FormKey: 100FA4:Skyrim.esm
+EditorID: FXFireLarge01LPSD
+Type: Standard
+Category: 071E63:Skyrim.esm
+SoundFiles:
+- data\sound\fx\fx\fire\fx_fire_large_01_lp.wav
+- data\sound\fx\fx\fire\fx_fire_large_02_lp.wav
+- data\sound\fx\fx\fire\fx_fire_large_03_lp.wav
+OutputModel: 0F1B12:Skyrim.esm
+LoopAndRumble:
+  Unknown: 1
+  Loop: Loop
+PercentFrequencyVariance: 5
+Priority: 128
+StaticAttenuation: 11

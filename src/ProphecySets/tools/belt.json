@@ -1,0 +1,29 @@
+{
+ "txst": {
+  "edid": "ZPS_Deathbinder_TexBelt",
+  "diffuse": "Zenderal\\ProphecySets\\Deathbinder\\Belt_d.dds",
+  "normal": "Zenderal\\ProphecySets\\Deathbinder\\Belt_n.dds",
+  "envmask": "Zenderal\\ProphecySets\\Deathbinder\\Belt_m.dds",
+  "env": "cubemaps\\ShinyContrast_e.dds"
+ },
+ "models": {
+  "leiteuhtdkmeshes\\m\\darkknighrobesm_0.nif": [
+   {
+    "name": "belt_2",
+    "index": 4
+   }
+  ],
+  "leiteuhtdkmeshes\\f\\darkknighrobesf_0.nif": [
+   {
+    "name": "belt_2",
+    "index": 3
+   }
+  ],
+  "leiteuhtdkmeshes\\go\\robes_go.nif": [
+   {
+    "name": "belt_2",
+    "index": 2
+   }
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+SpriggitSource:
+  PackageName: Spriggit.Yaml.Skyrim
+  Version: 0.40
+ModKey: Zenderal - Legendary Enemies Tome Fix.esp
+GameRelease: EnderalSE
+ModHeader:
+  Flags:
+  - Small
+  Stats:
+    Version: 1.7
+  Author: Zenderal
+  Description: Legendary Enemies Enhanced's five spell tome reward lists without the tomes EGO retired ("no longer used in the Gameplay Overhaul"). Load after EnderalLegendaryEnemiesEnhanced.esp.
+  MasterReferences:
+  - Master: Skyrim.esm
+    FileSize: 0
+  - Master: Update.esm
+    FileSize: 0
+  - Master: Enderal - Forgotten Stories.esm
+    FileSize: 0
+  - Master: EnderalLegendaryEnemiesEnhanced.esp
+    FileSize: 0
+  INTV: 1

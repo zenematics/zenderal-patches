@@ -1,0 +1,15 @@
+FormKey: 0008DB:Zenderal - Pathless Hand.esp
+EditorID: PH_SetPathlessHandBoots_Ench
+Name:
+  TargetLanguage: English
+  Value: 'The Pathless Hand'
+EnchantmentCost: 386
+EnchantmentAmount: 386
+EnchantType: Enchantment
+Effects:
+- BaseEffect: 07A103:Skyrim.esm
+  Data:
+    Magnitude: 8
+- BaseEffect: 07A105:Skyrim.esm
+  Data:
+    Magnitude: 15

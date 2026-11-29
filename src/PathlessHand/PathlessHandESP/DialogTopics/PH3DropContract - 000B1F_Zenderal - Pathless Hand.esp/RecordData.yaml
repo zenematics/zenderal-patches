@@ -1,0 +1,8 @@
+FormKey: 000B1F:Zenderal - Pathless Hand.esp
+EditorID: PH3DropContract
+Name:
+  TargetLanguage: English
+  Value: 'I''m dropping the contract.'
+Branch: 000B1E:Zenderal - Pathless Hand.esp
+Quest: 0009A0:Zenderal - Pathless Hand.esp
+SubtypeName: CUST

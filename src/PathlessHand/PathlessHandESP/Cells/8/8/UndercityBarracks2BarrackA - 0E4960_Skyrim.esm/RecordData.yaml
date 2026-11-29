@@ -1,0 +1,43 @@
+FormKey: 0E4960:Skyrim.esm
+EditorID: UndercityBarracks2BarrackA
+Version2: 1
+Name:
+  TargetLanguage: English
+  Value: Residential Barrack, Pit Ore
+Flags:
+- IsInteriorCell
+- PublicArea
+Lighting:
+  AmbientColor: '#0016151A'
+  DirectionalColor: '#00151515'
+  FogNearColor: '#000F0F11'
+  FogFar: 4000
+  FogClipDistance: 4100
+  FogPower: 1
+  AmbientColors:
+    DirectionalXPlus: '#0018151B'
+    DirectionalXMinus: '#00131518'
+    DirectionalYPlus: '#0016151A'
+    DirectionalYMinus: '#0016141A'
+    DirectionalZPlus: '#000A0A0B'
+    DirectionalZMinus: '#00211F28'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#000C0D0E'
+  FogMax: 1
+WaterHeight: 0
+Location: 1031E3:Skyrim.esm
+Owner: 103476:Skyrim.esm
+AcousticSpace: 0C5B6B:Skyrim.esm
+Music: 0EEE2D:Skyrim.esm
+ImageSpace: 0CF93A:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 0009D3:Zenderal - Pathless Hand.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: -400.0, -1043.0, -10.0
+    Rotation: 0, 0, 0.000000

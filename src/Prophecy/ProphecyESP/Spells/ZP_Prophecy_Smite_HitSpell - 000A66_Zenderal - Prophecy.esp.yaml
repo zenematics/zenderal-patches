@@ -21,3 +21,23 @@ Effects:
     Data:
       MutagenObjectType: GetRandomPercentConditionData
     ComparisonValue: 15
+  - MutagenObjectType: ConditionFloat
+    CompareOperator: LessThan
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 000B7B:Zenderal - Prophecy.esp
+    ComparisonValue: 4
+- BaseEffect: 000A67:Zenderal - Prophecy.esp
+  Data: {}
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    CompareOperator: LessThan
+    Data:
+      MutagenObjectType: GetRandomPercentConditionData
+    ComparisonValue: 30
+  - MutagenObjectType: ConditionFloat
+    CompareOperator: GreaterThanOrEqualTo
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 000B7B:Zenderal - Prophecy.esp
+    ComparisonValue: 4

@@ -1,0 +1,34 @@
+FormKey: 000A97:Zenderal - Pathless Hand.esp
+EditorID: PH2Farewell04I
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Welcome to the Hand. Work comes from me, coin from Odo for whatever you bring back, and a drink from Tilda if you''re polite.'
+  ScriptNotes: ''
+  Edits: ''
+- EmotionValue: 50
+  ResponseNumber: 2
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Brakk and Bram know your face now. Don''t give them a reason to forget it.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 0008A0:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1

@@ -20,6 +20,12 @@ VirtualMachineAdapter:
       Name: CritPerk
       Object: 00081B:Zenderal - Owl Bow.esp
     - MutagenObjectType: ScriptObjectProperty
+      Name: IceShard
+      Object: 00081D:Zenderal - Owl Bow.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: EmptyActivator
+      Object: 0B79FF:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
       Name: DrawAir1
       Object: 000813:Zenderal - Owl Bow.esp
     - MutagenObjectType: ScriptObjectProperty
@@ -30,7 +36,7 @@ VirtualMachineAdapter:
       Object: 000817:Zenderal - Owl Bow.esp
 Name:
   TargetLanguage: English
-  Value: Snowveil
+  Value: Snowfall
 Flags:
 - NoDuration
 - NoMagnitude

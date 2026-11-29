@@ -1,0 +1,44 @@
+FormKey: 000958:Zenderal - Pathless Hand.esp
+EditorID: PHBen07I1
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+LinkTo:
+- 000948:Zenderal - Pathless Hand.esp
+- 00094B:Zenderal - Pathless Hand.esp
+- 00094E:Zenderal - Pathless Hand.esp
+- 000951:Zenderal - Pathless Hand.esp
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'A client. A rich one, a nervous one. Comes down twice a year smelling of perfume and fear.'
+  ScriptNotes: ''
+  Edits: ''
+- EmotionValue: 50
+  ResponseNumber: 2
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Funny thing, though. For a man so frightened of the Undercity, he''s never once asked me the way.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 0008A2:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000805:Zenderal - Pathless Hand.esp
+  ComparisonValue: 0

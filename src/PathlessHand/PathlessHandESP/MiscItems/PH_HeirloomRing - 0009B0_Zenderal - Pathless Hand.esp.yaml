@@ -1,0 +1,9 @@
+FormKey: 0009B0:Zenderal - Pathless Hand.esp
+EditorID: PH_HeirloomRing
+Name:
+  TargetLanguage: English
+  Value: 'Family Signet Ring'
+Model:
+  File: Armor\AmuletsandRings\GoldRingGO.nif
+Value: 0
+Weight: 0.5

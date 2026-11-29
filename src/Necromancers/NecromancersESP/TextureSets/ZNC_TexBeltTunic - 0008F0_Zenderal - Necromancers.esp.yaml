@@ -1,0 +1,7 @@
+FormKey: 0008F0:Zenderal - Necromancers.esp
+EditorID: ZNC_TexBeltTunic
+Diffuse: Zenderal\Necromancers\BeltTunic_d.dds
+NormalOrGloss: Zenderal\Necromancers\BeltTunic_n.dds
+EnvironmentMaskOrSubsurfaceTint: Zenderal\Necromancers\BeltTunic_m.dds
+Environment: cubemaps\ShinyContrast_e.dds
+Flags: []

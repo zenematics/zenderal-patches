@@ -1,0 +1,13 @@
+FormKey: 10EEA0:Skyrim.esm
+EditorID: AMBDungeonDwemerFlameLPSD
+Type: Standard
+Category: 00080D:Reverb and Ambiance Overhaul - Enderal.esp
+SoundFiles:
+- data\sound\fx\amb\dungeon\dwemer\amb_dungeon_dwemer_flame_01_lp.wav
+- data\sound\fx\amb\dungeon\dwemer\amb_dungeon_dwemer_flame_02_lp.wav
+OutputModel: 0E324B:Skyrim.esm
+LoopAndRumble:
+  Loop: Loop
+PercentFrequencyVariance: 4
+Priority: 128
+StaticAttenuation: 8

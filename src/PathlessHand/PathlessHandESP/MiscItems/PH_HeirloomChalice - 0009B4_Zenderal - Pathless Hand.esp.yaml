@@ -1,0 +1,9 @@
+FormKey: 0009B4:Zenderal - Pathless Hand.esp
+EditorID: PH_HeirloomChalice
+Name:
+  TargetLanguage: English
+  Value: 'Jewelled Silver Chalice'
+Model:
+  File: LilaMue\Clutter\Dishes\Silver\LMSilverGoblet03.nif
+Value: 0
+Weight: 0.5

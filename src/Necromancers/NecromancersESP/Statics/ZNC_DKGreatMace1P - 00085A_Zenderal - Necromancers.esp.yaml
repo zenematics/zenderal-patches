@@ -1,0 +1,10 @@
+FormKey: 00085A:Zenderal - Necromancers.esp
+EditorID: ZNC_DKGreatMace1P
+FormVersion: 39
+Model:
+  File: LeiteUHTDKmeshes\weapons\greatmace.nif
+  Data: '[]'
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

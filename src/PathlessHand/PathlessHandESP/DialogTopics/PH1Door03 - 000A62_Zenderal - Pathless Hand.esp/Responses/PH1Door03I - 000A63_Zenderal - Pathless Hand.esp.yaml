@@ -1,0 +1,23 @@
+FormKey: 000A63:Zenderal - Pathless Hand.esp
+EditorID: PH1Door03I
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Still paying people to walk you, I see.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 0008A3:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1

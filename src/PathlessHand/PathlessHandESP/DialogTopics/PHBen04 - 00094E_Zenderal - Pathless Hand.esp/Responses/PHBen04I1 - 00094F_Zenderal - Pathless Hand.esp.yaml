@@ -1,0 +1,39 @@
+FormKey: 00094F:Zenderal - Pathless Hand.esp
+EditorID: PHBen04I1
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+LinkTo:
+- 000948:Zenderal - Pathless Hand.esp
+- 00094B:Zenderal - Pathless Hand.esp
+- 000951:Zenderal - Pathless Hand.esp
+- 000957:Zenderal - Pathless Hand.esp
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Tilda pours, listens and remembers. Half our jobs start with something a drunk said at her bar.'
+  ScriptNotes: ''
+  Edits: ''
+- EmotionValue: 50
+  ResponseNumber: 2
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Odo once sold a man his own boots. The man thanked him.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 0008A2:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1

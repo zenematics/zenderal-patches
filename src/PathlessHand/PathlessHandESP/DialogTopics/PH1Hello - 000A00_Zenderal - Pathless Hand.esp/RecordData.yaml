@@ -1,0 +1,9 @@
+FormKey: 000A00:Zenderal - Pathless Hand.esp
+EditorID: PH1Hello
+Name:
+  TargetLanguage: English
+  Value: 'PH1Hello'
+Quest: 000987:Zenderal - Pathless Hand.esp
+Category: Misc
+Subtype: Hello
+SubtypeName: HELO

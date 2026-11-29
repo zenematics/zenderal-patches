@@ -1,0 +1,9 @@
+FormKey: 0009B5:Zenderal - Pathless Hand.esp
+EditorID: PH_EvidenceLetter
+Name:
+  TargetLanguage: English
+  Value: 'Forged Letter'
+Model:
+  File: Clutter\Books\NoteBorder11.nif
+Value: 0
+Weight: 0.5

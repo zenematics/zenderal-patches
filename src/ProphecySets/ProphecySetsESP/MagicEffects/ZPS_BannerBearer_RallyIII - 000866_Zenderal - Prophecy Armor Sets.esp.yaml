@@ -1,0 +1,27 @@
+FormKey: 000866:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_BannerBearer_RallyIII
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZPS_BannerRallyEffect
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: RallyActive
+      Object: 000878:Zenderal - Prophecy Armor Sets.esp
+Name:
+  TargetLanguage: English
+  Value: 'Banner-Bearer: Set Bonus (III)'
+Flags:
+- Recover
+- NoDuration
+- NoMagnitude
+- NoArea
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+DualCastScale: 1
+PerkToApply: 000871:Zenderal - Prophecy Armor Sets.esp
+CastingSoundLevel: Normal
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: 'While 3 or more enemies are near you in combat, your melee attacks do 10% more damage.'

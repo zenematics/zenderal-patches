@@ -1,0 +1,36 @@
+FormKey: 000B02:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_Deathbinder_LEITECrownedDarkKnightHelmetHoodedAAARG__
+FormVersion: 39
+BodyTemplate:
+  FirstPersonFlags:
+  - Hair
+  - LongHair
+  - Ears
+  - 0x4000
+  Flags:
+  - 0x200
+  - 0x2000
+  - 0x8000
+  - 0x10000
+  - 0x20000
+  - 0x80000
+  - 0x400000
+  - 0x800000
+  ArmorType: Clothing
+Race: 013740:Skyrim.esm
+Priority:
+  Male: 10
+  Female: 10
+WeightSliderEnabled:
+  Male: False
+  Female: False
+WorldModel:
+  Male:
+    File: LeiteUHTDKmeshes\m\crownedhelmethoodedMARG.nif
+    Data: '[]'
+  Female:
+    File: LeiteUHTDKmeshes\f\crownedhelmethoodedFARG.nif
+    Data: '[]'
+AdditionalRaces:
+- 013740:Skyrim.esm
+- 08883A:Skyrim.esm

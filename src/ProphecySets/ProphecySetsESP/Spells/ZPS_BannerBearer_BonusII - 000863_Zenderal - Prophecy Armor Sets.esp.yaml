@@ -1,0 +1,17 @@
+FormKey: 000863:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_BannerBearer_BonusII
+Name:
+  TargetLanguage: English
+  Value: 'Banner-Bearer: Set Bonus (II)'
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'Power attacks cost 20% less Stamina.'
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Ability
+CastType: ConstantEffect
+Effects:
+- BaseEffect: 000865:Zenderal - Prophecy Armor Sets.esp
+  Data: {}

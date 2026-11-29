@@ -1,0 +1,9 @@
+FormKey: 0009B6:Zenderal - Pathless Hand.esp
+EditorID: PH_EvidenceCoin
+Name:
+  TargetLanguage: English
+  Value: 'Rhalâta Blood Coin'
+Model:
+  File: Enderal\TESA\ResourceKit\Clutter\Ayleid\AyleidCoin01.nif
+Value: 0
+Weight: 0.5

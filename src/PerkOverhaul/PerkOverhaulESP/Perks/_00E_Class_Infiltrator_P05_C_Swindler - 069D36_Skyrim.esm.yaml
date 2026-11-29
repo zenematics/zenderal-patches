@@ -1,0 +1,55 @@
+FormKey: 069D36:Skyrim.esm
+EditorID: _00E_Class_Infiltrator_P05_C_Swindler
+Name:
+  TargetLanguage: English
+  Value: 'Infiltrator: Swindler'
+Description:
+  TargetLanguage: English
+  Value: Pickpocketing pennies is 50 percent easier.
+NumRanks: 1
+Playable: True
+Effects:
+- MutagenObjectType: PerkEntryPointModifyValue
+  Conditions:
+  - RunOnTabIndex: 2
+    Conditions:
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: GetIsIDConditionData
+        Object: 00000F:Skyrim.esm
+      ComparisonValue: 1
+  EntryPoint: ModPickpocketChance
+  PerkConditionTabCount: 3
+  Modification: Add
+  Value: 25
+- MutagenObjectType: PerkEntryPointModifyValue
+  Conditions:
+  - RunOnTabIndex: 2
+    Conditions:
+    - MutagenObjectType: ConditionFloat
+      Flags:
+      - OR
+      Data:
+        MutagenObjectType: HasKeywordConditionData
+        Keyword: 0914EF:Skyrim.esm
+      ComparisonValue: 1
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: HasKeywordConditionData
+        Keyword: 08F95A:Skyrim.esm
+      ComparisonValue: 1
+  EntryPoint: ModPickpocketChance
+  PerkConditionTabCount: 3
+  Modification: Add
+  Value: 25
+- MutagenObjectType: PerkEntryPointModifyValue
+  Conditions:
+  - RunOnTabIndex: 2
+    Conditions:
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: IsPoisonConditionData
+      ComparisonValue: 1
+  EntryPoint: ShouldApplyPlacedItem
+  PerkConditionTabCount: 3
+  Value: 1

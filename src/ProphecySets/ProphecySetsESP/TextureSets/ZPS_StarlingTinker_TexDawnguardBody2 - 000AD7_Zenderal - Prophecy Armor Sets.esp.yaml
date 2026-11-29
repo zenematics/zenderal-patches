@@ -1,0 +1,7 @@
+FormKey: 000AD7:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_StarlingTinker_TexDawnguardBody2
+Diffuse: Zenderal\ProphecySets\StarlingTinker\DawnguardBody2_d.dds
+NormalOrGloss: Zenderal\ProphecySets\StarlingTinker\DawnguardBody1_n.dds
+EnvironmentMaskOrSubsurfaceTint: Zenderal\ProphecySets\StarlingTinker\DawnguardBody_m.dds
+Environment: Zenderal\StingAndRise\RiseGold_e.dds
+Flags: []

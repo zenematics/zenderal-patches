@@ -1,0 +1,9 @@
+FormKey: 0009B2:Zenderal - Pathless Hand.esp
+EditorID: PH_HeirloomGoblet
+Name:
+  TargetLanguage: English
+  Value: 'Engraved Golden Goblet'
+Model:
+  File: Clutter\Quest\TGGoldenGoblet01.nif
+Value: 0
+Weight: 0.5

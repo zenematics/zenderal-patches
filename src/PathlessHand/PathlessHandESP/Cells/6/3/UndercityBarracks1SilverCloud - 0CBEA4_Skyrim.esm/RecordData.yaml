@@ -1,0 +1,41 @@
+FormKey: 0CBEA4:Skyrim.esm
+EditorID: UndercityBarracks1SilverCloud
+Name:
+  TargetLanguage: English
+  Value: Undercity, The Silver Cloud
+Flags:
+- IsInteriorCell
+- HasWater
+- PublicArea
+Lighting:
+  AmbientColor: '#001A110F'
+  DirectionalColor: '#00121110'
+  FogNearColor: '#000E0B0A'
+  FogFar: 3000
+  FogClipDistance: 4100
+  FogPower: 1
+  AmbientColors:
+    DirectionalXPlus: '#001C110F'
+    DirectionalXMinus: '#0017110E'
+    DirectionalYPlus: '#001A110F'
+    DirectionalYMinus: '#001A100F'
+    DirectionalZPlus: '#000C0806'
+    DirectionalZMinus: '#00271917'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#000B0504'
+  FogMax: 1
+WaterHeight: 0
+Owner: 030FB1:Skyrim.esm
+AcousticSpace: 0C5B6B:Skyrim.esm
+ImageSpace: 0A2687:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 0009D4:Zenderal - Pathless Hand.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 516.0, 1799.0, -172.0
+    Rotation: 0, 0, 0.000000

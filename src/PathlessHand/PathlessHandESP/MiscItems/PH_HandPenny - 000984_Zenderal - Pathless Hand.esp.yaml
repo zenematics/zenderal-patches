@@ -1,0 +1,9 @@
+FormKey: 000984:Zenderal - Pathless Hand.esp
+EditorID: PH_HandPenny
+Name:
+  TargetLanguage: English
+  Value: 'Pathless Hand Penny'
+Model:
+  File: Clutter\Coin01.nif
+Value: 1
+Weight: 0

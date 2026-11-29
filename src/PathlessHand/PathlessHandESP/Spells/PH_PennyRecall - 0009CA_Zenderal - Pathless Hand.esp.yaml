@@ -1,0 +1,15 @@
+FormKey: 0009CA:Zenderal - Pathless Hand.esp
+EditorID: PH_PennyRecall
+Name:
+  TargetLanguage: English
+  Value: 'Teleport to the Honest Penny'
+BaseCost: 0
+Flags:
+- ManualCostCalc
+- NoAbsorbOrReflect
+CastType: FireAndForget
+TargetType: Self
+Effects:
+- BaseEffect: 0009CB:Zenderal - Pathless Hand.esp
+  Data:
+    Duration: 10

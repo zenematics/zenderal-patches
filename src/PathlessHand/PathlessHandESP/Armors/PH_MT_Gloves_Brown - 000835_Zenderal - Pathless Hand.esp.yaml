@@ -1,0 +1,32 @@
+FormKey: 000835:Zenderal - Pathless Hand.esp
+EditorID: PH_MT_Gloves_Brown
+MajorFlags:
+- NonPlayable
+Name:
+  TargetLanguage: English
+  Value: 'Pathless Hand Gloves'
+WorldModel:
+  Male:
+    Model:
+      File: Fafny stash\Master Thief\GO_Gauntlets.nif
+      Data: 0x020000000000000000000000
+      AlternateTextures:
+      - Name: GO_Gloves
+        NewTexture: 000832:Zenderal - Pathless Hand.esp
+  Female:
+    Model:
+      File: Fafny stash\Master Thief\GO_Gauntlets.nif
+      Data: 0x020000000000000000000000
+      AlternateTextures:
+      - Name: GO_Gloves
+        NewTexture: 000832:Zenderal - Pathless Hand.esp
+BodyTemplate:
+  FirstPersonFlags:
+  - Hands
+  ActsLike44: True
+Race: 000019:Skyrim.esm
+Armature:
+- 000836:Zenderal - Pathless Hand.esp
+Value: 25
+Weight: 1
+ArmorRating: 9

@@ -1,0 +1,19 @@
+FormKey: 00080E:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_DodgeRollSp
+Name:
+  TargetLanguage: English
+  Value: Dodge Roll
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- NoAbsorbOrReflect
+- NoDualCastModification
+CastType: FireAndForget
+TargetType: Self
+Effects:
+- BaseEffect: 00080F:Zenderal - Perk Overhaul.esp
+  Data:
+    Magnitude: 0
+    Duration: 1

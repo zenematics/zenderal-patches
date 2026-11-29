@@ -9,7 +9,10 @@ Int Property Berries = 1 Auto
 
 Event OnEffectStart(Actor akTarget, Actor akCaster)
 	If akCaster && akTarget && akTarget.IsDead()
-		akCaster.RestoreActorValue("Health", GetMagnitude())
+		; 2026-11-19 (AmiableGlobe: a Goodberry and a plant, no heal): the effect is Detrimental since 2026-11-12 (so a
+		; corpse accepts it), and GetMagnitude() reports a detrimental effect's magnitude as a NEGATIVE number; restoring
+		; -20 Health did nothing. The heal takes the magnitude's absolute value.
+		akCaster.RestoreActorValue("Health", Math.Abs(GetMagnitude()))
 		If Goodberry && Berries > 0
 			akCaster.AddItem(Goodberry, Berries)
 		EndIf

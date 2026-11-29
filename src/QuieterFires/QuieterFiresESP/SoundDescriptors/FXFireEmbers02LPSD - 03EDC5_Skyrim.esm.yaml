@@ -1,0 +1,17 @@
+FormKey: 03EDC5:Skyrim.esm
+EditorID: FXFireEmbers02LPSD
+Type: Standard
+Category: 09F254:Skyrim.esm
+SoundFiles:
+- fx\fx\fire\fx_fire_embers_02_lp.wav
+- data\sound\fx\fx\fire\fx_fire_embers_02a_lp.wav
+- data\sound\fx\fx\fire\fx_fire_embers_02b_lp.wav
+- data\sound\fx\fx\fire\fx_fire_embers_02c_lp.wav
+OutputModel: 0E322C:Skyrim.esm
+LoopAndRumble:
+  Unknown: 1
+  Loop: Loop
+PercentFrequencyVariance: 10
+Priority: 128
+Variance: 2
+StaticAttenuation: 16

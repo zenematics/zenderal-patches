@@ -1,0 +1,152 @@
+FormKey: 0009C7:Zenderal - Pathless Hand.esp
+EditorID: PH_ClientFemale2
+Configuration:
+  Flags:
+  - Unique
+  - Female
+  Level:
+    MutagenObjectType: NpcLevel
+    Level: 1
+  SpeedMultiplier: 100
+  DispositionBase: 35
+  TemplateFlags:
+  - Traits
+Factions:
+- Faction: 0009BC:Zenderal - Pathless Hand.esp
+  Fluff: 0x000000
+Voice: 14CE50:Skyrim.esm
+Template: 0EEE49:Skyrim.esm
+Race: 013741:Skyrim.esm
+AttackRace: 013741:Skyrim.esm
+AIData:
+  Aggression: Unaggressive
+  Confidence: Cowardly
+  EnergyLevel: 50
+  Mood: Neutral
+  Assistance: HelpsAllies
+  AggroRadiusBehavior: False
+  Warn: 1300
+  WarnOrAttack: 800
+  Attack: 800
+Packages:
+- 0B8178:Skyrim.esm
+Class: 042DC6:Skyrim.esm
+Name:
+  TargetLanguage: English
+  Value: 'Pathless Prisoner'
+PlayerSkills:
+  SkillValues:
+  - Key: OneHanded
+    Value: 5
+  - Key: TwoHanded
+    Value: 5
+  - Key: Archery
+    Value: 5
+  - Key: Block
+    Value: 5
+  - Key: Smithing
+    Value: 5
+  - Key: HeavyArmor
+    Value: 5
+  - Key: LightArmor
+    Value: 5
+  - Key: Pickpocket
+    Value: 5
+  - Key: Lockpicking
+    Value: 5
+  - Key: Sneak
+    Value: 5
+  - Key: Alchemy
+    Value: 5
+  - Key: Speech
+    Value: 5
+  - Key: Alteration
+    Value: 5
+  - Key: Conjuration
+    Value: 5
+  - Key: Destruction
+    Value: 5
+  - Key: Illusion
+    Value: 5
+  - Key: Restoration
+    Value: 5
+  - Key: Enchanting
+    Value: 5
+  SkillOffsets:
+  - Key: OneHanded
+    Value: 0
+  - Key: TwoHanded
+    Value: 0
+  - Key: Archery
+    Value: 0
+  - Key: Block
+    Value: 0
+  - Key: Smithing
+    Value: 0
+  - Key: HeavyArmor
+    Value: 0
+  - Key: LightArmor
+    Value: 0
+  - Key: Pickpocket
+    Value: 0
+  - Key: Lockpicking
+    Value: 0
+  - Key: Sneak
+    Value: 0
+  - Key: Alchemy
+    Value: 0
+  - Key: Speech
+    Value: 0
+  - Key: Alteration
+    Value: 0
+  - Key: Conjuration
+    Value: 0
+  - Key: Destruction
+    Value: 0
+  - Key: Illusion
+    Value: 0
+  - Key: Restoration
+    Value: 0
+  - Key: Enchanting
+    Value: 0
+  Health: 108
+  Magicka: 20035
+  Stamina: 19777
+  GearedUpWeapons: 1
+HeadParts:
+- 0EAA77:Skyrim.esm
+- 0F81CF:Skyrim.esm
+HairColor: 0A0433:Skyrim.esm
+NAM5: 255
+Height: 1
+Weight: 6
+SoundLevel: Normal
+DefaultOutfit: 028B58:Skyrim.esm
+HeadTexture: 0F2058:Skyrim.esm
+TextureLighting: '#00B9B3AA'
+FaceMorph:
+  JawUpVsDown: -0.72
+  JawNarrowVsWide: -0.98
+  CheeksUpVsDown: 0.100000024
+  CheeksForwardVsBack: -0.7
+  EyesUpVsDown: -0.8
+  EyesInVsOut: -0.07999998
+  BrowsUpVsDown: -0.82
+  BrowsInVsOut: -0.58000004
+  BrowsForwardVsBack: -0.19999999
+  ChinUpVsDown: 0.29999995
+  ChinUnderbiteVsOverbite: -0.39999998
+  EyesForwardVsBack: -0.44
+FaceParts:
+  Nose: 17
+  Eyes: 13
+  Mouth: 18
+TintLayers:
+- Index: 16
+  Color: '#00B9B3AA'
+  InterpolationValue: 1
+  Preset: 651
+- Index: 23
+  Color: '#00A95452'
+  InterpolationValue: 0.37
+  Preset: 704

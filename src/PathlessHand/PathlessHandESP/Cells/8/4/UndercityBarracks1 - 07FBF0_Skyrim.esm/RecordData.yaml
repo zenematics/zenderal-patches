@@ -1,0 +1,43 @@
+FormKey: 07FBF0:Skyrim.esm
+EditorID: UndercityBarracks1
+Name:
+  TargetLanguage: English
+  Value: Undercity, Barracks
+Flags:
+- IsInteriorCell
+- HasWater
+- PublicArea
+Lighting:
+  AmbientColor: '#00171820'
+  DirectionalColor: '#001D1716'
+  FogNearColor: '#0020201C'
+  FogFar: 5000
+  FogClipDistance: 5000
+  FogPower: 0.8
+  AmbientColors:
+    DirectionalXPlus: '#00131319'
+    DirectionalXMinus: '#00101316'
+    DirectionalYPlus: '#00121318'
+    DirectionalYMinus: '#00121218'
+    DirectionalZPlus: '#0008090A'
+    DirectionalZMinus: '#001B1C25'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#000F0F0F'
+  FogMax: 1
+LightingTemplate: 05558C:Skyrim.esm
+WaterHeight: 0
+Location: 103392:Skyrim.esm
+AcousticSpace: 0C5B6D:Skyrim.esm
+Music: 074A75:Skyrim.esm
+ImageSpace: 0CF93A:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 0009D2:Zenderal - Pathless Hand.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: -1790.0, 196.0, -333.0
+    Rotation: 0, 0, 0.000000

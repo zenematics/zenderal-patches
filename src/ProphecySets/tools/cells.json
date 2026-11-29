@@ -1,0 +1,5523 @@
+{
+ "09FD56:Skyrim.esm": {
+  "set": "LightbornPenitent",
+  "headers": [
+   "Skyrim.esm",
+   "Enderal - Forgotten Stories.esm",
+   "Enderal SE - Gameplay Overhaul.esp",
+   "EVGAT_Enderal.esp"
+  ],
+  "foreign": {
+   "00086A:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "00086B:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "00086D:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "000865:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "00086C:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "0B1CE6:Skyrim.esm": [
+    [
+     "EVGAT_Enderal.esp",
+     "override"
+    ]
+   ],
+   "0B1AE4:Skyrim.esm": [
+    [
+     "EVGAT_Enderal.esp",
+     "override"
+    ]
+   ],
+   "00086E:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ]
+  }
+ },
+ "010A84:Skyrim.esm": {
+  "set": "BannerBearer",
+  "headers": [
+   "Skyrim.esm",
+   "Enderal_Occlusioned_Dungeons.esp"
+  ],
+  "foreign": {
+   "00082F:Enderal_Occlusioned_Dungeons.esp": [
+    [
+     "Enderal_Occlusioned_Dungeons.esp",
+     "new"
+    ]
+   ],
+   "000834:Enderal_Occlusioned_Dungeons.esp": [
+    [
+     "Enderal_Occlusioned_Dungeons.esp",
+     "new"
+    ]
+   ],
+   "00082E:Enderal_Occlusioned_Dungeons.esp": [
+    [
+     "Enderal_Occlusioned_Dungeons.esp",
+     "new"
+    ]
+   ],
+   "000830:Enderal_Occlusioned_Dungeons.esp": [
+    [
+     "Enderal_Occlusioned_Dungeons.esp",
+     "new"
+    ]
+   ],
+   "000831:Enderal_Occlusioned_Dungeons.esp": [
+    [
+     "Enderal_Occlusioned_Dungeons.esp",
+     "new"
+    ]
+   ],
+   "000832:Enderal_Occlusioned_Dungeons.esp": [
+    [
+     "Enderal_Occlusioned_Dungeons.esp",
+     "new"
+    ]
+   ],
+   "000833:Enderal_Occlusioned_Dungeons.esp": [
+    [
+     "Enderal_Occlusioned_Dungeons.esp",
+     "new"
+    ]
+   ],
+   "00082D:Enderal_Occlusioned_Dungeons.esp": [
+    [
+     "Enderal_Occlusioned_Dungeons.esp",
+     "new"
+    ]
+   ]
+  }
+ },
+ "05A727:Skyrim.esm": {
+  "set": "Bloodsworn",
+  "headers": [
+   "Skyrim.esm",
+   "Enderal - Forgotten Stories.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "foreign": {}
+ },
+ "0D24BD:Skyrim.esm": {
+  "set": "PowderDuelist",
+  "headers": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "foreign": {}
+ },
+ "06E4F1:Skyrim.esm": {
+  "set": "StarseerRanger",
+  "headers": [
+   "Skyrim.esm"
+  ],
+  "foreign": {}
+ },
+ "079F43:Skyrim.esm": {
+  "set": "Grovewarden",
+  "headers": [
+   "Skyrim.esm",
+   "Enderal - Forgotten Stories.esm",
+   "Enderal SE - Gameplay Overhaul.esp",
+   "EVGAT_Enderal.esp"
+  ],
+  "foreign": {
+   "0008C8:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "0008C7:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "0008C9:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ]
+  }
+ },
+ "0B525D:Skyrim.esm": {
+  "set": "Veilwalker",
+  "headers": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "foreign": {}
+ },
+ "076E70:Skyrim.esm": {
+  "set": "DustPitBrawler",
+  "headers": [
+   "Skyrim.esm",
+   "Enderal - Forgotten Stories.esm",
+   "EGO SE - Secure Chests.esp",
+   "Dust Pit Revised.esp"
+  ],
+  "foreign": {
+   "02F2F5:Enderal - Forgotten Stories.esm": [
+    [
+     "EGO SE - Secure Chests.esp",
+     "override"
+    ]
+   ],
+   "0439BA:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "002118:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "13EB50:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "13EB20:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "02E0A6:Enderal - Forgotten Stories.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "006BF5:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "004357:Enderal - Forgotten Stories.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0087BB:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "13EB46:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "047CEF:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "02E0A3:Enderal - Forgotten Stories.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "043976:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0087BA:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "02EFC0:Enderal - Forgotten Stories.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "043C22:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "043C1C:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "043996:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0087B8:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "047CEE:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00AD16:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "047C36:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "02E567:Enderal - Forgotten Stories.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "13EB24:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "047CEB:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00AD19:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0439B4:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "13EB1E:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "002119:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "043994:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "13EB45:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "006BF3:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "02E0A4:Enderal - Forgotten Stories.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "047CF0:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "006BF2:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "147E67:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "043BC1:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07722A:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "13EB2E:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0087B9:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A7D6:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "043C07:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "077315:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "077313:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "02F2EF:Enderal - Forgotten Stories.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "02EFC3:Enderal - Forgotten Stories.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "13EB28:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "02F2F1:Enderal - Forgotten Stories.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "077291:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "13EB27:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A6ED:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "13EB29:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "02E0A7:Enderal - Forgotten Stories.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "04397D:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "10D1E4:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "047CEC:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "13EB5F:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "043C09:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "02F2EE:Enderal - Forgotten Stories.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "043980:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "13EB26:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "002116:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "113121:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0087BE:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "005F6F:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A746:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "02E0A5:Enderal - Forgotten Stories.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "13EB47:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "13EB21:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "047CEA:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "13EB22:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "043BF5:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "02EFBF:Enderal - Forgotten Stories.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "043BF3:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "02E56C:Enderal - Forgotten Stories.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "006BF4:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "147E66:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00B9B6:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "002114:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A7D5:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "13EB17:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "043BC0:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "043C18:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "13EB48:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "02EFC2:Enderal - Forgotten Stories.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "13EB1D:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018F02:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A773:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A778:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "01820C:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0087A7:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A76D:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018EDB:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01432D:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077271:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018EE5:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018EF8:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077302:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "006BFA:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A75C:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00AD38:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772E4:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0104E5:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "008788:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "008785:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00876A:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "009437:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "047CDF:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00BA13:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "006BF9:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0181FB:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018F1F:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "004691:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A6F2:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0020FB:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A784:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "019BBD:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018F1E:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00BA0F:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077270:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "019BBE:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018F3B:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018ECF:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07728D:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "01436D:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "014384:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772D9:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A700:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A77E:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018243:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018F3A:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00B9C4:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01823F:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A74A:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "009430:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018F28:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0104F7:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00BA2A:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00B9E5:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A7A9:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A6F8:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018EE3:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A6FD:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "01435A:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018F04:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018222:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018F0C:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00F860:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "014361:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018232:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A6F6:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018F01:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772BD:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00876F:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772D7:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "017564:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018233:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01437F:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00B9F2:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A6EF:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "006C00:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "019BB9:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07730C:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00B9E3:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01436F:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018220:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "017551:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "017550:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018228:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A708:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00942D:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772E2:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A75A:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018EC1:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "008787:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0104E9:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018EC4:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018F06:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "010503:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "014373:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018EC7:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A767:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0772CD:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00B9EB:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A77A:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018ED2:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00877B:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01433B:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077292:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "01433E:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A7AB:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "014328:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "006BEF:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "006BED:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "006BF6:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00B9BF:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "014338:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772C2:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A6FE:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "077306:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A706:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "006BE1:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00AD3C:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01A830:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A76E:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "01B4A2:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A7A6:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "003A0C:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A781:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0087A0:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018EE0:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "007872:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "014390:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A7A5:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A6F4:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018F37:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018241:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077234:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0087AF:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018F36:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "02E569:Enderal - Forgotten Stories.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "043BF7:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A721:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A6FA:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A7A7:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "01821A:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "014351:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01B49E:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "047CE4:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "02F439:Enderal - Forgotten Stories.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00F870:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00878D:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018EC5:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07730B:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "01755D:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A702:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0772DB:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00146F:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00AD1C:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0087AC:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00BA17:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018EF5:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0181EE:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A77F:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018F0F:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01432F:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A777:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0087B5:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0087B1:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00B9C2:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A7A4:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A785:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "077252:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A7A8:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018F03:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A7B0:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0104F5:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01CD7E:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018F20:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00B9CE:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "017558:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01435D:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018EBD:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00BA22:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018EBA:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A6F3:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "02C5EC:Enderal - Forgotten Stories.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018F30:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00AD2E:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "008779:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "014334:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772D6:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00B9F4:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01823E:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772E5:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00B9C1:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772ED:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00BA01:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772B6:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A77B:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018244:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018EB8:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A703:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A701:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "131521:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "01436E:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00879C:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772BF:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018F00:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "017563:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00AD20:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07726B:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A7AC:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "077263:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "02E572:Enderal - Forgotten Stories.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00B9CC:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "02E571:Enderal - Forgotten Stories.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "077223:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "014369:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "006BE7:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "043C0F:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018F2D:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A7AF:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "009431:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077308:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00F875:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01437E:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A752:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07720C:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "047CE0:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00877F:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "008798:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "014381:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018F22:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A780:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "019BBB:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00BA23:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772E0:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A757:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00BA28:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0104EA:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0104F1:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07730F:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018246:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0181F0:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "043BF9:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018EBF:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "047CE8:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "006BFB:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07724A:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018F16:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772F9:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0104E6:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00F871:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A742:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "01433D:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077233:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A775:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018EF7:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0087A1:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00B9FE:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A77D:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018229:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A787:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "01754B:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "002129:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018EBB:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01B4A0:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "019BAD:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "008784:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00BA1B:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00BA00:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "014387:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "009433:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018EE6:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772D0:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "077262:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "014382:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018F1D:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A776:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07726C:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0772AE:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "017548:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A76B:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0772C5:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00B9D0:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A772:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "01434E:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772A4:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "077273:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "043974:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A74B:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00AD37:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A756:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "11311A:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0772E6:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00BA1F:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "006BFD:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "010505:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "017556:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A78B:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "01432B:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00B9B7:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A754:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "006BDE:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077256:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A6E9:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "017561:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0087B7:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018238:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "046CFF:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00AD28:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "006BEB:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077247:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "077304:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018EC0:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077255:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "009432:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01822B:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772CB:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "077311:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0104E7:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "014337:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "047CE2:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018EFB:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "047CED:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "008797:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A75F:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018EFF:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "019BAF:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "014335:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077267:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018EEC:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772B1:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00787B:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00BA20:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "11311E:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "077301:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "014364:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077253:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0087BD:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "047CE5:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "014375:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "019BB6:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00146E:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077298:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A797:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "014385:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00AD1E:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772F2:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "01D9EC:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "006BF1:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00942F:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00B9B2:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0104EF:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "017557:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "017553:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772A7:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0772D2:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "02F279:Enderal - Forgotten Stories.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "014376:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A7B2:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "13E89A:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "007871:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0104F9:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0104EB:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018211:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00B9FF:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00878F:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00B9C9:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018EF4:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A796:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "014380:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "02EDD9:Enderal - Forgotten Stories.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "014360:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "014374:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0181E7:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A74E:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A782:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0772AD:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "103401:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "003A10:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077305:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018EBC:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0104F0:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077248:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07729B:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A794:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "01434F:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00B9BC:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "017560:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "014331:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00877A:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00877C:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772D1:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018212:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "017549:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "010504:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772F0:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "01436B:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01823C:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077296:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00877D:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "047CE7:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0181E8:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A6F7:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0181D9:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077222:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00BA29:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0104EE:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772C4:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A76C:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0772AF:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018EDA:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018F21:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077269:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "02E573:Enderal - Forgotten Stories.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "043BBE:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "008782:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07725E:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00BA27:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A75D:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0772C0:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "006BF7:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "014330:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00B9BE:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01433C:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "014355:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018F2F:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00879D:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "017565:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00AD1D:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "102F0C:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "006BE4:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07720E:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00B9D1:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "006BFC:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "019BC2:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077265:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "007AFA:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "02A479:Enderal - Forgotten Stories.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "047CDE:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018F05:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "006BE6:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "014333:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077257:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018F3F:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018EC6:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00942E:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772EE:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "007AFB:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01821D:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0181E6:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018F10:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077249:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00210B:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "007878:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772FD:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0181E9:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018F25:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "11311C:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A750:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00B9E8:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01820D:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "014389:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0104ED:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A70C:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018F3C:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0104FA:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00210A:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018EE7:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00879E:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018F11:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0104E8:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018242:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00BA21:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A71E:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00B9E6:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "019BC1:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077303:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018227:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00B9F3:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "006BEA:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00B9AE:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018F31:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "004690:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018EBE:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018226:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077201:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00BA03:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772AA:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A6E5:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A7AA:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00B9CD:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "006BFF:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018ED7:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A779:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0772D5:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "043BFA:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "077231:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0772B8:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A792:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A747:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0104EC:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0181E4:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A732:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "01754F:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A725:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0772FC:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018245:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "006BE3:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A722:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018F3D:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A6F9:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "077259:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "014332:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "004681:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07726D:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0087A2:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0439C6:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00B9EA:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077309:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "077310:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "019BBF:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01755B:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "006BF8:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "014339:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A743:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00BA25:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "006BE5:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A798:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "019BC0:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01436A:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0181D6:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "009434:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772A1:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0181F2:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0087A6:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018EE2:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00879F:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01435F:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A6E6:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0772A8:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018EC2:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018224:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01437B:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018EC9:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772FB:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0772C8:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0087B3:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077244:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00F85F:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0181E5:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772D8:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A78F:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018EF0:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018EF1:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "009435:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018ED6:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772DF:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A786:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A768:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A77C:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018F38:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "008789:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772CC:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00B9E7:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "014341:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "014353:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01437D:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01822D:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "014340:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "008786:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "009436:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772DA:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "01433A:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772B3:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0772DC:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00B9C3:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772D3:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "014358:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772A6:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00B9E4:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01823B:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077204:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018F24:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077216:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "077254:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00BA1C:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018F26:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00B9C8:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018ED9:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00BA24:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "043BDC:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018ED8:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00F874:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077295:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A6F0:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "01432E:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A6FB:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018EE4:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07730E:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00B9D3:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07726F:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0181FE:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07726E:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0772BB:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018F0D:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00B9FC:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018EC8:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A789:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "077307:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "017562:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077243:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0772EA:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0772BA:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "077230:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07724C:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00B9B8:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077226:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "077240:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "043BF8:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "01754A:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "047CDD:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A753:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0772AC:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A783:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "077212:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018F27:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A723:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "014362:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772B9:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0772B4:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "01754C:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01433F:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "11311F:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "1372C9:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "01755C:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772DE:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018EB6:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018ECB:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "019BBC:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077268:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "007AFC:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A736:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A704:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "008796:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A755:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "077272:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "010502:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "014336:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A6FC:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00B9CA:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "019BBA:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00B9CF:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A788:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0181E1:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772FA:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "014352:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0104E4:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077297:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00BA1D:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01754E:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0168DA:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "003A0F:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01755F:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "014359:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01823D:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "006C01:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A727:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "008780:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018EF9:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00878A:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018208:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00B9B3:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077293:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018F1C:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00878E:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077299:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018F39:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "003A13:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077207:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "014377:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00BA16:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "02EDDA:Enderal - Forgotten Stories.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0181F6:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01435E:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "019BB7:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "007870:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A760:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0181EB:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772E8:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A6F5:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0772B5:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018F15:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772EB:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0772BC:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A758:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "047CE3:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018EDE:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018ECA:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018F12:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01432C:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "006BE8:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01820A:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "014392:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0020FC:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "11311B:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018ECE:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077276:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07A7B1:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0104FB:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772A2:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "014329:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07730A:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018234:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "006BFE:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07725A:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "003A0B:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00AD2D:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01822F:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A769:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00B9E9:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "007875:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0181F1:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0181D8:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A774:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018EE8:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0181F8:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00BA1E:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "014354:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "01437C:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A724:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "006BEC:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018240:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07722B:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "07726A:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018F2B:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077258:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "0772A0:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00BA04:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0104F4:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00B9F5:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772F1:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018ED3:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "008772:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018EDC:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077294:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "014356:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00B9D2:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "014357:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "0772A3:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018F17:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "014386:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "00786F:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018ED4:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "07A720:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "018F35:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018F33:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "018F09:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ],
+   "077202:Skyrim.esm": [
+    [
+     "Dust Pit Revised.esp",
+     "override"
+    ]
+   ],
+   "00BA14:Dust Pit Revised.esp": [
+    [
+     "Dust Pit Revised.esp",
+     "new"
+    ]
+   ]
+  }
+ },
+ "0EB818:Skyrim.esm": {
+  "set": "Eclipse",
+  "headers": [
+   "Skyrim.esm",
+   "Enderal - Forgotten Stories.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "foreign": {}
+ },
+ "0A9EB9:Skyrim.esm": {
+  "set": "StarlingTinker",
+  "headers": [
+   "Skyrim.esm",
+   "EVGAT_Enderal.esp"
+  ],
+  "foreign": {
+   "00098B:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "00097A:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "000983:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "000987:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "000985:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "000970:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "000980:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "000986:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "000981:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "000984:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "00097B:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "00096D:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "00098C:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "000988:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "00096F:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "000989:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "00096C:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "000982:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "000974:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "00097E:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "000976:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "000972:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "00097F:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "00098D:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "000975:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "00098E:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "00096B:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "00096E:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "000977:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "00097D:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "000973:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "000978:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "000979:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "000971:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "00098A:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ],
+   "03FDCC:Skyrim.esm": [
+    [
+     "EVGAT_Enderal.esp",
+     "override"
+    ]
+   ],
+   "00097C:EVGAT_Enderal.esp": [
+    [
+     "EVGAT_Enderal.esp",
+     "new"
+    ]
+   ]
+  }
+ },
+ "0C566D:Skyrim.esm": {
+  "set": "Deathbinder",
+  "headers": [
+   "Skyrim.esm",
+   "Enderal - Forgotten Stories.esm",
+   "SporesWhisperwoodLeavesGoldenforst.esp"
+  ],
+  "foreign": {
+   "13F374:Skyrim.esm": [
+    [
+     "SporesWhisperwoodLeavesGoldenforst.esp",
+     "override"
+    ]
+   ],
+   "13F375:Skyrim.esm": [
+    [
+     "SporesWhisperwoodLeavesGoldenforst.esp",
+     "override"
+    ]
+   ],
+   "13F376:Skyrim.esm": [
+    [
+     "SporesWhisperwoodLeavesGoldenforst.esp",
+     "override"
+    ]
+   ],
+   "13F37F:Skyrim.esm": [
+    [
+     "SporesWhisperwoodLeavesGoldenforst.esp",
+     "override"
+    ]
+   ]
+  }
+ },
+ "0D9B6D:Skyrim.esm": {
+  "set": "Vanguard",
+  "headers": [
+   "Skyrim.esm"
+  ],
+  "foreign": {}
+ }
+}

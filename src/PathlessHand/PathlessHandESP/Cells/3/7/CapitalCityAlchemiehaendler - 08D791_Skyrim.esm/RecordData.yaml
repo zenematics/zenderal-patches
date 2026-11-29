@@ -1,0 +1,45 @@
+FormKey: 08D791:Skyrim.esm
+EditorID: CapitalCityAlchemiehaendler
+Version2: 14
+Name:
+  TargetLanguage: English
+  Value: Ark, Graybeard's Potion Palor
+Flags:
+- IsInteriorCell
+Lighting:
+  AmbientColor: '#002B2F2D'
+  DirectionalColor: '#003A4849'
+  FogNearColor: '#004A4F3E'
+  FogFar: 3000
+  FogPower: 1
+  AmbientColors:
+    DirectionalXPlus: '#00000000'
+    DirectionalXMinus: '#00000000'
+    DirectionalYPlus: '#00000000'
+    DirectionalYMinus: '#00000000'
+    DirectionalZPlus: '#001D2927'
+    DirectionalZMinus: '#00CDDCDC'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#009F8055'
+  FogMax: 1
+LightingTemplate: 0C3D39:Skyrim.esm
+WaterHeight: 0
+Location: 0B560E:Skyrim.esm
+Owner: 0B560F:Skyrim.esm
+LockList: 0B5610:Skyrim.esm
+Music: 0B3671:Skyrim.esm
+ImageSpace: 0A2687:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 090566:Skyrim.esm
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 090568:Skyrim.esm
+  Lock:
+    Level: Apprentice
+    Unused: 0x000000
+    Unused2: 0x0000000000000000000000
+  Placement:
+    Position: -9.650627, 95.00036, 512

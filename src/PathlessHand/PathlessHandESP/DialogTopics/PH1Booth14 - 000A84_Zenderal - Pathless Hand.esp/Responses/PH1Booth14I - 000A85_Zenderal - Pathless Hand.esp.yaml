@@ -1,0 +1,23 @@
+FormKey: 000A85:Zenderal - Pathless Hand.esp
+EditorID: PH1Booth14I
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'A casket. Sealed. A rival''s heirloom, gathering dust in a house in the Nobles Quarter where it does nobody any good. I want it here. Unopened.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 000998:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1

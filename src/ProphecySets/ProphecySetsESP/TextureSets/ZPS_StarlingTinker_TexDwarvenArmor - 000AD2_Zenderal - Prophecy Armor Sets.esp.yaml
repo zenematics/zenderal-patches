@@ -1,0 +1,7 @@
+FormKey: 000AD2:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_StarlingTinker_TexDwarvenArmor
+Diffuse: Zenderal\ProphecySets\StarlingTinker\DwarvenArmor_d.dds
+NormalOrGloss: Zenderal\ProphecySets\StarlingTinker\DwarvenArmor_n.dds
+EnvironmentMaskOrSubsurfaceTint: Zenderal\ProphecySets\StarlingTinker\DwarvenArmor_m.dds
+Environment: Zenderal\StingAndRise\RiseGold_e.dds
+Flags: []

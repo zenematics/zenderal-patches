@@ -1,0 +1,132 @@
+{
+ "npcs": {
+  "Acolyte:1": [
+   "000900:Zenderal - Necromancers.esp",
+   "000901:Zenderal - Necromancers.esp",
+   "000902:Zenderal - Necromancers.esp",
+   "000903:Zenderal - Necromancers.esp"
+  ],
+  "Acolyte:2": [
+   "000904:Zenderal - Necromancers.esp",
+   "000905:Zenderal - Necromancers.esp",
+   "000906:Zenderal - Necromancers.esp",
+   "000907:Zenderal - Necromancers.esp"
+  ],
+  "Necromancer:2": [
+   "000908:Zenderal - Necromancers.esp",
+   "000909:Zenderal - Necromancers.esp",
+   "00090A:Zenderal - Necromancers.esp",
+   "00090B:Zenderal - Necromancers.esp"
+  ],
+  "Necromancer:3": [
+   "00090C:Zenderal - Necromancers.esp",
+   "00090D:Zenderal - Necromancers.esp",
+   "00090E:Zenderal - Necromancers.esp",
+   "00090F:Zenderal - Necromancers.esp"
+  ],
+  "Soulbinder:3": [
+   "000910:Zenderal - Necromancers.esp",
+   "000911:Zenderal - Necromancers.esp",
+   "000912:Zenderal - Necromancers.esp",
+   "000913:Zenderal - Necromancers.esp"
+  ],
+  "Soulbinder:4": [
+   "000914:Zenderal - Necromancers.esp",
+   "000915:Zenderal - Necromancers.esp",
+   "000916:Zenderal - Necromancers.esp",
+   "000917:Zenderal - Necromancers.esp"
+  ],
+  "Squire:1": [
+   "000918:Zenderal - Necromancers.esp",
+   "000919:Zenderal - Necromancers.esp",
+   "00091A:Zenderal - Necromancers.esp",
+   "00091B:Zenderal - Necromancers.esp"
+  ],
+  "Squire:2": [
+   "00091C:Zenderal - Necromancers.esp",
+   "00091D:Zenderal - Necromancers.esp",
+   "00091E:Zenderal - Necromancers.esp",
+   "00091F:Zenderal - Necromancers.esp"
+  ],
+  "DeathKnight:2": [
+   "000920:Zenderal - Necromancers.esp",
+   "000921:Zenderal - Necromancers.esp",
+   "000922:Zenderal - Necromancers.esp",
+   "000923:Zenderal - Necromancers.esp"
+  ],
+  "DeathKnight:3": [
+   "000924:Zenderal - Necromancers.esp",
+   "000925:Zenderal - Necromancers.esp",
+   "000926:Zenderal - Necromancers.esp",
+   "000927:Zenderal - Necromancers.esp"
+  ],
+  "DeathKnight:4": [
+   "000928:Zenderal - Necromancers.esp",
+   "000929:Zenderal - Necromancers.esp",
+   "00092A:Zenderal - Necromancers.esp",
+   "00092B:Zenderal - Necromancers.esp"
+  ],
+  "Champion:3": [
+   "00092C:Zenderal - Necromancers.esp",
+   "00092D:Zenderal - Necromancers.esp",
+   "00092E:Zenderal - Necromancers.esp",
+   "00092F:Zenderal - Necromancers.esp"
+  ],
+  "Champion:4": [
+   "000930:Zenderal - Necromancers.esp",
+   "000931:Zenderal - Necromancers.esp",
+   "000932:Zenderal - Necromancers.esp",
+   "000933:Zenderal - Necromancers.esp"
+  ],
+  "Lord:4": [
+   "000934:Zenderal - Necromancers.esp",
+   "000935:Zenderal - Necromancers.esp"
+  ]
+ },
+ "undead": {
+  "_08E_LostOne_Range1200": "046EDC:Skyrim.esm",
+  "_14E_LostOne_Range1200": "046EEC:Skyrim.esm",
+  "_16E_LostOneBlackVer1_Range1200": "09286C:Skyrim.esm",
+  "_20E_Skelett_Range1500": "048388:Skyrim.esm",
+  "_20E_LostOne01Bow_Range1200": "0C6760:Skyrim.esm",
+  "_25E_Skelett02_Aggressive": "090BBF:Skyrim.esm",
+  "_25E_Skelett03_Aggressive": "090BBE:Skyrim.esm",
+  "_26E_LostOne01_Range1200": "11C3F4:Skyrim.esm",
+  "_38E_LostOneLord01_Aggressive": "04807D:Skyrim.esm",
+  "_30E_LostOneDesert05": "090BBC:Skyrim.esm"
+ },
+ "gear": {
+  "NecroTunic": "000820:Zenderal - Necromancers.esp",
+  "NecroHood": "000821:Zenderal - Necromancers.esp",
+  "EclipseRobes": "000822:Zenderal - Necromancers.esp",
+  "EclipseHood": "000823:Zenderal - Necromancers.esp",
+  "EclipseCloak": "000824:Zenderal - Necromancers.esp",
+  "EclipseGloves": "000825:Zenderal - Necromancers.esp",
+  "EclipseBoots": "000826:Zenderal - Necromancers.esp",
+  "EclipsePauldron": "000827:Zenderal - Necromancers.esp",
+  "EclipseVambraces": "000828:Zenderal - Necromancers.esp",
+  "EclipseGreaves": "000829:Zenderal - Necromancers.esp",
+  "DKMail": "00082A:Zenderal - Necromancers.esp",
+  "DKHalfPlate": "00082B:Zenderal - Necromancers.esp",
+  "DKPlate": "00082C:Zenderal - Necromancers.esp",
+  "DKHelmet": "00082D:Zenderal - Necromancers.esp",
+  "DKGreathelm": "00082E:Zenderal - Necromancers.esp",
+  "DKCrownedHelmet": "00082F:Zenderal - Necromancers.esp",
+  "DKGauntlets": "000830:Zenderal - Necromancers.esp",
+  "DKGreaves": "000831:Zenderal - Necromancers.esp",
+  "DKSabatons": "000832:Zenderal - Necromancers.esp",
+  "DKShield": "000833:Zenderal - Necromancers.esp",
+  "LordCrown": "000834:Zenderal - Necromancers.esp",
+  "DKLongsword": "000840:Zenderal - Necromancers.esp",
+  "DKBlade": "000841:Zenderal - Necromancers.esp",
+  "DKDagger": "000842:Zenderal - Necromancers.esp",
+  "DKWarAxe": "000843:Zenderal - Necromancers.esp",
+  "DKMace": "000844:Zenderal - Necromancers.esp",
+  "DKGreatsword": "000845:Zenderal - Necromancers.esp",
+  "DKClaymore": "000846:Zenderal - Necromancers.esp",
+  "DKPike": "000847:Zenderal - Necromancers.esp",
+  "DKHalberd": "000848:Zenderal - Necromancers.esp",
+  "DKWarhammer": "000849:Zenderal - Necromancers.esp",
+  "DKGreatMace": "00084A:Zenderal - Necromancers.esp"
+ }
+}

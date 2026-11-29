@@ -1,0 +1,18 @@
+FormKey: 000801:Zenderal - Pathless Hand.esp
+EditorID: PH_FenceVendorFaction
+Flags:
+- Vendor
+- CanBeOwner
+CrimeValues:
+  Arrest: True
+  AttackOnSight: True
+VendorBuySellList: 0432A5:Skyrim.esm
+MerchantContainer: 00089E:Zenderal - Pathless Hand.esp
+VendorValues:
+  EndHour: 23
+  Radius: 1024
+  OnlyBuysStolenItems: True
+VendorLocation:
+  Target:
+    MutagenObjectType: LocationTarget
+    Link: 000803:Zenderal - Pathless Hand.esp

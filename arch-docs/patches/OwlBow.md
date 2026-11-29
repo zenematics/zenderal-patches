@@ -322,3 +322,24 @@ Rerun 01 after a Pretty Enderal Armory update (Real Bows' mesh/texture) or an Ar
 - **Pose.** `02-build-records.py` `place_record` lays the bow flat, its length along the throne's width. Its lowest tip point (feathers, z −3.97) rests on the armrests, which are flat at 56.25 in the mesh, at scale 1.48.
 - **Checks.** It asserts every tip vertex is over an armrest and checks the overriders file.
 - **Status.** A top-down/front plot of the throne mesh and the bow checks the pose. Unverified in game. The other candidates were Frostwater Chasm and Old Ishmartep, Nest.
+
+**Sky shot: ice rain (2026-11-20, curator: shooting the guaranteed-crit arrow up into the sky rains ice; picks: on the nearest enemy, strong finisher).**
+
+- **Trigger.** On the 5th shot's `arrowRelease` (the crit one, which also hoots), if the wielder's `GetAngleX()` is ≤ −40° (`SkyPitch`; negative = up), `ZP_OwlBowQuiverEffect.IceRain` runs.
+- **Target.** The nearest hostile, non-teammate, living actor within 4000 (PO3 `FindAllReferencesOfFormType` 62). With none in range, nothing happens.
+- **The rain.** For 4 s, one shard every 0.12 s (33 in all):
+  - a random point within 300 of the target, following it while it lives;
+  - each shard RemoteCast, blamed on the player, from an `FXEmptyActivator 0B79FF` 700 above (±40 jitter) to one on the ground at the target's height;
+  - this is Clockwork Thunder's marker-to-marker pattern, because an actor casts along its own facing;
+  - markers are recycled after ten shards and all deleted 1.5 s after the last.
+- **The shard.** Spell `81D` `ZP_OwlBowIceRainShard` (Aimed, fire and forget): vanilla's trap Ice Spike effect `TrapFrostDamageFFAimed 10192F` (the icicle projectile, not overridden in the list) at 15, plus the frost slow `0B729F` at 30 for 4 s, the pair `TrapIceSpike01` uses.
+- **Aim handling.** ZenRemoteCastAim leaves these casts on their own aim, because they start far from the player.
+- **Log.** `[ZP Snowveil rain]` logs the pitch and the target.
+- **Status.** Unverified in game.
+- **Moved the same day** (curator: "make it the arrow just after the Owl hoot Crit"). The 5th shot stays the guaranteed crit and hoots, which sets `skyReady`. The **next** release, if fired 40°+ up, runs `IceRain`. That release clears `skyReady` either way, so the storm is never banked past it.
+- **Hits (2026-11-20, curator: "doesn't really do damage or hit enemies well").** The log showed 9 storms, all with a target, so the trigger worked; the shards fell on random ground spots, and a goblin is ~30 units across in a 300 circle.
+  - Now 70% of the shards (`RainAimed`) are RemoteCast at a hostile inside the storm: the target, or any other within 400, rescanned every 4 shards (`HostilesNear`). Each falls from 700 above it with ±60 jitter. The rest still land at random spots for the look.
+  - Damage per shard 15 → 30.
+  - The log now shows the pitch read at release. It used to be read after the enemy scan, by when the aim had come down.
+
+**Renamed Snowfall (2026-11-20, curator).** `NAME` in `tools/02` sets the in-game name on the bow `800`, its quiver ability `805` and effect `808`, and the crit perk `81B`. Files, EditorIDs, texture/sound file names and the `[ZP Snowveil …]` log tags keep their old names.

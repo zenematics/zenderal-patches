@@ -1,0 +1,93 @@
+FormKey: 010A84:Skyrim.esm
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
+EditorID: AlteGrenzwachtPart01
+Version2: 2
+SkyrimMajorRecordFlags:
+- Compressed
+Name:
+  TargetLanguage: English
+  Value: Old Borderwatch
+Flags:
+- IsInteriorCell
+- HasWater
+Lighting:
+  AmbientColor: '#00161512'
+  DirectionalColor: '#000B0D0D'
+  FogNearColor: '#0017201F'
+  FogFar: 6000
+  FogClipDistance: 13000
+  FogPower: 0.7
+  AmbientColors:
+    DirectionalXPlus: '#0025201D'
+    DirectionalXMinus: '#001E201A'
+    DirectionalYPlus: '#0022211C'
+    DirectionalYMinus: '#00221E1C'
+    DirectionalZPlus: '#00100F0C'
+    DirectionalZMinus: '#0033302B'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#000C1010'
+  FogMax: 1
+  Inherits:
+  - AmbientColor
+  - DirectionalColor
+  - FogColor
+  - FogNear
+  - FogFar
+  - ClipDistance
+  - FogPower
+  - FogMax
+  - LightFadeDistances
+WaterHeight: 0
+AcousticSpace: 10273E:Skyrim.esm
+Music: 01BECD:Skyrim.esm
+ImageSpace: 0F1CB8:Skyrim.esm
+Temporary:
+- MutagenObjectType: PlacedObject
+  FormKey: 000A88:Zenderal - Prophecy Armor Sets.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000851:Zenderal - Prophecy Armor Sets.esp
+  Placement:
+    Position: 3717.2634, 2730.0225, 1636.9153
+    Rotation: -0.010604959, 0.0054894914, 1.200029
+- MutagenObjectType: PlacedObject
+  FormKey: 000A89:Zenderal - Prophecy Armor Sets.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000854:Zenderal - Prophecy Armor Sets.esp
+  Placement:
+    Position: 3747.4478, 2657.9985, 1694.8748
+    Rotation: 0, 0, 1.1999999
+- MutagenObjectType: PlacedObject
+  FormKey: 000A8A:Zenderal - Prophecy Armor Sets.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000853:Zenderal - Prophecy Armor Sets.esp
+  Placement:
+    Position: 3780.3044, 2659.0686, 1694.348
+    Rotation: 0, 0, 1.1999999
+- MutagenObjectType: PlacedObject
+  FormKey: 000A8B:Zenderal - Prophecy Armor Sets.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000852:Zenderal - Prophecy Armor Sets.esp
+  Placement:
+    Position: 3724.4246, 2675.6714, 1696.3866
+    Rotation: 0, 0, 1.1999999
+- MutagenObjectType: PlacedObject
+  FormKey: 000A8C:Zenderal - Prophecy Armor Sets.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000850:Zenderal - Prophecy Armor Sets.esp
+  Placement:
+    Position: 3765.1345, 2689.02, 1694.3862
+    Rotation: 0, 0, 1.1999999
+MajorFlags:
+- 0x40000

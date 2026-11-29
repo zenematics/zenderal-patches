@@ -8,11 +8,15 @@ _death), each in ITS OWN voice type's folder (the Traits template's: tools/07 LI
 --lines prints a set with its texts; --markdown writes them as a document for the recording session.
 
 Each line needs a .fuz (xWMA audio + FaceFX lip sync) at
-    Sound\\Voice\\Zenderal - Fog Wood.esp\\<voice type>\\<quest[:10]>_<topic[:25 - len(quest[:10])]>_<00 + local ID>_<n>.fuz
-The engine builds that name from the quest EditorID cut to 10 characters, the topic EditorID cut so both make 25, and
-the response's FormID with the plugin index as 00 (measured on 219 of Enderal's own files in L - Voices.bsa: quest
-BanditDialogue -> banditdial_ + 15 topic characters, FS_NQ01 -> 18, MQ05 -> 21). Without the file a line's subtitle
-flashes by in a moment (the list has no Fuz Ro D'oh); with it the speaker talks and the mouth moves.
+    Sound\\Voice\\Zenderal - Fog Wood.esp\\<voice type>\\<quest>_<topic>_<00 + local ID>_<n>.fuz
+The engine builds that name from the quest and topic EditorIDs and the response's FormID with the plugin index as 00.
+The two IDs are cut ONLY when together they pass 25 characters: then the quest to 10 and the topic to fill 25
+(measured 2026-11-21 on all 8,046 voiced lines of Enderal's L - Voices.bsa: this rule names 8,019, the other 27 are
+topics renamed after recording; quest BanditDialogue + topic TargetLost stays banditdialogue_targetlost_, while
+BanditDialogue + a long topic -> banditdial_ + 15 characters). The first rule here always cut the quest to 10, which
+named every line of the Pathless Hand's PH00_Hideout (12 characters) ph00_hideo_..., a file the game never asks for.
+Without the file a line's subtitle flashes by in a moment (the list has no Fuz Ro D'oh); with it the speaker talks
+and the mouth moves.
 
 Pipeline, all from the Creation Kit install (tools.json papyrusCompiler's Root/Tools): the recording to 44.1 kHz
 16-bit mono PCM (numpy), LipGenerator.exe (FaceFX, FonixData.cdf) with the record's own text -> .lip, xwmaencode.exe
@@ -136,6 +140,15 @@ def decode_to_wav(src, dst):
 
 
 def voice_name(quest, topic, local, n):
+    """The engine's voice file name (no extension): see the module docstring for the measured rule."""
+    if len(quest) + len(topic) > 25:
+        quest = quest[:10]
+        topic = topic[:25 - len(quest)]
+    return ('%s_%s_%08X_%d' % (quest, topic, local, n)).lower()
+
+
+def old_voice_name(quest, topic, local, n):
+    """The name the first rule (quest always cut to 10) wrote, for renaming files installed with it."""
     q = quest[:10]
     return ('%s_%s_%08X_%d' % (q, topic[:25 - len(q)], local, n)).lower()
 

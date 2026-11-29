@@ -1,0 +1,28 @@
+FormKey: 000834:Zenderal - Necromancers.esp
+EditorID: ZNC_LordCrown
+Name:
+  TargetLanguage: English
+  Value: "Crown of the Ebon Lord"
+WorldModel:
+  Male:
+    Model:
+      File: LeiteUHTDKmeshes\go\crown_go.nif
+      Data: 0x020000000000000000000000
+BodyTemplate:
+  FirstPersonFlags:
+  - Circlet
+  ArmorType: Clothing
+  ActsLike44: True
+Race: 000019:Skyrim.esm
+Keywords:
+- 06BBE9:Skyrim.esm
+- 08F95A:Skyrim.esm
+- 0A8664:Skyrim.esm
+- 10CD08:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Armature:
+- 000814:Zenderal - Necromancers.esp
+Value: 500
+Weight: 2

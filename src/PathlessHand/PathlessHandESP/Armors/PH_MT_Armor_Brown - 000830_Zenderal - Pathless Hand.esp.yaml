@@ -1,0 +1,58 @@
+FormKey: 000830:Zenderal - Pathless Hand.esp
+EditorID: PH_MT_Armor_Brown
+MajorFlags:
+- NonPlayable
+Name:
+  TargetLanguage: English
+  Value: 'Pathless Hand Armor'
+WorldModel:
+  Male:
+    Model:
+      File: Fafny stash\Master Thief\GO_Armor.nif
+      Data: 0x020000000000000000000000
+      AlternateTextures:
+      - Name: Jacket1
+        NewTexture: 000832:Zenderal - Pathless Hand.esp
+        Index: 5
+      - Name: Hoods
+        NewTexture: 000832:Zenderal - Pathless Hand.esp
+        Index: 4
+      - Name: Corset
+        NewTexture: 000832:Zenderal - Pathless Hand.esp
+        Index: 3
+      - Name: Cloth1
+        NewTexture: 000832:Zenderal - Pathless Hand.esp
+        Index: 2
+      - Name: Belts2
+        NewTexture: 000832:Zenderal - Pathless Hand.esp
+        Index: 1
+  Female:
+    Model:
+      File: Fafny stash\Master Thief\GO_Armor.nif
+      Data: 0x020000000000000000000000
+      AlternateTextures:
+      - Name: Jacket1
+        NewTexture: 000832:Zenderal - Pathless Hand.esp
+        Index: 5
+      - Name: Hoods
+        NewTexture: 000832:Zenderal - Pathless Hand.esp
+        Index: 4
+      - Name: Corset
+        NewTexture: 000832:Zenderal - Pathless Hand.esp
+        Index: 3
+      - Name: Cloth1
+        NewTexture: 000832:Zenderal - Pathless Hand.esp
+        Index: 2
+      - Name: Belts2
+        NewTexture: 000832:Zenderal - Pathless Hand.esp
+        Index: 1
+BodyTemplate:
+  FirstPersonFlags:
+  - Body
+  ActsLike44: True
+Race: 000019:Skyrim.esm
+Armature:
+- 000831:Zenderal - Pathless Hand.esp
+Value: 125
+Weight: 7
+ArmorRating: 29

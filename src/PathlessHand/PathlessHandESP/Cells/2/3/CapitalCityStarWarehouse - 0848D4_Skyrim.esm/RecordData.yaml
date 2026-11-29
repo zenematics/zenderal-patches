@@ -1,0 +1,49 @@
+FormKey: 0848D4:Skyrim.esm
+EditorID: CapitalCityStarWarehouse
+Version2: 1
+Name:
+  TargetLanguage: English
+  Value: Ark, Fitzai's Puzzle Box
+Flags:
+- IsInteriorCell
+Lighting:
+  AmbientColor: '#0037200B'
+  DirectionalColor: '#00252F34'
+  FogNearColor: '#00000000'
+  FogPower: 1
+  AmbientColors:
+    DirectionalXPlus: '#003C200B'
+    DirectionalXMinus: '#0031200A'
+    DirectionalYPlus: '#0037210B'
+    DirectionalYMinus: '#00371E0B'
+    DirectionalZPlus: '#001A0F04'
+    DirectionalZMinus: '#00533011'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#00000000'
+  FogMax: 1
+  Inherits:
+  - FogColor
+  - FogNear
+  - FogFar
+  - ClipDistance
+  - FogPower
+  - FogMax
+  - LightFadeDistances
+LightingTemplate: 0C0C75:Skyrim.esm
+WaterHeight: 0
+Location: 0A8D09:Skyrim.esm
+Owner: 0A8D07:Skyrim.esm
+LockList: 0A8CF4:Skyrim.esm
+Music: 0B3671:Skyrim.esm
+ImageSpace: 0A2687:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 085868:Skyrim.esm
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 06B303:Skyrim.esm
+  Placement:
+    Position: 4462.259, 1335.0936, 336.75134
+    Rotation: 0, -0, 1.6000028

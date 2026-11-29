@@ -1,0 +1,19 @@
+FormKey: 000926:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_StarseerRanger_MarkerIII
+Name:
+  TargetLanguage: English
+  Value: 'Starseer Ranger: Set Bonus (III)'
+Flags:
+- Recover
+- NoDuration
+- NoMagnitude
+- NoArea
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+DualCastScale: 1
+CastingSoundLevel: Normal
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: 'Arcane Arsenal''s elements hit 50% harder, and Andrasta''s Owl drains Mana twice as fast.'

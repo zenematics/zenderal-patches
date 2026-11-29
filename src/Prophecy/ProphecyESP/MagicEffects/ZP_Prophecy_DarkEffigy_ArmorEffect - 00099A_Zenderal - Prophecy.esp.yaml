@@ -6,11 +6,11 @@ Name:
 Flags:
 - Recover
 - NoArea
+- NoDuration
 Archetype:
   MutagenObjectType: MagicEffectArchetype
   ActorValue: DamageResist
-CastType: FireAndForget
-TargetType: TargetActor
+CastType: ConstantEffect
 DualCastScale: 1
 CastingSoundLevel: Silent
 Sounds: []

@@ -1,0 +1,9 @@
+FormKey: 0009B1:Zenderal - Pathless Hand.esp
+EditorID: PH_HeirloomLocket
+Name:
+  TargetLanguage: English
+  Value: 'Mother''s Locket'
+Model:
+  File: Armor\AmuletsandRings\SilverAmuletGemsGO.nif
+Value: 0
+Weight: 0.5

@@ -24,6 +24,7 @@ Archetype:
 Projectile: 012FDC:Skyrim.esm
 CastType: FireAndForget
 SecondActorValue: Stamina
+SecondActorValueWeight: 1
 CastingArt: 01C859:Skyrim.esm
 SkillUsageMultiplier: 0.5
 DualCastScale: 1

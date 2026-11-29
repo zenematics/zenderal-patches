@@ -17,6 +17,7 @@ BaseCost: 0.9
 ResistValue: ResistFire
 TaperWeight: 0.2
 HitShader: 01B212:Skyrim.esm
+EnchantShader: 00081E:Zenderal - Caldera.esp
 TaperCurve: 2
 TaperDuration: 1
 Archetype:
@@ -26,6 +27,7 @@ CastType: FireAndForget
 TargetType: Touch
 ImpactData: 01C2AF:Skyrim.esm
 DualCastScale: 1
+EnchantArt: 00081D:Zenderal - Caldera.esp
 Sounds: []
 Description:
   TargetLanguage: English

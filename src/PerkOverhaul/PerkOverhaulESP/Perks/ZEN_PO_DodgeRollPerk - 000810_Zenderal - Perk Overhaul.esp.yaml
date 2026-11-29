@@ -1,0 +1,22 @@
+FormKey: 000810:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_DodgeRollPerk
+Name:
+  TargetLanguage: English
+  Value: Dodge Roll
+Description:
+  TargetLanguage: English
+  Value: ''
+NumRanks: 1
+Playable: True
+Hidden: True
+Effects:
+- MutagenObjectType: PerkEntryPointModifyValue
+  EntryPoint: ModIncomingDamage
+  PerkConditionTabCount: 3
+  Modification: Multiply
+  Value: 0
+- MutagenObjectType: PerkEntryPointModifyValue
+  EntryPoint: ModIncomingSpellMagnitude
+  PerkConditionTabCount: 3
+  Modification: Multiply
+  Value: 0

@@ -1,0 +1,34 @@
+FormKey: 00083C:Zenderal - Pathless Hand.esp
+EditorID: PH_MT_Boots_Green
+MajorFlags:
+- NonPlayable
+Name:
+  TargetLanguage: English
+  Value: 'Pathless Hand Boots'
+WorldModel:
+  Male:
+    Model:
+      File: Fafny stash\Master Thief\GO_Boots.nif
+      Data: 0x020000000000000000000000
+      AlternateTextures:
+      - Name: GO_Boots
+        NewTexture: 00083B:Zenderal - Pathless Hand.esp
+        Index: 1
+  Female:
+    Model:
+      File: Fafny stash\Master Thief\GO_Boots.nif
+      Data: 0x020000000000000000000000
+      AlternateTextures:
+      - Name: GO_Boots
+        NewTexture: 00083B:Zenderal - Pathless Hand.esp
+        Index: 1
+BodyTemplate:
+  FirstPersonFlags:
+  - Feet
+  ActsLike44: True
+Race: 000019:Skyrim.esm
+Armature:
+- 00083D:Zenderal - Pathless Hand.esp
+Value: 25
+Weight: 1.5
+ArmorRating: 9

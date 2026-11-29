@@ -1,0 +1,26 @@
+FormKey: 00091E:Zenderal - Pathless Hand.esp
+EditorID: PHByeI6
+Flags:
+  Flags:
+  - Random
+  - RandomEnd
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'A pleasure doing business. Mostly mine.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 0008A1:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1

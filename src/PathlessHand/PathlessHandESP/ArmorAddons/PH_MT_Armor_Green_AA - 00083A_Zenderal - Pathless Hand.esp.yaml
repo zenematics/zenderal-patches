@@ -1,0 +1,147 @@
+FormKey: 00083A:Zenderal - Pathless Hand.esp
+EditorID: PH_MT_Armor_Green_AA
+BodyTemplate:
+  FirstPersonFlags:
+  - Body
+  - Forearms
+  - Calves
+  ArmorType: Clothing
+  ActsLike44: True
+Race: 000019:Skyrim.esm
+Priority:
+  Male: 5
+  Female: 5
+WeightSliderEnabled:
+  Male: True
+  Female: True
+Unknown2: 23
+WeaponAdjust: 0.3
+WorldModel:
+  Male:
+    File: Fafny stash\Master Thief\FB_Master_Thief_Armor_m_1.nif
+    Data: 0x020000000000000000000000
+    AlternateTextures:
+    - Name: Jacket Low
+      NewTexture: 00083B:Zenderal - Pathless Hand.esp
+      Index: 19
+    - Name: Pants Leather L
+      NewTexture: 00083B:Zenderal - Pathless Hand.esp
+      Index: 18
+    - Name: Pants Leather R
+      NewTexture: 00083B:Zenderal - Pathless Hand.esp
+      Index: 17
+    - Name: Pants
+      NewTexture: 00083B:Zenderal - Pathless Hand.esp
+      Index: 16
+    - Name: Jacket
+      NewTexture: 00083B:Zenderal - Pathless Hand.esp
+      Index: 14
+    - Name: Hood Neck
+      NewTexture: 00083B:Zenderal - Pathless Hand.esp
+      Index: 13
+    - Name: Corset
+      NewTexture: 00083B:Zenderal - Pathless Hand.esp
+      Index: 12
+    - Name: Cloth
+      NewTexture: 00083B:Zenderal - Pathless Hand.esp
+      Index: 11
+    - Name: Arms
+      NewTexture: 00083B:Zenderal - Pathless Hand.esp
+      Index: 10
+    - Name: Belts Leg R
+      NewTexture: 00083B:Zenderal - Pathless Hand.esp
+      Index: 5
+    - Name: Belts Waist
+      NewTexture: 00083B:Zenderal - Pathless Hand.esp
+      Index: 4
+    - Name: Hood Neck Belt
+      NewTexture: 00083B:Zenderal - Pathless Hand.esp
+      Index: 3
+    - Name: Belts Leg L
+      NewTexture: 00083B:Zenderal - Pathless Hand.esp
+      Index: 2
+    - Name: Bag Belt
+      NewTexture: 00083B:Zenderal - Pathless Hand.esp
+      Index: 1
+  Female:
+    File: Fafny stash\Master Thief\FB_Master_Thief_Armor_f_1.nif
+    Data: 0x020000000000000000000000
+    AlternateTextures:
+    - Name: Jacket Low
+      NewTexture: 00083B:Zenderal - Pathless Hand.esp
+      Index: 16
+    - Name: Pants Leather
+      NewTexture: 00083B:Zenderal - Pathless Hand.esp
+      Index: 15
+    - Name: Pants
+      NewTexture: 00083B:Zenderal - Pathless Hand.esp
+      Index: 14
+    - Name: Jacket
+      NewTexture: 00083B:Zenderal - Pathless Hand.esp
+      Index: 12
+    - Name: Hood Neck
+      NewTexture: 00083B:Zenderal - Pathless Hand.esp
+      Index: 11
+    - Name: Corset
+      NewTexture: 00083B:Zenderal - Pathless Hand.esp
+      Index: 10
+    - Name: Arms
+      NewTexture: 00083B:Zenderal - Pathless Hand.esp
+      Index: 9
+    - Name: Belts Leg R
+      NewTexture: 00083B:Zenderal - Pathless Hand.esp
+      Index: 4
+    - Name: Belts Waist
+      NewTexture: 00083B:Zenderal - Pathless Hand.esp
+      Index: 3
+    - Name: Hood Neck Belt
+      NewTexture: 00083B:Zenderal - Pathless Hand.esp
+      Index: 2
+    - Name: Belts Leg L
+      NewTexture: 00083B:Zenderal - Pathless Hand.esp
+      Index: 1
+FirstPersonModel:
+  Male:
+    File: Fafny stash\Master Thief\FB_Master_Thief_Armor_m_1st_1.nif
+    Data: 0x020000000000000000000000
+    AlternateTextures:
+    - Name: Jacket
+      NewTexture: 00083B:Zenderal - Pathless Hand.esp
+      Index: 2
+    - Name: Arms
+      NewTexture: 00083B:Zenderal - Pathless Hand.esp
+      Index: 1
+  Female:
+    File: Fafny stash\Master Thief\FB_Master_Thief_Armor_f_1st_1.nif
+    Data: 0x020000000000000000000000
+    AlternateTextures:
+    - Name: Jacket
+      NewTexture: 00083B:Zenderal - Pathless Hand.esp
+      Index: 1
+    - Name: Arms
+      NewTexture: 00083B:Zenderal - Pathless Hand.esp
+AdditionalRaces:
+- 013740:Skyrim.esm
+- 08883A:Skyrim.esm
+- 013741:Skyrim.esm
+- 08883C:Skyrim.esm
+- 097A3D:Skyrim.esm
+- 013742:Skyrim.esm
+- 08883D:Skyrim.esm
+- 067CD8:Skyrim.esm
+- 0A82BA:Skyrim.esm
+- 013743:Skyrim.esm
+- 088840:Skyrim.esm
+- 013744:Skyrim.esm
+- 088844:Skyrim.esm
+- 013745:Skyrim.esm
+- 088845:Skyrim.esm
+- 10760A:Skyrim.esm
+- 013746:Skyrim.esm
+- 088794:Skyrim.esm
+- 013747:Skyrim.esm
+- 0A82B9:Skyrim.esm
+- 013748:Skyrim.esm
+- 088846:Skyrim.esm
+- 013749:Skyrim.esm
+- 088884:Skyrim.esm

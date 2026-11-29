@@ -1,0 +1,12 @@
+FormKey: 13156D:Skyrim.esm
+EditorID: _00E_FXFireTorchLPSD
+Type: Standard
+SoundFiles:
+- data\sound\FX\fx\fire\_00E_fx_fire_torch_test02.wav
+OutputModel: 099391:Skyrim.esm
+LoopAndRumble:
+  Loop: Loop
+PercentFrequencyShift: 2
+PercentFrequencyVariance: 5
+Priority: 128
+StaticAttenuation: 22.1

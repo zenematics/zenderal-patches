@@ -1,0 +1,166 @@
+FormKey: 000911:Zenderal - Necromancers.esp
+EditorID: ZNC_SoulbinderT3_2
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _00E_EPOnDeath
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BlameSpellKeyword
+      Object: 05BD16:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: EPFaction
+      Object: 039DCE:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerRef
+      Object: 000014:Skyrim.esm
+    - MutagenObjectType: ScriptIntProperty
+      Name: RewardExp
+      Data: 270
+ObjectBounds:
+  First: -22, -14, 0
+  Second: 22, 14, 128
+Configuration:
+  MagickaOffset: 400
+  StaminaOffset: 100
+  Level:
+    MutagenObjectType: NpcLevel
+    Level: 33
+  SpeedMultiplier: 100
+  DispositionBase: 35
+  HealthOffset: 290
+  TemplateFlags:
+  - Traits
+Factions:
+- Faction: 000860:Zenderal - Necromancers.esp
+  Fluff: 0x000000
+- Faction: 005104:Skyrim.esm
+  Fluff: 0x000000
+Voice: 09843B:Skyrim.esm
+Template: 080C75:Skyrim.esm
+Race: 013743:Skyrim.esm
+ActorEffect:
+- 010F50:KataPUMB_SpellPackage.esp
+- 10105F:Skyrim.esm
+- 06A0ED:Skyrim.esm
+- 001D74:Enderal SE - Gameplay Overhaul.esp
+- 0211F0:Skyrim.esm
+- 13CB1D:Skyrim.esm
+AttackRace: 013743:Skyrim.esm
+Perks:
+- Perk: 001D7F:Enderal SE - Gameplay Overhaul.esp
+  Rank: 1
+  Fluff: 0x000000
+Items:
+- Item:
+    Item: 001CF9:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Item:
+    Item: 001F79:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Item:
+    Item: 002C8E:Enderal SE - Gameplay Overhaul.esp
+    Count: 2
+- Item:
+    Item: 0812AD:Skyrim.esm
+    Count: 1
+AIData:
+  Aggression: Aggressive
+  Confidence: Brave
+  EnergyLevel: 100
+  Responsibility: NoCrime
+  AggroRadiusBehavior: True
+  Attack: 1000
+  Assistance: HelpsAllies
+Keywords:
+- 03C700:Skyrim.esm
+Packages:
+- 01B217:Skyrim.esm
+Class: 01CE14:Skyrim.esm
+Name:
+  TargetLanguage: English
+  Value: Covenant Soulbinder
+PlayerSkills:
+  SkillValues:
+  - Key: OneHanded
+    Value: 5
+  - Key: TwoHanded
+    Value: 5
+  - Key: Archery
+    Value: 5
+  - Key: Block
+    Value: 5
+  - Key: Smithing
+    Value: 5
+  - Key: HeavyArmor
+    Value: 5
+  - Key: LightArmor
+    Value: 5
+  - Key: Pickpocket
+    Value: 5
+  - Key: Lockpicking
+    Value: 5
+  - Key: Sneak
+    Value: 5
+  - Key: Alchemy
+    Value: 5
+  - Key: Speech
+    Value: 5
+  - Key: Alteration
+    Value: 10
+  - Key: Conjuration
+    Value: 10
+  - Key: Destruction
+    Value: 10
+  - Key: Illusion
+    Value: 15
+  - Key: Restoration
+    Value: 10
+  - Key: Enchanting
+    Value: 10
+  SkillOffsets:
+  - Key: OneHanded
+    Value: 0
+  - Key: TwoHanded
+    Value: 0
+  - Key: Archery
+    Value: 0
+  - Key: Block
+    Value: 0
+  - Key: Smithing
+    Value: 0
+  - Key: HeavyArmor
+    Value: 0
+  - Key: LightArmor
+    Value: 0
+  - Key: Pickpocket
+    Value: 0
+  - Key: Lockpicking
+    Value: 0
+  - Key: Sneak
+    Value: 0
+  - Key: Alchemy
+    Value: 0
+  - Key: Speech
+    Value: 0
+  - Key: Alteration
+    Value: 0
+  - Key: Conjuration
+    Value: 50
+  - Key: Destruction
+    Value: 50
+  - Key: Illusion
+    Value: 50
+  - Key: Restoration
+    Value: 50
+  - Key: Enchanting
+    Value: 0
+  Health: 330
+  Magicka: 225
+  Stamina: 150
+  GearedUpWeapons: 1
+CombatStyle: 044CD0:Skyrim.esm
+NAM5: 255
+Height: 1
+Weight: 50
+SoundLevel: Normal
+DefaultOutfit: 000867:Zenderal - Necromancers.esp

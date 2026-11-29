@@ -1,0 +1,45 @@
+FormKey: 070799:Skyrim.esm
+EditorID: CapitalCityBakery
+Version2: 2
+Name:
+  TargetLanguage: English
+  Value: Ark, Rotang's Bakery
+Flags:
+- IsInteriorCell
+Lighting:
+  AmbientColor: '#002F1B09'
+  DirectionalColor: '#001B2225'
+  FogNearColor: '#00312B22'
+  FogFar: 5000
+  FogPower: 1
+  AmbientColors:
+    DirectionalXPlus: '#00331B09'
+    DirectionalXMinus: '#002A1B08'
+    DirectionalYPlus: '#002F1C09'
+    DirectionalYMinus: '#002F1909'
+    DirectionalZPlus: '#00160C04'
+    DirectionalZMinus: '#0047290D'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#000A6887'
+  FogMax: 1
+LightingTemplate: 0C0C75:Skyrim.esm
+WaterHeight: 0
+Location: 0B5627:Skyrim.esm
+Owner: 0B5626:Skyrim.esm
+LockList: 0B5628:Skyrim.esm
+Music: 0B3671:Skyrim.esm
+ImageSpace: 0A2687:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 0709C9:Skyrim.esm
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 0028F0:Skyrim.esm
+  Lock:
+    Level: Apprentice
+    Unused: 0x000000
+    Unused2: 0x0000000000000000000000
+  Placement:
+    Position: 1535.7952, 1604.2118, 380.20822

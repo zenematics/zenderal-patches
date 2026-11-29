@@ -1,0 +1,53 @@
+FormKey: 000950:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_Grovewarden_AntleredHelm
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _00E_ArmorSetScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: __Config_SetBonusesList
+      Object: 000961:Zenderal - Prophecy Armor Sets.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: __Config_SetGlobal
+      Object: 000B82:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: __Config_SetList
+      Object: 000960:Zenderal - Prophecy Armor Sets.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ArmorSetListener
+      Object: 0493BF:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerRef
+      Object: 000014:Skyrim.esm
+Name:
+  TargetLanguage: English
+  Value: '(Set of the Grovewarden) Antlered Helm of the Grovewarden'
+WorldModel:
+  Male:
+    Model:
+      File: SummerDruid\gnd\DRU_helm_GND.nif
+      Data: 0x020000000000000000000000
+  Female:
+    Model:
+      File: SummerDruid\gnd\DRU_helm_GND.nif
+      Data: 0x020000000000000000000000
+BodyTemplate:
+  FirstPersonFlags:
+  - Hair
+  - LongHair
+  - Circlet
+  ActsLike44: True
+  ArmorType: Clothing
+Race: 000019:Skyrim.esm
+Keywords:
+- 06BBE8:Skyrim.esm
+- 10CD11:Skyrim.esm
+- 08F95B:Skyrim.esm
+- 0C27BD:Skyrim.esm
+Description:
+  TargetLanguage: English
+Armature:
+- 000940:Zenderal - Prophecy Armor Sets.esp
+Value: 900
+Weight: 1
+ArmorRating: 0

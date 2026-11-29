@@ -1,0 +1,17 @@
+FormKey: 000B23:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_Deathbinder_BonusII
+Name:
+  TargetLanguage: English
+  Value: 'Deathbinder: Set Bonus (II)'
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'Entropy spells are 10% stronger.'
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Ability
+CastType: ConstantEffect
+Effects:
+- BaseEffect: 000B25:Zenderal - Prophecy Armor Sets.esp
+  Data: {}

@@ -435,7 +435,8 @@ both back (the rest of the list's effects keep showing no hit glow).
 `tools/03-glow-be-gone-exclusion.py` writes Glow Be Gone's own toml with `802` and `806` added to
 `MagicEffectExclusionList` (`"Zenderal - Sting and Rise.esp:00000802"`; it keeps the low 12 bits for a light
 plugin) into **Zenderal - Settings** (outranks Glow Be Gone; generated from a third-party file, not committed;
-rerun after a Glow Be Gone update; a new file, so refresh MO2 before launching). **[verified in game]
+rerun after a Glow Be Gone update; a new file, so refresh MO2 before launching). The same list now also keeps the
+Owl Bow's `806` and Caldera's `804` (2026-11-19: the head's flames, the same enchant-art recipe). **[verified in game]
 2026-11-13**: with the exclusion in place the coat and the flames show (curator's third look). The art nifs were
 never the problem: the same meshes stayed invisible in both builds that had no live enchant shader.
 

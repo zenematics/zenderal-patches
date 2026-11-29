@@ -1,0 +1,109 @@
+FormKey: 0B525D:Skyrim.esm
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
+EditorID: SchattenechominePart01
+SkyrimMajorRecordFlags:
+- Compressed
+Name:
+  TargetLanguage: English
+  Value: Shadow Echo Mine
+Flags:
+- IsInteriorCell
+- ShowSky
+Lighting:
+  AmbientColor: '#00111111'
+  DirectionalColor: '#00121718'
+  FogNearColor: '#00877747'
+  FogFar: 6000
+  FogPower: 1
+  AmbientColors:
+    DirectionalXPlus: '#00121111'
+    DirectionalXMinus: '#000F1110'
+    DirectionalYPlus: '#00111111'
+    DirectionalYMinus: '#00111011'
+    DirectionalZPlus: '#00080807'
+    DirectionalZMinus: '#0019191A'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#007A7154'
+  FogMax: 0.8
+LightingTemplate: 0E7C5E:Skyrim.esm
+WaterHeight: 0
+SkyAndWeatherFromRegion: 0020F3:Skyrim.esm
+Music: 0B3674:Skyrim.esm
+ImageSpace: 0F1CB8:Skyrim.esm
+Temporary:
+- MutagenObjectType: PlacedObject
+  FormKey: 000AB0:Zenderal - Prophecy Armor Sets.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000991:Zenderal - Prophecy Armor Sets.esp
+  Placement:
+    Position: -6278.0806, 1560.5208, 1251.2119
+    Rotation: -0.0845575, -0.023204487, 2.2514145
+- MutagenObjectType: PlacedObject
+  FormKey: 000AB1:Zenderal - Prophecy Armor Sets.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000995:Zenderal - Prophecy Armor Sets.esp
+  Placement:
+    Position: -6330.3677, 1588.0457, 1249.3635
+    Rotation: -0.0115623595, -0.027262626, -0.889354
+- MutagenObjectType: PlacedObject
+  FormKey: 000AB2:Zenderal - Prophecy Armor Sets.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000994:Zenderal - Prophecy Armor Sets.esp
+  Placement:
+    Position: -6233.232, 1524.7401, 1252.5361
+    Rotation: -0.041641936, 0.090280935, -2.4581115
+- MutagenObjectType: PlacedObject
+  FormKey: 000AB3:Zenderal - Prophecy Armor Sets.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000997:Zenderal - Prophecy Armor Sets.esp
+  Placement:
+    Position: -5965.075, 1711.6958, 1310.3645
+    Rotation: 0, 0, 2.9915926
+- MutagenObjectType: PlacedObject
+  FormKey: 000AB4:Zenderal - Prophecy Armor Sets.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000992:Zenderal - Prophecy Armor Sets.esp
+  Placement:
+    Position: -6295.111, 1606.1531, 1247.0488
+    Rotation: 0.07237376, 0.018748317, -2.4606714
+- MutagenObjectType: PlacedObject
+  FormKey: 000AB5:Zenderal - Prophecy Armor Sets.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000993:Zenderal - Prophecy Armor Sets.esp
+  Placement:
+    Position: -6367.294, 1589.7651, 1308.918
+    Rotation: 0, 0, 2.7923927
+- MutagenObjectType: PlacedObject
+  FormKey: 000AB6:Zenderal - Prophecy Armor Sets.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000990:Zenderal - Prophecy Armor Sets.esp
+  Placement:
+    Position: -6008.4243, 1735.4991, 1310.1019
+    Rotation: 0, 0, 1.4207964
+- MutagenObjectType: PlacedObject
+  FormKey: 000AB7:Zenderal - Prophecy Armor Sets.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000996:Zenderal - Prophecy Armor Sets.esp
+  Placement:
+    Position: -6376.231, 1612.4478, 1308.788
+    Rotation: 0, 0, 4.363189
+MajorFlags:
+- 0x40000

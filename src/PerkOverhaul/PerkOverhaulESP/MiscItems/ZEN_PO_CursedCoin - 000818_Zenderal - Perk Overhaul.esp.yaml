@@ -1,0 +1,16 @@
+FormKey: 000818:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_CursedCoin
+ObjectBounds:
+  First: -2, -2, 0
+  Second: 2, 2, 0
+Name:
+  TargetLanguage: English
+  Value: Cursed Coin
+Model:
+  File: Clutter\Coin01.nif
+Icons:
+  LargeIconFilename: Clutter\Coin01.dds
+PickUpSound: 03E952:Skyrim.esm
+PutDownSound: 03E955:Skyrim.esm
+Value: 0
+Weight: 0

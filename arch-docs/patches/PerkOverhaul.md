@@ -3,7 +3,7 @@
 - **Source:** `src/PerkOverhaul/`
 - **Ships:** `Zenderal - Perk Overhaul.esp` (ESL; masters `Skyrim.esm`, `Update.esm`, FS, `Enderal SE - Gameplay Overhaul.esp`) + `ZEN_PO_BladeMasterCritHealSC.pex`
 - **Requires:** powerofthree's Papyrus Extender (`PO3_Events_AME.RegisterForCriticalHit`)
-- **FormID block:** `0x800–0x8FF` reserved for the overhaul; `0x800–0x806` used
+- **FormID block:** `0x800–0x8FF` reserved for the overhaul; `0x800–0x81B` used
 - **Status:** built 2026-10-21, Spriggit round trip identical (bar property sort order). **Unverified in game.**
 
 Zenderal's rework of Enderal's class perk trees, on top of EGO. One plugin that grows class by
@@ -131,6 +131,62 @@ Generated: `python -I src/PerkOverhaul/tools/02-build-light-armor.py` (EGO's rec
 replacement must match once). Round trip identical. **Deployed into Patch Collection** (it carries this plugin since
 2026-11-12; the standalone MO2 mod is gone). LoreRim's own guide pages were 404 on 2026-11-13, so only its Agile
 Spellcasting idea is used. Unverified in game.
+
+## Infiltrator: Pickpocket — Thief's Eye + Crime Wave, 2026-11-20
+
+Request: add Ordinator's pickpocket perks to the thief trees. First piece built: Ordinator's **Thief's Eye**
+(Pickpocket 30) and **Crime Wave** (Pickpocket 80) on the **Pickpocket** node (PERK `069D39` / MESG `069D85`), whose
+EGO version is unrelated to its name ("12% less likely to be detected while sneaking with a melee weapon"). Credit:
+Ordinator by Enai Siaion (open permissions with credit, never in paid mods).
+
+| | Ordinator | Zenderal |
+|---|---|---|
+| Trigger | entering a major city (Skyrim location keywords) | entering a location, or a parent location, with Enderal's town keywords `_00E_Theriantrophist_NoTransformLocationTown 02EAA6:FS` / `_00E_Phasmalist_NoSummonLocationTown 01E9FC:FS` (the 59 towns Read the Room Enderal uses) |
+| Mark | random citizen on the streets, 300 s | random actor within 3000 units: `ActorTypeNPC`, alive, loaded, not a child, guard, teammate, in combat or hostile; Enderal's gold quest shader `_00E_Questshader 074B0B` (EGO SE - Quest Shader wins it), 300 s |
+| Loot | valuables by Pickpocket skill | gold 20–40 + 2 × skill; one jewel from tier `skill / 25` (EGO's `01E`–`04E_Schmuckstck`, flattened); Pickpocket 40+ also a gem (`02E_Edelsteine`, 75+ `03E_Edelsteine`) |
+| Cooldown | 12–60 h | 0.5–2.5 in-game days from the first mark |
+| Crime Wave | after you pickpocket or speak to the mark, a new one, up to 4 times | same: the player activating the mark (talk or pickpocket) or taking any item from it marks the next one 4 s later, up to 4 more |
+
+Untaken valuables are removed when a mark's 300 s run out (never from a dead mark). The previous mark keeps its
+valuables for the rest of its own 300 s (alias `PreviousMark`), so talking to a mark and robbing them afterwards
+still works; a third mark cleans up the first early.
+
+**The PERK is not overridden:** quest `ZEN_PO_ThiefsEye 807` (start game enabled, so existing saves get it) checks
+`HasPerk(069D39)` on every location change (player alias). Records: `808`–`80B` `ZEN_PO_ThiefsEyeJewels1`–`4`,
+`80C`–`80D` `ZEN_PO_ThiefsEyeGems1`–`2` (FormLists generated from EGO's winning LVLIs; FS's class jewellery from
+EGO's `_Forbidden` sublists included), MESG `069D85` (EGO's text + the new paragraph). Scripts
+`ZEN_PO_ThiefsEyeSC` (quest; 1 s tick under an `InTick` guard, counters instead of real time so saves keep them),
+`ZEN_PO_ThiefsEyePlayerSC`, `ZEN_PO_ThiefsEyeMarkSC` (`OnActivate` / `OnItemRemoved`). Needs PO3
+(`GetParentLocation`: town districts). Live scan: only EGO touches `069D39`/`069D85` and the six LVLIs (+ Bug Fixes on
+`04C981`, under EGO). Generated: `python -I src/PerkOverhaul/tools/03-build-thiefs-eye.py`. Deployed into Patch
+Collection 2026-11-20. **Unverified in game.**
+
+## Infiltrator / Trickster: ten more Ordinator add-ons, 2026-11-20
+
+Same day, curator: "Build all 10". Entry points and conditions are copied from Ordinator's own records
+(`reference/mods/Ordinator/Perks`) minus its rank/perk gates; the PERKs are the winning records (EGO, else base
+Enderal: Master Thief) with entries appended. Live scan: EGO is the only overrider of these PERKs/MESGs (FS also
+touches Bloodlust `069D38`, under EGO); base Enderal wins Fence, Roll and Master Thief.
+
+| Node (PERK / MESG) | Added (Ordinator perk) | How |
+|---|---|---|
+| Swindler `069D36` / `069D82` | Cutpurse, Brotherhood Cocktail | `ModPickpocketChance` +25 on items with `VendorItemKey 0914EF` / `VendorItemJewelry 08F95A` (Ordinator's value is 50 against its own "25%" text; we use 25); `ShouldApplyPlacedItem` 1 on poisons |
+| Bloodlust `069D38` / `069D84` | On the Run | player alias `OnItemAdded` from a living, non-teammate actor while sneaking = a pickpocket → spell `814`: SpeedMult +25 (`815`, `ZEN_PO_SpeedRefreshSC` nudges CarryWeight so the speed applies) + CarryWeight +1 (`817`), 10 s, hidden perk `816` `ModDetectionSneakSkill` +200 |
+| Pickpocket `069D39` / `069D85` | Right Behind You | `ModDetectionSneakSkill` +30 within 320 units of the detector, +15 at 320–640 |
+| Warrior of the Shadows `069D3C` / `069D89` | Death's Emperor, Doomed to Plunder | Cursed Coin `818` (gold coin model, value 0) given once by the alias script when the perk is owned; `ModAttackDamage` + `CalculateMyCriticalHitDamage` ×2 on a target carrying it; `AddLeveledListOnDeath` gold list `819` (100/150/200/250/300) |
+| Silent Feet `069D37` / `069D83` | Fog of War | `ModDetectionSneakSkill` +15 if the detector fights the player (`GetCombatTargetHasKeyword PlayerKeyword 099306`), +30 if it fights someone else |
+| Roll `069D35` / `069D81` | Dodge Roll, Dynamic Entry | Enderal's Roll = vanilla `SilentRoll 105F23` (the class menu adds it, `AdditionalPerk`); a roll is the sprint start while sneaking, animation event `tailSprint` (Ordinator's own trigger) → spells `80E` (1 s, hidden perk `810`: incoming damage and spell magnitude ×0) and `811` (3 s, hidden perk `813`: `ModAttackDamage` ×1.5). PERK not overridden (it has no effects) |
+| Fence `069D34` / `069D80` | Lawless World | every 24 game hours, each crime faction in FLST `81B` (the four with `TrackCrime`: Ark, Riverville, Duneville, Undercity) loses `ceil(bounty × Pickpocket/200)` of its non-violent bounty (`SetCrimeGold`). PERK not overridden |
+| Knife Thrust `069D30` / `069D7C` | Backstab | daggers ×1.25 damage and crit damage when the target's `GetHeadingAngle(player)` is ≥ 135 or ≤ −135 |
+| Expert Locksmith `069CD7` / `069D73` | Locksmith | `SetLockpickStartingArc` 25 |
+| Master Thief `069CEF` / `069D78` | Seen This Before | Activate choice "Bypass Lock" on locked refs with `GetLockLevel` ≤ 75 (Expert), fragment `PRKF_ZEN_PO_SeenThisBefore_00069CEF`: `Lock(False)` + `Activate`; Ordinator's shape exactly (fragment 0, no Run Immediately). Its "100 locks → 2 perk points" half is left out (Enderal's memory points) |
+
+Script-driven parts live on quest `ZEN_PO_Thief 81A` (start game enabled, player alias `ZEN_PO_ThiefPlayerSC`).
+Records `0x80E`–`0x81B`. Generated: `python -I src/PerkOverhaul/tools/04-build-thief.py`. **Run order 01 → 02 → 03 →
+04**: 04 appends to the MESGs 01 (`069D73`, `069D78`) and 03 (`069D85`) write, and refuses an already-patched one.
+Round trip identical bar defaults and property order. **Unverified in game.** Open questions for the first test:
+whether `tailSprint` fires for the sneak roll in Enderal's graphs, and whether Brotherhood Cocktail's placed poison
+applies (vanilla's Poisoned perk `105F28` is absent from Enderal, so nothing else sets this entry point).
 
 ## Regenerating / checking overriders
 

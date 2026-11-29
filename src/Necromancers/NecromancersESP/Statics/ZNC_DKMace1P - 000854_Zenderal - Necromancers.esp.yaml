@@ -1,0 +1,10 @@
+FormKey: 000854:Zenderal - Necromancers.esp
+EditorID: ZNC_DKMace1P
+FormVersion: 39
+Model:
+  File: LeiteUHTDKmeshes\weapons\mace.nif
+  Data: '[]'
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

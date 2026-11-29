@@ -1,0 +1,14 @@
+FormKey: 0DDE3B:Skyrim.esm
+EditorID: FXFireMedium01LPSD
+Type: Standard
+Category: 09F254:Skyrim.esm
+SoundFiles:
+- data\sound\fx\fx\fire\fx_fire_medium_01_lp.wav
+OutputModel: 0D78B4:Skyrim.esm
+LoopAndRumble:
+  Unknown: 1
+  Loop: Loop
+PercentFrequencyVariance: 10
+Priority: 128
+Variance: 2
+StaticAttenuation: 8.64

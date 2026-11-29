@@ -4,6 +4,7 @@
 #include <atomic>
 #include <chrono>
 #include <map>
+#include <set>
 #include <mutex>
 #include <optional>
 #include <random>
@@ -183,7 +184,31 @@ namespace
 		RE::TESGlobal*     arsenalGlobal{ nullptr };
 		std::vector<RE::BGSArtObject*> arsenalArts;   // fire, frost, lightning
 		float              arsenalScale{ 0.3f };
+		// Prophecy Armor Sets (1.14.0, 2026-11-19): each set's piece counter (Prophecy's ZP_SetCount_* globals, written
+		// by Enderal's _00E_ArmorSetScript) and the pieces its last tier needs. Bloodsworn: Rage builds rageBonus faster
+		// (a fraction carried from hit to hit); Powder Duelist: Ricochet Rounds' chance + ricochetBonus; Dust Pit
+		// Brawler: Invoker every invokerEvery-th unarmed hit instead of Dragon's Breath's every
+		RE::TESGlobal*     setRage{ nullptr };
+		int                setRagePieces{ 4 };
+		double             setRageBonus{ 0.2 };
+		RE::TESGlobal*     setFirearms{ nullptr };
+		int                setFirearmsPieces{ 4 };
+		int                setRicochetBonus{ 20 };
+		RE::TESGlobal*     setMartial{ nullptr };
+		int                setMartialPieces{ 3 };
+		int                setInvokerEvery{ 5 };
+		// Second Wind (1.15.0, curator 2026-11-20: "stop poison affecting Stamina"; on Second Wind since 1.15.1): while the player
+		// holds this perk, no poison-resisted value-modifier effect touches their Stamina (ModifyActorValue hook)
+		RE::BGSPerk*       poisonImmunePerk{ nullptr };
+		// Surrounded (1.15.1, curator 2026-11-20: "regen the stamina immediately instead of when the regen decay is
+		// ready"): paid here, every tick, instead of by the ability's Papyrus OnUpdate once a second
+		RE::BGSPerk*       surroundedPerk{ nullptr };
+		float              surroundedRadius{ 400.0f };
+		int                surroundedMin{ 3 };
+		float              surroundedPerSecond{ 2.0f };
 	} g_cfg;
+
+	bool SetWorn(const RE::TESGlobal* a_count, int a_pieces) { return a_count && a_count->value >= static_cast<float>(a_pieces); }
 
 	// state - touched only on the game's main thread (hit events and the tick task both run there)
 	int               g_rage = 0;
@@ -313,6 +338,20 @@ namespace
 			c.armChain = Lookup<RE::SpellItem>(plugin, a["chainSpell"], "Starling Power Armor chain lightning");
 			SKSE::log::info("Starling Power Armor: right-arm power hits cast {}", c.armChain ? c.armChain->GetName() : "(none)");
 		}
+		if (j.contains("poisonStaminaImmunity")) {
+			c.poisonImmunePerk = Lookup<RE::BGSPerk>(plugin, j["poisonStaminaImmunity"]["perk"], "poison Stamina immunity perk");
+			SKSE::log::info("Poison immunity: poison never changes the player's Stamina while perk {} is held",
+				c.poisonImmunePerk ? c.poisonImmunePerk->GetName() : "(none)");
+		}
+		if (j.contains("surrounded")) {
+			auto& s = j["surrounded"];
+			c.surroundedPerk = Lookup<RE::BGSPerk>(plugin, s["perk"], "Surrounded perk");
+			c.surroundedRadius = s.value("radius", 400.0f);
+			c.surroundedMin = s.value("minEnemies", 3);
+			c.surroundedPerSecond = s.value("perSecond", 2.0f);
+			SKSE::log::info("Surrounded: perk {} pays {} Stamina/s while {}+ hostiles are within {} (DLL tick)",
+				c.surroundedPerk ? c.surroundedPerk->GetName() : "(none)", c.surroundedPerSecond, c.surroundedMin, c.surroundedRadius);
+		}
 		if (j.contains("graphFlags")) {
 			for (auto& f : j["graphFlags"]) {
 				decltype(c.graphFlags)::value_type g;
@@ -394,6 +433,21 @@ namespace
 		c.meterX += c.meterXOffset;
 		if (c.meterWidth > 0.0) {
 			c.meterXScale = c.meterWidth;
+		}
+		if (j.contains("sets")) {
+			auto& s = j["sets"];
+			c.setRage = Lookup<RE::TESGlobal>(plugin, s["rage"]["global"], "Bloodsworn set counter");
+			c.setRagePieces = s["rage"]["pieces"].get<int>();
+			c.setRageBonus = s["rage"]["bonus"].get<double>();
+			c.setFirearms = Lookup<RE::TESGlobal>(plugin, s["firearms"]["global"], "Powder Duelist set counter");
+			c.setFirearmsPieces = s["firearms"]["pieces"].get<int>();
+			c.setRicochetBonus = s["firearms"]["ricochetBonus"].get<int>();
+			c.setMartial = Lookup<RE::TESGlobal>(plugin, s["martialArts"]["global"], "Dust Pit Brawler set counter");
+			c.setMartialPieces = s["martialArts"]["pieces"].get<int>();
+			c.setInvokerEvery = s["martialArts"]["invokerEvery"].get<int>();
+			SKSE::log::info("armor sets: Rage +{:.0f}% at {} pieces, Ricochet +{}% at {}, Invoker every {} at {}",
+				c.setRageBonus * 100.0, c.setRagePieces, c.setRicochetBonus, c.setFirearmsPieces, c.setInvokerEvery,
+				c.setMartialPieces);
 		}
 		c.ready = c.rageGlobal && c.root;
 		SKSE::log::info("config loaded: max {}/{}, fade after {} s every {} s, {} actions{}", c.max, c.maxUntempered,
@@ -598,6 +652,19 @@ namespace
 				}
 			}
 		}
+	}
+
+	double g_rageSetCarry = 0.0;   // 1.14.0: the Bloodsworn set's extra Rage, a fraction a hit
+
+	int RageGain()
+	{
+		if (!SetWorn(g_cfg.setRage, g_cfg.setRagePieces)) {
+			return 1;
+		}
+		g_rageSetCarry += g_cfg.setRageBonus;
+		const int extra = static_cast<int>(g_rageSetCarry);
+		g_rageSetCarry -= extra;
+		return 1 + extra;
 	}
 
 	void SetRage(int a_value, std::string_view a_why)
@@ -892,9 +959,10 @@ namespace
 			return;
 		}
 		++g_dragonHits;
+		const int every = SetWorn(c.setMartial, c.setMartialPieces) ? c.setInvokerEvery : c.dragonEvery;   // 1.14.0
 		SKSE::log::info("Dragon's Breath: punch on {:08X} (flags {:X}) - {}/{}", victim->GetFormID(),
-			a_event->flags.underlying(), g_dragonHits, c.dragonEvery);
-		if (g_dragonHits < c.dragonEvery) {
+			a_event->flags.underlying(), g_dragonHits, every);
+		if (g_dragonHits < every) {
 			return;
 		}
 		g_dragonHits = 0;
@@ -1120,7 +1188,8 @@ namespace
 		g_ricochetVictim = victim->GetFormID();
 		g_ricochetVictimAt = now;
 		static std::mt19937 rng{ std::random_device{}() };
-		const int chance = c.ricochetChance + (Has(c.hairTrigger) ? c.ricochetHairTriggerBonus : 0);
+		const int chance = c.ricochetChance + (Has(c.hairTrigger) ? c.ricochetHairTriggerBonus : 0) +
+		                   (SetWorn(c.setFirearms, c.setFirearmsPieces) ? c.setRicochetBonus : 0);   // 1.14.0
 		if (!fan && std::uniform_int_distribution<int>(1, 100)(rng) > chance) {
 			return;
 		}
@@ -1606,13 +1675,13 @@ namespace
 				if (flagged || byStart) {
 					FireActions(victim);
 				}
-				SetRage(g_rage + 1, "hit landed");
+				SetRage(g_rage + RageGain(), "hit landed");
 			} else if (target == player && cause != player && cause->As<RE::Actor>()) {
 				if (!RE::TESForm::LookupByID<RE::TESObjectWEAP>(a_event->source) || !Counts(cause, target)) {
 					return RE::BSEventNotifyControl::kContinue;   // weapon hits only: spells and hazards raise their own events
 				}
 				g_lastHit = Clock::now();
-				SetRage(g_rage + 1, "hit taken");
+				SetRage(g_rage + RageGain(), "hit taken");
 			}
 			return RE::BSEventNotifyControl::kContinue;
 		}
@@ -1720,12 +1789,66 @@ namespace
 		return best;
 	}
 
+	// 1.14.1 (GreaseLord, 2026-11-20: "veil wyrm copies spawn in BALD"): Shatterveil's decoy base shvl_DecoyBase has no
+	// head parts and its DLL gives each effigy the player's face but not the hair. Every effigy seen once gets the
+	// player's hair, facial hair, scars and eyebrows (ChangeHeadPart on the shared base, which also carries the
+	// hairline extra parts), the player's hair colour, and a 3D reset so it shows.
+	std::set<RE::FormID> g_effigyHaired;
+
+	void EffigyHair(RE::Actor* a_player)
+	{
+		auto* pbase = a_player->GetActorBase();
+		if (!pbase || (!g_cfg.effigyFaction && !g_cfg.effigyBase)) {
+			return;
+		}
+		for (auto it = g_effigyHaired.begin(); it != g_effigyHaired.end();) {
+			auto* a = RE::TESForm::LookupByID<RE::Actor>(*it);
+			it = (!a || a->IsDead() || a->IsDeleted() || !a->Is3DLoaded()) ? g_effigyHaired.erase(it) : std::next(it);
+		}
+		using Type = RE::BGSHeadPart::HeadPartType;
+		for (auto& h : RE::ProcessLists::GetSingleton()->highActorHandles) {
+			auto a = h.get();
+			if (!a || !IsEffigy(a.get()) || a->IsDead() || !a->Is3DLoaded() || g_effigyHaired.contains(a->GetFormID())) {
+				continue;
+			}
+			g_effigyHaired.insert(a->GetFormID());
+			auto* ebase = a->GetActorBase();
+			if (!ebase) {
+				continue;
+			}
+			int copied = 0;
+			for (std::int8_t i = 0; i < pbase->numHeadParts; ++i) {
+				auto* hp = pbase->headParts ? pbase->headParts[i] : nullptr;
+				if (!hp) {
+					continue;
+				}
+				const auto type = *hp->type;
+				if (type != Type::kHair && type != Type::kFacialHair && type != Type::kScar && type != Type::kEyebrows) {
+					continue;
+				}
+				if (ebase->GetHeadPartByType(type) == hp) {
+					continue;
+				}
+				ebase->ChangeHeadPart(hp);
+				++copied;
+			}
+			if (pbase->headRelatedData && pbase->headRelatedData->hairColor) {
+				ebase->SetHairColor(pbase->headRelatedData->hairColor);
+			}
+			if (copied) {
+				a->DoReset3D(false);
+			}
+			SKSE::log::info("effigy {:08X}: {} head part(s) copied from the player", a->GetFormID(), copied);
+		}
+	}
+
 	void EffigyTick(RE::Actor* a_player)
 	{
 		auto& c = g_cfg;
 		if (c.effigySpells.empty()) {
 			return;
 		}
+		EffigyHair(a_player);
 		const auto now = Clock::now();
 		// new effigies: the ones that appear just after a Twin Effigies cast take that cast's spells
 		if (!g_effigyLoadout.empty() && Seconds(now - g_effigyCastAt) <= c.effigySpawnWindow) {
@@ -1789,12 +1912,51 @@ namespace
 		}
 	}
 
+	// 1.15.1 Surrounded (curator 2026-11-20: "make surrounded regen the stamina immediately instead of when the regen
+	// decay is ready"): the ability's Papyrus OnUpdate paid 2 Stamina once a second, on Papyrus's own clock, which in a
+	// busy fight runs late. Now the player holding the perk, in combat, with minEnemies living hostiles within radius,
+	// gets perSecond x the tick's length restored straight into the damage pool here, on the main thread, every tick.
+	bool              g_surroundedOn = false;
+	Clock::time_point g_surroundedLast{};
+
+	void SurroundedTick(RE::PlayerCharacter* a_player)
+	{
+		auto* perk = g_cfg.surroundedPerk;
+		const auto now = Clock::now();
+		const auto dt = g_surroundedLast.time_since_epoch().count() ? std::min(Seconds(now - g_surroundedLast), 1.0) : 0.25;
+		g_surroundedLast = now;
+		bool on = false;
+		if (perk && a_player->HasPerk(perk) && a_player->IsInCombat()) {
+			int n = 0;
+			const auto pos = a_player->GetPosition();
+			for (auto& h : RE::ProcessLists::GetSingleton()->highActorHandles) {
+				auto a = h.get();
+				if (!a || a.get() == a_player || a->IsDead() || !a->IsHostileToActor(a_player)) {
+					continue;
+				}
+				if (a->GetPosition().GetDistance(pos) <= g_cfg.surroundedRadius && ++n >= g_cfg.surroundedMin) {
+					break;
+				}
+			}
+			on = n >= g_cfg.surroundedMin;
+		}
+		if (on) {
+			a_player->AsActorValueOwner()->RestoreActorValue(RE::ActorValue::kStamina, static_cast<float>(g_cfg.surroundedPerSecond * dt));
+		}
+		if (on != g_surroundedOn) {
+			g_surroundedOn = on;
+			SKSE::log::info("Surrounded: {} ({}+ hostiles within {}): Stamina {:.1f}", on ? "paying" : "stopped", g_cfg.surroundedMin,
+				g_cfg.surroundedRadius, a_player->AsActorValueOwner()->GetActorValue(RE::ActorValue::kStamina));
+		}
+	}
+
 	void Tick()
 	{
 		auto* player = Player();
 		const bool paused = RE::UI::GetSingleton()->GameIsPaused();
 		if (player && player->Is3DLoaded() && !paused) {
 			GraphFlagsTick(player);
+			SurroundedTick(player);
 			EffigyTick(player);
 			if (g_bladeOn && Clock::now() >= g_bladeUntil) {
 				BladeOff("timed out");
@@ -2192,14 +2354,78 @@ namespace AimNatives
 	}
 }
 
+// 1.15.0 poison Stamina immunity (curator 2026-11-20; perk from the JSON, Second Wind since 1.15.1): every Stamina change a
+// value-modifier effect makes goes through ValueModifierEffect::ModifyActorValue (vfunc 0x20: start, each update and
+// the restore at the finish). For the player holding the perk, an effect whose base effect is resisted by PoisonResist
+// never changes Stamina, its rate or its rate multiplier - skipped whole, so a duration poison's finish restores nothing
+// either. Dual (Value + second AV) and Peak (Ravage) effects have their own vtables with their own copy of the slot.
+namespace PoisonStamina
+{
+	std::mutex                       g_seenLock;
+	std::set<const RE::ActiveEffect*> g_seen;   // logged once per active effect
+
+	bool Skip(RE::ValueModifierEffect* a_this, RE::Actor* a_actor, RE::ActorValue a_av)
+	{
+		auto* perk = g_cfg.poisonImmunePerk;
+		if (!perk || !a_actor || !a_actor->IsPlayerRef()) {
+			return false;
+		}
+		if (a_av != RE::ActorValue::kStamina && a_av != RE::ActorValue::kStaminaRate && a_av != RE::ActorValue::kStaminaRateMult) {
+			return false;
+		}
+		auto* base = a_this->effect ? a_this->effect->baseEffect : nullptr;
+		if (!base || base->data.resistVariable != RE::ActorValue::kPoisonResist || !a_actor->HasPerk(perk)) {
+			return false;
+		}
+		bool first = false;
+		{
+			std::scoped_lock l{ g_seenLock };
+			if (g_seen.size() > 256) {
+				g_seen.clear();
+			}
+			first = g_seen.insert(a_this).second;
+		}
+		if (first) {
+			SKSE::log::info("Poison immunity: poison effect '{}' ({:08X}, from {}) kept off the player's Stamina", base->GetName(),
+				base->GetFormID(), a_this->spell ? a_this->spell->GetName() : "?");
+		}
+		return true;
+	}
+
+	template <std::size_t N>
+	struct Hook
+	{
+		static void thunk(RE::ValueModifierEffect* a_this, RE::Actor* a_actor, float a_value, RE::ActorValue a_av)
+		{
+			if (Skip(a_this, a_actor, a_av)) {
+				return;
+			}
+			func(a_this, a_actor, a_value, a_av);
+		}
+		static inline REL::Relocation<decltype(thunk)> func;
+	};
+
+	void Install()
+	{
+		REL::Relocation<std::uintptr_t> v{ RE::VTABLE_ValueModifierEffect[0] };
+		REL::Relocation<std::uintptr_t> d{ RE::VTABLE_DualValueModifierEffect[0] };
+		REL::Relocation<std::uintptr_t> p{ RE::VTABLE_PeakValueModifierEffect[0] };
+		Hook<0>::func = v.write_vfunc(0x20, Hook<0>::thunk);
+		Hook<1>::func = d.write_vfunc(0x20, Hook<1>::thunk);
+		Hook<2>::func = p.write_vfunc(0x20, Hook<2>::thunk);
+		SKSE::log::info("ValueModifierEffect / DualValueModifierEffect / PeakValueModifierEffect::ModifyActorValue hooked (the poison Stamina rule)");
+	}
+}
+
 SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse);
-	SKSE::log::info("ZenProphecyRage 1.13.0 loading, runtime {}", REL::Module::get().version().string());
+	SKSE::log::info("ZenProphecyRage 1.15.1 loading, runtime {}", REL::Module::get().version().string());
 	SKSE::GetPapyrusInterface()->Register(AimNatives::Register);
 	// the player's graph events (power attack direction): PlayerCharacter's IAnimationGraphManagerHolder vtable, slot 1
 	REL::Relocation<std::uintptr_t> graphVtbl{ RE::VTABLE_PlayerCharacter[3] };
 	NotifyPlayerGraph::func = graphVtbl.write_vfunc(0x1, NotifyPlayerGraph::thunk);
+	PoisonStamina::Install();
 	SKSE::GetMessagingInterface()->RegisterListener(OnMessage);
 	return true;
 }

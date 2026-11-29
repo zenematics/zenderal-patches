@@ -1,0 +1,10 @@
+FormKey: 000858:Zenderal - Necromancers.esp
+EditorID: ZNC_DKHalberd1P
+FormVersion: 39
+Model:
+  File: LeiteUHTDKmeshes\weapons\halberd.nif
+  Data: '[]'
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

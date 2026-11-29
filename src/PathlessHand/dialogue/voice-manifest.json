@@ -1,0 +1,1847 @@
+[
+ {
+  "file": "PH00_HAL_001_1",
+  "npc": "Halfcrown",
+  "quest": "PH00_Hideout",
+  "topic": "PHHello",
+  "info": "00000901",
+  "response": 1,
+  "text": "Sit if you're staying. Stand if you're asking for work."
+ },
+ {
+  "file": "PH00_HAL_002_1",
+  "npc": "Halfcrown",
+  "quest": "PH00_Hideout",
+  "topic": "PHHello",
+  "info": "00000902",
+  "response": 1,
+  "text": "My favourite outsider. Former outsider."
+ },
+ {
+  "file": "PH00_HAL_003_1",
+  "npc": "Halfcrown",
+  "quest": "PH00_Hideout",
+  "topic": "PHHello",
+  "info": "00000903",
+  "response": 1,
+  "text": "Quiet night. I don't trust quiet nights."
+ },
+ {
+  "file": "PH00_BRK_001_1",
+  "npc": "Brakk",
+  "quest": "PH00_Hideout",
+  "topic": "PHHello",
+  "info": "00000904",
+  "response": 1,
+  "text": "Members and appointments. You're neither. Turn around."
+ },
+ {
+  "file": "PH00_BRK_002_1",
+  "npc": "Brakk",
+  "quest": "PH00_Hideout",
+  "topic": "PHHello",
+  "info": "00000905",
+  "response": 1,
+  "text": "Door's closed, friend. It's closed for you especially."
+ },
+ {
+  "file": "PH00_BRK_003_1",
+  "npc": "Brakk",
+  "quest": "PH00_Hideout",
+  "topic": "PHHello",
+  "info": "0000096A",
+  "response": 1,
+  "text": "She's expecting you. Don't make her wait."
+ },
+ {
+  "file": "PH00_BRK_010_1",
+  "npc": "Brakk",
+  "quest": "PH00_Hideout",
+  "topic": "PHHello",
+  "info": "00000906",
+  "response": 1,
+  "text": "Hand."
+ },
+ {
+  "file": "PH00_BRK_011_1",
+  "npc": "Brakk",
+  "quest": "PH00_Hideout",
+  "topic": "PHHello",
+  "info": "00000907",
+  "response": 1,
+  "text": "In you go."
+ },
+ {
+  "file": "PH00_BRK_012_1",
+  "npc": "Brakk",
+  "quest": "PH00_Hideout",
+  "topic": "PHHello",
+  "info": "00000908",
+  "response": 1,
+  "text": "Tilda's got the good ale on. You didn't hear it from me."
+ },
+ {
+  "file": "PH00_BRK_013_1",
+  "npc": "Brakk",
+  "quest": "PH00_Hideout",
+  "topic": "PHHello",
+  "info": "00000909",
+  "response": 1,
+  "text": "Bram says hello. He didn't. But he would."
+ },
+ {
+  "file": "PH00_BRM_001_1",
+  "npc": "Bram",
+  "quest": "PH00_Hideout",
+  "topic": "PHHello",
+  "info": "0000090A",
+  "response": 1,
+  "text": "No."
+ },
+ {
+  "file": "PH00_BRM_002_1",
+  "npc": "Bram",
+  "quest": "PH00_Hideout",
+  "topic": "PHHello",
+  "info": "0000090B",
+  "response": 1,
+  "text": "Closed."
+ },
+ {
+  "file": "PH00_BRM_003_1",
+  "npc": "Bram",
+  "quest": "PH00_Hideout",
+  "topic": "PHHello",
+  "info": "0000096B",
+  "response": 1,
+  "text": "...Boss first."
+ },
+ {
+  "file": "PH00_BRM_010_1",
+  "npc": "Bram",
+  "quest": "PH00_Hideout",
+  "topic": "PHHello",
+  "info": "0000090C",
+  "response": 1,
+  "text": "Go on."
+ },
+ {
+  "file": "PH00_BRM_011_1",
+  "npc": "Bram",
+  "quest": "PH00_Hideout",
+  "topic": "PHHello",
+  "info": "0000090D",
+  "response": 1,
+  "text": "Mm."
+ },
+ {
+  "file": "PH00_TIL_001_1",
+  "npc": "Tilda",
+  "quest": "PH00_Hideout",
+  "topic": "PHHello",
+  "info": "0000090E",
+  "response": 1,
+  "text": "Welcome to the Honest Penny. Nothing honest about it, but the pennies are real."
+ },
+ {
+  "file": "PH00_TIL_002_1",
+  "npc": "Tilda",
+  "quest": "PH00_Hideout",
+  "topic": "PHHello",
+  "info": "0000090F",
+  "response": 1,
+  "text": "What'll it be? And don't say information. Everyone says information."
+ },
+ {
+  "file": "PH00_TIL_003_1",
+  "npc": "Tilda",
+  "quest": "PH00_Hideout",
+  "topic": "PHHello",
+  "info": "00000910",
+  "response": 1,
+  "text": "Back again? Either you like the ale or you're hiding. Both are fine here."
+ },
+ {
+  "file": "PH00_ODO_001_1",
+  "npc": "Odo",
+  "quest": "PH00_Hideout",
+  "topic": "PHHello",
+  "info": "00000911",
+  "response": 1,
+  "text": "Members only, friend. I don't know where you heard my name, and I'd rather not."
+ },
+ {
+  "file": "PH00_ODO_002_1",
+  "npc": "Odo",
+  "quest": "PH00_Hideout",
+  "topic": "PHHello",
+  "info": "00000969",
+  "response": 1,
+  "text": "Halfcrown first. Then we'll talk scales."
+ },
+ {
+  "file": "PH00_ODO_010_1",
+  "npc": "Odo",
+  "quest": "PH00_Hideout",
+  "topic": "PHHello",
+  "info": "00000912",
+  "response": 1,
+  "text": "Let's see it. Whatever it is, let's see it."
+ },
+ {
+  "file": "PH00_ODO_011_1",
+  "npc": "Odo",
+  "quest": "PH00_Hideout",
+  "topic": "PHHello",
+  "info": "00000913",
+  "response": 1,
+  "text": "Something heavy in your pack. I can hear it from here."
+ },
+ {
+  "file": "PH00_ODO_012_1",
+  "npc": "Odo",
+  "quest": "PH00_Hideout",
+  "topic": "PHHello",
+  "info": "00000914",
+  "response": 1,
+  "text": "Scales are calibrated, prices are fair. One of those is true."
+ },
+ {
+  "file": "PH00_BEN_001_1",
+  "npc": "Benno",
+  "quest": "PH00_Hideout",
+  "topic": "PHHello",
+  "info": "00000915",
+  "response": 1,
+  "text": "Pull up a crate. My knees won't do it for me."
+ },
+ {
+  "file": "PH00_BEN_002_1",
+  "npc": "Benno",
+  "quest": "PH00_Hideout",
+  "topic": "PHHello",
+  "info": "00000916",
+  "response": 1,
+  "text": "Ah, the new hand. Pun intended. It's always intended."
+ },
+ {
+  "file": "PH00_BEN_003_1",
+  "npc": "Benno",
+  "quest": "PH00_Hideout",
+  "topic": "PHHello",
+  "info": "00000917",
+  "response": 1,
+  "text": "Sit, sit. I've a story, and you've got ears."
+ },
+ {
+  "file": "PH00_HAL_010_1",
+  "npc": "Halfcrown",
+  "quest": "PH00_Hideout",
+  "topic": "PHBye",
+  "info": "00000919",
+  "response": 1,
+  "text": "Mind the stairs."
+ },
+ {
+  "file": "PH00_HAL_011_1",
+  "npc": "Halfcrown",
+  "quest": "PH00_Hideout",
+  "topic": "PHBye",
+  "info": "0000091A",
+  "response": 1,
+  "text": "Bring me something worth the risk."
+ },
+ {
+  "file": "PH00_TIL_010_1",
+  "npc": "Tilda",
+  "quest": "PH00_Hideout",
+  "topic": "PHBye",
+  "info": "0000091B",
+  "response": 1,
+  "text": "Mind the third step. It's a liar."
+ },
+ {
+  "file": "PH00_TIL_011_1",
+  "npc": "Tilda",
+  "quest": "PH00_Hideout",
+  "topic": "PHBye",
+  "info": "0000091C",
+  "response": 1,
+  "text": "Pay on your way out. Oh, you did? Look at you, all honest."
+ },
+ {
+  "file": "PH00_ODO_020_1",
+  "npc": "Odo",
+  "quest": "PH00_Hideout",
+  "topic": "PHBye",
+  "info": "0000091D",
+  "response": 1,
+  "text": "Come back heavier."
+ },
+ {
+  "file": "PH00_ODO_021_1",
+  "npc": "Odo",
+  "quest": "PH00_Hideout",
+  "topic": "PHBye",
+  "info": "0000091E",
+  "response": 1,
+  "text": "A pleasure doing business. Mostly mine."
+ },
+ {
+  "file": "PH00_BEN_010_1",
+  "npc": "Benno",
+  "quest": "PH00_Hideout",
+  "topic": "PHBye",
+  "info": "0000091F",
+  "response": 1,
+  "text": "Mind the corners. It's always the corners."
+ },
+ {
+  "file": "PH00_BEN_011_1",
+  "npc": "Benno",
+  "quest": "PH00_Hideout",
+  "topic": "PHBye",
+  "info": "00000920",
+  "response": 1,
+  "text": "Off you go. Bring back something I can boast about."
+ },
+ {
+  "file": "PH00_HAL_020_1",
+  "npc": "Halfcrown",
+  "quest": "PH00_Hideout",
+  "topic": "PHHal01",
+  "info": "00000923",
+  "response": 1,
+  "text": "A client with deep pockets and a short memory. He paid well. Now he's paid up. That's all you need."
+ },
+ {
+  "file": "PH00_BRK_020_1",
+  "npc": "Brakk",
+  "quest": "PH00_Hideout",
+  "topic": "PHBrk01",
+  "info": "00000926",
+  "response": 1,
+  "text": "Bram. Booth door. He's the quiet one. I'm the charming one."
+ },
+ {
+  "file": "PH00_BRK_021_1",
+  "npc": "Brakk",
+  "quest": "PH00_Hideout",
+  "topic": "PHBrk02",
+  "info": "00000929",
+  "response": 1,
+  "text": "Once. He was very convincing. He's still convincing, but now he does it without teeth."
+ },
+ {
+  "file": "PH00_BRM_020_1",
+  "npc": "Bram",
+  "quest": "PH00_Hideout",
+  "topic": "PHBrm01",
+  "info": "0000092C",
+  "response": 1,
+  "text": "No."
+ },
+ {
+  "file": "PH00_BRM_020_2",
+  "npc": "Bram",
+  "quest": "PH00_Hideout",
+  "topic": "PHBrm01",
+  "info": "0000092C",
+  "response": 2,
+  "text": "...Brakk talks."
+ },
+ {
+  "file": "PH00_TIL_020_1",
+  "npc": "Tilda",
+  "quest": "PH00_Hideout",
+  "topic": "PHTil01",
+  "info": "0000092F",
+  "response": 1,
+  "text": "Food, drink, and nothing that came out of the river. Mostly."
+ },
+ {
+  "file": "PH00_TIL_030_1",
+  "npc": "Tilda",
+  "quest": "PH00_Hideout",
+  "topic": "PHTil02",
+  "info": "00000932",
+  "response": 1,
+  "text": "How many Sublimes does it take to light a lamp? None. They pay a Pathless to do it, then complain about the smoke."
+ },
+ {
+  "file": "PH00_TIL_031_1",
+  "npc": "Tilda",
+  "quest": "PH00_Hideout",
+  "topic": "PHTil02",
+  "info": "00000933",
+  "response": 1,
+  "text": "A guard walks into the Penny. That's it. That's the joke. Brakk walks him back out."
+ },
+ {
+  "file": "PH00_TIL_032_1",
+  "npc": "Tilda",
+  "quest": "PH00_Hideout",
+  "topic": "PHTil02",
+  "info": "00000934",
+  "response": 1,
+  "text": "What's the difference between a merchant and a thief? Three signatures and a Sickle seal."
+ },
+ {
+  "file": "PH00_TIL_033_1",
+  "npc": "Tilda",
+  "quest": "PH00_Hideout",
+  "topic": "PHTil02",
+  "info": "00000935",
+  "response": 1,
+  "text": "Why do the Rhalâta never play cards? They already know what you're holding. ...Don't tell them I said that."
+ },
+ {
+  "file": "PH00_TIL_040_1",
+  "npc": "Tilda",
+  "quest": "PH00_Hideout",
+  "topic": "PHTil03",
+  "info": "00000938",
+  "response": 1,
+  "text": "Never rob someone who's just been robbed. They check their pockets for a week."
+ },
+ {
+  "file": "PH00_TIL_041_1",
+  "npc": "Tilda",
+  "quest": "PH00_Hideout",
+  "topic": "PHTil03",
+  "info": "00000939",
+  "response": 1,
+  "text": "An unlocked door in the Nobles Quarter is a trap or a party. Either way, walk on."
+ },
+ {
+  "file": "PH00_TIL_042_1",
+  "npc": "Tilda",
+  "quest": "PH00_Hideout",
+  "topic": "PHTil03",
+  "info": "0000093A",
+  "response": 1,
+  "text": "Odo pays more for clean goods. Wipe them first. You know what I mean."
+ },
+ {
+  "file": "PH00_TIL_050_1",
+  "npc": "Tilda",
+  "quest": "PH00_Hideout",
+  "topic": "PHTil04",
+  "info": "0000093D",
+  "response": 1,
+  "text": "Halfcrown named it. Says it's a joke. I've never once seen her laugh at it, mind."
+ },
+ {
+  "file": "PH00_ODO_030_1",
+  "npc": "Odo",
+  "quest": "PH00_Hideout",
+  "topic": "PHOdo01",
+  "info": "00000940",
+  "response": 1,
+  "text": "On the scale. Gently. Everything's worth more before it's dropped."
+ },
+ {
+  "file": "PH00_ODO_031_1",
+  "npc": "Odo",
+  "quest": "PH00_Hideout",
+  "topic": "PHOdo02",
+  "info": "00000943",
+  "response": 1,
+  "text": "Every morning. Things come in at night and go out by noon. Fresh as bread, and twice as warm."
+ },
+ {
+  "file": "PH00_BEN_020_1",
+  "npc": "Benno",
+  "quest": "PH00_Hideout",
+  "topic": "PHBen01",
+  "info": "00000946",
+  "response": 1,
+  "text": "We started as a handful of Pathless kids who'd been told where we belonged, and didn't care for the answer."
+ },
+ {
+  "file": "PH00_BEN_020_2",
+  "npc": "Benno",
+  "quest": "PH00_Hideout",
+  "topic": "PHBen01",
+  "info": "00000946",
+  "response": 2,
+  "text": "The Sublimes have their Paths. The Order has its Light. We have our hands."
+ },
+ {
+  "file": "PH00_BEN_020_3",
+  "npc": "Benno",
+  "quest": "PH00_Hideout",
+  "topic": "PHBen01",
+  "info": "00000946",
+  "response": 3,
+  "text": "So we take a little from those with too much. Never from below, mind. Never from the Undercity. That's the one rule Halfcrown would kill for."
+ },
+ {
+  "file": "PH00_BEN_021_1",
+  "npc": "Benno",
+  "quest": "PH00_Hideout",
+  "topic": "PHBen02",
+  "info": "00000949",
+  "response": 1,
+  "text": "Maren Vosk. She pays half of every crown she owes, and somehow they thank her for it. Smartest woman in Ark, and she knows it. That's the dangerous part."
+ },
+ {
+  "file": "PH00_BEN_022_1",
+  "npc": "Benno",
+  "quest": "PH00_Hideout",
+  "topic": "PHBen03",
+  "info": "0000094C",
+  "response": 1,
+  "text": "Brakk and Bram Ironjaw. Pit fighters, both, out of the Dust Pit."
+ },
+ {
+  "file": "PH00_BEN_022_2",
+  "npc": "Benno",
+  "quest": "PH00_Hideout",
+  "topic": "PHBen03",
+  "info": "0000094C",
+  "response": 2,
+  "text": "Halfcrown bought up their debts. They've stood in her doorways ever since. Brakk talks enough for the pair of them."
+ },
+ {
+  "file": "PH00_BEN_023_1",
+  "npc": "Benno",
+  "quest": "PH00_Hideout",
+  "topic": "PHBen04",
+  "info": "0000094F",
+  "response": 1,
+  "text": "Tilda pours, listens and remembers. Half our jobs start with something a drunk said at her bar."
+ },
+ {
+  "file": "PH00_BEN_023_2",
+  "npc": "Benno",
+  "quest": "PH00_Hideout",
+  "topic": "PHBen04",
+  "info": "0000094F",
+  "response": 2,
+  "text": "Odo once sold a man his own boots. The man thanked him."
+ },
+ {
+  "file": "PH00_BEN_024_1",
+  "npc": "Benno",
+  "quest": "PH00_Hideout",
+  "topic": "PHBen05",
+  "info": "00000952",
+  "response": 1,
+  "text": "The Rhalâta run the Undercity. We pay the shadow tax like everyone else down here, and they leave us be."
+ },
+ {
+  "file": "PH00_BEN_024_2",
+  "npc": "Benno",
+  "quest": "PH00_Hideout",
+  "topic": "PHBen05",
+  "info": "00000952",
+  "response": 2,
+  "text": "Don't steal from them. Don't cross them. Don't even talk about them too loud. ...That was too loud."
+ },
+ {
+  "file": "PH00_BEN_025_1",
+  "npc": "Benno",
+  "quest": "PH00_Hideout",
+  "topic": "PHBen06",
+  "info": "00000955",
+  "response": 1,
+  "text": "A Sun Temple lock. Old one, with a blade behind the tumblers. I got the door open. The door got two fingers. We called it even."
+ },
+ {
+  "file": "PH00_BEN_026_1",
+  "npc": "Benno",
+  "quest": "PH00_Hideout",
+  "topic": "PHBen07",
+  "info": "00000958",
+  "response": 1,
+  "text": "A client. A rich one, a nervous one. Comes down twice a year smelling of perfume and fear."
+ },
+ {
+  "file": "PH00_BEN_026_2",
+  "npc": "Benno",
+  "quest": "PH00_Hideout",
+  "topic": "PHBen07",
+  "info": "00000958",
+  "response": 2,
+  "text": "Funny thing, though. For a man so frightened of the Undercity, he's never once asked me the way."
+ },
+ {
+  "file": "PH00_BEN_027_1",
+  "npc": "Benno",
+  "quest": "PH00_Hideout",
+  "topic": "PHBen07",
+  "info": "00000959",
+  "response": 1,
+  "text": "Halfcrown says he's settled his accounts. In my experience, men who settle their accounts are usually closing them."
+ },
+ {
+  "file": "PH00_BEN_030_1",
+  "npc": "Benno",
+  "quest": "PH00_Hideout",
+  "topic": "PHBen08",
+  "info": "0000095C",
+  "response": 1,
+  "text": "Heirlooms live where the family can see them and the servants can't reach. Upstairs, behind a lock, near the bed. Families are sentimental, and sentimental is predictable."
+ },
+ {
+  "file": "PH00_BEN_031_1",
+  "npc": "Benno",
+  "quest": "PH00_Hideout",
+  "topic": "PHBen09",
+  "info": "0000095F",
+  "response": 1,
+  "text": "Planting's harder than lifting. You have to want them to have it."
+ },
+ {
+  "file": "PH00_BEN_031_2",
+  "npc": "Benno",
+  "quest": "PH00_Hideout",
+  "topic": "PHBen09",
+  "info": "0000095F",
+  "response": 2,
+  "text": "Come from behind and pick a pocket they never use. Purses get checked. Inner pockets never do."
+ },
+ {
+  "file": "PH00_BEN_032_1",
+  "npc": "Benno",
+  "quest": "PH00_Hideout",
+  "topic": "PHBen10",
+  "info": "00000962",
+  "response": 1,
+  "text": "We're not the Black Libra. We don't kill for faith or for fun. When Halfcrown hands you a name, it's business. Quiet, quick, and no guard sees your face."
+ },
+ {
+  "file": "PH00_BEN_033_1",
+  "npc": "Benno",
+  "quest": "PH00_Hideout",
+  "topic": "PHBen11",
+  "info": "00000965",
+  "response": 1,
+  "text": "Crowds are your friend. A lone mark is your enemy. If one of them pats their purse, walk away. There's always another fool."
+ },
+ {
+  "file": "PH00_BEN_034_1",
+  "npc": "Benno",
+  "quest": "PH00_Hideout",
+  "topic": "PHBen12",
+  "info": "00000968",
+  "response": 1,
+  "text": "Ark's prison has more doors than guards, and one door the guards forgot about."
+ },
+ {
+  "file": "PH00_BEN_034_2",
+  "npc": "Benno",
+  "quest": "PH00_Hideout",
+  "topic": "PHBen12",
+  "info": "00000968",
+  "response": 2,
+  "text": "Bring the client out quiet. A jail break with heat on it is just a longer sentence."
+ },
+ {
+  "file": "PH01_OST_002_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1Hello",
+  "info": "00000A01",
+  "response": 1,
+  "text": "Don't stare. Staring is how trouble starts. Sit, if you must."
+ },
+ {
+  "file": "PH01_OST_003_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1Hello",
+  "info": "00000A02",
+  "response": 1,
+  "text": "Is it warm in here, or is it my nerves? It's my nerves. It's always my nerves."
+ },
+ {
+  "file": "PH01_OST_060_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1Hello",
+  "info": "00000A03",
+  "response": 1,
+  "text": "Not now. I'm being inconspicuous."
+ },
+ {
+  "file": "PH01_OST_061_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1Hello",
+  "info": "00000A04",
+  "response": 1,
+  "text": "Is the casket here? No? Then neither am I, officially."
+ },
+ {
+  "file": "PH01_OST_004_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1Ost01",
+  "info": "00000A07",
+  "response": 1,
+  "text": "Discretion, chiefly. And an escort. I have business below the city, and I'd like to arrive at it with all my fingers."
+ },
+ {
+  "file": "PH01_OST_005_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1Ost02",
+  "info": "00000A0A",
+  "response": 1,
+  "text": "Hush! Yes. That one. There's only the one, thankfully."
+ },
+ {
+  "file": "PH01_OST_006_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1Ost03",
+  "info": "00000A0D",
+  "response": 1,
+  "text": "Mysir Ostric Dal'Penn. Of the Sublime Path. Merchant, patron of the arts, and a man of very delicate health."
+ },
+ {
+  "file": "PH01_OST_006_2",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1Ost03",
+  "info": "00000A0D",
+  "response": 2,
+  "text": "I bruise like a peach. Do remember that, should anything leap out at us."
+ },
+ {
+  "file": "PH01_OST_007_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1Ost04",
+  "info": "00000A10",
+  "response": 1,
+  "text": "This? A gift. Well, a purchase. Well... it's complicated. It's mostly for show."
+ },
+ {
+  "file": "PH01_OST_008_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1Ost05",
+  "info": "00000A13",
+  "response": 1,
+  "text": "A guard would ask where we're going. Then he'd tell his captain, his captain would tell his wife, and by supper the whole Nobles Quarter would know."
+ },
+ {
+  "file": "PH01_OST_009_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1Ost06",
+  "info": "00000A16",
+  "response": 1,
+  "text": "Fifty now. Fifty when we arrive and I'm still breathing. And a little extra if I'm still breathing and dignified."
+ },
+ {
+  "file": "PH01_OST_010_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1Ost07",
+  "info": "00000A19",
+  "response": 1,
+  "text": "Splendid! Splendid. Walk ahead of me. No, behind. No... beside, but slightly ahead."
+ },
+ {
+  "file": "PH01_OST_010_2",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1Ost07",
+  "info": "00000A19",
+  "response": 2,
+  "text": "You'll find the rhythm. Everyone does, eventually."
+ },
+ {
+  "file": "PH01_OST_011_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1Ost08",
+  "info": "00000A1C",
+  "response": 1,
+  "text": "Pity. I'll be here, nursing this wine and my nerves. Both are expensive."
+ },
+ {
+  "file": "PH01_HAL_010_1",
+  "npc": "Halfcrown",
+  "quest": "PH01_Intro",
+  "topic": "PH1Hal01",
+  "info": "00000A1F",
+  "response": 1,
+  "text": "The Pathless Hand. Born without a Path, so we take a little from everyone who has one."
+ },
+ {
+  "file": "PH01_HAL_010_2",
+  "npc": "Halfcrown",
+  "quest": "PH01_Intro",
+  "topic": "PH1Hal01",
+  "info": "00000A1F",
+  "response": 2,
+  "text": "That's the short version. Benno does the long one, whether you ask or not."
+ },
+ {
+  "file": "PH01_HAL_011_1",
+  "npc": "Halfcrown",
+  "quest": "PH01_Intro",
+  "topic": "PH1Hal02",
+  "info": "00000A22",
+  "response": 1,
+  "text": "Ostric's coin. Our door. And a great many fewer locked ones."
+ },
+ {
+  "file": "PH01_HAL_012_1",
+  "npc": "Halfcrown",
+  "quest": "PH01_Intro",
+  "topic": "PH1Hal03",
+  "info": "00000A25",
+  "response": 1,
+  "text": "Good. Benno will tell you about the house. Don't open the box. Don't get seen. Don't make me regret the seat."
+ },
+ {
+  "file": "PH01_HAL_013_1",
+  "npc": "Halfcrown",
+  "quest": "PH01_Intro",
+  "topic": "PH1Hal04",
+  "info": "00000A28",
+  "response": 1,
+  "text": "Then finish your drink and forget the faces. Brakk will help you forget, if you have trouble."
+ },
+ {
+  "file": "PH01_OST_001_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1BarkGreet",
+  "info": "00000A2A",
+  "response": 1,
+  "text": "You. Yes, you, with the capable elbows. A moment of your time? I pay for moments. Handsomely."
+ },
+ {
+  "file": "PH01_OST_020_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1BarkLeave",
+  "info": "00000A2C",
+  "response": 1,
+  "text": "Out the door, left, and try to look bored. Bored people never get robbed."
+ },
+ {
+  "file": "PH01_OST_021_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1BarkStreets1",
+  "info": "00000A2E",
+  "response": 1,
+  "text": "Do you hear that? No? Good. Neither do I. Keep walking."
+ },
+ {
+  "file": "PH01_OST_022_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1BarkStreets2",
+  "info": "00000A30",
+  "response": 1,
+  "text": "Do the guards look at you like that too? As if you owe them money?"
+ },
+ {
+  "file": "PH01_OST_023_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1BarkStreets3",
+  "info": "00000A32",
+  "response": 1,
+  "text": "Mind the gutter. I've lost two pairs of shoes to that gutter."
+ },
+ {
+  "file": "PH01_OST_024_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1BarkGate",
+  "info": "00000A34",
+  "response": 1,
+  "text": "Ah. That smell. Like an old friend you owe money to."
+ },
+ {
+  "file": "PH01_OST_025_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1BarkEnter",
+  "info": "00000A36",
+  "response": 1,
+  "text": "Stay close. Closer. Not that close."
+ },
+ {
+  "file": "PH01_OST_026_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1BarkWander1",
+  "info": "00000A38",
+  "response": 1,
+  "text": "Where are you going? I'm paying you to be near me, not near... that."
+ },
+ {
+  "file": "PH01_OST_027_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1BarkWander2",
+  "info": "00000A3A",
+  "response": 1,
+  "text": "Hello? Bodyguard? Body... guarding?"
+ },
+ {
+  "file": "PH01_OST_040_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1BarkKnock",
+  "info": "00000A3C",
+  "response": 1,
+  "text": "Here we are. Knock twice. No, three times. Oh, let me."
+ },
+ {
+  "file": "PH01_OST_032_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1BarkAfterFight",
+  "info": "00000A3E",
+  "response": 1,
+  "text": "Well! That was dreadful. You were marvellous. I was... present."
+ },
+ {
+  "file": "PH01_OST_033_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1BarkOstricKill",
+  "info": "00000A40",
+  "response": 1,
+  "text": "Don't look at me like that. Beginner's luck. I had my eyes closed the whole time."
+ },
+ {
+  "file": "PH01_OST_050_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1BarkWait",
+  "info": "00000A42",
+  "response": 1,
+  "text": "Splendid. I'll wait in the bar. Near the door. With my back to a wall."
+ },
+ {
+  "file": "PH02_BEN_001_1",
+  "npc": "Benno",
+  "quest": "PH02_Trial",
+  "topic": "PH2Ben01",
+  "info": "00000A45",
+  "response": 1,
+  "text": "The casket? Ah. Sit. The house belongs to a Sublime who keeps more locks than friends."
+ },
+ {
+  "file": "PH02_BEN_001_2",
+  "npc": "Benno",
+  "quest": "PH02_Trial",
+  "topic": "PH2Ben01",
+  "info": "00000A45",
+  "response": 2,
+  "text": "It'll be upstairs. The precious things are always upstairs. Makes them feel above it all."
+ },
+ {
+  "file": "PH02_BEN_002_1",
+  "npc": "Benno",
+  "quest": "PH02_Trial",
+  "topic": "PH2Ben02",
+  "info": "00000A48",
+  "response": 1,
+  "text": "Go at night. Sublime servants sleep like the dead. The guards outside don't."
+ },
+ {
+  "file": "PH02_BEN_002_2",
+  "npc": "Benno",
+  "quest": "PH02_Trial",
+  "topic": "PH2Ben02",
+  "info": "00000A48",
+  "response": 2,
+  "text": "Pick the lock, don't break it. A broken lock is a story. A picked one is a mystery."
+ },
+ {
+  "file": "PH02_BEN_003_1",
+  "npc": "Benno",
+  "quest": "PH02_Trial",
+  "topic": "PH2Ben03",
+  "info": "00000A4B",
+  "response": 1,
+  "text": "Because Halfcrown said so. And because a man who pays that much for a box doesn't want anyone knowing what's in it. Curiosity's a fine thing. In other people."
+ },
+ {
+  "file": "PH02_HAL_001_1",
+  "npc": "Halfcrown",
+  "quest": "PH02_Trial",
+  "topic": "PH2HalCasket",
+  "info": "00000A4E",
+  "response": 1,
+  "text": "Sealed? Good. A light hand and a short curiosity. That's a rare pair."
+ },
+ {
+  "file": "PH02_HAL_002_1",
+  "npc": "Halfcrown",
+  "quest": "PH02_Trial",
+  "topic": "PH2HalCasket",
+  "info": "00000A4F",
+  "response": 1,
+  "text": "You were seen. Ostric will fret. Next time be a shadow, not a rumour."
+ },
+ {
+  "file": "PH02_OST_003_1",
+  "npc": "Ostric",
+  "quest": "PH02_Trial",
+  "topic": "PH2Ost01",
+  "info": "00000A52",
+  "response": 1,
+  "text": "Of course you didn't. Of course."
+ },
+ {
+  "file": "PH02_OST_004_1",
+  "npc": "Ostric",
+  "quest": "PH02_Trial",
+  "topic": "PH2Ost02",
+  "info": "00000A55",
+  "response": 1,
+  "text": "No. You didn't."
+ },
+ {
+  "file": "PH02_OST_004_2",
+  "npc": "Ostric",
+  "quest": "PH02_Trial",
+  "topic": "PH2Ost02",
+  "info": "00000A55",
+  "response": 2,
+  "text": "Ha! Such a sense of humour, this one."
+ },
+ {
+  "file": "PH01_THG_001_1",
+  "npc": "Thug",
+  "quest": "PH01_Intro",
+  "topic": "PH1Ambush01",
+  "info": "00000A57",
+  "response": 1,
+  "text": "Nice armor, Mysir. Bet it'd fetch a fair price."
+ },
+ {
+  "file": "PH01_OST_030_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1Ambush02",
+  "info": "00000A59",
+  "response": 1,
+  "text": "Bet you'd bleed."
+ },
+ {
+  "file": "PH01_OST_031_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1Ambush03",
+  "info": "00000A5B",
+  "response": 1,
+  "text": "...is what my bodyguard would say. Go on. Say it."
+ },
+ {
+  "file": "PH01_THG_002_1",
+  "npc": "Thug",
+  "quest": "PH01_Intro",
+  "topic": "PH1Ambush04",
+  "info": "00000A5D",
+  "response": 1,
+  "text": "Get him! The pretty one too!"
+ },
+ {
+  "file": "PH01_BRK_001_1",
+  "npc": "Brakk",
+  "quest": "PH01_Intro",
+  "topic": "PH1Door01",
+  "info": "00000A5F",
+  "response": 1,
+  "text": "Mysir Dal'Penn."
+ },
+ {
+  "file": "PH01_OST_041_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1Door02",
+  "info": "00000A61",
+  "response": 1,
+  "text": "Brakk. Still standing in doorways, I see."
+ },
+ {
+  "file": "PH01_BRK_002_1",
+  "npc": "Brakk",
+  "quest": "PH01_Intro",
+  "topic": "PH1Door03",
+  "info": "00000A63",
+  "response": 1,
+  "text": "Still paying people to walk you, I see."
+ },
+ {
+  "file": "PH01_BRK_003_1",
+  "npc": "Brakk",
+  "quest": "PH01_Intro",
+  "topic": "PH1Door04",
+  "info": "00000A65",
+  "response": 1,
+  "text": "This one with you?"
+ },
+ {
+  "file": "PH01_OST_042_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1Door05",
+  "info": "00000A67",
+  "response": 1,
+  "text": "Hired. Harmless. Mostly."
+ },
+ {
+  "file": "PH01_BRK_004_1",
+  "npc": "Brakk",
+  "quest": "PH01_Intro",
+  "topic": "PH1Door06",
+  "info": "00000A69",
+  "response": 1,
+  "text": "Hands where I can see them. Inside."
+ },
+ {
+  "file": "PH01_BRM_001_1",
+  "npc": "Bram",
+  "quest": "PH01_Intro",
+  "topic": "PH1Booth01",
+  "info": "00000A6B",
+  "response": 1,
+  "text": "Mysir."
+ },
+ {
+  "file": "PH01_OST_043_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1Booth02",
+  "info": "00000A6D",
+  "response": 1,
+  "text": "Bram! Your brother does the talking for both of you, I see. Will Maren see us?"
+ },
+ {
+  "file": "PH01_BRM_002_1",
+  "npc": "Bram",
+  "quest": "PH01_Intro",
+  "topic": "PH1Booth03",
+  "info": "00000A6F",
+  "response": 1,
+  "text": "Yes."
+ },
+ {
+  "file": "PH01_HAL_001_1",
+  "npc": "Halfcrown",
+  "quest": "PH01_Intro",
+  "topic": "PH1Booth04",
+  "info": "00000A71",
+  "response": 1,
+  "text": "Ostric. You came down on your own two feet. I'm impressed."
+ },
+ {
+  "file": "PH01_OST_044_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1Booth05",
+  "info": "00000A73",
+  "response": 1,
+  "text": "I brought help. Hired. Very reasonable rates."
+ },
+ {
+  "file": "PH01_HAL_002_1",
+  "npc": "Halfcrown",
+  "quest": "PH01_Intro",
+  "topic": "PH1Booth06",
+  "info": "00000A75",
+  "response": 1,
+  "text": "So I see. Sit, both of you. Bram, nobody else."
+ },
+ {
+  "file": "PH01_BRM_003_1",
+  "npc": "Bram",
+  "quest": "PH01_Intro",
+  "topic": "PH1Booth07",
+  "info": "00000A77",
+  "response": 1,
+  "text": "Mm."
+ },
+ {
+  "file": "PH01_OST_045_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1Booth08",
+  "info": "00000A79",
+  "response": 1,
+  "text": "I'll be brief, Maren. I'm winding down my... interests below the city."
+ },
+ {
+  "file": "PH01_HAL_003_1",
+  "npc": "Halfcrown",
+  "quest": "PH01_Intro",
+  "topic": "PH1Booth09",
+  "info": "00000A7B",
+  "response": 1,
+  "text": "Your interests. Is that what we are now?"
+ },
+ {
+  "file": "PH01_OST_046_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1Booth10",
+  "info": "00000A7D",
+  "response": 1,
+  "text": "You know what I mean. Accounts settled, everyone paid, no hard feelings. One last contract, and you'll never see my face again."
+ },
+ {
+  "file": "PH01_HAL_004_1",
+  "npc": "Halfcrown",
+  "quest": "PH01_Intro",
+  "topic": "PH1Booth11",
+  "info": "00000A7F",
+  "response": 1,
+  "text": "And the Penny?"
+ },
+ {
+  "file": "PH01_OST_047_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1Booth12",
+  "info": "00000A81",
+  "response": 1,
+  "text": "Keep the name. I always hated it."
+ },
+ {
+  "file": "PH01_HAL_005_1",
+  "npc": "Halfcrown",
+  "quest": "PH01_Intro",
+  "topic": "PH1Booth13",
+  "info": "00000A83",
+  "response": 1,
+  "text": "I know. What's the job?"
+ },
+ {
+  "file": "PH01_OST_048_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1Booth14",
+  "info": "00000A85",
+  "response": 1,
+  "text": "A casket. Sealed. A rival's heirloom, gathering dust in a house in the Nobles Quarter where it does nobody any good. I want it here. Unopened."
+ },
+ {
+  "file": "PH01_HAL_006_1",
+  "npc": "Halfcrown",
+  "quest": "PH01_Intro",
+  "topic": "PH1Booth15",
+  "info": "00000A87",
+  "response": 1,
+  "text": "Unopened."
+ },
+ {
+  "file": "PH01_OST_049_1",
+  "npc": "Ostric",
+  "quest": "PH01_Intro",
+  "topic": "PH1Booth16",
+  "info": "00000A89",
+  "response": 1,
+  "text": "Unopened. And not carried by one of yours. Someone with no ties. Someone like... my excellent escort."
+ },
+ {
+  "file": "PH01_HAL_007_1",
+  "npc": "Halfcrown",
+  "quest": "PH01_Intro",
+  "topic": "PH1Booth17",
+  "info": "00000A8B",
+  "response": 1,
+  "text": "Well. Seems you've been volunteered. Do this clean, and there's a seat for you at our table."
+ },
+ {
+  "file": "PH02_OST_001_1",
+  "npc": "Ostric",
+  "quest": "PH02_Trial",
+  "topic": "PH2Return01",
+  "info": "00000A8D",
+  "response": 1,
+  "text": "Is that...? Oh, that's it. That's it. Splendid."
+ },
+ {
+  "file": "PH02_OST_002_1",
+  "npc": "Ostric",
+  "quest": "PH02_Trial",
+  "topic": "PH2Return02",
+  "info": "00000A8F",
+  "response": 1,
+  "text": "Your fee, with my gratitude, and a little extra for not looking. You didn't look?"
+ },
+ {
+  "file": "PH02_OST_005_1",
+  "npc": "Ostric",
+  "quest": "PH02_Trial",
+  "topic": "PH2Farewell01",
+  "info": "00000A91",
+  "response": 1,
+  "text": "Maren. It's been... profitable."
+ },
+ {
+  "file": "PH02_HAL_003_1",
+  "npc": "Halfcrown",
+  "quest": "PH02_Trial",
+  "topic": "PH2Farewell02",
+  "info": "00000A93",
+  "response": 1,
+  "text": "It has. Mind the stairs, Ostric."
+ },
+ {
+  "file": "PH02_OST_006_1",
+  "npc": "Ostric",
+  "quest": "PH02_Trial",
+  "topic": "PH2Farewell03",
+  "info": "00000A95",
+  "response": 1,
+  "text": "I always do."
+ },
+ {
+  "file": "PH02_HAL_004_1",
+  "npc": "Halfcrown",
+  "quest": "PH02_Trial",
+  "topic": "PH2Farewell04",
+  "info": "00000A97",
+  "response": 1,
+  "text": "Welcome to the Hand. Work comes from me, coin from Odo for whatever you bring back, and a drink from Tilda if you're polite."
+ },
+ {
+  "file": "PH02_HAL_004_2",
+  "npc": "Halfcrown",
+  "quest": "PH02_Trial",
+  "topic": "PH2Farewell04",
+  "info": "00000A97",
+  "response": 2,
+  "text": "Brakk and Bram know your face now. Don't give them a reason to forget it."
+ },
+ {
+  "file": "PH02_HAL_005_1",
+  "npc": "Halfcrown",
+  "quest": "PH02_Trial",
+  "topic": "PH2Farewell05",
+  "info": "00000A99",
+  "response": 1,
+  "text": "And take this. Show it at the door. Lose it, and you'll be explaining yourself to Brakk."
+ },
+ {
+  "file": "PH03_HAL_002_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH3Work",
+  "info": "00000B02",
+  "response": 1,
+  "text": "You've already got work. Finish it, then ask."
+ },
+ {
+  "file": "PH03_HAL_006_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH3Work",
+  "info": "00000B03",
+  "response": 1,
+  "text": "Always. Depends what you've got the stomach for."
+ },
+ {
+  "file": "PH03_HAL_010_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH3ChooseHeirloom",
+  "info": "00000B06",
+  "response": 1,
+  "text": "A family up top lost something to a cheat, a will or a bad marriage. They want it back. The house is in the note. Bring me the heirloom, not the guard."
+ },
+ {
+  "file": "PH03_HAL_011_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH3ChooseHeirloom",
+  "info": "00000B07",
+  "response": 1,
+  "text": "There's an old family piece sitting in a house that doesn't deserve it. Someone's paying well to see it home. Fetch it."
+ },
+ {
+  "file": "PH03_HAL_020_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH3ChooseEvidence",
+  "info": "00000B0A",
+  "response": 1,
+  "text": "Someone needs to be found holding something they shouldn't. Put this in their pocket. Their pocket, not their hand."
+ },
+ {
+  "file": "PH03_HAL_021_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH3ChooseEvidence",
+  "info": "00000B0B",
+  "response": 1,
+  "text": "A merchant's been honest with the wrong people. Let's give them something to explain. The note says who."
+ },
+ {
+  "file": "PH03_HAL_030_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH3ChooseContract",
+  "info": "00000B0E",
+  "response": 1,
+  "text": "A name. That's all you get, and all you need. Make it quiet."
+ },
+ {
+  "file": "PH03_HAL_031_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH3ChooseContract",
+  "info": "00000B0F",
+  "response": 1,
+  "text": "Someone's been working our streets without paying the Hand. Tell them their trade is closed. For good."
+ },
+ {
+  "file": "PH03_HAL_040_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH3ChoosePanic",
+  "info": "00000B12",
+  "response": 1,
+  "text": "I want a whole quarter patting its pockets by nightfall. Lift as many purses as the note says, and don't get caught. Not once."
+ },
+ {
+  "file": "PH03_HAL_041_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH3ChoosePanic",
+  "info": "00000B13",
+  "response": 1,
+  "text": "The guard says his streets are safe. Let's make a liar of him. The note says where, and how many."
+ },
+ {
+  "file": "PH03_HAL_050_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH3ChooseJail",
+  "info": "00000B16",
+  "response": 1,
+  "text": "A friend of the Hand is rotting in Ark's prison. Get them out and bring them here. Quietly. Benno knows the old way in."
+ },
+ {
+  "file": "PH03_HAL_051_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH3ChooseJail",
+  "info": "00000B17",
+  "response": 1,
+  "text": "Someone owes us coin, and they can't pay it from a cell. Go and fetch our debtor."
+ },
+ {
+  "file": "PH03_HAL_004_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH3About",
+  "info": "00000B1A",
+  "response": 1,
+  "text": "The note has everything you need. If it doesn't, you're not reading it properly."
+ },
+ {
+  "file": "PH03_HAL_005_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH3DropEvidence",
+  "info": "00000B1D",
+  "response": 1,
+  "text": "Fine. I'll give it to someone who finishes things. No pay, no hard feelings. Some feelings."
+ },
+ {
+  "file": "PH03_HAL_005_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH3DropContract",
+  "info": "00000B20",
+  "response": 1,
+  "text": "Fine. I'll give it to someone who finishes things. No pay, no hard feelings. Some feelings."
+ },
+ {
+  "file": "PH03_HAL_005_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH3DropPanic",
+  "info": "00000B23",
+  "response": 1,
+  "text": "Fine. I'll give it to someone who finishes things. No pay, no hard feelings. Some feelings."
+ },
+ {
+  "file": "PH03_HAL_012_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH3HeirDone",
+  "info": "00000B26",
+  "response": 1,
+  "text": "Older than both of us, and better kept. Clean work. Here's your cut."
+ },
+ {
+  "file": "PH03_HAL_013_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH3HeirDone",
+  "info": "00000B27",
+  "response": 1,
+  "text": "You were seen. The client pays less when the city's talking, and so do I."
+ },
+ {
+  "file": "PH03_HAL_014_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH3HeirFail",
+  "info": "00000B2A",
+  "response": 1,
+  "text": "No heirloom, no coin. Families remember who failed them. So do I."
+ },
+ {
+  "file": "PH03_HAL_022_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH3EvDone",
+  "info": "00000B2D",
+  "response": 1,
+  "text": "Planted, and nobody felt a thing. The guard will find it before supper. Here's your cut."
+ },
+ {
+  "file": "PH03_HAL_023_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH3Caught",
+  "info": "00000B30",
+  "response": 1,
+  "text": "They felt your hand. Now they'll check every pocket for a month, and the job's dead."
+ },
+ {
+  "file": "PH03_HAL_043_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH3Caught",
+  "info": "00000B31",
+  "response": 1,
+  "text": "One hand on you and the whole quarter's awake. Job's off. Lie low for a day."
+ },
+ {
+  "file": "PH03_HAL_032_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH3KillDone",
+  "info": "00000B34",
+  "response": 1,
+  "text": "Quiet as a prayer. That's how I like it. Here's your cut."
+ },
+ {
+  "file": "PH03_HAL_033_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH3KillDone",
+  "info": "00000B35",
+  "response": 1,
+  "text": "Dead is dead, but loud dead costs us. Next time, fewer witnesses."
+ },
+ {
+  "file": "PH03_HAL_042_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH3PanicDone",
+  "info": "00000B38",
+  "response": 1,
+  "text": "Half the quarter's checking their purses and blaming each other. Lovely. Here's your cut."
+ },
+ {
+  "file": "PH03_HAL_052_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH3JailDone",
+  "info": "00000B3B",
+  "response": 1,
+  "text": "Back in one piece, and nobody following. That's a rare skill. Here's your cut."
+ },
+ {
+  "file": "PH03_HAL_053_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH3JailDone",
+  "info": "00000B3C",
+  "response": 1,
+  "text": "You brought them home with half the guard on your heels. Next time, lose the heels first."
+ },
+ {
+  "file": "PH03_HAL_054_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH3JailFail",
+  "info": "00000B3F",
+  "response": 1,
+  "text": "The client's back in chains, or worse. Either way, nobody's paying us."
+ },
+ {
+  "file": "PH03_BEN_001_1",
+  "npc": "Benno",
+  "quest": "PH03_Jobs",
+  "topic": "PH3BenPrison",
+  "info": "00000B42",
+  "response": 1,
+  "text": "There's a lever the guards forgot they have. Look low, look where nobody sweeps. And close it behind you."
+ },
+ {
+  "file": "PH03_ODO_001_1",
+  "npc": "Odo",
+  "quest": "PH03_Jobs",
+  "topic": "PH3OdoScroll",
+  "info": "00000B45",
+  "response": 1,
+  "text": "One scroll, one passenger, straight home to Tilda's bar. Benno inks them, I price them. You're paying for the ink."
+ },
+ {
+  "file": "PH03_ODO_002_1",
+  "npc": "Odo",
+  "quest": "PH03_Jobs",
+  "topic": "PH3OdoScroll",
+  "info": "00000B46",
+  "response": 1,
+  "text": "Coin first, scroll second. That's the whole of my philosophy."
+ },
+ {
+  "file": "PH03_CLM_002_1",
+  "npc": "ClientMale",
+  "quest": "PH03_Jobs",
+  "topic": "PH3ClientFree",
+  "info": "00000B49",
+  "response": 1,
+  "text": "The Hand? Then let's not keep Halfcrown waiting."
+ },
+ {
+  "file": "PH03_CLF_002_1",
+  "npc": "ClientFemale",
+  "quest": "PH03_Jobs",
+  "topic": "PH3ClientFree",
+  "info": "00000B4A",
+  "response": 1,
+  "text": "The Hand? Then let's not keep Halfcrown waiting."
+ },
+ {
+  "file": "PH03_CLM_007_1",
+  "npc": "ClientMale",
+  "quest": "PH03_Jobs",
+  "topic": "PH3ClientScroll",
+  "info": "00000B4D",
+  "response": 1,
+  "text": "A scroll? Halfcrown's spending coin on me? Now I'm worried."
+ },
+ {
+  "file": "PH03_CLF_007_1",
+  "npc": "ClientFemale",
+  "quest": "PH03_Jobs",
+  "topic": "PH3ClientScroll",
+  "info": "00000B4E",
+  "response": 1,
+  "text": "A scroll? Halfcrown's spending coin on me? Now I'm worried."
+ },
+ {
+  "file": "PH03_CLM_001_1",
+  "npc": "ClientMale",
+  "quest": "PH03_Jobs",
+  "topic": "PH3ClientGreet",
+  "info": "00000B50",
+  "response": 1,
+  "text": "About time. Who sent you?"
+ },
+ {
+  "file": "PH03_CLF_001_1",
+  "npc": "ClientFemale",
+  "quest": "PH03_Jobs",
+  "topic": "PH3ClientGreet",
+  "info": "00000B51",
+  "response": 1,
+  "text": "About time. Who sent you?"
+ },
+ {
+  "file": "PH03_CLM_003_1",
+  "npc": "ClientMale",
+  "quest": "PH03_Jobs",
+  "topic": "PH3ClientSlow",
+  "info": "00000B53",
+  "response": 1,
+  "text": "Slow down. My legs haven't walked in a month."
+ },
+ {
+  "file": "PH03_CLF_003_1",
+  "npc": "ClientFemale",
+  "quest": "PH03_Jobs",
+  "topic": "PH3ClientSlow",
+  "info": "00000B54",
+  "response": 1,
+  "text": "Slow down. My legs haven't walked in a month."
+ },
+ {
+  "file": "PH03_CLM_004_1",
+  "npc": "ClientMale",
+  "quest": "PH03_Jobs",
+  "topic": "PH3ClientGuards",
+  "info": "00000B56",
+  "response": 1,
+  "text": "Guards ahead. Wait for them to pass."
+ },
+ {
+  "file": "PH03_CLF_004_1",
+  "npc": "ClientFemale",
+  "quest": "PH03_Jobs",
+  "topic": "PH3ClientGuards",
+  "info": "00000B57",
+  "response": 1,
+  "text": "Guards ahead. Wait for them to pass."
+ },
+ {
+  "file": "PH03_CLM_005_1",
+  "npc": "ClientMale",
+  "quest": "PH03_Jobs",
+  "topic": "PH3ClientSeen",
+  "info": "00000B59",
+  "response": 1,
+  "text": "They've seen us! Run!"
+ },
+ {
+  "file": "PH03_CLF_005_1",
+  "npc": "ClientFemale",
+  "quest": "PH03_Jobs",
+  "topic": "PH3ClientSeen",
+  "info": "00000B5A",
+  "response": 1,
+  "text": "They've seen us! Run!"
+ },
+ {
+  "file": "PH03_CLM_006_1",
+  "npc": "ClientMale",
+  "quest": "PH03_Jobs",
+  "topic": "PH3ClientHome",
+  "info": "00000B5C",
+  "response": 1,
+  "text": "Home. Tell Halfcrown I'll pay what I owe. Eventually."
+ },
+ {
+  "file": "PH03_CLF_006_1",
+  "npc": "ClientFemale",
+  "quest": "PH03_Jobs",
+  "topic": "PH3ClientHome",
+  "info": "00000B5D",
+  "response": 1,
+  "text": "Home. Tell Halfcrown I'll pay what I owe. Eventually."
+ },
+ {
+  "file": "PH04_HAL_001_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH4Rank1",
+  "info": "00000B5F",
+  "response": 1,
+  "text": "Three jobs and you're still breathing. That makes you a Cutpurse. Don't let it go to your head; it's the bottom of the ladder."
+ },
+ {
+  "file": "PH04_HAL_002_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH4Rank2",
+  "info": "00000B61",
+  "response": 1,
+  "text": "Eight jobs, and no noose. From tonight, you're a Shadow of the Hand. The fence pays you better, and the guard looks harder."
+ },
+ {
+  "file": "PH04_HAL_003_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH4Rank3",
+  "info": "00000B63",
+  "response": 1,
+  "text": "Fourteen. People down here are starting to say your name. That's either very good or very bad. You're one of the Fingers now."
+ },
+ {
+  "file": "PH04_HAL_010_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH4HalTrouble",
+  "info": "00000B66",
+  "response": 1,
+  "text": "We've been poor before. We'll be poor again. Go do your job, and let me worry about the purse."
+ },
+ {
+  "file": "PH04_BEN_002_1",
+  "npc": "Benno",
+  "quest": "PH03_Jobs",
+  "topic": "PH4BenWrong",
+  "info": "00000B69",
+  "response": 1,
+  "text": "Our backer's gone quiet. In my experience, a quiet man with money is either dead or planning something. And this one isn't dead."
+ },
+ {
+  "file": "PH04_TIL_001_1",
+  "npc": "Tilda",
+  "quest": "PH03_Jobs",
+  "topic": "PH4Rumours",
+  "info": "00000B6B",
+  "response": 1,
+  "text": "Halfcrown sent the good ale back. Says we'll make do. We've never had to make do."
+ },
+ {
+  "file": "PH04_TIL_002_1",
+  "npc": "Tilda",
+  "quest": "PH03_Jobs",
+  "topic": "PH4Rumours",
+  "info": "00000B6C",
+  "response": 1,
+  "text": "If you've a spare penny, the Honest Penny could use it. Suddenly we're very honest. As in, poor."
+ },
+ {
+  "file": "PH04_BRK_001_1",
+  "npc": "Brakk",
+  "quest": "PH03_Jobs",
+  "topic": "PH4Rumours",
+  "info": "00000B6D",
+  "response": 1,
+  "text": "Guard in the Marketplace stopped looking the other way. Somebody stopped paying him."
+ },
+ {
+  "file": "PH04_BRM_001_1",
+  "npc": "Bram",
+  "quest": "PH03_Jobs",
+  "topic": "PH4Rumours",
+  "info": "00000B6E",
+  "response": 1,
+  "text": "Money's short."
+ },
+ {
+  "file": "PH04_ODO_001_1",
+  "npc": "Odo",
+  "quest": "PH03_Jobs",
+  "topic": "PH4Rumours",
+  "info": "00000B6F",
+  "response": 1,
+  "text": "I'm buying at half this week. Not my idea. Someone up top closed their purse."
+ },
+ {
+  "file": "PH04_BEN_001_1",
+  "npc": "Benno",
+  "quest": "PH03_Jobs",
+  "topic": "PH4Rumours",
+  "info": "00000B70",
+  "response": 1,
+  "text": "The shadow tax was late this moon. First time in eleven years. The Rhalâta noticed. They notice everything."
+ },
+ {
+  "file": "PH04_HAL_011_1",
+  "npc": "Halfcrown",
+  "quest": "PH03_Jobs",
+  "topic": "PH4Rumours",
+  "info": "00000B71",
+  "response": 1,
+  "text": "Bring me good work. We need it more than you know."
+ }
+]

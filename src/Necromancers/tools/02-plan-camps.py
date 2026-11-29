@@ -1,0 +1,461 @@
+"""Plan the Ebon Covenant's ritual camps across Vyn. Writes `camps.json` (committed; 03-build-camps.py turns it into
+placed refs). Deterministic: the same inputs give the same plan.
+
+Curator's brief (2026-11-29): a new enemy faction of renegade Phasmalists, from death knights in full armor to
+necromancers in robes summoning undead, allied with the undead; overworld camps; tiers across the whole game.
+
+Enderal has no leveled NPC lists: every enemy has a fixed level (its EditorID's `_NNE_` prefix) and the map is
+banded by region. So each camp takes the tier of its surroundings: the median level of the hostile NPCs Enderal
+(and the list) places within LEVEL_RADIUS of it. Tier thresholds and camp line-ups are roster.py's.
+
+Reading, navmesh and clearance rules are Zenderal - Goblins' (src/Goblins/tools/02-plan-packs.py, imported) with
+its sources replaced: Enderal 2.1's masters (reference/base-2.1.4.4) and every enabled Ultra plugin from the
+00a-serialize-all dump, up to where this plugin loads (before PG_1.esp / DynDOLOD.esp). What differs from Goblins:
+  * a site is any flat walkable navmesh triangle outside the excluded regions (no wild-animal anchor);
+  * quest spots: Enemy Density's rule (QUEST_CLEAR of any ref whose base EditorID names a quest, a trigger box or a
+    scene trigger, or of any persistent placed NPC);
+  * no site within PACK_CLEAR of a Zenderal - Goblins pack or an Enemy Density group, CLEAR_NPC of any creature;
+  * the camp's props need a flat patch: every prop spot is on a navmesh triangle within PROP_FLAT of level.
+
+Usage:  python -I 02-plan-camps.py <all dir> [<cache.pickle>]
+"""
+import collections
+import importlib.util
+import json
+import math
+import os
+import pickle
+import random
+import re
+import statistics
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+REPO = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
+_spec = importlib.util.spec_from_file_location('goblins_plan', os.path.join(REPO, 'src', 'Goblins', 'tools', '02-plan-packs.py'))
+G = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(G)                      # reads sys.argv[1] (<all dir>) like this script
+import roster                                    # noqa: E402
+
+CACHE = sys.argv[2] if len(sys.argv) > 2 else None
+OUT = os.path.join(HERE, 'camps.json')
+OWN = 'Zenderal - Necromancers.esp'
+LOAD_BEFORE = 'PG_1.esp'                         # this plugin sorts right before PG Patcher's / DynDOLOD's plugins
+SEED = 20261129
+FAIL = collections.Counter()
+BASE21 = [('Skyrim.esm', os.path.join(REPO, 'reference', 'base-2.1.4.4', 'Skyrim')),
+          ('Update.esm', os.path.join(REPO, 'reference', 'base-2.1.4.4', 'Update')),
+          ('Enderal - Forgotten Stories.esm', os.path.join(REPO, 'reference', 'base-2.1.4.4', 'EnderalFS'))]
+OTHER_PLANS = [os.path.join(REPO, 'src', 'Goblins', 'tools', 'goblin-packs.json'),
+               os.path.join(REPO, 'src', 'EnemyDensity', 'tools', 'enemy-groups.json')]
+
+QUEST_CLEAR = 3000
+PACK_CLEAR = 3500                # a Goblins pack or an Enemy Density group
+CLEAR_NPC = 1500                 # any existing creature: a camp is its own encounter
+SITE_SPACING = 9000
+LEVEL_RADIUS = 9000
+LEVEL_MIN_SAMPLES = 4
+PROP_FLAT = 0.94                 # prop triangles: normal z (about 20 degrees)
+QUEST_EDID = re.compile(r'(^|_)(MQ|NQ|FS_?NQ|FS_?MQ|FSNQ|SQ|CQ)\d|Trigger|TGBX|TravelBox|Scene|Quest', re.I)
+LEVEL_EDID = re.compile(r'^_(\d\d)E_')
+HOSTILE_EDID = re.compile(r'Bandit|LostOne|Skelett|Arp|Wolf|Bear|Baer|Troll|Spider|Spinne|Krabbler|Vatyr|Sunborn|'
+                          r'Geist|Ghost|Elemental|Lion|Panther|Pusbug|Hund|Golem|Minotaur|Goblin|Rauber|Raeuber|'
+                          r'Mercenar|Soeldner|Wildmage|Wilder|Morgr|Kristall|Anomal', re.I)
+EXCLUDED = dict(G.EXCLUDED_REGIONS)
+for k in ('139C4D:Skyrim.esm', '09A9BF:Skyrim.esm', '043C5D:Skyrim.esm', '10A875:Skyrim.esm', G.CRYSTAL):
+    EXCLUDED.pop(k, None)        # deserts, Fogville and the Crystal Forest are open to the Covenant
+EXCLUDED.update({'0AEB92:Skyrim.esm': 'tropical idyll'})
+
+
+def sources():
+    plugins = [ln[1:].strip() for ln in open(G.PLUGINS, encoding='utf-8') if ln.startswith('*')]
+    out = list(BASE21)
+    for p in plugins:
+        if p in (OWN, LOAD_BEFORE):
+            if p == LOAD_BEFORE:
+                break
+            continue
+        d = os.path.join(G.ALL, re.sub(r'[^A-Za-z0-9]', '', p))
+        if os.path.isdir(d):
+            out.append((p, d))
+    return out
+
+
+G.sources = sources                              # read_all() looks it up at call time
+
+
+def _rot(axis, a):
+    c, s = math.cos(a), math.sin(a)
+    if axis == 'x':
+        return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
+    if axis == 'y':
+        return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+    return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
+
+
+def ref_matrix(rot):
+    """A ref's Placement.Rotation as a matrix on local columns: R = Rz(-rz) Ry(-ry) Rx(-rx) (src/StingAndRise/tools/
+    surface.py, verified in game by Prophecy Armor Sets' tilted pieces)."""
+    rx, ry, rz = rot
+    return _rot('z', -rz) @ _rot('y', -ry) @ _rot('x', -rx)
+
+
+def euler(R):
+    """Bethesda's (rx, ry, rz) of a rotation matrix (ProphecySets tools/02's decomposition, asserted)."""
+    b = math.asin(max(-1.0, min(1.0, -R[2, 0])))
+    c = math.atan2(R[2, 1], R[2, 2])
+    a = math.atan2(R[1, 0], R[0, 0])
+    rot = (-c, -b, -a)
+    assert np.allclose(ref_matrix(rot), R, atol=1e-6), 'euler decomposition'
+    return rot
+
+
+def tilt_to(nrm):
+    """The rotation turning +Z onto the unit normal nrm (Rodrigues)."""
+    z = np.array([0.0, 0.0, 1.0])
+    axis = np.cross(z, nrm)
+    s, c = np.linalg.norm(axis), float(nrm @ z)
+    if s < 1e-9:
+        return np.eye(3)
+    k = axis / s
+    K = np.array([[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]])
+    return np.eye(3) + s * K + (1 - c) * K @ K
+
+
+def plane_z(verts, idx, x, y):
+    (ax, ay, az), (bx, by, bz), (cx, cy, cz) = (verts[i] for i in idx)
+    ux, uy, uz = bx - ax, by - ay, bz - az
+    vx, vy, vz = cx - ax, cy - ay, cz - az
+    nx, ny, nz = uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx
+    if abs(nz) < 1e-6:
+        return None
+    return az - (nx * (x - ax) + ny * (y - ay)) / nz
+
+
+def inside(verts, idx, x, y):
+    (ax, ay, _), (bx, by, _), (cx, cy, _) = (verts[i] for i in idx)
+    d1 = (x - bx) * (ay - by) - (ax - bx) * (y - by)
+    d2 = (x - cx) * (by - cy) - (bx - cx) * (y - cy)
+    d3 = (x - ax) * (cy - ay) - (cx - ax) * (y - ay)
+    neg = d1 < 0 or d2 < 0 or d3 < 0
+    pos = d1 > 0 or d2 > 0 or d3 > 0
+    return not (neg and pos)
+
+
+def main():
+    if CACHE and os.path.isfile(CACHE):
+        cells, refs, navs, npc_race, races, edids = pickle.load(open(CACHE, 'rb'))
+    else:
+        cells, refs, navs, npc_race, races, edids = G.read_all()
+        if CACHE:
+            pickle.dump((cells, refs, navs, npc_race, races, edids), open(CACHE, 'wb'))
+    live = [r for r in refs.values() if not r.get('deleted') and 'pos' in r and not r['fk'].endswith(OWN)]
+    by_grid = {c['grid']: c for c in cells.values() if c.get('grid') is not None}
+    print(f'{len(cells)} cells, {len(live)} live refs, {len(navs)} navmeshes')
+
+    base_edid = dict(edids)
+    for _, root in sources():
+        for d in ('Npcs', 'Activators', 'Statics', 'MoveableStatics', 'Furniture', 'Containers', 'Lights'):
+            p = os.path.join(root, d)
+            if os.path.isdir(p):
+                for f in os.listdir(p):
+                    m = G.NAME.match(f)
+                    if m:
+                        base_edid[f'{m.group(2)}:{m.group(3)}'] = m.group(1)
+
+    def race_of(r):
+        return races.get(npc_race.get(r.get('base')), '')
+
+    npcs = [r for r in live if r['kind'] == 'PlacedNpc']
+    humans = G.Grid([r['pos'] for r in npcs if race_of(r) in G.HUMAN])
+    farm = G.Grid([r['pos'] for r in npcs if race_of(r) in G.FARM])
+    any_npc = G.Grid([r['pos'] for r in npcs if 'Dead' not in base_edid.get(r.get('base'), '')])
+    base_plugins = {p for p, _ in BASE21}
+    mod_objs = G.Grid([r['pos'] for r in live if r['kind'] == 'PlacedObject' and r['plugin'] not in base_plugins])
+    markers = [r for r in live if r.get('base') == '000010:Skyrim.esm' and r.get('marker_name')]
+    falls = G.Grid([r['pos'] for r in live if G.FALLS.search(edids.get(r.get('base'), ''))])
+    quest = [r for r in live if QUEST_EDID.search(base_edid.get(r.get('base'), ''))
+             or (r['kind'] == 'PlacedNpc' and r['cell'] == 'TopCell')]
+    quest_grid = G.Grid([r['pos'] for r in quest])
+    packs = []
+    for p in OTHER_PLANS:
+        packs += [m[:3] for s in json.load(open(p, encoding='utf-8')) for m in s['members']]
+    pack_grid = G.Grid(packs)
+    pos = {r['fk']: r['pos'] for r in live}
+    mq01 = [(pos[fk], radius) for fk, (_, radius) in G.QUEST_CLEAR.items()]
+    levelled = []
+    for r in npcs:
+        e = base_edid.get(r.get('base'), '')
+        m = LEVEL_EDID.match(e)
+        if m and HOSTILE_EDID.search(e):
+            levelled.append((r['pos'], int(m.group(1))))
+    level_grid = collections.defaultdict(list)
+    for p, lv in levelled:
+        level_grid[(int(p[0] // 4096), int(p[1] // 4096))].append((p, lv))
+    print(f'{len(quest)} quest/trigger/persistent-NPC refs kept clear, {len(packs)} Goblins/Enemy Density enemies, '
+          f'{len(levelled)} levelled hostiles')
+
+    def local_level(x, y):
+        k = int(math.ceil(LEVEL_RADIUS / 4096))
+        lv = [l for i in range(int(x // 4096) - k, int(x // 4096) + k + 1)
+              for j in range(int(y // 4096) - k, int(y // 4096) + k + 1)
+              for p, l in level_grid.get((i, j), ()) if math.dist(p[:2], (x, y)) < LEVEL_RADIUS]
+        return (statistics.median(lv), len(lv)) if len(lv) >= LEVEL_MIN_SAMPLES else (None, len(lv))
+
+    def water_z(g):
+        c = by_grid.get(g)
+        w = c.get('water') if c else None
+        return 0.0 if w is None or w > 1e30 else w
+
+    def cell_ok(g):
+        c = by_grid.get(g)
+        return c is not None and not any(r in EXCLUDED for r in c['regions'])
+
+    tris, roads, water = [], [], []
+    for nv in navs.values():
+        if nv['deleted'] or not nv['verts']:
+            continue
+        for idx, flags in nv['tris']:
+            cen, flat, _ = G.tri_info(nv['verts'], idx)
+            if 'Preferred' in flags:
+                roads.append(cen)
+            elif 'Water' in flags:
+                water.append(cen)
+            elif 'Door' not in flags:
+                tris.append((cen, flat, nv['verts'], idx))
+    roads, water = G.Grid(roads), G.Grid(water)
+    tri_grid = collections.defaultdict(list)      # site candidates: by centroid
+    for t in tris:
+        tri_grid[(int(t[0][0] // 256), int(t[0][1] // 256))].append(t)
+    cover = collections.defaultdict(list)          # ground lookups: every 256 bucket a triangle's bounds touch
+    for t in tris:
+        xs = [t[2][i][0] for i in t[3]]
+        ys = [t[2][i][1] for i in t[3]]
+        for i in range(int(min(xs) // 256), int(max(xs) // 256) + 1):
+            for j in range(int(min(ys) // 256), int(max(ys) // 256) + 1):
+                cover[(i, j)].append(t)
+    print(f'{len(tris)} walkable navmesh triangles')
+
+    def ground(x, y, min_flat):
+        """(z, flatness) of the walkable triangle under (x, y), or None (a big open-terrain triangle's centroid can
+        be far from the point: look triangles up by the buckets their bounds touch)."""
+        for cen, flat, verts, idx in cover.get((int(x // 256), int(y // 256)), ()):
+            if flat >= min_flat and inside(verts, idx, x, y):
+                z = plane_z(verts, idx, x, y)
+                if z is not None:
+                    return z, flat
+        return None
+
+    def spot_why(x, y, z, c):
+        if z < water_z(G.cell_of(x, y)) + 40:
+            return 'water level'
+        if abs(z - c[2]) > 120:
+            return 'height'
+        if roads.near(x, y, 250):
+            return 'road'
+        if water.near(x, y, G.CLEAR_WATER[1]) or falls.near(x, y, G.CLEAR_FALLS[1]):
+            return 'water'
+        if mod_objs.near(x, y, 200):
+            return 'mod object'
+        return None
+
+    def spot_ok(x, y, z, c):
+        if z < water_z(G.cell_of(x, y)) + 40 or abs(z - c[2]) > 120 or roads.near(x, y, 250):
+            return False
+        if water.near(x, y, G.CLEAR_WATER[1]) or falls.near(x, y, G.CLEAR_FALLS[1]) or mod_objs.near(x, y, 200):
+            return False
+        return True
+
+    def yaw_to(qx, qy, px, py):
+        """Bethesda yaw (clockwise from +Y) that turns an object at q to face p."""
+        return math.atan2(px - qx, py - qy) % (2 * math.pi)
+
+    def place_props(c, theta, tier, ring):
+        """The layout turned to heading theta, the ritual ring at scale `ring` (None: no ring, the candles in close
+        round the coffin); None if any prop lacks flat walkable ground."""
+        ct, st = math.cos(theta), math.sin(theta)
+
+        def world(dx, dy):
+            return c[0] + dx * ct - dy * st, c[1] + dx * st + dy * ct
+        fire = world(*roster.FIRE)
+        out = []
+        for kind, base, dx, dy, dz, scale, foot, tol, face in roster.PROPS:
+            if kind == 'circle':
+                if ring is None:
+                    continue
+                scale, foot = round(scale * ring, 3), foot * ring
+            elif kind == 'candle':
+                k = ring if ring is not None else roster.RING_NONE_CANDLES
+                dx, dy = dx * k, dy * k
+            wx, wy = world(dx, dy)
+            pts = [(wx, wy)] + [(wx + foot * math.cos(k * math.pi / 3), wy + foot * math.sin(k * math.pi / 3))
+                                for k in range(6)] if foot else [(wx, wy)]
+            zs, missed, foot_pts = [], 0, []
+            for n_pt, (sx, sy) in enumerate(pts):
+                g = ground(sx, sy, 0.7)
+                if not g:
+                    missed += 1
+                    if n_pt == 0 or foot < 60 or missed > roster.FOOT_MISS:
+                        FAIL[(kind, 'no ground')] += 1
+                        return None
+                    continue
+                zs.append(g[0])
+                foot_pts.append((sx, sy, g[0]))
+            if face == 'circle':
+                yaw = yaw_to(wx, wy, c[0], c[1])
+            elif face == 'fire':
+                yaw = yaw_to(wx, wy, *fire)
+            else:
+                a = theta + math.radians(face)
+                yaw = math.atan2(math.cos(a), math.sin(a)) % (2 * math.pi)
+            r = spot_why(wx, wy, zs[0], c)
+            if r:
+                FAIL[(kind, r)] += 1
+                return None
+            rx = ry = 0.0
+            if kind in roster.TILT and foot and len(zs) >= 3:
+                # lie on the ground's plane (least squares through the footprint samples), up to MAX_TILT
+                P = np.array(foot_pts)
+                A = np.c_[P[:, 0] - wx, P[:, 1] - wy, np.ones(len(P))]
+                (gx, gy, z0), *_ = np.linalg.lstsq(A, P[:, 2], rcond=None)
+                nrm = np.array([-gx, -gy, 1.0])
+                nrm /= np.linalg.norm(nrm)
+                resid = np.abs(A @ np.array([gx, gy, z0]) - P[:, 2]).max()
+                if nrm[2] < math.cos(math.radians(roster.MAX_TILT)) or resid > roster.TILT_RESIDUAL:
+                    FAIL[(kind, 'slope')] += 1
+                    return None
+                rx, ry, yaw = euler(tilt_to(nrm) @ ref_matrix((0.0, 0.0, yaw)))
+                z = z0 + dz
+            else:
+                if max(zs) - min(zs) > tol:
+                    FAIL[(kind, 'slope')] += 1
+                    return None
+                z = (min(zs) if foot >= 60 else zs[0]) + dz
+            out.append([kind, base or roster.CHEST[tier], round(wx, 1), round(wy, 1), round(z, 1),
+                        round(rx, 4), round(ry, 4), round(yaw % (2 * math.pi), 4), scale])
+        return out
+
+    def place_members(c, rng, lineup, props):
+        out = []
+        n = len(lineup)
+        for i, role in enumerate(lineup):
+            ring = roster.UNDEAD_RING if role == 'undead' else roster.MEMBER_RING
+            for tryi in range(16):
+                a = 2 * math.pi * (i + rng.uniform(-0.3, 0.3)) / n + (tryi * 0.41)
+                r = ring * rng.uniform(0.8, 1.2)
+                x, y = c[0] + r * math.cos(a), c[1] + r * math.sin(a)
+                g = ground(x, y, G.MEMBER_FLAT)
+                if not g or not spot_ok(x, y, g[0], c):
+                    continue
+                if any(math.dist((x, y), (p[2], p[3])) < roster.MIN_SPACING for p in props) or \
+                        any(math.dist((x, y), m[:2]) < roster.MIN_SPACING for m in out):
+                    continue
+                out.append([round(x, 1), round(y, 1), round(g[0], 1), round(yaw_to(x, y, c[0], c[1]), 4)])
+                break
+            else:
+                return None
+        return out
+
+    def lay_out(c, rng, tier, lineup):
+        base = rng.uniform(0, 2 * math.pi)
+        for ring in roster.RING_SCALES:
+            for h in range(roster.HEADINGS):
+                props = place_props(c, base + h * 2 * math.pi / roster.HEADINGS, tier, ring)
+                if props:
+                    members = place_members(c, rng, lineup, props)
+                    if members:
+                        return props, members, ring
+        return None
+
+    def marker_clear(x, y):
+        for m in markers:
+            r = G.MARKER_CLEAR.get(m.get('marker_type'))
+            if r and (m['pos'][0] - x) ** 2 + (m['pos'][1] - y) ** 2 < r * r:
+                return False
+        return True
+
+    rng = random.Random(SEED)
+    cand = sorted(tris, key=lambda t: t[0])
+    rng.shuffle(cand)
+    sites, site_grid = [], G.Grid([])
+    got = collections.Counter()
+    why, levels = collections.Counter(), collections.Counter()
+    pool = collections.defaultdict(list)
+    for cen, flat, _, _ in cand:
+        x, y, z = cen
+        g = G.cell_of(x, y)
+        if flat < roster.CAMP_FLAT or not cell_ok(g) or z < water_z(g) + 100 or site_grid.near(x, y, SITE_SPACING):
+            continue
+        if any_npc.near(x, y, CLEAR_NPC) or humans.near(x, y, G.CLEAR_HUMAN) or farm.near(x, y, G.CLEAR_FARM):
+            continue
+        if roads.near(x, y, G.CLEAR_ROAD) or mod_objs.near(x, y, G.CLEAR_MOD_OBJECT):
+            continue
+        if water.near(x, y, G.CLEAR_WATER[0]) or falls.near(x, y, G.CLEAR_FALLS[0]):
+            continue
+        if quest_grid.near(x, y, QUEST_CLEAR) or pack_grid.near(x, y, PACK_CLEAR):
+            continue
+        if any(math.dist((x, y), p[:2]) < r for p, r in mq01) or not marker_clear(x, y):
+            continue
+        lv, nlv = local_level(x, y)
+        if lv is None:
+            why['no level'] += 1
+            continue
+        if lv < roster.MIN_LEVEL:
+            why['start area'] += 1
+            continue
+        levels[int(lv // 5 * 5)] += 1
+        pool[roster.tier_for(lv)].append((cen, lv, nlv))
+    rings = collections.Counter()
+    for tier in roster.PLACE_ORDER:
+      for cen, lv, nlv in pool[tier]:
+        if got[tier] >= roster.CAMP_TARGET[tier]:
+            break
+        x, y, z = cen
+        g = G.cell_of(x, y)
+        if site_grid.near(x, y, SITE_SPACING):
+            continue
+        lineup = roster.camp_lineup(rng, tier)
+        placed = lay_out(cen, rng, tier, lineup)
+        if not placed:
+            why['layout'] += 1
+            continue
+        props, members, ring = placed
+        cells_used = {G.cell_of(p[2], p[3]) for p in props} | {G.cell_of(m[0], m[1]) for m in members}
+        if not all(cl in by_grid and cell_ok(cl) for cl in cells_used):
+            continue                                     # a corner of the camp would fall in an excluded/missing cell
+        near = min(markers, key=lambda m: math.dist(m['pos'][:2], (x, y)))
+        sites.append(dict(tier=tier, level=lv, level_samples=nlv, center=[round(v, 1) for v in cen], cell=list(g),
+                          cell_fk=by_grid[g]['fk'], near=near['marker_name'],
+                          near_dist=round(math.dist(near['pos'][:2], (x, y))),
+                          roles=lineup, members=members, props=props))
+        site_grid.b[(int(x // 4096), int(y // 4096))].append(cen)
+        got[tier] += 1
+        rings[ring] += 1
+    # carry the ref FormIDs 03 gave each surviving camp (saves keep their refs)
+    if os.path.isfile(OUT):
+        old = {tuple(s['center']): (s.get('refs', []), s.get('prop_refs', [])) for s in json.load(open(OUT, encoding='utf-8'))}
+        for s in sites:
+            r, pr = old.get(tuple(s['center']), ([], []))
+            if len(r) == len(s['members']) and len(pr) == len(s['props']):
+                s['refs'], s['prop_refs'] = r, pr
+    with open(OUT, 'w', encoding='utf-8', newline='\n') as fh:
+        json.dump(sites, fh, indent=1)
+        fh.write('\n')
+    print(f'{len(sites)} camps, {sum(len(s["members"]) for s in sites)} members, '
+          f'{sum(len(s["props"]) for s in sites)} props -> {OUT}')
+    for t in sorted(roster.CAMP_TARGET):
+        print(f'  tier {t}: {got[t]}/{roster.CAMP_TARGET[t]}')
+    print('  sites passing the clearances, by local level: ' + ', '.join(f'{k}-{k + 4}: {v}' for k, v in sorted(levels.items())))
+    print('  ritual ring scales: ' + ', '.join(f'{k} {v}' for k, v in rings.items()))
+    print('  prop failures: ' + ', '.join(f'{k[0]}/{k[1]} {v}' for k, v in FAIL.most_common(14)))
+    print('  rejected after the clearances: ' + ', '.join(f'{k} {v}' for k, v in why.most_common()))
+    for s in sorted(sites, key=lambda s: (s['tier'], s['near'])):
+        print(f'  T{s["tier"]} lvl {s["level"]:4.1f} ({s["level_samples"]:3}) {s["near"]:32} {s["near_dist"]:5}  '
+              f'cell {s["cell"]}  {" ".join(s["roles"])}')
+
+
+if __name__ == '__main__':
+    main()
