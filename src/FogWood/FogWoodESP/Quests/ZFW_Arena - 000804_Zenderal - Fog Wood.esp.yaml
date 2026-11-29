@@ -265,6 +265,9 @@ VirtualMachineAdapter:
       Name: WoodElemental
       Object: 11AAC6:Skyrim.esm
     - MutagenObjectType: ScriptObjectProperty
+      Name: WoodStone
+      Object: 000961:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
       Name: FutureStrike
       Object: 03BC85:Skyrim.esm
     - MutagenObjectType: ScriptObjectProperty

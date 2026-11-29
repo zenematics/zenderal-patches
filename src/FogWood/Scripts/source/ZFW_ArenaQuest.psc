@@ -23,6 +23,9 @@ ObjectReference Property StoneAnchor Auto
 {Fallback anchor only (the first build's Grimlight Gallery marker, whatever a save holds). The spot itself is the
  STONE_* constants below: quest script PROPERTY values live in the save, so a rebuilt plugin cannot move the stone
  through them (2026-11-06: the move ran and put the stone back on the saved Whisperwood coordinates).}
+ObjectReference Property WoodStone Auto
+{The exit stone inside the wood (tools/01's placed ref 0x961 of ZFW_FogStone, at 0, 320, 48): the beacon stands on it
+ (PlaceStoneBeacon; curator, 2026-11-29: "a beacon of Light coming from it so its easy to find within the darkness and fog").}
 ObjectReference Property EntryMarker Auto
 ObjectReference[] Property SpawnMarkers Auto
 WorldSpace Property FogWoodWorld Auto
@@ -201,6 +204,11 @@ Int Property ID_MANIFEST_MIST = 0x0B9456 AutoReadOnly
 Int Property ID_MANIFEST_PUFF = 0x0EBB73 AutoReadOnly
 Int Property ID_MANIFEST_RUMBLE = 0x1080C9 AutoReadOnly
 Int Property ID_LB_RACES = 0x42FD AutoReadOnly
+Int Property ID_STONE_BEACON_LIGHT = 0x4301 AutoReadOnly
+{The stone's beacon (2026-11-29 evening): the manifest beam (ID_MANIFEST_BEAM, Argent Verdict's sky beam) stood on the exit
+ stone at BEACON_SCALE for the whole run, its strips reaching the ground, and LIGH ZFW_StoneBeaconLight (warm white, radius
+ 2000) over it; placed at the run's start, re-placed by the tick if a save or a cell purge lost it, doomed at the run's end.}
+Float Property BEACON_SCALE = 1.6 AutoReadOnly
 {A Lightborn's emergence (curator, 2026-11-20). The spot: a cache or spawn marker (a clear lattice vertex at ground
  height) between MANIFEST_MIN and MANIFEST_MAX from the player, the one most in front of them (ManifestSpot); the beam
  stands MANIFEST_BEAM_LENGTH above it (Argent Verdict's Smite: its strips run down onto the ground) and four mist
@@ -381,6 +389,8 @@ ObjectReference GatherStone = None              ; the stone the player activated
 ObjectReference[] ManifestFX                    ; the mist swirls round a Lightborn's emergence; they stay with the fight (LightbornCleanup)
 ObjectReference ManifestBeamRef = None          ; the emergence's beam and light, gone when the shape lands (ManifestEnd)
 ObjectReference ManifestLightRef = None
+ObjectReference StoneBeaconRef = None            ; the exit stone's beacon beam and light (PlaceStoneBeacon)
+ObjectReference StoneBeaconLightRef = None
 Int StallTraces = 0                             ; per wave: how many times the remaining spawns were logged
 Float TickStarted = 0.0
 Int EPRank = 0
@@ -975,6 +985,7 @@ Function StartRun()
 	RunMusic(True)                              ; Bloodthirst from the first fight on (its track waits for combat)
 	PlaceChests(CHESTS_AT_START)
 	ShowBanner(OBJ_START)
+	PlaceStoneBeacon()
 	Debug.Trace("ZFW: run started")
 	If DevMode()
 		Debug.Notification("Fog Wood dev mode: console and god mode allowed")
@@ -1004,6 +1015,7 @@ Function EndRun(Bool abDied)
 	ClearDrops()
 	ClearChests()
 	ClearLanterns()
+	ClearStoneBeacon()
 	LightbornCleanup()
 	RemoveBlessings()
 	ReleaseDarkness()
@@ -1078,6 +1090,7 @@ Function Tick()
 		EndRun(False)
 		Return
 	EndIf
+	PlaceStoneBeacon()                          ; idempotent: back if a load or a cell purge took it
 	If Outside(PlayerRef)
 		Debug.Notification("The fog turns you back.")
 		PlayerRef.MoveTo(EntryMarker)
@@ -2172,6 +2185,53 @@ Function HangLantern(ObjectReference akPost, Float afYaw, Int aiSlot)
 			LanternPartRefs[aiSlot * 2 + 1] = f
 		EndIf
 	EndIf
+EndFunction
+
+Function PlaceStoneBeacon()
+	{The beacon on the exit stone, if it is not standing: the manifest beam at BEACON_SCALE with its top BEACON_SCALE x
+	 MANIFEST_BEAM_LENGTH above the stone (its strips run down onto the ground), and the beacon light 300 above it.}
+	If WoodStone == None
+		Return
+	EndIf
+	Bool beamUp = StoneBeaconRef != None && !StoneBeaconRef.IsDisabled() && !StoneBeaconRef.IsDeleted()
+	Bool lightUp = StoneBeaconLightRef != None && !StoneBeaconLightRef.IsDisabled() && !StoneBeaconLightRef.IsDeleted()
+	If beamUp && lightUp
+		Return
+	EndIf
+	Float x = WoodStone.GetPositionX()
+	Float y = WoodStone.GetPositionY()
+	Float z = WoodStone.GetPositionZ()
+	If !beamUp
+		Activator beam = Game.GetFormFromFile(ID_MANIFEST_BEAM, PLUGIN_FILE) as Activator
+		If beam != None
+			StoneBeaconRef = WoodStone.PlaceAtMe(beam, 1, False, True)
+			If StoneBeaconRef != None
+				StoneBeaconRef.SetAngle(0.0, 0.0, 0.0)
+				StoneBeaconRef.SetScale(BEACON_SCALE)
+				StoneBeaconRef.SetPosition(x, y, z + MANIFEST_BEAM_LENGTH * BEACON_SCALE)
+				StoneBeaconRef.Enable(True)
+			EndIf
+		EndIf
+	EndIf
+	If !lightUp
+		Light l = Game.GetFormFromFile(ID_STONE_BEACON_LIGHT, PLUGIN_FILE) as Light
+		If l != None
+			StoneBeaconLightRef = WoodStone.PlaceAtMe(l, 1, False, True)
+			If StoneBeaconLightRef != None
+				StoneBeaconLightRef.SetPosition(x, y, z + 300.0)
+				StoneBeaconLightRef.Enable()
+			EndIf
+		EndIf
+	EndIf
+	Debug.Trace("ZFW: the stone's beacon stands at (" + (x as Int) + ", " + (y as Int) + ", " + (z as Int) + "): beam " + StoneBeaconRef + ", light " + StoneBeaconLightRef)
+EndFunction
+
+Function ClearStoneBeacon()
+	{The beacon fades and goes (DoomRef) at the run's end.}
+	DoomRef(StoneBeaconRef, True)
+	StoneBeaconRef = None
+	DoomRef(StoneBeaconLightRef, True)
+	StoneBeaconLightRef = None
 EndFunction
 
 Function ClearLanterns()

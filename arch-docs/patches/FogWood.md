@@ -726,7 +726,8 @@ an open design question, not a bug of this build.
 | `0x42F9`-`0x42FD` | **Knockdown immunity (2026-11-28)**: RACE copies `ZFW_LB_Race_ImperialRace` / `HighElfRace` / `RedguardRace` / `ElderRace` (the winning record of each race the seven faces use, verbatim, minus `Playable`, plus `NoKnockdowns`, `ArmorRace` DefaultRace `000019`) + FLST `ZFW_LB_Races` (kind -> copy; `SpawnLightborn` SetRace-s each god onto it). **Never reuse: `SetRace` marks the base changed, so a save keeps each god's base on its copy.** |
 | objectives 100+ | **Ability banners (2026-11-29)**: quest objectives `OBJ_ABILITY0` + n, one per `ABILITY_BANNERS` entry in tools/07 (22), shown by the generated `AbilityBanner(key)` / `ShowAbility`; waves use 10+ / 50+, the Lightborn arrivals 90+ |
 | `0x42FE` | **Morala's Spore Growth glow (2026-11-29)**: LIGH `ZFW_LB_GrowthLight` (`MANIFEST_COLORS['Morala']` `#60E080`, Pulse, radius 360, no shadow), placed 40 above each growth by `ZFW_LightbornScript.Raise`, owned and removed by the growth's `ZFW_LB_NodeScript`; quest property `GrowthLight` |
-| `0x42FF`-`0x4300` | **Morala's Spore Burst (2026-11-29 evening)**: MGEF `ZFW_LB_SporeBurst` (Enderal's `_00E_VoiceMyradPoisonBall 149754` copied: aimed poison projectile + explosion, PoisonResist, plus the Mechanic keyword so the temper leaves it whole) and SPEL `ZFW_LB_SporeBolt` (35 a second for 2 s), her `bolt` for `BoltTick`. Next free `0x4301` |
+| `0x42FF`-`0x4300` | **Morala's Spore Burst (2026-11-29 evening)**: MGEF `ZFW_LB_SporeBurst` (Enderal's `_00E_VoiceMyradPoisonBall 149754` copied: aimed poison projectile + explosion, PoisonResist, plus the Mechanic keyword so the temper leaves it whole) and SPEL `ZFW_LB_SporeBolt` (35 a second for 2 s), her `bolt` for `BoltTick` |
+| `0x4301` | **The exit stone's beacon (2026-11-29 evening; curator: "a beacon of Light coming from it so its easy to find within the darkness and fog")**: LIGH `ZFW_StoneBeaconLight` (warm white `#FFF2C8`, radius 2000, steady, fade 2) placed 300 above the stone, with the manifest beam `ZFW_LB_Beam` stood on the stone at `BEACON_SCALE` 1.6 (its top 1638 up, the strips down to the ground) for the whole run: `ZFW_ArenaQuest.PlaceStoneBeacon` at the run's start and every tick (idempotent: back if a load or a cell purge took it), `ClearStoneBeacon` (DoomRef) at the end; quest property `WoodStone` = the placed stone `0x961`. Next free `0x4302` |
 | `0x42E4`-`0x42F1` | The constant glow (2026-11-20): MGEF `ZFW_LB_Glow<name>` x7 (`0x42E4`-`0x42EA`, Light archetype on that god's `ZFW_LB_ManifestLight`), SPEL `ZFW_LB_AbGlow<name>` x7 (`0x42EB`-`0x42F1`, abilities on the 7 NPC records) |
 | `0x42F2` | Boss music (2026-11-21): MUSC `ZFW_LB_Music`, the shape of `_00E_Music_Combat_Epic_NoCond 046F7B` (abrupt in, loops, ducks 30 dB, fades out 6 s, priority 23) on `_00E_Battle_Epic_Prophet_NoCond 046F7A` ("Prophet (Epic Battle Theme)" without the generic track's IsInCombat condition); quest property `LightbornMusic` |
 | `0x42F3` | The run's fight music (2026-11-21): MUSC `ZFW_LB_MusicWave`, the shape of FS's arena type `_00E_FS_NQR01_ArenaBattleMusic 043BC7` (abrupt in, loops, priority 25, no fade) on `_00E_Battle_Regular_Bloodthirst 043343`, whose own IsInCombat condition keeps it to the fights; quest property `WaveMusic`. Next free: `0x42F4` |
@@ -1294,6 +1295,18 @@ Consecrate Dead and Holy Shield scatter nothing and stay. Regenerated 02 -> 07, 
 Patch Collection. Unverified in game. To check: four growths visibly apart; `Irlanda unlearns Wrath of the Heavens` on
 the loaded save; no further render crash on her wave (a crash with another Lightpower mesh in the log would make it the
 mesh family, not one spell).
+
+**The stone's beacon (same evening: "Make the Fog wood Stone have a beacon of Light coming from it so its easy to find
+within the darkness and fog").** The manifest beam (`ZFW_LB_Beam`, Argent Verdict's sky beam: Kittytail's Absolution strips
+pulled 1024 down from the origin) stands on the exit stone `0x961` at `BEACON_SCALE` 1.6 - its top `MANIFEST_BEAM_LENGTH`
+x 1.6 above the stone, the strips down to the ground - with the new LIGH `ZFW_StoneBeaconLight 0x4301` (warm white, radius
+2000, steady) 300 above it, for the whole run: `PlaceStoneBeacon` at `StartRun` and on every tick (it re-places whichever
+of the two is gone: disabled, deleted or never placed, so a save made mid-run and a cell purge both heal), `ClearStoneBeacon`
+dooms both at `EndRun` beside the lanterns. The stone's placed ref reaches the script as the quest property `WoodStone`
+(tools/07 `patch_quest`; `StoneAnchor` is the retired Vyn marker). Regenerated 02 -> 07, deserialized, `ZFW_ArenaQuest`
+recompiled, in Patch Collection. Unverified in game. To check: the beam over the stone from the entry and from the far
+side of the wood in the deepest tiers; `ZFW: the stone's beacon stands at (0, 320, 48)` once per run (and once more after
+a load if the refs were lost); the beam gone after the run ends.
 
 ## Boss music on the Lightborn waves (2026-11-21)
 

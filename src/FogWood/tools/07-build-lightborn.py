@@ -58,6 +58,8 @@ Writes, all in the 0x4200 block (FogWood.md has the table):
   * Morala, same evening: four growths round her, a 10 s window, 25% feed (ZFW_LightbornScript); her own Spore Burst bolt (MGEF
     ZFW_LB_SporeBurst = the Myrad poison ball under the Mechanic keyword, SPEL ZFW_LB_SporeBolt, 'bolt' -> LightbornBolt); wood
     elementals (quest property WoodElemental = _26E_ForestElemental 11AAC6) summoned periodically; three more banners.
+  * The exit stone's beacon (same evening): LIGH ZFW_StoneBeaconLight + quest property WoodStone (the placed stone 0x961); the
+    arena stands the manifest beam on the stone at 1.6x for the whole run (PlaceStoneBeacon).
   * 7 blessings ZFW_LB_Bless<name> (abilities on the player until the run ends) + their effects.
   * dialogue: Misc topics ZFW_LB_Arrive / ZFW_LB_Wounded (script Say, gated by GLOB ZFW_LB_SayGate) and Combat
     topics Attack / PowerAttack / Taunt / Death, 8 lines a Lightborn, each INFO on GetIsID.
@@ -110,7 +112,10 @@ ID_GROWTH_LIGHT = 0x42FE                           # Morala's Spore Growth glow 
                                                    # 40 above each growth by ZFW_LightbornScript.Raise, gone with it
 ID_SPOREBOLT_MGEF, ID_SPOREBOLT_SPEL = 0x42FF, 0x4300   # Morala's Spore Burst (2026-11-29 evening): a copy of Enderal's Myrad poison ball effect
                                                    # _00E_VoiceMyradPoisonBall 149754 under the Mechanic keyword (untempered) + the SPEL her script
-                                                   # throws (LightbornBolt); next free 0x4301
+                                                   # throws (LightbornBolt)
+ID_STONE_BEACON_LIGHT = 0x4301                     # the exit stone's beacon light (2026-11-29 evening): LIGH ZFW_StoneBeaconLight, warm white, placed
+                                                   # with the manifest beam on the stone for the whole run (ZFW_ArenaQuest.PlaceStoneBeacon); next free 0x4302
+STONE_REF = 0x961                                  # tools/01's placed exit stone (Base ZFW_FogStone 0x805, at 0, 320, 48): quest property WoodStone
 RACE_WINNERS = [os.path.join(ROOT, 'src', 'EGO21Compat', 'EGO21CompatESP', 'Races'),   # Zenderal - EGO 2.1 Compatibility.esp (Ultra 280): 013748
                 os.path.join(ROOT, 'reference', 'mods', 'EGODSRaces', 'Races'),         # EGO SE - DS Movement Stamina UNIQUE RACES.esp (279)
                 os.path.join(EGO, 'Races'),                                              # Enderal SE - Gameplay Overhaul.esp (62)
@@ -463,7 +468,7 @@ def light(local, edid, radius, color, flags, model=None, bounds=None, name=None,
         lines += ['Model:', '  File: ' + model, '  Data: 0x020000000000000000000000']
     if name:
         lines += ['Name:', '  TargetLanguage: English', '  Value: ' + quoted(name)]
-    lines += ['Time: -1', 'Radius: %d' % radius, "Color: '%s'" % color, 'Flags:'] + ['- ' + f for f in flags] + [
+    lines += ['Time: -1', 'Radius: %d' % radius, "Color: '%s'" % color] + (['Flags:'] + ['- ' + f for f in flags] if flags else ['Flags: []']) + [   # a bare 'Flags:' is null to Spriggit
         'FalloffExponent: 1', 'FOV: 90', 'NearClip: 1.1689', 'FlickerPeriod: 1', 'FlickerIntensityAmplitude: 0.25',
         'FlickerMovementAmplitude: 1', 'FadeValue: ' + repr(float(fade))]
     return lines
@@ -827,6 +832,7 @@ def patch_quest(dark_list):
     props += obj('ChronalDrag', fk(ID_SLOW_SPEL)) + obj('BindingChains', fk(ID_CHAINS_SPEL)) + obj('PillarWard', fk(ID_WARD_SPEL))
     props += obj('PillarBase', fk(ID_PILLAR)) + obj('StandardBase', fk(ID_STANDARD)) + obj('GrowthBase', fk(ID_GROWTH)) + obj('GrowthLight', fk(ID_GROWTH_LIGHT)) + obj('MarkLight', fk(ID_MARK_LIGHT))
     props += obj('SaldrinDouble', fk(ID_DOUBLE)) + obj('SpectralWarrior', '107183' + SK) + obj('SpectralArcher', '04807E' + SK) + obj('SpectralChampion', '0B631B' + SK) + obj('WoodElemental', '11AAC6' + SK)   # _26E_ForestElemental, Morala's grove (2026-11-29 evening)
+    props += obj('WoodStone', fk(STONE_REF))   # the exit stone's beacon stands on it (2026-11-29 evening)
     props += obj('FutureStrike', '03BC85' + SK) + obj('UnstableBlast', '13C22B' + SK) + obj('RemembranceEffect', fk(ID_MGEF0 + EFFECT_ORDER.index('Remembrance')))
     props += obj('GhostAbility', '0D2056' + SK) + obj('StaggerSpell', '01E8E7' + FS)     # GhostAbilityNew; _00E_FS_PsionicPushStaggerSP
     props += obj('LightbornMusic', fk(ID_LB_MUSIC)) + obj('WaveMusic', fk(ID_LB_MUSIC_WAVE))
@@ -875,6 +881,8 @@ def main():
           light(ID_MARK_LIGHT, 'ZFW_LB_MarkLight', 420, '#0070D8FF', ['Pulse']))
     write(os.path.join(OUT, 'Lights', 'ZFW_LB_GrowthLight - %06X_%s.yaml' % (ID_GROWTH_LIGHT, PLUGIN)),
           light(ID_GROWTH_LIGHT, 'ZFW_LB_GrowthLight', 360, MANIFEST_COLORS['Morala'], ['Pulse']))   # a growth's glow (2026-11-29)
+    write(os.path.join(OUT, 'Lights', 'ZFW_StoneBeaconLight - %06X_%s.yaml' % (ID_STONE_BEACON_LIGHT, PLUGIN)),
+          light(ID_STONE_BEACON_LIGHT, 'ZFW_StoneBeaconLight', 2000, '#00FFF2C8', [], fade=2.0))   # the exit stone's beacon (2026-11-29 evening)
     write(os.path.join(OUT, 'EffectShaders', 'ZFW_LB_AuraShader - %06X_%s.yaml' % (ID_AURA_SHADER, PLUGIN)), effect_shader())
     # the emergence: each god's light over the spot, and the beam it descends in
     mlights = []
