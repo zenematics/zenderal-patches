@@ -725,7 +725,8 @@ an open design question, not a bug of this build.
 | `0x42F7`-`0x42F8` | **The rush's shock (2026-11-28)**: Stagger MGEF `ZFW_LB_RushShock` (Hostile, HideInUI, PowerAffectsMagnitude, Mechanic keyword: whole under the temper) + the SPEL a melee god casts on the one it lands beside (magnitude `RUSH_STAGGER` 0.5). **The seven NPC records carry `ActorTypeBoss 090CA9` since the same day** (the double does not) |
 | `0x42F9`-`0x42FD` | **Knockdown immunity (2026-11-28)**: RACE copies `ZFW_LB_Race_ImperialRace` / `HighElfRace` / `RedguardRace` / `ElderRace` (the winning record of each race the seven faces use, verbatim, minus `Playable`, plus `NoKnockdowns`, `ArmorRace` DefaultRace `000019`) + FLST `ZFW_LB_Races` (kind -> copy; `SpawnLightborn` SetRace-s each god onto it). **Never reuse: `SetRace` marks the base changed, so a save keeps each god's base on its copy.** |
 | objectives 100+ | **Ability banners (2026-11-29)**: quest objectives `OBJ_ABILITY0` + n, one per `ABILITY_BANNERS` entry in tools/07 (22), shown by the generated `AbilityBanner(key)` / `ShowAbility`; waves use 10+ / 50+, the Lightborn arrivals 90+ |
-| `0x42FE` | **Morala's Spore Growth glow (2026-11-29)**: LIGH `ZFW_LB_GrowthLight` (`MANIFEST_COLORS['Morala']` `#60E080`, Pulse, radius 360, no shadow), placed 40 above each growth by `ZFW_LightbornScript.Raise`, owned and removed by the growth's `ZFW_LB_NodeScript`; quest property `GrowthLight`. Next free `0x42FF` |
+| `0x42FE` | **Morala's Spore Growth glow (2026-11-29)**: LIGH `ZFW_LB_GrowthLight` (`MANIFEST_COLORS['Morala']` `#60E080`, Pulse, radius 360, no shadow), placed 40 above each growth by `ZFW_LightbornScript.Raise`, owned and removed by the growth's `ZFW_LB_NodeScript`; quest property `GrowthLight` |
+| `0x42FF`-`0x4300` | **Morala's Spore Burst (2026-11-29 evening)**: MGEF `ZFW_LB_SporeBurst` (Enderal's `_00E_VoiceMyradPoisonBall 149754` copied: aimed poison projectile + explosion, PoisonResist, plus the Mechanic keyword so the temper leaves it whole) and SPEL `ZFW_LB_SporeBolt` (35 a second for 2 s), her `bolt` for `BoltTick`. Next free `0x4301` |
 | `0x42E4`-`0x42F1` | The constant glow (2026-11-20): MGEF `ZFW_LB_Glow<name>` x7 (`0x42E4`-`0x42EA`, Light archetype on that god's `ZFW_LB_ManifestLight`), SPEL `ZFW_LB_AbGlow<name>` x7 (`0x42EB`-`0x42F1`, abilities on the 7 NPC records) |
 | `0x42F2` | Boss music (2026-11-21): MUSC `ZFW_LB_Music`, the shape of `_00E_Music_Combat_Epic_NoCond 046F7B` (abrupt in, loops, ducks 30 dB, fades out 6 s, priority 23) on `_00E_Battle_Epic_Prophet_NoCond 046F7A` ("Prophet (Epic Battle Theme)" without the generic track's IsInCombat condition); quest property `LightbornMusic` |
 | `0x42F3` | The run's fight music (2026-11-21): MUSC `ZFW_LB_MusicWave`, the shape of FS's arena type `_00E_FS_NQR01_ArenaBattleMusic 043BC7` (abrupt in, loops, priority 25, no fade) on `_00E_Battle_Regular_Bloodthirst 043343`, whose own IsInCombat condition keeps it to the fights; quest property `WaveMusic`. Next free: `0x42F4` |
@@ -961,11 +962,18 @@ power attack two, zero = burst + `NodeBroken`):
   tell, 3 s; three player hits break it and stagger her, else she returns to the Health she had 12 s before, a 6-sample
   log); every 14 s a marked strike: `ZFW_LB_MarkLight` at the player's feet, 2.5 s, then `ExplosionShockMass01ShockDamage`
   and 30% of the player's Health if still within 220.
-- Morala: **since 2026-11-29 evening one planting of three Spore Growths per quarter of her Health lost (below 75%, 50%
-  and 25%; `GROWTH_AT`, `Calls` counts the plantings), 180-320 units out from THE PLAYER on bearings a third of a circle
-  apart (round her until 19:35 the same evening: her rushes left them behind in the fog), each gone at one hit or a touch
-  ("Tear out"), each healing her 0.5% a second while it stands (`GROWTH_HEAL` 0.01 of base a tick; 0.02 until 19:35),
-  each lit by LIGH `ZFW_LB_GrowthLight 0x42FE` (her manifest green) on tools/08's re-lit copy of the mesh; until
+- Morala: **the curator's design of 2026-11-29 evening ("Add 4 Spores in proximity to where she is ... if the player
+  doesn't remove all 4 spores within 10 seconds she heals 25% of her health"): one planting of four Spore Growths per
+  quarter of her Health lost (below 75%, 50% and 25%; `GROWTH_AT`, `Calls` counts the plantings), 150-260 units round
+  HER a quarter of a circle apart, each gone at one hit by an actor or a touch ("Tear out"; hazards and explosions do not
+  count), each lit by LIGH `ZFW_LB_GrowthLight 0x42FE` (her manifest green) on tools/08's re-lit copy of the mesh; 10 s
+  after the planting (`GROWTH_WINDOW`, the tick shortened to land on the second) any growth still standing feeds her 25%
+  of her base Health at once (`GROWTH_FEED`, `GrowthsFeed`) and the rest wither; all four torn out in time = nothing (the
+  per-tick heal of the earlier builds is gone). Her own **Spore Burst** bolt (SPEL `ZFW_LB_SporeBolt 0x4300` on MGEF
+  `ZFW_LB_SporeBurst 0x42FF`, Enderal's Myrad poison ball under the Mechanic keyword: 35 poison a second for 2 s, whole,
+  not tempered) thrown by `BoltTick` every 9 s on top of her AI's casts ("her spell she shoots also seems pretty weak");
+  **wood elementals** (`WoodElemental` = `_26E_ForestElemental 11AAC6`, "Wood Elemental" L26 at 1.5x Health), two every
+  25 s while fewer than four of her minions live ("summon spriggans periodically" - "wood elementals"); until
   then a growth (6 hits) every 18 s up to four, which out-healed the player (recording 17:39). Her AI holds no healing
   spell since the same evening (Boon VI `_40E_SpellBoon_NPC 0DB76` and Flash Heal `_55E_SpellFlashHeal_NPC 047FFF` were
   in her list: "she just infinitely heals now" above 75% with no growth in sight); the growths are her only healing**;
@@ -1238,6 +1246,34 @@ line at most once a second, so the next log gives her heal and damage rates dire
 `ZFW_LightbornScript.pex` rebuilt (no record changed), in Patch Collection. Unverified in game. To check: four
 `node i: Spore Growth ... removed at the audit` lines on loading Save95; then her Health falling tick by tick; growths
 appearing round the player below 75% and their `3D True`.
+
+**19:40, the same save: "only saw 1 Spore spawn at 75% and it spawned on top of her".** The log settles the whole
+chain: the audit removed four old growths (1447-2643 units from the player: the stranded ones), her Health then fell
+steadily (the heals are gone), the first planting at 70% raised three growths - and within the same second two were
+`broken by None with [Form FF00117D]` (a hazard on the ground: no actor behind the hit) and the third `by None with
+[Explosion 000225AF]`, our own burst from the first break (`ExplosionIllusionMassiveLight01`, radius 5333), one of them
+248 from the player and 258 from Morala (what the curator saw). The second and third plantings `plants 0 growths`:
+`Raise` only ever appended to the eight-slot `Nodes` array, the save's four old slots plus the first planting's three
+filled it, and nothing could be raised again (an old bug: every god lost its nodes after eight raises). Rebuilt to the
+curator's design of the same message: **four growths 150-260 round HER**, a quarter of a circle apart; a **10 s window**
+(`GROWTH_WINDOW`; the tick re-registers to land on the deadline) after which any growth still standing feeds her **25%
+of her base Health** at once and the rest wither (`GrowthsFeed`, banner "The growths feed Morala. She mends a quarter
+of her wounds."); all four torn out in time = "The last growth withers. Morala's harvest fails." (`NodeBroken`); the
+per-tick heal is gone. `ZFW_LB_NodeScript.Counts` takes only hits with an actor behind them (the player, a follower, a
+summon), so hazards and explosions - ours included - no longer break a node; `Raise` takes the first free slot
+(`FreeNodeSlot`). **Her attack** ("her spell she shoots also seems pretty weak" - her Triumvirate spells are tiny at
+NPC power and the temper perk leaves spells at the player 25%): MGEF `ZFW_LB_SporeBurst 0x42FF` = Enderal's Myrad poison
+ball `_00E_VoiceMyradPoisonBall 149754` (aimed projectile 149753 + explosion 0A036F, PoisonResist) copied under the
+Mechanic keyword, SPEL `ZFW_LB_SporeBolt 0x4300` (35 poison a second for 2 s, 70 in all, untempered) as her `bolt`: the
+script throws it every `BOLT_EVERY` 9 s at 160-1400 units with the gold tell, her AI's casts go on. **Wood elementals**
+("have her attack more and summon spriggans periodically" - "wood elementals"): quest property `WoodElemental` =
+`_26E_ForestElemental 11AAC6` (Enderal's "Wood Elemental", level 26, EGO's record wins), `Summon`ed two at a time
+(`GROVE_COUNT`) 8 s after the landing and every 25 s (`GROVE_EVERY`) while fewer than four of her minions live
+(`GROVE_MAX`), at 1.5x Health, with the banner "Morala calls wood elementals from the grove."; `Finish` kills them with
+her. Regenerated 02 -> 07 (the two spell records, the quest property, three objectives), deserialized, three pex
+recompiled, all in Patch Collection. Unverified in game. To check: `plants 4 growths` round her with four `3D True`
+lines; the window: `growths feed Morala: Health A -> B` when left, `all torn out in time` when cleared; `throws Spore
+Burst` lines and the green poison ball; `calls 2 wood elementals` and the elementals fighting beside her.
 
 ## Boss music on the Lightborn waves (2026-11-21)
 
