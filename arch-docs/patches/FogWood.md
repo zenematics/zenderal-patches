@@ -724,6 +724,7 @@ an open design question, not a bug of this build.
 | `0x42F4`-`0x42F6` | Tyr's Time Bend (2026-11-28): MGEFs `ZFW_LB_SlowHands` / `ZFW_LB_SlowLeftHand` (WeaponSpeedMult / LeftWeaponSpeedMult, Mechanic keyword), SPEL `ZFW_LB_TimeBend` on the player |
 | `0x42F7`-`0x42F8` | **The rush's shock (2026-11-28)**: Stagger MGEF `ZFW_LB_RushShock` (Hostile, HideInUI, PowerAffectsMagnitude, Mechanic keyword: whole under the temper) + the SPEL a melee god casts on the one it lands beside (magnitude `RUSH_STAGGER` 0.5). **The seven NPC records carry `ActorTypeBoss 090CA9` since the same day** (the double does not) |
 | `0x42F9`-`0x42FD` | **Knockdown immunity (2026-11-28)**: RACE copies `ZFW_LB_Race_ImperialRace` / `HighElfRace` / `RedguardRace` / `ElderRace` (the winning record of each race the seven faces use, verbatim, minus `Playable`, plus `NoKnockdowns`, `ArmorRace` DefaultRace `000019`) + FLST `ZFW_LB_Races` (kind -> copy; `SpawnLightborn` SetRace-s each god onto it). **Never reuse: `SetRace` marks the base changed, so a save keeps each god's base on its copy.** |
+| objectives 100+ | **Ability banners (2026-11-29)**: quest objectives `OBJ_ABILITY0` + n, one per `ABILITY_BANNERS` entry in tools/07 (22), shown by the generated `AbilityBanner(key)` / `ShowAbility`; waves use 10+ / 50+, the Lightborn arrivals 90+ |
 | `0x42FE` | **Morala's Spore Growth glow (2026-11-29)**: LIGH `ZFW_LB_GrowthLight` (`MANIFEST_COLORS['Morala']` `#60E080`, Pulse, radius 360, no shadow), placed 40 above each growth by `ZFW_LightbornScript.Raise`, owned and removed by the growth's `ZFW_LB_NodeScript`; quest property `GrowthLight`. Next free `0x42FF` |
 | `0x42E4`-`0x42F1` | The constant glow (2026-11-20): MGEF `ZFW_LB_Glow<name>` x7 (`0x42E4`-`0x42EA`, Light archetype on that god's `ZFW_LB_ManifestLight`), SPEL `ZFW_LB_AbGlow<name>` x7 (`0x42EB`-`0x42F1`, abilities on the 7 NPC records) |
 | `0x42F2` | Boss music (2026-11-21): MUSC `ZFW_LB_Music`, the shape of `_00E_Music_Combat_Epic_NoCond 046F7B` (abrupt in, loops, ducks 30 dB, fades out 6 s, priority 23) on `_00E_Battle_Epic_Prophet_NoCond 046F7A` ("Prophet (Epic Battle Theme)" without the generic track's IsInCombat condition); quest property `LightbornMusic` |
@@ -964,8 +965,10 @@ power attack two, zero = burst + `NodeBroken`):
   and 25%; `GROWTH_AT`, `Calls` counts the plantings), 180-320 units out on bearings a third of a circle apart, each
   gone at one hit or a touch ("Tear out"), each healing her 1% a second while it stands (`GROWTH_HEAL` 0.02 of base a
   tick), each lit by LIGH `ZFW_LB_GrowthLight 0x42FE` (her manifest green) on tools/08's re-lit copy of the mesh; until
-  then a growth (6 hits) every 18 s up to four, which out-healed the player (recording 17:39)**; every 12 s Parasitic
-  Growth (Triumvirate; Abyssal Noxious Stings as fallback) cast at the player.
+  then a growth (6 hits) every 18 s up to four, which out-healed the player (recording 17:39). Her AI holds no healing
+  spell since the same evening (Boon VI `_40E_SpellBoon_NPC 0DB76` and Flash Heal `_55E_SpellFlashHeal_NPC 047FFF` were
+  in her list: "she just infinitely heals now" above 75% with no growth in sight); the growths are her only healing**;
+  every 12 s Parasitic Growth (Triumvirate; Abyssal Noxious Stings as fallback) cast at the player.
 - Irlanda: the player alias reports casts (`OnSpellCast`) and potions (`OnObjectEquipped`), the quest registers
   the four `TKDodge*` animation events while he is up; `PlayerSinned`: healing (Restoration = Light Magic, or a
   potion) costs the player 8% Health and heals her 8%; sorcery draws Hallowed Flare (Prophecy `0xA3C`, Blazing
@@ -1188,6 +1191,30 @@ CLAUDE.md trap), all in Patch Collection. Unverified in game. To check: `ZFW: Mo
 (planting 1)` and the two later plantings, none before 75%; a growth gone at one hit and at an activation; the green
 on the growths and the ground round them in the fog; her Health no longer climbing between plantings once the
 growths are cut.
+
+**Same evening, 19:08: "she just infinitely heals now, I don't see any Spores either".** The log: a session of five
+minutes, Save95 of 17:43:21 loaded (made at the end of the 17:39 recording, mid-fight; `Variable NextGrowth ... loaded
+from save not found` is the only Fog Wood line), under a minute of fight, no `Morala plants` line, no ground ray in
+`ZenProphecyRage.log`. So nothing was planted: the loaded Morala stood above 75% (3352-3430 of 3430 through the 17:39
+fight) and the quarters rule is right not to plant; what healed her was her AI - Boon VI and Flash Heal were in her
+spell list from the first build, and with growths every 18 s nobody had told them apart (the 17:39 frames have her
+gold heal bursts throughout). Her AI holds no healing spell now (`spells` minus the two `SKY` entries in tools/07);
+a Morala loaded from an older save keeps what `Learn` gave her, so the Lightborn script's first tick calls the generated
+`LightbornUnlearn(kind, actor)` (a kind's `unlearn` list; `Unlearn` = `RemoveSpell` if `HasSpell`, traced `ZFW: Morala
+unlearns Boon`). The mesh is not cleared: no growth was raised in that session, so nothing says whether
+`SporeGrowth.nif` shows; `PlantGrowths` now waits 0.5 s and logs each growth's position, `Is3DLoaded`, enabled state
+and distance to the player and to Morala (`ZFW: growth ... 3D True ...`): a `3D False` with the growth in reach would
+be the mesh. **Ability banners (same message: "when a Spore spawns have the large text appear to notify the player,
+like the wave text, do the same for other Lightborn abilities").** The wave text is a quest objective shown with
+`SetObjectiveDisplayed(..., True, True)`; every Lightborn ability now has an objective of its own (`OBJ_ABILITY0` 100 +
+n, from `ABILITY_BANNERS` in tools/07, 22 texts: Tyr's three formations, the standard falling and the time bend;
+Esara's drag, rewind, rewind broken / returned, the mark; Morala's planting; Irlanda's three judgements; Saldrin's
+doubles and memories; Erodan's step and spent moment; Malphas' pillars raised, the last pillar falling, the two
+blessings), shown by the generated `AbilityBanner(key)` through `ShowAbility`: displayed beside the wave's objective
+and hidden when the next banner of either kind shows (`ShownAbility`; `ShowBanner` and `HideBanner` hide it too).
+The `Debug.Notification` calls are gone except the hit counters on pillars and standards and "A growth withers".
+Unverified in game. To check: `ZFW: Morala unlearns ...` twice on a loaded save; her Health falling under steady
+hits with no gold bursts; the large text at each ability; the `growth ... 3D` lines.
 
 ## Boss music on the Lightborn waves (2026-11-21)
 

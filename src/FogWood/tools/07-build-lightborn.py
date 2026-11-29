@@ -52,6 +52,9 @@ Writes, all in the 0x4200 block (FogWood.md has the table):
   * their fight mechanics live in ZFW_LightbornScript (one per NPC record, Kind 0-6) with the nodes they raise as
     ACTIs ZFW_LB_Pillar / Standard / Growth (ZFW_LB_NodeScript counts the player's hits; a Spore Growth, 2026-11-29, goes at one
     hit or a touch, on tools/08's green-lit copy of the mesh, with LIGH ZFW_LB_GrowthLight placed beside it).
+  * Ability banners (2026-11-29): objectives OBJ_ABILITY0.. from ABILITY_BANNERS, shown by the generated AbilityBanner(key)
+    (ZFW_ArenaQuest.ShowAbility): the large wave-style text for every Lightborn ability. Morala's AI heals (Boon VI, Flash
+    Heal) are gone, and taken off a save-loaded Morala (LightbornUnlearn, generated from a kind's 'unlearn').
   * 7 blessings ZFW_LB_Bless<name> (abilities on the player until the run ends) + their effects.
   * dialogue: Misc topics ZFW_LB_Arrive / ZFW_LB_Wounded (script Say, gated by GLOB ZFW_LB_SayGate) and Combat
     topics Attack / PowerAttack / Taunt / Death, 8 lines a Lightborn, each INFO on GetIsID.
@@ -140,6 +143,33 @@ GROWTH_MESH = r'Zenderal\FogWood\SporeGrowth.nif'           # tools/08: Enderal'
 MANIFEST_COLORS = dict(Tyr='#00FFB040', Esara='#0080B0FF', Morala='#0060E080', Irlanda='#00FFFFFF',
                        Saldrin='#00B060FF', Erodan='#00FF7030', Malphas='#00FFE080')   # war gold, pale blue, green, white, violet, ember, holy gold
 OBJ_LB0 = 90
+OBJ_ABILITY0 = 100   # the Lightborn abilities' banners (2026-11-29, curator: "when a Spore spawns have the large text appear to notify the
+                     # player, like the wave text, do the same for other Lightborn abilities"): one quest objective each, shown by the
+                     # generated AbilityBanner(key) through ZFW_ArenaQuest.ShowAbility; keys are what the scripts call
+ABILITY_BANNERS = [
+    ('tyr_shieldwall', 'Tyr: Shield wall! Break the standard to break the line.'),
+    ('tyr_archers', 'Tyr: Archers, loose! Break the standard to silence them.'),
+    ('tyr_champions', 'Tyr: Champions, charge! Break the standard to stop them.'),
+    ('tyr_standard', "The standard falls. Tyr's soldiers fade with it."),
+    ('tyr_timebend', 'Tyr bends time: you move and swing at half speed.'),
+    ('esara_drag', 'Esara drags your hour: you move slower.'),
+    ('esara_rewind', 'Esara turns back the hour. Strike her three times to break it!'),
+    ('esara_rewind_broken', "Esara's rewind breaks. She reels."),
+    ('esara_rewind_done', 'Esara: The hour returns to me.'),
+    ('esara_mark', 'Esara marks where you stand. Move!'),
+    ('morala_growths', 'Morala plants her Spore Growths. Tear them out before they feed her.'),
+    ('irlanda_heal', 'Irlanda: Your healing is a sin. I take it back.'),
+    ('irlanda_sorcery', 'Irlanda: Sorcery! Be judged.'),
+    ('irlanda_flee', 'Irlanda: You flee? Be bound.'),
+    ('saldrin_doubles', 'Saldrin splits. Only the true one chimes.'),
+    ('saldrin_memories', 'Saldrin turns your memories against you.'),
+    ('erodan_behind', 'Erodan: Behind you.'),
+    ('erodan_spent', "Erodan's power slips. He is spent for a moment."),
+    ('malphas_pillars', 'Malphas raises blessed pillars. Break them to reach him.'),
+    ('malphas_open', 'The last pillar falls silent. Malphas is open to your blade.'),
+    ('malphas_bless_far', 'Malphas blesses a pillar. You kept your distance: he mends the more.'),
+    ('malphas_bless', 'Malphas blesses a pillar and mends.'),
+]
 
 MENU_OBJECT = '0435A5' + SK                  # MenuDisplayObject every ability uses
 EQUIP_TYPE_BOTH = '013F44' + SK
@@ -211,7 +241,8 @@ LIGHTBORN = [
          armour=('sovereign', 'default', ('body', 'armor', 'boots', 'helmet', 'gloves', 'arm', 'shoulders', 'bracers', 'elbows', 'legs', 'hip', 'cloth')),
          weapon=('mod', SOULBINDER), shield=None,
          spells=[(TRIUMVIRATE, 0x27F3B2, FB_DEATHSPARK), (TRIUMVIRATE, 0x2A7C1B, FB_CHAIN), (TRIUMVIRATE, 0x27F3B4, FB_SPARK),
-                 (TRIUMVIRATE, 0x423DB0, FB_FIREBALL), (SKY, FB_BOON, FB_BOON), (SKY, FB_FLASHHEAL, FB_FLASHHEAL)],
+                 (TRIUMVIRATE, 0x423DB0, FB_FIREBALL)],   # Boon VI + Flash Heal dropped 2026-11-29 (curator: "she just infinitely heals"): her healing is the growths' alone
+         unlearn=[(SKY, FB_BOON), (SKY, FB_FLASHHEAL)],   # taken off a save-loaded Morala by the generated LightbornUnlearn
          bless=('Morala\'s Word', 'The holy tongue speaks through you: Mana regenerates 150% faster, Mana 100.',
                 [('MagickaRegen', 150), ('Magicka', 100)]),
          lines=["Every soul on Vyn speaks because of me. I gave them the Word... and they used it to pray to a corpse. I am Morala. Let the groves of Kilé grow once more.",
@@ -713,7 +744,28 @@ def gear_block():
         first = False
     if not first:
         out.append('\tEndIf')
-    out += ['\tReturn None', 'EndFunction']
+    out += ['\tReturn None', 'EndFunction', '',
+            'Function LightbornUnlearn(Int aiKind, Actor akActor)',
+            "\t{GENERATED by tools/07 from LIGHTBORN (unlearn): spells a kind's AI no longer holds, taken off a god loaded from an",
+            "\t older save (ZFW_LightbornScript's first tick). 2026-11-29: Morala's Boon VI and Flash Heal; her healing is the growths' alone.}"]
+    first = True
+    for kind, lb in enumerate(LIGHTBORN):
+        if not lb.get('unlearn'):
+            continue
+        out.append(('\tIf aiKind == %d' if first else '\tElseIf aiKind == %d') % kind)
+        for file, local in lb['unlearn']:
+            out.append('\t\tUnlearn(akActor, "%s", 0x%X)' % (file, local))
+        first = False
+    if not first:
+        out.append('\tEndIf')
+    out += ['EndFunction', '',
+            'Function AbilityBanner(String asKey)',
+            "\t{GENERATED by tools/07 from ABILITY_BANNERS: the large wave-style text for a Lightborn ability, by key (ShowAbility on",
+            "\t objective OBJ_ABILITY0 + n).}"]
+    for n, (key, _text) in enumerate(ABILITY_BANNERS):
+        out.append(('\tIf asKey == "%s"' if n == 0 else '\tElseIf asKey == "%s"') % key)
+        out.append('\t\tShowAbility(%d)' % (OBJ_ABILITY0 + n))
+    out += ['\tElse', '\t\tDebug.Trace("ZFW: no banner for " + asKey)', '\tEndIf', 'EndFunction']
     return out
 
 
@@ -751,6 +803,9 @@ def patch_quest(dark_list):
     for kind, lb in enumerate(LIGHTBORN):
         objectives += ['- Index: %d' % (OBJ_LB0 + kind), '  Flags: []', '  DisplayText:', '    TargetLanguage: English',
                        '    Value: ' + quoted('Wave <Global=ZFW_CurrentWave>: the fog takes the shape of %s, %s.' % (lb['name'], lb['title'])), '  Targets: []']
+    for n, (key, text) in enumerate(ABILITY_BANNERS):   # the abilities' banners (2026-11-29)
+        objectives += ['- Index: %d' % (OBJ_ABILITY0 + n), '  Flags: []', '  DisplayText:', '    TargetLanguage: English',
+                       '    Value: ' + quoted(text), '  Targets: []']
     marker = '\nAliases:\n- ID: 0\n'
     assert q.count(marker) == 1
     q = q.replace(marker, '\n' + '\n'.join(objectives) + marker, 1)

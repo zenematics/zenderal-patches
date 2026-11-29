@@ -113,6 +113,7 @@ Spell Bolt
 Float NextBolt = 0.0
 Float LastSwing = 0.0
 Int Presses = 0
+Bool Unlearned = False
 
 Function Begin(ZFW_ArenaQuest akArena, Int aiKind)
 	Arena = akArena
@@ -162,6 +163,7 @@ Function Begin(ZFW_ArenaQuest akArena, Int aiKind)
 		EndWhile
 		AddSpell(Arena.PillarWard, False)
 		WardOn = True
+		Arena.AbilityBanner("malphas_pillars")
 	EndIf
 	RegisterForSingleUpdate(TICK)
 EndFunction
@@ -169,6 +171,10 @@ EndFunction
 Event OnUpdate()
 	If !Active || IsDead() || !Arena.Running
 		Return
+	EndIf
+	If !Unlearned
+		Arena.LightbornUnlearn(Kind, self)      ; spells this kind's AI no longer holds, off a save-loaded god too (2026-11-29: Morala's heals)
+		Unlearned = True
 	EndIf
 	Float now = Utility.GetCurrentRealTime()
 	Float pct = GetActorValuePercentage("Health")
@@ -352,11 +358,11 @@ Function NodeBroken(ObjectReference akNode, Int aiTag)
 			EndIf
 			i += 1
 		EndWhile
-		Debug.Notification("The standard falls. Tyr's soldiers fade with it.")
+		Arena.AbilityBanner("tyr_standard")
 	ElseIf Kind == 6 && WardOn && AliveNodes() == 0
 		RemoveSpell(Arena.PillarWard)
 		WardOn = False
-		Debug.Notification("The last pillar falls silent. Malphas is open to your blade.")
+		Arena.AbilityBanner("malphas_open")
 	ElseIf Kind == 2
 		Debug.Notification("A growth withers.")
 	EndIf
@@ -672,13 +678,13 @@ Function TyrTick(Float afNow, Float afPct)
 		Raise(Arena.StandardBase, 240.0, 10, Calls, 1.0)
 		If Calls == 1
 			Summon(Arena.SpectralWarrior, 3, Calls, 1.2, 100.0, False)
-			Debug.Notification("Tyr: Shield wall! Break the standard to break the line.")
+			Arena.AbilityBanner("tyr_shieldwall")
 		ElseIf Calls == 2
 			Summon(Arena.SpectralArcher, 3, Calls, 1.0, 100.0, False)
-			Debug.Notification("Tyr: Archers, loose! Break the standard to silence them.")
+			Arena.AbilityBanner("tyr_archers")
 		Else
 			Summon(Arena.SpectralChampion, 2, Calls, 1.5, 160.0, False)
-			Debug.Notification("Tyr: Champions, charge! Break the standard to stop them.")
+			Arena.AbilityBanner("tyr_champions")
 		EndIf
 	EndIf
 	Int i = 0
@@ -705,7 +711,7 @@ Function TimeBend()
 		Debug.Trace("ZFW: Tyr's time bend spell is missing")
 		Return
 	EndIf
-	Debug.Notification("Tyr: Time bends to the Father.")
+	Arena.AbilityBanner("tyr_timebend")
 	Sound bendIn = Game.GetFormFromFile(0x0ADE24, "Skyrim.esm") as Sound       ; VOCShoutFXSlowTimeIn
 	If bendIn != None
 		bendIn.Play(Arena.PlayerRef)
@@ -747,7 +753,7 @@ Function EonTick(Float afNow, Float afPct)
 	LogIndex = (LogIndex + 1) % LOG_SIZE
 	If afNow >= NextDrag
 		Arena.ChronalDrag.Cast(self, Arena.PlayerRef)
-		Debug.Notification("Esara drags your hour: you move slower.")
+		Arena.AbilityBanner("esara_drag")
 		NextDrag = afNow + 15.0
 	EndIf
 	If (Calls == 0 && afPct < 0.6) || (Calls == 1 && afPct < 0.3)
@@ -761,7 +767,7 @@ EndFunction
 
 Function Rewind()
 	Float past = HealthLog[LogIndex]
-	Debug.Notification("Esara turns back the hour. Strike her three times to break it!")
+	Arena.AbilityBanner("esara_rewind")
 	Arena.ManifestShader.Play(self, 3.0)
 	RewindHits = 0
 	Rewinding = True
@@ -771,14 +777,14 @@ Function Rewind()
 		Return
 	EndIf
 	If RewindHits >= 3
-		Debug.Notification("Esara's rewind breaks. She reels.")
+		Arena.AbilityBanner("esara_rewind_broken")
 		Arena.StaggerSpell.Cast(self, self)
 	Else
 		Float heal = past - GetActorValue("Health")
 		If heal > 0.0
 			RestoreActorValue("Health", heal)
 		EndIf
-		Debug.Notification("Esara: The hour returns to me.")
+		Arena.AbilityBanner("esara_rewind_done")
 	EndIf
 EndFunction
 
@@ -787,7 +793,7 @@ Function FutureStrike()
 	If mark == None
 		Return
 	EndIf
-	Debug.Notification("Esara marks where you stand. Move!")
+	Arena.AbilityBanner("esara_mark")
 	Utility.Wait(2.5)
 	mark.PlaceAtMe(Arena.FutureStrike)
 	If Arena.PlayerRef.GetDistance(mark) < 220.0 && Active
@@ -825,6 +831,7 @@ Function PlantGrowths()
 	{GROWTH_COUNT Spore Growths round her, the first bearing random and the rest a third of a circle on, each with its
 	 glow light; one hit or a touch takes one.}
 	Float a = Utility.RandomFloat(0.0, 360.0)
+	Int first = NodeCount
 	Int planted = 0
 	Int i = 0
 	While i < GROWTH_COUNT
@@ -833,8 +840,17 @@ Function PlantGrowths()
 		EndIf
 		i += 1
 	EndWhile
-	Debug.Notification("Morala plants her growths. Tear them out before they feed her.")
+	Arena.AbilityBanner("morala_growths")
 	Debug.Trace("ZFW: Morala plants " + planted + " growths at " + ((GetActorValuePercentage("Health") * 100.0) as Int) + "% Health (planting " + Calls + ")")
+	Utility.Wait(0.5)
+	i = first
+	While i < NodeCount
+		ObjectReference g = Nodes[i]
+		If g != None
+			Debug.Trace("ZFW: growth " + g + " at (" + (g.GetPositionX() as Int) + ", " + (g.GetPositionY() as Int) + ", " + (g.GetPositionZ() as Int) + "), 3D " + g.Is3DLoaded() + ", enabled " + !g.IsDisabled() + ", " + (g.GetDistance(Arena.PlayerRef) as Int) + " from the player, " + (g.GetDistance(self) as Int) + " from Morala")
+		EndIf
+		i += 1
+	EndWhile
 EndFunction
 
 ; ---- Saldrin: the doubles, the memories, the cue
@@ -871,7 +887,7 @@ Function Doubles(Int aiCount)
 		EndIf
 		i += 1
 	EndWhile
-	Debug.Notification("Saldrin splits. Only the true one chimes.")
+	Arena.AbilityBanner("saldrin_doubles")
 EndFunction
 
 Function Memories(Int aiCount)
@@ -881,7 +897,7 @@ Function Memories(Int aiCount)
 		Return
 	EndIf
 	Summon(b, aiCount, 8, 0.4, 100.0, True)
-	Debug.Notification("Saldrin turns your memories against you.")
+	Arena.AbilityBanner("saldrin_memories")
 EndFunction
 
 ; ---- Erodan: the shadow step, the unstable blast
@@ -904,7 +920,7 @@ Function ShadowStep()
 	SetAngle(0.0, 0.0, a)
 	Arena.ManifestShader.Play(self, 1.5)
 	Arena.ManifestSound.Play(self)
-	Debug.Notification("Erodan: Behind you.")
+	Arena.AbilityBanner("erodan_behind")
 EndFunction
 
 Function Blast()
@@ -913,7 +929,7 @@ Function Blast()
 	If Arena.PlayerRef.GetDistance(self) < 350.0
 		Arena.PlayerRef.DamageActorValue("Health", 0.15 * Arena.PlayerRef.GetBaseActorValue("Health"))
 	EndIf
-	Debug.Notification("Erodan's power slips. He is spent for a moment.")
+	Arena.AbilityBanner("erodan_spent")
 	Arena.StaggerSpell.Cast(self, self)
 	SetActorValue("SpeedMult", 40.0)
 	ModActorValue("CarryWeight", 1.0)
@@ -930,7 +946,7 @@ Function MalphasTick(Float afNow)
 	If WardOn && AliveNodes() == 0
 		RemoveSpell(Arena.PillarWard)
 		WardOn = False
-		Debug.Notification("The last pillar falls silent. Malphas is open to your blade.")
+		Arena.AbilityBanner("malphas_open")
 	EndIf
 	If afNow >= NextBless && AliveNodes() > 0
 		Bless()
@@ -951,9 +967,9 @@ Function Bless()
 	Float frac = 0.12
 	If Arena.PlayerRef.GetDistance(self) > 600.0
 		frac = 0.22
-		Debug.Notification("Malphas blesses a pillar. You kept your distance: he mends the more.")
+		Arena.AbilityBanner("malphas_bless_far")
 	Else
-		Debug.Notification("Malphas blesses a pillar and mends.")
+		Arena.AbilityBanner("malphas_bless")
 	EndIf
 	RestoreActorValue("Health", frac * GetBaseActorValue("Health"))
 EndFunction

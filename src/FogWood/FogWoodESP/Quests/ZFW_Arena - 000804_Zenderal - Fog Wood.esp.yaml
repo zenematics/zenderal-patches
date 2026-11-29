@@ -1079,6 +1079,138 @@ Objectives:
     TargetLanguage: English
     Value: 'Wave <Global=ZFW_CurrentWave>: the fog takes the shape of Malphas, Guardian of the Gods.'
   Targets: []
+- Index: 100
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Tyr: Shield wall! Break the standard to break the line.'
+  Targets: []
+- Index: 101
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Tyr: Archers, loose! Break the standard to silence them.'
+  Targets: []
+- Index: 102
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Tyr: Champions, charge! Break the standard to stop them.'
+  Targets: []
+- Index: 103
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'The standard falls. Tyr''s soldiers fade with it.'
+  Targets: []
+- Index: 104
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Tyr bends time: you move and swing at half speed.'
+  Targets: []
+- Index: 105
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Esara drags your hour: you move slower.'
+  Targets: []
+- Index: 106
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Esara turns back the hour. Strike her three times to break it!'
+  Targets: []
+- Index: 107
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Esara''s rewind breaks. She reels.'
+  Targets: []
+- Index: 108
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Esara: The hour returns to me.'
+  Targets: []
+- Index: 109
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Esara marks where you stand. Move!'
+  Targets: []
+- Index: 110
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Morala plants her Spore Growths. Tear them out before they feed her.'
+  Targets: []
+- Index: 111
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Irlanda: Your healing is a sin. I take it back.'
+  Targets: []
+- Index: 112
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Irlanda: Sorcery! Be judged.'
+  Targets: []
+- Index: 113
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Irlanda: You flee? Be bound.'
+  Targets: []
+- Index: 114
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Saldrin splits. Only the true one chimes.'
+  Targets: []
+- Index: 115
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Saldrin turns your memories against you.'
+  Targets: []
+- Index: 116
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Erodan: Behind you.'
+  Targets: []
+- Index: 117
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Erodan''s power slips. He is spent for a moment.'
+  Targets: []
+- Index: 118
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Malphas raises blessed pillars. Break them to reach him.'
+  Targets: []
+- Index: 119
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'The last pillar falls silent. Malphas is open to your blade.'
+  Targets: []
+- Index: 120
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Malphas blesses a pillar. You kept your distance: he mends the more.'
+  Targets: []
+- Index: 121
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Malphas blesses a pillar and mends.'
+  Targets: []
 Aliases:
 - ID: 0
   Name: ZFW_Player
