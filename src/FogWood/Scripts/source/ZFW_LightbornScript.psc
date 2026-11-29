@@ -79,15 +79,18 @@ Float Property GROWTH_AT = 0.25 AutoReadOnly
  triggers the Spore Growths once every 25% health" - until then one grew every 18 s, up to four at a time, each
  healing her 1% a second, and six hits took one down). The curator's design of the same evening ("Add 4 Spores in
  proximity to where she is ... if the player doesn't remove all 4 spores within 10 seconds she heals 25% of her
- health"): a planting is GROWTH_COUNT growths GROWTH_FROM-GROWTH_TO from HER, a quarter of a circle apart, each gone at
+ health"): a planting is GROWTH_COUNT growths GROWTH_FROM-GROWTH_TO from HER, a quarter of a circle apart give or take
+ GROWTH_JITTER (280-420 since the curator's note of 20:40 the same evening, "more spread out, not all next to each other":
+ the 150-260 ring of the 19:40 build put them ~280 apart), each gone at
  one hit by an actor or a touch (ZFW_LB_NodeScript; hazards and explosions do not count), each lit by Arena.GrowthLight
  (her manifest green) on tools/08's re-lit mesh; GROWTH_WINDOW s after the planting any growth still standing feeds
  her GROWTH_FEED of her base Health at once and the rest wither (GrowthsFeed); all four torn out in time = nothing.
  The per-tick heal of the earlier builds is gone. Calls counts the plantings. (An intermediate build planted them round
  the player and had two of three die to a hazard and the third to our own burst explosion within a second: Counts.)}
 Int Property GROWTH_COUNT = 4 AutoReadOnly
-Float Property GROWTH_FROM = 150.0 AutoReadOnly
-Float Property GROWTH_TO = 260.0 AutoReadOnly
+Float Property GROWTH_FROM = 280.0 AutoReadOnly
+Float Property GROWTH_TO = 420.0 AutoReadOnly
+Float Property GROWTH_JITTER = 25.0 AutoReadOnly
 Float Property GROWTH_WINDOW = 10.0 AutoReadOnly
 Float Property GROWTH_FEED = 0.25 AutoReadOnly
 Float Property GROVE_FIRST = 8.0 AutoReadOnly
@@ -964,13 +967,14 @@ Function GrowthsFeed()
 EndFunction
 
 Function PlantGrowths(Float afNow)
-	{GROWTH_COUNT Spore Growths round HER, the first bearing random and the rest a quarter of a circle on, each with its glow
-	 light; one hit by an actor or a touch takes one; the window closes GROWTH_WINDOW s from now (GrowthsFeed).}
+	{GROWTH_COUNT Spore Growths round HER, the first bearing random and the rest a quarter of a circle on, each bearing
+	 jittered by up to GROWTH_JITTER degrees, each with its glow light; one hit by an actor or a touch takes one; the window
+	 closes GROWTH_WINDOW s from now (GrowthsFeed).}
 	Float a = Utility.RandomFloat(0.0, 360.0)
 	Int planted = 0
 	Int i = 0
 	While i < GROWTH_COUNT
-		If Raise(Arena.GrowthBase, Utility.RandomFloat(GROWTH_FROM, GROWTH_TO), 1, 0, 1.0, a + i * (360.0 / GROWTH_COUNT), Arena.GrowthLight) != None
+		If Raise(Arena.GrowthBase, Utility.RandomFloat(GROWTH_FROM, GROWTH_TO), 1, 0, 1.0, a + i * (360.0 / GROWTH_COUNT) + Utility.RandomFloat(-GROWTH_JITTER, GROWTH_JITTER), Arena.GrowthLight) != None
 			planted += 1
 		EndIf
 		i += 1

@@ -2897,7 +2897,7 @@ Function LightbornGear(Int aiKind, Actor akActor)
 		Learn(akActor, "Zenderal - Prophecy.esp", 0xA3E, "Enderal - Forgotten Stories.esm", 0xDB7E)
 		Learn(akActor, "Zenderal - Prophecy.esp", 0xA40, "Enderal - Forgotten Stories.esm", 0xDB96)
 		Learn(akActor, "Zenderal - Prophecy.esp", 0xA3A, "Enderal - Forgotten Stories.esm", 0xF4FD)
-		Learn(akActor, "Zenderal - Prophecy.esp", 0xA43, "Enderal - Forgotten Stories.esm", 0xDBB2)
+		Learn(akActor, "Skyrim.esm", 0xDBB2, "Enderal - Forgotten Stories.esm", 0xDBB2)
 		Learn(akActor, "Skyrim.esm", 0xF4FD, "Enderal - Forgotten Stories.esm", 0xF4FD)
 		Learn(akActor, "Skyrim.esm", 0xDB76, "Enderal - Forgotten Stories.esm", 0xDB76)
 	ElseIf aiKind == 4
@@ -2982,6 +2982,8 @@ Function LightbornUnlearn(Int aiKind, Actor akActor)
 	If aiKind == 2
 		Unlearn(akActor, "Skyrim.esm", 0xDB76)
 		Unlearn(akActor, "Skyrim.esm", 0x47FFF)
+	ElseIf aiKind == 3
+		Unlearn(akActor, "Zenderal - Prophecy.esp", 0xA43)
 	EndIf
 EndFunction
 

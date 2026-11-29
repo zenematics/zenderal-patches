@@ -964,8 +964,9 @@ power attack two, zero = burst + `NodeBroken`):
   and 30% of the player's Health if still within 220.
 - Morala: **the curator's design of 2026-11-29 evening ("Add 4 Spores in proximity to where she is ... if the player
   doesn't remove all 4 spores within 10 seconds she heals 25% of her health"): one planting of four Spore Growths per
-  quarter of her Health lost (below 75%, 50% and 25%; `GROWTH_AT`, `Calls` counts the plantings), 150-260 units round
-  HER a quarter of a circle apart, each gone at one hit by an actor or a touch ("Tear out"; hazards and explosions do not
+  quarter of her Health lost (below 75%, 50% and 25%; `GROWTH_AT`, `Calls` counts the plantings), 280-420 units round
+  HER a quarter of a circle apart give or take 25 degrees (150-260 until 20:40: "not all next to each other"), each gone
+  at one hit by an actor or a touch ("Tear out"; hazards and explosions do not
   count), each lit by LIGH `ZFW_LB_GrowthLight 0x42FE` (her manifest green) on tools/08's re-lit copy of the mesh; 10 s
   after the planting (`GROWTH_WINDOW`, the tick shortened to land on the second) any growth still standing feeds her 25%
   of her base Health at once (`GROWTH_FEED`, `GrowthsFeed`) and the rest wither; all four torn out in time = nothing (the
@@ -1274,6 +1275,25 @@ her. Regenerated 02 -> 07 (the two spell records, the quest property, three obje
 recompiled, all in Patch Collection. Unverified in game. To check: `plants 4 growths` round her with four `3D True`
 lines; the window: `growths feed Morala: Health A -> B` when left, `all torn out in time` when cleared; `throws Spore
 Burst` lines and the green poison ball; `calls 2 wood elementals` and the elementals fighting beside her.
+
+**20:06-20:36, the whole run on the same save; "the spores could do with being a little more spread out (not all next to
+each other)"; a crash fighting Irlanda.** The log of the 20:06 session has the new Morala working end to end: the audit
+removed the save's four growths, `calls 2 wood elementals` every 25 s, `plants 4 growths` at 73%, 48% and 22% (every one
+`3D TRUE`, 158-449 from her), the first planting fed her (`2 growths feed Morala: Health 2519 -> 3376`), the second and
+third were `all torn out in time`. The 150-260 ring put neighbours ~280 apart; now `GROWTH_FROM`-`GROWTH_TO` 280-420
+and each bearing jittered by up to `GROWTH_JITTER` 25 degrees. **The crash** (`crash-2026-11-29-20-36-38`, render thread,
+`EXCEPTION_ACCESS_VIOLATION` reading a garbage pointer in `BSBatchRenderer`'s pass under Community Shaders' LightLimitFix
+`BSBatchRenderer_RenderPassImmediately`): the shape being drawn was `Flash03` of `Lightpower\HolyBoltProj.nif`, the 3D of
+Prophecy's `ZP_Holy_LightshaftScatterProj 0xA4B` in the Fog Wood cell - the light shafts `ZP_Holy_LightshaftActivator_WrathoftheHeavens
+0xA44` scatters when Wrath of the Heavens `0xA43` lands, one of Irlanda's AI spells (the Papyrus log has her pressing and
+rushing the player at 40-190 units for the three minutes before). The same shape as Tyr's two wave-5 crashes (Chaos
+Furnace's hazard-spawn particles, 2026-11-20; mechanism open, Community Shaders on both stacks), and the same remedy:
+Wrath of the Heavens leaves her kit (Enderal's Fireball `_54E_SpellFireBall_NPC` stands in), and `LightbornUnlearn` takes
+it off an Irlanda loaded from an older save. Her Hallowed Flare (the sorcery punishment, `PlayerSinned`), Sun Shards,
+Consecrate Dead and Holy Shield scatter nothing and stay. Regenerated 02 -> 07, deserialized, two pex recompiled, in
+Patch Collection. Unverified in game. To check: four growths visibly apart; `Irlanda unlearns Wrath of the Heavens` on
+the loaded save; no further render crash on her wave (a crash with another Lightpower mesh in the log would make it the
+mesh family, not one spell).
 
 ## Boss music on the Lightborn waves (2026-11-21)
 

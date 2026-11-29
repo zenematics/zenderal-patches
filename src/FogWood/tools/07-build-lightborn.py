@@ -266,7 +266,12 @@ LIGHTBORN = [
          armour=('sovereign', 'bronze', ('body', 'armor', 'boots', 'helmet', 'mask', 'gloves', 'arm', 'shoulders', 'bracers', 'elbows', 'legs', 'hip', 'cloth')),
          weapon=('own', 1), shield=None,
          spells=[(PROPHECY, 0xA3C, FB_SPARK), (PROPHECY, 0xA3E, FB_CHAIN), (PROPHECY, 0xA40, FB_DEATHSPARK), (PROPHECY, 0xA3A, FB_WARD),
-                 (PROPHECY, 0xA43, FB_FIREBALL), (SKY, FB_WARD, FB_WARD), (SKY, FB_BOON, FB_BOON)],
+                 (SKY, FB_FIREBALL, FB_FIREBALL), (SKY, FB_WARD, FB_WARD), (SKY, FB_BOON, FB_BOON)],
+         # Wrath of the Heavens (PROPHECY 0xA43) left her kit on 2026-11-29 20:36: a render-thread crash (crash-2026-11-29-20-36-38) drawing its
+         # light-shaft scatter projectile ZP_Holy_LightshaftScatterProj 0xA4B (Lightpower\HolyBoltProj.nif "Flash03", under Community Shaders'
+         # LightLimitFix pass) in the Fog Wood cell - the shape of Tyr's wave-5 crashes on Chaos Furnace's hazard particles; Enderal's Fireball
+         # stands in, and a save-loaded Irlanda has it taken off (unlearn). PlayerSinned's Hallowed Flare beam (0xA3C) scatters nothing.
+         unlearn=[(PROPHECY, 0xA43)],
          bless=('Irlanda\'s Scales', 'The goddess of judgement weighs for you: fire, frost and shock resistance 50, magic resistance 25.',
                 [('ResistFire', 50), ('ResistFrost', 50), ('ResistShock', 50), ('ResistMagic', 25)]),
          lines=["Irlanda, who weighed every deed on Vyn and found most of them wanting. The fog has called the court to order. You stand accused. Begin.",
