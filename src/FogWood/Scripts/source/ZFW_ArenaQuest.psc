@@ -67,7 +67,8 @@ Light Property LanternPost Auto
 {The second layer (tools/07, 2026-11-20): LIGH ZFW_LanternPost, one placed a wave, further out into the wood each time
  (PlaceLanterns).}
 FormList Property Darkness Auto
-{ZFW_LB_Darkness: the wood's own weather, then ZFW_Dark01-10, one tier a wave (ApplyDarkness).}
+{ZFW_LB_Darkness: the wood's own weather, then ZFW_Dark01-10, one tier a wave (ApplyDarkness); a Lightborn wave runs in
+ the wood's own light (LightbornWave; curator 2026-11-29: "keep the woods lit up when fighting Lightborn").}
 FormList Property Lightborn Auto
 {ZFW_LB_Lightborn: the seven bases in wave order (Tyr, Esara, Morala, Irlanda, Saldrin, Erodan, Malphas).}
 FormList Property Blessings Auto
@@ -1250,13 +1251,7 @@ Function SpawnWave(Int aiWave)
 	EndIf
 	ApplyDarkness(aiWave)
 	PlaceLanterns()
-	Int lb = -1
-	If Lightborn != None && (aiWave % LIGHTBORN_EVERY) == 0
-		lb = aiWave / LIGHTBORN_EVERY - 1
-		If lb >= Lightborn.GetSize()
-			lb = -1
-		EndIf
-	EndIf
+	Int lb = LightbornWave(aiWave)
 	If lb >= 0
 		SpawnLightborn(lb)
 		Return
@@ -1952,14 +1947,30 @@ EndFunction
 
 ; ======================= The second layer (2026-11-20): darkness, lanterns, the Lightborn =======================
 
+Int Function LightbornWave(Int aiWave)
+	{The kind of Lightborn a wave brings (0-6, every LIGHTBORN_EVERY-th wave up to the seventh), -1 for a horde wave.}
+	If Lightborn == None || (aiWave % LIGHTBORN_EVERY) != 0
+		Return -1
+	EndIf
+	Int lb = aiWave / LIGHTBORN_EVERY - 1
+	If lb >= Lightborn.GetSize()
+		Return -1
+	EndIf
+	Return lb
+EndFunction
+
 Function ApplyDarkness(Int aiWave)
 	{One tier darker a wave: Darkness[0] is the wood's own weather, then ZFW_Dark01-10 (tools/07). The first is forced
-	 at once (the run starts in it), the rest fade in over the weather's transition.}
+	 at once (the run starts in it), the rest fade in over the weather's transition. A Lightborn wave is tier 0, the
+	 wood's own light (curator, 2026-11-29, recording 16:15: "all the light goes away once the lightborn spawn in, lets
+	 keep the woods lit up when fighting Lightborn" - wave 5 landed in the manifest murk, tier 7's colours in heavy fog,
+	 which RestoreDarkness then left to fade at the weather's own pace, so the whole fight was dark); the next wave's
+	 tier fades in after the god.}
 	If Darkness == None || Darkness.GetSize() == 0
 		Return
 	EndIf
 	Int tier = aiWave - 1
-	If tier < 0
+	If tier < 0 || LightbornWave(aiWave) >= 0
 		tier = 0
 	EndIf
 	If tier > Darkness.GetSize() - 1
@@ -2178,8 +2189,8 @@ Function SpawnLightborn(Int aiKind)
 	 her pool (the idles Enderal's Father fight sends: IdleNocturnalEnter + IdleNocturnal_Rise, with the origin on the
 	 vertex so the clip's pool is the earth; curator 2026-11-28), hovers, settles its feet onto the ground and lands in
 	 a burst and a dark puff (standing pose forced; the exit clip would sink it into the terrain), and only then fights.
-	 Restrained until it lands, so its AI cannot cut the idle. Knockdown-immune from the placing (LightbornRace). The beam and light go as it lands, the mist stays with the fight, the wave's weather returns
-	 (RestoreDarkness). A run ending mid-emergence deletes the shape (ManifestAborted). Gear and spells by plugin +
+	 Restrained until it lands, so its AI cannot cut the idle. Knockdown-immune from the placing (LightbornRace). The beam and light go as it lands, the mist stays with the fight, the wood's own light returns at once
+	 (RestoreDarkness, accelerated: a Lightborn wave is lit, LightbornWave; curator 2026-11-29). A run ending mid-emergence deletes the shape (ManifestAborted). Gear and spells by plugin +
 	 FormID (LightbornGear, generated); the kind's own script runs its fight (ZFW_LightbornScript.Begin); its death
 	 grants the kind's blessing (Tick).}
 	ActorBase base = Lightborn.GetAt(aiKind) as ActorBase
@@ -2495,13 +2506,14 @@ Function ClearManifestFX()
 EndFunction
 
 Function RestoreDarkness()
-	{The wave's darkness tier back in force after the manifest weather, at the weather's own pace.}
+	{The wave's light back in force after the manifest weather, accelerated (2026-11-29: at the weather's own pace the
+	 manifest murk stood over the whole of Tyr's fight). On a Lightborn wave that is the wood's own light (ApplyDarkness).}
 	If DarkTier < 0 || Darkness == None
 		Return
 	EndIf
 	Weather w = Darkness.GetAt(DarkTier) as Weather
 	If w != None
-		w.SetActive(True, False)
+		w.SetActive(True, True)
 	EndIf
 EndFunction
 

@@ -8,7 +8,10 @@ Scriptname ZFW_LightbornScript extends Actor
  Erodan steps through shadow and bursts, Malphas stands behind blessed pillars. Every god rushes (2026-11-28, curator:
  "Rush forward like Whirlwind Sprint... Gods with inhuman speed and strength"; RushTick): the melee gods onto their
  target with a shock and a power attack, Morala to casting range, Esara away from a blade at her throat. Tyr's spells
- are the script's since 2026-11-29 (BoltTick): his AI learns none, so the hammer never leaves his hands for a cast.}
+ are the script's since 2026-11-29 (BoltTick): his AI learns none, so the hammer never leaves his hands for a cast.
+ The melee gods press the attack (PressTick, 2026-11-29): one standing in a block within reach of its target, no swing
+ of its own for PRESS_IDLE s, drops the block and swings - the vanilla melee AI had held Tyr's hammer across his chest
+ for most of a fight against a pistol.}
 
 ZFW_ArenaQuest Property Arena Auto
 Int Property Kind Auto
@@ -61,6 +64,16 @@ Float Property BOLT_EVERY = 9.0 AutoReadOnly
 Float Property BOLT_MIN = 160.0 AutoReadOnly
 Float Property BOLT_MAX = 1400.0 AutoReadOnly
 Float Property BOLT_TELL = 0.8 AutoReadOnly
+Float Property PRESS_RANGE = 200.0 AutoReadOnly
+{The melee gods press the attack (curator, 2026-11-29, recording 16:15: "Tyr now does nothing but hold his fists up" - his
+ hammer held across his chest in a two-handed block for most of 20 s at 95-105 units from a player firing a pistol, two
+ swings in that time; the vanilla melee AI blocks against an attacker it is not swinging at, however low the style's
+ DefensiveMult (0.15)). Every tick a melee god on its feet, weapon out, its target within PRESS_RANGE and no swing of its
+ own for PRESS_IDLE s drops any block and attacks: a forward power attack PRESS_POWER of the time (the rush's own event),
+ a standard attack otherwise. LastSwing is kept by OnAnimationEvent (weaponSwing / HitFrame), so a god already swinging
+ is left alone.}
+Float Property PRESS_IDLE = 3.0 AutoReadOnly
+Float Property PRESS_POWER = 0.35 AutoReadOnly
 
 Bool Active = False
 ObjectReference[] Nodes
@@ -88,6 +101,8 @@ Bool WardOn = False
 Spell Drain
 Spell Bolt
 Float NextBolt = 0.0
+Float LastSwing = 0.0
+Int Presses = 0
 
 Function Begin(ZFW_ArenaQuest akArena, Int aiKind)
 	Arena = akArena
@@ -119,6 +134,10 @@ Function Begin(ZFW_ArenaQuest akArena, Int aiKind)
 	NextRush = now + RUSH_FIRST
 	NextBolt = now + BOLT_FIRST
 	Bolt = Arena.LightbornBolt(Kind)
+	LastSwing = now
+	RegisterForAnimationEvent(self, "weaponSwing")      ; PressTick: a swing of the god's own resets its idle clock
+	RegisterForAnimationEvent(self, "weaponLeftSwing")
+	RegisterForAnimationEvent(self, "HitFrame")
 	If Kind == 2
 		Drain = Game.GetFormFromFile(0x27F3B2, "Triumvirate - Mage Archetypes.esp") as Spell   ; Parasitic Growth
 		If Drain == None
@@ -163,8 +182,17 @@ Event OnUpdate()
 	If Active && !IsDead()
 		RushTick(Utility.GetCurrentRealTime())
 	EndIf
+	If Active && !IsDead()
+		PressTick(Utility.GetCurrentRealTime())
+	EndIf
 	If Active
 		RegisterForSingleUpdate(TICK)
+	EndIf
+EndEvent
+
+Event OnAnimationEvent(ObjectReference akSource, String asEventName)
+	If akSource == self
+		LastSwing = Utility.GetCurrentRealTime()
 	EndIf
 EndEvent
 
@@ -212,6 +240,9 @@ Function Finish()
 	 GatherMinions, it never ends the fight).}
 	Active = False
 	UnregisterForUpdate()
+	UnregisterForAnimationEvent(self, "weaponSwing")
+	UnregisterForAnimationEvent(self, "weaponLeftSwing")
+	UnregisterForAnimationEvent(self, "HitFrame")
 	BendOff()
 	Int i = 0
 	While i < NodeCount
@@ -354,6 +385,41 @@ Function BoltTick(Float afNow)
 EndFunction
 
 ; ---- every god: the rush (2026-11-28)
+
+Function PressTick(Float afNow)
+	{The melee gods press the attack (PRESS_RANGE): Tyr, Irlanda, Saldrin, Erodan, Malphas - never Esara (the archer) or
+	 Morala (the caster), never mid-rush, bleeding out, in a kill move, knocked down, sheathed or out of combat. A block
+	 is dropped first (blockStop), then the attack event the graph takes from any stance. The press counts as the swing,
+	 so a graph that reports none still gets a tick's pace at most.}
+	If Kind == 1 || Kind == 2 || afNow - LastSwing < PRESS_IDLE || Rushing || IsBleedingOut() || IsInKillMove() || GetCombatState() == 0 || !IsWeaponDrawn() || PO3_SKSEFunctions.GetActorKnockState(self) != 0
+		Return
+	EndIf
+	Actor target = GetCombatTarget()
+	If target == None || target.IsDead()
+		Return
+	EndIf
+	Float d = GetDistance(target)
+	If d > PRESS_RANGE
+		Return
+	EndIf
+	Bool blocking = GetAnimationVariableBool("IsBlocking")
+	If blocking
+		Debug.SendAnimationEvent(self, "blockStop")
+		Utility.Wait(0.1)
+		If IsDead() || !Active
+			Return
+		EndIf
+	EndIf
+	Bool power = Utility.RandomFloat(0.0, 1.0) < PRESS_POWER
+	If power
+		Debug.SendAnimationEvent(self, "attackPowerStartForward")
+	Else
+		Debug.SendAnimationEvent(self, "attackStart")
+	EndIf
+	LastSwing = afNow
+	Presses += 1
+	Debug.Trace("ZFW: " + GetDisplayName() + " presses the attack (" + (d as Int) + " from " + target.GetDisplayName() + ", was blocking " + blocking + ", power " + power + "; press " + Presses + ")")
+EndFunction
 
 Function RushTick(Float afNow)
 	{Curator: "Rush forward like Whirlwind Sprint... I want them to feel like Gods with inhuman speed and strength."

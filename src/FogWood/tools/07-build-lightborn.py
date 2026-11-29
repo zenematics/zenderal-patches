@@ -8,7 +8,9 @@ would otherwise wipe):   python -I src/FogWood/tools/01-build-wood.py ; 02-build
 
 Writes, all in the 0x4200 block (FogWood.md has the table):
   * 10 weathers ZFW_Dark01-10: the wood's own weather with every colour scaled down and the fog pulled in, one step
-    per wave (ZFW_ArenaQuest.ApplyDarkness; Weather.SetActive on the tier); FLST ZFW_LB_Darkness lists them.
+    per wave (ZFW_ArenaQuest.ApplyDarkness; Weather.SetActive on the tier); FLST ZFW_LB_Darkness lists them. A Lightborn
+    wave is tier 0, the wood's own light, and RestoreDarkness brings it back accelerated once the god has landed
+    (2026-11-29, curator: 'keep the woods lit up when fighting Lightborn'; the manifest murk had stood over the fight).
   * The emergence (curator, 2026-11-20: 'emerge from the darkness with flourishes of light and heavy fog'): WTHR
     ZFW_LB_Manifest = tier MANIFEST_TIER's colours with the fog pulled to MANIFEST_FOG, in force for the seconds a
     Lightborn manifests; ACTI ZFW_LB_Beam on Argent Verdict's VerdictSmiteBeam.nif (Kittytail's Absolution beam

@@ -810,7 +810,11 @@ shadow-and-fire slips his grip; the curator's table, written for the first names
 counted the YAML quote as a hex digit and read every colour one digit late (`'#001D2023'` -> r 01, g D2, b 02), so
 tier 1's ambient was `#0000C101`, a green, and the emergence weather's colours were as random; the base ambient's
 half is now asserted in tools/07. `ApplyDarkness(wave)` forces tier 0 as the run starts and `SetActive`s tier `wave - 1` (capped) at each wave;
-`EndRun` releases the override so Vyn's climate resumes at the Rogue.
+`EndRun` releases the override so Vyn's climate resumes at the Rogue. **A Lightborn wave is tier 0, the wood's own
+light (2026-11-29; `LightbornWave`, the kind-or-minus-one helper `SpawnWave` uses too)**: the curator's recording of
+16:15 had wave 5 land in the manifest murk (tier 7's colours in heavy fog) and stay there, because `RestoreDarkness`
+put the tier back at the weather's own pace - "all the light goes away once the lightborn spawn in, lets keep the
+woods lit up when fighting Lightborn". The restore is accelerated now; the next wave's tier fades in after the god.
 
 **Lantern posts.** LIGH `ZFW_LanternPost` = Riften's `RTLampPost01.nif` on a flickering 1100-unit warm light (no
 shadow; fade 1.25 since 2026-11-28). **Since 2026-11-28 `PlaceLanterns` plants ONE post a wave, further out into the
@@ -868,7 +872,8 @@ the lowest foot's height over the origin is read (`LowestFootZ`, SKSE `NetImmers
 ForceDefaultState back to back for the same reason); `ZFW: the shape hovers with its feet` / `landed` in the log.
 Then alpha 1, unrestrained, `FXDragonPriestSmallExplosion`
 (the Father fight's puff), `NPCDragonPriestCoffinAppear`, `ManifestEnd` (beam and light fade out and go, the
-wave's tier back with `RestoreDarkness`, the mist stays until `LightbornCleanup`), `StartCombat`, 1 s, the arrival
+wood's own light back with `RestoreDarkness` - accelerated, and tier 0 on a Lightborn wave, since 2026-11-29 - the
+mist stays until `LightbornCleanup`), `StartCombat`, 1 s, the arrival
 line. A run that ends mid-emergence unmakes the shape (`ManifestAborted`). Forms by FormID (`PLUGIN_FILE` +
 Skyrim.esm), so no new quest property and `QUEST_VERSION` stays 3. No screen flash or blur (NoScreenFlashes is
 the curator's taste); the camera-attached fog art objects were considered and dropped (no vanilla MGEF uses them).
@@ -1113,6 +1118,33 @@ design; Irlanda and Erodan may want the same treatment once Tyr reads right). No
 was never flat; a crouched frame at 2:32 is a 2H block), the armor stayed on and the face was his after the race
 change. Unverified in game. To check: the figure coming up through the grass inside the beam from under the ground;
 `throws Railbolt` lines with the hammer never sheathed; whether he now stays on the player between rushes.
+
+**Third look (2026-11-29, the curator's 50 s recording of 16:15, wave 5 again; "all the light goes away once the
+lightborn spawn in, lets keep the woods lit up when fighting Lightborn" and "Tyr now does nothing but hold his fists
+up").** The rise shows now: the foot trace reads `-187 -147 -103 -65 -30 0 21 34 43 48` over the clip's first 2.5 s,
+and the frames at 0.5 and 1.5 s have the golden figure half in the ground, then standing in the beam (small at 750
+units). **The light:** waves 1-4 ran in tiers 0-3, a pale grey wood with the lantern in view; the manifest weather
+(tier 7's colours, fog 900) came in accelerated at the fog's closing, and after the landing `RestoreDarkness` put tier 4
+back with `SetActive(True, False)` - the weather's own pace, minutes - so the 30 s of fight on the recording sat in the
+dark murk, the beam and the god's own light gone with the landing. Fixed two ways: a Lightborn wave is tier 0, the
+wood's own light (`ApplyDarkness` via `LightbornWave`), and the restore is accelerated (`SetActive(True, True)`, the
+same call `ManifestBegin` uses, which closed the fog within ~3 s on the recording). The manifest weather itself keeps
+tier 7's colours: the emergence is "from the darkness", 12 s of it. **"Fists up":** the hammer was in his hands the
+whole time (frames at 24, 41, 49 s); he held it across his chest in the two-handed block for most of the 20 s of fight,
+95-105 units from a player firing a pistol, with two swings (40.5 and 49.5 s), no rush (inside `RUSH_MIN`) and no bolt
+(inside `BOLT_MIN`) - and so "did nothing". The vanilla melee AI blocks against an attacker it is not swinging at, and
+the style's `DefensiveMult` 0.15 did not stop it (whether that block is the AI's or FHR's NPC parry is open; the fix
+covers both). `ZFW_LightbornScript.PressTick`, on the 2 s tick: a melee god (not Esara, not Morala) on its feet, weapon
+out, in combat, its target within `PRESS_RANGE` 200 and no swing of its own for `PRESS_IDLE` 3 s (`OnAnimationEvent`
+on `weaponSwing` / `weaponLeftSwing` / `HitFrame`, registered in `Begin`) sends `blockStop` if `IsBlocking`, waits
+0.1 s, then `attackPowerStartForward` (`PRESS_POWER` 35%, the rush's own event) or `attackStart`; the press counts as
+the swing, so a graph that reports none still gets a tick's pace. Log: `ZFW: Tyr presses the attack (<d> from <target>,
+was blocking True, power False; press N)`. The `Cannot cast from None to Int[]` / `Cannot create an array into a
+non-array variable` errors every 10 s in that log are the Pathless Hand's `PH_JobsQuest.Ensure`, not the Fog Wood's.
+Records unchanged; both pex in Patch Collection. Unverified in game. To check: the wood staying pale through the god's
+fight and the murk lifting within seconds of the landing; `presses the attack` lines and Tyr swinging rather than
+guarding (a bash in place of a swing would mean the block state swallows `attackStart`: then send the power attack
+only); whether the two swings a tick are too many.
 
 ## Boss music on the Lightborn waves (2026-11-21)
 
