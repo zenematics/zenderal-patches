@@ -852,8 +852,10 @@ ghost shader, then `IdleNocturnalEnter` + `IdleNocturnal_Rise` - the vanilla Noc
 fight (`_00E_FS_NQR05_BossFight_FatherSC.Levitate`) sends to float a humanoid NPC; all five Nocturnal events are
 in the list's Pandora graphs (checked 2026-11-20; the Dragonborn `IdleTelvanniTowerFloatUp/Down` are too, kept as
 the gentler alternative) - then `MoveTo(spot)` once more (the set-up took seconds under load) and `SetAngle` to face
-the player, and the Enter clip lifts the body up through the earth (`ZFW: the shape rises out of the ground` logs the
-lowest foot 0.5 s in; until 2026-11-28 afternoon a 3.5 s `TranslateTo` drifted the shape down from 160 up instead),
+the player, and the Enter clip lifts the body up through the earth - hidden (alpha 0, `Enable` without fade) until the
+events are sent, `MANIFEST_ALPHA` 0.65 at once after them, since 2026-11-29 (`ZFW: the shape rises out of the ground` logs the
+lowest foot every 0.25 s for 2.5 s; before, once at 0.5 s; until 2026-11-28 afternoon a 3.5 s `TranslateTo` drifted the
+shape down from 160 up instead),
 **the landing (2026-11-28 morning, curator: "floated down and then raised out of the ground")**: the Nocturnal
 clips (`NocturnalRisingPool_Enter/Idle01/Exit.hkx`, read out of `Skyrim - Animations.bsa`: 5 / 3 / 5 s, no extracted
 root motion, the offset lives in the bone tracks) move the body, not the actor - Enter rises it out of the pool from
@@ -1082,6 +1084,35 @@ again). A moved ragdoll never got its `GetUpBegin`. Two fixes:
 
 Unverified in game. To check: the `rises out of the ground` line and the head coming up through the grass inside the
 beam; Seismic Stomp or an explosion on a Lightborn staggers at most, never ragdolls; `ZFW: <god> rushes` never while down.
+
+**Second look (2026-11-29, the curator's 3:06 recording of 16:37, Tyr's whole fight; "there's still issues with Tyr's
+entrance / spawn and how he acts").** The rise was there and nobody saw it: the log read the lowest foot at -152 half a
+second into the Enter clip and the hover at +51 at 5 s, but the frames show a half-transparent figure already standing
+at ground height 1 s after the events and only then floating up. Nocturnal's clip lifts the body out of the pool in its
+FIRST second, and that second fell inside `Enable(True)`'s fade-in plus the `SetAlpha(0.5, True)` fade - the actor was
+near-invisible exactly while it came up through the grass. Now the actor is placed hidden (`SetAlpha(0.0)` around an
+`Enable(False)`, a short `Is3DLoaded` wait), set down and turned before the events, and `SetAlpha(MANIFEST_ALPHA, False)`
+follows the events at once, the body already under the ground; `MANIFEST_ALPHA` 0.65 (0.5 was too faint in the fog). A
+0.25 s foot trace through the first 2.5 s replaces the single reading, so the next log gives the clip's curve. Nine
+seconds then passed between "landed" and "fights" (16:38:11 -> :20): the Papyrus thread was starved - another session's
+Pathless Hand build of that afternoon logs five `PH_JobsQuest.Ensure` errors every 11 s plus `Restock` ones; not the
+Fog Wood's, but every `Wait` in the emergence stretches under it (the fog closed 5 s after `ManifestBegin` was called).
+
+How he acted: Tyr sheathed the hammer to cast (Railbolt, Flare Storm, Diamond Wall in his spell list; hammer-on-back
+and hands-up frames at 0:36-0:41, 1:12, 1:53), backed off to casting range and parked there - all three `ZFW Left:`
+traces put him at 290-330 units - and only the rush (which needs 300+) brought him in every 15-25 s for one blow. A
+melee boss whose AI holds hand spells is a reluctant caster, whatever the style's melee weight (3 : 1). So **his AI
+learns no spell** (`ai_spells=False` in `LIGHTBORN`; the gear block writes no `Learn` for him) and the script throws
+his bolt: `bolt=('KittySpellPack02.esl', 0x804, FB_CHAIN)` -> generated `LightbornBolt(kind)` (`SpellOf`, Enderal's
+chain lightning without the pack) -> `ZFW_LightbornScript.BoltTick`: `BOLT_FIRST` 5 s after the landing, then every
+`BOLT_EVERY` 9 s at a target `BOLT_MIN` 160 - `BOLT_MAX` 1400 away and in sight, a `BOLT_TELL` 0.8 s gold flare, then
+`Bolt.Cast(self, target)` with the hammer in hand (Esara's drag and Erodan's blast are cast the same way; the spell
+temper perk still applies, it is the caster's). Log: `ZFW: Tyr throws Railbolt at <target> (<d> away)`. Flare Storm
+and Diamond Wall are gone from him. The other six keep their AI spells (Morala, Saldrin and Malphas are casters by
+design; Irlanda and Erodan may want the same treatment once Tyr reads right). Not seen in the clip: a knockdown (he
+was never flat; a crouched frame at 2:32 is a 2H block), the armor stayed on and the face was his after the race
+change. Unverified in game. To check: the figure coming up through the grass inside the beam from under the ground;
+`throws Railbolt` lines with the hammer never sheathed; whether he now stays on the player between rushes.
 
 ## Boss music on the Lightborn waves (2026-11-21)
 

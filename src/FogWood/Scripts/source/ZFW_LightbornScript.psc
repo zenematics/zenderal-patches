@@ -7,7 +7,8 @@ Scriptname ZFW_LightbornScript extends Actor
  Morala plants growths that feed her, Irlanda judges sins (the quest), Saldrin doubles himself and raises memories,
  Erodan steps through shadow and bursts, Malphas stands behind blessed pillars. Every god rushes (2026-11-28, curator:
  "Rush forward like Whirlwind Sprint... Gods with inhuman speed and strength"; RushTick): the melee gods onto their
- target with a shock and a power attack, Morala to casting range, Esara away from a blade at her throat.}
+ target with a shock and a power attack, Morala to casting range, Esara away from a blade at her throat. Tyr's spells
+ are the script's since 2026-11-29 (BoltTick): his AI learns none, so the hammer never leaves his hands for a cast.}
 
 ZFW_ArenaQuest Property Arena Auto
 Int Property Kind Auto
@@ -49,6 +50,17 @@ Float Property RUSH_WINDUP = 0.25 AutoReadOnly
 Float Property RUSH_ALPHA = 0.3 AutoReadOnly
 Float Property RUSH_SHOCK_RANGE = 220.0 AutoReadOnly
 {The shock lands only if the target is still this close when the god does.}
+Float Property BOLT_FIRST = 5.0 AutoReadOnly
+{A kind with a bolt of its own (Arena.LightbornBolt; Tyr's Railbolt, 2026-11-29) throws it this long after the landing, then
+ every BOLT_EVERY s, at a target BOLT_MIN-BOLT_MAX away and in sight, after a BOLT_TELL gold flare. The curator's recording
+ of 2026-11-28 16:37: with Railbolt, Flare Storm and Diamond Wall in his spell list Tyr's combat AI sheathed the hammer to
+ cast, backed off to casting range and parked there (three traces of three at 290-330 units): a reluctant caster, not the
+ relentless hammer the curator asked for. His AI learns no spell now; the script throws the bolt with the hammer in hand,
+ as Esara's drag and Erodan's blast are cast. Spells cast this way still carry the spell temper (the caster's perk).}
+Float Property BOLT_EVERY = 9.0 AutoReadOnly
+Float Property BOLT_MIN = 160.0 AutoReadOnly
+Float Property BOLT_MAX = 1400.0 AutoReadOnly
+Float Property BOLT_TELL = 0.8 AutoReadOnly
 
 Bool Active = False
 ObjectReference[] Nodes
@@ -74,6 +86,8 @@ Float NextRush = 0.0
 Bool Rushing = False
 Bool WardOn = False
 Spell Drain
+Spell Bolt
+Float NextBolt = 0.0
 
 Function Begin(ZFW_ArenaQuest akArena, Int aiKind)
 	Arena = akArena
@@ -103,6 +117,8 @@ Function Begin(ZFW_ArenaQuest akArena, Int aiKind)
 	NextCue = now + 4.0
 	NextBend = now + BEND_FIRST
 	NextRush = now + RUSH_FIRST
+	NextBolt = now + BOLT_FIRST
+	Bolt = Arena.LightbornBolt(Kind)
 	If Kind == 2
 		Drain = Game.GetFormFromFile(0x27F3B2, "Triumvirate - Mage Archetypes.esp") as Spell   ; Parasitic Growth
 		If Drain == None
@@ -142,7 +158,10 @@ Event OnUpdate()
 		MalphasTick(now)
 	EndIf
 	If Active && !IsDead()
-		RushTick(Utility.GetCurrentRealTime())   ; fresh: a kind's tick may have waited (the bend, the rewind)
+		BoltTick(Utility.GetCurrentRealTime())   ; fresh: a kind's tick may have waited (the bend, the rewind)
+	EndIf
+	If Active && !IsDead()
+		RushTick(Utility.GetCurrentRealTime())
 	EndIf
 	If Active
 		RegisterForSingleUpdate(TICK)
@@ -305,6 +324,33 @@ Function Summon(ActorBase akBase, Int aiCount, Int aiTag, Float afHealth, Float 
 		EndIf
 		c += 1
 	EndWhile
+EndFunction
+
+; ---- a god with a bolt of its own: Tyr (2026-11-29)
+
+Function BoltTick(Float afNow)
+	{The kind's bolt (BOLT_FIRST): thrown by the script at the combat target, so the god's AI needs no spell and keeps its
+	 weapon out. Never mid-rush, bleeding out or knocked down; the player must be in sight (HasLOS answers only with the
+	 player on one end). A gold flare BOLT_TELL s before it leaves is the tell.}
+	If Bolt == None || afNow < NextBolt || Rushing || IsBleedingOut() || PO3_SKSEFunctions.GetActorKnockState(self) != 0
+		Return
+	EndIf
+	Actor target = GetCombatTarget()
+	If target == None || target.IsDead()
+		Return
+	EndIf
+	Float d = GetDistance(target)
+	If d < BOLT_MIN || d > BOLT_MAX || (target == Arena.PlayerRef && !HasLOS(target))
+		Return
+	EndIf
+	NextBolt = afNow + BOLT_EVERY
+	Arena.ManifestShader.Play(self, BOLT_TELL + 0.4)
+	Utility.Wait(BOLT_TELL)
+	If IsDead() || !Active || Rushing || target.IsDead()
+		Return
+	EndIf
+	Bolt.Cast(self, target)
+	Debug.Trace("ZFW: " + GetDisplayName() + " throws " + Bolt.GetName() + " at " + target.GetDisplayName() + " (" + (d as Int) + " away)")
 EndFunction
 
 ; ---- every god: the rush (2026-11-28)
