@@ -244,6 +244,9 @@ VirtualMachineAdapter:
       Name: GrowthBase
       Object: 00424A:Zenderal - Fog Wood.esp
     - MutagenObjectType: ScriptObjectProperty
+      Name: GrowthLight
+      Object: 0042FE:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
       Name: MarkLight
       Object: 004209:Zenderal - Fog Wood.esp
     - MutagenObjectType: ScriptObjectProperty

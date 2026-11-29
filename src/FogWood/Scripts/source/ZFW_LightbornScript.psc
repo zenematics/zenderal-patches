@@ -4,7 +4,7 @@ Scriptname ZFW_LightbornScript extends Actor
  kind's mechanic; the nodes it raises (ZFW_LB_NodeScript) report back through NodeBroken; Finish cleans up.
  Curator's table (2026-11-20): Tyr calls formations under standards and bends time (2026-11-28: the player at half
  speed and half swing for 4 s; the world and Tyr run on), Esara drags and rewinds and marks a strike,
- Morala plants growths that feed her, Irlanda judges sins (the quest), Saldrin doubles himself and raises memories,
+ Morala plants growths that feed her (one planting a quarter of her Health since 2026-11-29), Irlanda judges sins (the quest), Saldrin doubles himself and raises memories,
  Erodan steps through shadow and bursts, Malphas stands behind blessed pillars. Every god rushes (2026-11-28, curator:
  "Rush forward like Whirlwind Sprint... Gods with inhuman speed and strength"; RushTick): the melee gods onto their
  target with a shock and a power attack, Morala to casting range, Esara away from a blade at her throat. Tyr's spells
@@ -73,6 +73,18 @@ Float Property PRESS_RANGE = 200.0 AutoReadOnly
  is kept by OnAnimationEvent (weaponSwing / HitFrame), so a god already swinging is left alone.}
 Float Property PRESS_IDLE = 3.0 AutoReadOnly
 Float Property PRESS_POWER = 0.35 AutoReadOnly
+Float Property GROWTH_AT = 0.25 AutoReadOnly
+{Morala plants her Spore Growths once per GROWTH_AT of her Health lost: at 75%, 50% and 25% (curator, 2026-11-29,
+ recording 17:39: "the 3rd Lightborn is overpowered the healing is too aggressive with the Spore Growths ... only
+ triggers the Spore Growths once every 25% health" - until then one grew every 18 s, up to four at a time, each
+ healing her 1% a second, and six hits took one down). A planting is GROWTH_COUNT growths GROWTH_FROM-GROWTH_TO from
+ her on bearings a third of a circle apart, each gone at one hit or a touch (ZFW_LB_NodeScript), each feeding her
+ GROWTH_HEAL of her base Health a tick while it stands, each lit by Arena.GrowthLight (her manifest green) on tools/08's
+ re-lit mesh. Calls counts the plantings.}
+Int Property GROWTH_COUNT = 3 AutoReadOnly
+Float Property GROWTH_HEAL = 0.02 AutoReadOnly
+Float Property GROWTH_FROM = 180.0 AutoReadOnly
+Float Property GROWTH_TO = 320.0 AutoReadOnly
 
 Bool Active = False
 ObjectReference[] Nodes
@@ -87,7 +99,6 @@ Float[] HealthLog
 Int LogIndex = 0
 Int RewindHits = 0
 Bool Rewinding = False
-Float NextGrowth = 0.0
 Float NextDrain = 0.0
 Float NextStep = 0.0
 Float NextBlast = 0.0
@@ -123,7 +134,6 @@ Function Begin(ZFW_ArenaQuest akArena, Int aiKind)
 	LogIndex = 0
 	NextDrag = now + 12.0
 	NextStrike = now + 9.0
-	NextGrowth = now + 6.0
 	NextDrain = now + 10.0
 	NextStep = now + 8.0
 	NextBlast = now + 14.0
@@ -167,7 +177,7 @@ Event OnUpdate()
 	ElseIf Kind == 1
 		EonTick(now, pct)
 	ElseIf Kind == 2
-		MoralaTick(now)
+		MoralaTick(now, pct)
 	ElseIf Kind == 4
 		QyraTick(now, pct)
 	ElseIf Kind == 5
@@ -246,8 +256,13 @@ Function Finish()
 	Int i = 0
 	While i < NodeCount
 		If Nodes[i] != None
-			Nodes[i].Disable()
-			Nodes[i].Delete()
+			ZFW_LB_NodeScript node = Nodes[i] as ZFW_LB_NodeScript
+			If node != None
+				node.Remove()                            ; the node and its glow light
+			Else
+				Nodes[i].Disable()
+				Nodes[i].Delete()
+			EndIf
 			Nodes[i] = None
 		EndIf
 		i += 1
@@ -275,7 +290,10 @@ EndFunction
 
 ; ---- shared
 
-ObjectReference Function Raise(Activator akBase, Float afDistance, Int aiHits, Int aiTag, Float afScale)
+ObjectReference Function Raise(Activator akBase, Float afDistance, Int aiHits, Int aiTag, Float afScale, Float afAngle = -1.0, Light akGlow = None)
+	{A node afDistance from the god on bearing afAngle (random below 0), set down on the ground under it (ZP_Aim.GroundBelow,
+	 as the lantern posts: the god's own height put a growth on a slope in the air or the earth), with akGlow placed 40
+	 above its base when given (2026-11-29: Morala's growths; the node owns the light and takes it away).}
 	If NodeCount >= Nodes.Length
 		Return None
 	EndIf
@@ -283,14 +301,35 @@ ObjectReference Function Raise(Activator akBase, Float afDistance, Int aiHits, I
 	If n == None
 		Return None
 	EndIf
-	Float a = Utility.RandomFloat(0.0, 360.0)
-	n.SetPosition(GetPositionX() + afDistance * Math.Sin(a), GetPositionY() + afDistance * Math.Cos(a), GetPositionZ())
+	Float a = afAngle
+	If a < 0.0
+		a = Utility.RandomFloat(0.0, 360.0)
+	EndIf
+	Float px = GetPositionX() + afDistance * Math.Sin(a)      ; never x / y / z: the compiler reads those as the actor's own (CLAUDE.md)
+	Float py = GetPositionY() + afDistance * Math.Cos(a)
+	Float pz = GetPositionZ()
+	n.SetPosition(px, py, pz + 300.0)
+	Float[] ground = ZP_Aim.GroundBelow(n, 50.0, 1200.0)
+	If ground && ground.Length >= 1
+		pz = ground[0]
+	EndIf
+	n.SetPosition(px, py, pz)
 	n.SetAngle(0.0, 0.0, Utility.RandomFloat(0.0, 360.0))
-	(n as ZFW_LB_NodeScript).Setup(self, aiHits, aiTag)
+	ObjectReference glow = None
+	If akGlow != None
+		glow = PlaceAtMe(akGlow, 1, False, True)
+		If glow != None
+			glow.SetPosition(px, py, pz + 40.0)
+		EndIf
+	EndIf
+	(n as ZFW_LB_NodeScript).Setup(self, aiHits, aiTag, glow)
 	If afScale != 1.0
 		n.SetScale(afScale)
 	EndIf
 	n.Enable()
+	If glow != None
+		glow.Enable()
+	EndIf
 	Nodes[NodeCount] = n
 	NodeCount += 1
 	Return n
@@ -319,7 +358,7 @@ Function NodeBroken(ObjectReference akNode, Int aiTag)
 		WardOn = False
 		Debug.Notification("The last pillar falls silent. Malphas is open to your blade.")
 	ElseIf Kind == 2
-		Debug.Notification("The growth withers.")
+		Debug.Notification("A growth withers.")
 	EndIf
 EndFunction
 
@@ -760,20 +799,42 @@ EndFunction
 
 ; ---- Morala: growths that feed her, a drain on the player
 
-Function MoralaTick(Float afNow)
-	If afNow >= NextGrowth && AliveNodes() < 4
-		Raise(Arena.GrowthBase, 260.0, 6, 0, 1.0)
-		Debug.Notification("Morala plants a growth. Cut it down before it feeds her.")
-		NextGrowth = afNow + 18.0
+Function MoralaTick(Float afNow, Float afPct)
+	{A planting of growths once per GROWTH_AT of Health lost (Calls: 1 below 75%, 2 below 50%, 3 below 25%; one planting a
+	 tick, so a fall through two quarters plants twice); each standing growth feeds her GROWTH_HEAL of her base Health a
+	 tick; every 12 s Parasitic Growth at the player.}
+	Int due = ((1.0 - afPct) / GROWTH_AT) as Int
+	If due > 3
+		due = 3
+	EndIf
+	If Calls < due
+		Calls += 1
+		PlantGrowths()
 	EndIf
 	Int n = AliveNodes()
 	If n > 0
-		RestoreActorValue("Health", 0.02 * n * GetBaseActorValue("Health"))
+		RestoreActorValue("Health", GROWTH_HEAL * n * GetBaseActorValue("Health"))
 	EndIf
 	If afNow >= NextDrain && Drain != None
 		Drain.Cast(self, Arena.PlayerRef)
 		NextDrain = afNow + 12.0
 	EndIf
+EndFunction
+
+Function PlantGrowths()
+	{GROWTH_COUNT Spore Growths round her, the first bearing random and the rest a third of a circle on, each with its
+	 glow light; one hit or a touch takes one.}
+	Float a = Utility.RandomFloat(0.0, 360.0)
+	Int planted = 0
+	Int i = 0
+	While i < GROWTH_COUNT
+		If Raise(Arena.GrowthBase, Utility.RandomFloat(GROWTH_FROM, GROWTH_TO), 1, 0, 1.0, a + i * (360.0 / GROWTH_COUNT), Arena.GrowthLight) != None
+			planted += 1
+		EndIf
+		i += 1
+	EndWhile
+	Debug.Notification("Morala plants her growths. Tear them out before they feed her.")
+	Debug.Trace("ZFW: Morala plants " + planted + " growths at " + ((GetActorValuePercentage("Health") * 100.0) as Int) + "% Health (planting " + Calls + ")")
 EndFunction
 
 ; ---- Saldrin: the doubles, the memories, the cue

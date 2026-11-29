@@ -50,7 +50,8 @@ Writes, all in the 0x4200 block (FogWood.md has the table):
     face AND its race at load, so the quest script SetRace-s the placed actor onto the copy before it is enabled
     (ZFW_ArenaQuest.SpawnLightborn / LightbornRace); each record's own Race: names the copy too. The double keeps its template's race.
   * their fight mechanics live in ZFW_LightbornScript (one per NPC record, Kind 0-6) with the nodes they raise as
-    ACTIs ZFW_LB_Pillar / Standard / Growth (ZFW_LB_NodeScript counts the player's hits).
+    ACTIs ZFW_LB_Pillar / Standard / Growth (ZFW_LB_NodeScript counts the player's hits; a Spore Growth, 2026-11-29, goes at one
+    hit or a touch, on tools/08's green-lit copy of the mesh, with LIGH ZFW_LB_GrowthLight placed beside it).
   * 7 blessings ZFW_LB_Bless<name> (abilities on the player until the run ends) + their effects.
   * dialogue: Misc topics ZFW_LB_Arrive / ZFW_LB_Wounded (script Say, gated by GLOB ZFW_LB_SayGate) and Combat
     topics Attack / PowerAttack / Taunt / Death, 8 lines a Lightborn, each INFO on GetIsID.
@@ -98,7 +99,9 @@ ID_RUSHSHOCK_MGEF, ID_RUSH_SPEL = 0x42F7, 0x42F8   # the rush's arrival shock (2
                                                    # lands beside (ZFW_LightbornScript.Rush)
 ID_LB_RACE0, ID_LB_RACE_LIST = 0x42F9, 0x42FD      # knockdown immunity (2026-11-28): RACE copies ZFW_LB_Race_<original> (..0x42FC, one per race the
                                                    # seven faces use) with NoKnockdowns + ArmorRace DefaultRace, FLST ZFW_LB_Races (kind -> copy) the
-                                                   # quest script SetRace-s each god onto (LightbornRace); next free 0x42FE
+                                                   # quest script SetRace-s each god onto (LightbornRace)
+ID_GROWTH_LIGHT = 0x42FE                           # Morala's Spore Growth glow (2026-11-29): LIGH ZFW_LB_GrowthLight in her manifest green, placed
+                                                   # 40 above each growth by ZFW_LightbornScript.Raise, gone with it; next free 0x42FF
 RACE_WINNERS = [os.path.join(ROOT, 'src', 'EGO21Compat', 'EGO21CompatESP', 'Races'),   # Zenderal - EGO 2.1 Compatibility.esp (Ultra 280): 013748
                 os.path.join(ROOT, 'reference', 'mods', 'EGODSRaces', 'Races'),         # EGO SE - DS Movement Stamina UNIQUE RACES.esp (279)
                 os.path.join(EGO, 'Races'),                                              # Enderal SE - Gameplay Overhaul.esp (62)
@@ -133,6 +136,7 @@ SPELL_TEMPER = round(SPELL_TEMPER_TOTAL / BOSS_DEALT, 3)   # ...Enemy Threat's b
 LB_RESIST_MAGIC, LB_RESIST_ELEMENT = 60, 40  # the aura's resistances (curator 2026-11-28: 'good resistance to spells'; were 40 / 30): an elemental
                                              # spell lands at (1 - 0.6) x (1 - 0.4) = 24%, any other at 40%; the engine caps each at 85
 BEAM_MODEL = r'Zenderal\ArgentVerdict\VerdictSmiteBeam.nif'   # Argent Verdict tools/03's sky_beam, in Patch Collection
+GROWTH_MESH = r'Zenderal\FogWood\SporeGrowth.nif'           # tools/08: Enderal's NQ07 Blackreach mushroom re-lit in Morala's green, in Patch Collection (2026-11-29)
 MANIFEST_COLORS = dict(Tyr='#00FFB040', Esara='#0080B0FF', Morala='#0060E080', Irlanda='#00FFFFFF',
                        Saldrin='#00B060FF', Erodan='#00FF7030', Malphas='#00FFE080')   # war gold, pale blue, green, white, violet, ember, holy gold
 OBJ_LB0 = 90
@@ -554,12 +558,15 @@ def race_copy(local, orig_key):
     return s.rstrip('\n').split('\n'), edid
 
 
-def activator(local, edid, name, script, model, bounds):
-    return ['FormKey: ' + fk(local), 'EditorID: ' + edid, 'VirtualMachineAdapter:', '  Scripts:', '  - Name: ' + script,
-            '    Properties:'] + obj('Arena', fk(ID_QUEST)) + [
-            'ObjectBounds:', '  First: %s' % bounds[0], '  Second: %s' % bounds[1],
-            'Name:', '  TargetLanguage: English', '  Value: ' + quoted(name),
-            'Model:', '  File: ' + model, '  Data: 0x020000000000000000000000', 'Flags: []']
+def activator(local, edid, name, script, model, bounds, activate=None):
+    lines = ['FormKey: ' + fk(local), 'EditorID: ' + edid, 'VirtualMachineAdapter:', '  Scripts:', '  - Name: ' + script,
+             '    Properties:'] + obj('Arena', fk(ID_QUEST)) + [
+             'ObjectBounds:', '  First: %s' % bounds[0], '  Second: %s' % bounds[1],
+             'Name:', '  TargetLanguage: English', '  Value: ' + quoted(name),
+             'Model:', '  File: ' + model, '  Data: 0x020000000000000000000000']
+    if activate:
+        lines += ['ActivateTextOverride:', '  TargetLanguage: English', '  Value: ' + quoted(activate)]   # the crosshair verb (RNAM)
+    return lines + ['Flags: []']
 
 
 def combat_style(local, edid, src, scores):
@@ -730,7 +737,7 @@ def patch_quest(dark_list):
     # itself 'is not the right type' for a Sound property, Papyrus log 2026-11-20, and Play() aborted on None)
     props += obj('ManifestShader', fk(ID_AURA_SHADER)) + obj('ManifestSound', '02095F' + SK) + obj('ManifestBurst', '0225AF' + SK)
     props += obj('ChronalDrag', fk(ID_SLOW_SPEL)) + obj('BindingChains', fk(ID_CHAINS_SPEL)) + obj('PillarWard', fk(ID_WARD_SPEL))
-    props += obj('PillarBase', fk(ID_PILLAR)) + obj('StandardBase', fk(ID_STANDARD)) + obj('GrowthBase', fk(ID_GROWTH)) + obj('MarkLight', fk(ID_MARK_LIGHT))
+    props += obj('PillarBase', fk(ID_PILLAR)) + obj('StandardBase', fk(ID_STANDARD)) + obj('GrowthBase', fk(ID_GROWTH)) + obj('GrowthLight', fk(ID_GROWTH_LIGHT)) + obj('MarkLight', fk(ID_MARK_LIGHT))
     props += obj('SaldrinDouble', fk(ID_DOUBLE)) + obj('SpectralWarrior', '107183' + SK) + obj('SpectralArcher', '04807E' + SK) + obj('SpectralChampion', '0B631B' + SK)
     props += obj('FutureStrike', '03BC85' + SK) + obj('UnstableBlast', '13C22B' + SK) + obj('RemembranceEffect', fk(ID_MGEF0 + EFFECT_ORDER.index('Remembrance')))
     props += obj('GhostAbility', '0D2056' + SK) + obj('StaggerSpell', '01E8E7' + FS)     # GhostAbilityNew; _00E_FS_PsionicPushStaggerSP
@@ -775,6 +782,8 @@ def main():
           light(ID_AURA_LIGHT, 'ZFW_LB_AuraLight', 320, '#00FFD080', ['Flicker']))
     write(os.path.join(OUT, 'Lights', 'ZFW_LB_MarkLight - %06X_%s.yaml' % (ID_MARK_LIGHT, PLUGIN)),
           light(ID_MARK_LIGHT, 'ZFW_LB_MarkLight', 420, '#0070D8FF', ['Pulse']))
+    write(os.path.join(OUT, 'Lights', 'ZFW_LB_GrowthLight - %06X_%s.yaml' % (ID_GROWTH_LIGHT, PLUGIN)),
+          light(ID_GROWTH_LIGHT, 'ZFW_LB_GrowthLight', 360, MANIFEST_COLORS['Morala'], ['Pulse']))   # a growth's glow (2026-11-29)
     write(os.path.join(OUT, 'EffectShaders', 'ZFW_LB_AuraShader - %06X_%s.yaml' % (ID_AURA_SHADER, PLUGIN)), effect_shader())
     # the emergence: each god's light over the spot, and the beam it descends in
     mlights = []
@@ -917,7 +926,7 @@ def main():
           activator(ID_STANDARD, 'ZFW_LB_Standard', "Tyr's Standard", 'ZFW_LB_NodeScript', r'Architecture\Farmhouse\FarmBannerPost01.nif', ('-80, -16, 0', '79, 16, 422')))
     write(os.path.join(OUT, 'Activators', 'ZFW_LB_Growth - %06X_%s.yaml' % (ID_GROWTH, PLUGIN)),
           activator(ID_GROWTH, 'ZFW_LB_Growth', 'Spore Growth', 'ZFW_LB_NodeScript',
-                    r'Enderal\ForgottenStories\Quest\FS_NQ07\blackreachtinymushroom01.nif', ('-149, -76, 7', '94, 99, 93')))
+                    GROWTH_MESH, ('-149, -76, 7', '94, 99, 93'), activate='Tear out'))   # 2026-11-29: our re-lit copy of FS_NQ07\blackreachtinymushroom01.nif; a touch breaks it
     # dialogue
     topics = [('ZFW_LB_Arrive', 'Misc', 'Idle', 'IDLE'), ('ZFW_LB_Wounded', 'Misc', 'Idle', 'IDLE'), ('ZFW_LB_Attack', 'Combat', 'Attack', 'ATCK'),
               ('ZFW_LB_PowerAttack', 'Combat', 'PowerAttack', 'POAT'), ('ZFW_LB_Taunt', 'Combat', 'Taunt', 'TAUT'), ('ZFW_LB_Death', 'Combat', 'Death', 'DETH')]

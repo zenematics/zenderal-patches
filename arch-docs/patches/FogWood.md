@@ -713,7 +713,7 @@ an open design question, not a bug of this build.
 | `0x4220`-`0x4227` | NPCs `ZFW_LB_Tyr`, `Esara`, `Morala`, `Irlanda`, `Saldrin`, `Erodan`, `Malphas`, `ZFW_LB_SaldrinDouble` |
 | `0x4230`-`0x4236` | CSTY `ZFW_LB_cs<name>` (copies of csHumanBoss2H / Missile / Spellsword / Boss1H). **Since 2026-11-28 each carries explicit melee / magic / ranged / staff equipment weights** (`scores` in tools/07: Tyr 3 / 1 / 1 / 1, Esara 0.5 / 2.5 / 3.2 / 1, Morala 1 / 4 / 1 / 1, Irlanda 2 / 1.5 / 1 / 1, Saldrin 1.5 / 2 / 1 / 3 (the pistol is staff type), Erodan 3 / 1 / 1 / 1, Malphas 2.5 / 1.2 / 1 / 1) **and is relentless** (same day, curator: "hyper aggressive when using melee, attacking constantly and fast", Tyr "doesn't really attack often"; `AGGRESSIVE` in tools/07): OffensiveMult 0.5 -> 1.0, DefensiveMult -> 0.15, GroupOffensiveMult 1.0, AvoidThreatChance 0, SpecialAttackMult 1.0, CloseRange CircleMult / FallbackMult / StalkTime 0 and FlankDistance 0.1 (Esara, the archer, keeps her distance rules), LongRangeStrafeMult 0.1, the `Dueling` flag off; and every Lightborn (and Saldrin's doubles) swings at `LB_WEAPON_SPEED` 1.4 (`WeaponSpeedMult` + `LeftWeaponSpeedMult` set at the spawn: an NPC's reads 0 and counts as 1, never modded). The combat AI scores every weapon and spell the actor holds and multiplies by its kind's weight, so the ratio decides what it draws (vanilla mages 1.3 : 7.05, spellswords 10 : 10). Until then only the magic weight was set over the source's own melee weight (csHumanBoss2H 1, csSpellsword 10): Tyr's hammer at 1 against spells at 1.5 meant he spammed spells and never swung (curator, 2026-11-28); the spellswords sat at 10 : 3 the other way |
 | `0x4240`-`0x4244` | WEAP Thread of Ages (Esara), Scales of Irlanda, Golden River (Saldrin), Last Rite (Erodan), Guardian's Oath (Malphas) |
-| `0x4248`-`0x424A` | ACTI `ZFW_LB_Pillar`, `ZFW_LB_Standard`, `ZFW_LB_Growth` (script `ZFW_LB_NodeScript`) |
+| `0x4248`-`0x424A` | ACTI `ZFW_LB_Pillar`, `ZFW_LB_Standard`, `ZFW_LB_Growth` (script `ZFW_LB_NodeScript`; the Growth on `Zenderal\FogWood\SporeGrowth.nif` since 2026-11-29 (tools/08, in Patch Collection) with `ActivateTextOverride` "Tear out": a touch breaks it) |
 | `0x4250`-`0x425F` | MGEF `ZFW_LB_B_*`: the blessings' value modifiers (`0x425F` = Esara's Remembrance, a script-read marker) |
 | `0x4260`, `0x4262` | MGEF `ZFW_LB_AuraEffect` (Light archetype + the gold shader), `ZFW_LB_Slow` |
 | `0x4270`-`0x4276` | SPEL `ZFW_LB_Bless<name>`, abilities, wave order |
@@ -723,7 +723,8 @@ an open design question, not a bug of this build.
 | `0x42E2`-`0x42E3` | The spell temper (2026-11-20): hidden PERK `ZFW_LB_SpellTemper` on all 8 NPC records (Mod Spell Magnitude x0.25 at the player / teammates / commanded actors, spells without the keyword; **x0.192 since 2026-11-28, Enemy Threat's boss bonus x1.3 making the total 0.25**), KYWD `ZFW_LB_Mechanic` on `ZFW_LB_Slow` |
 | `0x42F4`-`0x42F6` | Tyr's Time Bend (2026-11-28): MGEFs `ZFW_LB_SlowHands` / `ZFW_LB_SlowLeftHand` (WeaponSpeedMult / LeftWeaponSpeedMult, Mechanic keyword), SPEL `ZFW_LB_TimeBend` on the player |
 | `0x42F7`-`0x42F8` | **The rush's shock (2026-11-28)**: Stagger MGEF `ZFW_LB_RushShock` (Hostile, HideInUI, PowerAffectsMagnitude, Mechanic keyword: whole under the temper) + the SPEL a melee god casts on the one it lands beside (magnitude `RUSH_STAGGER` 0.5). **The seven NPC records carry `ActorTypeBoss 090CA9` since the same day** (the double does not) |
-| `0x42F9`-`0x42FD` | **Knockdown immunity (2026-11-28)**: RACE copies `ZFW_LB_Race_ImperialRace` / `HighElfRace` / `RedguardRace` / `ElderRace` (the winning record of each race the seven faces use, verbatim, minus `Playable`, plus `NoKnockdowns`, `ArmorRace` DefaultRace `000019`) + FLST `ZFW_LB_Races` (kind -> copy; `SpawnLightborn` SetRace-s each god onto it). **Never reuse: `SetRace` marks the base changed, so a save keeps each god's base on its copy.** Next free `0x42FE` |
+| `0x42F9`-`0x42FD` | **Knockdown immunity (2026-11-28)**: RACE copies `ZFW_LB_Race_ImperialRace` / `HighElfRace` / `RedguardRace` / `ElderRace` (the winning record of each race the seven faces use, verbatim, minus `Playable`, plus `NoKnockdowns`, `ArmorRace` DefaultRace `000019`) + FLST `ZFW_LB_Races` (kind -> copy; `SpawnLightborn` SetRace-s each god onto it). **Never reuse: `SetRace` marks the base changed, so a save keeps each god's base on its copy.** |
+| `0x42FE` | **Morala's Spore Growth glow (2026-11-29)**: LIGH `ZFW_LB_GrowthLight` (`MANIFEST_COLORS['Morala']` `#60E080`, Pulse, radius 360, no shadow), placed 40 above each growth by `ZFW_LightbornScript.Raise`, owned and removed by the growth's `ZFW_LB_NodeScript`; quest property `GrowthLight`. Next free `0x42FF` |
 | `0x42E4`-`0x42F1` | The constant glow (2026-11-20): MGEF `ZFW_LB_Glow<name>` x7 (`0x42E4`-`0x42EA`, Light archetype on that god's `ZFW_LB_ManifestLight`), SPEL `ZFW_LB_AbGlow<name>` x7 (`0x42EB`-`0x42F1`, abilities on the 7 NPC records) |
 | `0x42F2` | Boss music (2026-11-21): MUSC `ZFW_LB_Music`, the shape of `_00E_Music_Combat_Epic_NoCond 046F7B` (abrupt in, loops, ducks 30 dB, fades out 6 s, priority 23) on `_00E_Battle_Epic_Prophet_NoCond 046F7A` ("Prophet (Epic Battle Theme)" without the generic track's IsInCombat condition); quest property `LightbornMusic` |
 | `0x42F3` | The run's fight music (2026-11-21): MUSC `ZFW_LB_MusicWave`, the shape of FS's arena type `_00E_FS_NQR01_ArenaBattleMusic 043BC7` (abrupt in, loops, priority 25, no fade) on `_00E_Battle_Regular_Bloodthirst 043343`, whose own IsInCombat condition keeps it to the fights; quest property `WaveMusic`. Next free: `0x42F4` |
@@ -786,7 +787,8 @@ Collection; the standalone MO2 mod `Zenderal - Fog Wood` is gone (backup in
 
 The script asserts every ID budget, the navmesh edge interpretation, and that no copied ref still points at
 another form. **Then `python -I src/FogWood/tools/07-build-lightborn.py`** (the second layer below; 02 keeps its
-files but rewrites the quest 07 patches, so 07 always runs after 02), compile the four scripts (`ZFW_ArenaQuest`,
+files but rewrites the quest 07 patches, so 07 always runs after 02), `python -I src/FogWood/tools/08-build-growth-mesh.py`
+(Morala's Spore Growth mesh, written straight into Patch Collection), compile the four scripts (`ZFW_ArenaQuest`,
 `ZFW_LightbornScript`, `ZFW_LB_NodeScript`, `ZFW_PlayerAlias`), deploy.
 
 ## The second layer (2026-11-20): darkness, lantern posts, the Lightborn
@@ -958,8 +960,12 @@ power attack two, zero = burst + `NodeBroken`):
   tell, 3 s; three player hits break it and stagger her, else she returns to the Health she had 12 s before, a 6-sample
   log); every 14 s a marked strike: `ZFW_LB_MarkLight` at the player's feet, 2.5 s, then `ExplosionShockMass01ShockDamage`
   and 30% of the player's Health if still within 220.
-- Morala: a growth (`FS_NQ07` aurora mushrooms, 6 hits) every 18 s up to four, each healing her 1% a second; every
-  12 s Parasitic Growth (Triumvirate; Abyssal Noxious Stings as fallback) cast at the player.
+- Morala: **since 2026-11-29 evening one planting of three Spore Growths per quarter of her Health lost (below 75%, 50%
+  and 25%; `GROWTH_AT`, `Calls` counts the plantings), 180-320 units out on bearings a third of a circle apart, each
+  gone at one hit or a touch ("Tear out"), each healing her 1% a second while it stands (`GROWTH_HEAL` 0.02 of base a
+  tick), each lit by LIGH `ZFW_LB_GrowthLight 0x42FE` (her manifest green) on tools/08's re-lit copy of the mesh; until
+  then a growth (6 hits) every 18 s up to four, which out-healed the player (recording 17:39)**; every 12 s Parasitic
+  Growth (Triumvirate; Abyssal Noxious Stings as fallback) cast at the player.
 - Irlanda: the player alias reports casts (`OnSpellCast`) and potions (`OnObjectEquipped`), the quest registers
   the four `TKDodge*` animation events while he is up; `PlayerSinned`: healing (Restoration = Light Magic, or a
   potion) costs the player 8% Health and heals her 8%; sorcery draws Hallowed Flare (Prophecy `0xA3C`, Blazing
@@ -1152,6 +1158,36 @@ errors every 10 s in that log are the Pathless Hand's `PH_JobsQuest.Ensure`, not
 both pex in Patch Collection. Unverified in game. To check: `hands synced ... 0 -> 6` and a right hand of 6 at the
 landing; the 2H draw, idle and swings; the wood staying pale through the god's fight and the murk lifting within
 seconds of the landing.
+
+**Fourth look (2026-11-29, the curator's 4:08 recording of 17:39, wave 15 Morala; "the 3rd Lightborn is overpowered
+the healing is too aggressive with the Spore Growths. 1) only triggers the Spore Growths once every 25% health 2) Make
+the Spore Growths actually disappear when interacted with / hit with melee / spell 3) make the Spore Growths glow").**
+The recording's notification strip: `Morala plants a growth` every 18 s from the landing, up to four standing at once,
+`Spore Growth: 5 more` ... `1 more` on each (the hits did register, and `The growth withers.` followed the sixth), and
+the log's `Left` traces put her at 3380 / 3430 / 3352 Health over 46 s of fight: four growths at 1% a second each
+out-healed the player. The growths read as pale grey-white clusters: the ACTI's mesh is Enderal's NQ07 copy of
+Blackreach's tiny mushroom (byte for byte vanilla's, read out of `E - Meshes.bsa`), whose caps are a glow shader at
+emissive cyan x 2 - luminous in Blackreach's dark, washed out in the pale fog (the FS static
+`_00E_FS_NQ07_AuroraMushrooms_01` swaps in Enderal's mushroom02 textures; our ACTI never did). Three changes:
+(1) `MoralaTick(now, pct)`: a planting once per `GROWTH_AT` 0.25 of Health lost (`Calls` 1 / 2 / 3 below 75 / 50 /
+25%, one planting a tick), `PlantGrowths` = `GROWTH_COUNT` 3 growths `GROWTH_FROM`-`GROWTH_TO` 180-320 from her on
+bearings 120 degrees apart; the 18 s timer and the cap of four are gone; the heal per standing growth is unchanged
+(`GROWTH_HEAL` 0.02 of base a tick). (2) Each growth is raised with 1 hit: any hit from outside the arena faction
+breaks it; `ZFW_LB_NodeScript.OnActivate` breaks it on a touch (the ACTI's `ActivateTextOverride` reads "Tear out");
+`Break` bursts and tells the owner, `Remove` takes the node and its glow (the owner's `Finish` calls it on the ones
+still standing); hits and breaks are traced (`ZFW: Spore Growth broken by ...` / `torn out by ...`). `Raise` also
+sets every node on the ground under it (`ZP_Aim.GroundBelow` from 300 above, the lantern posts' way; it had used the
+god's own height) and takes a bearing and a glow light. (3) LIGH `ZFW_LB_GrowthLight 0x42FE` (`MANIFEST_COLORS['Morala']`
+`#60E080`, Pulse, 360) placed 40 above each growth, and `tools/08-build-growth-mesh.py`: the mesh's three shader
+blocks' emissive colour set to that green and the caps' multiple 2 -> 4 (halo 1.21 -> 1.5, crystal stalk 0.5 -> 1.0),
+a byte patch located from the NIF header's block table (every field read back against the vanilla value first;
+PyNifly reads the result, never writes it), written to Patch Collection as `meshes\Zenderal\FogWood\SporeGrowth.nif`,
+the ACTI's model. Regenerated 02 -> 07 (diff: the Growth ACTI, the quest's `GrowthLight` property, the new LIGH),
+deserialized, three pex recompiled (the first compile failed on locals named `x` / `y` / `z` in `Raise`: the
+CLAUDE.md trap), all in Patch Collection. Unverified in game. To check: `ZFW: Morala plants 3 growths at 7N% Health
+(planting 1)` and the two later plantings, none before 75%; a growth gone at one hit and at an activation; the green
+on the growths and the ground round them in the fog; her Health no longer climbing between plantings once the
+growths are cut.
 
 ## Boss music on the Lightborn waves (2026-11-21)
 

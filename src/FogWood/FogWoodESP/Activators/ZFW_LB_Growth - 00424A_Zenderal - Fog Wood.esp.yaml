@@ -14,6 +14,9 @@ Name:
   TargetLanguage: English
   Value: 'Spore Growth'
 Model:
-  File: Enderal\ForgottenStories\Quest\FS_NQ07\blackreachtinymushroom01.nif
+  File: Zenderal\FogWood\SporeGrowth.nif
   Data: 0x020000000000000000000000
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: 'Tear out'
 Flags: []

@@ -97,6 +97,9 @@ Activator Property PillarBase Auto
 Activator Property StandardBase Auto
 Activator Property GrowthBase Auto
 Light Property MarkLight Auto
+Light Property GrowthLight Auto
+{Morala's Spore Growth glow (2026-11-29): LIGH ZFW_LB_GrowthLight (tools/07), her manifest green, placed 40 above each
+ growth by ZFW_LightbornScript.Raise and taken away with it (ZFW_LB_NodeScript.Remove).}
 ActorBase Property SaldrinDouble Auto
 ActorBase Property SpectralWarrior Auto
 ActorBase Property SpectralArcher Auto
