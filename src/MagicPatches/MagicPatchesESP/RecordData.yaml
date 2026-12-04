@@ -7,7 +7,7 @@ ModHeader:
   Flags:
   - Small
   Author: Zenderal
-  Description: Magic compatibility and balance patches for the Zenderal list. Reprices Apocalypse - Magic of Skyrim and Triumvirate - Mage Archetypes player spells onto the EGO cost ladder, taxes Triumvirate's self-heals with Arcane Fever, moves the Warlock and Shadow Mage destruction spells to Entropy, moves eleven Apocalypse spells to the Enderal discipline their effects belong to (earth and weather to Elementalism, withering, conjured gear and the dead to Entropy), doubles the damage/absorb strength of weapon enchantments (charge per hit unchanged), reprices the Gargoyles in Enderal summons onto the list's summon costs, and stops the ranks of Kata's Fire, Frost and Shock Shield from stacking.
+  Description: Magic compatibility and balance patches for the Zenderal list. Reprices Apocalypse - Magic of Skyrim and Triumvirate - Mage Archetypes player spells onto the EGO cost ladder, taxes Triumvirate's self-heals with Arcane Fever, moves the Warlock and Shadow Mage destruction spells to Entropy, moves eleven Apocalypse spells to the Enderal discipline their effects belong to (earth and weather to Elementalism, withering, conjured gear and the dead to Entropy), doubles the damage/absorb strength of weapon enchantments (charge per hit unchanged), reprices the Gargoyles in Enderal summons onto the list's summon costs, stops the ranks of Kata's Fire, Frost and Shock Shield from stacking, and stocks Sunwright (The Sunfire's Light) with Apocalypse's Light Magic and Triumvirate's Cleric tomes instead of EGO-retired spells.
   Stats:
     Version: 1.7
   MasterReferences:
@@ -30,5 +30,7 @@ ModHeader:
   - Master: Triumvirate - Mage Archetypes.esp
     FileSize: 0
   - Master: GargoylesInEnderal.esp
+    FileSize: 0
+  - Master: The Sunfire's Light.esp
     FileSize: 0
   INTV: 1

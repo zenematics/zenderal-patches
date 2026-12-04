@@ -1,0 +1,70 @@
+FormKey: 000A07:The Sunfire's Light.esp
+EditorID: _SFL_Sunwright_MasterTomes
+Flags:
+- UseAll
+Global: 000A08:The Sunfire's Light.esp
+Entries:
+- Data:
+    Level: 1
+    Reference: 12E16E:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E171:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 01F0DB:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 04623C:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 047343:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 03EB8F:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 03EB90:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 03EB92:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 03EB93:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 03EB94:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 089711:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 05E218:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 089710:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 03EB91:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 41EC70:Triumvirate - Mage Archetypes.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 41EC75:Triumvirate - Mage Archetypes.esp
+    Count: 1
