@@ -215,3 +215,30 @@ Aurora, Tarhutie and Torius. The two 2.0 plugins share no hook list, so neither 
 overrides a vendor chest Kata Fixes owns. Prophecy keeps its granted spells out of 2.0's distribution (see its doc).
 
 Verified: all four changed plugins deserialize and round-trip under Spriggit 0.40. **Not tested in game.**
+
+## Sunwright's tomes (2026-12-04)
+
+The Sunfire's Light's merchant, Magister Adrian Sunwright, stocks two `UseAll` lists built from base Enderal's Light
+Magic tomes. `_SFL_Sunwright_LightMagicTomes 000A06` is level-gated (every entry at or below the player's level),
+using Novice 1–7, Apprentice 10–17, Adept 20–25 and Expert 30–35. `_SFL_Sunwright_MasterTomes 000A07` holds the
+Master tier behind `_SFL_MasterStockChanceNone 000A08`, which is 100 until the mod lowers it. Four of the tomes teach
+spells EGO retired: Boon II, and Life Absorption II, V and VI.
+
+`tools/15-sunwright-tomes.py` (curator's request) writes both lists as The Sunfire's Light's records verbatim, with
+those four removed (found by the winning spell's `*unused` EditorID; asserted to be 4) and these appended:
+
+| Added | Count | Entry level |
+|---|---:|---|
+| Apocalypse's Light Magic tomes (`WB_R###` books) | 35 | 000 → 1, 025 → 10, 050 → 20, 075 → 30; 100 → the Master list at 1 |
+| Triumvirate's Cleric tomes, Destruction (holy fire) and Restoration (`TVR_Cleric_D###`/`R###`) | 10 | same |
+
+Result: 000A06 is 37 → 67 entries, 000A07 is 5 → 16. The **Cleric Psionics set (`TVR_Cleric_I###`) stays out**:
+Psionics is forbidden in Enderal, and Triumvirate 2.0 places those five in a stash instead. No tome a Prophecy talent
+grants is among the additions (Prophecy grants only Shadow, Druid and Shaman spells). The added tomes keep their other
+sources: Apocalypse's Master tier stays loot elsewhere, and the Cleric tomes stay at Torius.
+
+**Magic Patches now masters `The Sunfire's Light.esp`** (eleven masters), so it must load after it. In the Ultra order
+of 2026-12-04 the Sunfire's Light loads at 498 and Magic Patches at 380. The curator's next list update moves it
+before Magic Patches; until then Magic Patches will not load. Ship them together.
+
+Verified: deserializes and round-trips. Not tested in game.
