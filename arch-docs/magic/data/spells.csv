@@ -1,6 +1,9 @@
 Form Key,Editor Id,Name,School,Type,Cast Type,Target Type,Base Cost,Computed Auto Cost,Charge Time,Arcane Fever,Winner Overwrite,Taught By
+000898:Aero.esl,_AV_PLAYER_WindSelfSpawnMegaTornado_100,Annihilation,Elementalism,Spell,FireAndForget,Self,1902,123,3,,Zenderal - Unresolved References Cleanup.esp,_AV_SpellTomeWindSelfSpawnMegaTornado_100
 023316:Apocalypse - Magic of Skyrim.esp,WB_Des_Spectral5_Spell_Apocalypse,Apocalypse,Elementalism,Spell,FireAndForget,Aimed,138,800,0,,Zenderal - Magic Patches.esp,WB_D100_Apocalypse_Book
+00086A:Aero.esl,_AV_PLAYER_PoisonBall_75,Bladed Poison Bolt,Elementalism,Spell,FireAndForget,Aimed,304,41,0.5,,Aero.esl,_AV_SpellTomePoisonBall_75
 085594:Apocalypse - Magic of Skyrim.esp,WB_Des_Fire1_Spell_Blaze_NPC,Blaze,Elementalism,Spell,FireAndForget,Aimed,17,31,0,,Zenderal - Magic Patches.esp,WB_D000_Blaze_Book
+00082C:KittySpellPack01.esl,_K01_BlazingFrost,Blazing Frost,Elementalism,Spell,FireAndForget,Aimed,263,211,0.5,,KittySpellPack01.esl,_K01_SpellTomeBlazingFrost
 01DA27:Skyrim.esm,_01E_Blitz,Blazing Spark (Rank I),Elementalism,Spell,FireAndForget,Aimed,19,29,0.7,,Enderal SE - Gameplay Overhaul.esp,_01E_SpellBookBlazingSpark
 08564E:Skyrim.esm,_10E_Blitz,Blazing Spark (Rank II),Elementalism,Spell,FireAndForget,Aimed,31,52,0.7,,Enderal SE - Gameplay Overhaul.esp,_10E_SpellBookBlazingSpark
 12E145:Skyrim.esm,_18E_Blitz,Blazing Spark (Rank III),Elementalism,Spell,FireAndForget,Aimed,43,77,0.7,,Enderal SE - Gameplay Overhaul.esp,_18E_SpellBookBlazingSpark
@@ -15,17 +18,37 @@ Form Key,Editor Id,Name,School,Type,Cast Type,Target Type,Base Cost,Computed Aut
 085650:Skyrim.esm,_14E_Kettenblitz,Chain Lightning (Rank I),Elementalism,Spell,FireAndForget,Aimed,58,142,1,,Enderal SE - Gameplay Overhaul.esp,_14E_SpellBookChainLightning
 12E15B:Skyrim.esm,_34E_Kettenblitz,Chain Lightning (Rank II),Elementalism,Spell,FireAndForget,Aimed,81,219,1,,Enderal SE - Gameplay Overhaul.esp,_34E_SpellBookChainLightning
 12E15E:Skyrim.esm,_54E_Kettenblitz,Chain Lightning (Rank III),Elementalism,Spell,FireAndForget,Aimed,107,312,1,,Enderal SE - Gameplay Overhaul.esp,_54E_SpellBookChainLightning
+00082F:KittySpellPack02.esl,_K02_ElementalStormSpell,Chaos Furnace,Elementalism,Spell,FireAndForget,Aimed,1200,2420,2.5,,KittySpellPack02.esl,_K02_SpellTomeElementalStorm
 0142D2:KataPUMBSpellPack.esp,Kata_S_Elementalism_00_ChillingTouch_1,Chilling Touch (Rank I),Elementalism,Spell,FireAndForget,Aimed,13,15,0.3,,EGO - KataPUMB Spell Package.esp,Kata_B_Elementalism_00_ChillingTouch
 0142D3:KataPUMBSpellPack.esp,Kata_S_Elementalism_25_ChillingTouch_2,Chilling Touch (Rank II),Elementalism,Spell,FireAndForget,Aimed,19,24,0.3,,EGO - KataPUMB Spell Package.esp,Kata_B_Elementalism_25_ChillingTouch
 0142D8:KataPUMBSpellPack.esp,Kata_S_Elementalism_50_ChillingTouch_3,Chilling Touch (Rank III),Elementalism,Spell,FireAndForget,Aimed,26,36,0.3,,EGO - KataPUMB Spell Package.esp,Kata_B_Elementalism_50_ChillingTouch
 0142D9:KataPUMBSpellPack.esp,Kata_S_Elementalism_75_ChillingTouch_4,Chilling Touch (Rank IV),Elementalism,Spell,FireAndForget,Aimed,37,57,0.3,,EGO - KataPUMB Spell Package.esp,Kata_B_Elementalism_75_ChillingTouch
 0142DA:KataPUMBSpellPack.esp,Kata_S_Elementalism_99_ChillingTouch_5,Chilling Touch (Rank V),Elementalism,Spell,FireAndForget,Aimed,50,84,0.3,,EGO - KataPUMB Spell Package.esp,Kata_B_Elementalism_99_ChillingTouch
+0008C7:KittyClass_DarkWarrior.esp,_CDW_ClassSpellAttackSideways,Class Action - Bloodletter,Elementalism,Spell,FireAndForget,Aimed,0,0,0.5,,KittyClass_DarkWarrior.esp,_CDW_SpellTomeDarkWarriorSlash
+0008C1:KittyClass_DarkWarrior.esp,_CDW_ClassSpellAttackBackward,Class Action - Dark Deluge,Elementalism,Spell,FireAndForget,Aimed,0,0,0.5,,KittyClass_DarkWarrior.esp,_CDW_SpellTomeDarkWarriorPierce
+0008CB:KittyClass_DarkWarrior.esp,_CDW_ClassSpellBashAttack,Class Action - Dusk Lacerator,Elementalism,Spell,FireAndForget,Aimed,0,0,0.5,,KittyClass_DarkWarrior.esp,_CDW_SpellTomeDarkWarriorSpikes
+000AE7:KittyClass_DarkWarrior.esp,_CDW_ClassSpellBashAttack_Alt,Class Action - Dusk Skewer,Elementalism,Spell,FireAndForget,Aimed,0,0,0.5,,KittyClass_DarkWarrior.esp,_CDW_SpellTomeDarkWarriorSpikesskewer
+0008CC:KittyClass_DarkWarrior.esp,_CDW_ClassSpellBashPowerAttack,Class Action - Eclipse,Elementalism,Spell,FireAndForget,Aimed,0,0,0.5,,KittyClass_DarkWarrior.esp,_CDW_SpellTomeDarkWarriorSpikes_Upgraded
+0008C9:KittyClass_DarkWarrior.esp,_CDW_ClassSpellAttackSprint,Class Action - Heavenfall,Elementalism,Spell,FireAndForget,Aimed,0,0,0.5,,KittyClass_DarkWarrior.esp,_CDW_SpellTomeDarkWarriorBeamSlash_Upgraded
+0008C3:KittyClass_DarkWarrior.esp,_CDW_ClassSpellAttackForward,Class Action - Shadow Carve,Elementalism,Spell,FireAndForget,Aimed,0,0,0.5,,KittyClass_DarkWarrior.esp,_CDW_SpellTomeDarkWarriorBeamSlash
+000FAF:KittyClass_DarkWarrior.esp,_CDW_ClassSpellAttackInPlace_Alt,Class Action - Shadowbringer,Elementalism,Spell,FireAndForget,Aimed,0,0,0.5,,KittyClass_DarkWarrior.esp,_CDW_SpellTomeDarkWarriorBeamSlash2
+0008C5:KittyClass_DarkWarrior.esp,_CDW_ClassSpellAttackInPlace,Class Action - Soulrender,Elementalism,Spell,FireAndForget,Aimed,0,0,0.5,,KittyClass_DarkWarrior.esp,_CDW_SpellTomeDarkWarriorFlash
+00086E:Aero.esl,_AV_PLAYER_WindBall_25,Concentrated Air Blades,Elementalism,Spell,FireAndForget,Aimed,48,371,0.5,,Aero.esl,_AV_SpellTomeWindBall_25
 205A93:Triumvirate - Mage Archetypes.esp,TVR_Cleric_D050_Spell_ConsecratedGround,Consecrated Ground,Elementalism,Spell,FireAndForget,Self,76,168,0,,Zenderal - Magic Patches.esp,TVR_Cleric_D050_Book_ConsecratedGround
 084A9C:Apocalypse - Magic of Skyrim.esp,WB_Alt_WorldInteractions5_Spell_ControlWeather,Control Weather,Elementalism,Spell,FireAndForget,Self,215,1250,3,,Zenderal - Magic Patches.esp,WB_A100_ControlWeather_Book
+000870:Aero.esl,_AV_PLAYER_PoisonEnch_50,Corrosive Aura,Elementalism,Spell,FireAndForget,Self,164,0,0.5,,Aero.esl,_AV_SpellTomePoisonEnch_50
+0008A3:Aero.esl,_AV_PLAYER_CorrodeArmor_25,Corrosive Torrent,Elementalism,Spell,FireAndForget,Aimed,108,0,0.5,,Aero.esl,_AV_SpellTomeCorrodeArmor_25
 109653:Apocalypse - Magic of Skyrim.esp,WB_Des_Shock1_Spell_Crackle_NPC,Crackle,Elementalism,Spell,FireAndForget,Aimed,17,31,0,,Zenderal - Magic Patches.esp,WB_D000_Crackle_Book
+35E36E:Triumvirate - Mage Archetypes.esp,TVR_Shaman_C075_Spell_CreateEarthTotem,Create Earth Totem,Elementalism,Spell,FireAndForget,TargetLocation,76,278,0.5,,Zenderal - Magic Patches.esp,TVR_Shaman_C075_Book_CreateEarthTotem
+3C38C5:Triumvirate - Mage Archetypes.esp,TVR_Shaman_C025_Spell_CreateTreeTotem,Create Tree Totem,Elementalism,Spell,FireAndForget,TargetLocation,59,90,0.5,,Zenderal - Magic Patches.esp,TVR_Shaman_C025_Book_CreateTreeTotem
+3BE79F:Triumvirate - Mage Archetypes.esp,TVR_Shaman_C000_Spell_CreateWaterTotem,Create Water Totem,Elementalism,Spell,FireAndForget,TargetLocation,41,63,0.5,,Zenderal - Magic Patches.esp,TVR_Shaman_C000_Book_CreateWaterTotem
 0279BD:Apocalypse - Magic of Skyrim.esp,WB_Des_Frost2_Spell_CreepingCold_NPC,Creeping Cold,Elementalism,Spell,Concentration,Aimed,16,19,0,,Zenderal - Magic Patches.esp,WB_D025_CreepingCold_Book
 02D068:Apocalypse - Magic of Skyrim.esp,WB_Des_Shock5_Spell_CyclonicRift,Cyclonic Rift,Elementalism,Spell,FireAndForget,Aimed,109,633,0,,Zenderal - Magic Patches.esp,WB_D100_CyclonicRift_Book
+000868:Aero.esl,_AV_PLAYER_WindBladesRange_50,Dancing Blades,Elementalism,Spell,FireAndForget,Aimed,140,509,0.5,,Aero.esl,_AV_SpellTomeWindBladesRange_50
+00086D:Aero.esl,_AV_PLAYER_SpawnCrossHazard_100,Dark Judgement,Elementalism,Spell,FireAndForget,Self,690,6,0.5,,Aero.esl,_AV_SpellTomeDarkJudgement_100
 024361:Apocalypse - Magic of Skyrim.esp,WB_Des_Fire2_Spell_DragonsTeeth_NPC,Dragon's Teeth,Elementalism,Spell,FireAndForget,Aimed,32,50,0.5,,Zenderal - Magic Patches.esp,WB_D025_DragonsTeeth_Book
+31C5C1:Triumvirate - Mage Archetypes.esp,TVR_Shadow_D075_Spell_DrainingShroud,Draining Shroud,Elementalism,Spell,FireAndForget,Self,98,361,0.5,,Zenderal - Magic Patches.esp,TVR_Shadow_D075_Book_DrainingShroud
+000829:KittySpellPack01.esl,_K01_PsijicWaterGlobe,Drowning Orb,Elementalism,Spell,FireAndForget,Aimed,39,271,0.5,,Zenderal - Prophecy.esp,_K01_SpellTomeWaterGlobe
 00F7DB:KataPUMBSpellPack.esp,Kata_S_Elementalism_00_Electrocution_1,Electrocution (Rank I),Elementalism,Spell,Concentration,Aimed,14,13,0.3,,KataPUMBSpellPack.esp,Kata_B_Elementalism_00_Electrocution
 00F7DC:KataPUMBSpellPack.esp,Kata_S_Elementalism_25_Electrocution_2,Electrocution (Rank II),Elementalism,Spell,Concentration,Aimed,16,20,0.3,,KataPUMBSpellPack.esp,Kata_B_Elementalism_25_Electrocution
 00F7DE:KataPUMBSpellPack.esp,Kata_S_Elementalism_50_Electrocution_3,Electrocution (Rank III),Elementalism,Spell,Concentration,Aimed,33,46,0.3,,KataPUMBSpellPack.esp,Kata_B_Elementalism_50_Electrocution
@@ -41,7 +64,9 @@ Form Key,Editor Id,Name,School,Type,Cast Type,Target Type,Base Cost,Computed Aut
 004835:KataPUMBSpellPack.esp,Kata_S_Elementalism_50_ElectroStorm_1,Electrosphere Storm (Rank I),Elementalism,Spell,Concentration,Aimed,21,28,0.6,,KataPUMBSpellPack.esp,Kata_B_Elementalism_50_Electrostorm
 004837:KataPUMBSpellPack.esp,Kata_S_Elementalism_75_ElectroStorm_2,Electrosphere Storm (Rank II),Elementalism,Spell,Concentration,Aimed,35,52,0.6,,KataPUMBSpellPack.esp,Kata_B_Elementalism_75_Electrostorm
 004839:KataPUMBSpellPack.esp,Kata_S_Elementalism_99_ElectroStorm_3,Electrosphere Storm (Rank III),Elementalism,Spell,Concentration,Aimed,45,79,0.6,,KataPUMBSpellPack.esp,Kata_B_Elementalism_99_Electrostorm
+000822:KittySpellPack01.esl,_K01_ElementalSusceptibility,Elemental Susceptibility,Elementalism,Spell,FireAndForget,Aimed,376,334,0.5,,KittySpellPack01.esl,_K01_SpellTomeElementalSusceptibility
 04581C:Apocalypse - Magic of Skyrim.esp,WB_Alt_CrowdControl4_Spell_Entomb,Entomb,Elementalism,Spell,FireAndForget,Aimed,117,475,2.5,,Zenderal - Magic Patches.esp,WB_A075_Entomb_Book
+000815:Supernova.esl,_SS_Stardust,Falling Star,Elementalism,Spell,FireAndForget,Aimed,97,108,0.5,,Zenderal - Prophecy.esp,_SS_SpellTomeStardust
 0142CC:KataPUMBSpellPack.esp,Kata_S_Elementalism_00_FieryTouch_1,Fiery Touch (Rank I),Elementalism,Spell,FireAndForget,Aimed,14,19,0.4,,EGO - KataPUMB Spell Package.esp,Kata_B_Elementalism_00_FieryTouch
 0142CD:KataPUMBSpellPack.esp,Kata_S_Elementalism_25_FieryTouch_2,Fiery Touch (Rank II),Elementalism,Spell,FireAndForget,Aimed,22,31,0.4,,EGO - KataPUMB Spell Package.esp,Kata_B_Elementalism_25_FieryTouch
 0142CE:KataPUMBSpellPack.esp,Kata_S_Elementalism_50_FieryTouch_3,Fiery Touch (Rank III),Elementalism,Spell,FireAndForget,Aimed,31,46,0.4,,EGO - KataPUMB Spell Package.esp,Kata_B_Elementalism_50_FieryTouch
@@ -73,6 +98,7 @@ Form Key,Editor Id,Name,School,Type,Cast Type,Target Type,Base Cost,Computed Aut
 12E125:Skyrim.esm,_16E_FlameBite,Flame Bite (Rank II),Elementalism,Spell,Concentration,Aimed,18,17,0.75,,Enderal SE - Gameplay Overhaul.esp,_16E_SpellBookFlamebite
 12E12C:Skyrim.esm,_32E_FlameBite,Flame Bite (Rank III),Elementalism,Spell,Concentration,Aimed,32,33,0.75,,Enderal SE - Gameplay Overhaul.esp,_32E_SpellBookFlamebite
 02E0C0:Apocalypse - Magic of Skyrim.esp,WB_Des_Fire5_Spell_Flamestrike,Flamestrike,Elementalism,Spell,FireAndForget,Self,114,664,0,,Zenderal - Magic Patches.esp,WB_D100_Flamestrike_Book
+000820:KittySpellPack01.esl,_K01_FlamingSkull,Flaming Skull,Elementalism,Spell,FireAndForget,Aimed,129,117,0.5,,KittySpellPack01.esl,_K01_SpellTomeFlamingSkull
 044264:Apocalypse - Magic of Skyrim.esp,WB_Des_Fire5_Spell_ForbiddenSun,Forbidden Sun,Elementalism,Spell,FireAndForget,Aimed,105,610,0,,Zenderal - Magic Patches.esp,WB_D100_ForbiddenSun_Book
 0279C0:Apocalypse - Magic of Skyrim.esp,WB_Des_Frost2_Spell_Fracture_NPC,Fracture,Elementalism,Spell,FireAndForget,Aimed,35,54,0,,Zenderal - Magic Patches.esp,WB_D025_Fracture_Book
 1347EE:Apocalypse - Magic of Skyrim.esp,WB_Des_Frost3_Spell_FrostNova,Frost Nova,Elementalism,Spell,FireAndForget,Self,59,136,0.5,,Zenderal - Magic Patches.esp,WB_D050_FrostNova_Book
@@ -86,10 +112,13 @@ Form Key,Editor Id,Name,School,Type,Cast Type,Target Type,Base Cost,Computed Aut
 00B36B:KataPUMB_SpellPackage.esp,Kata_Spell_Nova_FrostNova_IV,Frost Nova (Rank IV),Elementalism,Spell,FireAndForget,Self,66,73,0.5,,KataPUMB_SpellPackage.esp,Kata_SpellBook_Nova_FrostNova_IV
 144791:Skyrim.esm,_12E_Frostrune,Frost Rune (Rank I),Elementalism,Spell,FireAndForget,TargetLocation,44,75,1.1,,Enderal SE - Gameplay Overhaul.esp,_12E_SpellBookFrostRune
 144792:Skyrim.esm,_27E_Frostrune,Frost Rune (Rank II),Elementalism,Spell,FireAndForget,TargetLocation,70,146,1.1,,Enderal SE - Gameplay Overhaul.esp,_27E_SpellBookFrostRune
+000825:KittySpellPack02.esl,_K02_DiamondWallSpell,Frost Spires,Elementalism,Spell,FireAndForget,Aimed,97,1245,2.5,,Zenderal - Prophecy.esp,_K02_SpellTomeDiamondSplash
 085652:Skyrim.esm,_14E_Frostwind,Frostwind (Rank I),Elementalism,Spell,FireAndForget,Aimed,40,83,0.65,,Enderal SE - Gameplay Overhaul.esp,_14E_SpellBookFrostwind
 12E15F:Skyrim.esm,_34E_Frostwind,Frostwind (Rank II),Elementalism,Spell,FireAndForget,Aimed,58,133,0.65,,Enderal SE - Gameplay Overhaul.esp,_34E_SpellBookFrostwind
 12E161:Skyrim.esm,_54E_Frostwind,Frostwind (Rank III),Elementalism,Spell,FireAndForget,Aimed,78,197,0.65,,Enderal SE - Gameplay Overhaul.esp,_54E_SpellBookFrostwind
 020A58:Apocalypse - Magic of Skyrim.esp,WB_Des_Frost5_Spell_FrozenOrb,Frozen Orb,Elementalism,Spell,FireAndForget,TargetLocation,117,680,0,,Zenderal - Magic Patches.esp,WB_D100_FrozenOrb_Book
+000867:Aero.esl,_AV_PLAYER_WindBlades_50,Gale Fans,Elementalism,Spell,FireAndForget,Aimed,140,1093,0.5,,Aero.esl,_AV_SpellTomeWindBlades_50
+001554:KittyClass_DarkWarrior.esp,_CDW_DarkWarriorSpikeSkewer2,Gloaming Skewer,Elementalism,Spell,FireAndForget,Aimed,300,0,0.5,,KittyClass_DarkWarrior.esp,_CDW_SpellTomeDarkWarriorSpikesskewer2
 051890:Skyrim.esm,_01E_Erdung,Grounding (Rank I),Elementalism,Spell,Concentration,Aimed,11,9,0.8,,Enderal SE - Gameplay Overhaul.esp,_01E_SpellBookGrounding
 12E127:Skyrim.esm,_16E_Erdung,Grounding (Rank II),Elementalism,Spell,Concentration,Aimed,24,22,0.8,,Enderal SE - Gameplay Overhaul.esp,_16E_SpellBookGrounding
 12E12D:Skyrim.esm,_32E_Erdung,Grounding (Rank III),Elementalism,Spell,Concentration,Aimed,41,42,0.8,,Enderal SE - Gameplay Overhaul.esp,_32E_SpellBookGrounding
@@ -113,13 +142,17 @@ Form Key,Editor Id,Name,School,Type,Cast Type,Target Type,Base Cost,Computed Aut
 004822:KataPUMBSpellPack.esp,Kata_S_Elementalism_75_IcicleStorm_2,Icicle Storm (Rank II),Elementalism,Spell,Concentration,Aimed,26,46,0.6,,KataPUMBSpellPack.esp,Kata_B_Elementalism_75_IcicleStorm
 004824:KataPUMBSpellPack.esp,Kata_S_Elementalism_99_IcicleStorm_3,Icicle Storm (Rank III),Elementalism,Spell,Concentration,Aimed,40,79,0.6,,KataPUMBSpellPack.esp,Kata_B_Elementalism_99_IcicleStorm
 085910:Apocalypse - Magic of Skyrim.esp,WB_Des_Fire3_Spell_IncendiaryFlow_NPC,Incendiary Flow,Elementalism,Spell,FireAndForget,Aimed,59,134,0.5,,Zenderal - Magic Patches.esp,WB_D050_IncendiaryFlow_Book
+000824:KittySpellPack01.esl,_K01_InfernalMist,Infernal Mist,Elementalism,Spell,FireAndForget,Aimed,315,133,0.5,,KittySpellPack01.esl,_K01_SpellTomeInfernalMist
 022DAB:Apocalypse - Magic of Skyrim.esp,WB_Des_Fire2_Spell_Inferno,Inferno,Elementalism,Spell,FireAndForget,Self,116,180,3,,Zenderal - Magic Patches.esp,WB_D025_Inferno_Book
 03AEA3:Skyrim.esm,XionSpellCloakLightning,Lightning Cowl,Elementalism,Spell,FireAndForget,Self,148,331,0.75,,Enderal SE - Gameplay Overhaul.esp,_30E_SpellBookCloakLightning
 144793:Skyrim.esm,_18E_Blitzrune,Lightning Rune (Rank I),Elementalism,Spell,FireAndForget,TargetLocation,60,140,1.1,,Enderal SE - Gameplay Overhaul.esp,_18E_SpellBookLightningRune
 144794:Skyrim.esm,_35E_Blitzrune,Lightning Rune (Rank II),Elementalism,Spell,FireAndForget,TargetLocation,96,266,1.1,,Enderal SE - Gameplay Overhaul.esp,_30E_SpellBookLightningRune
 002878:Apocalypse - Magic of Skyrim.esp,WB_Des_Shock4_Spell_LightningStrike,Lightning Strike,Elementalism,Spell,FireAndForget,TargetLocation,89,361,0.5,,Zenderal - Magic Patches.esp,WB_D075_LightningStrike_Book
 1A4A4A:Apocalypse - Magic of Skyrim.esp,WB_Des_Spectral3_Spell_Multivortex,Multivortex,Elementalism,Spell,FireAndForget,Self,87,200,0.5,,Zenderal - Magic Patches.esp,WB_D050_Multivortex_Book
+330A43:Triumvirate - Mage Archetypes.esp,TVR_Shadow_D050_Spell_Nightblade,Nightblade,Elementalism,Spell,FireAndForget,Self,118,259,0.5,,Zenderal - Magic Patches.esp,TVR_Shadow_D050_Book_Nightblade
+000869:Aero.esl,_AV_PLAYER_PoisonNeedles_50,Noxious Stings,Elementalism,Spell,FireAndForget,Aimed,139,18,0.5,,Aero.esl,_AV_SpellTomePoisonNeedles_50
 00086A:Enderal SE - Gameplay Overhaul.esp,XionSpellPoisonTouchUNUSED,Poisonous Touch,Elementalism,Spell,FireAndForget,TargetActor,73,11,0.5,,Enderal SE - Gameplay Overhaul.esp,XionPoisonSpray
+0008A4:Aero.esl,_AV_PLAYER_CorrodeArmor_75,Potent Corrosive Torrent,Elementalism,Spell,FireAndForget,Aimed,349,0,0.5,,Aero.esl,_AV_SpellTomeCorrodeArmor_75
 00CC14:Apocalypse - Magic of Skyrim.esp,WB_Alt_WorldInteractions2_Spell_RaiseWall,Raise Wall,Elementalism,Spell,Concentration,Self,7,8,0.5,,Zenderal - Magic Patches.esp,WB_A025_RaiseWall_Book
 15E728:Apocalypse - Magic of Skyrim.esp,WB_Des_Shock4_Spell_RavagingStorm,Ravaging Storm,Elementalism,Spell,FireAndForget,Self,106,431,0.5,,Zenderal - Magic Patches.esp,WB_D075_RavagingStorm_Book
 0253C2:Apocalypse - Magic of Skyrim.esp,WB_Des_Shock2_Spell_RiftBolt_NPC,Rift Bolt,Elementalism,Spell,FireAndForget,Aimed,36,56,0.5,,Zenderal - Magic Patches.esp,WB_D025_RiftBolt_Book
@@ -137,22 +170,28 @@ Form Key,Editor Id,Name,School,Type,Cast Type,Target Type,Base Cost,Computed Aut
 00B373:KataPUMB_SpellPackage.esp,Kata_Spell_Nova_ShockNova_IV,Shock Nova (Rank IV),Elementalism,Spell,FireAndForget,Self,66,5,0.5,,KataPUMB_SpellPackage.esp,Kata_SpellBook_Nova_ShockNova_IV
 027F2E:Apocalypse - Magic of Skyrim.esp,WB_Des_Frost4_Spell_SleetStorm_NPC,Sleet Storm,Elementalism,Spell,Concentration,Aimed,37,117,0,,Zenderal - Magic Patches.esp,WB_D075_SleetStorm_Book
 205A8F:Triumvirate - Mage Archetypes.esp,TVR_Cleric_D000_Spell_SolarRay,Solar Ray,Elementalism,Spell,Concentration,Aimed,12,14,0,,Zenderal - Magic Patches.esp,TVR_Cleric_D000_Book_SolarRay
+000814:Supernova.esl,_SS_CelestialRays,Starlance,Elementalism,Spell,FireAndForget,Aimed,97,148,0.5,,Zenderal - Prophecy.esp,_SS_SpellTomeCelestialRays
 083A22:Apocalypse - Magic of Skyrim.esp,WB_Des_Shock5_Spell_StaticDome,Static Dome,Elementalism,Spell,FireAndForget,Aimed,119,689,0,,Zenderal - Magic Patches.esp,WB_D100_StaticDome_Book
 0142DB:KataPUMBSpellPack.esp,Kata_S_Elementalism_00_StaticTouch_1,Static Touch (Rank I),Elementalism,Spell,FireAndForget,Aimed,16,27,0.5,,EGO - KataPUMB Spell Package.esp,Kata_B_Elementalism_00_StaticTouch
 0142E1:KataPUMBSpellPack.esp,Kata_S_Elementalism_25_StaticTouch_1,Static Touch (Rank II),Elementalism,Spell,FireAndForget,Aimed,26,48,0.5,,EGO - KataPUMB Spell Package.esp,Kata_B_Elementalism_25_StaticTouch
 0142E2:KataPUMBSpellPack.esp,Kata_S_Elementalism_50_StaticTouch_1,Static Touch (Rank III),Elementalism,Spell,FireAndForget,Aimed,37,72,0.5,,EGO - KataPUMB Spell Package.esp,Kata_B_Elementalism_50_StaticTouch
 0142E3:KataPUMBSpellPack.esp,Kata_S_Elementalism_75_StaticTouch_4,Static Touch (Rank IV),Elementalism,Spell,FireAndForget,Aimed,54,115,0.5,,EGO - KataPUMB Spell Package.esp,Kata_B_Elementalism_75_StaticTouch
 0142E4:KataPUMBSpellPack.esp,Kata_S_Elementalism_99_StaticTouch_5,Static Touch (Rank V),Elementalism,Spell,FireAndForget,Aimed,72,170,0.5,,EGO - KataPUMB Spell Package.esp,Kata_B_Elementalism_99_StaticTouch
+00082A:KittySpellPack01.esl,_K01_StormZone,Storm Zone,Elementalism,Spell,FireAndForget,Self,309,380,0.5,,KittySpellPack01.esl,_K01_SpellTomeStormZone
 214DC5:Triumvirate - Mage Archetypes.esp,TVR_Cleric_D100_Spell_StormOfVengeance,Storm of Vengeance,Elementalism,Spell,FireAndForget,Self,119,1154,0,,Zenderal - Magic Patches.esp,TVR_Cleric_D100_Book_StormOfVengeance
+000816:KittySpellPack02.esl,_K02_SummonLightningRailActorsSpell,Supercharged Sprites,Elementalism,Spell,FireAndForget,Self,690,75,2.5,,KittySpellPack02.esl,_K02_SpellTomeSuperchargedSprites
+000812:Supernova.esl,_SS_Supernova,Supernova,Elementalism,Spell,FireAndForget,Self,4900,0,0,,Zenderal - Unresolved References Cleanup.esp,_SS_SpellTomeSupernova
 07FE79:Apocalypse - Magic of Skyrim.esp,WB_Alt_CrowdControl5_Spell_TalonsOfNirn,Talons of Vyn,Elementalism,Spell,FireAndForget,Self,107,621,3.8,,Zenderal - Magic Patches.esp,WB_A100_TalonsOfNirn_Book
 124EC7:Apocalypse - Magic of Skyrim.esp,WB_Alt_CrowdControl5_Spell_ThrummingStone,Thrumming Stone,Elementalism,Spell,FireAndForget,TargetLocation,110,640,3.5,,Zenderal - Magic Patches.esp,WB_A100_ThrummingStone_Book
 07C83B:Apocalypse - Magic of Skyrim.esp,WB_Des_Shock2_Spell_Thundercrack_NPC,Thundercrack,Elementalism,Spell,FireAndForget,Aimed,28,43,0.5,,Zenderal - Magic Patches.esp,WB_D025_Thundercrack_Book
+00086F:Aero.esl,_AV_PLAYER_WindBallSpawnTornado_75,Twister,Elementalism,Spell,FireAndForget,Aimed,97,32,0.5,,Zenderal - Prophecy.esp,_AV_SpellTomeWindBallSpawnTornado_75
 02D5DB:Apocalypse - Magic of Skyrim.esp,WB_Des_Frost5_Spell_Twister,Twister,Elementalism,Spell,FireAndForget,Aimed,115,665,0,,Zenderal - Magic Patches.esp,WB_D100_Twister_Book
 002E31:Apocalypse - Magic of Skyrim.esp,WB_Alt_CrowdControl3_Spell_Undermine,Undermine,Elementalism,Spell,FireAndForget,Aimed,73,167,0,,Zenderal - Magic Patches.esp,WB_A050_Undermine_Book
 04733C:Apocalypse - Magic of Skyrim.esp,WB_Des_Fire5_Spell_Volcano,Volcano,Elementalism,Spell,FireAndForget,TargetLocation,110,636,0,,Zenderal - Magic Patches.esp,WB_D100_Volcano_Book
 14479C:Skyrim.esm,_28E_SpellWallOfFlames,Wall of Flames,Elementalism,Spell,Concentration,Aimed,47,309,0.85,,Enderal SE - Gameplay Overhaul.esp,_28E_SpellBookWallOfFlames
 14479D:Skyrim.esm,_28E_SpellWallOfFrost,Wall of Frost,Elementalism,Spell,Concentration,Aimed,42,270,0.8,,Enderal SE - Gameplay Overhaul.esp,_28E_SpellBookWallOfFrost
 14479E:Skyrim.esm,_28E_SpellWallOfLightning,Wall of LIghtning,Elementalism,Spell,Concentration,Aimed,61,484,0.9,,Enderal SE - Gameplay Overhaul.esp,_30E_SpellBookWallOfLightning
+000829:KittySpellPack02.esl,_K02_FlareStormSpell,Wildfire,Elementalism,Spell,FireAndForget,Aimed,97,69,2.5,,Zenderal - Prophecy.esp,_K02_SpellTomeFlareStorm
 119BD3:Skyrim.esm,XionSpellCloakIce,Winter Skin,Elementalism,Spell,FireAndForget,Self,108,386,0.75,,Enderal SE - Gameplay Overhaul.esp,_30E_SpellBookCloakIce
 02CD7E:Apocalypse - Magic of Skyrim.esp,WB_Con_Curse2_Spell_AtronachMark,Atronach Mark,Entropy,Spell,FireAndForget,Aimed,48,75,0.5,,Zenderal - Magic Patches.esp,WB_C025_AtronachMark_Book
 088694:Apocalypse - Magic of Skyrim.esp,WB_Con_Heal1_Spell_AzureReconstruction,Azure Reconstruction,Entropy,Spell,Concentration,TargetActor,5,3,0.5,,Zenderal - Magic Patches.esp,WB_C000_AzureReconstruction_Book
@@ -199,9 +238,6 @@ Form Key,Editor Id,Name,School,Type,Cast Type,Target Type,Base Cost,Computed Aut
 1228A8:Apocalypse - Magic of Skyrim.esp,WB_Con_Xivilai3_Spell_ConjureXivilaiSorcerer_NPC,Conjure Xivilai Sorcerer,Entropy,Spell,FireAndForget,TargetLocation,100,229,0.5,,Zenderal - Magic Patches.esp,WB_C050_ConjureXivilaiSorcerer_Book
 016F92:Apocalypse - Magic of Skyrim.esp,WB_Con_Buff1_Spell_ConsumingPower,Consuming Power,Entropy,Spell,FireAndForget,Aimed,55,103,0.5,,Zenderal - Magic Patches.esp,WB_C000_ConsumingPower_Book
 1212EB:Apocalypse - Magic of Skyrim.esp,WB_Con_Corpse3_Spell_CorpseExplosion,Corpse Explosion,Entropy,Spell,FireAndForget,Aimed,76,175,0.5,,Zenderal - Magic Patches.esp,WB_C050_CorpseExplosion_Book
-35E36E:Triumvirate - Mage Archetypes.esp,TVR_Shaman_C075_Spell_CreateEarthTotem,Create Earth Totem,Entropy,Spell,FireAndForget,TargetLocation,76,278,0.5,,Zenderal - Magic Patches.esp,TVR_Shaman_C075_Book_CreateEarthTotem
-3C38C5:Triumvirate - Mage Archetypes.esp,TVR_Shaman_C025_Spell_CreateTreeTotem,Create Tree Totem,Entropy,Spell,FireAndForget,TargetLocation,59,90,0.5,,Zenderal - Magic Patches.esp,TVR_Shaman_C025_Book_CreateTreeTotem
-3BE79F:Triumvirate - Mage Archetypes.esp,TVR_Shaman_C000_Spell_CreateWaterTotem,Create Water Totem,Entropy,Spell,FireAndForget,TargetLocation,41,63,0.5,,Zenderal - Magic Patches.esp,TVR_Shaman_C000_Book_CreateWaterTotem
 00F4F3:KataPUMB_SpellPackage.esp,Kata_Spell_Curse_I,Curse (Rank I),Entropy,Spell,FireAndForget,Aimed,45,145,0.5,,KataPUMB_SpellPackage.esp,Kata_Spellbook_Curse_I
 00F4F4:KataPUMB_SpellPackage.esp,Kata_Spell_Curse_II,Curse (Rank II),Entropy,Spell,FireAndForget,Aimed,105,586,0.5,,KataPUMB_SpellPackage.esp,Kata_Spellbook_Curse_II
 00F4F6:KataPUMB_SpellPackage.esp,Kata_Spell_Curse_III,Curse (Rank III),Entropy,Spell,FireAndForget,Aimed,220,5471,0.5,,KataPUMB_SpellPackage.esp,Kata_Spellbook_Curse_III
@@ -211,6 +247,8 @@ Form Key,Editor Id,Name,School,Type,Cast Type,Target Type,Base Cost,Computed Aut
 002E70:KataPUMBSpellPack.esp,Kata_S_Entropy_50_Curse_3,Curse of Fragility (Rank III),Entropy,Spell,FireAndForget,Aimed,40,5618,0.5,,EGO - KataPUMB Spell Package.esp,Kata_B_Entropy_50_Curse_C
 002E74:KataPUMBSpellPack.esp,Kata_S_Entropy_75_Curse_5,Curse of Fragility (Rank IV),Entropy,Spell,FireAndForget,Aimed,53,6848,0.5,,EGO - KataPUMB Spell Package.esp,Kata_B_Entropy_75_Curse_5_C
 002E76:KataPUMBSpellPack.esp,Kata_S_Entropy_99_Curse_6,Curse of Fragility (Rank V),Entropy,Spell,FireAndForget,Aimed,67,8097,0.5,,EGO - KataPUMB Spell Package.esp,Kata_B_Entropy_99_Curse_6_D; Kata_B_Entropy_99_DeathBeam_6
+00084D:KittyClass_DarkWarrior.esp,_CDW_DarkWarriorSummonShadeF,Dark Warrior,Entropy,Spell,FireAndForget,TargetLocation,0,0,0.5,,KittyClass_DarkWarrior.esp,_CDW_SpellTomeDarkWarrior
+00084E:KittyClass_DarkWarrior.esp,_CDW_DarkWarriorSummonShadeM,Dark Warrior,Entropy,Spell,FireAndForget,TargetLocation,0,0,0.5,,KittyClass_DarkWarrior.esp,_CDW_SpellTomeDarkWarrioM
 002E3D:KataPUMBSpellPack.esp,Kata_S_Entropy_00_DeathBeam_1,Death Beam (Rank I),Entropy,Spell,Concentration,Aimed,6,0,0.9,,KataPUMBSpellPack.esp,Kata_B_Entropy_00_DeathBeam_1
 003CA2:KataPUMB_SpellPackage.esp,Kata_Spell_DeathBeam_I,Death Beam (Rank I),Entropy,Spell,Concentration,Aimed,4,6,0.4,,KataPUMB_SpellPackage.esp,Kata_SpellBook_DeathBeam_I
 002E3E:KataPUMBSpellPack.esp,Kata_S_Entropy_25_DeathBeam_2,Death Beam (Rank II),Entropy,Spell,Concentration,Aimed,12,0,0.5,,KataPUMBSpellPack.esp,Kata_B_Entropy_25_DeathBeam
@@ -233,9 +271,8 @@ Form Key,Editor Id,Name,School,Type,Cast Type,Target Type,Base Cost,Computed Aut
 1379DC:Skyrim.esm,_49E_EldritchBolt,Death Spark (Rank VI),Entropy,Spell,FireAndForget,Aimed,60,184,0.7,,Enderal SE - Gameplay Overhaul.esp,_48E_SpellBookDeathSpark
 1379E5:Skyrim.esm,_60E_XionSpellDeathStorm,Deathstorm (Mystical),Entropy,Spell,Concentration,Aimed,94,282,2,,Enderal SE - Gameplay Overhaul.esp,_50E_SpellBookDeathStorm
 330A2E:Triumvirate - Mage Archetypes.esp,TVR_Shadow_D100_Spell_DrainingMist,Draining Mist,Entropy,Spell,FireAndForget,Self,95,920,3,,Zenderal - Magic Patches.esp,TVR_Shadow_D100_Book_DrainingMist
-31C5C1:Triumvirate - Mage Archetypes.esp,TVR_Shadow_D075_Spell_DrainingShroud,Draining Shroud,Entropy,Spell,FireAndForget,Self,98,361,0.5,,Zenderal - Magic Patches.esp,TVR_Shadow_D075_Book_DrainingShroud
 2FDF7D:Triumvirate - Mage Archetypes.esp,TVR_Shadow_D000_Spell_DrainingTouch,Draining Touch,Entropy,Spell,FireAndForget,Aimed,27,42,0.5,,Zenderal - Magic Patches.esp,TVR_Shadow_D000_Book_DrainingTouch
-19B465:Triumvirate - Mage Archetypes.esp,TVR_Warlock_D000_Spell_EldritchBlast,Eldritch Blast,Entropy,Spell,FireAndForget,Aimed,21,32,0.5,,Zenderal - Magic Patches.esp,TVR_Warlock_D000_Book_EldritchBlast
+19B465:Triumvirate - Mage Archetypes.esp,TVR_Warlock_D000_Spell_EldritchBlast,Eldritch Blast,Entropy,Spell,FireAndForget,Aimed,21,32,0.5,,Zenderal - Reversal Shadow.esp,TVR_Warlock_D000_Book_EldritchBlast
 003B2C:KataPUMBSpellPack.esp,Kata_S_Entropy_50_EntropicMantle_1,Entropic Aura (Rank I),Entropy,Spell,FireAndForget,Self,105,3566,0.5,,EGO - KataPUMB Spell Package.esp,Kata_B_Entropy_50_EntropicMantle_B
 003B2D:KataPUMBSpellPack.esp,Kata_S_Entropy_75_EntropicMantle_2,Entropic Aura (Rank II),Entropy,Spell,FireAndForget,Self,140,5571,0.5,,EGO - KataPUMB Spell Package.esp,Kata_B_Entropy_75_EntropicMantle_C
 003B2F:KataPUMBSpellPack.esp,Kata_S_Entropy_99_EntropicMantle_3,Entropic Aura (Rank III),Entropy,Spell,FireAndForget,Self,185,7645,0.5,,EGO - KataPUMB Spell Package.esp,Kata_B_Entropy_99_EntropicMantle_D
@@ -248,7 +285,6 @@ Form Key,Editor Id,Name,School,Type,Cast Type,Target Type,Base Cost,Computed Aut
 00B5B7:Apocalypse - Magic of Skyrim.esp,WB_Ill_Damage5_Spell_MagickaVoid,Magicka Void,Entropy,Spell,FireAndForget,Aimed,125,725,5,,Zenderal - Magic Patches.esp,WB_I100_MagickaVoid_Book
 161621:Apocalypse - Magic of Skyrim.esp,WB_Con_Curse4_Spell_MonarchMark,Monarch Mark,Entropy,Spell,FireAndForget,Aimed,74,300,0.5,,Zenderal - Magic Patches.esp,WB_C075_MonarchMark_Book
 016F95:Apocalypse - Magic of Skyrim.esp,WB_Con_Corpse5_Spell_Necrowitch,Necrowitch,Entropy,Spell,FireAndForget,Self,117,677,5,,Zenderal - Magic Patches.esp,WB_C100_Necrowitch_Book
-330A43:Triumvirate - Mage Archetypes.esp,TVR_Shadow_D050_Spell_Nightblade,Nightblade,Entropy,Spell,FireAndForget,Self,118,259,0.5,,Zenderal - Magic Patches.esp,TVR_Shadow_D050_Book_Nightblade
 018AE7:Apocalypse - Magic of Skyrim.esp,WB_Con_Ghost4_Spell_OathboundGuardian,Oathbound Guardian,Entropy,Spell,FireAndForget,TargetActor,104,423,0.5,,Zenderal - Magic Patches.esp,WB_C075_OathboundGuardian_Book
 01857E:Apocalypse - Magic of Skyrim.esp,WB_Con_Buff2_Spell_PowerOfTheMaster,Power of the Master,Entropy,Spell,FireAndForget,Self,119,185,0.5,,Zenderal - Magic Patches.esp,WB_C025_PowerOfTheMaster_Book
 007FFD:Apocalypse - Magic of Skyrim.esp,WB_Alt_Buff1_Spell_PrepareForAdventure,Prepare for Adventure,Entropy,Spell,FireAndForget,Self,45,84,3,,Zenderal - Magic Patches.esp,WB_A000_PrepareForAdventure_Book
@@ -279,12 +315,15 @@ Form Key,Editor Id,Name,School,Type,Cast Type,Target Type,Base Cost,Computed Aut
 137936:Skyrim.esm,_39E_SpellSummonFireElemental,Summon Fire Elemental (Rank II),Entropy,Spell,FireAndForget,TargetLocation,205,168,3,,Enderal SE - Gameplay Overhaul.esp,_39E_SpellBookSummonFireElemental
 137446:Skyrim.esm,_12E_SpellSummonIceElemental,Summon Frost Elemental (Rank I),Entropy,Spell,FireAndForget,TargetLocation,118,147,3,,Enderal SE - Gameplay Overhaul.esp,_12E_SpellBookSummonIceElemental
 137935:Skyrim.esm,_36E_SpellSummonIceElemental,Summon Frost Elemental (Rank II),Entropy,Spell,FireAndForget,TargetLocation,205,168,3,,Enderal SE - Gameplay Overhaul.esp,_36E_SpellBookSummonIceElemental
+000830:GargoylesInEnderal.esp,aaaDLC1ConjureGargoyleLeftHand,Summon Gargoyle,Entropy,Spell,FireAndForget,Self,100,71,0,,Zenderal - Magic Patches.esp,aaaDLC1GargoyleSpellTomeRegular
+000875:GargoylesInEnderal.esp,aaaDLC1ConjureGargoyleCalcite,Summon Gargoyle Guardian,Entropy,Spell,FireAndForget,Self,150,71,0,,Zenderal - Magic Patches.esp,aaaDLC1GargoyleSpellTomeThrall
 0E426A:Skyrim.esm,_08E_SpellSummonGhostlyBlackBear,Summon Ghostly Black Bear,Entropy,Spell,FireAndForget,TargetLocation,110,147,3,,Enderal SE - Gameplay Overhaul.esp,_08E_SpellbookSummonGhostlyBlackBear
 002E84:KataPUMBSpellPack.esp,Kata_S_Entropy_00_Summon_Spirit_Horse_1,Summon Ghostly Horse,Entropy,Spell,FireAndForget,TargetLocation,65,632,3,,EGO - KataPUMB Spell Package.esp,Kata_B_Entropy_25_Summon_Spirit_Horse_1_A
 002E86:KataPUMBSpellPack.esp,Kata_S_Entropy_00_Summon_Spirit_2,Summon Ghostly Spider,Entropy,Spell,FireAndForget,TargetLocation,70,147,3,,EGO - KataPUMB Spell Package.esp,Kata_B_Entropy_25_Summon_Spirit_2_A
 002E90:KataPUMBSpellPack.esp,Kata_S_Entropy_75_Summon_Spirit_7,Summon Ghostly Vatyr,Entropy,Spell,FireAndForget,TargetLocation,185,168,3,,EGO - KataPUMB Spell Package.esp,Kata_B_Entropy_75_Summon_Spirit_7_C
 00081A:EGO - KataPUMB Spell Package.esp,Kata_S_Entropy_00_Summon_Spirit_Horse_2,Summon Ghostly War Horse,Entropy,Spell,FireAndForget,TargetLocation,170,1355,3,,EGO - KataPUMB Spell Package.esp,Kata_B_Entropy_25_Summon_Spirit_Horse_2_C
 086B0D:Skyrim.esm,_05E_SpellSummonGhostlyWolf,Summon Ghostly Wolf,Entropy,Spell,FireAndForget,TargetLocation,70,147,3,,Enderal SE - Gameplay Overhaul.esp,_05E_SpellBookSummonGhostlyWolf
+000822:mihailirongolem.esp,mihailirongolem_summon_spell,Summon Iron Golem,Entropy,Spell,FireAndForget,TargetLocation,412,412,0,,mihailirongolem.esp,mihailirongolem_summon_book
 010F56:KataPUMB_SpellPackage.esp,Kata_Spell_Summon_LostOne_I_Warrior,Summon Lost One (Rank I) - Warrior,Entropy,Spell,FireAndForget,TargetLocation,65,230,0.5,,KataPUMB_SpellPackage.esp,Kata_Spellbook_Summon_LostOne_I
 002E78:KataPUMBSpellPack.esp,Kata_S_Entropy_00_Summon_LostOne_1,Summon Lost One (Rank I): Warrior,Entropy,Spell,FireAndForget,TargetLocation,75,360,0.5,,KataPUMBSpellPack.esp,Kata_B_Entropy_00_Summon_LostOne1_W
 010F54:KataPUMB_SpellPackage.esp,Kata_Spell_Summon_LostOne_II_Archer,Summon Lost One (Rank II) - Archer,Entropy,Spell,FireAndForget,TargetLocation,95,230,0.5,,KataPUMB_SpellPackage.esp,Kata_Spellbook_Summon_LostOne_II
@@ -339,6 +378,7 @@ Form Key,Editor Id,Name,School,Type,Cast Type,Target Type,Base Cost,Computed Aut
 124EC5:Apocalypse - Magic of Skyrim.esp,WB_Con_Summon3_Spell_SummoningRune,Summoning Rune,Entropy,Spell,FireAndForget,TargetLocation,87,198,0.5,,Zenderal - Magic Patches.esp,WB_C050_SummoningRune_Book
 1AF89A:Triumvirate - Mage Archetypes.esp,TVR_Warlock_D050_Spell_WitchBolt,Witch Bolt,Entropy,Spell,FireAndForget,Aimed,76,168,0.5,,Zenderal - Magic Patches.esp,TVR_Warlock_D050_Book_WitchBolt
 12649C:Apocalypse - Magic of Skyrim.esp,WB_Alt_CrowdControl2_Spell_Wither,Wither,Entropy,Spell,FireAndForget,Aimed,40,62,0,,Zenderal - Magic Patches.esp,WB_A025_Wither_Book
+000823:KittySpellPack01.esl,_K01_AedricScepter,Aedric Scepter,Light Magic,Spell,FireAndForget,Self,125,46,0.5,,Zenderal - Unresolved References Cleanup.esp,_K01_SpellTomeAedricScepter
 00D230:KataPUMBSpellPack.esp,Kata_S_LightMagic_25_Aegis_1,Aegis (Rank I),Light Magic,Spell,FireAndForget,Self,50,1,0.6,,EGO - KataPUMB Spell Package.esp,Kata_B_LightMagic_25_Aegis_1_A
 00D237:KataPUMBSpellPack.esp,Kata_S_LightMagic_50_Aegis_2,Aegis (Rank II),Light Magic,Spell,FireAndForget,Self,88,1,0.6,,EGO - KataPUMB Spell Package.esp,Kata_B_LightMagic_50_Aegis_2_B
 00D233:KataPUMBSpellPack.esp,Kata_S_LightMagic_75_Aegis_3,Aegis (Rank III),Light Magic,Spell,FireAndForget,Self,126,1,0.6,,EGO - KataPUMB Spell Package.esp,Kata_B_LightMagic_75_Aegis_3_C
@@ -440,6 +480,7 @@ Form Key,Editor Id,Name,School,Type,Cast Type,Target Type,Base Cost,Computed Aut
 034D12:Apocalypse - Magic of Skyrim.esp,WB_Res_Disease2_Spell_Necroplague,Necroplague,Light Magic,Spell,FireAndForget,Aimed,66,103,0.5,,Zenderal - Magic Patches.esp,WB_R025_Necroplague_Book
 27F3B2:Triumvirate - Mage Archetypes.esp,TVR_Druid_R025_Spell_ParasiticGrowth,Parasitic Growth,Light Magic,Spell,FireAndForget,Aimed,40,62,0.5,,Zenderal - Magic Patches.esp,TVR_Druid_R025_Book_ParasiticGrowth
 15E721:Apocalypse - Magic of Skyrim.esp,WB_Res_HealCurse4_Spell_PoisonedChalice,Poisoned Chalice,Light Magic,Spell,FireAndForget,Aimed,62,251,0.5,,Zenderal - Magic Patches.esp,WB_R075_PoisonedChalice_Book
+000821:KittySpellPack01.esl,_K01_RadiantOppression,Radiant Oppression,Light Magic,Spell,Concentration,Aimed,480,630,0.5,,Zenderal - Unresolved References Cleanup.esp,_K01_SpellTomeRadiantOppression
 002238:KataPUMB_SpellPackage.esp,Kata_Spell_RecitalOfErodan,Recital of Erodan,Light Magic,Spell,FireAndForget,Self,100,100,3,,KataPUMB_SpellPackage.esp,Kata_SpellBook_RecitalOfErodan
 0008A8:Enderal SE - Gameplay Overhaul.esp,XionSpellPoisonResistance1,Resistance against Poison (Rank I),Light Magic,Spell,FireAndForget,Self,66,1776,0.75,,Enderal SE - Gameplay Overhaul.esp,XionPoisonResistance1
 0008A9:Enderal SE - Gameplay Overhaul.esp,XionSpellPoisonResistance2,Resistance against Poison (Rank II),Light Magic,Spell,FireAndForget,Self,105,3116,0.75,,Enderal SE - Gameplay Overhaul.esp,XionPoisonResistanceDUPLICATE003
@@ -558,6 +599,8 @@ Form Key,Editor Id,Name,School,Type,Cast Type,Target Type,Base Cost,Computed Aut
 0049F2:KataPUMB_SpellPackage.esp,Kata_Spell_FrostShield_V,Frost Shield (Rank V),Mentalism,Spell,FireAndForget,Self,168,609,0.5,,KataPUMB_SpellPackage.esp,Kata_SpellBook_FrostShield_V
 002E25:Apocalypse - Magic of Skyrim.esp,WB_Alt_CrowdControl3_Spell_TharnsPrison,Girathû's Prison,Mentalism,Spell,FireAndForget,Aimed,83,190,0,,Zenderal - Magic Patches.esp,WB_A050_TharnsPrison_Book
 0AAF9E:Apocalypse - Magic of Skyrim.esp,WB_Alt_Active4_Spell_GraceOfWater,Grace of Water,Mentalism,Spell,Concentration,Self,8,25,2,,Zenderal - Magic Patches.esp,WB_A075_GraceOfWater_Book
+000817:Supernova.esl,_SS_GravityPrison,Gravity Diamond,Mentalism,Spell,FireAndForget,Aimed,604,427,0.5,,Supernova.esl,_SS_SpellTomeGravityPrison
+000827:KittySpellPack01.esl,_K01_CelestialVortex,Gravity Well,Mentalism,Spell,FireAndForget,Aimed,97,80,0.5,,Zenderal - Prophecy.esp,_K01_SpellTomeCelestialVortex
 002E2D:KataPUMBSpellPack.esp,Kata_S_Mentalism_00_Flesh_Heliodor_1,Heliodor Body (Rank I),Mentalism,Spell,FireAndForget,Self,24,266,0.5,,KataPUMBSpellPack.esp,Kata_B_Mentalism_00_Flesh_Heliodor
 002E2F:KataPUMBSpellPack.esp,Kata_S_Mentalism_25_Flesh_Heliodor_2,Heliodor Body (Rank II),Mentalism,Spell,FireAndForget,Self,40,631,0.5,,KataPUMBSpellPack.esp,Kata_B_Mentalism_25_Flesh_Heliodor
 002E33:KataPUMBSpellPack.esp,Kata_S_Mentalism_75_Flesh_Heliodor_4,Heliodor Body (Rank IV),Mentalism,Spell,FireAndForget,Self,99,1353,0.5,,KataPUMBSpellPack.esp,Kata_B_Mentalism_75_Flesh_Heliodor
@@ -585,6 +628,7 @@ Form Key,Editor Id,Name,School,Type,Cast Type,Target Type,Base Cost,Computed Aut
 002DD3:KataPUMBSpellPack.esp,Kata_S_Mentalism_00_MaximizeMagic_1,Maximize Magic (Rank I),Mentalism,Spell,FireAndForget,Self,25,542,1.6,,KataPUMBSpellPack.esp,Kata_B_Mentalism_00_MaximizeMagic
 002DD8:KataPUMBSpellPack.esp,Kata_S_Mentalism_75_MaximizeMagic_4,Maximize Magic (Rank IV),Mentalism,Spell,FireAndForget,Self,75,3184,1.6,,KataPUMBSpellPack.esp,Kata_B_Mentalism_75_MaximizeMagic_4
 0A59D5:Apocalypse - Magic of Skyrim.esp,WB_Alt_Teleport5_Spell_Milestones,Milestones,Mentalism,Spell,FireAndForget,TargetLocation,241,1400,4,,Zenderal - Magic Patches.esp,WB_A100_Milestones_Book
+000831:KittySpellPack01.esl,_K01_NaturesFury,Nature's Fury,Mentalism,Spell,FireAndForget,Aimed,165,35,0.5,,KittySpellPack01.esl,_K01_SpellTomeNaturesFury
 025EB2:Triumvirate - Mage Archetypes.esp,TVR_Shadow_A100_Spell_NightGate,Night Gate,Mentalism,Spell,FireAndForget,TargetLocation,126,1225,3,,Zenderal - Magic Patches.esp,TVR_Shadow_A100_Book_NightGate
 000800:xxOpenSpells.esp,xx_OpenLockAdept,Ondusi's Key (Adept),Mentalism,Spell,FireAndForget,Aimed,40,0,1,,xxOpenSpells.esp,xx_SpellBookOpen2
 000801:xxOpenSpells.esp,xx_OpenLockApprentice,Ondusi's Key (Apprentice),Mentalism,Spell,FireAndForget,Aimed,24,0,1,,xxOpenSpells.esp,xx_SpellBookOpen1
@@ -622,12 +666,12 @@ Form Key,Editor Id,Name,School,Type,Cast Type,Target Type,Base Cost,Computed Aut
 01EFD5:Enderal - Forgotten Stories.esm,_45E_FS_SpectralChestSP,Spectral Chest (Rank III),Mentalism,Spell,FireAndForget,Self,162,978,1,,Enderal SE - Gameplay Overhaul.esp,_45E_FS_Spell_SpectralChest
 161610:Apocalypse - Magic of Skyrim.esp,WB_Alt_Metamagic4_Spell_SilmanesSpellSentinel,Spell Sentinel,Mentalism,Spell,FireAndForget,Self,99,400,3,,Zenderal - Magic Patches.esp,WB_A075_SilmanesSpellSentinel_Book
 006A30:Apocalypse - Magic of Skyrim.esp,WB_Alt_Metamagic3_Spell_SpellTwine,Spell Twine,Mentalism,Spell,FireAndForget,Self,55,125,3,,Zenderal - Magic Patches.esp,WB_A050_SpellTwine_Book
-085607:Skyrim.esm,_01E_SpellSpellWard,Spell Ward (Rank I),Mentalism,Spell,Concentration,Self,6,117,0,,Enderal SE - Gameplay Overhaul.esp,_01E_SpellBookSpellWard
-085654:Skyrim.esm,_10E_SpellSpellWard,Spell Ward (Rank II),Mentalism,Spell,Concentration,Self,11,172,0,,Enderal SE - Gameplay Overhaul.esp,_10E_SpellBookSpellWard
-085655:Skyrim.esm,_20E_SpellSpellWard,Spell Ward (Rank III),Mentalism,Spell,Concentration,Self,17,247,0,,Enderal SE - Gameplay Overhaul.esp,_20E_SpellBookSpellWard
-0F858C:Skyrim.esm,_30E_SpellSpellWard,Spell Ward (Rank IV),Mentalism,Spell,Concentration,Self,24,362,0,,Enderal SE - Gameplay Overhaul.esp,_30E_SpellBookSpellWard
-0F858E:Skyrim.esm,_40E_SpellSpellWard,Spell Ward (Rank V),Mentalism,Spell,Concentration,Self,32,496,0,,Enderal SE - Gameplay Overhaul.esp,_40E_SpellBookSpellWard
-0F858D:Skyrim.esm,_50E_SpellSpellWard,Spell Ward (Rank VI),Mentalism,Spell,Concentration,Self,41,654,0,,Enderal SE - Gameplay Overhaul.esp,_50E_SpellBookSpellWard
+085607:Skyrim.esm,_01E_SpellSpellWard,Spell Ward (Rank I),Mentalism,Spell,FireAndForget,Self,32,111,0.3,,WardsShellVariantEnderal.esp,_01E_SpellBookSpellWard
+085654:Skyrim.esm,_10E_SpellSpellWard,Spell Ward (Rank II),Mentalism,Spell,FireAndForget,Self,56,198,0.3,,WardsShellVariantEnderal.esp,_10E_SpellBookSpellWard
+085655:Skyrim.esm,_20E_SpellSpellWard,Spell Ward (Rank III),Mentalism,Spell,FireAndForget,Self,98,336,0.3,,WardsShellVariantEnderal.esp,_20E_SpellBookSpellWard
+0F858C:Skyrim.esm,_30E_SpellSpellWard,Spell Ward (Rank IV),Mentalism,Spell,FireAndForget,Self,140,537,0.3,,WardsShellVariantEnderal.esp,_30E_SpellBookSpellWard
+0F858E:Skyrim.esm,_40E_SpellSpellWard,Spell Ward (Rank V),Mentalism,Spell,FireAndForget,Self,203,760,0.3,,WardsShellVariantEnderal.esp,_40E_SpellBookSpellWard
+0F858D:Skyrim.esm,_50E_SpellSpellWard,Spell Ward (Rank VI),Mentalism,Spell,FireAndForget,Self,240,1084,0.3,,WardsShellVariantEnderal.esp,_50E_SpellBookSpellWard
 0083E6:Enderal SE - Gameplay Overhaul.esp,XionSpellDuration,Stable Spellwork (Rank I),Mentalism,Spell,FireAndForget,Self,60,903,0.75,,Enderal SE - Gameplay Overhaul.esp,XionDuration1
 0083EB:Enderal SE - Gameplay Overhaul.esp,XionSpellDuration2,Stable Spellwork (Rank II),Mentalism,Spell,FireAndForget,Self,100,1411,0.75,,Enderal SE - Gameplay Overhaul.esp,XionDuration2
 0083F9:Enderal SE - Gameplay Overhaul.esp,XionSpellDuration3,Stable Spellwork (Rank III),Mentalism,Spell,FireAndForget,Self,145,1936,0.75,,Enderal SE - Gameplay Overhaul.esp,XionDuration3
@@ -646,7 +690,16 @@ Form Key,Editor Id,Name,School,Type,Cast Type,Target Type,Base Cost,Computed Aut
 001CCA:Enderal SE - Gameplay Overhaul.esp,XionSpellWaterwalk,Waterwalking,Mentalism,Spell,Concentration,Self,6,10,0.1,,Enderal SE - Gameplay Overhaul.esp,XionWaterwalkDUPLICATE001
 191252:Triumvirate - Mage Archetypes.esp,TVR_Druid_A050_Spell_Wildshape,Wildshape,Mentalism,Spell,FireAndForget,Self,67,147,0,,Zenderal - Magic Patches.esp,TVR_Druid_A050_Book_Wildshape
 005F2B:Apocalypse - Magic of Skyrim.esp,WB_Alt_Buff5_Spell_WindRunning,Wind Running,Mentalism,Spell,FireAndForget,Self,130,753,0,,Zenderal - Magic Patches.esp,WB_A100_WindRunning_Book
+000E52:Shatterveil.esp,shvl_ShatterstepSpell,Blink Step,Psionics,LesserPower,FireAndForget,Self,20,1,0,,Zenderal - Prophecy.esp,shvl_ShatterstepBook
+000E3B:Shatterveil.esp,shvl_ShrapnelDecoyAdeptSpell,Adept Bursting Effigy,Psionics,Spell,FireAndForget,Self,260,3,0,,Shatterveil.esp,shvl_ShrapnelDecoyAdeptBook
+000E47:Shatterveil.esp,shvl_GlassVolleyAdeptSpell,Adept Splinter Volley,Psionics,Spell,FireAndForget,Aimed,90,16,0.5,,Shatterveil.esp,shvl_GlassVolleyAdeptBook
+000F11:Shatterveil.esp,shvl_TwinDecoysAdeptSpell,Adept Twin Effigies,Psionics,Spell,FireAndForget,Self,76,4,0,,Zenderal - Prophecy.esp,shvl_TwinDecoysAdeptBook
+000F0D:Shatterveil.esp,shvl_VeilDecoyAdeptSpell,Adept Veil Effigy,Psionics,Spell,FireAndForget,Self,190,4,0,,Shatterveil.esp,shvl_VeilDecoyAdeptBook
+000E60:Shatterveil.esp,shvl_VeilstepAdeptSpell,Adept Veilstep,Psionics,Spell,FireAndForget,Self,190,130,0,,Shatterveil.esp,shvl_VeilstepAdeptBook
+000F0C:Shatterveil.esp,shvl_VeilDecoyApprenticeSpell,Apprentice Veil Effigy,Psionics,Spell,FireAndForget,Self,110,3,0,,Shatterveil.esp,shvl_VeilDecoyApprenticeBook
 1132DA:Apocalypse - Magic of Skyrim.esp,WB_Ill_Antimage2_Spell_Backlash,Backlash,Psionics,Spell,FireAndForget,Aimed,16,25,0.2,,Zenderal - Magic Patches.esp,WB_I025_Backlash_Book
+000E59:Shatterveil.esp,shvl_GlassPrisonSpell,Binding Cage,Psionics,Spell,FireAndForget,Aimed,180,0,0.5,,Shatterveil.esp,shvl_GlassPrisonBook
+000E3A:Shatterveil.esp,shvl_ShrapnelDecoyApprenticeSpell,Bursting Effigy,Psionics,Spell,FireAndForget,Self,150,3,0,,Shatterveil.esp,shvl_ShrapnelDecoyApprenticeBook
 0047EF:KataPUMBSpellPack.esp,Kata_S_Psionics_75_ChaoticAura_1,Chaotic Aura (Rank I),Psionics,Spell,FireAndForget,Self,96,794,0.5,,KataPUMBSpellPack.esp,Kata_B_Psionics_75_ChaoticAura
 0047F0:KataPUMBSpellPack.esp,Kata_S_Psionics_99_ChaoticAura_2,Chaotic Aura (Rank II),Psionics,Spell,FireAndForget,Self,210,4663,1.5,,KataPUMBSpellPack.esp,Kata_B_Psionics_99_ChaoticAura
 118051:Skyrim.esm,_00E_SpellClairvoyance,Clairvoyance,Psionics,Spell,Concentration,Self,15,25,0,,Skyrim.esm,_00E_SpellBookClairvoyance
@@ -674,11 +727,17 @@ Form Key,Editor Id,Name,School,Type,Cast Type,Target Type,Base Cost,Computed Aut
 01FE18:Enderal - Forgotten Stories.esm,_34E_FS_Dreameater,Dreameater (Rank IV),Psionics,Spell,FireAndForget,Aimed,61,106,0.6,,Enderal SE - Gameplay Overhaul.esp,_34E_FS_Spell_Dreameater
 01FE19:Enderal - Forgotten Stories.esm,_44E_FS_Dreameater,Dreameater (Rank V),Psionics,Spell,FireAndForget,Aimed,76,138,0.6,,Enderal SE - Gameplay Overhaul.esp,_44E_FS_Spell_Dreameater
 01FE1C:Enderal - Forgotten Stories.esm,_54E_FS_Dreameater,Dreameater (Rank VI),Psionics,Spell,FireAndForget,Aimed,92,176,0.6,,Enderal SE - Gameplay Overhaul.esp,_54E_FS_Spell_Dreameater
+000E4F:Shatterveil.esp,shvl_MirrorSwapSpell,Effigy Swap,Psionics,Spell,FireAndForget,Self,90,1,0,,Shatterveil.esp,shvl_MirrorSwapBook
 0A4EF7:Apocalypse - Magic of Skyrim.esp,WB_Ill_PassthroughDmg4_Spell_EmpathicAgony,Empathic Agony,Psionics,Spell,FireAndForget,Aimed,90,366,0.5,,Zenderal - Magic Patches.esp,WB_I075_EmpathicAgony_Book
 0306AC:Apocalypse - Magic of Skyrim.esp,WB_Ill_Command4_Spell_EnslaveTheWeak,Enslave the Weak,Psionics,Spell,FireAndForget,Aimed,160,650,3,,Zenderal - Magic Patches.esp,WB_I075_EnslaveTheWeak_Book
 037332:Apocalypse - Magic of Skyrim.esp,WB_Ill_Simulacrum3_Spell_EvilTwin,Evil Twin,Psionics,Spell,Concentration,Self,27,33,3,,Zenderal - Magic Patches.esp,WB_I050_EvilTwin_Book
 1CDEED:Triumvirate - Mage Archetypes.esp,TVR_Cleric_I025_Spell_Exile,Exile,Psionics,Spell,FireAndForget,Aimed,64,98,0.5,,Zenderal - Magic Patches.esp,TVR_Cleric_I025_Book_Exile
 1DD20C:Triumvirate - Mage Archetypes.esp,TVR_Cleric_I100_Spell_Exodus,Exodus,Psionics,Spell,FireAndForget,Self,119,1156,4,,Zenderal - Magic Patches.esp,TVR_Cleric_I100_Book_Exodus
+000E3C:Shatterveil.esp,shvl_ShrapnelDecoyExpertSpell,Expert Bursting Effigy,Psionics,Spell,FireAndForget,Self,420,3,0,,Shatterveil.esp,shvl_ShrapnelDecoyExpertBook
+000E48:Shatterveil.esp,shvl_GlassVolleyExpertSpell,Expert Splinter Volley,Psionics,Spell,FireAndForget,Aimed,150,21,0.5,,Shatterveil.esp,shvl_GlassVolleyExpertBook
+000F12:Shatterveil.esp,shvl_TwinDecoysExpertSpell,Expert Twin Effigies,Psionics,Spell,FireAndForget,Self,97,5,0,,Zenderal - Prophecy.esp,shvl_TwinDecoysExpertBook
+000F0E:Shatterveil.esp,shvl_VeilDecoyExpertSpell,Expert Veil Effigy,Psionics,Spell,FireAndForget,Self,290,5,0,,Shatterveil.esp,shvl_VeilDecoyExpertBook
+000E61:Shatterveil.esp,shvl_VeilstepExpertSpell,Expert Veilstep,Psionics,Spell,FireAndForget,Self,320,178,0,,Shatterveil.esp,shvl_VeilstepExpertBook
 043CE1:Apocalypse - Magic of Skyrim.esp,WB_Ill_PassthroughDmg3_Spell_FigmentOfPain,Figment of Pain,Psionics,Spell,FireAndForget,TargetActor,96,219,0.5,,Zenderal - Magic Patches.esp,WB_I050_FigmentOfPain_Book
 15B849:Apocalypse - Magic of Skyrim.esp,WB_Ill_Simulacrum4_Spell_FoldIntoEther,Fold Into Ether,Psionics,Spell,FireAndForget,Aimed,147,275,0.2,,Zenderal - Magic Patches.esp,WB_I075_FoldIntoEther_Book
 224119:Triumvirate - Mage Archetypes.esp,TVR_Warlock_I025_Spell_Frailty,Frailty,Psionics,Spell,FireAndForget,TargetLocation,54,82,0.5,,Zenderal - Magic Patches.esp,TVR_Warlock_I025_Book_Frailty
@@ -686,6 +745,7 @@ Form Key,Editor Id,Name,School,Type,Cast Type,Target Type,Base Cost,Computed Aut
 00AAE8:Apocalypse - Magic of Skyrim.esp,WB_Ill_Invis4_Spell_Ghostwalk,Ghostwalk,Psionics,Spell,FireAndForget,Self,111,450,0.5,,Zenderal - Magic Patches.esp,WB_I075_Ghostwalk_Book
 0C74EA:Apocalypse - Magic of Skyrim.esp,WB_Ill_PassthroughDmg5_Spell_HarrowingDirge,Harrowing Dirge,Psionics,Spell,FireAndForget,Aimed,111,643,3,,Zenderal - Magic Patches.esp,WB_I100_HarrowingDirge_Book
 046DC4:Apocalypse - Magic of Skyrim.esp,WB_Ill_Invis5_Spell_HiddenCobra,Hidden Cobra,Psionics,Spell,FireAndForget,TargetActor,119,689,3,,Zenderal - Magic Patches.esp,WB_I100_HiddenCobra_Book
+00082E:KittySpellPack01.esl,_K01_HollowjackLamp,Hollowjack Lantern,Psionics,Spell,FireAndForget,Self,359,778,0.5,,KittySpellPack01.esl,_K01_SpellTomeHollowjackLamp
 03682F:Apocalypse - Magic of Skyrim.esp,WB_Ill_TempDmg2_Spell_IllusoryFlames,Illusory Flames,Psionics,Spell,Concentration,Aimed,16,19,0.5,,Zenderal - Magic Patches.esp,WB_I025_IllusoryFlames_Book
 032C8B:Apocalypse - Magic of Skyrim.esp,WB_Ill_TempDmg3_Spell_IllusoryPyre,Illusory Pyre,Psionics,Spell,FireAndForget,TargetActor,61,140,0.5,,Zenderal - Magic Patches.esp,WB_I050_IllusoryPyre_Book
 0047BA:KataPUMBSpellPack.esp,Kata_S_Psionics_50_Inspire_1,Inspiring Aura (Rank I),Psionics,Spell,FireAndForget,Self,105,2658,0.5,,EGO - KataPUMB Spell Package.esp,Kata_B_Psionics_50_Inspire_B
@@ -700,6 +760,12 @@ Form Key,Editor Id,Name,School,Type,Cast Type,Target Type,Base Cost,Computed Aut
 00B347:KataPUMB_SpellPackage.esp,Kata_Spell_Mantra_III_Pain_I,Mantra of Pain (One Handed),Psionics,Spell,FireAndForget,Self,80,2653,3,,KataPUMB_SpellPackage.esp,Kata_SpellBook_Mantra_III_Pain_I
 00B345:KataPUMB_SpellPackage.esp,Kata_Spell_Mantra_III_Pain_II,Mantra of Pain (Two Handed),Psionics,Spell,FireAndForget,Self,80,2653,3,,KataPUMB_SpellPackage.esp,Kata_SpellBook_Mantra_III_Pain_II
 00B349:KataPUMB_SpellPackage.esp,Kata_Spell_Mantra_IV_Resolve,Mantra of Resolve,Psionics,Spell,FireAndForget,Self,180,1237,3,,KataPUMB_SpellPackage.esp,Kata_SpellBook_Mantra_IV_Resolve
+000E3D:Shatterveil.esp,shvl_ShrapnelDecoyMasterSpell,Master Bursting Effigy,Psionics,Spell,FireAndForget,Self,1000,3,0,,Shatterveil.esp,shvl_ShrapnelDecoyMasterBook
+000E49:Shatterveil.esp,shvl_GlassVolleyMasterSpell,Master Splinter Volley,Psionics,Spell,FireAndForget,Aimed,300,26,1,,Shatterveil.esp,shvl_GlassVolleyMasterBook
+000F13:Shatterveil.esp,shvl_TwinDecoysMasterSpell,Master Twin Effigies,Psionics,Spell,FireAndForget,Self,124,7,0,,Zenderal - Prophecy.esp,shvl_TwinDecoysMasterBook
+000F0F:Shatterveil.esp,shvl_VeilDecoyMasterSpell,Master Veil Effigy,Psionics,Spell,FireAndForget,Self,520,7,0,,Shatterveil.esp,shvl_VeilDecoyMasterBook
+000F21:Shatterveil.esp,shvl_VeilbladeMasterSpell,Master Veilblade,Psionics,Spell,FireAndForget,Self,750,7,0,,Shatterveil.esp,shvl_VeilbladeMasterBook
+000E62:Shatterveil.esp,shvl_VeilstepMasterSpell,Master Veilstep,Psionics,Spell,FireAndForget,Self,600,253,0,,Shatterveil.esp,shvl_VeilstepMasterBook
 01EFDD:Enderal - Forgotten Stories.esm,_25E_FS_Mesmerize,Mesmerize,Psionics,Spell,FireAndForget,Aimed,110,395,0.75,,Enderal SE - Gameplay Overhaul.esp,_25E_FS_Spell_Mesmerize
 01EFDA:Enderal - Forgotten Stories.esm,_10E_FS_Mesmerize,Mesmerize (Rank I),Psionics,Spell,FireAndForget,Aimed,75,309,0.75,,Enderal SE - Gameplay Overhaul.esp,_10E_FS_Spell_Mesmerize
 01EFDE:Enderal - Forgotten Stories.esm,_40E_FS_Mesmerize,Mesmerize (Rank III),Psionics,Spell,FireAndForget,Aimed,165,1162,0.75,,Enderal SE - Gameplay Overhaul.esp,_40E_FS_Spell_Mesmerize
@@ -724,6 +790,7 @@ Form Key,Editor Id,Name,School,Type,Cast Type,Target Type,Base Cost,Computed Aut
 31C5B8:Triumvirate - Mage Archetypes.esp,TVR_Shadow_I100_Spell_Nightfall,Nightfall,Psionics,Spell,FireAndForget,Self,128,1245,0,,Zenderal - Magic Patches.esp,TVR_Shadow_I100_Book_Nightfall
 000878:Enderal SE - Gameplay Overhaul.esp,XionSpellNightmare,Nightmare,Psionics,Spell,FireAndForget,TargetActor,73,1116,0.5,,Enderal SE - Gameplay Overhaul.esp,XionNightmareDUPLICATE001
 1D8106:Triumvirate - Mage Archetypes.esp,TVR_Cleric_I075_Spell_Obedience,Obedience,Psionics,Spell,FireAndForget,Aimed,97,355,0.5,,Zenderal - Magic Patches.esp,TVR_Cleric_I075_Book_Obedience
+000E55:Shatterveil.esp,shvl_PrismWardSpell,Orbit Ward,Psionics,Spell,FireAndForget,Self,200,7,0,,Shatterveil.esp,shvl_PrismWardBook
 08558A:Apocalypse - Magic of Skyrim.esp,WB_Ill_Simulacrum1_Spell_PaleShadow,Pale Shadow,Psionics,Spell,FireAndForget,Aimed,21,40,0.5,,Zenderal - Magic Patches.esp,WB_I000_PaleShadow_Book
 119BD7:Skyrim.esm,_00E_Panik,Panic (Rank I),Psionics,Spell,FireAndForget,Aimed,26,26,0.5,,Enderal SE - Gameplay Overhaul.esp,_05E_SpellBookPanic
 13744E:Skyrim.esm,_13E_Panik,Panic (Rank II),Psionics,Spell,FireAndForget,Aimed,42,63,0.5,,Enderal SE - Gameplay Overhaul.esp,_13E_SpellBookPanic
@@ -745,6 +812,7 @@ Form Key,Editor Id,Name,School,Type,Cast Type,Target Type,Base Cost,Computed Aut
 01E8D6:Enderal - Forgotten Stories.esm,_30E_FS_Psychose,Psychosis (Rank IV),Psionics,Spell,FireAndForget,Aimed,46,36,0.3,,Enderal SE - Gameplay Overhaul.esp,_30E_FS_Spell_Psychose
 01E8D7:Enderal - Forgotten Stories.esm,_48E_FS_Psychose,Psychosis (Rank V),Psionics,Spell,FireAndForget,Aimed,57,48,0.3,,Enderal SE - Gameplay Overhaul.esp,_48E_FS_Spell_Psychose
 01E8D8:Enderal - Forgotten Stories.esm,_54E_FS_Psychose,Psychosis (Rank VI),Psionics,Spell,FireAndForget,Aimed,68,62,0.3,,Enderal SE - Gameplay Overhaul.esp,_54E_FS_Spell_Psychose
+00082F:KittySpellPack01.esl,_K01_PsijicRaceAgainstTime,Race Against Time,Psionics,Spell,FireAndForget,Self,264,2,0.5,,KittySpellPack01.esl,_K01_SpellTomeRaceAgainstTime
 3727C1:Triumvirate - Mage Archetypes.esp,TVR_Shadow_I050_Spell_RevealSecrets,Reveal Secrets,Psionics,Spell,FireAndForget,Self,65,143,0.5,,Zenderal - Magic Patches.esp,TVR_Shadow_I050_Book_RevealSecrets
 0321BA:Apocalypse - Magic of Skyrim.esp,WB_Ill_TempDmg5_Spell_ScreamOfPain,Scream of Pain,Psionics,Spell,FireAndForget,Self,277,1607,2.5,,Zenderal - Magic Patches.esp,WB_I100_ScreamOfPain_Book
 03789F:Apocalypse - Magic of Skyrim.esp,WB_Ill_Simulacrum4_Spell_Seidstone,Seidstone,Psionics,Spell,FireAndForget,Aimed,85,344,0,,Zenderal - Magic Patches.esp,WB_I075_Seidstone_Book
@@ -764,6 +832,7 @@ Form Key,Editor Id,Name,School,Type,Cast Type,Target Type,Base Cost,Computed Aut
 001CCC:Enderal SE - Gameplay Overhaul.esp,XionSpellRuneCalm,Soothing Rune,Psionics,Spell,FireAndForget,TargetLocation,105,0,1.1,,Enderal SE - Gameplay Overhaul.esp,XionCharmRune
 085579:Apocalypse - Magic of Skyrim.esp,WB_Ill_Simulacrum5_Spell_SpectralWarband,Spectral Warband,Psionics,Spell,FireAndForget,Self,216,1256,3,,Zenderal - Magic Patches.esp,WB_I100_SpectralWarband_Book
 1D2FF0:Triumvirate - Mage Archetypes.esp,TVR_Cleric_I050_Spell_SpiritGuardian,Spirit Guardian,Psionics,Spell,FireAndForget,Self,111,244,0.5,,Zenderal - Magic Patches.esp,TVR_Cleric_I050_Book_SpiritGuardian
+000E46:Shatterveil.esp,shvl_GlassVolleyApprenticeSpell,Splinter Volley,Psionics,Spell,FireAndForget,Aimed,45,12,0.5,,Shatterveil.esp,shvl_GlassVolleyApprenticeBook
 1D3000:Triumvirate - Mage Archetypes.esp,TVR_Cleric_I000_Spell_Suggestion,Suggestion,Psionics,Spell,FireAndForget,Aimed,27,42,0,,Zenderal - Magic Patches.esp,TVR_Cleric_I000_Book_Suggestion
 002E88:KataPUMBSpellPack.esp,Kata_S_Psionics_25_Summon_Spirit_3_,Summon Spirit (Rank II): Pus Beetle,Psionics,Spell,FireAndForget,TargetLocation,79,360,0.5,,KataPUMBSpellPack.esp,Kata_B_Psionics_25_Summon_Spirit_3
 002E8A:KataPUMBSpellPack.esp,Kata_S_Psionics_50_Summon_Spirit_4,Summon Spirit (Rank III): Leopard,Psionics,Spell,FireAndForget,TargetLocation,96,360,0.5,,KataPUMBSpellPack.esp,Kata_B_Psionics_50_Summon_Spirit_4
@@ -772,10 +841,17 @@ Form Key,Editor Id,Name,School,Type,Cast Type,Target Type,Base Cost,Computed Aut
 002E92:KataPUMBSpellPack.esp,Kata_S_Psionics_99_Summon_Spirit_8,Summon Spirit (Rank V): Mammoth,Psionics,Spell,FireAndForget,TargetLocation,168,360,0.5,,KataPUMBSpellPack.esp,Kata_B_Psionics_99_Summon_Spirit_8
 002E94:KataPUMBSpellPack.esp,Kata_S_Psionics_99_Summon_Spirit_9,Summon Spirit (Rank VI): Colossus,Psionics,Spell,FireAndForget,TargetLocation,210,360,0.5,,KataPUMBSpellPack.esp,Kata_B_Psionics_99_Summon_Spirit_9
 00BB22:Apocalypse - Magic of Skyrim.esp,WB_Ill_Antimage2_Spell_Thoughtsteal,Thoughtsteal,Psionics,Spell,FireAndForget,Aimed,64,100,0.5,,Zenderal - Magic Patches.esp,WB_I025_Thoughtsteal_Book
+000F10:Shatterveil.esp,shvl_TwinDecoysApprenticeSpell,Twin Effigies,Psionics,Spell,FireAndForget,Self,53,3,0,,Zenderal - Prophecy.esp,shvl_TwinDecoysApprenticeBook
+000F22:Shatterveil.esp,shvl_VeilbladeTwinsSpell,Twin Veilblades,Psionics,Spell,FireAndForget,Self,1300,7,0,,Shatterveil.esp,shvl_VeilbladeTwinsBook
 001CCB:Enderal SE - Gameplay Overhaul.esp,XionSpellSilenceUNUSED,Unstable Thoughts,Psionics,Spell,FireAndForget,Aimed,63,0,0.5,,Enderal SE - Gameplay Overhaul.esp,XionSilence
 037E24:Apocalypse - Magic of Skyrim.esp,WB_Ill_Invis4_Spell_Vanish,Vanish,Psionics,Spell,FireAndForget,Self,168,680,3,,Zenderal - Magic Patches.esp,WB_I075_Vanish_Book
+000F0B:Shatterveil.esp,shvl_VeilDecoyNoviceSpell,Veil Effigy,Psionics,Spell,FireAndForget,Self,45,2,0,,Shatterveil.esp,shvl_VeilDecoyNoviceBook
 15B847:Apocalypse - Magic of Skyrim.esp,WB_Ill_Invis4_Spell_HrormirsMisdirection,Veil of Misdirection,Psionics,Spell,FireAndForget,TargetActor,74,301,0.5,,Zenderal - Magic Patches.esp,WB_I075_HrormirsMisdirection_Book
+000F20:Shatterveil.esp,shvl_VeilbladeExpertSpell,Veilblade,Psionics,Spell,FireAndForget,Self,420,4,0,,Shatterveil.esp,shvl_VeilbladeExpertBook
+000E5F:Shatterveil.esp,shvl_VeilstepApprenticeSpell,Veilstep,Psionics,Spell,FireAndForget,Self,110,83,0,,Shatterveil.esp,shvl_VeilstepApprenticeBook
 22411C:Triumvirate - Mage Archetypes.esp,TVR_Warlock_I000_Spell_Weaken,Weaken,Psionics,Spell,FireAndForget,TargetLocation,33,50,0.5,,Zenderal - Magic Patches.esp,TVR_Warlock_I000_Book_Weaken
 05E21C:Apocalypse - Magic of Skyrim.esp,WB_Ill_TempDmg5_Spell_Wyrd,Wyrd,Psionics,Spell,FireAndForget,Self,189,1100,3,,Zenderal - Magic Patches.esp,WB_I100_Wyrd_Book
+00084B:KittyClass_DarkWarrior.esp,_CDW__ClassToggle,Dark Warrior,,LesserPower,FireAndForget,Self,0,0,0.5,,KittyClass_DarkWarrior.esp,_CDW_SpellTomeClass
 03C5F5:Skyrim.esm,_00E_Teleport_MarkSpell,Mark,,LesserPower,FireAndForget,Self,100,0,3,,Enderal SE - Gameplay Overhaul.esp,_00E_SpellBookTeleportMark
 03C5F6:Skyrim.esm,_00E_Teleport_ReturnSpell,Return,,LesserPower,FireAndForget,Self,125,0,3,,Enderal SE - Gameplay Overhaul.esp,_00E_SpellBookTeleportReturn
+0008AE:Aero.esl,_AV_PLAYER_Power_SummonVoidThrasherInitial,Summon Fallingstar Thrasher,,Power,FireAndForget,Aimed,0,0,0.5,,Aero.esl,_AV_PowerTomeSpawnBoss_X

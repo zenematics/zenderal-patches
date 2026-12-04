@@ -3,6 +3,503 @@
   "recordType": "SCRL",
   "records": [
     {
+      "formKey": "000818:Supernova.esl",
+      "editorId": "_SS_Scroll1",
+      "name": "Scroll of Celestial Rays",
+      "type": "Spell",
+      "castType": "3",
+      "targetType": "Aimed",
+      "cost": {
+        "baseCost": 0,
+        "manualCostCalc": true,
+        "computedAutoCost": 232
+      },
+      "chargeTime": 0.5,
+      "castDuration": 0,
+      "range": 0,
+      "value": 250,
+      "weight": 0.5,
+      "keywords": [
+        {
+          "formKey": "0A0E57:Skyrim.esm",
+          "editorId": "VendorItemScroll"
+        }
+      ],
+      "flags": [
+        "ManualCostCalc"
+      ],
+      "effects": [
+        {
+          "index": 0,
+          "baseEffect": {
+            "formKey": "000809:Supernova.esl",
+            "editorId": "_SS_CelestialRaysMGEF",
+            "name": "Starlance"
+          },
+          "magnitude": 120,
+          "area": 0,
+          "duration": 0,
+          "effectCost": 232,
+          "archetype": "ValueModifier",
+          "actorValue": "Fame"
+        }
+      ],
+      "provenance": {
+        "definedIn": "Supernova.esl",
+        "isNewRecord": true,
+        "isInjected": false,
+        "winner": "Zenderal - Unresolved References Cleanup.esp",
+        "winnerLoadOrderIndex": 493,
+        "chain": [
+          "Supernova.esl",
+          "Zenderal - Unresolved References Cleanup.esp"
+        ],
+        "winnerHeaderVersion": 1.71,
+        "winnerNeedsBees": false
+      }
+    },
+    {
+      "formKey": "000819:Supernova.esl",
+      "editorId": "_SS_Scroll2",
+      "name": "Scroll of Stardust",
+      "type": "Spell",
+      "castType": "3",
+      "targetType": "Aimed",
+      "cost": {
+        "baseCost": 0,
+        "manualCostCalc": true,
+        "computedAutoCost": 108
+      },
+      "chargeTime": 0.5,
+      "castDuration": 0,
+      "range": 0,
+      "value": 250,
+      "weight": 0.5,
+      "keywords": [
+        {
+          "formKey": "0A0E57:Skyrim.esm",
+          "editorId": "VendorItemScroll"
+        }
+      ],
+      "flags": [
+        "ManualCostCalc"
+      ],
+      "effects": [
+        {
+          "index": 0,
+          "baseEffect": {
+            "formKey": "00080A:Supernova.esl",
+            "editorId": "_SS_StardustMGEF",
+            "name": "Falling Star"
+          },
+          "magnitude": 60,
+          "area": 0,
+          "duration": 0,
+          "effectCost": 108,
+          "archetype": "ValueModifier",
+          "actorValue": "Morality"
+        }
+      ],
+      "provenance": {
+        "definedIn": "Supernova.esl",
+        "isNewRecord": true,
+        "isInjected": false,
+        "winner": "Zenderal - Unresolved References Cleanup.esp",
+        "winnerLoadOrderIndex": 493,
+        "chain": [
+          "Supernova.esl",
+          "Zenderal - Unresolved References Cleanup.esp"
+        ],
+        "winnerHeaderVersion": 1.71,
+        "winnerNeedsBees": false
+      }
+    },
+    {
+      "formKey": "00081A:Supernova.esl",
+      "editorId": "_SS_Scroll3",
+      "name": "Scroll of Gravity Diamond",
+      "type": "Spell",
+      "castType": "3",
+      "targetType": "Aimed",
+      "cost": {
+        "baseCost": 0,
+        "manualCostCalc": true,
+        "computedAutoCost": 427
+      },
+      "chargeTime": 0.5,
+      "castDuration": 0,
+      "range": 0,
+      "value": 250,
+      "weight": 0.5,
+      "keywords": [
+        {
+          "formKey": "0A0E57:Skyrim.esm",
+          "editorId": "VendorItemScroll"
+        }
+      ],
+      "flags": [
+        "ManualCostCalc"
+      ],
+      "effects": [
+        {
+          "index": 0,
+          "baseEffect": {
+            "formKey": "00080D:Supernova.esl",
+            "editorId": "_SS_GravityDiamondMGEF",
+            "name": "Gravity Diamond"
+          },
+          "magnitude": 100,
+          "area": 0,
+          "duration": 13,
+          "effectCost": 423,
+          "archetype": "PeakValueModifier",
+          "actorValue": "SpeedMult"
+        },
+        {
+          "index": 1,
+          "baseEffect": {
+            "formKey": "00080E:Supernova.esl",
+            "editorId": "_SS_GravityDiamondCooldownMGEF",
+            "name": "Gravity Diamond"
+          },
+          "magnitude": 1,
+          "area": 0,
+          "duration": 20,
+          "effectCost": 4,
+          "archetype": "Script"
+        }
+      ],
+      "provenance": {
+        "definedIn": "Supernova.esl",
+        "isNewRecord": true,
+        "isInjected": false,
+        "winner": "Zenderal - Unresolved References Cleanup.esp",
+        "winnerLoadOrderIndex": 493,
+        "chain": [
+          "Supernova.esl",
+          "Zenderal - Unresolved References Cleanup.esp"
+        ],
+        "winnerHeaderVersion": 1.71,
+        "winnerNeedsBees": false
+      }
+    },
+    {
+      "formKey": "000830:KittySpellPack02.esl",
+      "editorId": "_K02_ElementalStormScroll",
+      "name": "Scroll of Chaos Furnace",
+      "type": "Spell",
+      "castType": "3",
+      "targetType": "Aimed",
+      "cost": {
+        "baseCost": 0,
+        "manualCostCalc": true,
+        "computedAutoCost": 462
+      },
+      "chargeTime": 0,
+      "castDuration": 0,
+      "range": 0,
+      "value": 1000,
+      "weight": 0.5,
+      "keywords": [
+        {
+          "formKey": "0A0E57:Skyrim.esm",
+          "editorId": "VendorItemScroll"
+        }
+      ],
+      "flags": [
+        "ManualCostCalc",
+        "AreaEffectIgnoresLOS",
+        "NoAbsorbOrReflect"
+      ],
+      "effects": [
+        {
+          "index": 0,
+          "baseEffect": {
+            "formKey": "000824:KittySpellPack02.esl",
+            "editorId": "_K02_ElementalStormMGEF",
+            "name": "Chaos Furnace"
+          },
+          "magnitude": 40,
+          "area": 0,
+          "duration": 0,
+          "effectCost": 462,
+          "archetype": "DualValueModifier",
+          "actorValue": "Health"
+        },
+        {
+          "index": 1,
+          "baseEffect": {
+            "formKey": "000822:KittySpellPack02.esl",
+            "editorId": "_K02_ElementalStormAggroMGEF",
+            "name": "Chaos Furnace"
+          },
+          "magnitude": 1,
+          "area": 80,
+          "duration": 0,
+          "effectCost": 0,
+          "archetype": "Script"
+        }
+      ],
+      "provenance": {
+        "definedIn": "KittySpellPack02.esl",
+        "isNewRecord": true,
+        "isInjected": false,
+        "winner": "Zenderal - Unresolved References Cleanup.esp",
+        "winnerLoadOrderIndex": 493,
+        "chain": [
+          "KittySpellPack02.esl",
+          "Zenderal - Unresolved References Cleanup.esp"
+        ],
+        "winnerHeaderVersion": 1.71,
+        "winnerNeedsBees": false
+      }
+    },
+    {
+      "formKey": "000831:KittySpellPack02.esl",
+      "editorId": "_K02_DiamondWallScroll",
+      "name": "Scroll of Diamond Splash",
+      "type": "Spell",
+      "castType": "3",
+      "targetType": "Aimed",
+      "cost": {
+        "baseCost": 0,
+        "manualCostCalc": true,
+        "computedAutoCost": 2221
+      },
+      "chargeTime": 0,
+      "castDuration": 0,
+      "range": 0,
+      "value": 250,
+      "weight": 0.5,
+      "keywords": [
+        {
+          "formKey": "0A0E57:Skyrim.esm",
+          "editorId": "VendorItemScroll"
+        }
+      ],
+      "flags": [
+        "ManualCostCalc"
+      ],
+      "effects": [
+        {
+          "index": 0,
+          "baseEffect": {
+            "formKey": "000817:KittySpellPack02.esl",
+            "editorId": "_K02_DiamondWallMGEF",
+            "name": "Frost Spires"
+          },
+          "magnitude": 80,
+          "area": 0,
+          "duration": 2,
+          "effectCost": 1266,
+          "archetype": "DualValueModifier",
+          "actorValue": "Health"
+        },
+        {
+          "index": 1,
+          "baseEffect": {
+            "formKey": "00081F:KittySpellPack02.esl",
+            "editorId": "_K02_DiamondWallStaggerMGEF",
+            "name": "Diamond Splash"
+          },
+          "magnitude": 10,
+          "area": 0,
+          "duration": 10,
+          "effectCost": 755,
+          "archetype": "Stagger"
+        },
+        {
+          "index": 2,
+          "baseEffect": {
+            "formKey": "000820:KittySpellPack02.esl",
+            "editorId": "_K02_DiamondWallPushDualMGEF",
+            "name": "Diamond Splash"
+          },
+          "magnitude": 1,
+          "area": 0,
+          "duration": 30,
+          "effectCost": 200,
+          "archetype": "Script"
+        }
+      ],
+      "provenance": {
+        "definedIn": "KittySpellPack02.esl",
+        "isNewRecord": true,
+        "isInjected": false,
+        "winner": "Zenderal - Unresolved References Cleanup.esp",
+        "winnerLoadOrderIndex": 493,
+        "chain": [
+          "KittySpellPack02.esl",
+          "Zenderal - Unresolved References Cleanup.esp"
+        ],
+        "winnerHeaderVersion": 1.71,
+        "winnerNeedsBees": false
+      }
+    },
+    {
+      "formKey": "000832:KittySpellPack02.esl",
+      "editorId": "_K02_FlareStormScroll",
+      "name": "Scroll of Flare Storm",
+      "type": "Spell",
+      "castType": "3",
+      "targetType": "Aimed",
+      "cost": {
+        "baseCost": 0,
+        "manualCostCalc": true,
+        "computedAutoCost": 69
+      },
+      "chargeTime": 0,
+      "castDuration": 0,
+      "range": 0,
+      "value": 250,
+      "weight": 0.5,
+      "keywords": [
+        {
+          "formKey": "0A0E57:Skyrim.esm",
+          "editorId": "VendorItemScroll"
+        }
+      ],
+      "flags": [
+        "ManualCostCalc"
+      ],
+      "effects": [
+        {
+          "index": 0,
+          "baseEffect": {
+            "formKey": "00081E:KittySpellPack02.esl",
+            "editorId": "_K02_FlareStormMGEF",
+            "name": "Wildfire"
+          },
+          "magnitude": 40,
+          "area": 0,
+          "duration": 0,
+          "effectCost": 69,
+          "archetype": "ValueModifier",
+          "actorValue": "Health"
+        }
+      ],
+      "provenance": {
+        "definedIn": "KittySpellPack02.esl",
+        "isNewRecord": true,
+        "isInjected": false,
+        "winner": "Zenderal - Unresolved References Cleanup.esp",
+        "winnerLoadOrderIndex": 493,
+        "chain": [
+          "KittySpellPack02.esl",
+          "Zenderal - Unresolved References Cleanup.esp"
+        ],
+        "winnerHeaderVersion": 1.71,
+        "winnerNeedsBees": false
+      }
+    },
+    {
+      "formKey": "000833:KittySpellPack02.esl",
+      "editorId": "_K02_SummonLightningActorsScroll",
+      "name": "Scroll of Supercharged Sprites",
+      "type": "Spell",
+      "castType": "3",
+      "targetType": "Self",
+      "cost": {
+        "baseCost": 0,
+        "manualCostCalc": true,
+        "computedAutoCost": 75
+      },
+      "chargeTime": 0,
+      "castDuration": 0,
+      "range": 0,
+      "value": 250,
+      "weight": 0.5,
+      "keywords": [
+        {
+          "formKey": "0A0E57:Skyrim.esm",
+          "editorId": "VendorItemScroll"
+        }
+      ],
+      "flags": [
+        "ManualCostCalc"
+      ],
+      "effects": [
+        {
+          "index": 0,
+          "baseEffect": {
+            "formKey": "000814:KittySpellPack02.esl",
+            "editorId": "_K02_SummonLightningRailActorAMGEF",
+            "name": "Supercharged Sprite"
+          },
+          "magnitude": 0,
+          "area": 0,
+          "duration": 30,
+          "effectCost": 75,
+          "archetype": "SummonCreature"
+        },
+        {
+          "index": 1,
+          "baseEffect": {
+            "formKey": "000807:KittySpellPack02.esl",
+            "editorId": "_K02_SummonLightningRailActorBMGEF",
+            "name": "Supercharged Sprite"
+          },
+          "magnitude": 0,
+          "area": 0,
+          "duration": 30,
+          "effectCost": 0,
+          "archetype": "SummonCreature"
+        },
+        {
+          "index": 2,
+          "baseEffect": {
+            "formKey": "00080F:KittySpellPack02.esl",
+            "editorId": "_K02_SummonLightningRailActorCMGEF",
+            "name": "Supercharged Sprite"
+          },
+          "magnitude": 0,
+          "area": 0,
+          "duration": 30,
+          "effectCost": 0,
+          "archetype": "SummonCreature"
+        },
+        {
+          "index": 3,
+          "baseEffect": {
+            "formKey": "000809:KittySpellPack02.esl",
+            "editorId": "_K02_SummonLightningRailAIMGEF",
+            "name": "Supercharged Sprite"
+          },
+          "magnitude": 100,
+          "area": 0,
+          "duration": 30,
+          "effectCost": 0,
+          "archetype": "Script"
+        },
+        {
+          "index": 4,
+          "baseEffect": {
+            "formKey": "000808:KittySpellPack02.esl",
+            "editorId": "_K02_SummonLightningRailCloakMGEF",
+            "name": "Supercharged Sprite"
+          },
+          "magnitude": 8,
+          "area": 0,
+          "duration": 1,
+          "effectCost": 0,
+          "archetype": "Cloak"
+        }
+      ],
+      "provenance": {
+        "definedIn": "KittySpellPack02.esl",
+        "isNewRecord": true,
+        "isInjected": false,
+        "winner": "Zenderal - Unresolved References Cleanup.esp",
+        "winnerLoadOrderIndex": 493,
+        "chain": [
+          "KittySpellPack02.esl",
+          "Zenderal - Unresolved References Cleanup.esp"
+        ],
+        "winnerHeaderVersion": 1.71,
+        "winnerNeedsBees": false
+      }
+    },
+    {
       "formKey": "001CC5:Enderal SE - Gameplay Overhaul.esp",
       "editorId": "XionRolleFeuerpfeil2",
       "name": "Scroll of Firebolt",
@@ -48,7 +545,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -101,7 +598,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -156,7 +653,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -244,7 +741,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -309,12 +806,13 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
         ],
         "changedFields": [
+          "name",
           "value",
           "weight",
           "keywords"
@@ -369,7 +867,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -431,7 +929,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -496,7 +994,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -585,7 +1083,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -648,7 +1146,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -712,7 +1210,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -774,7 +1272,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -831,7 +1329,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -885,7 +1383,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -938,7 +1436,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -991,7 +1489,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -1047,7 +1545,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -1100,7 +1598,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -1153,7 +1651,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -1206,7 +1704,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -1263,7 +1761,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -1320,7 +1818,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -1386,7 +1884,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -1455,7 +1953,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -1508,7 +2006,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -1561,7 +2059,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -1617,7 +2115,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -1673,7 +2171,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -1730,7 +2228,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -1783,7 +2281,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -1852,7 +2350,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -1921,7 +2419,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -1974,7 +2472,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -2041,7 +2539,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -2112,7 +2610,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -2179,7 +2677,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -2259,7 +2757,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -2326,7 +2824,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -2393,7 +2891,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -2503,7 +3001,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -2557,7 +3055,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -2655,7 +3153,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -2736,7 +3234,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -2793,7 +3291,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -2878,7 +3376,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -2934,7 +3432,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -2990,7 +3488,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -3060,7 +3558,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -3116,7 +3614,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -3173,7 +3671,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -3254,7 +3752,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -3310,7 +3808,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -3363,7 +3861,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -3420,7 +3918,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -3476,7 +3974,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -3570,7 +4068,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -3626,7 +4124,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -3679,7 +4177,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -3732,7 +4230,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -3785,7 +4283,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -3838,7 +4336,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -3896,7 +4394,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -3965,7 +4463,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -4018,7 +4516,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -4086,7 +4584,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -4152,7 +4650,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -4208,7 +4706,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -4265,7 +4763,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -4318,7 +4816,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -4371,7 +4869,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -4424,7 +4922,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -4505,7 +5003,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -4586,7 +5084,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -4639,7 +5137,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -4692,7 +5190,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -4745,7 +5243,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -4798,7 +5296,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -4855,7 +5353,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -5041,7 +5539,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -5094,7 +5592,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -5202,7 +5700,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -5255,7 +5753,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -5349,7 +5847,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -5419,7 +5917,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -5472,7 +5970,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -5525,7 +6023,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -5581,7 +6079,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -5647,7 +6145,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -5703,7 +6201,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -5773,7 +6271,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -5826,7 +6324,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -5883,7 +6381,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -5939,7 +6437,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -5996,7 +6494,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -6049,7 +6547,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -6105,7 +6603,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -6161,7 +6659,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -6217,7 +6715,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -6273,7 +6771,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -6329,7 +6827,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -6382,7 +6880,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -6438,7 +6936,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -6494,7 +6992,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -6550,7 +7048,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -6606,7 +7104,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -6675,7 +7173,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -6731,7 +7229,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -6784,7 +7282,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -6840,7 +7338,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -6896,7 +7394,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -6952,7 +7450,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -7005,7 +7503,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -7088,7 +7586,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -7155,7 +7653,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -7164,7 +7662,6 @@
           "editorId",
           "name",
           "cost",
-          "chargeTime",
           "value",
           "weight",
           "effects"
@@ -7221,7 +7718,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -7277,7 +7774,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -7333,7 +7830,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -7389,7 +7886,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -7471,7 +7968,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -7534,7 +8031,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -7595,7 +8092,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -7661,7 +8158,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -7718,7 +8215,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -7774,7 +8271,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -7843,7 +8340,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -7938,7 +8435,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -8009,7 +8506,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -8065,7 +8562,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -8118,7 +8615,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -8176,7 +8673,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -8253,7 +8750,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -8306,7 +8803,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -8359,7 +8856,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -8412,7 +8909,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -8470,7 +8967,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -8526,7 +9023,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -8593,7 +9090,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -8649,7 +9146,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -8706,7 +9203,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -8763,7 +9260,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -8816,7 +9313,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -8872,7 +9369,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -8939,7 +9436,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -8994,7 +9491,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -9054,7 +9551,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -9117,7 +9614,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -9169,7 +9666,7 @@
           "area": 0,
           "duration": 0,
           "effectCost": 0,
-          "archetype": "SoulTrap"
+          "archetype": "Script"
         }
       ],
       "provenance": {
@@ -9177,7 +9674,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -9237,7 +9734,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -9299,7 +9796,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -9359,7 +9856,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -9427,7 +9924,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -9484,7 +9981,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -9566,7 +10063,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -9622,7 +10119,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -9927,7 +10424,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -9994,7 +10491,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -10003,7 +10500,6 @@
           "editorId",
           "name",
           "cost",
-          "chargeTime",
           "value",
           "weight",
           "effects"
@@ -10062,7 +10558,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -10122,7 +10618,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -10181,7 +10677,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -10241,7 +10737,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -10306,7 +10802,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -10367,7 +10863,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -10434,7 +10930,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -10494,7 +10990,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -10547,7 +11043,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -10605,7 +11101,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -10669,7 +11165,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -10733,7 +11229,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -10797,7 +11293,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -10861,12 +11357,13 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
         ],
         "changedFields": [
+          "name",
           "value",
           "weight",
           "keywords"
@@ -10925,7 +11422,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -10987,7 +11484,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -11053,7 +11550,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -11110,7 +11607,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -11163,7 +11660,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -11217,7 +11714,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -11270,7 +11767,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -11323,7 +11820,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -11379,7 +11876,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -11432,7 +11929,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 291,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],

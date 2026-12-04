@@ -11,8 +11,11 @@ public sealed record PluginEntry
     public string? Path { get; init; }
     /// <summary>HEDR version float at offset 30 of the TES4 record; null if unreadable.</summary>
     public float? HeaderVersion { get; init; }
-    /// <summary>True when the plugin loads only because BEES emulates its 1.71 header.</summary>
-    public bool NeedsBees => HeaderVersion is > 1.705f;
+    /// <summary>True when the game runtime is 1.6+ and so loads HEDR 1.71 headers without BEES.</summary>
+    public bool NativeHedr171 { get; init; }
+    /// <summary>True when the plugin loads only because BEES emulates its 1.71 header
+    /// (a 1.5.x runtime). Always false on a 1.6+ runtime, which reads 1.71 natively.</summary>
+    public bool NeedsBees => !NativeHedr171 && HeaderVersion is > 1.705f;
     /// <summary>Null when included; otherwise why the plugin is not part of resolution.</summary>
     public string? ExclusionReason { get; init; }
     public bool Included => ExclusionReason is null;
@@ -29,9 +32,9 @@ public sealed record PluginEntry
 /// plugins.txt supplies enablement ('*' prefix); the five implicit masters are absent
 /// from it by design and are always enabled.
 ///
-/// No form-version filter: this list ships BEES (Backported Extended ESL Support), which
-/// makes SSE 1.5.97 load HEDR-1.71 plugins. We still RECORD each version so the BEES
-/// dependency is auditable per plugin.
+/// No form-version filter: a 1.6+ runtime (the list is on 1.7.104 since 2026-10-21) loads
+/// HEDR-1.71 plugins natively, and on 1.5.97 BEES (Backported Extended ESL Support) does.
+/// We still RECORD each version so a BEES dependency is auditable per plugin.
 /// </summary>
 public sealed class ModlistLoadOrder
 {
@@ -46,6 +49,9 @@ public sealed class ModlistLoadOrder
     public required List<string> Warnings { get; init; }
     public required string BeesModFolder { get; init; }
     public bool BeesEnabled { get; init; }
+    /// <summary>The SKSE runtime found beside the game's Data folder, e.g. "1_7_104"; null if none.</summary>
+    public string? SkseRuntime { get; init; }
+    public bool NativeHedr171 { get; init; }
 
     public IEnumerable<PluginEntry> Included => Entries.Where(e => e.Included);
     public bool RequiresBees => Included.Any(e => e.NeedsBees);
@@ -57,6 +63,19 @@ public sealed class ModlistLoadOrder
         string modsDir = Path.Combine(modlistRoot, "mods");
         if (!Directory.Exists(profileDir))
             throw new DirectoryNotFoundException($"MO2 profile not found: {profileDir}");
+
+        // ---- runtime: 1.6+ reads HEDR 1.71 natively, 1.5.x needs BEES ----------------
+        // The list moved from 1.5.97 to 1.7.104 on 2026-10-21. Detect the runtime from the
+        // skse64_<ver>.dll beside SkyrimSE.exe instead of assuming either.
+        string? skseRuntime = null;
+        var gameRoot = Path.GetDirectoryName(Path.GetFullPath(gameDataDir).TrimEnd('/', '\\'));
+        if (gameRoot is not null && Directory.Exists(gameRoot))
+            skseRuntime = Directory.EnumerateFiles(gameRoot, "skse64_1_*.dll")
+                .Select(f => Path.GetFileNameWithoutExtension(f).Substring("skse64_".Length))
+                .OrderByDescending(v => v, StringComparer.Ordinal).FirstOrDefault();
+        bool nativeHedr171 = skseRuntime is not null && !skseRuntime.StartsWith("1_5_", StringComparison.Ordinal);
+        if (skseRuntime is null)
+            warnings.Add("no skse64_1_*.dll beside the game's Data folder; assuming a 1.5.x runtime (BEES required for HEDR 1.71)");
 
         // ---- file-priority index: plugin filename -> winning path -------------------
         // Base layer: the game Data dir (Stock game).
@@ -128,6 +147,7 @@ public sealed class ModlistLoadOrder
                 Enabled = isEnabled,
                 Path = path,
                 HeaderVersion = version,
+                NativeHedr171 = nativeHedr171,
                 ExclusionReason = exclusion,
             });
         }
@@ -145,6 +165,8 @@ public sealed class ModlistLoadOrder
             Warnings = warnings,
             BeesModFolder = Path.Combine(modsDir, "Backported Extended ESL Support"),
             BeesEnabled = beesEnabled,
+            SkseRuntime = skseRuntime,
+            NativeHedr171 = nativeHedr171,
         };
     }
 

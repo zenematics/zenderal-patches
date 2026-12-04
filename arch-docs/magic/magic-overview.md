@@ -5,22 +5,20 @@ Load-order-winning values for every magic record in the installed Zenderal modli
 
 ## BEES dependency
 
-**70 enabled plugins have HEDR 1.71** and load only because *Backported Extended ESL Support* is installed. Records whose winner is one of them carry `winnerNeedsBees: true`. Remove BEES and this dataset is wrong for all of them with no error anywhere.
-
-Runtime corroboration: the BEES log reports **72** plugins emulated (log written 2026-10-13 20:12).
+None: the game runtime is **1.7.104**, which loads HEDR 1.71 plugins natively, so no record depends on *Backported Extended ESL Support*.
 
 ## Datasets
 
 | Dataset | Winning records | With overrides | New (non-master) |
 |---|---:|---:|---:|
-| `spells.json` (SPEL) | 2686 | 971 | 1545 |
-| `magic-effects.json` (MGEF) | 3329 | 539 | 2045 |
-| `enchantments.json` (ENCH) | 870 | 289 | 160 |
-| `scrolls.json` (SCRL) | 180 | 34 | 146 |
-| `ingestibles.json` (ALCH) | 407 | 270 | 89 |
-| `shouts.json` (SHOU) | 66 | 40 | 11 |
-| `leveled-spells.json` (LVSP) | 9 | 0 | 7 |
-| `game-settings.json` (GMST) | 1704 | 123 | 48 |
+| `spells.json` (SPEL) | 3245 | 1010 | 2103 |
+| `magic-effects.json` (MGEF) | 4024 | 706 | 2726 |
+| `enchantments.json` (ENCH) | 906 | 299 | 196 |
+| `scrolls.json` (SCRL) | 187 | 41 | 153 |
+| `ingestibles.json` (ALCH) | 418 | 278 | 97 |
+| `shouts.json` (SHOU) | 75 | 42 | 20 |
+| `leveled-spells.json` (LVSP) | 10 | 1 | 8 |
+| `game-settings.json` (GMST) | 1734 | 127 | 43 |
 
 ## Who wins the conflicts
 
@@ -28,37 +26,37 @@ Plugins ranked by how many overridden magic records they end up winning:
 
 | Plugin | Conflicted records won |
 |---|---:|
-| Enderal SE - Gameplay Overhaul.esp | 1458 |
-| Zenderal - Magic Patches.esp | 321 |
+| Enderal SE - Gameplay Overhaul.esp | 1322 |
+| Zenderal - Magic Patches.esp | 318 |
 | EGO - KataPUMB Spell Package.esp | 149 |
-| EGO SE - KataPUMB Hidden Powers.esp | 63 |
-| EGO SE - KataPUMB New Affinities.esp | 37 |
+| Enderal Food & Harvest.esp | 117 |
+| Zenderal - Unresolved References Cleanup.esp | 108 |
+| Zenderal - Prophecy.esp | 52 |
+| EGO SE - KataPUMB Hidden Powers.esp | 48 |
+| Zenderal - 2.1 Levelsystem Cleanup.esp | 38 |
 | EGO SE - Psionic affects Constructs.esp | 36 |
+| EGO SE - KataPUMB New Affinities.esp | 33 |
+| Zenderal - Marksman Rename.esp | 27 |
+| Zenderal - No Screen Flashes.esp | 27 |
 | For Honor Balance Patch.esp | 24 |
-| Enderal - Forgotten Stories.esm | 17 |
-| EAS - Enderal Patch.esp | 15 |
+| Enderal - Forgotten Stories.esm | 18 |
+| Zenderal - Rage Effects.esp | 14 |
+| WardsShellVariantEnderal.esp | 6 |
+| Zenderal - Flame Shot.esp | 5 |
+| Zenderal - FHR Directional Frequency.esp | 4 |
 | Enderal SE - Smart NPC Potions.esp | 4 |
 | For Honor Reforged - Removed Effects Patch.esp | 4 |
-| Immersive Replacements.esp | 3 |
-| Zenderal - FHR Parry Poise.esp | 2 |
-| EGO SE - Half Starling.esp | 2 |
-| EGO SE - Apparition Regeneration.esp | 1 |
-| EGO SE - Priests Cure Diseases.esp | 1 |
-| Enderal SE - Immersive Death Cycle.esp | 1 |
-| WadeInWaterRedone.esp | 1 |
-| EGO SE - Increased Food Health Regeneration.esp | 1 |
-| Enderal SE - Bug Fixes.esp | 1 |
 
 ## Spells by school
 
 | School (Enderal name) | Actor value | Winning spells |
 |---|---|---:|
-| (none) | — | 1021 |
-| Elementalism | Destruction | 598 |
-| Entropy | Conjuration | 329 |
-| Mentalism | Alteration | 277 |
-| Light Magic | Restoration | 236 |
-| Psionics | Illusion | 223 |
+| (none) | — | 1342 |
+| Elementalism | Destruction | 748 |
+| Entropy | Conjuration | 334 |
+| Mentalism | Alteration | 294 |
+| Psionics | Illusion | 269 |
+| Light Magic | Restoration | 256 |
 | Block | Block | 2 |
 
 ## Cost model

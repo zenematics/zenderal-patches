@@ -13,8 +13,10 @@ Form Key,Editor Id,Name,Cast Type,Target Type,Base Cost,Computed Auto Cost,Charg
 0393FE:Apocalypse - Magic of Skyrim.esp,WB_D050_Bolide_Scroll,Scroll of Bolide,Scroll,Aimed,134,134,0,,60,0.5,Apocalypse - Magic of Skyrim.esp
 03AF31:Apocalypse - Magic of Skyrim.esp,WB_R000_BoneSpirit_Scroll,Scroll of Bone Spirit,Scroll,Aimed,50,50,0.5,,15,0.5,Apocalypse - Magic of Skyrim.esp
 0905A9:Skyrim.esm,01E_RolleKerzenlicht,Scroll of Candle Light,Scroll,Self,21,77,0.5,,10,0.2,Enderal SE - Gameplay Overhaul.esp
+000818:Supernova.esl,_SS_Scroll1,Scroll of Celestial Rays,Scroll,Aimed,0,232,0.5,,250,0.5,Zenderal - Unresolved References Cleanup.esp
 0905A6:Skyrim.esm,01E_RolleKettenblitz,Scroll of Chain Lightning,Scroll,Aimed,105,101,0.5,,33,0.2,Enderal SE - Gameplay Overhaul.esp
 067915:Apocalypse - Magic of Skyrim.esp,WB_R050_ChannelEnergies_Scroll,Scroll of Channel Energies,Scroll,Aimed,200,200,0.5,,60,0.5,Apocalypse - Magic of Skyrim.esp
+000830:KittySpellPack02.esl,_K02_ElementalStormScroll,Scroll of Chaos Furnace,Scroll,Aimed,0,462,0,,1000,0.5,Zenderal - Unresolved References Cleanup.esp
 03B4B8:Apocalypse - Magic of Skyrim.esp,WB_R100_CircleOfDeath_Scroll,Scroll of Circle of Death,Scroll,Self,688,688,3,,250,0.5,Apocalypse - Magic of Skyrim.esp
 03AF33:Apocalypse - Magic of Skyrim.esp,WB_R000_CircleOfStrength_Scroll,Scroll of Circle of Strength,Scroll,Self,60,60,0.5,,15,0.5,Apocalypse - Magic of Skyrim.esp
 03AF41:Apocalypse - Magic of Skyrim.esp,WB_R050_CircleOfTheMoons_Scroll,Scroll of Circle of the Moons,Scroll,Self,131,131,0.5,,60,0.5,Apocalypse - Magic of Skyrim.esp
@@ -48,6 +50,7 @@ Form Key,Editor Id,Name,Cast Type,Target Type,Base Cost,Computed Auto Cost,Charg
 03A45D:Apocalypse - Magic of Skyrim.esp,WB_A075_DeepStorage_Scroll,Scroll of Deep Storage,Scroll,Self,325,325,4,,125,0.5,Apocalypse - Magic of Skyrim.esp
 08D952:Skyrim.esm,_00E_MQ11c_DetectLifeScroll,Scroll of Detect Life,FireAndForget,Self,3528,3528,0.5,,500,0.2,Enderal SE - Gameplay Overhaul.esp
 03A9C1:Apocalypse - Magic of Skyrim.esp,WB_A075_DetonateLock_Scroll,Scroll of Detonate Lock,Scroll,Aimed,595,595,2,,125,0.5,Apocalypse - Magic of Skyrim.esp
+000831:KittySpellPack02.esl,_K02_DiamondWallScroll,Scroll of Diamond Splash,Scroll,Aimed,0,2221,0,,250,0.5,Zenderal - Unresolved References Cleanup.esp
 0388F0:Apocalypse - Magic of Skyrim.esp,WB_I000_DispelMagic_Scroll,Scroll of Dispel Magic,Scroll,Self,55,55,1,,15,0.5,Apocalypse - Magic of Skyrim.esp
 0393F4:Apocalypse - Magic of Skyrim.esp,WB_D025_DragonsTeeth_Scroll,Scroll of Dragon's Teeth,Scroll,Aimed,50,50,0.5,,30,0.5,Apocalypse - Magic of Skyrim.esp
 03A44D:Apocalypse - Magic of Skyrim.esp,WB_A025_DropZone_Scroll,Scroll of Drop Zone,Scroll,TargetLocation,50,50,0.5,,30,0.5,Apocalypse - Magic of Skyrim.esp
@@ -69,6 +72,7 @@ Form Key,Editor Id,Name,Cast Type,Target Type,Base Cost,Computed Auto Cost,Charg
 014CB4:Skyrim.esm,01E_RolleFeuerball,Scroll of Fireball,Scroll,Aimed,62,62,0.5,,28,0.2,Enderal SE - Gameplay Overhaul.esp
 001CC5:Enderal SE - Gameplay Overhaul.esp,XionRolleFeuerpfeil2,Scroll of Firebolt,Scroll,Aimed,27,37,0.5,,23,0.2,Enderal SE - Gameplay Overhaul.esp
 039EDD:Apocalypse - Magic of Skyrim.esp,WB_D100_Flamestrike_Scroll,Scroll of Flamestrike,Scroll,Self,664,664,2.5,,250,0.5,Apocalypse - Magic of Skyrim.esp
+000832:KittySpellPack02.esl,_K02_FlareStormScroll,Scroll of Flare Storm,Scroll,Aimed,0,69,0,,250,0.5,Zenderal - Unresolved References Cleanup.esp
 0458DB:Skyrim.esm,01E_RolleWohltat,Scroll of Flash Heal (Cheap),Scroll,Self,50,42,0.5,1.5,32,0.2,Enderal SE - Gameplay Overhaul.esp
 0D941D:Skyrim.esm,02E_RolleWohltat,Scroll of Flash Heal (Standard),Scroll,Self,108,90,0.5,1.5,75,0.2,Enderal SE - Gameplay Overhaul.esp
 0668E9:Apocalypse - Magic of Skyrim.esp,WB_D100_ForbiddenSun_Scroll,Scroll of Forbidden Sun,Scroll,Aimed,610,610,5,,250,0.5,Apocalypse - Magic of Skyrim.esp
@@ -79,6 +83,7 @@ Form Key,Editor Id,Name,Cast Type,Target Type,Base Cost,Computed Auto Cost,Charg
 0388F2:Apocalypse - Magic of Skyrim.esp,WB_I075_Ghostwalk_Scroll,Scroll of Ghostwalk,Scroll,Self,450,450,0.5,,10,0.5,Apocalypse - Magic of Skyrim.esp
 03A45B:Apocalypse - Magic of Skyrim.esp,WB_A050_TharnsPrison_Scroll,Scroll of Girathû's Prison,Scroll,Aimed,190,190,0.5,,60,0.5,Apocalypse - Magic of Skyrim.esp
 03A44B:Apocalypse - Magic of Skyrim.esp,WB_X100_Gravisphere_Scroll,Scroll of Gravisphere,Scroll,Aimed,2153,2153,0,,500,0.5,Apocalypse - Magic of Skyrim.esp
+00081A:Supernova.esl,_SS_Scroll3,Scroll of Gravity Diamond,Scroll,Aimed,0,427,0.5,,250,0.5,Zenderal - Unresolved References Cleanup.esp
 0393F2:Apocalypse - Magic of Skyrim.esp,WB_D000_Hailstone_Scroll,Scroll of Hailstone,Scroll,Aimed,31,31,0,,15,0.5,Apocalypse - Magic of Skyrim.esp
 03891B:Apocalypse - Magic of Skyrim.esp,WB_I100_HarrowingDirge_Scroll,Scroll of Harrowing Dirge,ConstantEffect,Aimed,643,643,0,,250,0.5,Apocalypse - Magic of Skyrim.esp
 03B4B4:Apocalypse - Magic of Skyrim.esp,WB_R075_HealingBlossom_Scroll,Scroll of Healing Blossom,Scroll,Self,361,361,0.5,8,125,0.5,Apocalypse - Magic of Skyrim.esp
@@ -141,8 +146,10 @@ Form Key,Editor Id,Name,Cast Type,Target Type,Base Cost,Computed Auto Cost,Charg
 03BA27:Apocalypse - Magic of Skyrim.esp,WB_C025_SoulCloak_Scroll,Scroll of Soul Cloak,Scroll,Self,141,141,0.5,,30,0.5,Apocalypse - Magic of Skyrim.esp
 01F8B1:Skyrim.esm,01E_RolleSeelenfalle,Scroll of Soul Trap,Scroll,TargetActor,30,32,0.5,,13,0.2,Enderal SE - Gameplay Overhaul.esp
 0896E0:Apocalypse - Magic of Skyrim.esp,WB_I100_SpectralWarband_Scroll,Scroll of Spectral Warband,ConstantEffect,Self,1256,1256,0,,250,0.5,Apocalypse - Magic of Skyrim.esp
+000819:Supernova.esl,_SS_Scroll2,Scroll of Stardust,Scroll,Aimed,0,108,0.5,,250,0.5,Zenderal - Unresolved References Cleanup.esp
 0896DA:Apocalypse - Magic of Skyrim.esp,WB_D100_StaticDome_Scroll,Scroll of Static Dome,Scroll,Aimed,689,689,3,,250,0.5,Apocalypse - Magic of Skyrim.esp
 03BA3B:Apocalypse - Magic of Skyrim.esp,WB_C050_SummoningRune_Scroll,Scroll of Summoning Rune,Scroll,TargetLocation,198,198,0,,60,0.5,Apocalypse - Magic of Skyrim.esp
+000833:KittySpellPack02.esl,_K02_SummonLightningActorsScroll,Scroll of Supercharged Sprites,Scroll,Self,0,75,0,,250,0.5,Zenderal - Unresolved References Cleanup.esp
 047E27:Apocalypse - Magic of Skyrim.esp,WB_A100_TalonsOfNirn_Scroll,Scroll of Talons of Vyn,Scroll,Self,621,621,3.8,,250,0.5,Apocalypse - Magic of Skyrim.esp
 03A9C7:Apocalypse - Magic of Skyrim.esp,WB_A100_MalvisersGauntlet_Scroll,Scroll of Telekinetic Gauntlet,Scroll,Aimed,591,591,2.5,,250,0.5,Apocalypse - Magic of Skyrim.esp
 0388FC:Apocalypse - Magic of Skyrim.esp,WB_I025_Thoughtsteal_Scroll,Scroll of Thoughtsteal,ConstantEffect,Aimed,100,100,0.5,,30,0.5,Apocalypse - Magic of Skyrim.esp

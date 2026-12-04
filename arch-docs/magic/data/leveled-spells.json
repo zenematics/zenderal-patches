@@ -3,6 +3,41 @@
   "recordType": "LVSP",
   "records": [
     {
+      "formKey": "000CFA:KittyClass_DarkWarrior.esp",
+      "editorId": "_CDW_MistLSpells",
+      "chanceNone": 0,
+      "flags": [
+        "UseAllSpells"
+      ],
+      "entries": [
+        {
+          "level": 30,
+          "spell": {
+            "formKey": "0B62EE:Skyrim.esm",
+            "editorId": "GrandHealing",
+            "name": "Grand Healing"
+          },
+          "count": 1
+        }
+      ],
+      "provenance": {
+        "definedIn": "KittyClass_DarkWarrior.esp",
+        "isNewRecord": true,
+        "isInjected": false,
+        "winner": "Zenderal - Unresolved References Cleanup.esp",
+        "winnerLoadOrderIndex": 493,
+        "chain": [
+          "KittyClass_DarkWarrior.esp",
+          "Zenderal - Unresolved References Cleanup.esp"
+        ],
+        "changedFields": [
+          "entries"
+        ],
+        "winnerHeaderVersion": 1.71,
+        "winnerNeedsBees": false
+      }
+    },
+    {
       "formKey": "001E95:Enderal SE - Gameplay Overhaul.esp",
       "editorId": "XionElementalSpell_26",
       "chanceNone": 0,
@@ -98,7 +133,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -136,7 +171,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -174,7 +209,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -278,7 +313,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -382,7 +417,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -486,7 +521,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -545,7 +580,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],

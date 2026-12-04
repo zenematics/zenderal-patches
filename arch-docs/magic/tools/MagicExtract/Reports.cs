@@ -141,7 +141,11 @@ public static class Reports
         // BEES
         int needy = lo.Included.Count(e => e.NeedsBees);
         sb.AppendLine("## BEES dependency\n");
-        sb.AppendLine($"**{needy} enabled plugins have HEDR 1.71** and load only because " +
+        if (lo.NativeHedr171)
+            sb.AppendLine($"None: the game runtime is **{lo.SkseRuntime?.Replace('_', '.')}**, which loads " +
+                          "HEDR 1.71 plugins natively, so no record depends on " +
+                          "*Backported Extended ESL Support*.\n");
+        else sb.AppendLine($"**{needy} enabled plugins have HEDR 1.71** and load only because " +
                       "*Backported Extended ESL Support* is installed. Records whose winner is one of " +
                       "them carry `winnerNeedsBees: true`. Remove BEES and this dataset is wrong for " +
                       "all of them with no error anywhere.\n");

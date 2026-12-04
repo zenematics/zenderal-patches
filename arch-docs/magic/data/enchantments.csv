@@ -35,7 +35,8 @@ Form Key,Editor Id,Name,Enchant Type,Cast Type,Target Type,Enchantment Cost,Ench
 0773C4:Skyrim.esm,_00E_EnchSpecialBackpack,Arcanist's Backpack,Enchantment,ConstantEffect,Self,935,935,0,,Enderal SE - Gameplay Overhaul.esp
 033472:Skyrim.esm,_00E_A1_OnslaughtExpEnch,Archaic Force,Enchantment,FireAndForget,Touch,62,62,0,,Skyrim.esm
 0F8651:Skyrim.esm,_00E_A2_PrimalForceExtraDMGEnch,Archaic Force,Enchantment,FireAndForget,Touch,344,344,0,,Skyrim.esm
-02F236:Enderal - Forgotten Stories.esm,_05E_FS_ArvheldiinsHeartEnch,Arveldhiin's Heart,Enchantment,ConstantEffect,Self,296,296,0,,Enderal SE - Gameplay Overhaul.esp
+000803:Zenderal - Argent Verdict.esp,ZP_ArgentVerdictSmite,Argent Verdict,Enchantment,FireAndForget,Touch,1,3000,0,,Zenderal - Argent Verdict.esp
+02F236:Enderal - Forgotten Stories.esm,_05E_FS_ArveldiinsHeartEnch,Arveldhiin's Heart,Enchantment,ConstantEffect,Self,307,307,0,,Enderal Food & Harvest.esp
 0364A6:Skyrim.esm,_05E_40_LSet_Ashwarrior_Boots_Ench,Ash Warrior,Enchantment,ConstantEffect,Self,901,901,0,,Enderal SE - Gameplay Overhaul.esp
 0364A7:Skyrim.esm,_05E_40_LSet_Ashwarrior_Cuirass_Ench,Ash Warrior,Enchantment,ConstantEffect,Self,1025,1025,0,,Enderal SE - Gameplay Overhaul.esp
 0364A8:Skyrim.esm,_05E_40_LSet_Ashwarrior_Helmet_Ench,Ash Warrior,Enchantment,ConstantEffect,Self,969,969,0,,Enderal SE - Gameplay Overhaul.esp
@@ -53,7 +54,8 @@ Form Key,Editor Id,Name,Enchant Type,Cast Type,Target Type,Enchantment Cost,Ench
 02F454:Enderal - Forgotten Stories.esm,_00E_BoundDaggerEnchantment,Bound Dagger FX,Enchantment,FireAndForget,Touch,0,0,0,,Enderal - Forgotten Stories.esm
 069CE7:Skyrim.esm,BoundSwordEnchantment,Bound Sword FX,Enchantment,FireAndForget,Touch,0,0,0,,Skyrim.esm
 02A4B6:Enderal - Forgotten Stories.esm,EnchUniqueWeapon_BowOfTheIshyian,Bow of the Ishyian,Enchantment,FireAndForget,Touch,39,49,0,,Enderal SE - Gameplay Overhaul.esp
-02EF65:Enderal - Forgotten Stories.esm,_50E_HSet_SkybreakerCuirassEnch,Bulwark of the Skybreaker,Enchantment,ConstantEffect,Self,619,619,0,,Enderal SE - Gameplay Overhaul.esp
+02EF65:Enderal - Forgotten Stories.esm,_50E_HSet_SkybreakerCuirassEnch,Bulwark of the Skybreaker,Enchantment,ConstantEffect,Self,643,643,0,,Enderal Food & Harvest.esp
+000805:Zenderal - Sting and Rise.esp,ZP_RiseFlame,Burning,Enchantment,FireAndForget,Touch,1,3000,0,,Zenderal - Sting and Rise.esp
 06722A:Skyrim.esm,_00E_A1_FireArrowEnchantment,Burning,Enchantment,FireAndForget,Touch,3,3,0,,Skyrim.esm
 0E605F:Skyrim.esm,TrapDweFlamePillarEnch01,Burning,Enchantment,FireAndForget,Touch,0,0,0,,Enderal SE - Gameplay Overhaul.esp
 0EA53D:Skyrim.esm,TrapFallingOilLampEnch01,Burning,Enchantment,FireAndForget,Touch,0,0,0,,Enderal SE - Gameplay Overhaul.esp
@@ -67,6 +69,7 @@ Form Key,Editor Id,Name,Enchant Type,Cast Type,Target Type,Enchantment Cost,Ench
 02EAB6:Enderal - Forgotten Stories.esm,_00E_A3_Theriantrophist_HowlEnch,Call of the Hunt,Enchantment,FireAndForget,Touch,1,1,0,,Enderal - Forgotten Stories.esm
 001CDF:Enderal SE - Gameplay Overhaul.esp,XionRuneCalmExplosion,Calm,Enchantment,FireAndForget,Touch,122,122,0,,Enderal SE - Gameplay Overhaul.esp
 02F3BD:Enderal - Forgotten Stories.esm,_00E_FS_Mystical_CanonadeEnch,Cannonade (Fire),Enchantment,FireAndForget,Touch,665,665,0,,Enderal - Forgotten Stories.esm
+000802:Zenderal - Clockwork Thunder.esp,ZP_ClockworkThunderShot,Chain Lightning,Enchantment,FireAndForget,Touch,1,3000,0,,Zenderal - Clockwork Thunder.esp
 075400:Skyrim.esm,_00E_A2_ChaosruneFireEnch,Chaos (Feuer),Enchantment,FireAndForget,Touch,665,665,0,,Skyrim.esm
 0753FA:Skyrim.esm,_00E_A2_ChaosruneFrostEnch,Chaos (Frost),Enchantment,FireAndForget,Touch,37,37,0,,Skyrim.esm
 0753FB:Skyrim.esm,_00E_A2_ChaosruneShockEnch,Chaos (Shock),Enchantment,FireAndForget,Touch,38,38,0,,Skyrim.esm
@@ -78,6 +81,7 @@ Form Key,Editor Id,Name,Enchant Type,Cast Type,Target Type,Enchantment Cost,Ench
 01EB49:Enderal - Forgotten Stories.esm,_06E_50_Unique_BloodmoonCoat_Ench,Coat of the Bloodmoon,Enchantment,ConstantEffect,Self,561,561,0,,Enderal - Forgotten Stories.esm
 053FD9:Skyrim.esm,_02E_10_HSet_BonejudgeHelmet_Ench,Cold Glance of the Rat Catcher,Enchantment,ConstantEffect,Self,239,239,0,,Skyrim.esm
 01FE9B:Enderal - Forgotten Stories.esm,_00E_EnchSpecialBackpackC,Companion of the Snow Nomad,Enchantment,ConstantEffect,Self,1015,1015,0,,Enderal SE - Gameplay Overhaul.esp
+000833:Zenderal - Relentless Sword.esp,ZEN_EnchRelentlessZen_Consecrate,Consecrate Dead,Enchantment,FireAndForget,Touch,0,0,0,,Zenderal - Relentless Sword.esp
 032DFF:Skyrim.esm,_01E_05_DaggerOfDespairAndAmbush_Ench,Critical Hit Chance,Enchantment,FireAndForget,Touch,12,125,0,,Skyrim.esm
 044A69:Skyrim.esm,_03E_27_DaggerOfRighteousAmbush_Ench,Critical Hit Chance,Enchantment,FireAndForget,Touch,12,125,0,,Skyrim.esm
 046FC3:Skyrim.esm,_00E_EnchWeaponCrit_BaseEnch,Critical Hit Chance,Enchantment,FireAndForget,Touch,17,17,0,,Skyrim.esm
@@ -95,14 +99,16 @@ Form Key,Editor Id,Name,Enchant Type,Cast Type,Target Type,Enchantment Cost,Ench
 05B45D:Skyrim.esm,EnchWeaponStaminaDamage05,Damage Stamina,Enchantment,FireAndForget,Touch,51,51,0,,Skyrim.esm
 05B45E:Skyrim.esm,EnchWeaponStaminaDamage06,Damage Stamina,Enchantment,FireAndForget,Touch,63,63,0,,Skyrim.esm
 10FB9B:Skyrim.esm,EnchWeaponStaminaDamageBase,Damage Stamina,Enchantment,FireAndForget,Touch,18,18,0,,Skyrim.esm
+000865:Aero.esl,_AV_PLAYER_PoisonEnchEnchantment,Dark Tendrils,Enchantment,FireAndForget,Touch,0,0,0,,Aero.esl
 025044:Skyrim.esm,_00E_A2_SynergyEldritchBloodSkyfallDMGEnch,Death Cry (Synergy Effect),Enchantment,FireAndForget,Touch,31,31,0,,Skyrim.esm
 001F1E:Enderal SE - Gameplay Overhaul.esp,_00E_OorbayaAreaAttackDMG2,Dimension Rift,Enchantment,FireAndForget,Touch,665,665,0,,Enderal SE - Gameplay Overhaul.esp
 0963A3:Skyrim.esm,_00E_OorbayaAreaAttackDMG,Dimension Rift,Enchantment,FireAndForget,Touch,665,665,0,,Enderal SE - Gameplay Overhaul.esp
 02319D:Skyrim.esm,_00E_A2_PrimalForceSynergyDMGEnch,Dimensional Rift (Synergy Effect),Enchantment,FireAndForget,Touch,31,31,0,,Skyrim.esm
+000816:mihailancientskeletons.esp,MQ203WeaponDragonDamage5ancientskeleton,Dragon Damage,Enchantment,FireAndForget,Touch,84,84,0,,mihailancientskeletons.esp
 02F18F:Enderal - Forgotten Stories.esm,_00E_FS_Affinity_Druid_FrostnovaEnch,Druid Storm,Enchantment,FireAndForget,Touch,5,5,0,,Enderal SE - Gameplay Overhaul.esp
 10FAF0:Skyrim.esm,_04E_30_Unique_PetrifiedSaber_Ench,Ebony Blade Enchantment,Enchantment,FireAndForget,Touch,0,0,0,,Zenderal - Magic Patches.esp
 13F361:Skyrim.esm,_03E_25_HSet_FallenOne_Boots_Ench,Echo of the Fallen,Enchantment,ConstantEffect,Self,477,477,0,,Skyrim.esm
-148A1A:Skyrim.esm,_40E_MSet_WandererBootsEnch,Echo of the Wandering Mage,Enchantment,ConstantEffect,Self,782,782,0,,Enderal SE - Gameplay Overhaul.esp
+148A1A:Skyrim.esm,_40E_MSet_WandererBootsEnch,Echo of the Wandering Mage,Enchantment,ConstantEffect,Self,819,819,0,,Enderal Food & Harvest.esp
 02C594:Skyrim.esm,VoiceEnchElementalFury,Elemental Fury,Enchantment,FireAndForget,Touch,0,0,0,,Skyrim.esm
 0432A9:Skyrim.esm,01E_09VerschlissenesElementaristendiademEnch,Elementalist Circlet,Enchantment,ConstantEffect,Self,327,327,0,,Enderal SE - Gameplay Overhaul.esp
 000812:For Honor in Skyrim.esp,OB_EnchArt,EnchA_Weapon,Enchantment,FireAndForget,Touch,0,0,0,,For Honor in Skyrim.esp
@@ -141,18 +147,6 @@ Form Key,Editor Id,Name,Enchant Type,Cast Type,Target Type,Enchantment Cost,Ench
 08B660:Skyrim.esm,EnchArmorFortifyAlchemy05,Fortify Alchemy,Enchantment,ConstantEffect,Self,509,509,0,,Skyrim.esm
 08B661:Skyrim.esm,EnchArmorFortifyAlchemy06,Fortify Alchemy,Enchantment,ConstantEffect,Self,586,586,0,,Skyrim.esm
 10FB70:Skyrim.esm,EnchArmorFortifyAlchemyBase,Fortify Alchemy,Enchantment,ConstantEffect,Self,214,214,0,,Skyrim.esm
-0432C2:Skyrim.esm,_02E_11_FineLeatherGauntletsOfPrecision_Ench,Fortify Archery,Enchantment,ConstantEffect,Self,264,264,0,,Skyrim.esm
-0432C3:Skyrim.esm,_15E_RingDesAdlerauges_Ench,Fortify Archery,Enchantment,ConstantEffect,Self,264,264,0,,Enderal SE - Gameplay Overhaul.esp
-04D9DF:Skyrim.esm,01E_03EnchAmulettBogen_Ench,Fortify Archery,Enchantment,ConstantEffect,Self,206,206,0,,Enderal SE - Gameplay Overhaul.esp
-06728D:Skyrim.esm,_05E_RingDerPraezesion_Ench,Fortify Archery,Enchantment,ConstantEffect,Self,206,206,0,,Enderal SE - Gameplay Overhaul.esp
-07A113:Skyrim.esm,EnchArmorFortifyMarksman01,Fortify Archery,Enchantment,ConstantEffect,Self,206,206,0,,Skyrim.esm
-0AD46F:Skyrim.esm,EnchArmorFortifyMarksman02,Fortify Archery,Enchantment,ConstantEffect,Self,264,264,0,,Skyrim.esm
-0AD470:Skyrim.esm,EnchArmorFortifyMarksman03,Fortify Archery,Enchantment,ConstantEffect,Self,382,382,0,,Skyrim.esm
-0BE00C:Skyrim.esm,EnchArmorFortifyMarksman04,Fortify Archery,Enchantment,ConstantEffect,Self,566,566,0,,Skyrim.esm
-0BE00D:Skyrim.esm,EnchArmorFortifyMarksman05,Fortify Archery,Enchantment,ConstantEffect,Self,660,660,0,,Skyrim.esm
-0BE00E:Skyrim.esm,EnchArmorFortifyMarksman06,Fortify Archery,Enchantment,ConstantEffect,Self,788,788,0,,Skyrim.esm
-10FB7E:Skyrim.esm,EnchArmorFortifyMarksmanBase,Fortify Archery,Enchantment,ConstantEffect,Self,293,293,0,,Enderal SE - Gameplay Overhaul.esp
-13CB0B:Skyrim.esm,_03E_25_AmuletOfTheBraveHunter_Ench,Fortify Archery,Enchantment,ConstantEffect,Self,382,382,0,,Skyrim.esm
 10A06B:Skyrim.esm,EnchArmorFortifyUnarmed01,Fortify Bare-handed,Enchantment,ConstantEffect,Self,188,188,0,,Skyrim.esm
 10FB88:Skyrim.esm,EnchArmorFortifyUnarmedBase,Fortify Bare-handed,Enchantment,ConstantEffect,Self,88,88,0,,Skyrim.esm
 044866:Skyrim.esm,EnchArmorFortifySpeechcraftBase_02,Fortify Barter,Enchantment,ConstantEffect,Self,493,493,0,,Enderal SE - Gameplay Overhaul.esp
@@ -266,7 +260,7 @@ Form Key,Editor Id,Name,Enchant Type,Cast Type,Target Type,Enchantment Cost,Ench
 10FB77:Skyrim.esm,EnchArmorFortifyHealthBase,Fortify Health,Enchantment,ConstantEffect,Self,94,94,0,,Skyrim.esm
 13777C:Skyrim.esm,_25E_RingDerMaechtigenLebensenergie_Ench,Fortify Health,Enchantment,ConstantEffect,Self,169,169,0,,Enderal SE - Gameplay Overhaul.esp
 13CB09:Skyrim.esm,_03E_25_AmuletOfMightyConstitution_Ench,Fortify Health,Enchantment,ConstantEffect,Self,169,169,0,,Skyrim.esm
-0432B0:Skyrim.esm,03E_24WegestreuenhandschuheDerRegeneration_Ench,Fortify Health Regeneration,Enchantment,ConstantEffect,Self,251,251,0,,Enderal SE - Gameplay Overhaul.esp
+0432B0:Skyrim.esm,03E_24WegestreuenhandschuheDerRegeneration_Ench,Fortify Health Regeneration,Enchantment,ConstantEffect,Self,316,316,0,,Enderal Food & Harvest.esp
 07A10D:Skyrim.esm,EnchArmorFortifyHealRate04,Fortify Health Regeneration,Enchantment,ConstantEffect,Self,539,539,0,,Skyrim.esm
 0AD45F:Skyrim.esm,EnchArmorFortifyHealRate05,Fortify Health Regeneration,Enchantment,ConstantEffect,Self,843,843,0,,Skyrim.esm
 0AD460:Skyrim.esm,EnchArmorFortifyHealRate03,Fortify Health Regeneration,Enchantment,ConstantEffect,Self,251,251,0,,Skyrim.esm
@@ -364,6 +358,18 @@ Form Key,Editor Id,Name,Enchant Type,Cast Type,Target Type,Enchantment Cost,Ench
 11A4D0:Skyrim.esm,_06E_MagieerfuellteRobeForged_Ench,Fortify Mana Regeneration,Enchantment,ConstantEffect,Self,0,0,0,,Enderal SE - Gameplay Overhaul.esp
 137782:Skyrim.esm,_25E_RingDesArkanisten_Ench,Fortify Mana Regeneration,Enchantment,ConstantEffect,Self,22,22,0,,Enderal SE - Gameplay Overhaul.esp
 027CEF:Skyrim.esm,01E_05UNIWehrrobe_Ench,Fortify Mana Regeneration & Armor,Enchantment,ConstantEffect,Self,25,25,0,,Enderal SE - Gameplay Overhaul.esp
+0432C2:Skyrim.esm,_02E_11_FineLeatherGauntletsOfPrecision_Ench,Fortify Marksman,Enchantment,ConstantEffect,Self,264,264,0,,Zenderal - Marksman Rename.esp
+0432C3:Skyrim.esm,_15E_RingDesAdlerauges_Ench,Fortify Marksman,Enchantment,ConstantEffect,Self,264,264,0,,Zenderal - Marksman Rename.esp
+04D9DF:Skyrim.esm,01E_03EnchAmulettBogen_Ench,Fortify Marksman,Enchantment,ConstantEffect,Self,206,206,0,,Zenderal - Marksman Rename.esp
+06728D:Skyrim.esm,_05E_RingDerPraezesion_Ench,Fortify Marksman,Enchantment,ConstantEffect,Self,206,206,0,,Zenderal - Marksman Rename.esp
+07A113:Skyrim.esm,EnchArmorFortifyMarksman01,Fortify Marksman,Enchantment,ConstantEffect,Self,206,206,0,,Zenderal - Marksman Rename.esp
+0AD46F:Skyrim.esm,EnchArmorFortifyMarksman02,Fortify Marksman,Enchantment,ConstantEffect,Self,264,264,0,,Zenderal - Marksman Rename.esp
+0AD470:Skyrim.esm,EnchArmorFortifyMarksman03,Fortify Marksman,Enchantment,ConstantEffect,Self,382,382,0,,Zenderal - Marksman Rename.esp
+0BE00C:Skyrim.esm,EnchArmorFortifyMarksman04,Fortify Marksman,Enchantment,ConstantEffect,Self,566,566,0,,Zenderal - Marksman Rename.esp
+0BE00D:Skyrim.esm,EnchArmorFortifyMarksman05,Fortify Marksman,Enchantment,ConstantEffect,Self,660,660,0,,Zenderal - Marksman Rename.esp
+0BE00E:Skyrim.esm,EnchArmorFortifyMarksman06,Fortify Marksman,Enchantment,ConstantEffect,Self,788,788,0,,Zenderal - Marksman Rename.esp
+10FB7E:Skyrim.esm,EnchArmorFortifyMarksmanBase,Fortify Marksman,Enchantment,ConstantEffect,Self,293,293,0,,Zenderal - Marksman Rename.esp
+13CB0B:Skyrim.esm,_03E_25_AmuletOfTheBraveHunter_Ench,Fortify Marksman,Enchantment,ConstantEffect,Self,382,382,0,,Zenderal - Marksman Rename.esp
 0432AC:Skyrim.esm,03E_30UniDiademDerManipulation_Ench,Fortify Mentalism,Enchantment,ConstantEffect,Self,76,76,0,,Enderal SE - Gameplay Overhaul.esp
 0432AD:Skyrim.esm,03E_25EnchAmulettDesMentalisten_Ench,Fortify Mentalism,Enchantment,ConstantEffect,Self,473,473,0,,Enderal SE - Gameplay Overhaul.esp
 07A107:Skyrim.esm,EnchArmorFortifyAlteration01,Fortify Mentalism,Enchantment,ConstantEffect,Self,235,235,0,,Skyrim.esm
@@ -505,6 +511,7 @@ Form Key,Editor Id,Name,Enchant Type,Cast Type,Target Type,Enchantment Cost,Ench
 13F355:Skyrim.esm,_02E_15_LSet_CallOfNorthCuirass_Ench,Heart of the North,Enchantment,ConstantEffect,Self,398,398,0,,Enderal SE - Gameplay Overhaul.esp
 053FDF:Skyrim.esm,_02E_10_LSet_VagabundCuirassLight_Ench,Heart of the Vagrant,Enchantment,ConstantEffect,Self,224,224,0,,Enderal SE - Gameplay Overhaul.esp
 02EF68:Enderal - Forgotten Stories.esm,_06E_50_LSet_VenturerArmor_Ench,Heart of the Venturer,Enchantment,ConstantEffect,Self,950,950,0,,Enderal SE - Gameplay Overhaul.esp
+00081F:KittySpellPack01.esl,_K01_AedricScepterEnch,Holy Retribution,Enchantment,FireAndForget,Touch,0,0,0,,Zenderal - Unresolved References Cleanup.esp
 02EF6B:Enderal - Forgotten Stories.esm,_06E_50_LSet_VenturerHat_Ench,Hood of the Venturer,Enchantment,ConstantEffect,Self,836,836,0,,Enderal - Forgotten Stories.esm
 025043:Skyrim.esm,_00E_A2_SynergyRiftImplosionDMGEnch,Implosion (Synergy Effect),Enchantment,FireAndForget,Touch,31,31,0,,Skyrim.esm
 02F103:Enderal - Forgotten Stories.esm,_01E_FS_ShapeshifterAmulett_Ench,Increase Transformation Duration,Enchantment,ConstantEffect,Self,98,98,0,,Enderal - Forgotten Stories.esm
@@ -515,7 +522,7 @@ Form Key,Editor Id,Name,Enchant Type,Cast Type,Target Type,Enchantment Cost,Ench
 02F108:Enderal - Forgotten Stories.esm,_06E_FS_ShapeshifterAmulett_Ench,Increase Transformation Duration,Enchantment,ConstantEffect,Self,134,134,0,,Enderal - Forgotten Stories.esm
 02F413:Enderal - Forgotten Stories.esm,_00E_FS_ShapeshifterAmulet_BaseEnch,Increase Transformation Duration,Enchantment,ConstantEffect,Self,451,451,0,,Enderal - Forgotten Stories.esm
 02EF6F:Enderal - Forgotten Stories.esm,_06E_50_MSet_InodanGauntlets_Ench,Inodan's Judging Hand,Enchantment,ConstantEffect,Self,564,564,0,,Enderal - Forgotten Stories.esm
-02EF6E:Enderal - Forgotten Stories.esm,_50E_MSet_InodanCuirassEnch,Inodan's Legacy,Enchantment,ConstantEffect,Self,543,543,0,,Enderal SE - Gameplay Overhaul.esp
+02EF6E:Enderal - Forgotten Stories.esm,_50E_MSet_InodanCuirassEnch,Inodan's Legacy,Enchantment,ConstantEffect,Self,561,561,0,,Enderal Food & Harvest.esp
 02EF6C:Enderal - Forgotten Stories.esm,_06E_50_MSet_InodanBoots_Ench,Inodan's Traces,Enchantment,ConstantEffect,Self,811,811,0,,Enderal - Forgotten Stories.esm
 02EF70:Enderal - Forgotten Stories.esm,_06E_50_MSet_InodanHood_Ench,Inodan's Watching Eye,Enchantment,ConstantEffect,Self,667,667,0,,Enderal - Forgotten Stories.esm
 02EF6D:Enderal - Forgotten Stories.esm,_06E_50_MSet_InodanCape_Ench,Inodan's Wings,Enchantment,ConstantEffect,Self,806,806,0,,Enderal - Forgotten Stories.esm
@@ -594,7 +601,7 @@ Form Key,Editor Id,Name,Enchant Type,Cast Type,Target Type,Enchantment Cost,Ench
 13F4F1:Skyrim.esm,_03E_25_MSet_TribunalRobes_Ench,Regalia of the Tribunal,Enchantment,ConstantEffect,Self,1012,1012,0,,Skyrim.esm
 13F4F2:Skyrim.esm,_03E_25_MSet_TribunalGloves_Ench,Regalia of the Tribunal,Enchantment,ConstantEffect,Self,1150,1150,0,,Enderal SE - Gameplay Overhaul.esp
 13F4F3:Skyrim.esm,_03E_25_MSet_TribunalHood_Ench,Regalia of the Tribunal,Enchantment,ConstantEffect,Self,1219,1219,0,,Skyrim.esm
-13F4F4:Skyrim.esm,_25E_MSet_TribunalBoots02Ench,Regalia of the Tribunal,Enchantment,ConstantEffect,Self,714,714,0,,Enderal SE - Gameplay Overhaul.esp
+13F4F4:Skyrim.esm,_25E_MSet_TribunalBoots02Ench,Regalia of the Tribunal,Enchantment,ConstantEffect,Self,744,744,0,,Enderal Food & Harvest.esp
 100E62:Skyrim.esm,EnchArmorResistDisease01,Resist Disease,Enchantment,ConstantEffect,Self,118,118,0,,Skyrim.esm
 100E63:Skyrim.esm,EnchArmorResistDisease02,Resist Disease,Enchantment,ConstantEffect,Self,253,253,0,,Skyrim.esm
 10FB8A:Skyrim.esm,EnchArmorResistDiseaseBase,Resist Disease,Enchantment,ConstantEffect,Self,55,55,0,,Skyrim.esm
@@ -661,6 +668,7 @@ Form Key,Editor Id,Name,Enchant Type,Cast Type,Target Type,Enchantment Cost,Ench
 10CBE0:Skyrim.esm,EnchDwarvenSpiderShockDamage,Shock Damage,Enchantment,FireAndForget,Touch,1,1,0,,Enderal SE - Gameplay Overhaul.esp
 10FB99:Skyrim.esm,EnchWeaponShockDamageBase,Shock Damage,Enchantment,FireAndForget,Touch,10,10,0,,Enderal SE - Gameplay Overhaul.esp
 024153:Enderal - Forgotten Stories.esm,EnchUniqueWeapon_SouleatersMace,Shock Damage and Soul Trap,Enchantment,FireAndForget,Touch,11,12,0,,Zenderal - Magic Patches.esp
+00093E:Zenderal - Prophecy.esp,ZP_Prophecy_FlowStateNovaEnch,Shock Nova,Enchantment,FireAndForget,Touch,30,30,0,,Zenderal - Prophecy.esp
 0252A6:Skyrim.esm,_00E_A2_SkyfallNovaEnch,Shock Nova,Enchantment,FireAndForget,Touch,38,38,0,,Skyrim.esm
 0432D9:Skyrim.esm,03E_24WegestreuenstiefelDesBerserkers_Ench,Shock Resistance,Enchantment,ConstantEffect,Self,496,496,0,,Enderal SE - Gameplay Overhaul.esp
 0432E3:Skyrim.esm,_15E_RingDerBlitzresistenz_Ench,Shock Resistance,Enchantment,ConstantEffect,Self,421,421,0,,Enderal SE - Gameplay Overhaul.esp
@@ -668,7 +676,7 @@ Form Key,Editor Id,Name,Enchant Type,Cast Type,Target Type,Enchantment Cost,Ench
 13F360:Skyrim.esm,_03E_25_HSet_FallenOne_Cuirass_Ench,Shroud of the Fallen,Enchantment,ConstantEffect,Self,566,566,0,,Skyrim.esm
 092A77:Skyrim.esm,EnchArmorMuffle,Silent Feet,Enchantment,ConstantEffect,Self,105,105,0,,Skyrim.esm
 10FB89:Skyrim.esm,EnchArmorMuffleBase,Silent Feet,Enchantment,ConstantEffect,Self,105,105,0,,Skyrim.esm
-053FDC:Skyrim.esm,_10E_HSet_BonejudgeBootsEnch,Silent Step of the Rat Catcher,Enchantment,ConstantEffect,Self,216,216,0,,Enderal SE - Gameplay Overhaul.esp
+053FDC:Skyrim.esm,_10E_HSet_BonejudgeBootsEnch,Silent Step of the Rat Catcher,Enchantment,ConstantEffect,Self,253,253,0,,Enderal Food & Harvest.esp
 12E35C:Skyrim.esm,02E_15DiademDerMagieregenerationEnch,Silver Sapphire Circlet of Magicregeneration,Enchantment,ConstantEffect,Self,0,0,0,,Enderal SE - Gameplay Overhaul.esp
 14A991:Skyrim.esm,_05E_40_HSet_SkaraggCuirass_Ench,Skaragg Cuirass,Enchantment,ConstantEffect,Self,969,969,0,,Enderal SE - Gameplay Overhaul.esp
 14A990:Skyrim.esm,_05E_40_HSet_SkaraggGauntlets_Ench,Skaragg Gauntlets,Enchantment,ConstantEffect,Self,737,737,0,,Skyrim.esm
@@ -690,6 +698,7 @@ Form Key,Editor Id,Name,Enchant Type,Cast Type,Target Type,Enchantment Cost,Ench
 072674:Skyrim.esm,EnchStagger,Stagger,Enchantment,FireAndForget,Touch,0,0,0,,Skyrim.esm
 0EEFBF:Skyrim.esm,_00E_A2_StarlingdummyDebuffEnch,Starling Dummy,Enchantment,FireAndForget,Touch,665,665,0,,Skyrim.esm
 0432B4:Skyrim.esm,_02E_19_StarlingHelmetOfTheMasterSmith_Ench,Starling Helmet of the Master Smith,Enchantment,ConstantEffect,Self,607,607,0,,Skyrim.esm
+000801:Zenderal - Sting and Rise.esp,ZP_StingVenom,Sting Venom,Enchantment,FireAndForget,Touch,1,3000,0,,Zenderal - Sting and Rise.esp
 02F23E:Enderal - Forgotten Stories.esm,_01E_FS_Phasmalist_SummonersRing_Ench,Strengthen Apparition,Enchantment,ConstantEffect,Self,42,42,0,,Enderal SE - Gameplay Overhaul.esp
 02F247:Enderal - Forgotten Stories.esm,_02E_FS_Phasmalist_SummonersRing_Ench,Strengthen Apparition,Enchantment,ConstantEffect,Self,69,69,0,,Enderal SE - Gameplay Overhaul.esp
 02F248:Enderal - Forgotten Stories.esm,03E_FS_Phasmalist_SummonersRingEnch,Strengthen Apparition,Enchantment,ConstantEffect,Self,84,84,0,,Enderal SE - Gameplay Overhaul.esp
@@ -709,9 +718,11 @@ Form Key,Editor Id,Name,Enchant Type,Cast Type,Target Type,Enchantment Cost,Ench
 00E802:Dawnguard.esm,DLC1nVampireBloodMagicRingEruditeEnch,Vampire Mage,Enchantment,ConstantEffect,Self,802,802,0,,Dawnguard.esm
 053FE1:Skyrim.esm,_02E_10_MSet_EnigmaticNomadHood_Ench,Veil of the Mysterious Nomad,Enchantment,ConstantEffect,Self,131,131,0,,Skyrim.esm
 02EF67:Enderal - Forgotten Stories.esm,_06E_50_HSet_SkybreakerHelmet_Ench,Ventail of the Skybreaker,Enchantment,ConstantEffect,Self,983,983,0,,Enderal - Forgotten Stories.esm
+000A38:Zenderal - Prophecy.esp,ZP_Holy_HolyShieldEnch,Warding Light,Enchantment,ConstantEffect,Self,908,908,0,,Zenderal - Prophecy.esp
 092A76:Skyrim.esm,EnchArmorWaterbreathing,Water Breathing,Enchantment,ConstantEffect,Self,100,100,0,,Skyrim.esm
 10FB90:Skyrim.esm,EnchArmorWaterbreathingBase,Water Breathing,Enchantment,ConstantEffect,Self,100,100,0,,Skyrim.esm
 029B7A:Enderal - Forgotten Stories.esm,_00E_FS_NQ02_Amulett_Ench,Wayfarer's Luck,Enchantment,ConstantEffect,Self,457,457,0,,Enderal - Forgotten Stories.esm
+000802:Zenderal - Whisper.esp,ZP_WhisperEnch,Whisper,Enchantment,FireAndForget,Touch,1,3000,0,,Zenderal - Whisper.esp
 02EF64:Enderal - Forgotten Stories.esm,_06E_50_HSet_SkybreakerBoots_Ench,Wings of the Skybreaker,Enchantment,ConstantEffect,Self,353,353,0,,Enderal SE - Gameplay Overhaul.esp
 02E3BA:Enderal - Forgotten Stories.esm,_05E_40_StaffOfTheFather_Ench,Absorb Health,StaffEnchantment,Concentration,Aimed,29,29,0,,Enderal - Forgotten Stories.esm
 0365C5:Skyrim.esm,_00E_EnchAbsorbHealthStaff02,Absorb Health,StaffEnchantment,Concentration,Aimed,38,38,0.5,,Enderal SE - Gameplay Overhaul.esp
@@ -760,7 +771,7 @@ Form Key,Editor Id,Name,Enchant Type,Cast Type,Target Type,Enchantment Cost,Ench
 0896E4:Apocalypse - Magic of Skyrim.esp,WB_A025_DropZone_StaffEnchantment,Drop Zone,StaffEnchantment,FireAndForget,TargetLocation,50,50,0.5,,Apocalypse - Magic of Skyrim.esp
 41EC8D:Triumvirate - Mage Archetypes.esp,TVR_Druid_A000_StaffEnchantment_Druidcraft,Druidcraft,StaffEnchantment,FireAndForget,TargetActor,40,40,0.5,,Triumvirate - Mage Archetypes.esp
 1A7938:Apocalypse - Magic of Skyrim.esp,WB_R050_DustInTheClockwork_StaffEnchantment,Dust in the Clockwork,StaffEnchantment,FireAndForget,Aimed,176,176,0.5,,Apocalypse - Magic of Skyrim.esp
-419B32:Triumvirate - Mage Archetypes.esp,TVR_Warlock_D000_StaffEnchantment_EldritchBlast,Eldritch Blast,StaffEnchantment,FireAndForget,Aimed,32,32,0.5,,Triumvirate - Mage Archetypes.esp
+419B32:Triumvirate - Mage Archetypes.esp,TVR_Warlock_D000_StaffEnchantment_EldritchBlast,Eldritch Blast,StaffEnchantment,FireAndForget,Aimed,32,32,0.5,,Zenderal - Reversal Shadow.esp
 010457:KataPUMBSpellPack.esp,Kata_Staf_Elementalism_Electrocution,Electrocution,StaffEnchantment,Concentration,Aimed,14,14,0.6,,KataPUMBSpellPack.esp
 00A028:KataPUMBSpellPack.esp,Kata_Staf_Elementalism_ElectroSphere,Electrosphere,StaffEnchantment,FireAndForget,Aimed,15,15,0.5,,KataPUMBSpellPack.esp
 07A204:Apocalypse - Magic of Skyrim.esp,WB_D050_Electrosphere_StaffEnchantment,Electrosphere,StaffEnchantment,FireAndForget,Aimed,131,131,0.5,,Apocalypse - Magic of Skyrim.esp
@@ -780,6 +791,9 @@ Form Key,Editor Id,Name,Enchant Type,Cast Type,Target Type,Enchantment Cost,Ench
 4149EE:Triumvirate - Mage Archetypes.esp,TVR_Shaman_A050_StaffEnchantment_Fissure,Fissure,StaffEnchantment,FireAndForget,Aimed,234,234,0.5,,Triumvirate - Mage Archetypes.esp
 001D9E:Enderal SE - Gameplay Overhaul.esp,StaffEnchFlamesDunwar2,Flames,StaffEnchantment,Concentration,Aimed,1,1,0,,Enderal SE - Gameplay Overhaul.esp
 04DEDA:Skyrim.esm,StaffEnchFlames,Flames,StaffEnchantment,Concentration,Aimed,3,3,0.5,,Enderal SE - Gameplay Overhaul.esp
+000806:Zenderal - Flintlock Overhaul.esp,ZP_FlintlockShot_OfficersDuelingPistol,Forged bullet,StaffEnchantment,FireAndForget,Aimed,1,0,0,,Zenderal - Flintlock Overhaul.esp
+000809:AdventurerFlintlockPack.esp,PMStaffEnchPistol03,Forged bullet,StaffEnchantment,FireAndForget,Aimed,1,0,0.7,,AdventurerFlintlockPack.esp
+00080A:Zenderal - Flintlock Overhaul.esp,ZP_FlintlockShot_GuardianFlintlockPistol,Forged bullet,StaffEnchantment,FireAndForget,Aimed,1,0,0,,Zenderal - Flintlock Overhaul.esp
 07A1FE:Apocalypse - Magic of Skyrim.esp,WB_D025_Fracture_StaffEnchantment,Fracture,StaffEnchantment,FireAndForget,Aimed,54,54,0.5,,Apocalypse - Magic of Skyrim.esp
 419B3C:Triumvirate - Mage Archetypes.esp,TVR_Warlock_I025_StaffEnchantment_Frailty,Frailty,StaffEnchantment,FireAndForget,TargetLocation,82,82,0.5,,Triumvirate - Mage Archetypes.esp
 0D08CD:Apocalypse - Magic of Skyrim.esp,WB_D050_FrostNova_StaffEnchantment,Frost Nova,StaffEnchantment,FireAndForget,Self,136,136,0.5,,Apocalypse - Magic of Skyrim.esp
@@ -830,12 +844,25 @@ Form Key,Editor Id,Name,Enchant Type,Cast Type,Target Type,Enchantment Cost,Ench
 419B0F:Triumvirate - Mage Archetypes.esp,TVR_Shadow_A075_StaffEnchantment_PullThroughShadows,Pull Through Shadows,StaffEnchantment,FireAndForget,TargetLocation,285,285,0.5,,Triumvirate - Mage Archetypes.esp
 029B53:Skyrim.esm,StaffEnchRevenant,Reanimate,StaffEnchantment,FireAndForget,Aimed,72,72,1.25,,Enderal SE - Gameplay Overhaul.esp
 091FFD:Skyrim.esm,StaffEnchRevenant2,Reanimate,StaffEnchantment,FireAndForget,Aimed,174,174,1.25,,Enderal SE - Gameplay Overhaul.esp
+000807:Zenderal - Flintlock Overhaul.esp,ZP_FlintlockShot_AristocratsDuelingPistol,Refined bullet,StaffEnchantment,FireAndForget,Aimed,1,0,0,,Zenderal - Flintlock Overhaul.esp
+000808:AdventurerFlintlockPack.esp,PMStaffEnchPistol02,Refined bullet,StaffEnchantment,FireAndForget,Aimed,1,0,0.7,,AdventurerFlintlockPack.esp
+000808:Zenderal - Flintlock Overhaul.esp,ZP_FlintlockShot_StarlingFlintlockPistol,Refined bullet,StaffEnchantment,FireAndForget,Aimed,1,0,0,,Zenderal - Flintlock Overhaul.esp
+00080B:Zenderal - Flintlock Overhaul.esp,ZP_FlintlockShot_GuardiansBlunderbussPistol,Refined bullet,StaffEnchantment,FireAndForget,Aimed,1,0,0,,Zenderal - Flintlock Overhaul.esp
 07A200:Apocalypse - Magic of Skyrim.esp,WB_D025_RiftBolt_StaffEnchantment,Rift Bolt,StaffEnchantment,FireAndForget,Aimed,56,56,0.5,,Apocalypse - Magic of Skyrim.esp
+000804:Zenderal - Flintlock Overhaul.esp,ZP_FlintlockShot_AncientDuelingPistol,Rough bullet,StaffEnchantment,FireAndForget,Aimed,1,0,0,,Zenderal - Flintlock Overhaul.esp
+000805:AdventurerFlintlockPack.esp,PMStaffEnchPistol00,Rough bullet,StaffEnchantment,FireAndForget,Aimed,1,0,0.7,,AdventurerFlintlockPack.esp
+000809:Zenderal - Flintlock Overhaul.esp,ZP_FlintlockShot_FlintlockPistol,Rough bullet,StaffEnchantment,FireAndForget,Aimed,1,0,0,,Zenderal - Flintlock Overhaul.esp
+000817:Zenderal - Flintlock Overhaul.esp,ZP_FlintlockShot_HunterPistol,Rough bullet,StaffEnchantment,FireAndForget,Aimed,1,0,0,,Zenderal - Flintlock Overhaul.esp
+000818:Zenderal - Flintlock Overhaul.esp,ZP_FlintlockShot_HunterPistol1,Rough bullet,StaffEnchantment,FireAndForget,Aimed,1,0,0,,Zenderal - Flintlock Overhaul.esp
+000819:Zenderal - Flintlock Overhaul.esp,ZP_FlintlockShot_HunterPistol2,Rough bullet,StaffEnchantment,FireAndForget,Aimed,1,0,0,,Zenderal - Flintlock Overhaul.esp
+00081A:Zenderal - Flintlock Overhaul.esp,ZP_FlintlockShot_HunterPistol3,Rough bullet,StaffEnchantment,FireAndForget,Aimed,1,0,0,,Zenderal - Flintlock Overhaul.esp
 07A22A:Apocalypse - Magic of Skyrim.esp,WB_R050_Ruin_StaffEnchantment,Ruin,StaffEnchantment,FireAndForget,Aimed,151,151,0.5,,Apocalypse - Magic of Skyrim.esp
 07A20A:Apocalypse - Magic of Skyrim.esp,WB_D050_Scattershock_StaffEnchantment,Scattershock,StaffEnchantment,Concentration,Aimed,36,36,2.5,,Apocalypse - Magic of Skyrim.esp
 0BDFAA:Apocalypse - Magic of Skyrim.esp,WB_D075_ScorchingHands_StaffEnchantment,Scorching Hands,StaffEnchantment,Concentration,Aimed,142,142,1.5,,Apocalypse - Magic of Skyrim.esp
 07A21E:Apocalypse - Magic of Skyrim.esp,WB_I075_Seidstone_StaffEnchantment,Seidstone,StaffEnchantment,FireAndForget,Aimed,344,344,0.5,,Apocalypse - Magic of Skyrim.esp
 07A21A:Apocalypse - Magic of Skyrim.esp,WB_I050_Shadowbond_StaffEnchantment,Shadowbond,StaffEnchantment,FireAndForget,TargetActor,182,182,0.5,,Apocalypse - Magic of Skyrim.esp
+000805:Zenderal - Flintlock Overhaul.esp,ZP_FlintlockShot_PriestsDuelingPistol,Shaped bullet,StaffEnchantment,FireAndForget,Aimed,1,0,0,,Zenderal - Flintlock Overhaul.esp
+000807:AdventurerFlintlockPack.esp,PMStaffEnchPistol01,Shaped bullet,StaffEnchantment,FireAndForget,Aimed,1,0,0.7,,AdventurerFlintlockPack.esp
 00A02B:KataPUMBSpellPack.esp,Kata_Staf_Psionics_Shatter,Shatter,StaffEnchantment,FireAndForget,Aimed,16,16,0.5,,KataPUMBSpellPack.esp
 0D08CF:Apocalypse - Magic of Skyrim.esp,WB_D075_ShockNova_StaffEnchantment,Shock Nova,StaffEnchantment,FireAndForget,Self,375,375,0.5,,Apocalypse - Magic of Skyrim.esp
 1A7930:Apocalypse - Magic of Skyrim.esp,WB_I000_SilveryBarbs_StaffEnchantment,Silvery Barbs,StaffEnchantment,FireAndForget,Aimed,42,42,0.5,,Apocalypse - Magic of Skyrim.esp
@@ -868,4 +895,13 @@ Form Key,Editor Id,Name,Enchant Type,Cast Type,Target Type,Enchantment Cost,Ench
 419B3A:Triumvirate - Mage Archetypes.esp,TVR_Warlock_I000_StaffEnchantment_Weaken,Weaken,StaffEnchantment,FireAndForget,TargetLocation,50,50,0.5,,Triumvirate - Mage Archetypes.esp
 0896F4:Apocalypse - Magic of Skyrim.esp,WB_R025_WellingBlood_StaffEnchantment,Welling Blood,StaffEnchantment,FireAndForget,Aimed,70,70,0.5,,Apocalypse - Magic of Skyrim.esp
 419B35:Triumvirate - Mage Archetypes.esp,TVR_Warlock_D050_StaffEnchantment_WitchBolt,Witch Bolt,StaffEnchantment,FireAndForget,Aimed,168,168,0.5,,Triumvirate - Mage Archetypes.esp
+000802:Zenderal - Reversal Shadow.esp,ZP_ReversalShadowShot,Witch Bolt Shot,StaffEnchantment,FireAndForget,Aimed,1,0,0,,Zenderal - Reversal Shadow.esp
 07A22E:Apocalypse - Magic of Skyrim.esp,WB_A025_Wither_StaffEnchantment,Wither,StaffEnchantment,FireAndForget,Aimed,62,62,0.5,,Apocalypse - Magic of Skyrim.esp
+000C25:Pistol animation by Loop.esp,boltBase,bolt damage,StaffEnchantment,FireAndForget,Aimed,10,10,0.2,,Pistol animation by Loop.esp
+000C28:Pistol animation by Loop.esp,bolt1,bolt damage +1,StaffEnchantment,FireAndForget,Aimed,10,10,0.2,,Pistol animation by Loop.esp
+000C29:Pistol animation by Loop.esp,bolt2,bolt damage +2,StaffEnchantment,FireAndForget,Aimed,10,10,0.2,,Pistol animation by Loop.esp
+000C2C:Pistol animation by Loop.esp,bolt3,bolt damage +3,StaffEnchantment,FireAndForget,Aimed,10,10,0.2,,Pistol animation by Loop.esp
+000803:Pistol animation by Loop.esp,bulletBase,bullet damage,StaffEnchantment,FireAndForget,Aimed,10,10,0.2,,Pistol animation by Loop.esp
+000809:Pistol animation by Loop.esp,bullet1,bullet damage +1,StaffEnchantment,FireAndForget,Aimed,10,10,0.2,,Pistol animation by Loop.esp
+00080A:Pistol animation by Loop.esp,bullet2,bullet damage +2,StaffEnchantment,FireAndForget,Aimed,10,10,0.2,,Pistol animation by Loop.esp
+00080F:Pistol animation by Loop.esp,BulletExplode,bullet damage +3,StaffEnchantment,FireAndForget,Aimed,10,10,0.2,,Pistol animation by Loop.esp

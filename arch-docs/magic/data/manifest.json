@@ -1,22 +1,18 @@
 {
   "schemaVersion": 1,
   "generatedBy": "MagicExtract (Mutagen.Bethesda.Skyrim 0.54.4, read-only)",
-  "extractedAt": "2026-10-15 21:32:38",
-  "requiresBees": true,
-  "beesLogEmulatedCount": 72,
-  "beesLogTime": "2026-10-13 20:12:58",
+  "extractedAt": "2026-12-04 21:31:31",
+  "requiresBees": false,
   "costModelEnabled": true,
   "counts": {
-    "spells": 2686,
-    "magicEffects": 3329,
-    "enchantments": 870,
-    "scrolls": 180,
-    "ingestibles": 407,
-    "shouts": 66,
-    "leveledSpells": 9,
-    "gameSettings": 1704
+    "spells": 3245,
+    "magicEffects": 4024,
+    "enchantments": 906,
+    "scrolls": 187,
+    "ingestibles": 418,
+    "shouts": 75,
+    "leveledSpells": 10,
+    "gameSettings": 1734
   },
-  "warnings": [
-    "4 effect entries reference a MGEF absent from the load order (these are REAL dangling links in game): SPEL 01545F:Apocalypse - Magic of Skyrim.esp \u2192 MGEF 101063:Skyrim.esm; ALCH 00088B:Dynamic Things Alternative.esp \u2192 MGEF 018EF4:Dawnguard.esm; ALCH 00088B:Dynamic Things Alternative.esp \u2192 MGEF 013812:Dawnguard.esm; ALCH 05F6DF:Skyrim.esm \u2192 MGEF 0A05C8:Skyrim.esm"
-  ]
+  "warnings": []
 }

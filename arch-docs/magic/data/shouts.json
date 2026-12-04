@@ -3,6 +3,347 @@
   "recordType": "SHOU",
   "records": [
     {
+      "formKey": "00081B:KittySpellPack02.esl",
+      "editorId": "_K02_LightningRailSelfCastActorShout",
+      "name": "Sprite Railbolt",
+      "description": "Sprite Railbolt",
+      "provenance": {
+        "definedIn": "KittySpellPack02.esl",
+        "isNewRecord": true,
+        "isInjected": false,
+        "winner": "Zenderal - Unresolved References Cleanup.esp",
+        "winnerLoadOrderIndex": 493,
+        "chain": [
+          "KittySpellPack02.esl",
+          "Zenderal - Unresolved References Cleanup.esp"
+        ],
+        "changedFields": [
+          "wordsOfPower"
+        ],
+        "winnerHeaderVersion": 1.71,
+        "winnerNeedsBees": false
+      }
+    },
+    {
+      "formKey": "0008C3:Aero.esl",
+      "editorId": "_AV_SPID_SpawnCrossHazardShout",
+      "name": "Dark Judgement",
+      "wordsOfPower": [
+        {
+          "word": {
+            "formKey": "0252C3:Skyrim.esm",
+            "editorId": "WordDragonFire01",
+            "name": "Tier I"
+          },
+          "spell": {
+            "formKey": "0008C2:Aero.esl",
+            "editorId": "_AV_SPID_SpawnCrossHazard_Shout_100",
+            "name": "Dark Judgement"
+          },
+          "recoveryTime": 16
+        },
+        {
+          "word": {
+            "formKey": "0252C4:Skyrim.esm",
+            "editorId": "WordDragonFire02",
+            "name": "Tier II"
+          },
+          "spell": {
+            "formKey": "0008C2:Aero.esl",
+            "editorId": "_AV_SPID_SpawnCrossHazard_Shout_100",
+            "name": "Dark Judgement"
+          },
+          "recoveryTime": 16
+        },
+        {
+          "word": {
+            "formKey": "0252C5:Skyrim.esm",
+            "editorId": "WordDragonFire03",
+            "name": "Tier III"
+          },
+          "spell": {
+            "formKey": "0008C2:Aero.esl",
+            "editorId": "_AV_SPID_SpawnCrossHazard_Shout_100",
+            "name": "Dark Judgement"
+          },
+          "recoveryTime": 16
+        }
+      ],
+      "provenance": {
+        "definedIn": "Aero.esl",
+        "isNewRecord": true,
+        "isInjected": false,
+        "winner": "Aero.esl",
+        "winnerLoadOrderIndex": 26,
+        "chain": [
+          "Aero.esl"
+        ],
+        "winnerHeaderVersion": 1.7,
+        "winnerNeedsBees": false
+      }
+    },
+    {
+      "formKey": "000AD8:Zenderal - Prophecy.esp",
+      "editorId": "ZP_Prophecy_IceShot",
+      "name": "Ice Shot",
+      "description": "Adds 3 ice arrows to your quiver: 25 frost damage, and the target freezes for 8 seconds until your next arrow shatters it.",
+      "wordsOfPower": [
+        {
+          "word": {
+            "formKey": "000AD9:Zenderal - Prophecy.esp",
+            "editorId": "ZP_Prophecy_IceShot_Word",
+            "name": "Ice Shot"
+          },
+          "spell": {
+            "formKey": "00095C:Zenderal - Prophecy.esp",
+            "editorId": "ZP_Prophecy_IceShot_Power",
+            "name": "Ice Shot"
+          },
+          "recoveryTime": 3
+        }
+      ],
+      "provenance": {
+        "definedIn": "Zenderal - Prophecy.esp",
+        "isNewRecord": true,
+        "isInjected": false,
+        "winner": "Zenderal - Prophecy.esp",
+        "winnerLoadOrderIndex": 429,
+        "chain": [
+          "Zenderal - Prophecy.esp"
+        ],
+        "winnerHeaderVersion": 1.7,
+        "winnerNeedsBees": false
+      }
+    },
+    {
+      "formKey": "000B27:Zenderal - Prophecy.esp",
+      "editorId": "ZP_Prophecy_WrathoftheLightborn_Shout",
+      "name": "Wrath of the Lightborn",
+      "description": "For 60 seconds, bolts of sunlight strike enemies within 20 feet of you for 40 damage each. Undead take double damage.",
+      "wordsOfPower": [
+        {
+          "word": {
+            "formKey": "000B26:Zenderal - Prophecy.esp",
+            "editorId": "ZP_Prophecy_WrathoftheLightborn_Word",
+            "name": "Wrath of the Lightborn"
+          },
+          "spell": {
+            "formKey": "000A43:Zenderal - Prophecy.esp",
+            "editorId": "ZP_Holy_WrathoftheHeavens",
+            "name": "Wrath of the Lightborn"
+          },
+          "recoveryTime": 3
+        }
+      ],
+      "provenance": {
+        "definedIn": "Zenderal - Prophecy.esp",
+        "isNewRecord": true,
+        "isInjected": false,
+        "winner": "Zenderal - Prophecy.esp",
+        "winnerLoadOrderIndex": 429,
+        "chain": [
+          "Zenderal - Prophecy.esp"
+        ],
+        "winnerHeaderVersion": 1.7,
+        "winnerNeedsBees": false
+      }
+    },
+    {
+      "formKey": "000B29:Zenderal - Prophecy.esp",
+      "editorId": "ZP_Prophecy_SeismicStomp_Shout",
+      "name": "Seismic Stomp",
+      "description": "Stomp the ground to send out a shockwave that makes every enemy within 19 feet bleed for 50 damage over 5 seconds, while time briefly slows. Enemies of your level or lower are hurled into the air; stronger and unique enemies are staggered for 3 seconds instead.",
+      "wordsOfPower": [
+        {
+          "word": {
+            "formKey": "000B28:Zenderal - Prophecy.esp",
+            "editorId": "ZP_Prophecy_SeismicStomp_Word",
+            "name": "Seismic Stomp"
+          },
+          "spell": {
+            "formKey": "00092F:Zenderal - Prophecy.esp",
+            "editorId": "ZP_Prophecy_SeismicStomp_Power",
+            "name": "Seismic Stomp"
+          },
+          "recoveryTime": 3
+        }
+      ],
+      "provenance": {
+        "definedIn": "Zenderal - Prophecy.esp",
+        "isNewRecord": true,
+        "isInjected": false,
+        "winner": "Zenderal - Prophecy.esp",
+        "winnerLoadOrderIndex": 429,
+        "chain": [
+          "Zenderal - Prophecy.esp"
+        ],
+        "winnerHeaderVersion": 1.7,
+        "winnerNeedsBees": false
+      }
+    },
+    {
+      "formKey": "000B2B:Zenderal - Prophecy.esp",
+      "editorId": "ZP_Prophecy_ForceOfNature_Shout",
+      "name": "Force of Nature",
+      "description": "For 60 seconds you take the form of a Horned Lord, whose power attacks steal Mana, and a raven, a snow leopard and two rattlesnakes fight at your side until they are killed or the form ends.",
+      "wordsOfPower": [
+        {
+          "word": {
+            "formKey": "000B2A:Zenderal - Prophecy.esp",
+            "editorId": "ZP_Prophecy_ForceOfNature_Word",
+            "name": "Force of Nature"
+          },
+          "spell": {
+            "formKey": "000A97:Zenderal - Prophecy.esp",
+            "editorId": "ZP_Prophecy_ForceOfNature_Power",
+            "name": "Force of Nature"
+          },
+          "recoveryTime": 3
+        }
+      ],
+      "provenance": {
+        "definedIn": "Zenderal - Prophecy.esp",
+        "isNewRecord": true,
+        "isInjected": false,
+        "winner": "Zenderal - Prophecy.esp",
+        "winnerLoadOrderIndex": 429,
+        "chain": [
+          "Zenderal - Prophecy.esp"
+        ],
+        "winnerHeaderVersion": 1.7,
+        "winnerNeedsBees": false
+      }
+    },
+    {
+      "formKey": "000B2D:Zenderal - Prophecy.esp",
+      "editorId": "ZP_Prophecy_LegionDamned_Shout",
+      "name": "Legion of the Damned",
+      "description": "Raise six skeletons (two warriors, two archers and two mages) that fight at your side for 5 minutes. They do not count against your summon limit, and A Willing Sacrifice can explode them. A new Legion replaces the old one.",
+      "wordsOfPower": [
+        {
+          "word": {
+            "formKey": "000B2C:Zenderal - Prophecy.esp",
+            "editorId": "ZP_Prophecy_LegionDamned_Word",
+            "name": "Legion of the Damned"
+          },
+          "spell": {
+            "formKey": "0009A2:Zenderal - Prophecy.esp",
+            "editorId": "ZP_Prophecy_LegionDamned_Power",
+            "name": "Legion of the Damned"
+          },
+          "recoveryTime": 3
+        }
+      ],
+      "provenance": {
+        "definedIn": "Zenderal - Prophecy.esp",
+        "isNewRecord": true,
+        "isInjected": false,
+        "winner": "Zenderal - Prophecy.esp",
+        "winnerLoadOrderIndex": 429,
+        "chain": [
+          "Zenderal - Prophecy.esp"
+        ],
+        "winnerHeaderVersion": 1.7,
+        "winnerNeedsBees": false
+      }
+    },
+    {
+      "formKey": "000B2F:Zenderal - Prophecy.esp",
+      "editorId": "ZP_Prophecy_FanTheHammer_Shout",
+      "name": "Fan the Hammer",
+      "description": "For 6 seconds time slows around you, your pistols reload at once and every pistol hit ricochets into another enemy.",
+      "wordsOfPower": [
+        {
+          "word": {
+            "formKey": "000B2E:Zenderal - Prophecy.esp",
+            "editorId": "ZP_Prophecy_FanTheHammer_Word",
+            "name": "Fan the Hammer"
+          },
+          "spell": {
+            "formKey": "000B1D:Zenderal - Prophecy.esp",
+            "editorId": "ZP_Prophecy_FanTheHammer_Power",
+            "name": "Fan the Hammer"
+          },
+          "recoveryTime": 3
+        }
+      ],
+      "provenance": {
+        "definedIn": "Zenderal - Prophecy.esp",
+        "isNewRecord": true,
+        "isInjected": false,
+        "winner": "Zenderal - Prophecy.esp",
+        "winnerLoadOrderIndex": 429,
+        "chain": [
+          "Zenderal - Prophecy.esp"
+        ],
+        "winnerHeaderVersion": 1.7,
+        "winnerNeedsBees": false
+      }
+    },
+    {
+      "formKey": "000E6A:Shatterveil.esp",
+      "editorId": "shvl_GlassWyrmShout",
+      "name": "Veil Wyrm",
+      "description": "A wyrm forms over your shoulder and roars: its shockwave breaks apart what it filled the air with and staggers every enemy around you - the full Shout throws them, and the wyrm bursts, its pieces cutting.",
+      "wordsOfPower": [
+        {
+          "word": {
+            "formKey": "000E67:Shatterveil.esp",
+            "editorId": "shvl_WordSiiv",
+            "name": "SIIV"
+          },
+          "spell": {
+            "formKey": "000B3C:Zenderal - Prophecy.esp",
+            "editorId": "ZP_Prophecy_VeilWyrm_Word1_Gate",
+            "name": "Veil Wyrm"
+          },
+          "recoveryTime": 3
+        },
+        {
+          "word": {
+            "formKey": "000E68:Shatterveil.esp",
+            "editorId": "shvl_WordVeyn",
+            "name": "VEYN"
+          },
+          "spell": {
+            "formKey": "000B3E:Zenderal - Prophecy.esp",
+            "editorId": "ZP_Prophecy_VeilWyrm_Word2_Gate",
+            "name": "Veil Wyrm"
+          },
+          "recoveryTime": 3
+        },
+        {
+          "word": {
+            "formKey": "000E69:Shatterveil.esp",
+            "editorId": "shvl_WordKroh",
+            "name": "KROH"
+          },
+          "spell": {
+            "formKey": "000B40:Zenderal - Prophecy.esp",
+            "editorId": "ZP_Prophecy_VeilWyrm_Word3_Gate",
+            "name": "Veil Wyrm"
+          },
+          "recoveryTime": 3
+        }
+      ],
+      "provenance": {
+        "definedIn": "Shatterveil.esp",
+        "isNewRecord": true,
+        "isInjected": false,
+        "winner": "Zenderal - Prophecy.esp",
+        "winnerLoadOrderIndex": 429,
+        "chain": [
+          "Shatterveil.esp",
+          "Zenderal - Prophecy.esp"
+        ],
+        "changedFields": [
+          "wordsOfPower"
+        ],
+        "winnerHeaderVersion": 1.7,
+        "winnerNeedsBees": false
+      }
+    },
+    {
       "formKey": "001470:KataHiddenPowers.esp",
       "editorId": "Kata_P01_FireBomb",
       "name": "Lava Bomb",
@@ -53,7 +394,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "EGO SE - KataPUMB Hidden Powers.esp",
-        "winnerLoadOrderIndex": 252,
+        "winnerLoadOrderIndex": 251,
         "chain": [
           "KataHiddenPowers.esp",
           "EGO SE - KataPUMB Hidden Powers.esp"
@@ -117,7 +458,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -160,7 +501,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -219,7 +560,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "EGO SE - KataPUMB Hidden Powers.esp",
-        "winnerLoadOrderIndex": 252,
+        "winnerLoadOrderIndex": 251,
         "chain": [
           "KataHiddenPowers.esp",
           "EGO SE - KataPUMB Hidden Powers.esp"
@@ -284,7 +625,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "EGO SE - KataPUMB Hidden Powers.esp",
-        "winnerLoadOrderIndex": 252,
+        "winnerLoadOrderIndex": 251,
         "chain": [
           "KataHiddenPowers.esp",
           "EGO SE - KataPUMB Hidden Powers.esp"
@@ -349,7 +690,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "KataHiddenPowers.esp",
-        "winnerLoadOrderIndex": 251,
+        "winnerLoadOrderIndex": 250,
         "chain": [
           "KataHiddenPowers.esp"
         ],
@@ -408,7 +749,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "KataHiddenPowers.esp",
-        "winnerLoadOrderIndex": 251,
+        "winnerLoadOrderIndex": 250,
         "chain": [
           "KataHiddenPowers.esp"
         ],
@@ -467,7 +808,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "EGO SE - KataPUMB Hidden Powers.esp",
-        "winnerLoadOrderIndex": 252,
+        "winnerLoadOrderIndex": 251,
         "chain": [
           "KataHiddenPowers.esp",
           "EGO SE - KataPUMB Hidden Powers.esp"
@@ -530,7 +871,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "EGO SE - KataPUMB Hidden Powers.esp",
-        "winnerLoadOrderIndex": 252,
+        "winnerLoadOrderIndex": 251,
         "chain": [
           "KataHiddenPowers.esp",
           "EGO SE - KataPUMB Hidden Powers.esp"
@@ -592,7 +933,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -651,7 +992,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -771,7 +1112,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -895,7 +1236,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -961,7 +1302,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -1085,7 +1426,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -1267,7 +1608,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -1331,7 +1672,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -1394,7 +1735,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -1517,7 +1858,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -1581,7 +1922,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -1644,7 +1985,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Bug Fixes.esp",
@@ -1710,7 +2051,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal - Forgotten Stories.esm",
@@ -1774,7 +2115,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -1837,7 +2178,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -1900,7 +2241,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -1963,7 +2304,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -2026,7 +2367,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -2089,7 +2430,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -2212,7 +2553,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -2276,7 +2617,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -2324,7 +2665,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -2371,7 +2712,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -2607,7 +2948,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -2624,8 +2965,8 @@
     {
       "formKey": "05C233:Skyrim.esm",
       "editorId": "_00E_A1_Firearrow",
-      "name": "Fire Arrow",
-      "description": "Creates fire arrows in your quiver which can set your target on fire.",
+      "name": "Flame Shot",
+      "description": "Creates fire arrows in your quiver - or flame musket balls in your pouch while a musket or crossbow is equipped - which can set your target on fire.",
       "wordsOfPower": [
         {
           "word": {
@@ -2636,7 +2977,7 @@
           "spell": {
             "formKey": "05C24D:Skyrim.esm",
             "editorId": "_00E_A1_FireArrowSP",
-            "name": "Fire Arrow"
+            "name": "Flame Shot"
           },
           "recoveryTime": 110
         },
@@ -2649,7 +2990,7 @@
           "spell": {
             "formKey": "05C24D:Skyrim.esm",
             "editorId": "_00E_A1_FireArrowSP",
-            "name": "Fire Arrow"
+            "name": "Flame Shot"
           },
           "recoveryTime": 110
         },
@@ -2662,7 +3003,7 @@
           "spell": {
             "formKey": "05C24D:Skyrim.esm",
             "editorId": "_00E_A1_FireArrowSP",
-            "name": "Fire Arrow"
+            "name": "Flame Shot"
           },
           "recoveryTime": 110
         }
@@ -2671,13 +3012,15 @@
         "definedIn": "Skyrim.esm",
         "isNewRecord": false,
         "isInjected": false,
-        "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winner": "Zenderal - Flame Shot.esp",
+        "winnerLoadOrderIndex": 392,
         "chain": [
           "Skyrim.esm",
-          "Enderal SE - Gameplay Overhaul.esp"
+          "Enderal SE - Gameplay Overhaul.esp",
+          "Zenderal - Flame Shot.esp"
         ],
         "changedFields": [
+          "name",
           "description",
           "wordsOfPower"
         ],
@@ -2913,7 +3256,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -2977,7 +3320,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -3040,7 +3383,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -3104,7 +3447,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -3167,7 +3510,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -3289,7 +3632,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -3352,7 +3695,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -3416,7 +3759,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -3583,7 +3926,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "EAM SE - Enderal Apothecarii Monastery.esp",
-        "winnerLoadOrderIndex": 80,
+        "winnerLoadOrderIndex": 102,
         "chain": [
           "EAM SE - Enderal Apothecarii Monastery.esp"
         ],
@@ -3758,7 +4101,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -3938,7 +4281,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -4001,7 +4344,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 46,
+        "winnerLoadOrderIndex": 67,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"

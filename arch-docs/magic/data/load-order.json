@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "requiresBees": true,
-  "pluginsRequiringBees": 70,
+  "requiresBees": false,
+  "pluginsRequiringBees": 0,
   "plugins": [
     {
       "name": "Skyrim.esm",
@@ -69,8 +69,9 @@
     {
       "name": "1FalconerArmor.esl",
       "index": 9,
-      "enabled": true,
+      "enabled": false,
       "headerVersion": 1.7,
+      "exclusionReason": "disabled in plugins.txt",
       "source": "Guard Armor Replacer Falconer"
     },
     {
@@ -99,7 +100,6 @@
       "index": 13,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "True Coconut Palms"
     },
     {
@@ -138,65 +138,220 @@
       "source": "Complete Controller Setup"
     },
     {
-      "name": "TrueHUD.esl",
+      "name": "Smooth Weapon.esm",
       "index": 19,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Smooth Combat non Combat Animation"
+    },
+    {
+      "name": "EVGAnimatedTraversal.esl",
+      "index": 20,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "EVG Animated Traversal - Enderal Addon"
+    },
+    {
+      "name": "Ships on the Horizon.esp",
+      "index": 21,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Ships On The Horizon for Enderal"
+    },
+    {
+      "name": "Pistol animation by Loop.esp",
+      "index": 22,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Simple Pistol Shooting Animation by loop 3.0 - SSE"
+    },
+    {
+      "name": "AHZmoreHUD.esl",
+      "index": 23,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "moreHUD SE"
+    },
+    {
+      "name": "LexiconSKSE.esl",
+      "index": 24,
+      "enabled": false,
+      "headerVersion": 1.71,
+      "exclusionReason": "disabled in plugins.txt",
+      "source": "Lexicon SKSE"
+    },
+    {
+      "name": "TrueHUD.esl",
+      "index": 25,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "TrueHUD - HUD Additions"
     },
     {
-      "name": "SGEyebrows.esp",
-      "index": 20,
+      "name": "Aero.esl",
+      "index": 26,
       "enabled": true,
       "headerVersion": 1.7,
-      "source": "SG Female Eyebrows for High Poly Head"
+      "source": "Abyssal Wind Magic - Enderal cleaned plugin (Zenderal)"
     },
     {
-      "name": "SkyUI_SE.esp",
-      "index": 21,
+      "name": "KittySpellPack01.esl",
+      "index": 27,
       "enabled": true,
       "headerVersion": 1.7,
-      "source": "SkyUI"
+      "source": "Obscure Magic - Enderal cleaned plugin (Zenderal)"
     },
     {
-      "name": "Enderal SE - Bug Fixes.esp",
-      "index": 22,
+      "name": "KittySpellPack02.esl",
+      "index": 28,
       "enabled": true,
       "headerVersion": 1.7,
-      "source": "Enderal SE - Bug Fixes"
+      "source": "Elemental Mastery Magic"
     },
     {
-      "name": "HPP - Vaermina\u0027s Torpor.esp",
-      "index": 23,
+      "name": "skymojibase.esl",
+      "index": 29,
       "enabled": true,
       "headerVersion": 1.7,
-      "source": "High Poly Project"
+      "source": "Oblivion Interaction Icons Enderal Patch"
+    },
+    {
+      "name": "PGPatcher.esp",
+      "index": 30,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "PG Patcher Output"
+    },
+    {
+      "name": "DynDOLOD.esm",
+      "index": 31,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "DynDOLOD Output - Zenderal"
+    },
+    {
+      "name": "_ResourcePack.esl",
+      "index": 32,
+      "enabled": false,
+      "headerVersion": 1.7,
+      "exclusionReason": "disabled in plugins.txt",
+      "source": "Stock game/Data"
+    },
+    {
+      "name": "ccBGSSSE025-AdvDSGS.esm",
+      "index": 33,
+      "enabled": false,
+      "headerVersion": 1.7,
+      "exclusionReason": "disabled in plugins.txt",
+      "source": "Stock game/Data"
+    },
+    {
+      "name": "ccBGSSSE001-Fish.esm",
+      "index": 34,
+      "enabled": false,
+      "headerVersion": 1.7,
+      "exclusionReason": "disabled in plugins.txt",
+      "source": "Stock game/Data"
+    },
+    {
+      "name": "ccBGSSSE037-Curios.esl",
+      "index": 35,
+      "enabled": false,
+      "headerVersion": 1.7,
+      "exclusionReason": "disabled in plugins.txt",
+      "source": "Stock game/Data"
+    },
+    {
+      "name": "ccQDRSSE001-SurvivalMode.esl",
+      "index": 36,
+      "enabled": false,
+      "headerVersion": 1.7,
+      "exclusionReason": "disabled in plugins.txt",
+      "source": "Stock game/Data"
+    },
+    {
+      "name": "Supernova.esl",
+      "index": 37,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Constellation Magic - Enderal cleaned plugin (Zenderal)"
     },
     {
       "name": "SMIM-SE-Merged-All.esp",
-      "index": 24,
+      "index": 38,
       "enabled": false,
       "headerVersion": 1.7,
       "exclusionReason": "disabled in plugins.txt",
       "source": "Static Mesh Improvement Mod"
     },
     {
+      "name": "SkyUI_SE.esp",
+      "index": 39,
+      "enabled": false,
+      "headerVersion": 1.7,
+      "exclusionReason": "disabled in plugins.txt",
+      "source": "SkyUI"
+    },
+    {
+      "name": "Enemies can\u0027t block while exhausted - Dual Wield Parrying.esp",
+      "index": 40,
+      "enabled": false,
+      "headerVersion": 1.7,
+      "exclusionReason": "disabled in plugins.txt",
+      "source": "Enemies Can\u0027t Block While Exhausted"
+    },
+    {
+      "name": "Shatterveil.esp",
+      "index": 41,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Shatterveil"
+    },
+    {
+      "name": "SGEyebrows.esp",
+      "index": 42,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "SG Female Eyebrows for High Poly Head"
+    },
+    {
+      "name": "Enderal SE - Bug Fixes.esp",
+      "index": 43,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Enderal SE - Bug Fixes"
+    },
+    {
+      "name": "FlyingCrowsSSE.esp",
+      "index": 44,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Enderal SE - Flying Crows"
+    },
+    {
+      "name": "HPP - Vaermina\u0027s Torpor.esp",
+      "index": 45,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "High Poly Project"
+    },
+    {
       "name": "GDOS - Splendid Mechanized Dwemer Door.esp",
-      "index": 25,
+      "index": 46,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Glorious Doors of Skyrim (GDOS)"
     },
     {
       "name": "DeadlySpellImpacts.esp",
-      "index": 26,
+      "index": 47,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Deadly Spell Impacts"
     },
     {
       "name": "Kanjs Chaurus Staff.esp",
-      "index": 27,
+      "index": 48,
       "enabled": false,
       "headerVersion": 1.7,
       "exclusionReason": "disabled in plugins.txt",
@@ -204,7 +359,7 @@
     },
     {
       "name": "mnWallbasketsSE.esp",
-      "index": 28,
+      "index": 49,
       "enabled": false,
       "headerVersion": 1.7,
       "exclusionReason": "disabled in plugins.txt",
@@ -212,196 +367,196 @@
     },
     {
       "name": "dD - Enhanced Blood Main.esp",
-      "index": 29,
+      "index": 50,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Enhanced Blood Textures Enderal SE"
     },
     {
       "name": "dD-Larger Drips.esp",
-      "index": 30,
+      "index": 51,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Enhanced Blood Textures Enderal SE"
     },
     {
       "name": "MCMHelper.esp",
-      "index": 31,
+      "index": 52,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "MCM Helper"
     },
     {
       "name": "CBBE.esp",
-      "index": 32,
+      "index": 53,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Caliente\u0027s Beautiful Bodies Enhancer -CBBE-"
     },
     {
       "name": "Smooth Moveset.esp",
-      "index": 33,
+      "index": 54,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Smooth Moveset - OAR"
     },
     {
       "name": "RaceMenuMorphsCBBE.esp",
-      "index": 34,
+      "index": 55,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Caliente\u0027s Beautiful Bodies Enhancer -CBBE-"
     },
     {
       "name": "Seasonal Aspen Trees.esp",
-      "index": 35,
+      "index": 56,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Seasonal Aspen Trees"
     },
     {
       "name": "Seasonal Aspen Trees of Enderal_Summer.esp",
-      "index": 36,
+      "index": 57,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Seasonal Aspen Trees of Enderal"
     },
     {
       "name": "Seasonal Aspen Trees of Enderal_Autumn.esp",
-      "index": 37,
+      "index": 58,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Seasonal Aspen Trees of Enderal"
     },
     {
       "name": "Seasonal Aspen Trees of Enderal_Spring.esp",
-      "index": 38,
+      "index": 59,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Seasonal Aspen Trees of Enderal"
     },
     {
       "name": "Seasonal Aspen Trees of Enderal_Winter.esp",
-      "index": 39,
+      "index": 60,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Seasonal Aspen Trees of Enderal"
     },
     {
       "name": "XPMSE.esp",
-      "index": 40,
+      "index": 61,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "XP32 Maximum Skeleton Special Extended"
     },
     {
       "name": "Keytrace.esp",
-      "index": 41,
+      "index": 62,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "PaulMix\u0027s dTry Key Utils extend"
     },
     {
       "name": "Stances - Dynamic Weapon Movesets SE.esp",
-      "index": 42,
+      "index": 63,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Stances - Dynamic Animation Sets"
     },
     {
+      "name": "Zenderal - Stances No Icon.esp",
+      "index": 64,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
       "name": "Precision.esp",
-      "index": 43,
+      "index": 65,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Precision"
     },
     {
-      "name": "Draw Fix - Move Equip Animation Fix.esp",
-      "index": 44,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Draw Fix - Move Equip Animation Fix"
-    },
-    {
       "name": "S3DRocks.esp",
-      "index": 45,
+      "index": 66,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Skyrim 3D Rocks"
     },
     {
       "name": "Enderal SE - Gameplay Overhaul.esp",
-      "index": 46,
+      "index": 67,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "EGO SE - Enderal Gameplay Overhaul"
     },
     {
       "name": "SFO_SkinFeatureOverlays.esp",
-      "index": 47,
+      "index": 68,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "SkFO - Skin Feature Overlays - 2K"
     },
     {
       "name": "BnP - Skinfix.esp",
-      "index": 48,
+      "index": 69,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "BnP female skin (Replacer\u002BPlayer version)"
     },
     {
       "name": "Pocky Punk\u0027s Make Up Addon_females.esp",
-      "index": 49,
+      "index": 70,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Pocky\u0027s 4k human female makeup"
     },
     {
       "name": "Lamenthia\u0027s Marks of Beauty.esp",
-      "index": 50,
+      "index": 71,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Lamenthia\u0027s Marks of Beauty"
     },
     {
       "name": "AdditionalEyesByFia.esp",
-      "index": 51,
+      "index": 72,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Fia\u0027s Eyes - a replacer and addon"
     },
     {
       "name": "Koralina\u0027s Makeup Tweaks.esp",
-      "index": 52,
+      "index": 73,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Koralina\u0027s Makeup Tweaks - 4k 2k"
     },
     {
       "name": "koralinas_freckles_moles.esp",
-      "index": 53,
+      "index": 74,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Koralina\u0027s Freckles and Moles - 4k 2k"
     },
     {
       "name": "RaceMenu.esp",
-      "index": 54,
+      "index": 75,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "RaceMenu"
     },
     {
       "name": "RaceMenuPlugin.esp",
-      "index": 55,
+      "index": 76,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "RaceMenu"
     },
     {
       "name": "HappyLittleTrees.esp",
-      "index": 56,
+      "index": 77,
       "enabled": false,
       "headerVersion": 1.7,
       "exclusionReason": "disabled in plugins.txt",
@@ -409,131 +564,134 @@
     },
     {
       "name": "Bridges of Enderal.esp",
-      "index": 57,
+      "index": 78,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Bridges of Enderal"
     },
     {
       "name": "EPPIimprovedlacations.esp",
-      "index": 58,
+      "index": 79,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "EPPI Improved Locations"
     },
     {
       "name": "Last Watch Overhaul.esp",
-      "index": 59,
+      "index": 80,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "Ark\u0027s Last Watch - SevEnderal"
     },
     {
-      "name": "TerrainHelper.esp",
-      "index": 60,
-      "enabled": true,
-      "headerVersion": 1.71,
-      "needsBees": true,
-      "source": "Terrain Helper"
-    },
-    {
       "name": "SkyParkour.esp",
-      "index": 61,
+      "index": 81,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "SkyParkour V3 - Parkour Framework"
     },
     {
       "name": "Old Watermill - Neo Enderal.esp",
-      "index": 62,
+      "index": 82,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "The Old Watermill - Neo Enderal"
     },
     {
       "name": "Old Watermill - Eppi Improved Locations Patch.esp",
-      "index": 63,
+      "index": 83,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "The Old Watermill - EPPI Improved Locations Patch"
     },
     {
       "name": "TrueDirectionalMovement.esp",
-      "index": 64,
+      "index": 84,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "True Directional Movement - Modernized Third Person Gameplay"
     },
     {
       "name": "Beards of Power.esp",
-      "index": 65,
+      "index": 85,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Beards of Power"
     },
     {
       "name": "Brows.esp",
-      "index": 66,
+      "index": 86,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Hvergelmir\u0027s Aesthetics - Brows"
     },
     {
       "name": "TheEyesOfBeauty.esp",
-      "index": 67,
+      "index": 87,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "The Eyes Of Beauty SSE"
     },
     {
       "name": "ObiWarpaintsTattoos.esp",
-      "index": 68,
+      "index": 88,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Obi\u0027s Warpaints 2K"
     },
     {
       "name": "RutahWarpaints.esp",
-      "index": 69,
+      "index": 89,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Rutah\u0027s Warpaint"
     },
     {
       "name": "The Eyes Of Beauty - Elves Edition.esp",
-      "index": 70,
+      "index": 90,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "The Eyes of Beauty SE - Elves Edition"
     },
     {
       "name": "_Fuse00_AdventurerArmor.esp",
-      "index": 71,
+      "index": 91,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Adventurer HDT-SMP Armor"
     },
     {
-      "name": "1FalconerArmor.esp",
-      "index": 72,
+      "name": "Zenderal - Fuse00 Armor Races.esp",
+      "index": 92,
       "enabled": true,
       "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Sura Claymore Fix.esp",
+      "index": 93,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "1FalconerArmor.esp",
+      "index": 94,
+      "enabled": false,
+      "headerVersion": 1.7,
+      "exclusionReason": "disabled in plugins.txt",
       "source": "(Upgrade) HDT-SMP Falconer Armor Patch"
     },
     {
       "name": "GuardArmorReplacerFalconer.esp",
-      "index": 73,
+      "index": 95,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Guard Armor Replacer Falconer"
     },
     {
       "name": "Particle Patch for ENB.esp",
-      "index": 74,
+      "index": 96,
       "enabled": false,
       "headerVersion": 1.7,
       "exclusionReason": "disabled in plugins.txt",
@@ -541,113 +699,105 @@
     },
     {
       "name": "Grievous Rose Multicolor.esp",
-      "index": 75,
+      "index": 97,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Grievous Rose (3BA SMP)"
     },
     {
       "name": "Grievous Rose Enderal Integration Multicolor.esp",
-      "index": 76,
+      "index": 98,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Grievous Rose Enderal Integration SPID"
     },
     {
       "name": "kco_stw.esp",
-      "index": 77,
+      "index": 99,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "Stewards of Skyrim - New Clothing for Stewards"
     },
     {
       "name": "kco_stw_Enderal.esp",
-      "index": 78,
+      "index": 100,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Stewards of Skyrim Enderal Integration SPID"
     },
     {
       "name": "Bank of Ark SE.esp",
-      "index": 79,
+      "index": 101,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Bank of Ark SE"
     },
     {
       "name": "EAM SE - Enderal Apothecarii Monastery.esp",
-      "index": 80,
+      "index": 102,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "EAM SE - Enderal Apothecarii Monastery"
     },
     {
       "name": "TaberuAnimation.esp",
-      "index": 81,
+      "index": 103,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Eating Animations and Sounds SE"
     },
     {
       "name": "xxOpenSpells.esp",
-      "index": 82,
+      "index": 104,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Spelltomes for Ondusi\u0027s Key (Open Lock Spell)"
     },
     {
       "name": "Ark Marketplace house exterior addon.esp",
-      "index": 83,
+      "index": 105,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "House at the Marketplace - Exterior Add-on"
     },
     {
       "name": "EPPIareadividerandconnectors.esp",
-      "index": 84,
+      "index": 106,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "EPPI Obstacles and Shortcuts"
     },
     {
       "name": "EPPIduneville.esp",
-      "index": 85,
+      "index": 107,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "EPPI Duneville"
     },
     {
       "name": "EPPIfogville.esp",
-      "index": 86,
+      "index": 108,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "EPPI Fogville"
     },
     {
       "name": "EPPIriverville.esp",
-      "index": 87,
+      "index": 109,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "EPPI Riverville"
     },
     {
-      "name": "World Map Fix.esp",
-      "index": 88,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "ENB World Map Fix"
-    },
-    {
       "name": "Seaview Lodge SE.esp",
-      "index": 89,
+      "index": 110,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Seaview Lodge SE"
     },
     {
       "name": "No Arcane fewer for Health Potions.esp",
-      "index": 90,
+      "index": 111,
       "enabled": false,
       "headerVersion": 1.7,
       "exclusionReason": "disabled in plugins.txt",
@@ -655,206 +805,196 @@
     },
     {
       "name": "LTG_ChildOverhaul.esp",
-      "index": 91,
+      "index": 112,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Enderal Children Overhaul - Appearance and Clothing Replacer"
     },
     {
       "name": "Next-Gen Decapitations.esp",
-      "index": 92,
+      "index": 113,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Next-Gen Decapitations"
     },
     {
       "name": "man_DaedricShrines_Enderal.esp",
-      "index": 93,
+      "index": 114,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Mandragorasprouts\u0027 Statues for Enderal"
     },
     {
       "name": "House Cats of Enderal - Mihail Monsters and Creatures.esp",
-      "index": 94,
+      "index": 115,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "House Cats of Enderal - Mihail Monsters and Animals"
     },
     {
       "name": "Wendigo creature mod.esp",
-      "index": 95,
+      "index": 116,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Wendigo Creature Mod Enderal SE(Vatyrs Replacer)"
     },
     {
       "name": "WendigoReplacerAlt.esp",
-      "index": 96,
+      "index": 117,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "Wendigo Creature Mod Enderal SE(Vatyrs Replacer)"
     },
     {
-      "name": "KS Hairdo\u0027s.esp",
-      "index": 97,
-      "enabled": true,
-      "headerVersion": 1.71,
-      "needsBees": true,
-      "source": "KS Hairdos SSE"
-    },
-    {
       "name": "Beards.esp",
-      "index": 98,
+      "index": 118,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Beards by Hvergelmir for High Poly Head"
     },
     {
       "name": "Attack_MCO.esp",
-      "index": 99,
+      "index": 119,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Attack MCO-DXP"
     },
     {
       "name": "Fluffworks.esp",
-      "index": 100,
+      "index": 120,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Fluffworks (Fluffy Animals)"
     },
     {
       "name": "evgCLAMBER.esp",
-      "index": 101,
+      "index": 121,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "EVG CLAMBER - Slope Animations"
     },
     {
       "name": "Unique Amulet Replacer.esp",
-      "index": 102,
+      "index": 122,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Unique Amulets and Masks (Ancient and Qalians Last Smile) SE"
     },
     {
       "name": "Unique Amulets and Masks Fixes.esp",
-      "index": 103,
+      "index": 123,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Unique Amulets and Masks SE Fixes"
     },
     {
       "name": "DF - Official Creature Pack.esp",
-      "index": 104,
+      "index": 124,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "DF - Official Creature Asset Pack"
     },
     {
       "name": "Enderal SE - NPC Pathing Fixes (Whisperwood).esp",
-      "index": 105,
+      "index": 125,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "NPC Pathing Fixes (Whisperwood)"
     },
     {
       "name": "Enderal SE - NPC Pathing Fixes (Heartland).esp",
-      "index": 106,
+      "index": 126,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "NPC Pathing Fixes (Heartland)"
     },
     {
       "name": "Enderal SE - NPC Pathing Fixes (Sun Coast).esp",
-      "index": 107,
+      "index": 127,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "NPC Pathing Fixes (Suncoast)"
     },
     {
       "name": "EGO SE - Ice Claw (1 carry capacity).esp",
-      "index": 108,
+      "index": 128,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "EGO SE - Ice Claw buff"
     },
     {
       "name": "EGO SE - Increased Carry Weight.esp",
-      "index": 109,
+      "index": 129,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Official EGO SE Patches"
     },
     {
       "name": "EGO SE - Unique Amulets and Masks.esp",
-      "index": 110,
+      "index": 130,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "EGO SE - Unique Amulets and Masks"
     },
     {
       "name": "MythicalGiantsReplacer.esp",
-      "index": 111,
+      "index": 131,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
-      "source": "Mythical Giants Replacer for Enderal"
+      "source": "Mythical Giants Replacer - Chakra\u0027s Creatures"
     },
     {
       "name": "EGO SE - Secure Chests.esp",
-      "index": 112,
+      "index": 132,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Official EGO SE Patches"
     },
     {
       "name": "EGO SE - Reduced Enemy Damage.esp",
-      "index": 113,
+      "index": 133,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Official EGO SE Patches"
     },
     {
       "name": "EGO SE - Quest Shader.esp",
-      "index": 114,
+      "index": 134,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Official EGO SE Patches"
     },
     {
       "name": "EGO SE - Psionic affects Constructs.esp",
-      "index": 115,
+      "index": 135,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Official EGO SE Patches"
     },
     {
       "name": "EGO SE - Faster Level Up.esp",
-      "index": 116,
+      "index": 136,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Official EGO SE Patches"
     },
     {
       "name": "EGO SE - Apparition Regeneration.esp",
-      "index": 117,
+      "index": 137,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Official EGO SE Patches"
     },
     {
       "name": "EGO SE - Relationship Messages.esp",
-      "index": 118,
+      "index": 138,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Official EGO SE Patches"
     },
     {
       "name": "EGO SE - Higher Starting Skills.esp",
-      "index": 119,
+      "index": 139,
       "enabled": false,
       "headerVersion": 1.7,
       "exclusionReason": "disabled in plugins.txt",
@@ -862,216 +1002,66 @@
     },
     {
       "name": "EGO SE - Increased Food Health Regeneration.esp",
-      "index": 120,
+      "index": 140,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Official EGO SE Patches"
     },
     {
       "name": "EGO SE - Priests Cure Diseases.esp",
-      "index": 121,
+      "index": 141,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Official EGO SE Patches"
     },
     {
       "name": "DynamicBlockHit.esp",
-      "index": 122,
+      "index": 142,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Dynamic Block Hit"
     },
     {
-      "name": "scar-adxp-patch.esp",
-      "index": 123,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "SCAR - Skyrim Combos AI Revolution"
-    },
-    {
-      "name": "SprintFixes.esp",
-      "index": 124,
-      "enabled": true,
-      "headerVersion": 1.71,
-      "needsBees": true,
-      "source": "Sprint Draw And Sheath Fixes"
-    },
-    {
       "name": "Better Help.esp",
-      "index": 125,
+      "index": 143,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "Better Help Menu"
     },
     {
       "name": "Easy Console Commands.esp",
-      "index": 126,
+      "index": 144,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "Easy Console Commands"
     },
     {
       "name": "SRP Bug Fixes Enderal.esp",
-      "index": 127,
+      "index": 145,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "SRP Bug fixes"
     },
     {
       "name": "SNRP Parallax Fix.esp",
-      "index": 128,
+      "index": 146,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "SRP Enderal - Parallax Material Fix"
     },
     {
       "name": "NB-Scars.esp",
-      "index": 129,
+      "index": 147,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Northborn Scars for High Poly Head"
     },
     {
-      "name": "Leveling Redone.esp",
-      "index": 130,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Leveling Redone (No Skillbooks)"
-    },
-    {
-      "name": "EGO SE - Leveling Redone.esp",
-      "index": 131,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Leveling Redone (No Skillbooks)"
-    },
-    {
       "name": "Wellwatch Manor SE.esp",
-      "index": 132,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Wellwatch Manor SE"
-    },
-    {
-      "name": "TrueStormsSE.esp",
-      "index": 133,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Enderal SE - True Storms"
-    },
-    {
-      "name": "EnderalPlayerUpperhouse.esp",
-      "index": 134,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Enderal - Nobles Quarter Player home redone SE"
-    },
-    {
-      "name": "Noble Quarter Home Fixes.esp",
-      "index": 135,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Noble Quarter Player Home Fixes (and EGO patch)"
-    },
-    {
-      "name": "EAS - Enderal Patch.esp",
-      "index": 136,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Eating Animations and Sounds SE - Enderal"
-    },
-    {
-      "name": "Quieter Ark Temple.esp",
-      "index": 137,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Quieter Sun Temple Water"
-    },
-    {
-      "name": "HotKeySkill.esp",
-      "index": 138,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Hot Key Skill"
-    },
-    {
-      "name": "Forts of Enderal.esp",
-      "index": 139,
-      "enabled": true,
-      "headerVersion": 1.71,
-      "needsBees": true,
-      "source": "Forts of Enderal"
-    },
-    {
-      "name": "Ships of the First Vassals.esp",
-      "index": 140,
-      "enabled": true,
-      "headerVersion": 1.71,
-      "needsBees": true,
-      "source": "Ships of the First Vassals"
-    },
-    {
-      "name": "Ships of the First Vassals - EPPI IPL Addon.esp",
-      "index": 141,
-      "enabled": true,
-      "headerVersion": 1.71,
-      "needsBees": true,
-      "source": "Addon - Eppi Improved Locations"
-    },
-    {
-      "name": "Temple of Malphas - Neo Enderal.esp",
-      "index": 142,
-      "enabled": true,
-      "headerVersion": 1.71,
-      "needsBees": true,
-      "source": "The Temple of Malphas - Neo Enderal"
-    },
-    {
-      "name": "Landscape Fixes - Neo Enderal.esp",
-      "index": 143,
-      "enabled": true,
-      "headerVersion": 1.71,
-      "needsBees": true,
-      "source": "Landscape Fixes - Neo Enderal"
-    },
-    {
-      "name": "Rhalata Temple.esp",
-      "index": 144,
-      "enabled": true,
-      "headerVersion": 1.71,
-      "needsBees": true,
-      "source": "The Rhalata Temple - Neo Enderal"
-    },
-    {
-      "name": "Castle Bleakstar.esp",
-      "index": 145,
-      "enabled": true,
-      "headerVersion": 1.71,
-      "needsBees": true,
-      "source": "Castle Bleakstar - Neo Enderal"
-    },
-    {
-      "name": "Enderal_Occlusioned_Apothecarii_Monastery.esp",
-      "index": 146,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Enderal Occlusioned Series"
-    },
-    {
-      "name": "Enderal_Occlusioned_Dungeons.esp",
-      "index": 147,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Enderal Occlusioned Series"
-    },
-    {
-      "name": "Northern Watchtower.esp",
       "index": 148,
       "enabled": true,
       "headerVersion": 1.7,
-      "source": "The Northern Watchtower - Neo Enderal"
+      "source": "Wellwatch Manor SE"
     },
     {
       "name": "Nordic Winds.esp",
@@ -1088,643 +1078,607 @@
       "source": "Vynwood Echoes"
     },
     {
-      "name": "Duneville Supply Ship.esp",
+      "name": "EnderalPlayerUpperhouse.esp",
       "index": 151,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Enderal - Nobles Quarter Player home redone SE"
+    },
+    {
+      "name": "Noble Quarter Home Fixes.esp",
+      "index": 152,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Noble Quarter Player Home Fixes (and EGO patch)"
+    },
+    {
+      "name": "EAS - Enderal Patch.esp",
+      "index": 153,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Eating Animations and Sounds SE - Enderal"
+    },
+    {
+      "name": "Quieter Ark Temple.esp",
+      "index": 154,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Quieter Sun Temple Water"
+    },
+    {
+      "name": "HotKeySkill.esp",
+      "index": 155,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Hot Key Skill"
+    },
+    {
+      "name": "Forts of Enderal.esp",
+      "index": 156,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Forts of Enderal"
+    },
+    {
+      "name": "Ships of the First Vassals.esp",
+      "index": 157,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Ships of the First Vassals"
+    },
+    {
+      "name": "Ships of the First Vassals - EPPI IPL Addon.esp",
+      "index": 158,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Addon - Eppi Improved Locations"
+    },
+    {
+      "name": "Temple of Malphas - Neo Enderal.esp",
+      "index": 159,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "The Temple of Malphas - Neo Enderal"
+    },
+    {
+      "name": "Landscape Fixes - Neo Enderal.esp",
+      "index": 160,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Landscape Fixes - Neo Enderal"
+    },
+    {
+      "name": "Rhalata Temple.esp",
+      "index": 161,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "The Rhalata Temple - Neo Enderal"
+    },
+    {
+      "name": "Castle Bleakstar.esp",
+      "index": 162,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Castle Bleakstar - Neo Enderal"
+    },
+    {
+      "name": "Enderal_Occlusioned_Apothecarii_Monastery.esp",
+      "index": 163,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Enderal Occlusioned Series"
+    },
+    {
+      "name": "Enderal_Occlusioned_Dungeons.esp",
+      "index": 164,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Enderal Occlusioned Series"
+    },
+    {
+      "name": "Northern Watchtower.esp",
+      "index": 165,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "The Northern Watchtower - Neo Enderal"
+    },
+    {
+      "name": "Duneville Supply Ship.esp",
+      "index": 166,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "The Duneville Supply Ship - Neo Enderal"
     },
     {
       "name": "Akropolis_Camping.esp",
-      "index": 152,
+      "index": 167,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Enderal Akropolis Campsite - EnderalSE"
     },
     {
       "name": "Enderal SE - Diverse Weathers.esp",
-      "index": 153,
+      "index": 168,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Diverse Weather"
     },
     {
-      "name": "Diverse Weather - True Storms.esp",
-      "index": 154,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Enderal SE - True Storms"
-    },
-    {
       "name": "Enderal Fluffworks - Cow.esp",
-      "index": 155,
+      "index": 169,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "Fluffworks Cow Fix For Enderal"
     },
     {
       "name": "Flufworks Goat Domestic.esp",
-      "index": 156,
+      "index": 170,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "Fluffworks Domestic goat fix"
     },
     {
       "name": "DF - Official Humanoid Pack.esp",
-      "index": 157,
+      "index": 171,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "DF - Official Humanoid Asset Pack"
     },
     {
       "name": "Dynamic Impact - Slash Effects X-01EBT.esp",
-      "index": 158,
+      "index": 172,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Dynamic Impact - Slash Effects X"
     },
     {
       "name": "Dynamic Impact - Slash Effects X.esp",
-      "index": 159,
+      "index": 173,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Dynamic Impact - Slash Effects X"
     },
     {
       "name": "ArkCityGateConsistencyPatch.esp",
-      "index": 160,
+      "index": 174,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Ark City Gate Consistency Patch and Fixes"
     },
     {
       "name": "Last Watch - EPPI Obstacles Patch.esp",
-      "index": 161,
+      "index": 175,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "Ark\u0027s Last Watch - EPPI Obstacles Patch"
     },
     {
       "name": "Last Watch - EPPI Improved Locations Patch.esp",
-      "index": 162,
+      "index": 176,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "Ark\u0027s Last Watch - EPPI Improved Locations Patch"
     },
     {
       "name": "BetterThirdPersonSelection.esp",
-      "index": 163,
+      "index": 177,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Better Third Person Selection - BTPS"
     },
     {
       "name": "Castle Bleakstar - EGO Patch.esp",
-      "index": 164,
+      "index": 178,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "Castle Bleakstar - EGO Patch"
     },
     {
-      "name": "Enemies can\u0027t block while exhausted - Dual Wield Parrying.esp",
-      "index": 165,
-      "enabled": false,
-      "headerVersion": 1.7,
-      "exclusionReason": "disabled in plugins.txt",
-      "source": "Enemies Can\u0027t Block While Exhausted"
-    },
-    {
       "name": "Deflection.esp",
-      "index": 166,
+      "index": 179,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Deflection - Dynamic Combat Overhaul"
     },
     {
       "name": "DustEffectsSSE.esp",
-      "index": 167,
+      "index": 180,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Dust Effects by HHaleyy"
     },
     {
       "name": "EGO SE - No Gold Weight.esp",
-      "index": 168,
+      "index": 181,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "EGO SE - No Gold Weight"
     },
     {
-      "name": "FlyingCrowsSSE.esp",
-      "index": 169,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Enderal SE - Flying Crows"
-    },
-    {
       "name": "FEC.esp",
-      "index": 170,
+      "index": 182,
       "enabled": true,
-      "headerVersion": 1.7,
+      "headerVersion": 1.71,
       "source": "Frozen Electrocuted Combustion"
     },
     {
       "name": "Enderal SE - FEC.esp",
-      "index": 171,
+      "index": 183,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Enderal SE - FEC"
     },
     {
       "name": "Immersive Death Cycle.esp",
-      "index": 172,
+      "index": 184,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Immersive Death Cycle"
     },
     {
       "name": "Enderal SE - Immersive Death Cycle.esp",
-      "index": 173,
+      "index": 185,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "Enderal SE - Immersive Death Cycle"
     },
     {
       "name": "Enderal - One Moon.esp",
-      "index": 174,
+      "index": 186,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "Enderal - One Moon Only"
     },
     {
+      "name": "Dynamic Activation Key.esp",
+      "index": 187,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Dynamic Activation Key"
+    },
+    {
       "name": "ImmersiveInteractions.esp",
-      "index": 175,
+      "index": 188,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Immersive Interactions - Animated Actions"
     },
     {
       "name": "Enderal SE - Immersive Interactions.esp",
-      "index": 176,
+      "index": 189,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Enderal SE - Immersive Interactions"
     },
     {
       "name": "ICRFixes.esp",
-      "index": 177,
+      "index": 190,
       "enabled": false,
       "headerVersion": 1.71,
-      "needsBees": true,
       "exclusionReason": "disabled in plugins.txt",
       "source": "Icy Cave Remaster"
     },
     {
       "name": "Frost Meshes Patch.esp",
-      "index": 178,
+      "index": 191,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Arctic - Frost Effects Redux"
     },
     {
       "name": "mihailirongolem.esp",
-      "index": 179,
-      "enabled": false,
+      "index": 192,
+      "enabled": true,
       "headerVersion": 1.7,
-      "exclusionReason": "disabled in plugins.txt",
-      "source": "Iron Golem -Mihail Monsters and Animals (SE-AE)"
+      "source": "Iron Golem - Enderal cleaned plugin (Zenderal)"
     },
     {
       "name": "LessDrunkenBee.esp",
-      "index": 180,
+      "index": 193,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "Less Drunken Bee - Riverville (Flusshaim) Tavern Overhaul"
     },
     {
       "name": "LessDrunkenBee - Enderal 2.1.1.esp",
-      "index": 181,
+      "index": 194,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Less Drunken Bee - Enderal v2.1.1 Patch"
     },
     {
       "name": "WadeInWater.esp",
-      "index": 182,
+      "index": 195,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Loki\u0027s Wade In Water"
     },
     {
       "name": "LessDrunkenBee-EPPIRiverville-Patch.esp",
-      "index": 183,
+      "index": 196,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "Less Drunken Bee - EPPI Riverville Patch"
     },
     {
       "name": "Mushroom Light Fix.esp",
-      "index": 184,
+      "index": 197,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Mushroom Light Fix"
     },
     {
       "name": "NoNPCLoadDoorFade.esp",
-      "index": 185,
+      "index": 198,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "No Load Door NPC Fade"
     },
     {
       "name": "dD-No Spinning Death Animation Merged.esp",
-      "index": 186,
+      "index": 199,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "No Spinning Death Animation SE"
     },
     {
       "name": "Undead Creatures Replacer.esp",
-      "index": 187,
+      "index": 200,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Kolapon\u0027s Undead Creatures Replacer"
     },
     {
       "name": "Dynamic Things Alternative.esp",
-      "index": 188,
+      "index": 201,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Dynamic Things Alternative - Base Object Swapper"
     },
     {
       "name": "Enderal SE - Dynamic Things Alternative.esp",
-      "index": 189,
+      "index": 202,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Enderal SE - Dynamic Things Alternative"
     },
     {
-      "name": "Dynamic Activation Key.esp",
-      "index": 190,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Dynamic Activation Key"
-    },
-    {
       "name": "Ark Northern Gate Overhaul.esp",
-      "index": 191,
+      "index": 203,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "Ark North Gate Overhaul - SevEnderal"
     },
     {
       "name": "EVE - SevEnderal.esp",
-      "index": 192,
+      "index": 204,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "EVE - Enderal Vistas Enhanced - SevEnderal"
     },
     {
       "name": "EVE - SevEnderal - Landscape Fixes Patch.esp",
-      "index": 193,
+      "index": 205,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "EVE - SevEnderal - Landscape Fixes Patch"
     },
     {
       "name": "Ark Bridge Overhaul.esp",
-      "index": 194,
+      "index": 206,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "Ark City Bridge - Core"
     },
     {
       "name": "Ark Bridge Overhaul - EPPI Improved Locations Patch.esp",
-      "index": 195,
+      "index": 207,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "Ark Bridge Overhaul - EPPI Locations Patch"
     },
     {
       "name": "Ark Bridge Overhaul - Landscape Fixes Patch.esp",
-      "index": 196,
+      "index": 208,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "Ark Bridge Overhaul - Landscape Fixes Patch"
     },
     {
       "name": "No Compass In Dialogue.esp",
-      "index": 197,
+      "index": 209,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "No Compass In Dialogue"
     },
     {
       "name": "Weapon Stats Viewer.esp",
-      "index": 198,
+      "index": 210,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "Weapon Stat Viewer V2"
     },
     {
-      "name": "Audio Overhaul Skyrim.esp",
-      "index": 199,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Audio Overhaul for Skyrim (4.1.2)"
-    },
-    {
-      "name": "AOS_EBT Patch.esp",
-      "index": 200,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Audio Overhaul for Skyrim (4.1.2)"
-    },
-    {
-      "name": "Audio Overhaul - Enderal patch.esp",
-      "index": 201,
-      "enabled": true,
-      "headerVersion": 1.71,
-      "needsBees": true,
-      "source": "Audio Overhaul for Skyrim SE - Enderal Patch"
-    },
-    {
       "name": "Pretty Common Armory.esp",
-      "index": 202,
+      "index": 211,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
-      "source": "Pretty Common Armory"
-    },
-    {
-      "name": "Pretty Enderal Armory - Fixes.esp",
-      "index": 203,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Pretty Enderal Armory - Fixes"
-    },
-    {
-      "name": "Pretty Enderal Backpacks.esp",
-      "index": 204,
-      "enabled": true,
-      "headerVersion": 1.71,
-      "needsBees": true,
-      "source": "Pretty Enderal Backpacks"
+      "source": "Pretty Enderal Armory"
     },
     {
       "name": "Pretty Pyrean Armory.esp",
-      "index": 205,
+      "index": 212,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
-      "source": "Pretty Pyrean Armory"
+      "source": "Pretty Enderal Armory"
     },
     {
       "name": "Pretty Semi-Unique Armory.esp",
-      "index": 206,
+      "index": 213,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
-      "source": "Pretty Semi-Unique Armory"
+      "source": "Pretty Enderal Armory"
     },
     {
       "name": "Pretty Unique Armory.esp",
-      "index": 207,
+      "index": 214,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
-      "source": "Pretty Unique Armory"
+      "source": "Pretty Enderal Armory"
+    },
+    {
+      "name": "Pretty Rune Armory.esp",
+      "index": 215,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Pretty Enderal Armory"
     },
     {
       "name": "LTG_NecklaceUpdate.esp",
-      "index": 208,
+      "index": 216,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Black Stone Necklace Replacer - Amulet of Articulation Replacer"
     },
     {
       "name": "Dust Pit Revised.esp",
-      "index": 209,
+      "index": 217,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "Dust Pit Revised - Revised (Fixes Tweaks and Enhancements)"
     },
     {
       "name": "Enderal - Donkey.esp",
-      "index": 210,
+      "index": 218,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Enderal Donkey (Whirlwind and Dagaric)"
     },
     {
       "name": "EGO SE - Donkey.esp",
-      "index": 211,
+      "index": 219,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "EGO SE - Donkey"
     },
     {
-      "name": "Enderal SE - Stealth Overhaul.esp",
-      "index": 212,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Stealth Overhaul (All Languages)"
-    },
-    {
       "name": "Slightly Less Intense Sandstorms.esp",
-      "index": 213,
+      "index": 220,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "Intense Sandstorms"
     },
     {
       "name": "JS Knapsacks SE.esp",
-      "index": 214,
+      "index": 221,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "JS Knapsacks SE"
     },
     {
       "name": "JorrvaskrRugReplacerA.esp",
-      "index": 215,
+      "index": 222,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Kurmai\u0027s Jorrvaskr Rug Replacer"
     },
     {
       "name": "JorrvaskrRugReplacerB.esp",
-      "index": 216,
+      "index": 223,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Kurmai\u0027s Jorrvaskr Rug Replacer"
     },
     {
       "name": "OreIngotsFadingsignal.esp",
-      "index": 217,
+      "index": 224,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Metallurgy - Ingots Ore and Veins HD"
     },
     {
       "name": "Myths and Legends VI - The Forgotten One.esp",
-      "index": 218,
+      "index": 225,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Myths and Legends VI - The Forgotten One"
     },
     {
       "name": "Racemenu - Character Creation Natural Light.esp",
-      "index": 219,
+      "index": 226,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "Racemenu - Improved Character Light"
     },
     {
       "name": "Rally\u0027s Crates.esp",
-      "index": 220,
+      "index": 227,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Rally\u0027s Crates"
     },
     {
       "name": "Regional Debuffs.esp",
-      "index": 221,
+      "index": 228,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Regional Debuffs"
     },
     {
-      "name": "Reverb and Ambiance Overhaul - Enderal.esp",
-      "index": 222,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Reverb and Ambiance Overhaul - Audio and Sound Enhancer (Enderal SSE)"
-    },
-    {
-      "name": "NPCs Take Cover.esp",
-      "index": 223,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "NPCs Take Cover - Smarter Anti-Cheese AI"
-    },
-    {
-      "name": "Enderal SE - NPCs Take Cover.esp",
-      "index": 224,
-      "enabled": true,
-      "headerVersion": 1.71,
-      "needsBees": true,
-      "source": "Enderal SE - NPCs Take Cover"
-    },
-    {
       "name": "Sanguine Symphony.esp",
-      "index": 225,
+      "index": 229,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Sanguine Symphony"
     },
     {
       "name": "talkToSummons.esp",
-      "index": 226,
+      "index": 230,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Simply Order Summons"
     },
     {
       "name": "SporesWhisperwoodLeavesGoldenforst.esp",
-      "index": 227,
+      "index": 231,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Spores of Whisperwood and Leaves of Goldenforst - A Particle Replacer Mod"
     },
     {
       "name": "Ducks_and_Swans.esp",
-      "index": 228,
+      "index": 232,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "The Quackening - More Cute Ducks and Swans"
     },
     {
       "name": "Unique Statues - Rhalata Temple.esp",
-      "index": 229,
+      "index": 233,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "Unique Statues Series - Rhalata Temple"
     },
     {
       "name": "WadeInWaterRedone.esp",
-      "index": 230,
+      "index": 234,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Wade In Water Redone"
     },
     {
       "name": "QuickLight.esp",
-      "index": 231,
+      "index": 235,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Quick Light SE"
     },
     {
-      "name": "Rumble - Jumping - AOS Patch.esp",
-      "index": 232,
-      "enabled": false,
-      "headerVersion": 1.7,
-      "exclusionReason": "disabled in plugins.txt",
-      "source": "Audio Overhaul for Skyrim (4.1.2)"
-    },
-    {
-      "name": "Rumble - Swimming - AOS Patch.esp",
-      "index": 233,
-      "enabled": false,
-      "headerVersion": 1.7,
-      "exclusionReason": "disabled in plugins.txt",
-      "source": "Audio Overhaul for Skyrim (4.1.2)"
-    },
-    {
       "name": "Rumble - Swimming.esp",
-      "index": 234,
+      "index": 236,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Rumble Additions"
-    },
-    {
-      "name": "Rumble - Crafting - AOS Patch.esp",
-      "index": 235,
-      "enabled": false,
-      "headerVersion": 1.7,
-      "exclusionReason": "disabled in plugins.txt",
-      "source": "Audio Overhaul for Skyrim (4.1.2)"
-    },
-    {
-      "name": "TrueStormsSE_AOS.esp",
-      "index": 236,
-      "enabled": false,
-      "headerVersion": 1.7,
-      "exclusionReason": "disabled in plugins.txt",
-      "source": "Audio Overhaul for Skyrim (4.1.2)"
     },
     {
       "name": "Rumble - Beasts.esp",
@@ -1762,547 +1716,428 @@
       "source": "Rumble Additions"
     },
     {
-      "name": "Rumble - Weapons - AOS Patch.esp",
+      "name": "Zenderal - Level Up Sound.esp",
       "index": 242,
-      "enabled": false,
+      "enabled": true,
       "headerVersion": 1.7,
-      "exclusionReason": "disabled in plugins.txt",
-      "source": "Audio Overhaul for Skyrim (4.1.2)"
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Bloody Crit Sound.esp",
+      "index": 243,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
     },
     {
       "name": "QuickLootIE.esp",
-      "index": 243,
+      "index": 244,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "QuickLoot IE"
     },
     {
       "name": "Rumble - Weapons.esp",
-      "index": 244,
+      "index": 245,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Rumble Additions"
     },
     {
       "name": "AmnesiaShrine.esp",
-      "index": 245,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "AmnesiaShrine_v3.7_sse"
-    },
-    {
-      "name": "Immersive Replacements.esp",
       "index": 246,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
+      "source": "AmnesiaShrine_v4.00_sse"
+    },
+    {
+      "name": "Immersive Replacements.esp",
+      "index": 247,
+      "enabled": true,
+      "headerVersion": 1.71,
       "source": "Immersive Replacements"
     },
     {
       "name": "Skyking Mountain Flowers.esp",
-      "index": 247,
+      "index": 248,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Skyking Mountain Flowers"
     },
     {
-      "name": "KataPUMBAffinities.esp",
-      "index": 248,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "KataPUMB New Affinities"
-    },
-    {
-      "name": "AmnesiaShrine KataPUMBA Affinities BSA loader.esp",
-      "index": 249,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Enderal Amnesia Shrine (Skill - Stat - Memory reset) - EnderalSE"
-    },
-    {
       "name": "KataPUMB_SpellPackage.esp",
-      "index": 250,
+      "index": 249,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "KataPUMB Magic Package"
     },
     {
       "name": "KataHiddenPowers.esp",
-      "index": 251,
+      "index": 250,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "KataPUMB Hidden Powers"
     },
     {
       "name": "EGO SE - KataPUMB Hidden Powers.esp",
-      "index": 252,
+      "index": 251,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "EGO SE - KataPUMB Hidden Powers"
     },
     {
-      "name": "EGO SE - KataPUMB New Affinities.esp",
-      "index": 253,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "EGO SE - KataPUMB New Affinities"
-    },
-    {
       "name": "KataPUMBSpellPack.esp",
-      "index": 254,
+      "index": 252,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "KataPUMB Spell Package"
     },
     {
       "name": "EGO - KataPUMB Spell Package.esp",
-      "index": 255,
+      "index": 253,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "EGO SE - KataPUMB Spell Package"
     },
     {
       "name": "EGO SE - KataPUMB Spells - Emberlord sells all spells.esp",
-      "index": 256,
+      "index": 254,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "EGO SE - Emberlord sells all spells"
     },
     {
       "name": "SwiftPotion.esp",
-      "index": 257,
+      "index": 255,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Swift Potion Reborn"
     },
     {
       "name": "Enderal - Arp.esp",
-      "index": 258,
+      "index": 256,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Enderal Arp"
     },
     {
       "name": "Enderal SE - Canidae Wolves.esp",
-      "index": 259,
+      "index": 257,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "Canidae - A Wolf Replacer"
     },
     {
-      "name": "Enderal Remastered Armory - Heavy Leather.esp",
-      "index": 260,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Enderal Remastered Armory Part 1 - Standard Armory"
-    },
-    {
-      "name": "Enderal Remastered Armory - Thief.esp",
-      "index": 261,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Enderal Remastered Armory Part 1 - Standard Armory"
-    },
-    {
-      "name": "StopOnSlash.esp",
-      "index": 262,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Stop On Slash AE - Hitstop and Screenshake"
-    },
-    {
       "name": "Immersive Equipping Animations.esp",
-      "index": 263,
+      "index": 258,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Immersive Equipping Animations"
     },
     {
       "name": "DF - Xtudo Creature Pack - Canidae - A Wolf Replacer.esp",
-      "index": 264,
+      "index": 259,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "DF - Creatures by Xtudo - Canidae Fluff AF"
     },
     {
-      "name": "Enderal Remastered Armory - Fine Leather.esp",
-      "index": 265,
-      "enabled": false,
+      "name": "Zenderal - Lost Ones Dismembering.esp",
+      "index": 260,
+      "enabled": true,
       "headerVersion": 1.7,
-      "exclusionReason": "disabled in plugins.txt",
-      "source": "Enderal Remastered Armory Part 1 - Standard Armory"
+      "source": "Zenderal - Patch Collection"
     },
     {
       "name": "Pretty Enderal Clothing.esp",
-      "index": 266,
+      "index": 261,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
-      "source": "Pretty Enderal Clothing"
+      "source": "Pretty Enderal Armory"
     },
     {
       "name": "Pretty Mages Armory.esp",
-      "index": 267,
+      "index": 262,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
-      "source": "Pretty Mages Armory"
+      "source": "Pretty Enderal Armory"
     },
     {
       "name": "Pretty Factions Armory.esp",
-      "index": 268,
+      "index": 263,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
-      "source": "Pretty Factions Armory"
+      "source": "Pretty Enderal Armory"
     },
     {
       "name": "Pretty Holy Order Armory.esp",
-      "index": 269,
+      "index": 264,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
-      "source": "Pretty Holy Order Armory"
-    },
-    {
-      "name": "Pretty Holy Order Grandmaster Armory.esp",
-      "index": 270,
-      "enabled": true,
-      "headerVersion": 1.71,
-      "needsBees": true,
-      "source": "Pretty Holy Order Grandmaster Armory"
-    },
-    {
-      "name": "Helmet Toggle 2.esp",
-      "index": 271,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Helmet Toggle 2"
+      "source": "Pretty Enderal Armory"
     },
     {
       "name": "For Honor in Skyrim.esp",
-      "index": 272,
+      "index": 265,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "For Honor in Skyrim"
     },
     {
       "name": "For Honor Balance Patch.esp",
-      "index": 273,
+      "index": 266,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "For Honor Reforged"
     },
     {
       "name": "Reforged Directional Combat.esp",
-      "index": 274,
+      "index": 267,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "For Honor Reforged"
     },
     {
       "name": "For Honor Reforged - Removed Effects Patch.esp",
-      "index": 275,
+      "index": 268,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "For Honor Reforged"
     },
     {
       "name": "Bears of the North.esp",
-      "index": 276,
+      "index": 269,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Bears of the North"
     },
     {
       "name": "EGO SE - Bears of the North.esp",
-      "index": 277,
+      "index": 270,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "EGO SE - Bears of the North"
     },
     {
       "name": "EVGConditionalIdles.esp",
-      "index": 278,
+      "index": 271,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "EVG Conditional Idles"
     },
     {
-      "name": "Fluffworks - Dismembering Framework Patch.esp",
-      "index": 279,
-      "enabled": true,
-      "headerVersion": 1.71,
-      "needsBees": true,
-      "source": "Fluffworks - Dismembering Framework Patch"
-    },
-    {
       "name": "Embers XD.esp",
-      "index": 280,
+      "index": 272,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Embers XD"
-    },
-    {
-      "name": "Embers XD - Fire Magick Add-On.esp",
-      "index": 281,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Embers XD"
-    },
-    {
-      "name": "Water for ENB - Waterfalls Add-On.esp",
-      "index": 282,
-      "enabled": false,
-      "headerVersion": 1.71,
-      "needsBees": true,
-      "exclusionReason": "disabled in plugins.txt",
-      "source": "Water for ENB - Particle Waterfalls"
     },
     {
       "name": "Bow Charge Plus.esp",
-      "index": 283,
+      "index": 273,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Bow Charge Plus"
     },
     {
+      "name": "Dynamic Sprint.esp",
+      "index": 274,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Dynamic Sprint"
+    },
+    {
       "name": "Zenderal - Faster Sprint.esp",
-      "index": 284,
+      "index": 275,
       "enabled": true,
       "headerVersion": 1,
       "source": "Zenderal - Patch Collection"
     },
     {
       "name": "EGO SE - Wellwatch Manor.esp",
-      "index": 285,
+      "index": 276,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "EGO SE - Wellwatch Manor"
     },
     {
       "name": "UntarnishedUI_Subtitle.esp",
-      "index": 286,
+      "index": 277,
       "enabled": true,
       "headerVersion": 1.7,
-      "source": "Vel\u0027dun UI Enderal Default"
+      "source": "Veldun fomod files"
     },
     {
       "name": "Grumbledook_Ivy.esp",
-      "index": 287,
+      "index": 278,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "Grumbledook Ivy 2k"
     },
     {
-      "name": "Water for ENB for Enderal.esp",
-      "index": 288,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Water for Enderal ENB"
-    },
-    {
       "name": "Chocolate Poise - Reforged.esp",
-      "index": 289,
+      "index": 279,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "Chocolate Poise - Reforged"
     },
     {
       "name": "ChocolatePoise - Enderal.esp",
-      "index": 290,
+      "index": 280,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "1_Chocolate Poise - Enderal Patch"
     },
     {
-      "name": "Apocalypse - Magic of Skyrim.esp",
-      "index": 291,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Zenderal - Apocalypse NAVI Fix"
-    },
-    {
       "name": "Zenderal - Kata Fixes.esp",
-      "index": 292,
+      "index": 281,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Zenderal - Patch Collection"
     },
     {
       "name": "EGO SE - DS Movement Stamina UNIQUE RACES.esp",
-      "index": 293,
+      "index": 282,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "EGO SE - Dark Souls Style Movement and Stamina and MORE Unique Races"
     },
     {
+      "name": "Zenderal - EGO 2.1 Compatibility.esp",
+      "index": 283,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
       "name": "Enderal SE - Half Starling.esp",
-      "index": 294,
+      "index": 284,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Playable Half Starling Race"
     },
     {
       "name": "EGO SE - Half Starling.esp",
-      "index": 295,
+      "index": 285,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Playable Half Starling Race"
     },
     {
       "name": "Zenderal - Half Starling DS Races.esp",
-      "index": 296,
+      "index": 286,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Zenderal - Patch Collection"
     },
     {
       "name": "Zenderal - Ark Myrad Platform Fix.esp",
-      "index": 297,
+      "index": 287,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Zenderal - Patch Collection"
     },
     {
       "name": "Zenderal - RiverBush.esp",
-      "index": 298,
+      "index": 288,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Zenderal - Patch Collection"
     },
     {
       "name": "Triumvirate - Mage Archetypes.esp",
-      "index": 299,
+      "index": 289,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Triumvirate - Enderal Patch"
     },
     {
-      "name": "Zenderal - Magic Patches.esp",
-      "index": 300,
+      "name": "KittyClass_DarkWarrior.esp",
+      "index": 290,
       "enabled": true,
       "headerVersion": 1.7,
-      "source": "Zenderal - Magic Patches"
+      "source": "A Dark Warrior\u0027s Tale - Enderal cleaned plugin (Zenderal)"
     },
     {
       "name": "StartMenuRedesigned.esp",
-      "index": 301,
+      "index": 291,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Start Menu Redesigned"
     },
     {
-      "name": "Zenderal - Pretty Armory EGO Patch.esp",
-      "index": 302,
+      "name": "Pretty Holy Order Grandmaster Armory.esp",
+      "index": 292,
       "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Zenderal - Patch Collection"
+      "headerVersion": 1.71,
+      "source": "Pretty Enderal Armory"
     },
     {
       "name": "PhotoMode.esp",
-      "index": 303,
+      "index": 293,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "Photo Mode"
     },
     {
       "name": "Disable NPC Bash.esp",
-      "index": 304,
+      "index": 294,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Disable Bashing (for NPCs)"
     },
     {
-      "name": "UltimateImmersionToggle.esp",
-      "index": 305,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Ultimate Immersion Toggle - UI Toggle"
-    },
-    {
-      "name": "Zenderal - Quieter Waterfalls.esp",
-      "index": 306,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Zenderal - Patch Collection"
-    },
-    {
       "name": "Zenderal - FHR Parry Poise.esp",
-      "index": 307,
+      "index": 295,
       "enabled": true,
-      "headerVersion": 1.7,
+      "headerVersion": 1.71,
       "source": "Zenderal - Patch Collection"
     },
     {
       "name": "b612.esp",
-      "index": 308,
+      "index": 296,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "B612 - my little asteroid of useful UI components"
     },
     {
-      "name": "Biggie Traits.esp",
-      "index": 309,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Biggie Traits - Enderal Conversion"
-    },
-    {
-      "name": "Zen Traits.esp",
-      "index": 310,
-      "enabled": true,
-      "headerVersion": 1.71,
-      "needsBees": true,
-      "source": "Zenderal - Patch Collection"
-    },
-    {
       "name": "Zenderal - Chocolate Poise Enderal Fix.esp",
-      "index": 311,
+      "index": 297,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Zenderal - Patch Collection"
     },
     {
       "name": "Dynamic Dodge Shot.esp",
-      "index": 312,
+      "index": 298,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Dynamic Dodge Shot"
     },
     {
       "name": "Zenderal - MCO Directional Power Attacks.esp",
-      "index": 313,
+      "index": 299,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Zenderal - Patch Collection"
     },
     {
       "name": "Zenderal - Dynamic Dodge Shot Fix.esp",
-      "index": 314,
+      "index": 300,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Zenderal - Patch Collection"
     },
     {
       "name": "Gamepad\u002B\u002B.esp",
-      "index": 315,
+      "index": 301,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Gamepad\u002B\u002B"
     },
     {
       "name": "FNIS.esp",
-      "index": 316,
+      "index": 302,
       "enabled": false,
       "headerVersion": 1.7,
       "exclusionReason": "disabled in plugins.txt",
@@ -2310,140 +2145,1442 @@
     },
     {
       "name": "Smart_NPC_Potions.esp",
-      "index": 317,
+      "index": 303,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "Smart NPC Potions - Enemies Use Potions and Poisons"
     },
     {
+      "name": "Audio Overhaul Skyrim.esp",
+      "index": 304,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Audio Overhaul for Skyrim (4.1.2)"
+    },
+    {
+      "name": "AOS_EBT Patch.esp",
+      "index": 305,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Audio Overhaul for Skyrim (4.1.2)"
+    },
+    {
+      "name": "Audio Overhaul - Enderal patch.esp",
+      "index": 306,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Audio Overhaul for Skyrim SE - Enderal Patch"
+    },
+    {
+      "name": "Zenderal - JellyFish Unarmed Sounds.esp",
+      "index": 307,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - JellyFish Unarmed Sounds"
+    },
+    {
+      "name": "KickTheDoor.esp",
+      "index": 308,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Kick The Door"
+    },
+    {
       "name": "Enderal SE - Smart NPC Potions.esp",
-      "index": 318,
+      "index": 309,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Enderal SE - Smart NPC Potions - Enemies Use Potions and Poisons"
     },
     {
       "name": "Zenderal - Undead Creatures Replacer EGO Patch.esp",
-      "index": 319,
+      "index": 310,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Zenderal - Patch Collection"
     },
     {
       "name": "HPH SV Beards.esp",
-      "index": 320,
+      "index": 311,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "High Poly Head SV Beards"
     },
     {
       "name": "BeardMaskFix.esp",
-      "index": 321,
+      "index": 312,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Beard Mask Fix - Beards Use Slot 44 SKSE Plugin"
     },
     {
+      "name": "scar-adxp-patch.esp",
+      "index": 313,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "SCAR - Skyrim Combos AI Revolution"
+    },
+    {
       "name": "TAotB - New Facial Hairs.esp",
-      "index": 322,
+      "index": 314,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "The Art of Beard - ESP Edit and fix"
     },
     {
       "name": "The Art of Beard for High Poly Head.esp",
-      "index": 323,
+      "index": 315,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "The Art of Beard for High Poly Head"
     },
     {
+      "name": "[Dint999] BDOr_Hairstyles.esp",
+      "index": 316,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "[Dint999] BDOR Hairs 0.24"
+    },
+    {
       "name": "KSHairdosSMP.esp",
-      "index": 324,
+      "index": 317,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "KS Hairdos - HDT SMP (Physics)"
     },
     {
-      "name": "Pretty Unique Sets.esp",
-      "index": 325,
+      "name": "KS Hairdo\u0027s.esp",
+      "index": 318,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
-      "source": "Pretty Unique Sets"
+      "source": "KS Hairdos Male - SMP"
+    },
+    {
+      "name": "HG Hairdos 2 - Male SMP pack.esp",
+      "index": 319,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "HG Male Hairs SMP pack 01"
+    },
+    {
+      "name": "UIExtensions.esp",
+      "index": 320,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "UIExtensions"
+    },
+    {
+      "name": "Pretty Unique Sets.esp",
+      "index": 321,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Pretty Enderal Armory"
     },
     {
       "name": "Zenderal - EPPI Riverville Statues Patch.esp",
+      "index": 322,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Reverb and Ambiance Overhaul - Enderal.esp",
+      "index": 323,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Reverb and Ambiance Overhaul - Audio and Sound Enhancer (Enderal SSE)"
+    },
+    {
+      "name": "TrueStormsSE_AOS.esp",
+      "index": 324,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Audio Overhaul for Skyrim (4.1.2)"
+    },
+    {
+      "name": "Rumble - Weapons - AOS Patch.esp",
+      "index": 325,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Audio Overhaul for Skyrim (4.1.2)"
+    },
+    {
+      "name": "Rumble - Crafting - AOS Patch.esp",
       "index": 326,
       "enabled": true,
       "headerVersion": 1.7,
-      "source": "Zenderal - EPPI Riverville Statues Patch"
+      "source": "Audio Overhaul for Skyrim (4.1.2)"
+    },
+    {
+      "name": "Rumble - Jumping - AOS Patch.esp",
+      "index": 327,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Audio Overhaul for Skyrim (4.1.2)"
+    },
+    {
+      "name": "Rumble - Swimming - AOS Patch.esp",
+      "index": 328,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Audio Overhaul for Skyrim (4.1.2)"
+    },
+    {
+      "name": "Zenderal - Quieter Waterfalls.esp",
+      "index": 329,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Ark Market Tree Fix.esp",
+      "index": 330,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Horse Cloak Fluff Fix.esp",
+      "index": 331,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Guard Falconer Patch.esp",
+      "index": 332,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Moonsteel Pretty Patch.esp",
+      "index": 333,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Settings Applier.esp",
+      "index": 334,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Settings Applier"
+    },
+    {
+      "name": "GargoylesInEnderal.esp",
+      "index": 335,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Gargoyles in Enderal"
+    },
+    {
+      "name": "mihailmatingcrabs.esp",
+      "index": 336,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Mating Crabs - crabs replacer"
+    },
+    {
+      "name": "mihailravens.esp",
+      "index": 337,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Mihail Ravens in Enderal"
+    },
+    {
+      "name": "mihailRavensInEnderal.esp",
+      "index": 338,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Mihail Ravens in Enderal"
+    },
+    {
+      "name": "1Minotaurs.esp",
+      "index": 339,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "4thUnknown Minotaurs In Enderal"
+    },
+    {
+      "name": "ForswornMinotaurs_MinotaursSE.esp",
+      "index": 340,
+      "enabled": false,
+      "headerVersion": 1.7,
+      "exclusionReason": "disabled in plugins.txt",
+      "source": "Forsworn Minotaurs"
+    },
+    {
+      "name": "RaySense.esp",
+      "index": 341,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Open Animation Replacer - RaySense"
+    },
+    {
+      "name": "Beam Walk.esp",
+      "index": 342,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Beam Walking Assist"
+    },
+    {
+      "name": "Fast Sprinting.esp",
+      "index": 343,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Smooth Combat non Combat Animation"
+    },
+    {
+      "name": "Combo Attacks SE.esp",
+      "index": 344,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Smooth Combo Animation Framework Fix"
+    },
+    {
+      "name": "Fix blocking move.esp",
+      "index": 345,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Fix blocking move"
+    },
+    {
+      "name": "CollisionReset.esp",
+      "index": 346,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Clean up the physics outfit - Collision Reset"
+    },
+    {
+      "name": "DAR Rifles.esp",
+      "index": 347,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "DAR Rifles Standalone"
+    },
+    {
+      "name": "Enderal SE - Crossbows.esp",
+      "index": 348,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Enderal SE - Crossbows"
+    },
+    {
+      "name": "AdventurerFlintlockPack.esp",
+      "index": 349,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "A Gentleman\u0027s Flintlock Armoury - Special Edition"
+    },
+    {
+      "name": "Zenderal - DAR Rifles Recipes Off.esp",
+      "index": 350,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Funny Haircut.esp",
+      "index": 351,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Funny Haircut"
+    },
+    {
+      "name": "OrdoLegionisMuskets.esp",
+      "index": 352,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Ordo Legionis (Muskets of the Enderal)"
+    },
+    {
+      "name": "Zenderal - Flintlock Overhaul.esp",
+      "index": 353,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - HWYA Musket Fix.esp",
+      "index": 354,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "mihailudefryktereplacer.esp",
+      "index": 355,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Udefrykte Replacer - Old Tyarge"
+    },
+    {
+      "name": "SprintFixes.esp",
+      "index": 356,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Sprint Draw And Sheath Fixes"
+    },
+    {
+      "name": "MinotaursInEnderal.esp",
+      "index": 357,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "4thUnknown Minotaurs In Enderal"
+    },
+    {
+      "name": "Sonders_Keyword_Distribution.esp",
+      "index": 358,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Sonders Keyword Distribution Resources"
+    },
+    {
+      "name": "Perpetuum Theater - Neo Enderal.esp",
+      "index": 359,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "The Perpetuum Theater - Neo Enderal"
+    },
+    {
+      "name": "Maps.esp",
+      "index": 360,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Maps SE"
+    },
+    {
+      "name": "UndercityCutContent.esp",
+      "index": 361,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Undercity Cut Content"
+    },
+    {
+      "name": "TempleCutContent.esp",
+      "index": 362,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Old Temple Cut Content"
+    },
+    {
+      "name": "WardsShellVariantEnderal.esp",
+      "index": 363,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Levin\u0027s Enderal Spell Ward Rework"
+    },
+    {
+      "name": "UndercityHome.esp",
+      "index": 364,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Undercity Home"
+    },
+    {
+      "name": "EVGAT_Enderal.esp",
+      "index": 365,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "EVG Animated Traversal - Enderal Addon"
+    },
+    {
+      "name": "Perpetuum Theater - EVGAT Enderal Patch.esp",
+      "index": 366,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Perpetuum Theater - EVGAT Enderal Patch"
+    },
+    {
+      "name": "EVGAT_Enderal_CastleBleakstar.esp",
+      "index": 367,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "EVG Animated Traversal - Enderal Addon"
+    },
+    {
+      "name": "EVGAT_EAMonastery.esp",
+      "index": 368,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "EVG Animated Traversal - Enderal Addon"
+    },
+    {
+      "name": "EVGAT_Enderal_Duneville.esp",
+      "index": 369,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "EVG Animated Traversal - Enderal Addon"
+    },
+    {
+      "name": "EVGAT_Enderal_EPPIDunevillePatch.esp",
+      "index": 370,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "EVG Animated Traversal - Enderal Addon"
+    },
+    {
+      "name": "EVGAT_Enderal_EPPIFogville.esp",
+      "index": 371,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "EVG Animated Traversal - Enderal Addon"
+    },
+    {
+      "name": "Enderal TAT CM Fixes.esp",
+      "index": 372,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "ETATU - CM Plugin Save compatible"
+    },
+    {
+      "name": "Perpetuum Theater - Enderal TAT CM Fixes.esp",
+      "index": 373,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Perpetuum Theater - ETATU - Complex Material Addon"
+    },
+    {
+      "name": "Zenderal - Perpetuum Theater EVGAT Fix.esp",
+      "index": 374,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Old Cemetery Crypt Fix.esp",
+      "index": 375,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Foggy Nights - Enderal.esp",
+      "index": 376,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Foggy Nights for Enderal"
     },
     {
       "name": "Malphas\u0027 Blessing - Enderal.esp",
-      "index": 327,
+      "index": 377,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Malphas\u0027 Blessing"
     },
     {
       "name": "MB - EGO.esp",
-      "index": 328,
+      "index": 378,
       "enabled": true,
       "headerVersion": 1.7,
       "source": "Malphas\u0027 Blessing"
     },
     {
-      "name": "Zenderal - Ark Market Tree Fix.esp",
-      "index": 329,
+      "name": "MB - Unique Aeterna.esp",
+      "index": 379,
       "enabled": true,
       "headerVersion": 1.7,
-      "source": "Zenderal - Ark Market Tree Fix"
+      "source": "Malphas\u0027 Blessing - Unique Aeterna"
     },
     {
-      "name": "Zenderal - Horse Cloak Fluff Fix.esp",
-      "index": 330,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Zenderal - Horse Cloak Fluff Fix"
-    },
-    {
-      "name": "Zenderal - Guard Falconer Patch.esp",
-      "index": 331,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Zenderal - Guard Falconer Patch"
-    },
-    {
-      "name": "Zenderal - Settings Applier.esp",
-      "index": 332,
-      "enabled": true,
-      "headerVersion": 1.7,
-      "source": "Zenderal - Settings Applier"
-    },
-    {
-      "name": "Occlusion.esp",
-      "index": 333,
+      "name": "Malphas\u0027 Blessing - Fixes.esp",
+      "index": 380,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
-      "source": "DynDOLOD Output - Zenderal"
+      "source": "Malphas\u0027 Blessing - Fixes"
+    },
+    {
+      "name": "Zenderal - Malphas Fixes Merge.esp",
+      "index": 381,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Malphas Fixes Merge"
+    },
+    {
+      "name": "Enderal Food \u0026 Harvest.esp",
+      "index": 382,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Enderals Food and Harvest"
+    },
+    {
+      "name": "Ark Harbour Bridge Overhaul.esp",
+      "index": 383,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Ark Harbour Bridge - Core"
+    },
+    {
+      "name": "AHBO - Bridges of Enderal Compat.esp",
+      "index": 384,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "AHBO - Bridges of Enderal Patch"
+    },
+    {
+      "name": "Use Those Blankets.esp",
+      "index": 385,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Use Those Blankets"
+    },
+    {
+      "name": "Enderal SE - Use Those Blankets.esp",
+      "index": 386,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Enderal SE - Use Those Blankets"
+    },
+    {
+      "name": "Marketplace House Exterior Fixes.esp",
+      "index": 387,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "House at the Marketplace - Exterior Add-on Fixes"
+    },
+    {
+      "name": "Apocalypse - Magic of Skyrim.esp",
+      "index": 388,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Apocalypse NAVI Fix"
+    },
+    {
+      "name": "Zenderal - Magic Patches.esp",
+      "index": 389,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Terrain Texture Set Fix.esp",
+      "index": 390,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - No Screen Flashes.esp",
+      "index": 391,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Flame Shot.esp",
+      "index": 392,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Perk Overhaul.esp",
+      "index": 393,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "DBVO_ForgottenStoriesPatch.esp",
+      "index": 394,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Ciri - Enderal Dialogue Fixes"
+    },
+    {
+      "name": "DBVO_EnderalPatch.esp",
+      "index": 395,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Ciri - Enderal Dialogue Fixes"
+    },
+    {
+      "name": "VicnReplacer.esp",
+      "index": 396,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Standalone replacers"
+    },
+    {
+      "name": "Zenderal - Ark Bridge Overhaul Fixes.esp",
+      "index": 397,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "UltimateImmersionToggle.esp",
+      "index": 398,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Ultimate Immersion Toggle - UI Toggle"
+    },
+    {
+      "name": "Zenderal - Reversal Shadow.esp",
+      "index": 399,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "BristlebacksInEnderal.esp",
+      "index": 400,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Bristlebacks In Enderal"
+    },
+    {
+      "name": "TDM Target Lock Fix - BristlebacksInEnderal.esp",
+      "index": 401,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "TDM Target Fix - BristlebacksInEnderal"
+    },
+    {
+      "name": "mihailancientskeletons.esp",
+      "index": 402,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Lost Ones Revised"
+    },
+    {
+      "name": "Lost Ones Revised - EGO Patch.esp",
+      "index": 403,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Lost Ones Revised - EGO Patch"
+    },
+    {
+      "name": "Fluffworks - Dismembering Framework Patch.esp",
+      "index": 404,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Fluffworks - Dismembering Framework Patch"
+    },
+    {
+      "name": "HFs_Buttocks_Rest_BOS.esp",
+      "index": 405,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "HFs - Buttocks rest (BOS) - 1K"
+    },
+    {
+      "name": "Zenderal - Frost Spider Mother Fix.esp",
+      "index": 406,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "CS Light.esp",
+      "index": 407,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "CS Light"
+    },
+    {
+      "name": "TerrainHelper.esp",
+      "index": 408,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Bottled Shaders"
+    },
+    {
+      "name": "Golden Mare Mill SE.esp",
+      "index": 409,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Golden Mare Mill SE"
+    },
+    {
+      "name": "Zenderal - Goblins.esp",
+      "index": 410,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Goblins Dismembering.esp",
+      "index": 411,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Enemy Density.esp",
+      "index": 412,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "PBR Landscapes of Vyn.esp",
+      "index": 413,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "PBR and CM Landscapes of Vyn"
+    },
+    {
+      "name": "Tomato\u0027s PBR Landscapes.esp",
+      "index": 414,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "TomatoRim PBR - Landscapes"
+    },
+    {
+      "name": "AutoBlend.esp",
+      "index": 415,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "AutoBlend Output"
+    },
+    {
+      "name": "KataPUMBAffinities.esp",
+      "index": 416,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "KataPUMB New Affinities - Enderal 2.1 (Zenderal cleaned)"
+    },
+    {
+      "name": "Zenderal - KataPUMB Affinities 2.1.esp",
+      "index": 417,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Knight of the Path.esp",
+      "index": 418,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Knight of the Path"
+    },
+    {
+      "name": "Zenderal - Qyra Island EditorID Fix.esp",
+      "index": 419,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Steel Warden Replacer - EGO.esp",
+      "index": 420,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Steel Warden Replacer"
+    },
+    {
+      "name": "AUTOMATON_GLOW.esp",
+      "index": 421,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "EGO SE - Dwemer Automatons Glowmapped"
+    },
+    {
+      "name": "mihaildwarvendefender.esp",
+      "index": 422,
+      "enabled": false,
+      "headerVersion": 1.7,
+      "exclusionReason": "disabled in plugins.txt",
+      "source": "Dwarven Defenders - Starling Guardians Replacer"
+    },
+    {
+      "name": "mihailesocenturion.esp",
+      "index": 423,
+      "enabled": false,
+      "headerVersion": 1.7,
+      "exclusionReason": "disabled in plugins.txt",
+      "source": "Dwarven Colosus - Starling Centurions Replacer"
+    },
+    {
+      "name": "mihailgoblins.esp",
+      "index": 424,
+      "enabled": false,
+      "headerVersion": 1.7,
+      "exclusionReason": "disabled in plugins.txt",
+      "source": "Goblins- Mihail Monsters and Animals (SE-AE version)"
+    },
+    {
+      "name": "Conditional Expressions.esp",
+      "index": 425,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Conditional Expressions Extended"
+    },
+    {
+      "name": "Biggie Traits.esp",
+      "index": 426,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Biggie Traits - HEDR 1.71 (Zenderal)"
+    },
+    {
+      "name": "EGO SE - KataPUMB New Affinities.esp",
+      "index": 427,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "EGO SE - KataPUMB New Affinities"
+    },
+    {
+      "name": "Zen Traits.esp",
+      "index": 428,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Prophecy.esp",
+      "index": 429,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Traits.esp",
+      "index": 430,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Lost One Archer Ammo.esp",
+      "index": 431,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "mihailowl.esp",
+      "index": 432,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Enderal Barn Owls"
+    },
+    {
+      "name": "Helmet Toggle 2.esp",
+      "index": 433,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Helmet Toggle 2"
+    },
+    {
+      "name": "TrueStormsSE.esp",
+      "index": 434,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Enderal SE - True Storms"
+    },
+    {
+      "name": "Diverse Weather - True Storms.esp",
+      "index": 435,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Enderal SE - True Storms"
+    },
+    {
+      "name": "Zenderal - Pus Beetle Fixes.esp",
+      "index": 436,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "[ETH]AllDeathAnimations.esp",
+      "index": 437,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Guaranteed Death Animations"
+    },
+    {
+      "name": "DBReV.esp",
+      "index": 438,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Dragonborn ReVoiced (DBReV)"
+    },
+    {
+      "name": "Enderal Remastered Armory - Heavy Leather.esp",
+      "index": 439,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Enderal Remastered Armory Part 1 - Standard Armory"
+    },
+    {
+      "name": "Zenderal - Pretty Armory EGO Patch.esp",
+      "index": 440,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Embers XD - Fire Magick Add-On.esp",
+      "index": 441,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Embers XD"
+    },
+    {
+      "name": "Enderal Remastered Armory - Starling.esp",
+      "index": 442,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Enderal Remastered Armory Part 1 - Standard Armory"
+    },
+    {
+      "name": "Zenderal - Arp Dismembering.esp",
+      "index": 443,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Enderal Weather - HDR.esp",
+      "index": 444,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "The Weathers of Enderal - Hotfix"
+    },
+    {
+      "name": "Enderal Weathers - Diverse Weather Patch.esp",
+      "index": 445,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "The Weathers of Enderal - Diverse Weathers Patch"
+    },
+    {
+      "name": "Zenderal - Rage Effects.esp",
+      "index": 446,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Water for Enderal CS.esp",
+      "index": 447,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Water For Enderal CS"
+    },
+    {
+      "name": "skymoji.esp",
+      "index": 448,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Oblivion Interaction Icons"
+    },
+    {
+      "name": "empitificator.esp",
+      "index": 449,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Oblivion Interaction Icons"
+    },
+    {
+      "name": "SoundsforCollectibles.esp",
+      "index": 450,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Sounds for Collectibles - (Updated for Enderal SE by Eddoursul)"
+    },
+    {
+      "name": "skymojienderal.esp",
+      "index": 451,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Oblivion Interaction Icons Enderal Patch"
+    },
+    {
+      "name": "skymojienderal_foodandharvest.esp",
+      "index": 452,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Oblivion Interaction Icons Enderal Patch"
+    },
+    {
+      "name": "skymojienderal_soundsforcollectibles.esp",
+      "index": 453,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Oblivion Interaction Icons Enderal Patch"
+    },
+    {
+      "name": "Zenderal - Last Watch Trapdoor Fix.esp",
+      "index": 454,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - EPPI Shortcut Lever Fix.esp",
+      "index": 455,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - EPPI Riverville Cobble Removal.esp",
+      "index": 456,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Call Companions.esp",
+      "index": 457,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Marksman Rename.esp",
+      "index": 458,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Relentless Sword.esp",
+      "index": 459,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "HitWhereYouAim.esp",
+      "index": 460,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Hit Where You Aim - Crosshair Accuracy Fix for Arrows and Spells"
+    },
+    {
+      "name": "Zenderal - Armor Balance.esp",
+      "index": 461,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Grass Bounds.esp",
+      "index": 462,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - FHR Directional Strip Fix.esp",
+      "index": 463,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Bear Dismembering.esp",
+      "index": 464,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Tipped Waterfall Fix.esp",
+      "index": 465,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Dark Valley Sun Fix.esp",
+      "index": 466,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Ancient Ruins Water Fix.esp",
+      "index": 467,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Musket Ramrod Reload.esp",
+      "index": 468,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Musket Ramrod Reload"
+    },
+    {
+      "name": "Jespar Has Better Steel - Malphas\u0027 Blessing.esp",
+      "index": 469,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Jespar Has Better Steel"
+    },
+    {
+      "name": "Hands of the Prophet - A Jespar and Calia NPC Replacer.esp",
+      "index": 470,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Hands of the Prophet - Jespar Only"
+    },
+    {
+      "name": "Zenderal - Jespar Merge.esp",
+      "index": 471,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Jespar Merge"
+    },
+    {
+      "name": "EAM SE - Pretty Apothecarii Monastery Armory.esp",
+      "index": 472,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Pretty Apothecarii Monastery Armory"
+    },
+    {
+      "name": "Alt Start - Jespars Camp.esp",
+      "index": 473,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Alternate Start at Jespar\u0027s Camp - Zenderal Compatible"
+    },
+    {
+      "name": "Zenderal - Alt Start Tome Fix.esp",
+      "index": 474,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Lock-On Ranged Damage.esp",
+      "index": 475,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "EnderalDeadAdventurerGear.esp",
+      "index": 476,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Enderal Dead Adventurer Gear SE"
+    },
+    {
+      "name": "Zenderal - Male Tunic Fix.esp",
+      "index": 477,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Pistol Ramrod Reload.esp",
+      "index": 478,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Myrad Flight Price.esp",
+      "index": 479,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Fog Wood.esp",
+      "index": 480,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Companion Hug Fix.esp",
+      "index": 481,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Immersive Interactions-1st.esp",
+      "index": 482,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "First-person Immersive Interactions"
+    },
+    {
+      "name": "Weapon Check.esp",
+      "index": 483,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "1st-person weapon check"
+    },
+    {
+      "name": "Zenderal - Sting and Rise.esp",
+      "index": 484,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Arcane Fever Gauge.esp",
+      "index": 485,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Arcane Fever Gauge"
+    },
+    {
+      "name": "Zenderal - Wolf Mount Turning.esp",
+      "index": 486,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Wolf Mount Turning"
+    },
+    {
+      "name": "CraftingLearningBooksDisplaySkillLevel.esp",
+      "index": 487,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "SkillBooks Display Skill Level In Description"
+    },
+    {
+      "name": "Zenderal - Veiled Woman Statues.esp",
+      "index": 488,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Whisperwood Footsteps.esp",
+      "index": 489,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - FHR Directional Frequency.esp",
+      "index": 490,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Meditation Water Fix.esp",
+      "index": 491,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - 2.1 Levelsystem Cleanup.esp",
+      "index": 492,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Unresolved References Cleanup.esp",
+      "index": 493,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Stealth Tuning.esp",
+      "index": 494,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Argent Verdict.esp",
+      "index": 495,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Zenderal - Enemy Threat.esp",
+      "index": 496,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Enemy Threat"
+    },
+    {
+      "name": "Zenderal - Whisper.esp",
+      "index": 497,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "EnderalLegendaryEnemiesEnhanced.esp",
+      "index": 498,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "Legendary Enemies Enhanced for Enderal"
+    },
+    {
+      "name": "Zenderal - Clockwork Thunder.esp",
+      "index": 499,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Patch Collection"
+    },
+    {
+      "name": "Enderal - Sprint Jump MCM.esp",
+      "index": 500,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Sprint Jump - Enderal SE"
+    },
+    {
+      "name": "Zenderal - Undercity Water Fix.esp",
+      "index": 501,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Undercity Water Fix"
+    },
+    {
+      "name": "PG_1.esp",
+      "index": 502,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "PG Patcher Output"
     },
     {
       "name": "DynDOLOD.esp",
-      "index": 334,
+      "index": 503,
       "enabled": true,
       "headerVersion": 1.71,
-      "needsBees": true,
       "source": "DynDOLOD Output - Zenderal"
     },
     {
-      "name": "Skip Intro SE.esp",
-      "index": 335,
+      "name": "Occlusion.esp",
+      "index": 504,
+      "enabled": true,
+      "headerVersion": 1.71,
+      "source": "DynDOLOD Output - Zenderal"
+    },
+    {
+      "name": "Zenderal - Vyn Full Extend.esp",
+      "index": 505,
       "enabled": true,
       "headerVersion": 1.7,
-      "source": "Skip Intro SE"
+      "source": "Zenderal - Vyn Full Extend"
+    },
+    {
+      "name": "Zenderal - Controller Layout.esp",
+      "index": 506,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "Zenderal - Controller Layout"
+    },
+    {
+      "name": "The Sunfire\u0027s Light.esp",
+      "index": 507,
+      "enabled": true,
+      "headerVersion": 1.7,
+      "source": "The Sunfire\u0027s Light"
     }
   ]
 }
