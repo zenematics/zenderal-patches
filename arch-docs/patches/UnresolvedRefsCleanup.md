@@ -127,3 +127,21 @@ effect's own nested `ConditionFloat`, so it now checks for those record types to
 Verified: a rescan with the new plugin in place finds 0 unresolved references outside conditions. Deployed to
 Patch Collection; the previous copy is in `E:/Zenderal-backups/2026-11-11-pretty-2.0/`. DynDOLOD and the game
 are not re-run.
+
+## Apocalypse - Enderal Patch 2.0 (2026-12-04)
+
+Apocalypse 2.0 fixed some of the missing references itself, so four Apocalypse records changed under this plugin.
+Kept as-is, their 1.x copies would have reverted 2.0's fixes and renames. A full rerun (00a → 00b → 01) wasn't
+possible on the machine that did the update (00a/00b hardcode `E:\Zenderal`), so the generator's own rules were
+applied to just these four records:
+
+| Record | 2.0 change | Now |
+|---|---|---|
+| Herne `01186C` (NPC) | missing item `0139C0` replaced by `13E219` | **override removed**: nothing missing left |
+| `WB_ConjureCraftlord_Outfit 123E5E` | `01394C`–`01394E` replaced by `138272`–`138274` | **override removed** |
+| Entropic Assassin `073058` (was Dremora Assassin) | item `037C14` → `13E219`, renamed | 2.0's record minus `DeathItem 03AD80` (still missing) |
+| Weeping Shade `08FDF5` (was Weeping Daedra) | renamed | 2.0's record minus `DeathItem 03AD80` and perk `0153CF` (both still missing) |
+
+Every other Apocalypse/Triumvirate record this plugin overrides is byte-identical between 1.x and 2.0, and 2.0
+introduces no new missing reference (its new `0493DF:Skyrim.esm` is Enderal 2.1's Mental Expert fever effect). The
+next full rerun should reproduce these four results.

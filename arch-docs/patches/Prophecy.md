@@ -408,7 +408,14 @@ It sits between Glory and Arcane Archery. Records are allocated after Shadow (`D
     Nightfall power casts it) were still sold. Both are now in the set: 12 tomes out of 16 bundles (new:
     `TVR_Tomes_Litem_Shadow_025_Illusion 4381E6`, `..._Shadow_100_Illusion 4381EF`). A check of every Triumvirate tome
     against the spells Prophecy references, copies or names finds none left for sale. Shadow Dance and Shadow Stride stay
-    sold: no talent grants them, Nightfall only buffs them if known. The other sources' matching tomes (Aero's Twister,
+    sold: no talent grants them, Nightfall only buffs them if known.
+  - **Triumvirate - Enderal Conversion 2.0 (2026-11-25; adopted 2026-12-04).** Its tome bundles now reach Sister Envy,
+    Aurora Leklerk, Tarhutie and Torius through their `*_CustomMerchandise` hook lists instead of Marius, the fence and
+    the Undercity wild mage (curator: keep 2.0's distribution). The 16 bundles are the same, so the list overrides are
+    unchanged. New: 2.0 also puts the whole Shaman tome set in the NQ29 boss chest `_00E_NQ29_BossChest 14BECE:Skyrim.esm`,
+    the Water, Tree and Earth Totem tomes included. `write_unsold_tomes` now also walks the Enderal patch's
+    `Containers/` and writes that chest = 2.0's record minus those three entries (13 → 10 items; only Skyrim.esm and
+    Triumvirate define it). Unverified in game. The other sources' matching tomes (Aero's Twister,
     Shatterveil's Blink Step/Orbit Ward/Twin Effigies) reach no list: no LVLI or SkyPatcher ini holds them, and Holy
     Templar Magic is not installed.
 - **Totems are Elementalism (curator, 2026-10-28).** Triumvirate's Water/Tree/Earth Totems were Conjuration (Entropy).

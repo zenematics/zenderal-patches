@@ -178,3 +178,40 @@ already like that, so its override is verbatim; it is kept so this plugin owns a
 Verified: builds clean and round-trips; the new plugin differs from the previous live copy only by these 15 MGEFs and
 the master (both serialized and compared). Deployed to Patch Collection; previous copy in
 `E:/Zenderal-backups/2026-11-19-magic-patches-shield-stack`. **Unverified in game.**
+
+## Apocalypse 2.0 and Triumvirate 2.0 (2026-12-04)
+
+The curator installed **Apocalypse - Enderal Patch 2.0** (2026-11-26) and **Triumvirate - Enderal Conversion 2.0**
+(2026-11-25). Both replace the `.esp` under its original name. `reference/mods/Apocalypse`, `reference/mods/Triumvirate`
+and `reference/mods/TriumvirateEnderalPatch` were re-serialized from the 2.0 plugins (Apocalypse minus its NAVI, the
+same as the live [`ApocalypseNaviFix`](ApocalypseNaviFix.md) copy). Then steps 02 → 03 → 11, 06 → 07 → 09 → 10, 04 and
+the new 14 were rerun.
+
+**Costs: the curator kept our EGO ladder.** 2.0 ships its own Enderal costs (`ManualCostCalc` + a hand `BaseCost` on
+182 Apocalypse and 75 Triumvirate spells). Per-tier medians: Apocalypse 35/65/70/110/130, Triumvirate 40/55/75/110/175,
+against ours 22/60/69/94/119 and 27/43/69/79/122. The committed cost tables are applied unchanged, so all 250 costs
+are what shipped before. 02 and 06 used to refuse a source that was already `ManualCostCalc` ("table stale"). They now
+keep the flag and replace only `BaseCost`.
+
+**Everything else is forwarded from 2.0.** Each override is rebuilt on the 2.0 record, so 2.0's renames (10 Apocalypse
+spells) and effect changes (Triumvirate's Wildshape, 14 Apocalypse spells) come through. Our overrides now differ from 2.0
+only in BaseCost, HalfCostPerk (the re-schooling) and the fever entries 03 and 07 set. The MGEF, Book and Weapon
+re-school overrides differ only in MagicSkill, inventory art/model and staff skill. 04's merges keep the same counts
+(scrolls 16 + 4; loot A to D 52/78/104/68 + 8 each).
+
+**Step 14 (new): one Arcane Fever charge on Apocalypse's heals.** 2.0 gives 19 heal spells and scrolls Enderal 2.1's
+pair: `11A4B6` plus the Mental Expert variant `0493DF` at 0.67×. In base 2.1 the pair excludes itself through
+conditions on the magic effects (`11A4B6`: player lacks perk `069D07`). Here `11A4B6`'s winner is EGO's 2.0-era record,
+which this plugin forwards and which has no conditions, so a Mental Expert player would pay both: 1.67× the fever.
+Under EGO, Mental Expert doesn't touch fever (its text: 30% cheaper expert Mental/Light spells), and no other live
+record uses `0493DF`. `tools/14-drop-mentalexpert-fever.py` removes the `0493DF` entry: in place on the 4 heals 02/03
+already override (Wild Healing, Resurgence, King's Heart, Healing Blossom), and as new overrides of the other 15 (Breath
+of Arkay's 10 level spells and 5 scrolls; nothing else in the list touches them). Each now carries exactly
+Apocalypse 1.x's effects (asserted against the 1.x tree on 2026-12-04). **Regeneration order: 02 → 03 → 11 → 14.**
+
+**Distribution is 2.0's own (curator).** Apocalypse moved its tomes off Tarhutie's and Torius' hook lists and onto the
+Shrouded Mages, Kurro, Eshra, Fitzai and a new Riverville wild mage. Triumvirate moved its tomes onto Sister Envy,
+Aurora, Tarhutie and Torius. The two 2.0 plugins share no hook list, so neither drops the other's stock, and neither
+overrides a vendor chest Kata Fixes owns. Prophecy keeps its granted spells out of 2.0's distribution (see its doc).
+
+Verified: all four changed plugins deserialize and round-trip under Spriggit 0.40. **Not tested in game.**

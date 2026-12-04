@@ -4946,7 +4946,21 @@ def write_unsold_tomes(write):
             t = re.sub(r'^Entries:\n', '', t, flags=re.M)
         write('LeveledItems', t)
         lists += 1
-    print(f'unsold tomes: {len(tomes)} tomes taken out of {lists} Triumvirate tome lists')
+    # Triumvirate - Enderal Conversion 2.0 (2026-11-25) also puts tomes straight into containers: the NQ29 boss chest
+    # 14BECE:Skyrim.esm gets the full Shaman set, the three totems included. Same rule: the Enderal patch's record (the
+    # winner; nothing else in the list overrides these chests) minus the granted tomes. Curator 2026-12-04: keep the
+    # 2.0 distribution, except that no spell a Prophecy talent grants is obtainable.
+    chests = 0
+    for f in sorted(glob.glob(os.path.join(REF, 'mods', 'TriumvirateEnderalPatch', 'Containers', '*.yaml'))):
+        t = open(f, encoding='utf-8').read().replace('\r\n', '\n')
+        if not any(tm in t for tm in tomes):
+            continue
+        before = t.count('\n- Item:\n')
+        t, n = re.subn(r'^- Item:\n    Item: (?:' + '|'.join(map(re.escape, tomes)) + r')\n(?:    .*\n)*', '', t, flags=re.M)
+        assert n >= 1 and t.count('\n- Item:\n') == before - n and not any(tm in t for tm in tomes), f
+        write('Containers', t)
+        chests += 1
+    print(f'unsold tomes: {len(tomes)} tomes taken out of {lists} Triumvirate tome lists and {chests} containers')
 
 
 # ------------------------------------------------------------------------------------------------ Rage

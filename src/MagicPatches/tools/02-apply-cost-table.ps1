@@ -40,6 +40,7 @@ foreach ($f in $refFiles) {
 $written = 0
 $flagsAppended = 0
 $flagsCreated = 0
+$flagsKept = 0
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 
 foreach ($row in $table) {
@@ -49,7 +50,9 @@ foreach ($row in $table) {
     if (-not $src) { throw "no reference YAML for $($row.formKey) ($($row.editorId))" }
 
     $text = [System.IO.File]::ReadAllText($src.FullName)
-    if ($text -match 'ManualCostCalc') { throw "$($row.editorId): source already ManualCostCalc - table stale, rebuild it" }
+    # Since the conversions' 2.0 releases (2026-11-25/26) upstream sets ManualCostCalc itself, with its own
+    # Enderal costs; the curator kept our EGO ladder (2026-12-04), so the flag stays and only BaseCost changes.
+    $alreadyManual = $text -match '(?m)^- ManualCostCalc(?=\r?$)'
 
     # 1) BaseCost -> newCost (anchor tolerates CRLF; count asserted)
     $costRx = [regex]'(?m)^BaseCost: \d+(\.\d+)?(?=\r?$)'
@@ -59,7 +62,9 @@ foreach ($row in $table) {
 
     # 2) ManualCostCalc: prepend to an existing Flags list, else create the block after BaseCost
     $flagsRx = [regex]'(?m)^Flags:(?=\r?\n)'
-    if ($flagsRx.IsMatch($text)) {
+    if ($alreadyManual) {
+        $flagsKept++
+    } elseif ($flagsRx.IsMatch($text)) {
         $text = $flagsRx.Replace($text, "Flags:`r`n- ManualCostCalc", 1)
         $flagsAppended++
     } else {
@@ -77,5 +82,6 @@ foreach ($row in $table) {
 Write-Host "wrote $written spell overrides -> $outSpells"
 Write-Host "  Flags list existed (prepended): $flagsAppended"
 Write-Host "  Flags block created:            $flagsCreated"
+Write-Host "  ManualCostCalc already set:     $flagsKept"
 if ($written -ne $table.Count) { throw "wrote $written but table has $($table.Count)" }
 Write-Host "next: powershell build/build.ps1, then verify the built esp's masters and record count"

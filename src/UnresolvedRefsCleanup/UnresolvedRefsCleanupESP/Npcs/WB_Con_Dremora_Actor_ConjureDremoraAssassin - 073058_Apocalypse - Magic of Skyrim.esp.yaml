@@ -54,6 +54,9 @@ Items:
 - Item:
     Item: 0D82B9:Apocalypse - Magic of Skyrim.esp
     Count: 1
+- Item:
+    Item: 13E219:Skyrim.esm
+    Count: 250
 AIData:
   Aggression: VeryAggressive
   Confidence: Brave
@@ -66,7 +69,7 @@ Keywords:
 Class: 023C0D:Skyrim.esm
 Name:
   TargetLanguage: English
-  Value: Dremora Assassin
+  Value: Entropic Assassin
 ShortName:
   TargetLanguage: English
   Value: Tanchelm
