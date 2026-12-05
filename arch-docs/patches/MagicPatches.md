@@ -242,3 +242,31 @@ of 2026-12-04 the Sunfire's Light loads at 498 and Magic Patches at 380. The cur
 before Magic Patches; until then Magic Patches will not load. Ship them together.
 
 Verified: deserializes and round-trips. Not tested in game.
+
+## Duplicate spells out of play (2026-12-05)
+
+The curator went through the duplicate spells in the magic review artifact and picked these. "Remove" means not
+obtainable: the books and spells stay in their plugins and only their distribution goes. `tools/16-resolve-duplicates.py`
+writes all of the Magic Patches side; Kata's Magic Package side is in [`KataFixes`](KataFixes.md).
+
+| Spell | Change | Where |
+|---|---|---|
+| Magic Key I–III (Kata Spell Package) | not obtainable: Ondusi's Key is the list's lock spell | EGO's Kata patch puts the tomes (`0061B9`/`0061CA`/`0061D6:KataPUMBSpellPack.esp`) straight into `_00ETraderSpellBooksLevelB/C/D`, Emberlord's three "sells all" lists (`000801`–`000803`) and the loot lists B/C/D (04's merges). One entry out of each of the nine. Kata's own start-game injection (`Kata_Enderal_InitMod`, FormLists `Kata_Loot_lvl*`) adds nothing: EGO's patch empties those lists |
+| Twister (Apocalypse) | not obtainable: Prophecy's Druid talent grants Kittytails' Twister | tome `03E09A` out of `ZP_Apoc_Tomes_R100`, scroll `039EE3` out of `ZP_Apoc_Scrolls` |
+| Frost Nova → **Hoarfrost Burst**, Shock Nova → **Thunder Ring** (Apocalypse) | renamed: Kata's Spell Package has Frost Nova and Shock Nova lines | every record showing the name: 2 spells, 2 tomes (title and text), 2 scrolls, the staff, its 2 enchantments, 7 magic effects. The names follow the effects: frost strongest at the centre, shock strongest at the edge |
+| Deep Storage (Apocalypse) | BaseCost 80 → **500** (manual cost, Expert Mentalism) | its 02 override |
+| Blink, Curse I–III (Kata Magic Package) | not obtainable | Kata Fixes' injection script |
+
+The nine Kata lists and the two Apocalypse lists are each the current winner's record verbatim minus the entries
+(verified: no plugin after those winners overrides them). The renamed records are Apocalypse's, which nothing else in
+the list overrides. **Magic Patches now masters `EGO SE - KataPUMB Spells - Emberlord sells all spells.esp`** (twelve
+masters); it loads at 251, before Magic Patches. Magic Patches now owns `_00ETraderSpellBooksLevelB/C/D`, Emberlord's
+three lists, `ZP_Apoc_Tomes_R100` and `ZP_Apoc_Scrolls`.
+
+**Regeneration order: 16 runs last** (02 → 03 → 11 → 14, 04, 08, then 16). It edits the spells 02 writes and the loot
+lists 04 writes, and its staff enchantments sit in `ObjectEffects/`, which 08 wipes. It refuses to run twice on the same
+02/04 output (every edit is asserted by count).
+
+Verified: deserializes, and every changed file round-trips identically. Not tested in game. Saves where Kata's
+injection already ran keep the Magic Package's Blink and Curse in the lists; the Magic Key and Twister removals reach
+existing saves at the next vendor restock.
