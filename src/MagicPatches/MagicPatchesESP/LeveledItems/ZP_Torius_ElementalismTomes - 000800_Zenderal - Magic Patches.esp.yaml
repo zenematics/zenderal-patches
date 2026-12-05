@@ -1,0 +1,374 @@
+FormKey: 000800:Zenderal - Magic Patches.esp
+EditorID: ZP_Torius_ElementalismTomes
+Flags:
+- CalculateFromAllLevelsLessThanOrEqualPlayer
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 031E11:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0142EB:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0142E5:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0725EF:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 044F13:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 051529:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 02A426:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0672AB:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0142EC:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 08565B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0142ED:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0142F1:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006150:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 085657:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E139:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006151:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E131:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E135:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E151:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006152:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0142F5:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E14D:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 085660:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0142EE:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0142F2:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006156:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 144796:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 08565A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E149:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E13B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006157:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 144795:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 08565F:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E133:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E137:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E152:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 144797:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006159:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0142F6:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E14E:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E14F:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 134823:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0142EF:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0142F3:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 11A50F:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00615D:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 144799:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13E3CC:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E14A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E14B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00615E:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 144798:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 14485A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E153:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E154:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 11A50E:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 14479A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006160:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0142F7:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 14479F:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1447A0:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1447A1:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 11A50D:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 03E095:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 12E150:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 134821:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 0142F0:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 089704:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 03E099:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 0142F4:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 03E096:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 006165:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 13E3CE:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 12E14C:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 03E097:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 05E219:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 006166:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 03DB29:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 14485C:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 03E098:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 08970A:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 12E155:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 006168:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 03E093:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 08970B:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 0142F8:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 047E25:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 03C530:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 047345:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 20
+    Reference: 01EC53:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 20
+    Reference: 01EC50:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 20
+    Reference: 01EC54:Enderal - Forgotten Stories.esm
+    Count: 1

@@ -142,7 +142,7 @@ for fk, name, level in EXTRA:
     else:
         add[LIGHT_LIST].append(new_entry(level, fk))
 
-# Curator (2026-12-05): Master Light Magic tomes are Sunwright's alone, after his quest (tools/19 takes them out of every
+# Curator (2026-12-05): Master Light Magic tomes are Sunwright's alone, after his quest (tools/20 takes them out of every
 # other source). The mod files Elixir IV with his level-gated tomes (Level 35); it moves to the Master list.
 MOVE_TO_MASTER = ['01FEB2:Enderal - Forgotten Stories.esm']
 add[MASTER_LIST] += [new_entry(1, fk) for fk in MOVE_TO_MASTER]

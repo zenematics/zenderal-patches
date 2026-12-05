@@ -34,10 +34,12 @@ ESP = os.path.join(ROOT, 'src', 'MagicPatches', 'MagicPatchesESP')
 LI = os.path.join(ESP, 'LeveledItems')
 SFL, KSP, APO = "The Sunfire's Light.esp", 'KataPUMBSpellPack.esp', 'Apocalypse - Magic of Skyrim.esp'
 TVR, FS, LEE = 'Triumvirate - Mage Archetypes.esp', 'Enderal - Forgotten Stories.esm', 'EnderalLegendaryEnemiesEnhanced.esp'
-MASTER_LIST = f'000A07:{SFL}'
+ME = 'Zenderal - Magic Patches.esp'
+# Each merchant's own list: its exclusive tomes stay there and only there.
+KEEPERS = {'Sunwright': f'000A07_{SFL}.yaml', 'Torius': f'000800_{ME}.yaml'}
 
-# tome -> spell, every Master Light Magic spell players can get (the website's Light Magic page, 2026-12-05)
-EXCLUSIVE = {
+# Sunwright: tome -> spell, every Master Light Magic spell players can get (the website's Light Magic page, 2026-12-05)
+SUNWRIGHT = {
     '04623C:Skyrim.esm': 'Blessing of Life (Rank V)', '12E16E:Skyrim.esm': 'Boon (Rank V)',
     '12E171:Skyrim.esm': 'Flash Heal (Rank V)', f'01F0DB:{FS}': 'Second Breath (Rank V)', f'01FEB2:{FS}': 'Elixir (Rank IV)',
     f'00D23D:{KSP}': 'Aegis (Rank IV)', f'006198:{KSP}': 'Holy Sun Burst (Rank III)',
@@ -50,7 +52,10 @@ EXCLUSIVE = {
 # lists of other plugins to override: (reference tree, FormKey hex, plugin, tomes expected in it)
 FOREIGN = [
     ('TriumvirateEnderalPatch', '43820D', TVR, 1), ('TriumvirateEnderalPatch', '43821C', TVR, 1),
-    ('TriumvirateEnderalPatch', '4381E0', TVR, 1), ('LegendaryEnemiesEnhanced', '000F56', LEE, 3),
+    ('TriumvirateEnderalPatch', '4381E0', TVR, 1),
+    # 3 Light Magic + 6 Elementalism (Blazing Spark VI, Chain Lightning III, Fireball III, Firebolt VI, Frostwind III,
+    # Ice Spike VI)
+    ('LegendaryEnemiesEnhanced', '000F56', LEE, 9),
 ]
 ENTRY = re.compile(r'^- Data:\r?\n(?:    .*\r?\n)+', re.M)
 
@@ -75,15 +80,21 @@ def save(path, t):
         f.write(t)
 
 
-# Sunwright's Master list (tools/15) must hold every one of them.
-sun = read(glob.glob(os.path.join(LI, f'* - 000A07_{SFL}.yaml'))[0])
-missing = [n for fk, n in EXCLUSIVE.items() if f'Reference: {fk}' not in sun]
+# Sunwright's Master list (tools/15) must hold every one of his.
+sun = read(glob.glob(os.path.join(LI, f'* - {KEEPERS["Sunwright"]}'))[0])
+missing = [n for fk, n in SUNWRIGHT.items() if f'Reference: {fk}' not in sun]
 assert not missing, f'not in Sunwright\'s Master list, rerun tools/15: {missing}'
+# Torius (tools/19): his Master Elementalism tomes are ZP_Torius_ElementalismTomes' Level-15 entries.
+tor = read(glob.glob(os.path.join(LI, f'* - {KEEPERS["Torius"]}'))[0])
+TORIUS = {m.group(1): 'Master Elementalism' for m in re.finditer(r'Level: 15\r?\n    Reference: (.+?)\r?$', tor, re.M)}
+assert len(TORIUS) == 26, f'{len(TORIUS)} Master tomes in Torius\' list, rerun tools/19'
+EXCLUSIVE = {**SUNWRIGHT, **TORIUS}
+assert len(EXCLUSIVE) == len(SUNWRIGHT) + len(TORIUS)
 
 total = 0
 for p in sorted(glob.glob(os.path.join(LI, '*.yaml'))):
-    if p.endswith(f'000A07_{SFL}.yaml'):
-        continue
+    if any(p.endswith(k) for k in KEEPERS.values()) or any(f' - {h}_{pl}.yaml' in p for _, h, pl, _ in FOREIGN):
+        continue                                # keepers stay whole; foreign lists are rebuilt below
     t, n = strip(read(p))
     if n:
         save(p, t)
@@ -100,14 +111,14 @@ for tree, hexid, plugin, want in FOREIGN:
     save(out, t)
     total += n
     print(f'{os.path.basename(out)[:-5]}: -{n} (new override)')
-assert total, 'nothing to take out: rerun 04, 08, 15, 16, 17 and 18 first'
+assert total, 'nothing to take out: rerun 04, 08, 15, 16, 17, 18 and 19 first'
 
 # No other list this plugin writes may still name one.
 for p in glob.glob(os.path.join(ESP, '**', '*.yaml'), recursive=True):
-    if p.endswith(f'000A07_{SFL}.yaml') or os.sep + 'Books' + os.sep in p:
+    if any(p.endswith(k) for k in KEEPERS.values()) or os.sep + 'Books' + os.sep in p:
         continue
     t = read(p)
     if 'Entries:' in t or 'Items:' in t:
         left = [n for fk, n in EXCLUSIVE.items() if re.search(rf'(Reference|Item): {re.escape(fk)}\r?$', t, re.M)]
         assert not left, (os.path.basename(p), left)
-print(f'{total} entries taken out; {len(EXCLUSIVE)} tomes now only in Sunwright\'s Master list')
+print(f'{total} entries taken out; {len(SUNWRIGHT)} tomes only at Sunwright, {len(TORIUS)} only at Torius')

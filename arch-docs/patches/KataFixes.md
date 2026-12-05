@@ -19,3 +19,10 @@ that pass (Magic Key, Twister, the Novas, Deep Storage) is in [`MagicPatches`](M
 
 Also 2026-12-05: all 32 summon injections (Wood Elemental, Lost One I–VI, Spirit I–VIII; Books 67–81) are
 `;ZP-REMOVE`d: summons now come from the Spell Package, distributed by Magic Patches' `tools/18`.
+
+## Torius sells Elementalism (2026-12-05)
+
+`tools/01`'s new `DROP` table takes seven entries out of Torius' chest `118050` (asserted): the shared trader tome lists
+`_00ETraderSpellBooksLevelA-D`, Mark and Return, and EGO's `_00E_FS_MysticalSpellBooks`. His tomes now come from Magic
+Patches' `ZP_Torius_ElementalismTomes`, hung on his `TuriousFlammentrunk_CustomMerchandise` hook (which the chest keeps).
+Also fixed: the tool read EGO from `reference/mods/EGO`, but that tree keeps the plugin under `EGO/esp` now.

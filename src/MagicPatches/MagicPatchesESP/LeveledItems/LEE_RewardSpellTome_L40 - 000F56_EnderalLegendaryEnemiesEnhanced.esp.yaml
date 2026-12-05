@@ -113,10 +113,6 @@ Entries:
     Count: 1
 - Data:
     Level: 1
-    Reference: 12E14C:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 1
     Reference: 12E14E:Skyrim.esm
     Count: 1
 - Data:
@@ -125,19 +121,11 @@ Entries:
     Count: 1
 - Data:
     Level: 1
-    Reference: 12E150:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 1
     Reference: 12E153:Skyrim.esm
     Count: 1
 - Data:
     Level: 1
     Reference: 12E154:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 12E155:Skyrim.esm
     Count: 1
 - Data:
     Level: 1
@@ -182,10 +170,6 @@ Entries:
 - Data:
     Level: 1
     Reference: 12E17C:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 134821:Skyrim.esm
     Count: 1
 - Data:
     Level: 1
@@ -381,10 +365,6 @@ Entries:
     Count: 1
 - Data:
     Level: 1
-    Reference: 13E3CE:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 1
     Reference: 144798:Skyrim.esm
     Count: 1
 - Data:
@@ -418,8 +398,4 @@ Entries:
 - Data:
     Level: 1
     Reference: 14485B:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 14485C:Skyrim.esm
     Count: 1

@@ -262,7 +262,7 @@ spells in all. Mystic Wind stays (its half-cost perk is Master).
 
 **Sunwright-only (2026-12-05, curator: "master light magic spells can ONLY be found with Magister Adrian Sunwright
 after his quest").** `tools/15` also moves Elixir IV (the mod files it at Level 35 in 000A06) into 000A07, so all 20
-live Master Light Magic tomes sit behind the quest. `tools/19-sunwright-exclusive.py` (runs last) takes those 20 out of
+live Master Light Magic tomes sit behind the quest. `tools/19-sunwright-exclusive.py` (since renamed `tools/20-merchant-exclusive.py`; runs last) takes those 20 out of
 every other source, traced with the website importer's parent walk:
 
 | Source | Tomes removed | How |
@@ -281,7 +281,34 @@ ritual lists and unplaced school chest. **Mystic Wind is not in the set**: Apoca
 (`WB_R025`, 37 Mana here) and only its half-cost perk says Master, so the game's menu calls it Master; it stays at Kurro,
 the Heartland traveler, `ZP_Apoc_Tomes_R025` loot and Sunwright's level-gated list.
 
-Regeneration order is now 02 → 03 → 11 → 14, 04, 08, 15, 16, 17, 18, 19.
+Regeneration order is now 02 → 03 → 11 → 14, 04, 08, 15, 16, 17, 18, 19, 20.
+
+## Torius sells Elementalism (2026-12-05)
+
+Curator: Torius Flamedrink (Sun Temple) gets Sunwright's shape for Elementalism: every Master Elementalism spell, the
+lower ranks of those lines, and no Novice/Apprentice spell that isn't a rank of a line; Master Elementalism is his
+alone (no quest lock); Mystical tomes only if Elementalism; Triumvirate's tome bundles stay with him as they are (he is
+their only merchant, so moving them would have stranded 17 Druid/Shaman spells).
+
+- **This plugin's first new records: FormID block `0x800–0x80F`** (`0x800` used). `tools/19-torius-elementalism.py`
+  writes `ZP_Torius_ElementalismTomes 000800` (`UseAll`, level-gated): 92 tomes, Novice–Expert at Level 1, Master at 15
+  (the trader lists' A–C and D levels), Mystical at 20 (EGO's Mystical list). The table (`TOMES`) came from the
+  website importer's trace: Torius' former Elementalism stock plus every live Master Elementalism tome (16 Apocalypse
+  Masters were new to him); each row's spell name, Destruction half-cost perk and tier are asserted.
+- It **owns `TuriousFlammentrunk_CustomMerchandise 0302FE`**: Triumvirate's record (the Enderal conversion's, which
+  wins it) + `000800`. The list hangs on his hook, so Kata Fixes needs no new master.
+- Kata Fixes' `tools/01` takes the shared trader lists A–D, Mark/Return and EGO's Mystical list out of his chest
+  `118050` (`DROP`); Funkentanz, Tarhutie and the rest keep them.
+- `tools/20-merchant-exclusive.py` (was 19) now keeps two groups: Sunwright's 20 and Torius' 26 Master tomes (the
+  Level-15 entries of `000800`). Torius' took 12–14 entries each out of trader D, Emberlord D, loot D and
+  `ZP_Apoc_Tomes_R100`, and 6 out of LEE's L40 reward list (9 in all there now).
+
+Still carried by two enemies, left alone because their NPC records belong to other mods: Fireball III by EGO's dragon
+`_40E_Drache 127B47`, Chain Lightning III by Myths and Legends VI's Seeker `DLC2EncSeeker01`. Solar Ray and Holy Fire
+(Triumvirate Cleric, unranked Novice/Apprentice Elementalism) stay at Torius inside Triumvirate's bundles. No tome lost
+its last source (website importer, 283 unobtainable before and after).
+
+Regeneration order: 02 → 03 → 11 → 14, 04, 08, 15, 16, 17, 18, 19, 20; then Kata Fixes `tools/01`.
 
 **Magic Patches now masters `The Sunfire's Light.esp`** (eleven masters), so it must load after it. In the Ultra order
 of 2026-12-04 the Sunfire's Light loads at 498 and Magic Patches at 380. The curator's next list update moves it
