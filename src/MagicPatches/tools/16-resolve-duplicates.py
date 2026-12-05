@@ -17,7 +17,11 @@
                                          Rank IV: out of Barnabas', Gabrielle's and the Adept/Expert loot lists,
                                          into the trader list D (level 15, as Rank IV) and the Master loot list.
                                          Names, tome titles and the two damage effects' descriptions updated.
-  Deep Storage (Apocalypse)              Kept, at a very high cost: BaseCost 80 -> 500 (manual cost, Expert tier).
+  Deep Storage (Apocalypse)              Becomes Spectral Chest (Rank IV): Enderal's Spectral Chest I-III open a
+                                         weight-capped chest (15/30/55 + Mentalism), Deep Storage an unlimited one.
+                                         Renamed on the spell, tome (title + text), effect (name + description),
+                                         scroll and the container (its name titles the window that opens), and
+                                         priced very high: BaseCost 80 -> 500 (Ranks I-III: 75/110/162; Expert).
 Kata's Magic Package's Blink and Curse I-III are cut in Kata Fixes' copy of that pack's injection script (KataFixes).
 
 Runs LAST among the Magic Patches steps: it edits files 02 (the spells) and 04 (the loot lists) write.
@@ -83,6 +87,17 @@ DESCRIPTIONS = {
                'at its edge.'),
 }
 DEEP_STORAGE, DEEP_STORAGE_COST = '003907', 500
+DEEP_STORAGE_NAME = 'Spectral Chest (Rank IV)'
+# Apocalypse record -> [(old, new)], each asserted once
+DEEP_STORAGE_RENAMES = {
+    ('Books', '03C525'): [("'Spell Tome: Deep Storage'", "'Spell Tome: Spectral Chest (Rank IV)'"),
+                          ('    Deep Storage', '    Spectral Chest (Rank IV)')],
+    ('MagicEffects', '085008'): [('Value: Deep Storage', 'Value: Spectral Chest'),
+                                 ('Grants access to an infinite underground storage space.',
+                                  'Opens a magical chest with no limit on what it can hold.')],
+    ('Scrolls', '03A45D'): [('Scroll of Deep Storage', 'Scroll of Spectral Chest')],
+    ('Containers', '085009'): [('Value: Deep Storage', 'Value: Spectral Chest')],
+}
 
 ENTRY = re.compile(r'^- Data:\r?\n(?:  +.*\r?\n)+', re.M)
 
@@ -167,5 +182,16 @@ t = read(p)
 assert re.search(r'^- ManualCostCalc\r?$', t, re.M), 'Deep Storage must be ManualCostCalc (run 02 first)'
 t, n = re.subn(r'^BaseCost: \d+(?=\r?$)', f'BaseCost: {DEEP_STORAGE_COST}', t, flags=re.M)
 assert n == 1
+t, n = re.subn(r'^(Name:\r?\n  TargetLanguage: English\r?\n  Value: )Deep Storage(?=\r?$)', r'\g<1>' + DEEP_STORAGE_NAME,
+               t, flags=re.M)
+assert n == 1, 'Deep Storage already renamed? rerun 02 first'
 write(p, t)
-print(f'Spells/{DEEP_STORAGE} Deep Storage: BaseCost {DEEP_STORAGE_COST}')
+print(f'Spells/{DEEP_STORAGE}: {DEEP_STORAGE_NAME}, BaseCost {DEEP_STORAGE_COST}')
+for (folder, hexid), pairs in DEEP_STORAGE_RENAMES.items():
+    src = one(os.path.join(REF, 'Apocalypse', folder, f'* - {hexid}_{APO}.yaml'))
+    t = read(src)
+    for old, new in pairs:
+        assert t.count(old) == 1, (folder, hexid, old)
+        t = t.replace(old, new)
+    write(os.path.join(ESP, folder, os.path.basename(src)), t)
+    print(f'{folder}/{hexid}: renamed')
