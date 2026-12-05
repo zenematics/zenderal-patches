@@ -16,3 +16,6 @@ Curator's duplicate pass: the Magic Package's Blink (`Books` index 35) and Curse
 Their 8 `AddForm` lines in `Kata_Enderal_SpellPackageAddToLLists` are commented out with `;ZP-REMOVE`, next to the 58
 `;ZP-DEDUPE` lines; `.pex` recompiled. The Spell Package's Blink ranks stay. Same caveat: new games only. The rest of
 that pass (Magic Key, Twister, the Novas, Deep Storage) is in [`MagicPatches`](MagicPatches.md#duplicate-spells-out-of-play-2026-12-05).
+
+Also 2026-12-05: all 32 summon injections (Wood Elemental, Lost One I–VI, Spirit I–VIII; Books 67–81) are
+`;ZP-REMOVE`d: summons now come from the Spell Package, distributed by Magic Patches' `tools/18`.

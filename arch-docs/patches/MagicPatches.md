@@ -338,3 +338,30 @@ the Warband's and Mirror Entity's scrolls keep their names). Distribution unchan
 Shadow's, Evil Twin's and the Warband's effects** (`085582`, `020FD4`, `085576`, minus dangling `09E0C9:Skyrim.esm`) and loads last, so 17 starts
 from its copy wherever it has one; until it is regenerated (00a → 00b → 01) after this Magic Patches is deployed, those
 three effects show their old names in the active-effects list. Not tested in game.
+
+## Summons from Kata's Spell Package, not its Magic Package (2026-12-05)
+
+Curator: the Magic Package is the older pack the Spell Package replaces, so the list's summons should come from the
+Spell Package. Before this, players got only the Magic Package's summons (Lost One I–VI, Spirit I–VIII, Wood
+Elemental: Kata's injection script put them in the trader and loot lists), and of the Spell Package's summons only EGO's
+four Ghostly ones (Horse, Spider, Vatyr, War Horse) were distributed. The rest had no source. Neither pack's Lost One or
+Spirit summons is EGO-balanced; the Ghostly ones are.
+
+- **Magic Package summons out:** all 32 summon injections commented out (`;ZP-REMOVE`) in Kata Fixes' script,
+  including Ancestor and Wood Elemental, which have no Spell Package version (curator: remove both). New games only.
+- **Spell Package summons in** (`tools/18-kata-summons.py`, runs after 17): Lost One I–VI and Spirit III–IX, sold the
+  way EGO sells the Ghostly ones: EGO's **Forbidden** trader lists (Sister Envy, the four Shrouded Mages, the Riverville
+  wild mage; Entropy is forbidden magic) and the loot lists, by tier: Novice/Apprentice → A, Adept → B, Expert → C,
+  Master → D (EGO's own split). Forbidden A–C entries at level 1, D at 15, loot at 1. Magic Patches now **owns** the four
+  `_00E_FS_Forbidden_TraderSpellBooks_A–D` lists (EGO's Kata patch's records + these entries).
+- **Spirit summons Psionics → Entropy**, as EGO did for the Ghostly ones: half-cost perk Illusion tier → Conjuration
+  tier, effect `MagicSkill` and school keyword (`1076F2` → `1076F4`), tome mesh. Each Spirit effect is used by its own
+  spell only.
+- **Names follow the tomes:** Kata's spells were numbered differently from their tomes (two "Lost One (Rank II)"s).
+  Lost One I Warrior, II Archer, III Mage, IV Knight, V Lich, VI Grotesque; Spirit III Pus Beetle, IV Leopard,
+  **V Lion** (its tome said IV, like Leopard's; renamed too), VI Troll, VIII Mammoth, IX Colossus. Spirit I, II, VII are
+  EGO's Ghostly Horse, Spider and Vatyr, named as EGO has them.
+- **Summon Demon I–V stays out** (curator). Costs are Kata's own, unchanged (Lost One 75–230, Spirit 79–210).
+
+Every source record is the current load-order winner (EGO's Kata patch's copy, else the Spell Package's). Not tested
+in game.

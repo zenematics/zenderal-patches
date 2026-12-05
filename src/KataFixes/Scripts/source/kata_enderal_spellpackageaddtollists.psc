@@ -27,7 +27,10 @@ Scriptname Kata_Enderal_SpellPackageAddToLLists extends Quest
 ;    with ";ZP-REMOVE": this pack's Blink (Books index 35) and Curse I-III
 ;    (64-66). The list keeps the Spell Package's Blink ranks and nothing else
 ;    named Curse, so these were the duplicates to take out of play. Same
-;    new-games-only caveat as above.;
+;    new-games-only caveat as above.
+;    Also (2026-12-05) all 32 summon lines below ";Summons": Wood Elemental,
+;    Lost One I-VI and Spirit I-VIII (Books 67-81). Summons now come from the
+;    Spell Package (Zenderal - Magic Patches, tools/18).;
 ; 2) In the original, OnInit() opens a message box on every new game:
 ;
 ;     Int msg = DoYouWannaCheat.Show()
@@ -395,41 +398,41 @@ Event OnInit()
 
 	;Summons
 	;Wood Elemental
-	SpellTomesLI[2].AddForm(Books.GetAt(67), 20, 1)
-	SpellTomesLI[3].AddForm(Books.GetAt(67), 20, 1)
+	;ZP-REMOVE SpellTomesLI[2].AddForm(Books.GetAt(67), 20, 1)
+	;ZP-REMOVE SpellTomesLI[3].AddForm(Books.GetAt(67), 20, 1)
 
 	;Lost Ones
-	SpellTomesLI[2].AddForm(Books.GetAt(68), 20, 1)
-	SpellTomesLI[3].AddForm(Books.GetAt(68), 20, 1)
-	SpellTomesLI[2].AddForm(Books.GetAt(69), 25, 1)
-	SpellTomesLI[3].AddForm(Books.GetAt(69), 25, 1)
-	SpellTomesLI[2].AddForm(Books.GetAt(70), 30, 1)
-	SpellTomesLI[3].AddForm(Books.GetAt(70), 30, 1)
-	SpellTomesLI[4].AddForm(Books.GetAt(71), 35, 1)
-	SpellTomesLI[5].AddForm(Books.GetAt(71), 35, 1)
-	SpellTomesLI[4].AddForm(Books.GetAt(72), 40, 1)
-	SpellTomesLI[5].AddForm(Books.GetAt(72), 40, 1)
-	SpellTomesLI[6].AddForm(Books.GetAt(73), 50, 1)
-	SpellTomesLI[7].AddForm(Books.GetAt(73), 50, 1)
+	;ZP-REMOVE SpellTomesLI[2].AddForm(Books.GetAt(68), 20, 1)
+	;ZP-REMOVE SpellTomesLI[3].AddForm(Books.GetAt(68), 20, 1)
+	;ZP-REMOVE SpellTomesLI[2].AddForm(Books.GetAt(69), 25, 1)
+	;ZP-REMOVE SpellTomesLI[3].AddForm(Books.GetAt(69), 25, 1)
+	;ZP-REMOVE SpellTomesLI[2].AddForm(Books.GetAt(70), 30, 1)
+	;ZP-REMOVE SpellTomesLI[3].AddForm(Books.GetAt(70), 30, 1)
+	;ZP-REMOVE SpellTomesLI[4].AddForm(Books.GetAt(71), 35, 1)
+	;ZP-REMOVE SpellTomesLI[5].AddForm(Books.GetAt(71), 35, 1)
+	;ZP-REMOVE SpellTomesLI[4].AddForm(Books.GetAt(72), 40, 1)
+	;ZP-REMOVE SpellTomesLI[5].AddForm(Books.GetAt(72), 40, 1)
+	;ZP-REMOVE SpellTomesLI[6].AddForm(Books.GetAt(73), 50, 1)
+	;ZP-REMOVE SpellTomesLI[7].AddForm(Books.GetAt(73), 50, 1)
 
 	;Spirits
-	SpellTomesLI[0].AddForm(Books.GetAt(73), 10, 1)
-	SpellTomesLI[1].AddForm(Books.GetAt(73), 10, 1)
-	SpellTomesLI[2].AddForm(Books.GetAt(74), 15, 1)
-	SpellTomesLI[3].AddForm(Books.GetAt(74), 15, 1)
-	SpellTomesLI[2].AddForm(Books.GetAt(75), 20, 1)
-	SpellTomesLI[3].AddForm(Books.GetAt(75), 20, 1)
-	SpellTomesLI[2].AddForm(Books.GetAt(76), 25, 1)
-	SpellTomesLI[3].AddForm(Books.GetAt(76), 25, 1)
-	SpellTomesLI[4].AddForm(Books.GetAt(77), 30, 1)
-	SpellTomesLI[5].AddForm(Books.GetAt(77), 30, 1)
-	SpellTomesLI[4].AddForm(Books.GetAt(78), 35, 1)
-	SpellTomesLI[5].AddForm(Books.GetAt(78), 35, 1)
-	SpellTomesLI[4].AddForm(Books.GetAt(79), 40, 1)
-	SpellTomesLI[5].AddForm(Books.GetAt(79), 40, 1)
-	SpellTomesLI[4].AddForm(Books.GetAt(80), 45, 1)
-	SpellTomesLI[5].AddForm(Books.GetAt(80), 45, 1)
-	SpellTomesLI[6].AddForm(Books.GetAt(81), 50, 1)
-	SpellTomesLI[7].AddForm(Books.GetAt(81), 50, 1)
+	;ZP-REMOVE SpellTomesLI[0].AddForm(Books.GetAt(73), 10, 1)
+	;ZP-REMOVE SpellTomesLI[1].AddForm(Books.GetAt(73), 10, 1)
+	;ZP-REMOVE SpellTomesLI[2].AddForm(Books.GetAt(74), 15, 1)
+	;ZP-REMOVE SpellTomesLI[3].AddForm(Books.GetAt(74), 15, 1)
+	;ZP-REMOVE SpellTomesLI[2].AddForm(Books.GetAt(75), 20, 1)
+	;ZP-REMOVE SpellTomesLI[3].AddForm(Books.GetAt(75), 20, 1)
+	;ZP-REMOVE SpellTomesLI[2].AddForm(Books.GetAt(76), 25, 1)
+	;ZP-REMOVE SpellTomesLI[3].AddForm(Books.GetAt(76), 25, 1)
+	;ZP-REMOVE SpellTomesLI[4].AddForm(Books.GetAt(77), 30, 1)
+	;ZP-REMOVE SpellTomesLI[5].AddForm(Books.GetAt(77), 30, 1)
+	;ZP-REMOVE SpellTomesLI[4].AddForm(Books.GetAt(78), 35, 1)
+	;ZP-REMOVE SpellTomesLI[5].AddForm(Books.GetAt(78), 35, 1)
+	;ZP-REMOVE SpellTomesLI[4].AddForm(Books.GetAt(79), 40, 1)
+	;ZP-REMOVE SpellTomesLI[5].AddForm(Books.GetAt(79), 40, 1)
+	;ZP-REMOVE SpellTomesLI[4].AddForm(Books.GetAt(80), 45, 1)
+	;ZP-REMOVE SpellTomesLI[5].AddForm(Books.GetAt(80), 45, 1)
+	;ZP-REMOVE SpellTomesLI[6].AddForm(Books.GetAt(81), 50, 1)
+	;ZP-REMOVE SpellTomesLI[7].AddForm(Books.GetAt(81), 50, 1)
 EndEvent
 

@@ -1,0 +1,23 @@
+FormKey: 002E7C:KataPUMBSpellPack.esp
+EditorID: Kata_S_Entropy_25_Summon_LostOne_3
+Name:
+  TargetLanguage: English
+  Value: 'Summon Lost One (Rank III): Mage'
+MenuDisplayObject: 0A6459:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+BaseCost: 88
+Flags:
+- ManualCostCalc
+- NoAbsorbOrReflect
+ChargeTime: 0.5
+CastType: FireAndForget
+TargetType: TargetLocation
+Range: 24
+HalfCostPerk: 0C44BB:Skyrim.esm
+Effects:
+- BaseEffect: 002E67:KataPUMBSpellPack.esp
+  Data:
+    Duration: 180

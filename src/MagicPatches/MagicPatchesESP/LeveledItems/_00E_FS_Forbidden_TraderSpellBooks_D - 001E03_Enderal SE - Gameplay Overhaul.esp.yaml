@@ -1,0 +1,143 @@
+FormKey: 001E03:Enderal SE - Gameplay Overhaul.esp
+EditorID: _00E_FS_Forbidden_TraderSpellBooks_D
+ChanceNone: 0.15
+Flags:
+- CalculateFromAllLevelsLessThanOrEqualPlayer
+- CalculateForEachItemInCount
+Entries:
+- Data:
+    Level: 15
+    Reference: 04325D:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 137459:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 13745A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 1377A1:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 1377B1:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 1377B2:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 13793B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 13793C:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 13793D:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 13793E:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 13793F:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 137981:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 137986:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 13798B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 1379E3:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 1379E4:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 01E8DC:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 01E8DD:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 01E8E3:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 01E8E4:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 01E8F1:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 01E8F2:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 01FE20:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 01FE21:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 02F289:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 02F2A5:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 006182:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 006184:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 0061E8:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 0061E9:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 008400:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 006187:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 006188:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 006189:KataPUMBSpellPack.esp
+    Count: 1

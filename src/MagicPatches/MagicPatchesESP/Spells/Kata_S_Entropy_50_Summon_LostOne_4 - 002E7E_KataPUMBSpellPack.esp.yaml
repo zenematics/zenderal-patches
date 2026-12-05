@@ -1,0 +1,23 @@
+FormKey: 002E7E:KataPUMBSpellPack.esp
+EditorID: Kata_S_Entropy_50_Summon_LostOne_4
+Name:
+  TargetLanguage: English
+  Value: 'Summon Lost One (Rank IV): Knight'
+MenuDisplayObject: 0A6459:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+BaseCost: 110
+Flags:
+- ManualCostCalc
+- NoAbsorbOrReflect
+ChargeTime: 0.5
+CastType: FireAndForget
+TargetType: TargetLocation
+Range: 24
+HalfCostPerk: 0C44BC:Skyrim.esm
+Effects:
+- BaseEffect: 002E68:KataPUMBSpellPack.esp
+  Data:
+    Duration: 180

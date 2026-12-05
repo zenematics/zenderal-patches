@@ -1,0 +1,23 @@
+FormKey: 002E8A:KataPUMBSpellPack.esp
+EditorID: Kata_S_Psionics_50_Summon_Spirit_4
+Name:
+  TargetLanguage: English
+  Value: 'Summon Spirit (Rank IV): Leopard'
+MenuDisplayObject: 0A6459:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+BaseCost: 96
+Flags:
+- ManualCostCalc
+- NoAbsorbOrReflect
+ChargeTime: 0.5
+CastType: FireAndForget
+TargetType: TargetLocation
+Range: 24
+HalfCostPerk: 0C44BC:Skyrim.esm
+Effects:
+- BaseEffect: 002E5F:KataPUMBSpellPack.esp
+  Data:
+    Duration: 180

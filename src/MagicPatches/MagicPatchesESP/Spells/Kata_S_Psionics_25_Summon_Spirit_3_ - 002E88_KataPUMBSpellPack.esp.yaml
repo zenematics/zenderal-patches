@@ -1,0 +1,23 @@
+FormKey: 002E88:KataPUMBSpellPack.esp
+EditorID: Kata_S_Psionics_25_Summon_Spirit_3_
+Name:
+  TargetLanguage: English
+  Value: 'Summon Spirit (Rank III): Pus Beetle'
+MenuDisplayObject: 0A6459:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+BaseCost: 79
+Flags:
+- ManualCostCalc
+- NoAbsorbOrReflect
+ChargeTime: 0.5
+CastType: FireAndForget
+TargetType: TargetLocation
+Range: 24
+HalfCostPerk: 0C44BB:Skyrim.esm
+Effects:
+- BaseEffect: 002E5E:KataPUMBSpellPack.esp
+  Data:
+    Duration: 180
