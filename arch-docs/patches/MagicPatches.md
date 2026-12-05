@@ -361,7 +361,26 @@ Spirit summons is EGO-balanced; the Ghostly ones are.
   Lost One I Warrior, II Archer, III Mage, IV Knight, V Lich, VI Grotesque; Spirit III Pus Beetle, IV Leopard,
   **V Lion** (its tome said IV, like Leopard's; renamed too), VI Troll, VIII Mammoth, IX Colossus. Spirit I, II, VII are
   EGO's Ghostly Horse, Spider and Vatyr, named as EGO has them.
-- **Summon Demon I–V stays out** (curator). Costs are Kata's own, unchanged (Lost One 75–230, Spirit 79–210).
+- **Summon Demon I–V stays out** (curator).
+- **Costs on EGO's summon ladder** (curator, same day). Kata's own ran 75–230 (Lost One I at Novice was 75). EGO's and
+  Enderal's own summons by tier: Apprentice ~70 (Ghostly Horse 65, Ghostly Spider 70, Ghostly Wolf 70, Ancestor 84),
+  Adept ~110–120 (Ghostly Black Bear 110, Panda 112, Elementals I 118–131), Expert ~165–190 (Elemental Wolf 150, Ghostly
+  Vatyr 185, Oorbaya I 190), Master ~260 (Oorbaya II); no native Novice summon. Climbing by rank within a tier:
+
+  | Spell | Tier | Kata | Now |
+  |---|---|---:|---:|
+  | Lost One I Warrior / II Archer | Novice | 75 / 75 | **40 / 45** |
+  | Lost One III Mage | Apprentice | 88 | **75** |
+  | Lost One IV Knight | Adept | 110 | **115** |
+  | Lost One V Lich | Expert | 180 | **175** |
+  | Lost One VI Grotesque | Master | 230 | **260** |
+  | Spirit III Pus Beetle | Apprentice | 79 | **75** |
+  | Spirit IV Leopard / V Lion | Adept | 96 / 106 | **110 / 120** |
+  | Spirit VI Troll | Expert | 118 | **165** |
+  | Spirit VIII Mammoth / IX Colossus | Master | 168 / 210 | **240 / 270** |
+
+  EGO's Ghostly summons (Spirit I, II, VII, War Horse) unchanged. Durations stay Kata's 180 s (EGO's and Enderal's
+  summons last 80–100 s).
 
 Every source record is the current load-order winner (EGO's Kata patch's copy, else the Spell Package's). Not tested
 in game.

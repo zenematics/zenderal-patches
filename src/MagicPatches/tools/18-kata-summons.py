@@ -15,7 +15,12 @@ script) while the Spell Package's own Lost One and Spirit lines sat unused: EGO'
   3. Gives the spells their tomes' ranks: Kata numbered spells and tomes differently (two "Lost One (Rank II)"s,
      Pus Beetle "Rank II" from a "Rank III" tome). Spirit Lion is Rank V (its tome said IV, like Leopard's).
      Spirit I, II and VII are EGO's Ghostly Horse, Spider and Vatyr, left as EGO named them.
-Summon Demon I-V stays out (curator). Costs are Kata's own, unchanged.
+  4. Puts the costs on EGO's summon ladder (curator): Kata's own ran 75-230 (Lost One I at Novice cost 75). EGO's and
+     Enderal's summons by tier: Apprentice ~70 (Ghostly Horse 65, Spider 70, Ghostly Wolf 70, Ancestor 84), Adept
+     ~110-120 (Ghostly Black Bear 110, Panda 112, Elementals I 118-131), Expert ~165-190 (Elemental Wolf 150, Ghostly
+     Vatyr 185, Oorbaya I 190), Master ~260 (Oorbaya II); no native Novice summon (Magic Package Horse was 40). Costs
+     climb by rank within a tier (COST). EGO's Ghostly summons are not touched. Durations stay Kata's 180 s.
+Summon Demon I-V stays out (curator).
 
 Sources: the load-order winner in reference/mods/KataEGOPatch (if EGO's Kata patch overrides it) else KataPUMB; the
 loot lists are this plugin's (04, then 16). Runs after 17: 02 -> 03 -> 11 -> 14, 04, 08, 16, 17, then 18.
@@ -55,6 +60,10 @@ SUMMONS = [
     ('002E92', '006188', "Summon Spirit (Rank V): Mammoth", "Summon Spirit (Rank VIII): Mammoth", None, True),
     ('002E94', '006189', "Summon Spirit (Rank VI): Colossus", "Summon Spirit (Rank IX): Colossus", None, True),
 ]
+
+# spell hex -> BaseCost (Kata's in the comment)
+COST = {'002E78': 40,  '002E7A': 45,  '002E7C': 75,  '002E7E': 115, '002E80': 175, '002E82': 260,   # 75 75 88 110 180 230
+        '002E88': 75,  '002E8A': 110, '002E8C': 120, '002E8E': 165, '002E92': 240, '002E94': 270}  # 79 96 106 118 168 210
 
 ENTRY = re.compile(r'^- Data:\r?\n(?:  +.*\r?\n)+', re.M)
 
@@ -106,8 +115,9 @@ for sp, tome, now, want, tome_fix, reschool in SUMMONS:
         mt = sub1(r'^MagicSkill: Illusion(?=\r?$)', 'MagicSkill: Conjuration', mt, eff)
         mt = sub1(r'^- 1076F2:Skyrim\.esm(?=\r?$)', '- 1076F4:Skyrim.esm', mt, eff)
         write('MagicEffects', m, mt)
-    if want or reschool:
-        write('Spells', p, t)
+    t = sub1(r'^BaseCost: \d+(?=\r?$)', f'BaseCost: {COST[sp]}', t, sp)
+    assert re.search(r'^- ManualCostCalc\r?$', t, re.M), sp
+    write('Spells', p, t)
     tier = TIER_OF_PERK[perk]
     b = winner('Books', tome)
     bt = read(b)
@@ -118,7 +128,7 @@ for sp, tome, now, want, tome_fix, reschool in SUMMONS:
     if reschool or tome_fix:
         write('Books', b, bt)
     add[LIST_OF_TIER[tier]].append(f'{tome}:{KSP}')
-    print(f'{sp} {want or now}: {tier} -> list {LIST_OF_TIER[tier]}' + ('  (Psionics -> Entropy)' if reschool else ''))
+    print(f'{sp} {want or now}: {tier}, cost {COST[sp]} -> list {LIST_OF_TIER[tier]}' + ('  (Psionics -> Entropy)' if reschool else ''))
 
 
 def append(path_in, out_folder, tomes, level):
