@@ -350,7 +350,7 @@ master rank"). Master Mentalism is hers alone; Mystical tomes only if Mentalism.
   is their only merchant), so do the xxOpenSpells books (Ondusi's Key) and the hook.
 - Kata Fixes' script `;ZP-REMOVE`s the injection of Fire Shield V (Books 10), Frost Shield V (15), Lightborn Recital III
   (26) and Shock Shield V (34), 8 lines; `.pex` recompiled. New games only.
-- `tools/21-merchant-exclusive.py` (was 20) adds Gabrielle as a third keeper (the Level-15 entries of `000801`) and
+- `tools/21-merchant-exclusive.py` (was 20, now 22) adds Gabrielle as a third keeper (the Level-15 entries of `000801`) and
   overrides Triumvirate's `TVR_Tomes_Litem_Druid/Shaman/Shadow_100_Alteration` (`438212`/`4381D3`/`4381ED`, one tome each,
   now empty); LEE's L40 list loses 4 more (13 in all).
 
@@ -359,7 +359,31 @@ Grounding, Ice Breath I–II; Sunwright's Circle of Protection, Turn Undead, Lif
 below Master. Website: Gabrielle sells 79 Mentalism tomes + Mark/Return; no tome lost its last source (283 before and
 after).
 
-Regeneration order: 02 → 03 → 11 → 14, 04, 08, 15, 16, 17, 18, 19, 20, 21; then Kata Fixes `tools/01`.
+## Sister Envy sells Psionics (2026-12-05)
+
+Curator: Sister Envy (Strange Place, Rhalâta) gets Gabrielle's shape for Psionics (Novice/Apprentice only in lines that
+reach Master; Master Psionics hers alone). Triumvirate's bundles on her hook `SisterEnvy_CustomMerchandise 0302ED` stay
+as they are (Torius' rule: she is the only merchant for six Triumvirate Shadow spells; Night Gate already went to
+Gabrielle).
+
+- `tools/21-sister-envy-psionics.py` writes `ZP_SisterEnvy_PsionicsTomes 000802` (`UseAll`, Novice–Expert at Level 1,
+  Master 15): 66 tomes (18 Master), each row's name, Illusion half-cost perk (= Psionics) and tier asserted. New to her:
+  Mind Wrack VII (Kata Magic Package), Triumvirate's Exodus and Decrepify, Apocalypse's Create Illusion II–V, Harrowing
+  Dirge, Hidden Cobra, Last Word, Scream of Pain, Shroudwalk and Wyrd. Out of her stock by the rule: Clairvoyance,
+  Night Eye, Silence I, Mantra of Distraction/Concealment (all still sold elsewhere); and every Entropy, Elementalism,
+  Mentalism and Light Magic tome she had through the shared lists.
+- It **owns her chest `_00E_Merchant_Rhalata_SisterEnvyContainer 01E893`** (EGO's record, the winner; no other
+  Zenderal plugin touches it): the seven shared tome lists out (trader A–C, EGO's Forbidden A–D, which the Shrouded
+  Mages keep), `000802` in; her hook and the rest of her stock unchanged.
+- Kata Fixes' script `;ZP-REMOVE`s Mind Wrack VII's injection (Books 51, 2 lines); `.pex` recompiled.
+- `tools/22-merchant-exclusive.py` (was 21) adds her as a fourth keeper, overrides Triumvirate's
+  `TVR_Tomes_Litem_Cleric_100_Illusion 438208` and `Warlock_100_Illusion 4381FE` (one tome each, now empty), and a
+  container for the first time: **Triumvirate 2.0's Cleric Psionics stash `4C0D60`** in the Sun Temple's secret vault
+  loses Exodus (its other four tomes stay). LEE's L40 list loses 2 more (15 in all).
+
+Website: no tome lost its last source (283 before and after).
+
+Regeneration order: 02 → 03 → 11 → 14, 04, 08, 15, 16, 17, 18, 19, 20, 21, 22; then Kata Fixes `tools/01`.
 
 **Magic Patches now masters `The Sunfire's Light.esp`** (eleven masters), so it must load after it. In the Ultra order
 of 2026-12-04 the Sunfire's Light loads at 498 and Magic Patches at 380. The curator's next list update moves it

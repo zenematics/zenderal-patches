@@ -35,6 +35,7 @@ Scriptname Kata_Enderal_SpellPackageAddToLLists extends Quest
 ;    Gabrielle Emberlord (Magic Patches tools/20 lists them directly):
 ;    Fire Shield V (10), Frost Shield V (15), Lightborn Recital III (26),
 ;    Shock Shield V (34) - 8 lines.
+;    And Mind Wrack VII (51, 2 lines), now sold only by Sister Envy (tools/21).
 ; 2) In the original, OnInit() opens a message box on every new game:
 ;
 ;     Int msg = DoYouWannaCheat.Show()
@@ -360,8 +361,8 @@ Event OnInit()
 	SpellTomesLI[5].AddForm(Books.GetAt(49), 23, 1)
 	SpellTomesLI[4].AddForm(Books.GetAt(50), 28, 1)
 	SpellTomesLI[5].AddForm(Books.GetAt(50), 28, 1)
-	SpellTomesLI[6].AddForm(Books.GetAt(51), 36, 1)
-	SpellTomesLI[7].AddForm(Books.GetAt(51), 36, 1)
+	;ZP-REMOVE SpellTomesLI[6].AddForm(Books.GetAt(51), 36, 1)
+	;ZP-REMOVE SpellTomesLI[7].AddForm(Books.GetAt(51), 36, 1)
 
 	;Novas
 	;ZP-DEDUPE SpellTomesLI[0].AddForm(Books.GetAt(52), 2, 1)

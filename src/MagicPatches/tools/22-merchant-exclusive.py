@@ -36,7 +36,8 @@ SFL, KSP, APO = "The Sunfire's Light.esp", 'KataPUMBSpellPack.esp', 'Apocalypse 
 TVR, FS, LEE = 'Triumvirate - Mage Archetypes.esp', 'Enderal - Forgotten Stories.esm', 'EnderalLegendaryEnemiesEnhanced.esp'
 ME = 'Zenderal - Magic Patches.esp'
 # Each merchant's own list: its exclusive tomes stay there and only there.
-KEEPERS = {'Sunwright': f'000A07_{SFL}.yaml', 'Torius': f'000800_{ME}.yaml', 'Gabrielle': f'000801_{ME}.yaml'}
+KEEPERS = {'Sunwright': f'000A07_{SFL}.yaml', 'Torius': f'000800_{ME}.yaml', 'Gabrielle': f'000801_{ME}.yaml',
+           'Sister Envy': f'000802_{ME}.yaml'}
 
 # Sunwright: tome -> spell, every Master Light Magic spell players can get (the website's Light Magic page, 2026-12-05)
 SUNWRIGHT = {
@@ -58,8 +59,17 @@ FOREIGN = [
     ('TriumvirateEnderalPatch', '4381ED', TVR, 1),
     # 3 Light Magic + 6 Elementalism (Blazing Spark VI, Chain Lightning III, Fireball III, Firebolt VI, Frostwind III,
     # Ice Spike VI)
-    ('LegendaryEnemiesEnhanced', '000F56', LEE, 13),   # + 4 Mentalism
+    ('LegendaryEnemiesEnhanced', '000F56', LEE, 15),   # + 4 Mentalism, 2 Psionics
+    # Master Psionics, now Sister Envy's: Exodus (Cleric) and Decrepify (Warlock, fed Aurora Leklerk)
+    ('TriumvirateEnderalPatch', '438208', TVR, 1), ('TriumvirateEnderalPatch', '4381FE', TVR, 1),
 ]
+# containers of other plugins to override the same way: (reference tree, FormKey hex, plugin, tomes expected in it)
+FOREIGN_CONT = [
+    # Triumvirate 2.0's Cleric Psionics stash in the Sun Temple's secret vault (FSSuntempleYeroCave): Exodus out, the
+    # other four tomes and the note stay
+    ('TriumvirateEnderalPatch', '4C0D60', TVR, 1),
+]
+ITEM = re.compile(r'^- Item:\r?\n    Item: (.+?)\r?\n(?:    Count: .*\r?\n)?', re.M)
 ENTRY = re.compile(r'^- Data:\r?\n(?:    .*\r?\n)+', re.M)
 
 
@@ -107,8 +117,13 @@ gab = read(glob.glob(os.path.join(LI, f'* - {KEEPERS["Gabrielle"]}'))[0])
 GABRIELLE = {m.group(1): 'Master Mentalism' for m in re.finditer(r'Level: 15\r?\n    Reference: (.+?)\r?$', gab, re.M)}
 assert len(GABRIELLE) == 19, f'{len(GABRIELLE)} Master tomes in Gabrielle\' list, rerun tools/20'
 assert not any(f'Reference: {fk}' in gab for fk in ENEMY_ONLY)
-EXCLUSIVE = {**SUNWRIGHT, **TORIUS, **GABRIELLE, **ENEMY_ONLY}
-assert len(EXCLUSIVE) == len(SUNWRIGHT) + len(TORIUS) + len(GABRIELLE) + len(ENEMY_ONLY)
+# Sister Envy (tools/21): her Master Psionics tomes are ZP_SisterEnvy_PsionicsTomes' Level-15 entries.
+envy = read(glob.glob(os.path.join(LI, f'* - {KEEPERS["Sister Envy"]}'))[0])
+ENVY = {m.group(1): 'Master Psionics' for m in re.finditer(r'Level: 15\r?\n    Reference: (.+?)\r?$', envy, re.M)}
+assert len(ENVY) == 18, f'{len(ENVY)} Master tomes in Sister Envy\'s list, rerun tools/21'
+assert not any(f'Reference: {fk}' in envy for fk in ENEMY_ONLY)
+EXCLUSIVE = {**SUNWRIGHT, **TORIUS, **GABRIELLE, **ENVY, **ENEMY_ONLY}
+assert len(EXCLUSIVE) == len(SUNWRIGHT) + len(TORIUS) + len(GABRIELLE) + len(ENVY) + len(ENEMY_ONLY)
 
 total = 0
 for p in sorted(glob.glob(os.path.join(LI, '*.yaml'))):
@@ -130,7 +145,19 @@ for tree, hexid, plugin, want in FOREIGN:
     save(out, t)
     total += n
     print(f'{os.path.basename(out)[:-5]}: -{n} (new override)')
-assert total, 'nothing to take out: rerun 04, 08, 15, 16, 17, 18, 19 and 20 first'
+for tree, hexid, plugin, want in FOREIGN_CONT:
+    src = glob.glob(os.path.join(REF, tree, 'Containers', f'* - {hexid}_{plugin}.yaml'))
+    assert len(src) == 1, (tree, hexid, src)
+    t = read(src[0])
+    gone = [m for m in ITEM.finditer(t) if m.group(1) in EXCLUSIVE]
+    assert len(gone) == want, (hexid, len(gone), want)
+    for m in reversed(gone):
+        t = t[:m.start()] + t[m.end():]
+    os.makedirs(os.path.join(ESP, 'Containers'), exist_ok=True)
+    save(os.path.join(ESP, 'Containers', os.path.basename(src[0])), t)
+    total += want
+    print(f'{os.path.basename(src[0])[:-5]}: -{want} (new override)')
+assert total, 'nothing to take out: rerun 04, 08, 15, 16, 17, 18, 19, 20 and 21 first'
 
 # No other list this plugin writes may still name one.
 for p in glob.glob(os.path.join(ESP, '**', '*.yaml'), recursive=True):
@@ -140,4 +167,4 @@ for p in glob.glob(os.path.join(ESP, '**', '*.yaml'), recursive=True):
     if 'Entries:' in t or 'Items:' in t:
         left = [n for fk, n in EXCLUSIVE.items() if re.search(rf'(Reference|Item): {re.escape(fk)}\r?$', t, re.M)]
         assert not left, (os.path.basename(p), left)
-print(f'{total} entries taken out; {len(SUNWRIGHT)} tomes only at Sunwright, {len(TORIUS)} only at Torius, {len(GABRIELLE)} only at Gabrielle, {len(ENEMY_ONLY)} only on enemies')
+print(f'{total} entries taken out; {len(SUNWRIGHT)} tomes only at Sunwright, {len(TORIUS)} only at Torius, {len(GABRIELLE)} only at Gabrielle, {len(ENVY)} only at Sister Envy, {len(ENEMY_ONLY)} only on enemies')
