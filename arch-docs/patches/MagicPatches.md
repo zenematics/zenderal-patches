@@ -312,6 +312,17 @@ Hit Where You Aim re-aims them at the crosshair, the same direction the marker s
 `Scripts/` folder** (manifest `scripts` block, `.gitignore` exception); loose scripts beat Apocalypse's BSA. Compiles
 with 0 errors; no other script of that name is on the import path. Not tested in game.
 
+### Grave Curse
+
+| Rank | Was | Does | Cost, tier | Tome |
+|---|---|---|---|---|
+| I–III | Grave Curse (Enderal `02F283`/`02F284`/`02F285`) | curse a living target (slower Health and Stamina regeneration); if it dies while cursed it explodes for 50% of its base Health to nearby enemies | 48 / 66 / 85; Adept / Expert / Master (unchanged) | unchanged |
+| IV | Corpse Explosion (Apocalypse `1212EB`) | explode any corpse at once for 40% of its max Health | 76 → **110**, Adept → **Master** (Conjuration = Entropy half-cost perk) | 170 → **420**; still the Shrouded Mage |
+
+Its magic effect `1212EA` is renamed Grave Curse; its description (which explains the corpse) and its proc spell are
+unchanged. Folding the corpse case into Enderal's own Grave Curse script was the alternative; the curator chose the
+data-only rank. Not tested in game.
+
 ### Create Illusion
 
 | Rank | Was | Does | Cost, tier | Tome |

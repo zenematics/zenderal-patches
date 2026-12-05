@@ -13,6 +13,13 @@ One entry per line in LINES; each rank lists the records to change. Every edit i
     Rank III  Telekinetic Gauntlet (Apocalypse) holds a creature 10 s, -50% magic resistance; 102, Master. Its two
                                                effects are named Telekinesis. Tome now also sold beside the other
                                                Master tomes (trader list D, level 15), not only Master loot.
+  Grave Curse
+    Rank I-III Grave Curse (Enderal)          curse a living target; if it dies cursed it explodes for 50% of its base
+                                               Health. Adept 48 / Expert 66 / Master 85. Unchanged.
+    Rank IV   Corpse Explosion (Apocalypse)    explode any corpse now for 40% of its max Health. Adept -> Master,
+                                               76 -> 110. Tome 170 -> 420 (Grave Curse III's is 290; Apocalypse's Master
+                                               tomes 355-425). Still sold by the Shrouded Mage. Its proc spell keeps
+                                               its name (no tome, never shown in the spell list).
   Create Illusion
     Rank I    Create Illusion (EGO)            a decoy that distracts enemies for 30 s. Apprentice -> Novice, 53 -> 25.
                                                Tome 50 -> 40.
@@ -51,6 +58,8 @@ TREES = {'Skyrim.esm': ('base', 'Skyrim'), APO: ('mods', 'Apocalypse'), KMP: ('m
 
 HALF_COST = {'Alteration': {'Novice': '0F2CA6', 'Apprentice': '0C44B7', 'Adept': '0C44B8', 'Expert': '0C44B9',
                             'Master': '0C44BA'},
+             'Conjuration': {'Novice': '0F2CA7', 'Apprentice': '0C44BB', 'Adept': '0C44BC', 'Expert': '0C44BD',
+                             'Master': '0C44BE'},    # Conjuration = Entropy
              'Illusion': {'Novice': '0F2CA9', 'Apprentice': '0C44C3', 'Adept': '0C44C4', 'Expert': '0C44C5',
                           'Master': '0C44C6'}}     # Illusion = Psionics
 
@@ -92,6 +101,13 @@ LINES = {
          ('Books', f'03E612:{APO}', {'name': ('Spell Tome: Mirror Entity', 'Spell Tome: Create Illusion (Rank V)'),
                                      'text': [('Mirror Entity', 'Create Illusion (Rank V)')]}),
          ('MagicEffects', f'037E19:{APO}', {'name': ('Mirror Entity', 'Create Illusion')})],
+    ],
+    'Grave Curse': [            # Ranks I-III are Enderal's own (_25E/_35E/_50E_FS_CorpseExplosion), already named so
+        [('Spells', f'1212EB:{APO}', {'name': ('Corpse Explosion', 'Grave Curse (Rank IV)'), 'cost': 110,
+                                      'tier': ('Conjuration', 'Master')}),
+         ('Books', f'03D04D:{APO}', {'name': ('Spell Tome: Corpse Explosion', 'Spell Tome: Grave Curse (Rank IV)'),
+                                     'value': 420, 'text': [('Corpse Explosion', 'Grave Curse (Rank IV)')]}),
+         ('MagicEffects', f'1212EA:{APO}', {'name': ('Corpse Explosion', 'Grave Curse')})],
     ],
 }
 # tomes added to a list this plugin already owns: (list file glob, level, tome)
