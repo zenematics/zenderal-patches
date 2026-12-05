@@ -253,18 +253,19 @@ writes all of the Magic Patches side; Kata's Magic Package side is in [`KataFixe
 |---|---|---|
 | Magic Key I–III (Kata Spell Package) | not obtainable: Ondusi's Key is the list's lock spell | EGO's Kata patch puts the tomes (`0061B9`/`0061CA`/`0061D6:KataPUMBSpellPack.esp`) straight into `_00ETraderSpellBooksLevelB/C/D`, Emberlord's three "sells all" lists (`000801`–`000803`) and the loot lists B/C/D (04's merges). One entry out of each of the nine. Kata's own start-game injection (`Kata_Enderal_InitMod`, FormLists `Kata_Loot_lvl*`) adds nothing: EGO's patch empties those lists |
 | Twister (Apocalypse) | not obtainable: Prophecy's Druid talent grants Kittytails' Twister | tome `03E09A` out of `ZP_Apoc_Tomes_R100`, scroll `039EE3` out of `ZP_Apoc_Scrolls` |
-| Frost Nova → **Hoarfrost Burst**, Shock Nova → **Thunder Ring** (Apocalypse) | renamed: Kata's Spell Package has Frost Nova and Shock Nova lines | every record showing the name: 2 spells, 2 tomes (title and text), 2 scrolls, the staff, its 2 enchantments, 7 magic effects. The names follow the effects: frost strongest at the centre, shock strongest at the edge |
+| Frost Nova, Shock Nova (Apocalypse) | **Rank V** of the Kata Spell Package's Frost Nova and Shock Nova lines (the curator first had them renamed, then chose this) | Spell: name `Frost Nova (Rank V)` / `Shock Nova (Rank V)`, Master tier (half-cost perk `0C44C2`, as Kata's Rank IV), cost 75 / 100 (Rank IV: 56 / 79). Damage keeps Apocalypse's shape, the main effect plus two rings that add up to double: frost 46 + 23 + 23 (92 near the caster), shock 60 + 30 + 30 (120 at the edge); Rank IV does 35 / 46. Slow and disintegrate riders unchanged. Tomes: title and text renamed, 380 / 400 gold; moved out of Barnabas' and Gabrielle's `_CustomMerchandise` and `ZP_Apoc_Tomes_R050`/`R075`, into `_00ETraderSpellBooksLevelD` at level 15 (with Rank IV: Torius, Gabrielle, the Northwind traveller) and `ZP_Apoc_Tomes_R100`. The two damage effects' descriptions now say "up to double". Scroll, staff and enchantment keep Apocalypse's names |
 | Deep Storage (Apocalypse) | BaseCost 80 → **500** (manual cost, Expert Mentalism) | its 02 override |
 | Blink, Curse I–III (Kata Magic Package) | not obtainable | Kata Fixes' injection script |
 
-The nine Kata lists and the two Apocalypse lists are each the current winner's record verbatim minus the entries
-(verified: no plugin after those winners overrides them). The renamed records are Apocalypse's, which nothing else in
-the list overrides. **Magic Patches now masters `EGO SE - KataPUMB Spells - Emberlord sells all spells.esp`** (twelve
+The nine Kata lists and the six Apocalypse lists are each the current winner's record verbatim minus the entries
+(verified: no plugin after those winners overrides them). The changed spells, tomes and effects are Apocalypse's, which nothing
+else in the list overrides. **Magic Patches now masters `EGO SE - KataPUMB Spells - Emberlord sells all spells.esp`** (twelve
 masters); it loads at 251, before Magic Patches. Magic Patches now owns `_00ETraderSpellBooksLevelB/C/D`, Emberlord's
-three lists, `ZP_Apoc_Tomes_R100` and `ZP_Apoc_Scrolls`.
+three lists, `ZP_Apoc_Tomes_R050/R075/R100`, `ZP_Apoc_Scrolls`, `Barnabas_CustomMerchandise` and
+`GabrielleFunkenfrst_CustomMerchandise`.
 
 **Regeneration order: 16 runs last** (02 → 03 → 11 → 14, 04, 08, then 16). It edits the spells 02 writes and the loot
-lists 04 writes, and its staff enchantments sit in `ObjectEffects/`, which 08 wipes. It refuses to run twice on the same
+lists 04 writes. It refuses to run twice on the same
 02/04 output (every edit is asserted by count).
 
 Verified: deserializes, and every changed file round-trips identically. Not tested in game. Saves where Kata's

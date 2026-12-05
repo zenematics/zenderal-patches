@@ -9,15 +9,19 @@
                                          under EGO). Removed from all nine.
   Twister (Apocalypse)                   Prophecy's Druid talent grants Kittytails' Twister; Apocalypse's tome and
                                          scroll leave ZP_Apoc_Tomes_R100 and ZP_Apoc_Scrolls.
-  Frost Nova, Shock Nova (Apocalypse)    Same names as Kata's Frost/Shock Nova lines. Renamed on every record that
-                                         shows the name: spell, tome (title + text), scroll, staff, staff enchantment
-                                         and the magic effects. Hoarfrost Burst (frost blast, strongest at its
-                                         centre) and Thunder Ring (shockwave, strongest at its edge).
+  Frost Nova, Shock Nova (Apocalypse)    Become Rank V of the Kata Spell Package's Frost Nova and Shock Nova lines
+                                         (Rank IV: 35 / 46 damage, cost 56 / 79, Master). Apocalypse's mechanics
+                                         stay: Frost Nova (Rank V) 46 damage, up to double (92) near the caster;
+                                         Shock Nova (Rank V) 60, up to double (120) at its edge. Master tier
+                                         (Destruction Master half-cost perk), cost 75 / 100. The tomes move next to
+                                         Rank IV: out of Barnabas', Gabrielle's and the Adept/Expert loot lists,
+                                         into the trader list D (level 15, as Rank IV) and the Master loot list.
+                                         Names, tome titles and the two damage effects' descriptions updated.
   Deep Storage (Apocalypse)              Kept, at a very high cost: BaseCost 80 -> 500 (manual cost, Expert tier).
 Kata's Magic Package's Blink and Curse I-III are cut in Kata Fixes' copy of that pack's injection script (KataFixes).
 
-Runs LAST among the Magic Patches steps: it edits files 02 (the spells) and 04 (the loot lists) write, and it writes
-ObjectEffects/ files, which 08 wipes. Order: 02 -> 03 -> 11 -> 14, 04, 08, then 16.
+Runs LAST among the Magic Patches steps: it edits files 02 (the spells) and 04 (the loot lists) write.
+Order: 02 -> 03 -> 11 -> 14, 04, 08, then 16.
 Every edit is asserted by count. Inputs: reference/mods/{Apocalypse,KataEGOPatch,KataEmberlord} (serialized with
 /spriggit-decompile-reference), and this plugin's own Spells/ and LeveledItems/ files.
 """
@@ -37,31 +41,46 @@ EMB = 'EGO SE - KataPUMB Spells - Emberlord sells all spells.esp'
 MAGIC_KEY = [f'{h}:{KSP}' for h in ('0061B9', '0061CA', '0061D6')]     # Spell Tome: Magic Key (Rank I/II/III)
 TWISTER = [f'03E09A:{APO}', f'039EE3:{APO}']                          # Twister tome, Twister scroll
 
-# list -> (source: 'src' = this plugin's file, else a reference tree), the forms to drop, how many entries go
+FROST_BOOK, SHOCK_BOOK = f'03DB29:{APO}', f'03E093:{APO}'
+FS = 'Enderal - Forgotten Stories.esm'
+
+# list -> (source: 'src' = this plugin's file, else a reference tree), forms to drop, how many entries go, entries to add
 LISTS = {
-    f'11820A:Skyrim.esm': ('KataEGOPatch', MAGIC_KEY, 1),        # _00ETraderSpellBooksLevelB
-    f'1376C8:Skyrim.esm': ('KataEGOPatch', MAGIC_KEY, 1),        # _00ETraderSpellBooksLevelC
-    f'14479B:Skyrim.esm': ('KataEGOPatch', MAGIC_KEY, 1),        # _00ETraderSpellBooksLevelD
-    f'000801:{EMB}': ('KataEmberlord', MAGIC_KEY, 1),            # _00ETraderSpellBooksLevelBUSEALL
-    f'000802:{EMB}': ('KataEmberlord', MAGIC_KEY, 1),            # _00ETraderSpellBooksLevelCUSEALL
-    f'000803:{EMB}': ('KataEmberlord', MAGIC_KEY, 1),            # _00ETraderSpellBooksLevelDUSEALL
-    f'13798D:Skyrim.esm': ('src', MAGIC_KEY, 1),                 # _00E_SpellBooksLootB (04's merge)
-    f'1447A2:Skyrim.esm': ('src', MAGIC_KEY, 1),                 # _00E_SpellBooksLootC (04's merge)
-    f'1447A3:Skyrim.esm': ('src', MAGIC_KEY, 1),                 # _00E_SpellBooksLootD (04's merge)
-    f'1C1E75:{APO}': ('Apocalypse', TWISTER, 1),                 # ZP_Apoc_Tomes_R100
-    f'1C1E76:{APO}': ('Apocalypse', TWISTER, 1),                 # ZP_Apoc_Scrolls
+    f'11820A:Skyrim.esm': ('KataEGOPatch', MAGIC_KEY, 1, []),     # _00ETraderSpellBooksLevelB
+    f'1376C8:Skyrim.esm': ('KataEGOPatch', MAGIC_KEY, 1, []),     # _00ETraderSpellBooksLevelC
+    f'14479B:Skyrim.esm': ('KataEGOPatch', MAGIC_KEY, 1,          # _00ETraderSpellBooksLevelD: + the Rank V tomes
+                           [(15, FROST_BOOK), (15, SHOCK_BOOK)]),
+    f'000801:{EMB}': ('KataEmberlord', MAGIC_KEY, 1, []),         # _00ETraderSpellBooksLevelBUSEALL
+    f'000802:{EMB}': ('KataEmberlord', MAGIC_KEY, 1, []),         # _00ETraderSpellBooksLevelCUSEALL
+    f'000803:{EMB}': ('KataEmberlord', MAGIC_KEY, 1, []),         # _00ETraderSpellBooksLevelDUSEALL
+    f'13798D:Skyrim.esm': ('src', MAGIC_KEY, 1, []),              # _00E_SpellBooksLootB (04's merge)
+    f'1447A2:Skyrim.esm': ('src', MAGIC_KEY, 1, []),              # _00E_SpellBooksLootC (04's merge)
+    f'1447A3:Skyrim.esm': ('src', MAGIC_KEY, 1, []),              # _00E_SpellBooksLootD (04's merge)
+    f'1C1E73:{APO}': ('Apocalypse', [FROST_BOOK], 1, []),         # ZP_Apoc_Tomes_R050
+    f'1C1E74:{APO}': ('Apocalypse', [SHOCK_BOOK], 1, []),         # ZP_Apoc_Tomes_R075
+    f'1C1E75:{APO}': ('Apocalypse', TWISTER, 1,                   # ZP_Apoc_Tomes_R100: + the Rank V tomes
+                      [(1, FROST_BOOK), (1, SHOCK_BOOK)]),
+    f'1C1E76:{APO}': ('Apocalypse', TWISTER, 1, []),              # ZP_Apoc_Scrolls
+    f'030302:{FS}': ('Apocalypse', [FROST_BOOK], 1, []),          # Barnabas_CustomMerchandise
+    f'0302D5:{FS}': ('Apocalypse', [SHOCK_BOOK], 1, []),          # GabrielleFunkenfrst_CustomMerchandise
 }
 
-# Longest first, so "Frost Novas" is not caught by "Frost Nova".
-RENAME = [('Frost Novas', 'Hoarfrost Bursts'), ('Frost Nova', 'Hoarfrost Burst'), ('Shock Nova', 'Thunder Ring')]
-# record folder -> FormKey hex (all Apocalypse's) -> how many name strings the record carries
-RENAMED = {
-    'Spells': {'1347EE': 1, '00186D': 1},
-    'Books': {'03DB29': 2, '03E093': 2},                                   # title + the tome's text
-    'Scrolls': {'039402': 1, '039970': 1},
-    'Weapons': {'0D08D1': 1},                                              # Staff of Frost Novas
-    'ObjectEffects': {'0D08CD': 1, '0D08CF': 1},                           # the staff enchantments
-    'MagicEffects': {'0D1E5B': 1, '0D1E5C': 1, '0D1E5E': 1, '0D1E61': 1, '023DF1': 1, '0D1E64': 1, '0D1E65': 1},
+MASTER_HALF_COST = '0C44C2:Skyrim.esm'      # Destruction Master, as Kata's Rank IV and Apocalypse's 100 tier
+# spell hex -> name, BaseCost, {effect hex: magnitude}; the slow / disintegrate riders stay as they are
+NOVAS = {
+    '1347EE': ('Frost Nova (Rank V)', 75, {'0D1E5B': 46, '0D1E5C': 23, '0D1E5E': 23}),
+    '00186D': ('Shock Nova (Rank V)', 100, {'0D1E61': 60, '0D1E64': 30, '0D1E65': 30}),
+}
+# tome hex -> (old title, new title, gold value: Apocalypse's Master tomes are 355-425)
+TOMES = {'03DB29': ('Frost Nova', 'Frost Nova (Rank V)', 380), '03E093': ('Shock Nova', 'Shock Nova (Rank V)', 400)}
+# the main damage effect's text: <mag> is the base damage
+DESCRIPTIONS = {
+    '0D1E5B': ('Radial frost explosion that deals <mag> damage to Health and Stamina. Closer targets take up to x<2> damage.',
+               'Frost explosion around the caster that deals <mag> damage to Health and Stamina, up to double to '
+               'targets close to the caster.'),
+    '0D1E61': ('Radial shockwave that deals <mag> damage to Health and Magicka. Those along the edge take up to x<2> damage.',
+               'Shockwave around the caster that deals <mag> damage to Health and Magicka, up to double to targets '
+               'at its edge.'),
 }
 DEEP_STORAGE, DEEP_STORAGE_COST = '003907', 500
 
@@ -84,17 +103,8 @@ def one(pattern):
     return hits[0]
 
 
-def record(folder, fk):
-    """The spells come from 02's overrides (cost ladder); every other renamed record from Apocalypse itself, which
-    no other Magic Patches step overrides, so a rerun starts from the original names."""
-    hexid, plugin = fk.split(':', 1)
-    if folder == 'Spells':
-        return one(os.path.join(ESP, folder, f'* - {hexid}_{plugin}.yaml'))
-    return one(os.path.join(REF, 'Apocalypse', folder, f'* - {hexid}_{plugin}.yaml'))
-
-
 # ------------------------------------------------------------------------------------------- distribution
-for lst, (source, drop, expect) in LISTS.items():
+for lst, (source, drop, expect, add) in LISTS.items():
     hexid, plugin = lst.split(':', 1)
     folder = os.path.join(ESP, 'LeveledItems') if source == 'src' else os.path.join(REF, source, 'LeveledItems')
     src = one(os.path.join(folder, f'* - {hexid}_{plugin}.yaml'))
@@ -104,24 +114,52 @@ for lst, (source, drop, expect) in LISTS.items():
     assert len(gone) == expect, (lst, len(gone), "loot lists already cut? rerun 04 first")
     for m in reversed(gone):
         t = t[:m.start()] + t[m.end():]
-    assert len(ENTRY.findall(t)) == len(blocks) - expect, lst
+    nl = '\r\n' if '\r\n' in t else '\n'
+    last = list(ENTRY.finditer(t))[-1]
+    present = {re.search(r'Reference: (.+?)\r?$', m.group(0), re.M).group(1) for m in ENTRY.finditer(t)}
+    assert not any(fk in present for _, fk in add), lst
+    new = ''.join(f'- Data:{nl}    Level: {lv}{nl}    Reference: {fk}{nl}    Count: 1{nl}' for lv, fk in add)
+    t = t[:last.end()] + new + t[last.end():]
+    n = len(ENTRY.findall(t))
+    assert n == len(blocks) - expect + len(add), lst
     write(os.path.join(ESP, 'LeveledItems', os.path.basename(src)), t)
-    print(f'{lst}: {len(blocks)} -> {len(blocks) - expect}  ({os.path.basename(src).split(" - ")[0]})')
+    print(f'{lst}: {len(blocks)} - {expect} + {len(add)} -> {n}  ({os.path.basename(src).split(" - ")[0]})')
 
-# ------------------------------------------------------------------------------------------- renames
-for folder, ids in RENAMED.items():
-    for hexid, expect in ids.items():
-        src = record(folder, f'{hexid}:{APO}')
-        t = read(src)
-        n = 0
-        for old, new in RENAME:
-            n += t.count(old)
-            t = t.replace(old, new)
-        assert n == expect, (folder, hexid, n, "spells already renamed? rerun 02 (and 03, 11, 14) first")
-        assert not re.search(r'^EditorID: .*(Hoarfrost|Thunder Ring)', t, re.M)
-        write(os.path.join(ESP, folder, os.path.basename(src)), t)
-        name = re.search(r'^Name:\r?\n  TargetLanguage: English\r?\n  Value: (.+?)\r?$', t, re.M).group(1)
-        print(f'{folder}/{hexid}: {name}')
+# ------------------------------------------------------------------------------------------- Rank V novas
+def sub1(pattern, repl, text, what):
+    text, n = re.subn(pattern, repl, text, flags=re.M)
+    assert n == 1, (what, pattern, n)
+    return text
+
+
+for hexid, (name, cost, mags) in NOVAS.items():
+    p = one(os.path.join(ESP, 'Spells', f'* - {hexid}_{APO}.yaml'))      # 02's override
+    t = read(p)
+    assert '(Rank V)' not in t, f'{hexid} already Rank V: rerun 02 (and 03, 11, 14) first'
+    t = sub1(r'^(Name:\r?\n  TargetLanguage: English\r?\n  Value: ).+?(?=\r?$)', r'\g<1>' + name, t, hexid)
+    t = sub1(r'^BaseCost: \d+(?=\r?$)', f'BaseCost: {cost}', t, hexid)
+    t = sub1(r'^HalfCostPerk: .+?(?=\r?$)', f'HalfCostPerk: {MASTER_HALF_COST}', t, hexid)
+    for eff, mag in mags.items():
+        t = sub1(rf'(^- BaseEffect: {eff}:{re.escape(APO)}\r?\n  Data:\r?\n    Magnitude: )[\d.]+(?=\r?$)',
+                 rf'\g<1>{mag}', t, (hexid, eff))
+    write(p, t)
+    print(f'Spells/{hexid}: {name}, cost {cost}, {mags}')
+
+for hexid, (old, new, value) in TOMES.items():
+    src = one(os.path.join(REF, 'Apocalypse', 'Books', f'* - {hexid}_{APO}.yaml'))
+    t = read(src)
+    t = sub1(rf"^  Value: 'Spell Tome: {old}'(?=\r?$)", f"  Value: 'Spell Tome: {new}'", t, hexid)
+    t = sub1(rf'^    {old}(?=\r?$)', f'    {new}', t, hexid)                     # the tome's text
+    t = sub1(r'^Value: \d+(?=\r?$)', f'Value: {value}', t, hexid)
+    write(os.path.join(ESP, 'Books', os.path.basename(src)), t)
+    print(f'Books/{hexid}: Spell Tome: {new}, {value} gold')
+
+for hexid, (old, new) in DESCRIPTIONS.items():
+    src = one(os.path.join(REF, 'Apocalypse', 'MagicEffects', f'* - {hexid}_{APO}.yaml'))
+    t = read(src)
+    assert t.count(old) == 1, hexid
+    write(os.path.join(ESP, 'MagicEffects', os.path.basename(src)), t.replace(old, new))
+    print(f'MagicEffects/{hexid}: description')
 
 # ------------------------------------------------------------------------------------------- Deep Storage
 p = one(os.path.join(ESP, 'Spells', f'* - {DEEP_STORAGE}_{APO}.yaml'))

@@ -2,7 +2,7 @@ FormKey: 0D1E5B:Apocalypse - Magic of Skyrim.esp
 EditorID: WB_Des_Frost3_Effect_FrostNova
 Name:
   TargetLanguage: English
-  Value: Hoarfrost Burst
+  Value: Frost Nova
 MenuDisplayObject: 09DB72:Skyrim.esm
 Keywords:
 - 01CEAE:Skyrim.esm
@@ -46,4 +46,4 @@ Sounds:
   Sound: 1347F0:Apocalypse - Magic of Skyrim.esp
 Description:
   TargetLanguage: English
-  Value: Radial frost explosion that deals <mag> damage to Health and Stamina. Closer targets take up to x<2> damage.
+  Value: Frost explosion around the caster that deals <mag> damage to Health and Stamina, up to double to targets close to the caster.

@@ -2,7 +2,7 @@ FormKey: 0D1E61:Apocalypse - Magic of Skyrim.esp
 EditorID: WB_Des_Shock4_Effect_ShockNova
 Name:
   TargetLanguage: English
-  Value: Thunder Ring
+  Value: Shock Nova
 MenuDisplayObject: 09FA64:Skyrim.esm
 Keywords:
 - 01CEAF:Skyrim.esm
@@ -46,4 +46,4 @@ Sounds:
   Sound: 0012F1:Apocalypse - Magic of Skyrim.esp
 Description:
   TargetLanguage: English
-  Value: Radial shockwave that deals <mag> damage to Health and Magicka. Those along the edge take up to x<2> damage.
+  Value: Shockwave around the caster that deals <mag> damage to Health and Magicka, up to double to targets at its edge.
