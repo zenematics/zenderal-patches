@@ -347,10 +347,6 @@ Entries:
     Count: 1
 - Data:
     Level: 1
-    Reference: 0061CA:KataPUMBSpellPack.esp
-    Count: 1
-- Data:
-    Level: 1
     Reference: 0061E1:KataPUMBSpellPack.esp
     Count: 1
 - Data:
@@ -452,4 +448,12 @@ Entries:
 - Data:
     Level: 30
     Reference: 1C1E74:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00617F:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006180:KataPUMBSpellPack.esp
     Count: 1

@@ -1,0 +1,50 @@
+FormKey: 002E5E:KataPUMBSpellPack.esp
+EditorID: Kata_Entropy_Summon_Spirit_3
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _00E_FS_Ritualist_SummonTrackingSC
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_FS_PlayerHasSummonedCreature
+      Object: 029A38:Enderal - Forgotten Stories.esm
+Name:
+  TargetLanguage: English
+  Value: Summon Pus Beetle
+MenuDisplayObject: 0435A5:Skyrim.esm
+Keywords:
+- 1091CF:Skyrim.esm
+- 1076F4:Skyrim.esm
+Flags:
+- SnapToNavmesh
+- NoMagnitude
+- NoArea
+- FXPersist
+- PowerAffectsDuration
+- NoHitEffect
+BaseCost: 15
+MagicSkill: Conjuration
+CastingLight: 07331B:Skyrim.esm
+MinimumSkillLevel: 100
+SpellmakingCastingTime: 0.5
+Archetype:
+  MutagenObjectType: MagicEffectSummonCreatureArchetype
+  Association: 002E55:KataPUMBSpellPack.esp
+CastType: FireAndForget
+TargetType: TargetLocation
+CastingArt: 07331A:Skyrim.esm
+HitEffectArt: 013610:KataPUMBSpellPack.esp
+ImpactData: 03A1E9:Skyrim.esm
+SkillUsageMultiplier: 0.6
+DualCastScale: 1
+ImageSpaceModifier: 06F79B:Skyrim.esm
+Sounds:
+- Sound: 03F269:Skyrim.esm
+- Type: Charge
+  Sound: 03C8F9:Skyrim.esm
+- Type: Ready
+  Sound: 03C8FA:Skyrim.esm
+- Type: Release
+  Sound: 01F273:Enderal - Forgotten Stories.esm
+Description:
+  TargetLanguage: English
+  Value: Summon a spirit pus beetle with level 12 which fights for you for <dur> seconds.

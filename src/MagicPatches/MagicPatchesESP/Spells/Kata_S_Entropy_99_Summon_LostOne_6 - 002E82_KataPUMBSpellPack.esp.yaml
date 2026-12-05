@@ -1,0 +1,23 @@
+FormKey: 002E82:KataPUMBSpellPack.esp
+EditorID: Kata_S_Entropy_99_Summon_LostOne_6
+Name:
+  TargetLanguage: English
+  Value: 'Summon Lost One (Rank VI): Grotesque'
+MenuDisplayObject: 0A6459:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+BaseCost: 260
+Flags:
+- ManualCostCalc
+- NoAbsorbOrReflect
+ChargeTime: 0.5
+CastType: FireAndForget
+TargetType: TargetLocation
+Range: 24
+HalfCostPerk: 0C44BE:Skyrim.esm
+Effects:
+- BaseEffect: 002E6A:KataPUMBSpellPack.esp
+  Data:
+    Duration: 180

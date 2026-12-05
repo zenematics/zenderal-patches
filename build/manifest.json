@@ -18,6 +18,10 @@
       "name": "Zenderal - Magic Patches",
       "archiveName": "Zenderal - Magic Patches",
       "fomod": false,
+      "scripts": {
+        "from": "src/MagicPatches/Scripts/compiled",
+        "to": "Scripts"
+      },
       "plugins": [
         {
           "yamlSource": "src/MagicPatches/MagicPatchesESP",

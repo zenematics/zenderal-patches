@@ -242,3 +242,145 @@ of 2026-12-04 the Sunfire's Light loads at 498 and Magic Patches at 380. The cur
 before Magic Patches; until then Magic Patches will not load. Ship them together.
 
 Verified: deserializes and round-trips. Not tested in game.
+
+## Duplicate spells out of play (2026-12-05)
+
+The curator went through the duplicate spells in the magic review artifact and picked these. "Remove" means not
+obtainable: the books and spells stay in their plugins and only their distribution goes. `tools/16-resolve-duplicates.py`
+writes all of the Magic Patches side; Kata's Magic Package side is in [`KataFixes`](KataFixes.md).
+
+| Spell | Change | Where |
+|---|---|---|
+| Magic Key I–III (Kata Spell Package) | not obtainable: Ondusi's Key is the list's lock spell | EGO's Kata patch puts the tomes (`0061B9`/`0061CA`/`0061D6:KataPUMBSpellPack.esp`) straight into `_00ETraderSpellBooksLevelB/C/D`, Emberlord's three "sells all" lists (`000801`–`000803`) and the loot lists B/C/D (04's merges). One entry out of each of the nine. Kata's own start-game injection (`Kata_Enderal_InitMod`, FormLists `Kata_Loot_lvl*`) adds nothing: EGO's patch empties those lists |
+| Twister (Apocalypse) | not obtainable: Prophecy's Druid talent grants Kittytails' Twister | tome `03E09A` out of `ZP_Apoc_Tomes_R100`, scroll `039EE3` out of `ZP_Apoc_Scrolls` |
+| Frost Nova, Shock Nova (Apocalypse) | **Rank V** of the Kata Spell Package's Frost Nova and Shock Nova lines (the curator first had them renamed, then chose this) | Spell: name `Frost Nova (Rank V)` / `Shock Nova (Rank V)`, Master tier (half-cost perk `0C44C2`, as Kata's Rank IV), cost 75 / 100 (Rank IV: 56 / 79). Damage keeps Apocalypse's shape, the main effect plus two rings that add up to double: frost 46 + 23 + 23 (92 near the caster), shock 60 + 30 + 30 (120 at the edge); Rank IV does 35 / 46. Slow and disintegrate riders unchanged. Tomes: title and text renamed, 380 / 400 gold; moved out of Barnabas' and Gabrielle's `_CustomMerchandise` and `ZP_Apoc_Tomes_R050`/`R075`, into `_00ETraderSpellBooksLevelD` at level 15 (with Rank IV: Torius, Gabrielle, the Northwind traveller) and `ZP_Apoc_Tomes_R100`. The two damage effects' descriptions now say "up to double". Scroll, staff and enchantment keep Apocalypse's names |
+| Deep Storage (Apocalypse) | becomes **Spectral Chest (Rank IV)**, BaseCost 80 → **500** (manual cost, Expert Mentalism; Enderal's Ranks I–III cost 75/110/162) | Enderal's Spectral Chest (`_00E_FS_SpectralChestSC`) opens a hidden actor's inventory capped at 15/30/55 + Mentalism, never in combat; Deep Storage (`WB_DeepStorage_Script`) remotely opens container ref `0E377C` in Apocalypse's test cell, no cap, no combat lock. So Rank IV is the uncapped one. Renamed: spell (02's override), tome title and text, effect name and description, scroll, and container `085009` (its name is the open window's title). Players' stored items live on the placed ref, so they survive |
+| Blink, Curse I–III (Kata Magic Package) | not obtainable | Kata Fixes' injection script |
+
+The nine Kata lists and the six Apocalypse lists are each the current winner's record verbatim minus the entries
+(verified: no plugin after those winners overrides them). The changed spells, tomes and effects are Apocalypse's, which nothing
+else in the list overrides. **Magic Patches now masters `EGO SE - KataPUMB Spells - Emberlord sells all spells.esp`** (twelve
+masters); it loads at 251, before Magic Patches. Magic Patches now owns `_00ETraderSpellBooksLevelB/C/D`, Emberlord's
+three lists, `ZP_Apoc_Tomes_R050/R075/R100`, `ZP_Apoc_Scrolls`, `Barnabas_CustomMerchandise` and
+`GabrielleFunkenfrst_CustomMerchandise`.
+
+**Regeneration order: 16 runs last** (02 → 03 → 11 → 14, 04, 08, then 16). It edits the spells 02 writes and the loot
+lists 04 writes. It refuses to run twice on the same
+02/04 output (every edit is asserted by count).
+
+Verified: deserializes, and every changed file round-trips identically. Not tested in game. Saves where Kata's
+injection already ran keep the Magic Package's Blink and Curse in the lists; the Magic Key and Twister removals reach
+existing saves at the next vendor restock.
+
+## Overlapping spells as ranks of one spell (2026-12-05)
+
+Curator's next pass over the duplicate list: where Enderal, Kata and Apocalypse each ship a spell doing the same thing,
+each keeps its own mechanics but they become ranks of one spell, ordered by Mana cost and strength.
+`tools/17-rank-overlaps.py` holds one table entry per line (`LINES`), and runs after 16 (it adds to 16's trader list D).
+Apocalypse spells are edited in 02's overrides; every other record is copied from its load-order winner in
+`reference/` (checked against Ultra on 2026-12-05). Base Enderal records are localized and this plugin is not, so the
+tool writes their names English-only, which is what the build keeps.
+
+### Telekinesis
+
+| Rank | Was | Does | Cost, tier | Tome |
+|---|---|---|---|---|
+| I | Telekinesis (Enderal `01A4CC`) | pulls objects | 10/s concentration, Adept (unchanged) | 80 gold; novice trader/loot lists (unchanged) |
+| II | Force Grab (Kata Magic Package `00C097`) | pulls objects **and living creatures** | **100/s → 20/s**, Master → **Expert** | 860 → **220** gold; Kata's injection, tier C lists at level 36 (unchanged) |
+| III | Telekinetic Gauntlet (Apocalypse `002E2A`) | holds a creature in front of you for 10 s, −50% magic resistance | 102 fire-and-forget, Master (unchanged) | 370 gold; Master loot, and now also trader list D at level 15 (with the other Master tomes) |
+
+Force Grab's 100 was Mana **per second** (a concentration spell's cost is per second), which nobody could hold.
+Gauntlet's two magic effects are renamed Telekinesis too. Not tested in game.
+
+## Eventuality Grimoire no longer hurts its caster (2026-12-05)
+
+Apocalypse's Eventuality Grimoire (`00C13D`, effect `082F7B`, script `WB_HethothsGrimoire_Script`) places a floating book
+64 units in front of the player and, every 1.25 s for 30 s, re-casts the spell in the player's left hand at a marker
+1000 units ahead: `TriggeredSpell.RemoteCast(CreatedBook, CasterActor, FinisherBox)`. The book is the cast's
+**source** and the player only its blame actor, so the engine's own-spells-don't-hit-you rule (which looks at the source)
+did not cover the player: the curator was being hit by the recasts.
+
+A data-only fix doesn't exist: `ModIncomingSpellMagnitude` has only the Perk Owner and Spell condition tabs (EGO
+`001F8A`, Enderal `_00E_FrozenPerk 0EEE89`), so a perk cannot tell the player's recasts from an enemy's spell.
+
+**Fix (curator's choice): the recast is fired from the player**, `RemoteCast(CasterActor, CasterActor, FinisherBox)`.
+Trade-off: projectiles now leave from the player, not the book; the book is still placed, moved and removed as before.
+Hit Where You Aim re-aims them at the crosshair, the same direction the marker sat in.
+
+`src/MagicPatches/Scripts/source/WB_HethothsGrimoire_Script.psc` is the Champollion decompile of Apocalypse's `.pex`
+(no source ships) with that one line changed; no property added or removed. **Magic Patches now ships a loose
+`Scripts/` folder** (manifest `scripts` block, `.gitignore` exception); loose scripts beat Apocalypse's BSA. Compiles
+with 0 errors; no other script of that name is on the import path. Not tested in game.
+
+### Grave Curse
+
+| Rank | Was | Does | Cost, tier | Tome |
+|---|---|---|---|---|
+| I–III | Grave Curse (Enderal `02F283`/`02F284`/`02F285`) | curse a living target (slower Health and Stamina regeneration); if it dies while cursed it explodes for 50% of its base Health to nearby enemies | 48 / 66 / 85; Adept / Expert / Master (unchanged) | unchanged |
+| IV | Corpse Explosion (Apocalypse `1212EB`) | explode any corpse at once for 40% of its max Health | 76 → **110**, Adept → **Master** (Conjuration = Entropy half-cost perk) | 170 → **420**; still the Shrouded Mage |
+
+Its magic effect `1212EA` is renamed Grave Curse; its description (which explains the corpse) and its proc spell are
+unchanged. Folding the corpse case into Enderal's own Grave Curse script was the alternative; the curator chose the
+data-only rank. Not tested in game.
+
+### Create Illusion
+
+| Rank | Was | Does | Cost, tier | Tome |
+|---|---|---|---|---|
+| I | Create Illusion (EGO `001CCE`) | summons a decoy ("Illusion", `XionIllu2`) that distracts enemies for 30 s | 53 → **25**, Apprentice → **Novice** | 50 → **40** gold |
+| II | Pale Shadow (Apocalypse `08558A`) | the target enemy is attacked by its own image (same damage, 1 Health) | 21 → **45**, Novice → **Apprentice** | 55 → **110** gold |
+| III | Evil Twin (Apocalypse `037332`) | while concentrating, images of every nearby enemy attack them | 27/s, Adept (unchanged) | 210 (unchanged) |
+| IV | Spectral Warband (Apocalypse `085579`) | images of every ally in combat within 75 ft (followers, summons, friendly guards) fight for 60 s; nothing without allies. Curator: Phasmalists already create allies, so it sits below the top rank | 216 → **120**, Master → **Expert** | 420 → **300**; loot only (unchanged) |
+| V | Mirror Entity (Apocalypse `037E1A`) | you control an image of a humanoid; you can still cast | 148, Master (unchanged) | 480; loot only (unchanged) |
+
+Each Apocalypse rank's main effect is renamed Create Illusion (the "- FX" effects, Pale Shadow's scroll and staff and
+the Warband's and Mirror Entity's scrolls keep their names). Distribution unchanged. **Unresolved References Cleanup also overrides Pale
+Shadow's, Evil Twin's and the Warband's effects** (`085582`, `020FD4`, `085576`, minus dangling `09E0C9:Skyrim.esm`) and loads last, so 17 starts
+from its copy wherever it has one; until it is regenerated (00a → 00b → 01) after this Magic Patches is deployed, those
+three effects show their old names in the active-effects list. Not tested in game.
+
+## Summons from Kata's Spell Package, not its Magic Package (2026-12-05)
+
+Curator: the Magic Package is the older pack the Spell Package replaces, so the list's summons should come from the
+Spell Package. Before this, players got only the Magic Package's summons (Lost One I–VI, Spirit I–VIII, Wood
+Elemental: Kata's injection script put them in the trader and loot lists), and of the Spell Package's summons only EGO's
+four Ghostly ones (Horse, Spider, Vatyr, War Horse) were distributed. The rest had no source. Neither pack's Lost One or
+Spirit summons is EGO-balanced; the Ghostly ones are.
+
+- **Magic Package summons out:** all 32 summon injections commented out (`;ZP-REMOVE`) in Kata Fixes' script,
+  including Ancestor and Wood Elemental, which have no Spell Package version (curator: remove both). New games only.
+- **Spell Package summons in** (`tools/18-kata-summons.py`, runs after 17): Lost One I–VI and Spirit III–IX, sold the
+  way EGO sells the Ghostly ones: EGO's **Forbidden** trader lists (Sister Envy, the four Shrouded Mages, the Riverville
+  wild mage; Entropy is forbidden magic) and the loot lists, by tier: Novice/Apprentice → A, Adept → B, Expert → C,
+  Master → D (EGO's own split). Forbidden A–C entries at level 1, D at 15, loot at 1. Magic Patches now **owns** the four
+  `_00E_FS_Forbidden_TraderSpellBooks_A–D` lists (EGO's Kata patch's records + these entries).
+- **Spirit summons Psionics → Entropy**, as EGO did for the Ghostly ones: half-cost perk Illusion tier → Conjuration
+  tier, effect `MagicSkill` and school keyword (`1076F2` → `1076F4`), tome mesh. Each Spirit effect is used by its own
+  spell only.
+- **Names follow the tomes:** Kata's spells were numbered differently from their tomes (two "Lost One (Rank II)"s).
+  Lost One I Warrior, II Archer, III Mage, IV Knight, V Lich, VI Grotesque; Spirit III Pus Beetle, IV Leopard,
+  **V Lion** (its tome said IV, like Leopard's; renamed too), VI Troll, VIII Mammoth, IX Colossus. Spirit I, II, VII are
+  EGO's Ghostly Horse, Spider and Vatyr, named as EGO has them.
+- **Summon Demon I–V stays out** (curator).
+- **Costs on EGO's summon ladder** (curator, same day). Kata's own ran 75–230 (Lost One I at Novice was 75). EGO's and
+  Enderal's own summons by tier: Apprentice ~70 (Ghostly Horse 65, Ghostly Spider 70, Ghostly Wolf 70, Ancestor 84),
+  Adept ~110–120 (Ghostly Black Bear 110, Panda 112, Elementals I 118–131), Expert ~165–190 (Elemental Wolf 150, Ghostly
+  Vatyr 185, Oorbaya I 190), Master ~260 (Oorbaya II); no native Novice summon. Climbing by rank within a tier:
+
+  | Spell | Tier | Kata | Now |
+  |---|---|---:|---:|
+  | Lost One I Warrior / II Archer | Novice | 75 / 75 | **40 / 45** |
+  | Lost One III Mage | Apprentice | 88 | **75** |
+  | Lost One IV Knight | Adept | 110 | **115** |
+  | Lost One V Lich | Expert | 180 | **175** |
+  | Lost One VI Grotesque | Master | 230 | **260** |
+  | Spirit III Pus Beetle | Apprentice | 79 | **75** |
+  | Spirit IV Leopard / V Lion | Adept | 96 / 106 | **110 / 120** |
+  | Spirit VI Troll | Expert | 118 | **165** |
+  | Spirit VIII Mammoth / IX Colossus | Master | 168 / 210 | **240 / 270** |
+
+  EGO's Ghostly summons (Spirit I, II, VII, War Horse) unchanged. Durations stay Kata's 180 s (EGO's and Enderal's
+  summons last 80–100 s).
+
+Every source record is the current load-order winner (EGO's Kata patch's copy, else the Spell Package's). Not tested
+in game.
