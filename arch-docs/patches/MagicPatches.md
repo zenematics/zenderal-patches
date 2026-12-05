@@ -271,3 +271,23 @@ lists 04 writes. It refuses to run twice on the same
 Verified: deserializes, and every changed file round-trips identically. Not tested in game. Saves where Kata's
 injection already ran keep the Magic Package's Blink and Curse in the lists; the Magic Key and Twister removals reach
 existing saves at the next vendor restock.
+
+## Overlapping spells as ranks of one spell (2026-12-05)
+
+Curator's next pass over the duplicate list: where Enderal, Kata and Apocalypse each ship a spell doing the same thing,
+each keeps its own mechanics but they become ranks of one spell, ordered by Mana cost and strength.
+`tools/17-rank-overlaps.py` holds one table entry per line (`LINES`), and runs after 16 (it adds to 16's trader list D).
+Apocalypse spells are edited in 02's overrides; every other record is copied from its load-order winner in
+`reference/` (checked against Ultra on 2026-12-05). Base Enderal records are localized and this plugin is not, so the
+tool writes their names English-only, which is what the build keeps.
+
+### Telekinesis
+
+| Rank | Was | Does | Cost, tier | Tome |
+|---|---|---|---|---|
+| I | Telekinesis (Enderal `01A4CC`) | pulls objects | 10/s concentration, Adept (unchanged) | 80 gold; novice trader/loot lists (unchanged) |
+| II | Force Grab (Kata Magic Package `00C097`) | pulls objects **and living creatures** | **100/s → 20/s**, Master → **Expert** | 860 → **220** gold; Kata's injection, tier C lists at level 36 (unchanged) |
+| III | Telekinetic Gauntlet (Apocalypse `002E2A`) | holds a creature in front of you for 10 s, −50% magic resistance | 102 fire-and-forget, Master (unchanged) | 370 gold; Master loot, and now also trader list D at level 15 (with the other Master tomes) |
+
+Force Grab's 100 was Mana **per second** (a concentration spell's cost is per second), which nobody could hold.
+Gauntlet's two magic effects are renamed Telekinesis too. Not tested in game.

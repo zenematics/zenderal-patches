@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Overlapping spells from different packs become ranks of one spell (curator, 2026-12-05).
+
+Where Enderal, Kata and Apocalypse each ship a spell doing the same thing, they keep their own mechanics but share one
+name, "<Line> (Rank N)", ordered by Mana cost and strength; costs, tiers and tome prices are set so the ranks climb.
+One entry per line in LINES; each rank lists the records to change. Every edit is asserted.
+
+  Telekinesis
+    Rank I    Telekinesis (Enderal)            pulls objects; concentration, 10/s, Adept. Unchanged but the name.
+    Rank II   Force Grab (Kata Magic Package)  pulls objects and creatures; concentration. 100/s -> 20/s, Master ->
+                                               Expert. Tome 860 -> 220 gold. Still handed out by Kata's injection
+                                               (tier C lists, level 36).
+    Rank III  Telekinetic Gauntlet (Apocalypse) holds a creature 10 s, -50% magic resistance; 102, Master. Its two
+                                               effects are named Telekinesis. Tome now also sold beside the other
+                                               Master tomes (trader list D, level 15), not only Master loot.
+
+Sources: a record this plugin already overrides (an Apocalypse spell from 02) is edited in place; anything else is
+copied from the reference tree named in the table, which must hold the load-order winner (checked 2026-12-05).
+Runs after 16 (it adds to 16's trader list D): 02 -> 03 -> 11 -> 14, 04, 08, 16, then 17.
+"""
+import glob
+import os
+import re
+import sys
+
+sys.stdout.reconfigure(encoding='utf-8')
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+REF = os.path.join(ROOT, 'reference')
+ESP = os.path.join(ROOT, 'src', 'MagicPatches', 'MagicPatchesESP')
+APO = 'Apocalypse - Magic of Skyrim.esp'
+KMP = 'KataPUMB_SpellPackage.esp'
+TREES = {'Skyrim.esm': ('base', 'Skyrim'), APO: ('mods', 'Apocalypse'), KMP: ('mods', 'KataPUMB_SpellPackage')}
+
+HALF_COST = {'Alteration': {'Novice': '0F2CA6', 'Apprentice': '0C44B7', 'Adept': '0C44B8', 'Expert': '0C44B9',
+                            'Master': '0C44BA'}}
+
+# folder, FormKey, {'name': (old, new)} plus optional 'cost', 'tier' (school, level), 'value', 'text': [(old, new)]
+LINES = {
+    'Telekinesis': [
+        [('Spells', f'01A4CC:Skyrim.esm', {'name': ('Telekinesis', 'Telekinesis (Rank I)')}),
+         ('Books', f'1377A2:Skyrim.esm', {'name': ('Spell Tome: Telekinesis', 'Spell Tome: Telekinesis (Rank I)')})],
+        [('Spells', f'00C097:{KMP}', {'name': ('Force Grab', 'Telekinesis (Rank II)'), 'cost': 20,
+                                      'tier': ('Alteration', 'Expert')}),
+         ('Books', f'00C098:{KMP}', {'name': ('Spell Tome: Force Grab', 'Spell Tome: Telekinesis (Rank II)'),
+                                     'value': 220})],
+        [('Spells', f'002E2A:{APO}', {'name': ('Telekinetic Gauntlet', 'Telekinesis (Rank III)')}),
+         ('Books', f'03C52C:{APO}', {'name': ('Spell Tome: Telekinetic Gauntlet', 'Spell Tome: Telekinesis (Rank III)'),
+                                     'text': [('Telekinetic Gauntlet', 'Telekinesis (Rank III)')]}),
+         ('MagicEffects', f'099006:{APO}', {'name': ('Telekinetic Gauntlet', 'Telekinesis')}),
+         ('MagicEffects', f'099008:{APO}', {'name': ('Telekinetic Gauntlet', 'Telekinesis')})],
+    ],
+}
+# tomes added to a list this plugin already owns: (list file glob, level, tome)
+ADD_TO_LISTS = [('* - 14479B_Skyrim.esm.yaml', 15, f'03C52C:{APO}')]      # _00ETraderSpellBooksLevelD
+
+ENTRY = re.compile(r'^- Data:\r?\n(?:  +.*\r?\n)+', re.M)
+
+
+def read(p):
+    return open(p, encoding='utf-8', newline='').read()
+
+
+def write(p, t):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, 'w', encoding='utf-8', newline='') as f:
+        f.write(t)
+
+
+def one(pattern):
+    hits = glob.glob(pattern)
+    assert len(hits) == 1, (pattern, hits)
+    return hits[0]
+
+
+def source(folder, fk):
+    """Apocalypse's spells come from 02's cost-ladder overrides; every other record from its winning reference copy,
+    so a rerun starts from the original names."""
+    hexid, plugin = fk.split(':', 1)
+    if folder == 'Spells' and plugin == APO:
+        return one(os.path.join(ESP, folder, f'* - {hexid}_{plugin}.yaml'))
+    return one(os.path.join(REF, *TREES[plugin], folder, f'* - {hexid}_{plugin}.yaml'))
+
+
+def sub1(pattern, repl, text, what):
+    text, n = re.subn(pattern, repl, text, flags=re.M)
+    assert n == 1, (what, pattern, n)
+    return text
+
+
+def set_name(t, old, new, what):
+    """Plain (`Value:`) or localized (`Values:` list, English entry) name."""
+    q = lambda s: f"(?:{re.escape(s)}|'{re.escape(s)}')"
+    pat = rf"^(Name:\r?\n  TargetLanguage: English\r?\n(?:  Value: |  Values:\r?\n  - Language: English\r?\n    String: )){q(old)}(?=\r?$)"
+    if not re.search(pat, t, re.M):
+        assert re.search(rf'^(  Value: |    String: )\'?{re.escape(new)}', t, re.M) is None, \
+            f'{what} already renamed: rerun the step that writes it (02 for Apocalypse spells)'
+    new_q = f"'{new}'" if ':' in new else new
+    return sub1(pat, r'\g<1>' + new_q.replace('\\', r'\\'), t, what)
+
+
+def english_only(t):
+    """Base Enderal is localized; this plugin is not, so its build keeps the English string only (and writes an empty
+    string where the source had none). Write the YAML the way it builds, so it round-trips."""
+    t = re.sub(r"^(  TargetLanguage: English\r?\n)  Values:\r?\n  - Language: English\r?\n    String: (.*?)(\r?\n)"
+               r"(?:  - Language: .*\r?\n    String: .*\r?\n)*", r'\g<1>  Value: \g<2>\g<3>', t, flags=re.M)
+    return re.sub(r"^(  TargetLanguage: English(\r?\n))(?!  Value)", r"\g<1>  Value: ''\g<2>", t, flags=re.M)
+
+
+for line, ranks in LINES.items():
+    for rank in ranks:
+        for folder, fk, ch in rank:
+            p = source(folder, fk)
+            t = read(p)
+            t = set_name(t, *ch['name'], fk)
+            if 'cost' in ch:
+                t = sub1(r'^BaseCost: \d+(?=\r?$)', f"BaseCost: {ch['cost']}", t, fk)
+            if 'tier' in ch:
+                school, level = ch['tier']
+                t = sub1(r'^HalfCostPerk: .+?(?=\r?$)', f'HalfCostPerk: {HALF_COST[school][level]}:Skyrim.esm', t, fk)
+            if 'value' in ch:
+                t = sub1(r'^Value: \d+(?=\r?$)', f"Value: {ch['value']}", t, fk)
+            for old, new in ch.get('text', []):
+                assert t.count(old) == 1, (fk, old)
+                t = t.replace(old, new)
+            t = english_only(t)
+            write(os.path.join(ESP, folder, os.path.basename(p)), t)
+            print(f'{line}: {folder}/{fk.split(":")[0]} -> {ch["name"][1]}'
+                  + ''.join(f', {k} {ch[k]}' for k in ('cost', 'tier', 'value') if k in ch))
+
+for pattern, level, tome in ADD_TO_LISTS:
+    p = one(os.path.join(ESP, 'LeveledItems', pattern))
+    t = read(p)
+    refs = [re.search(r'Reference: (.+?)\r?$', m.group(0), re.M).group(1) for m in ENTRY.finditer(t)]
+    assert tome not in refs, f'{tome} already in {os.path.basename(p)}: rerun 16 first'
+    nl = '\r\n' if '\r\n' in t else '\n'
+    last = list(ENTRY.finditer(t))[-1]
+    t = t[:last.end()] + f'- Data:{nl}    Level: {level}{nl}    Reference: {tome}{nl}    Count: 1{nl}' + t[last.end():]
+    assert len(ENTRY.findall(t)) == len(refs) + 1
+    write(p, t)
+    print(f'{os.path.basename(p).split(" - ")[0]}: + {tome} at level {level} -> {len(refs) + 1}')
