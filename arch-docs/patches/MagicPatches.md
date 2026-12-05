@@ -251,6 +251,29 @@ live ranks only). Nine tomes were missing and `tools/15`'s `EXTRA` table adds th
 Both Triumvirate spells are not Prophecy grants (Prophecy keeps them in `TVR_Tomes_Litem_All`), so they may be sold.
 The Kata tome FormKeys are the ones EGO's Kata patch distributes. 000A06 is now 72 entries and 000A07 is 20.
 
+**Sunwright-only (2026-12-05, curator: "master light magic spells can ONLY be found with Magister Adrian Sunwright
+after his quest").** `tools/15` also moves Elixir IV (the mod files it at Level 35 in 000A06) into 000A07, so all 20
+live Master Light Magic tomes sit behind the quest. `tools/19-sunwright-exclusive.py` (runs last) takes those 20 out of
+every other source, traced with the website importer's parent walk:
+
+| Source | Tomes removed | How |
+|---|---:|---|
+| `ZP_Apoc_Tomes_R100`, `_00ETraderSpellBooksLevelD`, Emberlord's `…LevelDUSEALL`, `_00E_SpellBooksLootD` | 10 + 7 + 7 + 7 | our own lists, edited in place (any list this plugin writes is swept) |
+| Triumvirate's `TVR_Tomes_Litem_Cleric/Druid/Shaman_100_Restoration` (`43820D`/`43821C`/`4381E0`) | 1 each | new overrides of the Enderal conversion's records; each held only that tome (fed Torius), now empty |
+| Legendary Enemies Enhanced's `LEE_RewardSpellTome_L40 000F56` | 3 (Blessing of Life V, Boon V, Flash Heal V) | new override; LEE's script hands these out on legendary kills |
+
+**Magic Patches now masters `EnderalLegendaryEnemiesEnhanced.esp`** (twelve masters): it must load before Magic Patches.
+In the Ultra order of 2026-12-05 LEE is at 500 and Magic Patches at 391, so it moves with The Sunfire's Light.
+
+Left alone, because none reaches a player: the Phasmalist book/spell FormList `00DB60` (a parallel index list a
+script reads; removing an entry would shift every spell after it) and the apparitions' hidden inventories, SureAI's test
+container, Kata's cheat FormList, Prophecy's `TVR_Tomes_Litem_All` (in no merchant list), and Apocalypse's FormLists,
+ritual lists and unplaced school chest. **Mystic Wind is not in the set**: Apocalypse makes it an Apprentice tome
+(`WB_R025`, 37 Mana here) and only its half-cost perk says Master, so the game's menu calls it Master; it stays at Kurro,
+the Heartland traveler, `ZP_Apoc_Tomes_R025` loot and Sunwright's level-gated list.
+
+Regeneration order is now 02 → 03 → 11 → 14, 04, 08, 15, 16, 17, 18, 19.
+
 **Magic Patches now masters `The Sunfire's Light.esp`** (eleven masters), so it must load after it. In the Ultra order
 of 2026-12-04 the Sunfire's Light loads at 498 and Magic Patches at 380. The curator's next list update moves it
 before Magic Patches; until then Magic Patches will not load. Ship them together.

@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Master Light Magic tomes are Sunwright's alone, after his quest (curator, 2026-12-05).
+
+The Sunfire's Light locks Sunwright's Master list (_SFL_Sunwright_MasterTomes 000A07) behind a none-chance global
+until his quest is done; tools/15 puts every Master Light Magic spell the list makes obtainable into it. This step takes
+those tomes out of every other source, so the quest is the only way to them:
+
+  - every leveled list this plugin writes (the trader lists _00ETraderSpellBooksLevelB-D, Emberlord's three, the four
+    _00E_SpellBooksLoot lists, ZP_Apoc_Tomes_R### and the rest): edited in place, so run this after 04, 08, 15-18;
+  - Triumvirate's Cleric/Druid/Shaman _100_Restoration tome lists (Mass Immortality, Spirit of the Sun, Shield of Awe;
+    one tome each, they fed Torius): Triumvirate's records (the Enderal conversion's, same filename) minus the tome;
+  - Legendary Enemies Enhanced's reward list LEE_RewardSpellTome_L40 (Blessing of Life V, Boon V, Flash Heal V), which
+    its script hands out on a legendary kill: LEE's record minus those tomes. Magic Patches masters LEE for this, so
+    EnderalLegendaryEnemiesEnhanced.esp must load before Magic Patches.
+
+Left alone on purpose (none reaches a player): the Phasmalist apparition book/spell FormList (a parallel index list a
+script reads; removing an entry shifts every spell after it) and the apparitions' own hidden inventories, SureAI's test
+container, Kata's cheat FormList, Prophecy's TVR_Tomes_Litem_All (in no merchant list; Prophecy owns it) and
+Apocalypse's FormLists, ritual lists and unplaced school chests. The website's importer (zen-site-v1) traces every
+source and shows these tomes as Sunwright-only.
+
+Mystic Wind is not in the set: Apocalypse makes it an Apprentice tome (WB R025, 37 Mana here), only its half-cost perk
+says Master.
+"""
+import glob
+import os
+import re
+import sys
+
+sys.stdout.reconfigure(encoding='utf-8')
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+REF = os.path.join(ROOT, 'reference', 'mods')
+ESP = os.path.join(ROOT, 'src', 'MagicPatches', 'MagicPatchesESP')
+LI = os.path.join(ESP, 'LeveledItems')
+SFL, KSP, APO = "The Sunfire's Light.esp", 'KataPUMBSpellPack.esp', 'Apocalypse - Magic of Skyrim.esp'
+TVR, FS, LEE = 'Triumvirate - Mage Archetypes.esp', 'Enderal - Forgotten Stories.esm', 'EnderalLegendaryEnemiesEnhanced.esp'
+MASTER_LIST = f'000A07:{SFL}'
+
+# tome -> spell, every Master Light Magic spell players can get (the website's Light Magic page, 2026-12-05)
+EXCLUSIVE = {
+    '04623C:Skyrim.esm': 'Blessing of Life (Rank V)', '12E16E:Skyrim.esm': 'Boon (Rank V)',
+    '12E171:Skyrim.esm': 'Flash Heal (Rank V)', f'01F0DB:{FS}': 'Second Breath (Rank V)', f'01FEB2:{FS}': 'Elixir (Rank IV)',
+    f'00D23D:{KSP}': 'Aegis (Rank IV)', f'006198:{KSP}': 'Holy Sun Burst (Rank III)',
+    f'41EC75:{TVR}': 'Mass Immortality', f'41EC89:{TVR}': 'Spirit of the Sun', f'414A04:{TVR}': 'Shield of Awe',
+    f'047343:{APO}': 'Bloodseeker', f'03EB8F:{APO}': 'Breath of Tyr', f'03EB90:{APO}': 'Circle of Death',
+    f'03EB92:{APO}': 'Dust To Dust', f'03EB93:{APO}': 'Infinite Light', f'03EB94:{APO}': "King's Heart",
+    f'089711:{APO}': "Life's Finale", f'05E218:{APO}': "Malphas' Wrath", f'089710:{APO}': 'Transcendence',
+    f'03EB91:{APO}': 'Worm Shroud',
+}
+# lists of other plugins to override: (reference tree, FormKey hex, plugin, tomes expected in it)
+FOREIGN = [
+    ('TriumvirateEnderalPatch', '43820D', TVR, 1), ('TriumvirateEnderalPatch', '43821C', TVR, 1),
+    ('TriumvirateEnderalPatch', '4381E0', TVR, 1), ('LegendaryEnemiesEnhanced', '000F56', LEE, 3),
+]
+ENTRY = re.compile(r'^- Data:\r?\n(?:    .*\r?\n)+', re.M)
+
+
+def read(p):
+    return open(p, encoding='utf-8', newline='').read()
+
+
+def strip(t):
+    """Drop every entry naming an exclusive tome; returns (text, removed)."""
+    gone = [m for m in ENTRY.finditer(t)
+            if re.search(r'Reference: (.+?)\r?$', m.group(0), re.M).group(1) in EXCLUSIVE]
+    for m in reversed(gone):
+        t = t[:m.start()] + t[m.end():]
+    if gone and not ENTRY.search(t):
+        t = re.sub(r'^Entries:\r?\n', '', t, flags=re.M)
+    return t, len(gone)
+
+
+def save(path, t):
+    with open(path, 'w', encoding='utf-8', newline='') as f:
+        f.write(t)
+
+
+# Sunwright's Master list (tools/15) must hold every one of them.
+sun = read(glob.glob(os.path.join(LI, f'* - 000A07_{SFL}.yaml'))[0])
+missing = [n for fk, n in EXCLUSIVE.items() if f'Reference: {fk}' not in sun]
+assert not missing, f'not in Sunwright\'s Master list, rerun tools/15: {missing}'
+
+total = 0
+for p in sorted(glob.glob(os.path.join(LI, '*.yaml'))):
+    if p.endswith(f'000A07_{SFL}.yaml'):
+        continue
+    t, n = strip(read(p))
+    if n:
+        save(p, t)
+        total += n
+        print(f'{os.path.basename(p)[:-5]}: -{n}')
+for tree, hexid, plugin, want in FOREIGN:
+    src = glob.glob(os.path.join(REF, tree, 'LeveledItems', f'* - {hexid}_{plugin}.yaml'))
+    assert len(src) == 1, (tree, hexid, src)
+    out = os.path.join(LI, os.path.basename(src[0]))
+    if os.path.exists(out):                     # already ours from an earlier run: start over from the reference copy
+        os.remove(out)
+    t, n = strip(read(src[0]))
+    assert n == want, (hexid, n, want)
+    save(out, t)
+    total += n
+    print(f'{os.path.basename(out)[:-5]}: -{n} (new override)')
+assert total, 'nothing to take out: rerun 04, 08, 15, 16, 17 and 18 first'
+
+# No other list this plugin writes may still name one.
+for p in glob.glob(os.path.join(ESP, '**', '*.yaml'), recursive=True):
+    if p.endswith(f'000A07_{SFL}.yaml') or os.sep + 'Books' + os.sep in p:
+        continue
+    t = read(p)
+    if 'Entries:' in t or 'Items:' in t:
+        left = [n for fk, n in EXCLUSIVE.items() if re.search(rf'(Reference|Item): {re.escape(fk)}\r?$', t, re.M)]
+        assert not left, (os.path.basename(p), left)
+print(f'{total} entries taken out; {len(EXCLUSIVE)} tomes now only in Sunwright\'s Master list')

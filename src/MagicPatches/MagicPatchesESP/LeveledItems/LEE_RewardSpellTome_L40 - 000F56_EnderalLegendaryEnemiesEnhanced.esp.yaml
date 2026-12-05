@@ -1,0 +1,425 @@
+FormKey: 000F56:EnderalLegendaryEnemiesEnhanced.esp
+EditorID: LEE_RewardSpellTome_L40
+Flags:
+- CalculateFromAllLevelsLessThanOrEqualPlayer
+Entries:
+- Data:
+    Level: 1
+    Reference: 04325B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 04325C:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 04325D:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 044E5F:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 044E6B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 045DC3:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 045DC4:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 046232:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0F768F:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0F7690:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0F7694:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0F7696:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0F7697:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0F7698:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0F769B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 11A50D:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E132:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E133:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E134:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E136:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E137:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E138:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E13A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E13B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E13C:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E14A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E14B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E14C:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E14E:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E14F:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E150:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E153:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E154:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E155:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E16A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E16C:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E16D:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E16F:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E170:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E177:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E178:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E179:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E17A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E17B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E17C:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 134821:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 134822:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 134823:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1348E3:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 135725:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 135726:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 135729:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13572C:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13572D:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137457:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137458:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137459:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13745A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1376C7:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137795:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13779F:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1377A0:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1377A1:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1377A7:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1377B1:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1377B2:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1377B3:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137939:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13793A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13793B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13793C:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13793D:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13793E:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13793F:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13797F:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137980:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137981:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137984:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137985:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137986:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137989:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13798A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13798B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1379DE:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1379DF:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1379E0:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1379E1:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1379E2:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1379E3:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1379E4:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1379E6:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13E3CA:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13E3CC:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13E3CD:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13E3CE:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 144798:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 144799:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 14479A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 14479F:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1447A0:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1447A1:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 144859:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 14485A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 14485B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 14485C:Skyrim.esm
+    Count: 1

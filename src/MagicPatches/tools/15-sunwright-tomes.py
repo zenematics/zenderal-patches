@@ -142,15 +142,23 @@ for fk, name, level in EXTRA:
     else:
         add[LIGHT_LIST].append(new_entry(level, fk))
 
-dropped = 0
+# Curator (2026-12-05): Master Light Magic tomes are Sunwright's alone, after his quest (tools/19 takes them out of every
+# other source). The mod files Elixir IV with his level-gated tomes (Level 35); it moves to the Master list.
+MOVE_TO_MASTER = ['01FEB2:Enderal - Forgotten Stories.esm']
+add[MASTER_LIST] += [new_entry(1, fk) for fk in MOVE_TO_MASTER]
+
+dropped = moved = 0
 for hexid in (LIGHT_LIST, MASTER_LIST):
     src = one(os.path.join(REF, 'mods', 'SunfiresLight', 'LeveledItems'), f'* - {hexid}_{SFL}.yaml')
     t = read(src).replace('\r\n', '\n')
     before = entries(t)
     gone = [m for m, ref in before if retired(ref)]
-    for m in reversed(gone):
+    move = [m for m, ref in before if hexid == LIGHT_LIST and ref in MOVE_TO_MASTER]
+    for m in sorted(gone + move, key=lambda m: m.start(), reverse=True):
         t = t[:m.start()] + t[m.end():]
     dropped += len(gone)
+    moved += len(move)
+    gone = gone + move
     present = {ref for _, ref in before}
     assert not any(re.search(r'Reference: (.+)', e).group(1) in present for e in add[hexid]), hexid
     t = t.rstrip('\n') + '\n' + ''.join(add[hexid])
@@ -161,3 +169,4 @@ for hexid in (LIGHT_LIST, MASTER_LIST):
         f.write(t)
     print(f'{hexid}: {len(before)} - {len(gone)} retired + {len(add[hexid])} -> {n}  ({os.path.basename(src)[:-5]})')
 assert dropped == EXPECTED['retired'], dropped
+assert moved == len(MOVE_TO_MASTER), moved

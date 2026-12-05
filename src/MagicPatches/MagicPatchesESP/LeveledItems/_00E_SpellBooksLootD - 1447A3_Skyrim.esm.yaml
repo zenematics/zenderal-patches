@@ -15,10 +15,6 @@ Entries:
     Count: 1
 - Data:
     Level: 1
-    Reference: 04623C:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 1
     Reference: 0F7696:Skyrim.esm
     Count: 1
 - Data:
@@ -52,14 +48,6 @@ Entries:
 - Data:
     Level: 1
     Reference: 12E16A:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 12E16E:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 12E171:Skyrim.esm
     Count: 1
 - Data:
     Level: 1
@@ -175,19 +163,11 @@ Entries:
     Count: 1
 - Data:
     Level: 1
-    Reference: 01F0DB:Enderal - Forgotten Stories.esm
-    Count: 1
-- Data:
-    Level: 1
     Reference: 01FE20:Enderal - Forgotten Stories.esm
     Count: 1
 - Data:
     Level: 1
     Reference: 01FE21:Enderal - Forgotten Stories.esm
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 01FEB2:Enderal - Forgotten Stories.esm
     Count: 1
 - Data:
     Level: 1
@@ -223,10 +203,6 @@ Entries:
     Count: 1
 - Data:
     Level: 1
-    Reference: 006198:KataPUMBSpellPack.esp
-    Count: 1
-- Data:
-    Level: 1
     Reference: 0061CB:KataPUMBSpellPack.esp
     Count: 1
 - Data:
@@ -244,10 +220,6 @@ Entries:
 - Data:
     Level: 1
     Reference: 0061E9:KataPUMBSpellPack.esp
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 00D23D:KataPUMBSpellPack.esp
     Count: 1
 - Data:
     Level: 1
