@@ -188,12 +188,6 @@ Items:
     Item: 10A860:Skyrim.esm
     Count: 4
 - Item:
-    Item: 118209:Skyrim.esm
-    Count: 30
-- Item:
-    Item: 11820A:Skyrim.esm
-    Count: 30
-- Item:
     Item: 12970F:Skyrim.esm
     Count: 4
 - Item:
@@ -209,9 +203,6 @@ Items:
     Item: 13745D:Skyrim.esm
     Count: 12
 - Item:
-    Item: 1376C8:Skyrim.esm
-    Count: 35
-- Item:
     Item: 1376D8:Skyrim.esm
     Count: 6
 - Item:
@@ -224,17 +215,11 @@ Items:
     Item: 137A01:Skyrim.esm
     Count: 5
 - Item:
-    Item: 14479B:Skyrim.esm
-    Count: 30
-- Item:
     Item: 15100E:Skyrim.esm
     Count: 1
 - Item:
     Item: 15100F:Skyrim.esm
     Count: 1
-- Item:
-    Item: 01EC56:Enderal - Forgotten Stories.esm
-    Count: 4
 - Item:
     Item: 0302D5:Enderal - Forgotten Stories.esm
     Count: 1
@@ -306,21 +291,6 @@ Items:
     Count: 1
 - Item:
     Item: 000807:xxOpenSpells.esp
-    Count: 1
-- Item:
-    Item: 000800:EGO SE - KataPUMB Spells - Emberlord sells all spells.esp
-    Count: 1
-- Item:
-    Item: 000801:EGO SE - KataPUMB Spells - Emberlord sells all spells.esp
-    Count: 1
-- Item:
-    Item: 000802:EGO SE - KataPUMB Spells - Emberlord sells all spells.esp
-    Count: 1
-- Item:
-    Item: 000805:EGO SE - KataPUMB Spells - Emberlord sells all spells.esp
-    Count: 1
-- Item:
-    Item: 000806:EGO SE - KataPUMB Spells - Emberlord sells all spells.esp
     Count: 1
 Flags:
 - Respawns

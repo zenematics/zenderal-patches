@@ -25,4 +25,7 @@ Also 2026-12-05: all 32 summon injections (Wood Elemental, Lost One I–VI, Spir
 `tools/01`'s new `DROP` table takes seven entries out of Torius' chest `118050` (asserted): the shared trader tome lists
 `_00ETraderSpellBooksLevelA-D`, Mark and Return, and EGO's `_00E_FS_MysticalSpellBooks`. His tomes now come from Magic
 Patches' `ZP_Torius_ElementalismTomes`, hung on his `TuriousFlammentrunk_CustomMerchandise` hook (which the chest keeps).
+Gabrielle's chest `102AD5` (same day) drops the trader lists A–D, the Mystical list and the Emberlord patch's five
+sell-all lists (`DROP` now also filters restored additions); Mark/Return, the xxOpenSpells books and her hook stay. The
+script `;ZP-REMOVE`s Books 10, 15, 26 and 34 (Fire/Frost/Shock Shield V, Lightborn Recital III), now Gabrielle's alone.
 Also fixed: the tool read EGO from `reference/mods/EGO`, but that tree keeps the plugin under `EGO/esp` now.

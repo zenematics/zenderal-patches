@@ -36,7 +36,7 @@ SFL, KSP, APO = "The Sunfire's Light.esp", 'KataPUMBSpellPack.esp', 'Apocalypse 
 TVR, FS, LEE = 'Triumvirate - Mage Archetypes.esp', 'Enderal - Forgotten Stories.esm', 'EnderalLegendaryEnemiesEnhanced.esp'
 ME = 'Zenderal - Magic Patches.esp'
 # Each merchant's own list: its exclusive tomes stay there and only there.
-KEEPERS = {'Sunwright': f'000A07_{SFL}.yaml', 'Torius': f'000800_{ME}.yaml'}
+KEEPERS = {'Sunwright': f'000A07_{SFL}.yaml', 'Torius': f'000800_{ME}.yaml', 'Gabrielle': f'000801_{ME}.yaml'}
 
 # Sunwright: tome -> spell, every Master Light Magic spell players can get (the website's Light Magic page, 2026-12-05)
 SUNWRIGHT = {
@@ -53,9 +53,12 @@ SUNWRIGHT = {
 FOREIGN = [
     ('TriumvirateEnderalPatch', '43820D', TVR, 1), ('TriumvirateEnderalPatch', '43821C', TVR, 1),
     ('TriumvirateEnderalPatch', '4381E0', TVR, 1),
+    # Master Mentalism, now Gabrielle's: Chase the Horizon and Sacred Hearth (fed Torius), Night Gate (fed Sister Envy)
+    ('TriumvirateEnderalPatch', '438212', TVR, 1), ('TriumvirateEnderalPatch', '4381D3', TVR, 1),
+    ('TriumvirateEnderalPatch', '4381ED', TVR, 1),
     # 3 Light Magic + 6 Elementalism (Blazing Spark VI, Chain Lightning III, Fireball III, Firebolt VI, Frostwind III,
     # Ice Spike VI)
-    ('LegendaryEnemiesEnhanced', '000F56', LEE, 9),
+    ('LegendaryEnemiesEnhanced', '000F56', LEE, 13),   # + 4 Mentalism
 ]
 ENTRY = re.compile(r'^- Data:\r?\n(?:    .*\r?\n)+', re.M)
 
@@ -99,8 +102,13 @@ MYTHS_INI = os.path.join(ROOT, 'src', 'MagicPatches', 'spid', 'Zenderal - Myths 
 spid = {f'{int(h, 16):06X}:{pl}' for h, pl in re.findall(r'^Item = 0x([0-9A-F]+)~([^|]+)\|', read(MYTHS_INI), re.M)}
 assert spid == set(MYTHS), (spid, set(MYTHS))
 assert not set(ENEMY_ONLY) & set(TORIUS) and not any(f'Reference: {fk}' in tor for fk in ENEMY_ONLY)
-EXCLUSIVE = {**SUNWRIGHT, **TORIUS, **ENEMY_ONLY}
-assert len(EXCLUSIVE) == len(SUNWRIGHT) + len(TORIUS) + len(ENEMY_ONLY)
+# Gabrielle (tools/20): her Master Mentalism tomes are ZP_Gabrielle_MentalismTomes' Level-15 entries.
+gab = read(glob.glob(os.path.join(LI, f'* - {KEEPERS["Gabrielle"]}'))[0])
+GABRIELLE = {m.group(1): 'Master Mentalism' for m in re.finditer(r'Level: 15\r?\n    Reference: (.+?)\r?$', gab, re.M)}
+assert len(GABRIELLE) == 19, f'{len(GABRIELLE)} Master tomes in Gabrielle\' list, rerun tools/20'
+assert not any(f'Reference: {fk}' in gab for fk in ENEMY_ONLY)
+EXCLUSIVE = {**SUNWRIGHT, **TORIUS, **GABRIELLE, **ENEMY_ONLY}
+assert len(EXCLUSIVE) == len(SUNWRIGHT) + len(TORIUS) + len(GABRIELLE) + len(ENEMY_ONLY)
 
 total = 0
 for p in sorted(glob.glob(os.path.join(LI, '*.yaml'))):
@@ -122,7 +130,7 @@ for tree, hexid, plugin, want in FOREIGN:
     save(out, t)
     total += n
     print(f'{os.path.basename(out)[:-5]}: -{n} (new override)')
-assert total, 'nothing to take out: rerun 04, 08, 15, 16, 17, 18 and 19 first'
+assert total, 'nothing to take out: rerun 04, 08, 15, 16, 17, 18, 19 and 20 first'
 
 # No other list this plugin writes may still name one.
 for p in glob.glob(os.path.join(ESP, '**', '*.yaml'), recursive=True):
@@ -132,4 +140,4 @@ for p in glob.glob(os.path.join(ESP, '**', '*.yaml'), recursive=True):
     if 'Entries:' in t or 'Items:' in t:
         left = [n for fk, n in EXCLUSIVE.items() if re.search(rf'(Reference|Item): {re.escape(fk)}\r?$', t, re.M)]
         assert not left, (os.path.basename(p), left)
-print(f'{total} entries taken out; {len(SUNWRIGHT)} tomes only at Sunwright, {len(TORIUS)} only at Torius, {len(ENEMY_ONLY)} only on enemies')
+print(f'{total} entries taken out; {len(SUNWRIGHT)} tomes only at Sunwright, {len(TORIUS)} only at Torius, {len(GABRIELLE)} only at Gabrielle, {len(ENEMY_ONLY)} only on enemies')

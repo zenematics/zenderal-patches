@@ -5,14 +5,6 @@ Flags:
 Entries:
 - Data:
     Level: 1
-    Reference: 046232:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 0F7696:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 1
     Reference: 0F7698:Skyrim.esm
     Count: 1
 - Data:
@@ -41,31 +33,11 @@ Entries:
     Count: 1
 - Data:
     Level: 1
-    Reference: 1377A7:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 1
     Reference: 01EFD7:Enderal - Forgotten Stories.esm
     Count: 1
 - Data:
     Level: 1
     Reference: 01FEBD:Enderal - Forgotten Stories.esm
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 0061CB:KataPUMBSpellPack.esp
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 0061D0:KataPUMBSpellPack.esp
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 0061D1:KataPUMBSpellPack.esp
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 008403:Enderal SE - Gameplay Overhaul.esp
     Count: 1
 - Data:
     Level: 1

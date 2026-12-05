@@ -3,7 +3,7 @@
 
 Like Magister Adrian Sunwright's Light Magic (tools/15): every Master Elementalism spell players can get, the lower ranks
 of those lines, his other Elementalism tomes, and no Novice/Apprentice spell that is not a rank of a line. Master
-Elementalism is his alone (tools/20 takes it out of every other source); no quest lock, the Master tier opens at Level 15
+Elementalism is his alone (tools/21 takes it out of every other source); no quest lock, the Master tier opens at Level 15
 as on the trader lists. Curator's choices: Mystical tomes only if Elementalism (Blizzard, Cannonade, Thunderclap), and
 Triumvirate's tome bundles stay at Torius as they are (he is their only merchant; that keeps its Druid/Shaman Light
 Magic and Mentalism spells and the Cleric holy fire, Solar Ray and Holy Fire included).
@@ -30,11 +30,11 @@ ESP = os.path.join(ROOT, 'src', 'MagicPatches', 'MagicPatchesESP')
 LI = os.path.join(ESP, 'LeveledItems')
 ME = 'Zenderal - Magic Patches.esp'
 TORIUS_LIST = f'000800:{ME}'
-# Curator (2026-12-05): two Master tomes are not sold at all, only carried by one enemy each (tools/20 strips them from
+# Curator (2026-12-05): two Master tomes are not sold at all, only carried by one enemy each (tools/21 strips them from
 # every list): Chain Lightning III by Myths and Legends VI's Seeker DLC2EncSeeker01, Fireball III by EGO's dragon
 # _40E_Drache 127B47. They stay in TOMES (still asserted) but are left out of Torius' list.
 # Same day: Thrumming Stone (the Blind Miner) and Volcano (the Ash Widow) go to two Myths and Legends quest creatures,
-# by SPID (spid/Zenderal - Myths and Legends Tomes_DISTR.ini; tools/20 lists all of them).
+# by SPID (spid/Zenderal - Myths and Legends Tomes_DISTR.ini; tools/21 lists all of them).
 ENEMY_ONLY = {'134821:Skyrim.esm': 'Chain Lightning (Rank III)', '13E3CE:Skyrim.esm': 'Fireball (Rank III)',
               '03C530:Apocalypse - Magic of Skyrim.esp': 'Thrumming Stone',
               '047345:Apocalypse - Magic of Skyrim.esp': 'Volcano'}

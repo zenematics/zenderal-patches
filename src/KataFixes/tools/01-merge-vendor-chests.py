@@ -96,6 +96,20 @@ DROP = {
         "15100E:Skyrim.esm": "_00E_SpellBookTeleportMark", "15100F:Skyrim.esm": "_00E_SpellBookTeleportReturn",
         "01EC56:Enderal - Forgotten Stories.esm": "_00E_FS_MysticalSpellBooks",
     },
+    # Curator 2026-12-05: Gabrielle sells Mentalism only (Magic Patches tools/20's ZP_Gabrielle_MentalismTomes, on her
+    # hook 0302D5). Out: the shared trader lists, EGO's Mystical list and the Emberlord patch's five sell-all lists
+    # (restored additions, dropped after the merge). Mark/Return (she is their only merchant), the xxOpenSpells books
+    # (Ondusi's Key) and the hook stay.
+    "102AD5": {
+        "118209:Skyrim.esm": "_00ETraderSpellBooksLevelA", "11820A:Skyrim.esm": "_00ETraderSpellBooksLevelB",
+        "1376C8:Skyrim.esm": "_00ETraderSpellBooksLevelC", "14479B:Skyrim.esm": "_00ETraderSpellBooksLevelD",
+        "01EC56:Enderal - Forgotten Stories.esm": "_00E_FS_MysticalSpellBooks",
+        "000800:EGO SE - KataPUMB Spells - Emberlord sells all spells.esp": "_00ETraderSpellBooksLevelAUSEALL",
+        "000801:EGO SE - KataPUMB Spells - Emberlord sells all spells.esp": "_00ETraderSpellBooksLevelBUSEALL",
+        "000802:EGO SE - KataPUMB Spells - Emberlord sells all spells.esp": "_00ETraderSpellBooksLevelCUSEALL",
+        "000805:EGO SE - KataPUMB Spells - Emberlord sells all spells.esp": "_00E_FS_MysticalSpellBooksUSEALLLevel",
+        "000806:EGO SE - KataPUMB Spells - Emberlord sells all spells.esp": "_00ETraderSpellBooksLevelDUSEALLLevel",
+    },
 }
 
 ENTRY_RE = re.compile(
@@ -174,9 +188,14 @@ def main():
 
         drop = DROP.get(hexid, {})
         gone = [(b, fk) for b, fk in wentries if fk in drop]
+        gone_adds = [(b, fk) for b, fk in additions if fk in drop]
+        additions = [(b, fk) for b, fk in additions if fk not in drop]
+        gone = gone + gone_adds
         if len(gone) != len(drop):
             sys.exit(f"{hexid}: expected to drop {sorted(drop.values())}, found {[drop[fk] for _, fk in gone]}")
-        for blk, _ in gone:
+        for blk, fk in gone:
+            if (blk, fk) in gone_adds:
+                continue                                    # never appended
             assert wtext.count(blk) == 1, blk
             wtext = wtext.replace(blk, "")
         wentries = [(b, fk) for b, fk in wentries if fk not in drop]

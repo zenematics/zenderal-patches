@@ -262,7 +262,7 @@ spells in all. Mystic Wind stays (its half-cost perk is Master).
 
 **Sunwright-only (2026-12-05, curator: "master light magic spells can ONLY be found with Magister Adrian Sunwright
 after his quest").** `tools/15` also moves Elixir IV (the mod files it at Level 35 in 000A06) into 000A07, so all 20
-live Master Light Magic tomes sit behind the quest. `tools/19-sunwright-exclusive.py` (since renamed `tools/20-merchant-exclusive.py`; runs last) takes those 20 out of
+live Master Light Magic tomes sit behind the quest. `tools/19-sunwright-exclusive.py` (since renamed `tools/21-merchant-exclusive.py`; runs last) takes those 20 out of
 every other source, traced with the website importer's parent walk:
 
 | Source | Tomes removed | How |
@@ -299,14 +299,14 @@ their only merchant, so moving them would have stranded 17 Druid/Shaman spells).
   wins it) + `000800`. The list hangs on his hook, so Kata Fixes needs no new master.
 - Kata Fixes' `tools/01` takes the shared trader lists A–D, Mark/Return and EGO's Mystical list out of his chest
   `118050` (`DROP`); Funkentanz, Tarhutie and the rest keep them.
-- `tools/20-merchant-exclusive.py` (was 19) now keeps two groups: Sunwright's 20 and Torius' 26 Master tomes (the
+- `tools/21-merchant-exclusive.py` (was 19, then 20) now keeps two groups: Sunwright's 20 and Torius' 26 Master tomes (the
   Level-15 entries of `000800`). Torius' took 12–14 entries each out of trader D, Emberlord D, loot D and
   `ZP_Apoc_Tomes_R100`, and 6 out of LEE's L40 reward list (9 in all there now).
 
 **Enemy-only (curator, same day):** Fireball III and Chain Lightning III are sold by no one. Each is found only on the
 enemy that carries it: Fireball III on EGO's dragon `_40E_Drache 127B47`, Chain Lightning III on Myths and Legends VI's
 Seeker `DLC2EncSeeker01` (their NPC records are left alone). `tools/19`'s `ENEMY_ONLY` keeps them out of Torius' list
-(90 tomes, 24 Master) and `tools/20`'s `ENEMY_ONLY` group strips them from every list, with no keeper. Their lower ranks
+(90 tomes, 24 Master) and `tools/21`'s `ENEMY_ONLY` group strips them from every list, with no keeper. Their lower ranks
 stay at Torius.
 
 Solar Ray and Holy Fire (Triumvirate Cleric, unranked Novice/Apprentice Elementalism) stay at Torius inside Triumvirate's
@@ -326,11 +326,40 @@ bundles. No tome lost its last source (website importer, 283 unobtainable before
 The Forgotten One (Myths and Legends VI) keeps its Chain Lightning III. **Given by SPID**,
 `spid/Zenderal - Myths and Legends Tomes_DISTR.ini` (archive root, through the manifest's `files`), not by NPC
 overrides: EGO, Zenderal - Flintlock Overhaul (Ash Widow, Arveldhiin) and Steel Warden Replacer - EGO (loads after
-Magic Patches) win those records. `tools/20`'s `MYTHS` adds the five to `ENEMY_ONLY` and asserts the ini names exactly
+Magic Patches) win those records. `tools/21`'s `MYTHS` adds the five to `ENEMY_ONLY` and asserts the ini names exactly
 them; `tools/19` keeps Thrumming Stone and Volcano out of Torius' list (now 88 tomes, 22 Master). The other three had
 been in `ZP_Apoc_Tomes_R100`. Unverified in game: check the SPID log's `Registered` line and loot each creature.
 
-Regeneration order: 02 → 03 → 11 → 14, 04, 08, 15, 16, 17, 18, 19, 20; then Kata Fixes `tools/01`.
+## Gabrielle sells Mentalism (2026-12-05)
+
+Curator: Gabrielle Emberlord (Emberlord and Fireflash, Ark) gets the same shape for Mentalism, with a stricter low-tier
+rule: a Novice/Apprentice spell stays only if its line reaches a Master rank ("no novice/apprentice unless they have
+master rank"). Master Mentalism is hers alone; Mystical tomes only if Mentalism.
+
+- `tools/20-gabrielle-mentalism.py` writes `ZP_Gabrielle_MentalismTomes 000801` (`UseAll`, level-gated as Torius':
+  Novice–Expert and untiered at 1, Master 15, Mystical 20): 75 tomes (19 Master), each row's name, Alteration half-cost
+  perk and tier asserted. Out of her stock by the rule: Candlelight I–III, Magelight I–III, Essence Gift I–II, Detect
+  Dead/Life, Water Breathing I, Spectral Chest I (all still sold elsewhere). New to her: Fire and Frost Shield V (Kata
+  Magic Package), Triumvirate's Chase the Horizon and Sacred Hearth (were Torius') and Night Gate (was Sister Envy's),
+  Apocalypse's Eventuality Grimoire, Milestones and Thaumaturgic Maelstrom (were loot). Equilibrium I–III have no
+  half-cost perk and stay.
+- It empties her hook `GabrielleFunkenfrst_CustomMerchandise 0302D5` (owned since `tools/16`) of its 17 Apocalypse
+  Expert Elementalism/Light Magic tomes (still at Sunwright and in loot) and hangs `000801` on it.
+- Kata Fixes `tools/01` drops 10 entries from her chest `102AD5`: the trader lists A–D, EGO's Mystical list and the
+  Emberlord patch's five sell-all lists (restored additions; `DROP` now filters additions too). Mark and Return stay (she
+  is their only merchant), so do the xxOpenSpells books (Ondusi's Key) and the hook.
+- Kata Fixes' script `;ZP-REMOVE`s the injection of Fire Shield V (Books 10), Frost Shield V (15), Lightborn Recital III
+  (26) and Shock Shield V (34), 8 lines; `.pex` recompiled. New games only.
+- `tools/21-merchant-exclusive.py` (was 20) adds Gabrielle as a third keeper (the Level-15 entries of `000801`) and
+  overrides Triumvirate's `TVR_Tomes_Litem_Druid/Shaman/Shadow_100_Alteration` (`438212`/`4381D3`/`4381ED`, one tome each,
+  now empty); LEE's L40 list loses 4 more (13 in all).
+
+Not applied to Sunwright and Torius yet: their rule keeps every RANKED Novice/Apprentice spell (Torius' Flame Bite,
+Grounding, Ice Breath I–II; Sunwright's Circle of Protection, Turn Undead, Life Absorption I–II), whose lines stop
+below Master. Website: Gabrielle sells 79 Mentalism tomes + Mark/Return; no tome lost its last source (283 before and
+after).
+
+Regeneration order: 02 → 03 → 11 → 14, 04, 08, 15, 16, 17, 18, 19, 20, 21; then Kata Fixes `tools/01`.
 
 **Magic Patches now masters `The Sunfire's Light.esp`** (eleven masters), so it must load after it. In the Ultra order
 of 2026-12-04 the Sunfire's Light loads at 498 and Magic Patches at 380. The curator's next list update moves it
