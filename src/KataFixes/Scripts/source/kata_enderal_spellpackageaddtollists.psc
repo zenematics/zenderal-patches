@@ -36,6 +36,8 @@ Scriptname Kata_Enderal_SpellPackageAddToLLists extends Quest
 ;    Fire Shield V (10), Frost Shield V (15), Lightborn Recital III (26),
 ;    Shock Shield V (34) - 8 lines.
 ;    And Mind Wrack VII (51, 2 lines), now sold only by Sister Envy (tools/21).
+;    And Death Beam VI (5) and Ritual of the Damned (29), 4 lines, now sold only
+;    by Aurora Leklerk (tools/22).
 ; 2) In the original, OnInit() opens a message box on every new game:
 ;
 ;     Int msg = DoYouWannaCheat.Show()
@@ -237,8 +239,8 @@ Event OnInit()
 	;ZP-DEDUPE SpellTomesLI[5].AddForm(Books.GetAt(3), 22, 1)
 	;ZP-DEDUPE SpellTomesLI[4].AddForm(Books.GetAt(4), 33, 1)
 	;ZP-DEDUPE SpellTomesLI[5].AddForm(Books.GetAt(4), 33, 1)
-	SpellTomesLI[6].AddForm(Books.GetAt(5), 44, 1)
-	SpellTomesLI[7].AddForm(Books.GetAt(5), 44, 1)
+	;ZP-REMOVE SpellTomesLI[6].AddForm(Books.GetAt(5), 44, 1)
+	;ZP-REMOVE SpellTomesLI[7].AddForm(Books.GetAt(5), 44, 1)
 
 
 	;FireShield Frost Shield & Shockshield
@@ -301,8 +303,8 @@ Event OnInit()
 
 
 	;LightBornRecital
-	SpellTomesLI[2].AddForm(Books.GetAt(29), 15, 1)
-	SpellTomesLI[3].AddForm(Books.GetAt(29), 15, 1)
+	;ZP-REMOVE SpellTomesLI[2].AddForm(Books.GetAt(29), 15, 1)
+	;ZP-REMOVE SpellTomesLI[3].AddForm(Books.GetAt(29), 15, 1)
 	SpellTomesLI[4].AddForm(Books.GetAt(30), 28, 1)
 	SpellTomesLI[5].AddForm(Books.GetAt(30), 28, 1)
 	SpellTomesLI[6].AddForm(Books.GetAt(31), 38, 1)

@@ -7,15 +7,7 @@ Flags:
 Entries:
 - Data:
     Level: 15
-    Reference: 04325D:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 15
     Reference: 137459:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 15
-    Reference: 1377B1:Skyrim.esm
     Count: 1
 - Data:
     Level: 15
@@ -39,27 +31,7 @@ Entries:
     Count: 1
 - Data:
     Level: 15
-    Reference: 13793F:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 15
-    Reference: 137981:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 15
-    Reference: 137986:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 15
-    Reference: 13798B:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 15
     Reference: 1379E3:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 15
-    Reference: 1379E4:Skyrim.esm
     Count: 1
 - Data:
     Level: 15
@@ -79,33 +51,5 @@ Entries:
     Count: 1
 - Data:
     Level: 15
-    Reference: 02F289:Enderal - Forgotten Stories.esm
-    Count: 1
-- Data:
-    Level: 15
-    Reference: 02F2A5:Enderal - Forgotten Stories.esm
-    Count: 1
-- Data:
-    Level: 15
-    Reference: 006182:KataPUMBSpellPack.esp
-    Count: 1
-- Data:
-    Level: 15
-    Reference: 006184:KataPUMBSpellPack.esp
-    Count: 1
-- Data:
-    Level: 15
     Reference: 008400:Enderal SE - Gameplay Overhaul.esp
-    Count: 1
-- Data:
-    Level: 15
-    Reference: 006187:KataPUMBSpellPack.esp
-    Count: 1
-- Data:
-    Level: 15
-    Reference: 006188:KataPUMBSpellPack.esp
-    Count: 1
-- Data:
-    Level: 15
-    Reference: 006189:KataPUMBSpellPack.esp
     Count: 1

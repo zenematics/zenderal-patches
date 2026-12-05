@@ -1,0 +1,329 @@
+FormKey: 024A7C:Enderal - Forgotten Stories.esm
+MajorRecordFlagsRaw: 134217728
+EditorID: _00E_Merchant_FS_NQ07_Aurora
+SkyrimMajorRecordFlags:
+- 0x8000000
+ObjectBounds:
+  First: -48, -25, 0
+  Second: 48, 24, 48
+Name:
+  TargetLanguage: English
+  Value: Truhe
+Model:
+  File: Clutter\Containers\Chest01\Chest01.nif
+  Data: 0x020000000000000000000000
+Items:
+- Item:
+    Item: 00000F:Skyrim.esm
+    Count: 2135
+- Item:
+    Item: 0028C5:Skyrim.esm
+    Count: 5
+- Item:
+    Item: 0028C6:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 0028C8:Skyrim.esm
+    Count: 8
+- Item:
+    Item: 0028DB:Skyrim.esm
+    Count: 8
+- Item:
+    Item: 0028DE:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 0134AA:Skyrim.esm
+    Count: 5
+- Item:
+    Item: 014DCC:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 014E2C:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 016C1B:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 019E3B:Skyrim.esm
+    Count: 6
+- Item:
+    Item: 019E3D:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 019E3E:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 019E3F:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 019E41:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 019E42:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 019E43:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 019E44:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 01B3BD:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 023D77:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 02F44C:Skyrim.esm
+    Count: 8
+- Item:
+    Item: 03133B:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 03133C:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 032E80:Skyrim.esm
+    Count: 8
+- Item:
+    Item: 033A62:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 033A63:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 033A64:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 033A66:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 033A67:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 034CDD:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 034CDF:Skyrim.esm
+    Count: 29
+- Item:
+    Item: 034D22:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 034D32:Skyrim.esm
+    Count: 66
+- Item:
+    Item: 03AD5E:Skyrim.esm
+    Count: 4
+- Item:
+    Item: 03AD5F:Skyrim.esm
+    Count: 5
+- Item:
+    Item: 03AD61:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 03AD63:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 03AD70:Skyrim.esm
+    Count: 5
+- Item:
+    Item: 03AD72:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 03F7F8:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 044F42:Skyrim.esm
+    Count: 4
+- Item:
+    Item: 04CEDE:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 04DA00:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 04DA20:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 04DA22:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 04DA23:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 04DA25:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 05188C:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 051891:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 0672D6:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 0672D7:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 06ABCB:Skyrim.esm
+    Count: 8
+- Item:
+    Item: 06AC4A:Skyrim.esm
+    Count: 4
+- Item:
+    Item: 06B689:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 06BC04:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 06BC0E:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 0727DE:Skyrim.esm
+    Count: 4
+- Item:
+    Item: 0727DF:Skyrim.esm
+    Count: 5
+- Item:
+    Item: 0727E0:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 0773ED:Skyrim.esm
+    Count: 5
+- Item:
+    Item: 07B2F8:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 07E8C1:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 07E8C5:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 07E8C8:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 07EE01:Skyrim.esm
+    Count: 6
+- Item:
+    Item: 083E64:Skyrim.esm
+    Count: 8
+- Item:
+    Item: 084E64:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 0854FE:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 085500:Skyrim.esm
+    Count: 5
+- Item:
+    Item: 085668:Skyrim.esm
+    Count: 8
+- Item:
+    Item: 0889A2:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 08F603:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 0907BB:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 09151B:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 0BB956:Skyrim.esm
+    Count: 4
+- Item:
+    Item: 0C5348:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 0C5349:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 0D9199:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 0E4F0C:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 0E7622:Skyrim.esm
+    Count: 15
+- Item:
+    Item: 0E7623:Skyrim.esm
+    Count: 15
+- Item:
+    Item: 0E7624:Skyrim.esm
+    Count: 15
+- Item:
+    Item: 0E7625:Skyrim.esm
+    Count: 15
+- Item:
+    Item: 0E7EBC:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 0E7ED0:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 0EAB75:Skyrim.esm
+    Count: 8
+- Item:
+    Item: 0EC870:Skyrim.esm
+    Count: 4
+- Item:
+    Item: 0F11C0:Skyrim.esm
+    Count: 8
+- Item:
+    Item: 0F76D8:Skyrim.esm
+    Count: 10
+- Item:
+    Item: 0FE7C9:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 0FEC69:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 10A860:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 12970F:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 129710:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 129711:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 136D1E:Skyrim.esm
+    Count: 4
+- Item:
+    Item: 1379FF:Skyrim.esm
+    Count: 10
+- Item:
+    Item: 137A00:Skyrim.esm
+    Count: 10
+- Item:
+    Item: 137A01:Skyrim.esm
+    Count: 10
+- Item:
+    Item: 01E8FC:Enderal - Forgotten Stories.esm
+    Count: 2
+- Item:
+    Item: 0302F1:Enderal - Forgotten Stories.esm
+    Count: 1
+- Item:
+    Item: 0008B6:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Item:
+    Item: 000803:Zenderal - Magic Patches.esp
+    Count: 1
+Flags:
+- Respawns
+Weight: 20
+MajorFlags:
+- NavMeshGenerationBoundingBox

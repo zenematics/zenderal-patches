@@ -376,14 +376,40 @@ Gabrielle).
   Zenderal plugin touches it): the seven shared tome lists out (trader A–C, EGO's Forbidden A–D, which the Shrouded
   Mages keep), `000802` in; her hook and the rest of her stock unchanged.
 - Kata Fixes' script `;ZP-REMOVE`s Mind Wrack VII's injection (Books 51, 2 lines); `.pex` recompiled.
-- `tools/22-merchant-exclusive.py` (was 21) adds her as a fourth keeper, overrides Triumvirate's
+- `tools/22-merchant-exclusive.py` (was 21, now 23) adds her as a fourth keeper, overrides Triumvirate's
   `TVR_Tomes_Litem_Cleric_100_Illusion 438208` and `Warlock_100_Illusion 4381FE` (one tome each, now empty), and a
   container for the first time: **Triumvirate 2.0's Cleric Psionics stash `4C0D60`** in the Sun Temple's secret vault
   loses Exodus (its other four tomes stay). LEE's L40 list loses 2 more (15 in all).
 
 Website: no tome lost its last source (283 before and after).
 
-Regeneration order: 02 → 03 → 11 → 14, 04, 08, 15, 16, 17, 18, 19, 20, 21, 22; then Kata Fixes `tools/01`.
+## Aurora sells Entropy (2026-12-05)
+
+Curator: Aurora Leklerk (her camp, NQ07) gets the same shape for Entropy. She had only Triumvirate's Warlock bundles on
+her hook `AuroraLeklerk_CustomMerchandise 0302F1`; they stay (she is the only merchant for four Warlock Psionics
+spells). Her list is every Master Entropy spell and the lower ranks of those lines; Adept/Expert Entropy outside them
+stays with the Shrouded Mages.
+
+- `tools/22-aurora-entropy.py` writes `ZP_Aurora_EntropyTomes 000803` (`UseAll`, Novice–Expert at Level 1, Master 15):
+  76 tomes (28 Master), each row's name, Conjuration half-cost perk (= Entropy) and tier asserted. Summon Spirit's EGO
+  ranks (Ghostly Horse, Spider, Vatyr) are in. It **owns her chest `_00E_Merchant_FS_NQ07_Aurora 024A7C`** (EGO's
+  record, the winner) + `000803`.
+- Not hers, kept off every list (`tools/23`'s `ENEMY_ONLY`): **Summon Gargoyle Guardian** (carried by Gargoyles in
+  Enderal's boss), **Call the Glacier Hound** and **Summon Sun Fylgja** (Triumvirate tomes in the Myths and Legends
+  reward chest `_00E_NQ29_BossChest 14BECE`, which Prophecy owns and which loads after Magic Patches: they stay that
+  quest's reward).
+- Kata Fixes' script `;ZP-REMOVE`s Death Beam VI (Books 5) and Ritual of the Damned (29), 4 lines; `.pex` recompiled.
+- `tools/23-merchant-exclusive.py` (was 22) adds her as the fifth keeper and overrides Triumvirate's
+  `Shadow_100_Destruction 4381EE` (Draining Mist, fed Sister Envy), `Warlock_100_Destruction 4381FA` (Hurl Into
+  Sinistra), `Druid_100_Conjuration 438217` and `Shaman_100_Conjuration 4381DF` (one tome each), and the Undercity
+  Shrouded Mage's hook `Wildmage_Undercity_CustomMerchandise 0302F0` (Apocalypse's record, the winner: Grave Curse IV
+  out). LEE's L40 list loses 7 more (22 in all).
+
+**Still elsewhere: five hand-placed loose Master tomes** (SureAI's dungeon rewards): Grave Curse III (Tarpit), Revive V
+(Old Iniath), Summon Mystic Battleaxe V (Fortress Rockwatch), Bow V (Deep Diggers' Hollow) and Sword V (Agnod). Not
+touched: taking them out means disabling placed references. Website: no tome lost its last source (283).
+
+Regeneration order: 02 → 03 → 11 → 14, 04, 08, 15, 16, 17, 18, 19, 20, 21, 22, 23; then Kata Fixes `tools/01`.
 
 **Magic Patches now masters `The Sunfire's Light.esp`** (eleven masters), so it must load after it. In the Ultra order
 of 2026-12-04 the Sunfire's Light loads at 498 and Magic Patches at 380. The curator's next list update moves it

@@ -4,7 +4,7 @@
 Every Master Psionics spell players can get, the lower ranks of those lines, her other Psionics tomes from Adept up, and
 a Novice/Apprentice spell only if its line reaches a Master rank (Create Illusion I-II, Mind Wrack I-II stay;
 Clairvoyance, Night Eye, Silence I and the Mantras of Distraction/Concealment go: still sold elsewhere). Master Psionics
-is hers alone (tools/22); no quest lock, the Master tier opens at Level 15. Triumvirate's bundles on her hook
+is hers alone (tools/23); no quest lock, the Master tier opens at Level 15. Triumvirate's bundles on her hook
 SisterEnvy_CustomMerchandise 0302ED stay with her as they are (curator's Torius rule: she is the only merchant for six
 Triumvirate Shadow spells).
 

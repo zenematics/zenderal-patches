@@ -37,7 +37,7 @@ TVR, FS, LEE = 'Triumvirate - Mage Archetypes.esp', 'Enderal - Forgotten Stories
 ME = 'Zenderal - Magic Patches.esp'
 # Each merchant's own list: its exclusive tomes stay there and only there.
 KEEPERS = {'Sunwright': f'000A07_{SFL}.yaml', 'Torius': f'000800_{ME}.yaml', 'Gabrielle': f'000801_{ME}.yaml',
-           'Sister Envy': f'000802_{ME}.yaml'}
+           'Sister Envy': f'000802_{ME}.yaml', 'Aurora': f'000803_{ME}.yaml'}
 
 # Sunwright: tome -> spell, every Master Light Magic spell players can get (the website's Light Magic page, 2026-12-05)
 SUNWRIGHT = {
@@ -59,9 +59,15 @@ FOREIGN = [
     ('TriumvirateEnderalPatch', '4381ED', TVR, 1),
     # 3 Light Magic + 6 Elementalism (Blazing Spark VI, Chain Lightning III, Fireball III, Firebolt VI, Frostwind III,
     # Ice Spike VI)
-    ('LegendaryEnemiesEnhanced', '000F56', LEE, 15),   # + 4 Mentalism, 2 Psionics
+    ('LegendaryEnemiesEnhanced', '000F56', LEE, 22),   # + 4 Mentalism, 2 Psionics, 7 Entropy
     # Master Psionics, now Sister Envy's: Exodus (Cleric) and Decrepify (Warlock, fed Aurora Leklerk)
     ('TriumvirateEnderalPatch', '438208', TVR, 1), ('TriumvirateEnderalPatch', '4381FE', TVR, 1),
+    # Master Entropy, now Aurora's: Draining Mist (Shadow, fed Sister Envy), Hurl Into Sinistra (Warlock); and the two
+    # Myths and Legends reward-chest tomes, Call the Glacier Hound (Druid) and Summon Sun Fylgja (Shaman)
+    ('TriumvirateEnderalPatch', '4381EE', TVR, 1), ('TriumvirateEnderalPatch', '4381FA', TVR, 1),
+    ('TriumvirateEnderalPatch', '438217', TVR, 1), ('TriumvirateEnderalPatch', '4381DF', TVR, 1),
+    # the Undercity Shrouded Mage's hook (Apocalypse's record wins it): Grave Curse IV
+    ('Apocalypse', '0302F0', FS, 1),
 ]
 # containers of other plugins to override the same way: (reference tree, FormKey hex, plugin, tomes expected in it)
 FOREIGN_CONT = [
@@ -122,8 +128,18 @@ envy = read(glob.glob(os.path.join(LI, f'* - {KEEPERS["Sister Envy"]}'))[0])
 ENVY = {m.group(1): 'Master Psionics' for m in re.finditer(r'Level: 15\r?\n    Reference: (.+?)\r?$', envy, re.M)}
 assert len(ENVY) == 18, f'{len(ENVY)} Master tomes in Sister Envy\'s list, rerun tools/21'
 assert not any(f'Reference: {fk}' in envy for fk in ENEMY_ONLY)
-EXCLUSIVE = {**SUNWRIGHT, **TORIUS, **GABRIELLE, **ENVY, **ENEMY_ONLY}
-assert len(EXCLUSIVE) == len(SUNWRIGHT) + len(TORIUS) + len(GABRIELLE) + len(ENVY) + len(ENEMY_ONLY)
+# Aurora (tools/22): her Master Entropy tomes are ZP_Aurora_EntropyTomes' Level-15 entries.
+aur = read(glob.glob(os.path.join(LI, f'* - {KEEPERS["Aurora"]}'))[0])
+AURORA = {m.group(1): 'Master Entropy' for m in re.finditer(r'Level: 15\r?\n    Reference: (.+?)\r?$', aur, re.M)}
+assert len(AURORA) == 28, f'{len(AURORA)} Master tomes in Aurora\'s list, rerun tools/22'
+# Master Entropy kept off every list and out of Aurora's (tools/22): Summon Gargoyle Guardian, carried by Gargoyles in
+# Enderal's boss; Call the Glacier Hound and Summon Sun Fylgja, the Myths and Legends reward chest's (Prophecy owns
+# that chest, _00E_NQ29_BossChest 14BECE, and it is never written here).
+ENEMY_ONLY.update({'000874:GargoylesInEnderal.esp': 'Summon Gargoyle Guardian',
+                   f'41EC84:{TVR}': 'Call the Glacier Hound', f'414A09:{TVR}': 'Summon Sun Fylgja'})
+assert not any(f'Reference: {fk}' in aur for fk in ENEMY_ONLY)
+EXCLUSIVE = {**SUNWRIGHT, **TORIUS, **GABRIELLE, **ENVY, **AURORA, **ENEMY_ONLY}
+assert len(EXCLUSIVE) == len(SUNWRIGHT) + len(TORIUS) + len(GABRIELLE) + len(ENVY) + len(AURORA) + len(ENEMY_ONLY)
 
 total = 0
 for p in sorted(glob.glob(os.path.join(LI, '*.yaml'))):
@@ -157,7 +173,7 @@ for tree, hexid, plugin, want in FOREIGN_CONT:
     save(os.path.join(ESP, 'Containers', os.path.basename(src[0])), t)
     total += want
     print(f'{os.path.basename(src[0])[:-5]}: -{want} (new override)')
-assert total, 'nothing to take out: rerun 04, 08, 15, 16, 17, 18, 19, 20 and 21 first'
+assert total, 'nothing to take out: rerun 04, 08, 15, 16, 17, 18, 19, 20, 21 and 22 first'
 
 # No other list this plugin writes may still name one.
 for p in glob.glob(os.path.join(ESP, '**', '*.yaml'), recursive=True):
@@ -167,4 +183,4 @@ for p in glob.glob(os.path.join(ESP, '**', '*.yaml'), recursive=True):
     if 'Entries:' in t or 'Items:' in t:
         left = [n for fk, n in EXCLUSIVE.items() if re.search(rf'(Reference|Item): {re.escape(fk)}\r?$', t, re.M)]
         assert not left, (os.path.basename(p), left)
-print(f'{total} entries taken out; {len(SUNWRIGHT)} tomes only at Sunwright, {len(TORIUS)} only at Torius, {len(GABRIELLE)} only at Gabrielle, {len(ENVY)} only at Sister Envy, {len(ENEMY_ONLY)} only on enemies')
+print(f'{total} entries taken out; {len(SUNWRIGHT)} tomes only at Sunwright, {len(TORIUS)} only at Torius, {len(GABRIELLE)} only at Gabrielle, {len(ENVY)} only at Sister Envy, {len(AURORA)} only at Aurora, {len(ENEMY_ONLY)} only on enemies')
