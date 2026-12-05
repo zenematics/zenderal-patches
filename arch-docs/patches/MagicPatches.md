@@ -237,6 +237,20 @@ Psionics is forbidden in Enderal, and Triumvirate 2.0 places those five in a sta
 grants is among the additions (Prophecy grants only Shadow, Druid and Shaman spells). The added tomes keep their other
 sources: Apocalypse's Master tier stays loot elsewhere, and the Cleric tomes stay at Torius.
 
+**2026-12-05 (curator): every Master Light Magic spell in the list.** Sunwright's quest lowers the Master list's
+none-chance, so that list should hold every Master Light Magic spell players can get (the website's Light Magic page,
+live ranks only). Nine tomes were missing and `tools/15`'s `EXTRA` table adds them, asserting each tome's name:
+
+| Spell | Master tome → 000A07 | Lower ranks → 000A06 (stocked from the start) |
+|---|---|---|
+| Aegis (Kata Spell Package) | Rank IV `00D23D` | I `00D239` at 10, II `00D23B` at 20, III `00D23C` at 30 |
+| Holy Sun Burst (Kata Spell Package) | Rank III `006198` | I `006190` at 20, II `006194` at 30 |
+| Spirit of the Sun (Triumvirate Druid) | `41EC89` | none |
+| Shield of Awe (Triumvirate Shaman) | `414A04` | none |
+
+Both Triumvirate spells are not Prophecy grants (Prophecy keeps them in `TVR_Tomes_Litem_All`), so they may be sold.
+The Kata tome FormKeys are the ones EGO's Kata patch distributes. 000A06 is now 72 entries and 000A07 is 20.
+
 **Magic Patches now masters `The Sunfire's Light.esp`** (eleven masters), so it must load after it. In the Ultra order
 of 2026-12-04 the Sunfire's Light loads at 498 and Magic Patches at 380. The curator's next list update moves it
 before Magic Patches; until then Magic Patches will not load. Ship them together.

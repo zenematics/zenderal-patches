@@ -19,6 +19,13 @@ instead. Tier from the book's EditorID digits: 000 -> Level 1, 025 -> 10, 050 ->
 entries, plus the new ones appended. No tome Prophecy grants is among them (Prophecy grants Shadow, Druid and Shaman
 spells only; asserted below).
 
+Curator (2026-12-05): Sunwright's quest unlocks the Master list, so it should hold every Master Light Magic spell the
+list makes obtainable (the website's Light Magic page, live ranks only); a Master spell's lower ranks go into 000A06 so
+he stocks them from the start, at their tier's level. Missing until now: Kata's Aegis I-IV and Holy Sun Burst I-III (the
+Spell Package lines EGO's Kata patch distributes) and Triumvirate's Spirit of the Sun and Shield of Awe (Druid/Shaman
+Master tomes; not Prophecy grants: Prophecy keeps them in TVR_Tomes_Litem_All). EXTRA lists them; each tome's name
+is asserted, so a renamed rank fails here.
+
 Inputs (serialize with /spriggit-decompile-reference): reference/mods/SunfiresLight, Apocalypse, Triumvirate, EGO/esp,
 reference/base/Skyrim + EnderalFS. Writes the two LeveledItems/*_The Sunfire's Light.esp.yaml files only.
 """
@@ -107,6 +114,33 @@ for tier, ed, fk in apoc + cleric:
         add[MASTER_LIST].append(new_entry(1, fk))
     else:
         add[LIGHT_LIST].append(new_entry(TIER_LEVEL[tier], fk))
+
+KSP = 'KataPUMBSpellPack.esp'
+# tome FormKey, the tome's name as the winning record has it, Sunwright list level (None = the Master list)
+EXTRA = [
+    (f'00D239:{KSP}', 'Aegis (Rank I)', 10), (f'00D23B:{KSP}', 'Aegis (Rank II)', 20),
+    (f'00D23C:{KSP}', 'Aegis (Rank III)', 30), (f'00D23D:{KSP}', 'Aegis (Rank IV)', None),
+    (f'006190:{KSP}', 'Holy Sun Burst (Rank I)', 20), (f'006194:{KSP}', 'Holy Sun Burst (Rank II)', 30),
+    (f'006198:{KSP}', 'Holy Sun Burst (Rank III)', None),
+    (f'41EC89:{TVR}', 'Spirit of the Sun', None), (f'414A04:{TVR}', 'Shield of Awe', None),
+]
+
+
+def tome_name(fk):
+    hexid, plugin = fk.split(':', 1)
+    for tree in ('KataEGOPatch', 'KataPUMB', 'Triumvirate'):
+        hits = glob.glob(os.path.join(REF, 'mods', tree, 'Books', f'* - {hexid}_{plugin}.yaml'))
+        if hits:
+            return re.search(r"^  Value: '?Spell Tome: (.+?)'?\r?$", read(hits[0]), re.M).group(1)
+    raise SystemExit(f'{fk} not in reference')
+
+
+for fk, name, level in EXTRA:
+    assert tome_name(fk) == name, (fk, tome_name(fk), name)
+    if level is None:
+        add[MASTER_LIST].append(new_entry(1, fk))
+    else:
+        add[LIGHT_LIST].append(new_entry(level, fk))
 
 dropped = 0
 for hexid in (LIGHT_LIST, MASTER_LIST):

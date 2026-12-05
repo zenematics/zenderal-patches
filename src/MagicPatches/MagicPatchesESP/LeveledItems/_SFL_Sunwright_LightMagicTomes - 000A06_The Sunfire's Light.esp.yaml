@@ -272,3 +272,23 @@ Entries:
     Level: 30
     Reference: 41EC74:Triumvirate - Mage Archetypes.esp
     Count: 1
+- Data:
+    Level: 10
+    Reference: 00D239:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 20
+    Reference: 00D23B:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 30
+    Reference: 00D23C:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 20
+    Reference: 006190:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 30
+    Reference: 006194:KataPUMBSpellPack.esp
+    Count: 1
