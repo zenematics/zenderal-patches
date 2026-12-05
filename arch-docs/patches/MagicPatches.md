@@ -307,9 +307,28 @@ their only merchant, so moving them would have stranded 17 Druid/Shaman spells).
 enemy that carries it: Fireball III on EGO's dragon `_40E_Drache 127B47`, Chain Lightning III on Myths and Legends VI's
 Seeker `DLC2EncSeeker01` (their NPC records are left alone). `tools/19`'s `ENEMY_ONLY` keeps them out of Torius' list
 (90 tomes, 24 Master) and `tools/20`'s `ENEMY_ONLY` group strips them from every list, with no keeper. Their lower ranks
-stay at Torius. Solar Ray and Holy Fire
-(Triumvirate Cleric, unranked Novice/Apprentice Elementalism) stay at Torius inside Triumvirate's bundles. No tome lost
-its last source (website importer, 283 unobtainable before and after).
+stay at Torius.
+
+Solar Ray and Holy Fire (Triumvirate Cleric, unranked Novice/Apprentice Elementalism) stay at Torius inside Triumvirate's
+bundles. No tome lost its last source (website importer, 283 unobtainable before and after).
+
+**Myths and Legends creatures (curator, same day).** Each mythical creature of Enderal's "Myths and Legends" quest
+(NQ29) carries one themed Master tome, found nowhere else:
+
+| Creature | NPC | Tome | Theme |
+|---|---|---|---|
+| The Blind Miner | `14BEC7` | Thrumming Stone | senses tremors in the rock |
+| The Steel Warden | `14BF0C` | Battletide | steals armour |
+| The Ash Widow | `14BF31` | Volcano | ash and fire |
+| The Triceratops | `14CE2F` | Acceleration Rune | its charge |
+| Arveldhiin the Wanderer | `14DA48` | Wind Running | the wanderer |
+
+The Forgotten One (Myths and Legends VI) keeps its Chain Lightning III. **Given by SPID**,
+`spid/Zenderal - Myths and Legends Tomes_DISTR.ini` (archive root, through the manifest's `files`), not by NPC
+overrides: EGO, Zenderal - Flintlock Overhaul (Ash Widow, Arveldhiin) and Steel Warden Replacer - EGO (loads after
+Magic Patches) win those records. `tools/20`'s `MYTHS` adds the five to `ENEMY_ONLY` and asserts the ini names exactly
+them; `tools/19` keeps Thrumming Stone and Volcano out of Torius' list (now 88 tomes, 22 Master). The other three had
+been in `ZP_Apoc_Tomes_R100`. Unverified in game: check the SPID log's `Registered` line and loot each creature.
 
 Regeneration order: 02 → 03 → 11 → 14, 04, 08, 15, 16, 17, 18, 19, 20; then Kata Fixes `tools/01`.
 
