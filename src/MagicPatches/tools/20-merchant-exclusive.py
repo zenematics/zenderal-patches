@@ -87,10 +87,17 @@ assert not missing, f'not in Sunwright\'s Master list, rerun tools/15: {missing}
 # Torius (tools/19): his Master Elementalism tomes are ZP_Torius_ElementalismTomes' Level-15 entries.
 tor = read(glob.glob(os.path.join(LI, f'* - {KEEPERS["Torius"]}'))[0])
 TORIUS = {m.group(1): 'Master Elementalism' for m in re.finditer(r'Level: 15\r?\n    Reference: (.+?)\r?$', tor, re.M)}
-assert len(TORIUS) == 24, f'{len(TORIUS)} Master tomes in Torius\' list, rerun tools/19'
+assert len(TORIUS) == 22, f'{len(TORIUS)} Master tomes in Torius\' list, rerun tools/19'
 # Not sold anywhere (curator, 2026-12-05): each only on the one enemy that carries it, whose NPC record we leave alone.
 ENEMY_ONLY = {'134821:Skyrim.esm': 'Chain Lightning (Rank III)',    # Myths and Legends VI's Seeker DLC2EncSeeker01
               '13E3CE:Skyrim.esm': 'Fireball (Rank III)'}           # EGO's dragon _40E_Drache 127B47
+# The Myths and Legends quest creatures' themed tomes, given to them by SPID (MYTHS_INI below).
+MYTHS = {f'03C530:{APO}': 'Thrumming Stone', f'05F257:{APO}': 'Battletide', f'047345:{APO}': 'Volcano',
+         f'03C52B:{APO}': 'Acceleration Rune', f'03C52D:{APO}': 'Wind Running'}
+ENEMY_ONLY.update(MYTHS)
+MYTHS_INI = os.path.join(ROOT, 'src', 'MagicPatches', 'spid', 'Zenderal - Myths and Legends Tomes_DISTR.ini')
+spid = {f'{int(h, 16):06X}:{pl}' for h, pl in re.findall(r'^Item = 0x([0-9A-F]+)~([^|]+)\|', read(MYTHS_INI), re.M)}
+assert spid == set(MYTHS), (spid, set(MYTHS))
 assert not set(ENEMY_ONLY) & set(TORIUS) and not any(f'Reference: {fk}' in tor for fk in ENEMY_ONLY)
 EXCLUSIVE = {**SUNWRIGHT, **TORIUS, **ENEMY_ONLY}
 assert len(EXCLUSIVE) == len(SUNWRIGHT) + len(TORIUS) + len(ENEMY_ONLY)

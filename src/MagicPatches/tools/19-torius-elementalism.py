@@ -33,7 +33,11 @@ TORIUS_LIST = f'000800:{ME}'
 # Curator (2026-12-05): two Master tomes are not sold at all, only carried by one enemy each (tools/20 strips them from
 # every list): Chain Lightning III by Myths and Legends VI's Seeker DLC2EncSeeker01, Fireball III by EGO's dragon
 # _40E_Drache 127B47. They stay in TOMES (still asserted) but are left out of Torius' list.
-ENEMY_ONLY = {'134821:Skyrim.esm': 'Chain Lightning (Rank III)', '13E3CE:Skyrim.esm': 'Fireball (Rank III)'}
+# Same day: Thrumming Stone (the Blind Miner) and Volcano (the Ash Widow) go to two Myths and Legends quest creatures,
+# by SPID (spid/Zenderal - Myths and Legends Tomes_DISTR.ini; tools/20 lists all of them).
+ENEMY_ONLY = {'134821:Skyrim.esm': 'Chain Lightning (Rank III)', '13E3CE:Skyrim.esm': 'Fireball (Rank III)',
+              '03C530:Apocalypse - Magic of Skyrim.esp': 'Thrumming Stone',
+              '047345:Apocalypse - Magic of Skyrim.esp': 'Volcano'}
 LEVEL = {'Novice': 1, 'Apprentice': 1, 'Adept': 1, 'Expert': 1, 'Master': 15, 'Mystical': 20}
 ELEM_PERKS = {'0F2CA8': 'Novice', '0C44BF': 'Apprentice', '0C44C0': 'Adept', '0C44C1': 'Expert', '0C44C2': 'Master'}
 
@@ -168,7 +172,7 @@ for fk, name, tier in TOMES:
         perk = re.search(r'^HalfCostPerk: ([0-9A-F]{6}):Skyrim\.esm\r?$', s, re.M).group(1)
         assert ELEM_PERKS.get(perk) == tier, (name, perk, tier)
 
-assert all(ENEMY_ONLY[fk] == n for fk, n, _ in TOMES if fk in ENEMY_ONLY) and len(ENEMY_ONLY) == 2
+assert all(ENEMY_ONLY[fk] == n for fk, n, _ in TOMES if fk in ENEMY_ONLY) and len(ENEMY_ONLY) == 4
 SOLD = [row for row in TOMES if row[0] not in ENEMY_ONLY]
 NL = '\n'
 lv = (f'FormKey: {TORIUS_LIST}{NL}EditorID: ZP_Torius_ElementalismTomes{NL}Flags:{NL}'

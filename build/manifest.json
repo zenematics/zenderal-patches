@@ -27,6 +27,12 @@
           "yamlSource": "src/MagicPatches/MagicPatchesESP",
           "dest": "Zenderal - Magic Patches.esp"
         }
+      ],
+      "files": [
+        {
+          "from": "src/MagicPatches/spid/Zenderal - Myths and Legends Tomes_DISTR.ini",
+          "to": ""
+        }
       ]
     },
     {
