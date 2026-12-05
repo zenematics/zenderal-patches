@@ -20,7 +20,10 @@ One entry per line in LINES; each rank lists the records to change. Every edit i
                                                Apprentice, 21 -> 45. Tome 55 -> 110.
     Rank III  Evil Twin (Apocalypse)           while concentrating, images of every nearby enemy attack them.
                                                Adept, 27/s (unchanged).
-    Rank IV   Mirror Entity (Apocalypse)       you control an image of a humanoid; you can still cast. Master, 148
+    Rank IV   Spectral Warband (Apocalypse)    images of every ally in combat within 75 ft fight for 60 s (the
+                                               Phasmalists' theme: allies). Master -> Expert, 216 -> 120. Tome
+                                               420 -> 300. Loot only (unchanged).
+    Rank V    Mirror Entity (Apocalypse)       you control an image of a humanoid; you can still cast. Master, 148
                                                (unchanged); loot only (unchanged).
                                                Each Apocalypse rank's main effect is renamed Create Illusion; the
                                                "- FX" effects, Pale Shadow's scroll and staff and Mirror Entity's
@@ -80,9 +83,14 @@ LINES = {
          ('Books', f'03E605:{APO}', {'name': ('Spell Tome: Evil Twin', 'Spell Tome: Create Illusion (Rank III)'),
                                      'text': [('Evil Twin', 'Create Illusion (Rank III)')]}),
          ('MagicEffects', f'020FD4:{APO}', {'name': ('Evil Twin', 'Create Illusion')})],
-        [('Spells', f'037E1A:{APO}', {'name': ('Mirror Entity', 'Create Illusion (Rank IV)')}),
-         ('Books', f'03E612:{APO}', {'name': ('Spell Tome: Mirror Entity', 'Spell Tome: Create Illusion (Rank IV)'),
-                                     'text': [('Mirror Entity', 'Create Illusion (Rank IV)')]}),
+        [('Spells', f'085579:{APO}', {'name': ('Spectral Warband', 'Create Illusion (Rank IV)'), 'cost': 120,
+                                      'tier': ('Illusion', 'Expert')}),
+         ('Books', f'08970E:{APO}', {'name': ('Spell Tome: Spectral Warband', 'Spell Tome: Create Illusion (Rank IV)'),
+                                     'value': 300, 'text': [('Spectral Warband', 'Create Illusion (Rank IV)')]}),
+         ('MagicEffects', f'085576:{APO}', {'name': ('Spectral Warband', 'Create Illusion')})],
+        [('Spells', f'037E1A:{APO}', {'name': ('Mirror Entity', 'Create Illusion (Rank V)')}),
+         ('Books', f'03E612:{APO}', {'name': ('Spell Tome: Mirror Entity', 'Spell Tome: Create Illusion (Rank V)'),
+                                     'text': [('Mirror Entity', 'Create Illusion (Rank V)')]}),
          ('MagicEffects', f'037E19:{APO}', {'name': ('Mirror Entity', 'Create Illusion')})],
     ],
 }

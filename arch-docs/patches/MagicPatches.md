@@ -319,10 +319,11 @@ with 0 errors; no other script of that name is on the import path. Not tested in
 | I | Create Illusion (EGO `001CCE`) | summons a decoy ("Illusion", `XionIllu2`) that distracts enemies for 30 s | 53 → **25**, Apprentice → **Novice** | 50 → **40** gold |
 | II | Pale Shadow (Apocalypse `08558A`) | the target enemy is attacked by its own image (same damage, 1 Health) | 21 → **45**, Novice → **Apprentice** | 55 → **110** gold |
 | III | Evil Twin (Apocalypse `037332`) | while concentrating, images of every nearby enemy attack them | 27/s, Adept (unchanged) | 210 (unchanged) |
-| IV | Mirror Entity (Apocalypse `037E1A`) | you control an image of a humanoid; you can still cast | 148, Master (unchanged) | 480; loot only (unchanged) |
+| IV | Spectral Warband (Apocalypse `085579`) | images of every ally in combat within 75 ft (followers, summons, friendly guards) fight for 60 s; nothing without allies. Curator: Phasmalists already create allies, so it sits below the top rank | 216 → **120**, Master → **Expert** | 420 → **300**; loot only (unchanged) |
+| V | Mirror Entity (Apocalypse `037E1A`) | you control an image of a humanoid; you can still cast | 148, Master (unchanged) | 480; loot only (unchanged) |
 
 Each Apocalypse rank's main effect is renamed Create Illusion (the "- FX" effects, Pale Shadow's scroll and staff and
-Mirror Entity's scroll keep their names). Distribution unchanged. **Unresolved References Cleanup also overrides Pale
-Shadow's and Evil Twin's effects** (`085582`, `020FD4`, minus dangling `09E0C9:Skyrim.esm`) and loads last, so 17 starts
+the Warband's and Mirror Entity's scrolls keep their names). Distribution unchanged. **Unresolved References Cleanup also overrides Pale
+Shadow's, Evil Twin's and the Warband's effects** (`085582`, `020FD4`, `085576`, minus dangling `09E0C9:Skyrim.esm`) and loads last, so 17 starts
 from its copy wherever it has one; until it is regenerated (00a → 00b → 01) after this Magic Patches is deployed, those
-two effects show their old names in the active-effects list. Not tested in game.
+three effects show their old names in the active-effects list. Not tested in game.

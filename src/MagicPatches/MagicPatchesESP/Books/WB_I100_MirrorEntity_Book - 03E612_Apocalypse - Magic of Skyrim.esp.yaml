@@ -2,7 +2,7 @@ FormKey: 03E612:Apocalypse - Magic of Skyrim.esp
 EditorID: WB_I100_MirrorEntity_Book
 Name:
   TargetLanguage: English
-  Value: 'Spell Tome: Create Illusion (Rank IV)'
+  Value: 'Spell Tome: Create Illusion (Rank V)'
 Model:
   File: Clutter\Books\SpellTomeIllusionLowPoly.nif
   Data: 0x020000000000000000000000
@@ -11,7 +11,7 @@ BookText:
   Value: >-
     <font face'$HandwrittenFont'><font size='40'><p align='center'>
 
-    Create Illusion (Rank IV)
+    Create Illusion (Rank V)
 Keywords:
 - 0937A2:Skyrim.esm
 - 0937A5:Skyrim.esm
