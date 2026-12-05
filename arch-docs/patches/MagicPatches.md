@@ -251,6 +251,15 @@ live ranks only). Nine tomes were missing and `tools/15`'s `EXTRA` table adds th
 Both Triumvirate spells are not Prophecy grants (Prophecy keeps them in `TVR_Tomes_Litem_All`), so they may be sold.
 The Kata tome FormKeys are the ones EGO's Kata patch distributes. 000A06 is now 72 entries and 000A07 is 20.
 
+**Light Magic only, no unranked low tiers (2026-12-05, curator).** `tools/15` finally filters both lists: a tome stays
+only if its spell's winning half-cost perk is a Restoration (Light Magic) one, and a Novice/Apprentice spell only if it
+is a rank of a line ("(Rank N)" in its name: Blessing of Life I and II stay, Wild Healing goes). 18 out, asserted
+(8 off-school + 10 unranked): Triumvirate's holy-fire Cleric spells Solar Ray, Holy Fire, Consecrated Ground, Holy Shock
+and Storm of Vengeance (Elementalism) and Protection from Magic I-III (Mentalism); Aid, Aura of Might, Bone Spirit,
+Circle of Strength, Wild Healing, Lamb of Irlanda, Leech Seed, Necroplague, Slay Living, Welling Blood. All stay
+obtainable elsewhere (Torius, the Apocalypse merchants, loot). 000A06 is 54 entries, 000A07 20; Sunwright sells 74
+spells in all. Mystic Wind stays (its half-cost perk is Master).
+
 **Sunwright-only (2026-12-05, curator: "master light magic spells can ONLY be found with Magister Adrian Sunwright
 after his quest").** `tools/15` also moves Elixir IV (the mod files it at Level 35 in 000A06) into 000A07, so all 20
 live Master Light Magic tomes sit behind the quest. `tools/19-sunwright-exclusive.py` (runs last) takes those 20 out of

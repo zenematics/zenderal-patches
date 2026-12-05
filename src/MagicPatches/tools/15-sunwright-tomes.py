@@ -147,6 +147,34 @@ for fk, name, level in EXTRA:
 MOVE_TO_MASTER = ['01FEB2:Enderal - Forgotten Stories.esm']
 add[MASTER_LIST] += [new_entry(1, fk) for fk in MOVE_TO_MASTER]
 
+# Curator (2026-12-05): Sunwright sells Light Magic only, and no unranked Novice/Apprentice spell (Blessing of Life I
+# and II stay, Wild Healing goes). School and tier come from the winning spell's half-cost perk (EGO's and our
+# reschooling tools keep it in step with the spell's school); "ranked" = "(Rank N)" in the spell's name.
+LIGHT_PERKS = {'0F2CAA': 'Novice', '0C44C7': 'Apprentice', '0C44C8': 'Adept', '0C44C9': 'Expert', '0C44CA': 'Master'}
+ESP = os.path.join(ROOT, 'src', 'MagicPatches', 'MagicPatchesESP')
+TREES = [('base', 'Skyrim'), ('base', 'EnderalFS'), ('mods', 'EGO', 'esp'), ('mods', 'KataPUMB'), ('mods', 'KataEGOPatch'),
+         ('mods', 'Apocalypse'), ('mods', 'Triumvirate'), ('mods', 'TriumvirateEnderalPatch')]
+all_books = index(*(os.path.join(REF, *p, 'Books') for p in TREES), os.path.join(ESP, 'Books'))
+all_spells = index(*(os.path.join(REF, *p, 'Spells') for p in TREES), os.path.join(ESP, 'Spells'))
+
+
+def stocked(book_fk):
+    """(keep?, why) for a tome on Sunwright's lists."""
+    sp = re.search(r'^\s+Spell: (.+?)\r?$', all_books[book_fk], re.M).group(1)
+    s = all_spells[sp]
+    name = re.search(r"^Name:\r?\n(?:  .*\r?\n)*?\s+(?:Value|String): '?(.+?)'?\r?$", s, re.M).group(1)
+    perk = re.search(r'^HalfCostPerk: ([0-9A-F]{6}):Skyrim\.esm\r?$', s, re.M).group(1)
+    tier = LIGHT_PERKS.get(perk)
+    if not tier:
+        return False, f'{name}: not Light Magic'
+    if tier in ('Novice', 'Apprentice') and '(Rank ' not in name:
+        return False, f'{name}: {tier}, unranked'
+    return True, name
+
+
+EXPECTED['off_school'] = 8          # Triumvirate's 5 holy fire (Elementalism), Protection from Magic I-III (Mentalism)
+EXPECTED['unranked_low'] = 10
+off = {'not Light Magic': 0, 'unranked': 0}
 dropped = moved = 0
 for hexid in (LIGHT_LIST, MASTER_LIST):
     src = one(os.path.join(REF, 'mods', 'SunfiresLight', 'LeveledItems'), f'* - {hexid}_{SFL}.yaml')
@@ -164,9 +192,20 @@ for hexid in (LIGHT_LIST, MASTER_LIST):
     t = t.rstrip('\n') + '\n' + ''.join(add[hexid])
     n = len(entries(t))
     assert n == len(before) - len(gone) + len(add[hexid]) and n <= 255, (hexid, n)
+    cut = []
+    for m, ref in entries(t):
+        keep, why = stocked(ref)
+        if not keep:
+            cut.append(m)
+            off['not Light Magic' if why.endswith('not Light Magic') else 'unranked'] += 1
+            print(f'  {hexid} out: {why}')
+    for m in reversed(cut):
+        t = t[:m.start()] + t[m.end():]
+    n -= len(cut)
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, os.path.basename(src)), 'w', encoding='utf-8', newline='\n') as f:
         f.write(t)
     print(f'{hexid}: {len(before)} - {len(gone)} retired + {len(add[hexid])} -> {n}  ({os.path.basename(src)[:-5]})')
 assert dropped == EXPECTED['retired'], dropped
 assert moved == len(MOVE_TO_MASTER), moved
+assert off == {'not Light Magic': EXPECTED['off_school'], 'unranked': EXPECTED['unranked_low']}, off
