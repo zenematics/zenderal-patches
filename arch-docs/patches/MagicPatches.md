@@ -303,8 +303,11 @@ their only merchant, so moving them would have stranded 17 Druid/Shaman spells).
   Level-15 entries of `000800`). Torius' took 12–14 entries each out of trader D, Emberlord D, loot D and
   `ZP_Apoc_Tomes_R100`, and 6 out of LEE's L40 reward list (9 in all there now).
 
-Still carried by two enemies, left alone because their NPC records belong to other mods: Fireball III by EGO's dragon
-`_40E_Drache 127B47`, Chain Lightning III by Myths and Legends VI's Seeker `DLC2EncSeeker01`. Solar Ray and Holy Fire
+**Enemy-only (curator, same day):** Fireball III and Chain Lightning III are sold by no one. Each is found only on the
+enemy that carries it: Fireball III on EGO's dragon `_40E_Drache 127B47`, Chain Lightning III on Myths and Legends VI's
+Seeker `DLC2EncSeeker01` (their NPC records are left alone). `tools/19`'s `ENEMY_ONLY` keeps them out of Torius' list
+(90 tomes, 24 Master) and `tools/20`'s `ENEMY_ONLY` group strips them from every list, with no keeper. Their lower ranks
+stay at Torius. Solar Ray and Holy Fire
 (Triumvirate Cleric, unranked Novice/Apprentice Elementalism) stay at Torius inside Triumvirate's bundles. No tome lost
 its last source (website importer, 283 unobtainable before and after).
 

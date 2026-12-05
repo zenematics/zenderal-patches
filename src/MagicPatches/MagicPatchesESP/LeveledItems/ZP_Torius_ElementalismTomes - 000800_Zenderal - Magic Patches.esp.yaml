@@ -266,10 +266,6 @@ Entries:
     Count: 1
 - Data:
     Level: 15
-    Reference: 134821:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 15
     Reference: 0142F0:KataPUMBSpellPack.esp
     Count: 1
 - Data:
@@ -291,10 +287,6 @@ Entries:
 - Data:
     Level: 15
     Reference: 006165:KataPUMBSpellPack.esp
-    Count: 1
-- Data:
-    Level: 15
-    Reference: 13E3CE:Skyrim.esm
     Count: 1
 - Data:
     Level: 15

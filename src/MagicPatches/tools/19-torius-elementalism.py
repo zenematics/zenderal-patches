@@ -30,6 +30,10 @@ ESP = os.path.join(ROOT, 'src', 'MagicPatches', 'MagicPatchesESP')
 LI = os.path.join(ESP, 'LeveledItems')
 ME = 'Zenderal - Magic Patches.esp'
 TORIUS_LIST = f'000800:{ME}'
+# Curator (2026-12-05): two Master tomes are not sold at all, only carried by one enemy each (tools/20 strips them from
+# every list): Chain Lightning III by Myths and Legends VI's Seeker DLC2EncSeeker01, Fireball III by EGO's dragon
+# _40E_Drache 127B47. They stay in TOMES (still asserted) but are left out of Torius' list.
+ENEMY_ONLY = {'134821:Skyrim.esm': 'Chain Lightning (Rank III)', '13E3CE:Skyrim.esm': 'Fireball (Rank III)'}
 LEVEL = {'Novice': 1, 'Apprentice': 1, 'Adept': 1, 'Expert': 1, 'Master': 15, 'Mystical': 20}
 ELEM_PERKS = {'0F2CA8': 'Novice', '0C44BF': 'Apprentice', '0C44C0': 'Adept', '0C44C1': 'Expert', '0C44C2': 'Master'}
 
@@ -164,10 +168,12 @@ for fk, name, tier in TOMES:
         perk = re.search(r'^HalfCostPerk: ([0-9A-F]{6}):Skyrim\.esm\r?$', s, re.M).group(1)
         assert ELEM_PERKS.get(perk) == tier, (name, perk, tier)
 
+assert all(ENEMY_ONLY[fk] == n for fk, n, _ in TOMES if fk in ENEMY_ONLY) and len(ENEMY_ONLY) == 2
+SOLD = [row for row in TOMES if row[0] not in ENEMY_ONLY]
 NL = '\n'
 lv = (f'FormKey: {TORIUS_LIST}{NL}EditorID: ZP_Torius_ElementalismTomes{NL}Flags:{NL}'
       f'- CalculateFromAllLevelsLessThanOrEqualPlayer{NL}- UseAll{NL}Entries:{NL}'
-      + ''.join(f'- Data:{NL}    Level: {LEVEL[tier]}{NL}    Reference: {fk}{NL}    Count: 1{NL}' for fk, _, tier in TOMES))
+      + ''.join(f'- Data:{NL}    Level: {LEVEL[tier]}{NL}    Reference: {fk}{NL}    Count: 1{NL}' for fk, _, tier in SOLD))
 with open(os.path.join(LI, f'ZP_Torius_ElementalismTomes - 000800_{ME}.yaml'), 'w', encoding='utf-8', newline='') as f:
     f.write(lv)
 
@@ -180,5 +186,5 @@ assert TORIUS_LIST not in t and n == 26, n
 t = t.rstrip(NL) + f'{NL}- Data:{NL}    Level: 1{NL}    Reference: {TORIUS_LIST}{NL}    Count: 1{NL}'
 with open(os.path.join(LI, os.path.basename(hook[0])), 'w', encoding='utf-8', newline='') as f:
     f.write(t)
-tiers = collections.Counter(x[2] for x in TOMES)
-print(f'ZP_Torius_ElementalismTomes: {len(TOMES)} tomes {dict(tiers)}; 0302FE: 26 Triumvirate bundles + it')
+tiers = collections.Counter(x[2] for x in SOLD)
+print(f'ZP_Torius_ElementalismTomes: {len(SOLD)} tomes {dict(tiers)}; 0302FE: 26 Triumvirate bundles + it')
