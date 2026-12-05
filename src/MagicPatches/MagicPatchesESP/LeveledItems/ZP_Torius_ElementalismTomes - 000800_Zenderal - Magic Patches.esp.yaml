@@ -22,18 +22,6 @@ Entries:
     Count: 1
 - Data:
     Level: 1
-    Reference: 044F13:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 051529:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 02A426:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 1
     Reference: 0672AB:Skyrim.esm
     Count: 1
 - Data:
@@ -62,19 +50,7 @@ Entries:
     Count: 1
 - Data:
     Level: 1
-    Reference: 12E139:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 1
     Reference: 006151:KataPUMBSpellPack.esp
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 12E131:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 12E135:Skyrim.esm
     Count: 1
 - Data:
     Level: 1

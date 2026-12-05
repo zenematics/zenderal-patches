@@ -174,6 +174,13 @@ for fk, name, tier in TOMES:
 
 assert all(ENEMY_ONLY[fk] == n for fk, n, _ in TOMES if fk in ENEMY_ONLY) and len(ENEMY_ONLY) == 4
 SOLD = [row for row in TOMES if row[0] not in ENEMY_ONLY]
+# Curator (same day, all five merchants): a Novice/Apprentice spell only if it is a rank of a line that reaches a Master
+# rank (in TOMES, the enemy-only Masters included). Out: Flame Bite, Grounding and Ice Breath I-II (they stop at Expert
+# VI; still sold elsewhere).
+MASTER_LINES = {n.split(' (Rank ')[0] for _, n, tier in TOMES if tier == 'Master' and '(Rank ' in n}
+low_out = [n for _, n, tier in SOLD if tier in ('Novice', 'Apprentice') and n.split(' (Rank ')[0] not in MASTER_LINES]
+assert sorted(low_out) == sorted(f'{s} (Rank {r})' for s in ('Flame Bite', 'Grounding', 'Ice Breath') for r in ('I', 'II')), low_out
+SOLD = [row for row in SOLD if row[1] not in low_out]
 NL = '\n'
 lv = (f'FormKey: {TORIUS_LIST}{NL}EditorID: ZP_Torius_ElementalismTomes{NL}Flags:{NL}'
       f'- CalculateFromAllLevelsLessThanOrEqualPlayer{NL}- UseAll{NL}Entries:{NL}'

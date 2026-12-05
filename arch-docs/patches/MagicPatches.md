@@ -354,9 +354,10 @@ master rank"). Master Mentalism is hers alone; Mystical tomes only if Mentalism.
   overrides Triumvirate's `TVR_Tomes_Litem_Druid/Shaman/Shadow_100_Alteration` (`438212`/`4381D3`/`4381ED`, one tome each,
   now empty); LEE's L40 list loses 4 more (13 in all).
 
-Not applied to Sunwright and Torius yet: their rule keeps every RANKED Novice/Apprentice spell (Torius' Flame Bite,
-Grounding, Ice Breath I–II; Sunwright's Circle of Protection, Turn Undead, Life Absorption I–II), whose lines stop
-below Master. Website: Gabrielle sells 79 Mentalism tomes + Mark/Return; no tome lost its last source (283 before and
+**Applied to Sunwright and Torius the same day** (curator): `tools/15` and `tools/19` now keep a Novice/Apprentice
+spell only if its line reaches a Master rank. Out: Sunwright's Circle of Protection, Life Absorption and Turn Undead
+I–II (his normal list is 48 entries); Torius' Flame Bite, Grounding and Ice Breath I–II (his list is 82 tomes). All
+still sold elsewhere. Website: Gabrielle sells 79 Mentalism tomes + Mark/Return; no tome lost its last source (283 before and
 after).
 
 ## Sister Envy sells Psionics (2026-12-05)

@@ -147,8 +147,9 @@ for fk, name, level in EXTRA:
 MOVE_TO_MASTER = ['01FEB2:Enderal - Forgotten Stories.esm']
 add[MASTER_LIST] += [new_entry(1, fk) for fk in MOVE_TO_MASTER]
 
-# Curator (2026-12-05): Sunwright sells Light Magic only, and no unranked Novice/Apprentice spell (Blessing of Life I
-# and II stay, Wild Healing goes). School and tier come from the winning spell's half-cost perk (EGO's and our
+# Curator (2026-12-05): Sunwright sells Light Magic only, and a Novice/Apprentice spell only if it is a rank of a line
+# that reaches a Master rank (Blessing of Life I and II stay; Wild Healing and Turn Undead I-II, whose line stops at
+# Expert, go). School and tier come from the winning spell's half-cost perk (EGO's and our
 # reschooling tools keep it in step with the spell's school); "ranked" = "(Rank N)" in the spell's name.
 LIGHT_PERKS = {'0F2CAA': 'Novice', '0C44C7': 'Apprentice', '0C44C8': 'Adept', '0C44C9': 'Expert', '0C44CA': 'Master'}
 ESP = os.path.join(ROOT, 'src', 'MagicPatches', 'MagicPatchesESP')
@@ -158,22 +159,38 @@ all_books = index(*(os.path.join(REF, *p, 'Books') for p in TREES), os.path.join
 all_spells = index(*(os.path.join(REF, *p, 'Spells') for p in TREES), os.path.join(ESP, 'Spells'))
 
 
-def stocked(book_fk):
-    """(keep?, why) for a tome on Sunwright's lists."""
+def info(book_fk):
+    """(spell name, Light Magic tier or None) of a tome, from the winning spell record."""
     sp = re.search(r'^\s+Spell: (.+?)\r?$', all_books[book_fk], re.M).group(1)
     s = all_spells[sp]
     name = re.search(r"^Name:\r?\n(?:  .*\r?\n)*?\s+(?:Value|String): '?(.+?)'?\r?$", s, re.M).group(1)
     perk = re.search(r'^HalfCostPerk: ([0-9A-F]{6}):Skyrim\.esm\r?$', s, re.M).group(1)
-    tier = LIGHT_PERKS.get(perk)
+    return name, LIGHT_PERKS.get(perk)
+
+
+def line(name):
+    return name.split(' (Rank ')[0]
+
+
+def stocked(book_fk):
+    """(keep?, why) for a tome on Sunwright's lists."""
+    name, tier = info(book_fk)
     if not tier:
         return False, f'{name}: not Light Magic'
-    if tier in ('Novice', 'Apprentice') and '(Rank ' not in name:
-        return False, f'{name}: {tier}, unranked'
+    if tier in ('Novice', 'Apprentice') and ('(Rank ' not in name or line(name) not in MASTER_LINES):
+        return False, f'{name}: {tier}, ' + ('unranked' if '(Rank ' not in name else 'line stops below Master')
     return True, name
 
 
 EXPECTED['off_school'] = 8          # Triumvirate's 5 holy fire (Elementalism), Protection from Magic I-III (Mentalism)
-EXPECTED['unranked_low'] = 10
+EXPECTED['unranked_low'] = 16      # 10 unranked + 6 ranks of lines that stop below Master (curator, same day:
+#                                   Circle of Protection, Life Absorption, Turn Undead I-II)
+# Ranked lines that reach a Master rank: every ranked Master tome on either list (his Master list holds them all)
+refs = [re.search(r'Reference: (.+)', e).group(1) for e in add[LIGHT_LIST] + add[MASTER_LIST]]
+for hexid in (LIGHT_LIST, MASTER_LIST):
+    refs += [r for _, r in entries(read(one(os.path.join(REF, 'mods', 'SunfiresLight', 'LeveledItems'),
+                                             f'* - {hexid}_{SFL}.yaml')).replace('\r\n', '\n')) if not retired(r)]
+MASTER_LINES = {line(n) for n, tier in map(info, refs) if tier == 'Master' and '(Rank ' in n}
 off = {'not Light Magic': 0, 'unranked': 0}
 dropped = moved = 0
 for hexid in (LIGHT_LIST, MASTER_LIST):

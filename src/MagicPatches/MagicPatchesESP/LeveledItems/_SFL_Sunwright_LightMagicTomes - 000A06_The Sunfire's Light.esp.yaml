@@ -9,20 +9,8 @@ Entries:
     Reference: 0F769A:Skyrim.esm
     Count: 1
 - Data:
-    Level: 1
-    Reference: 112679:Skyrim.esm
-    Count: 1
-- Data:
     Level: 5
     Reference: 044F09:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 5
-    Reference: 04DC92:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 5
-    Reference: 135728:Skyrim.esm
     Count: 1
 - Data:
     Level: 7
@@ -37,10 +25,6 @@ Entries:
     Reference: 01FEAF:Enderal - Forgotten Stories.esm
     Count: 1
 - Data:
-    Level: 10
-    Reference: 135730:Skyrim.esm
-    Count: 1
-- Data:
     Level: 14
     Reference: 01F0D8:Enderal - Forgotten Stories.esm
     Count: 1
@@ -51,14 +35,6 @@ Entries:
 - Data:
     Level: 15
     Reference: 0F7699:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 15
-    Reference: 135727:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 16
-    Reference: 12E176:Skyrim.esm
     Count: 1
 - Data:
     Level: 17
