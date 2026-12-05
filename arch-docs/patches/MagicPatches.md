@@ -291,3 +291,23 @@ tool writes their names English-only, which is what the build keeps.
 
 Force Grab's 100 was Mana **per second** (a concentration spell's cost is per second), which nobody could hold.
 Gauntlet's two magic effects are renamed Telekinesis too. Not tested in game.
+
+## Eventuality Grimoire no longer hurts its caster (2026-12-05)
+
+Apocalypse's Eventuality Grimoire (`00C13D`, effect `082F7B`, script `WB_HethothsGrimoire_Script`) places a floating book
+64 units in front of the player and, every 1.25 s for 30 s, re-casts the spell in the player's left hand at a marker
+1000 units ahead: `TriggeredSpell.RemoteCast(CreatedBook, CasterActor, FinisherBox)`. The book is the cast's
+**source** and the player only its blame actor, so the engine's own-spells-don't-hit-you rule (which looks at the source)
+did not cover the player: the curator was being hit by the recasts.
+
+A data-only fix doesn't exist: `ModIncomingSpellMagnitude` has only the Perk Owner and Spell condition tabs (EGO
+`001F8A`, Enderal `_00E_FrozenPerk 0EEE89`), so a perk cannot tell the player's recasts from an enemy's spell.
+
+**Fix (curator's choice): the recast is fired from the player**, `RemoteCast(CasterActor, CasterActor, FinisherBox)`.
+Trade-off: projectiles now leave from the player, not the book; the book is still placed, moved and removed as before.
+Hit Where You Aim re-aims them at the crosshair, the same direction the marker sat in.
+
+`src/MagicPatches/Scripts/source/WB_HethothsGrimoire_Script.psc` is the Champollion decompile of Apocalypse's `.pex`
+(no source ships) with that one line changed; no property added or removed. **Magic Patches now ships a loose
+`Scripts/` folder** (manifest `scripts` block, `.gitignore` exception); loose scripts beat Apocalypse's BSA. Compiles
+with 0 errors; no other script of that name is on the import path. Not tested in game.

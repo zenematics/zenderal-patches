@@ -80,6 +80,8 @@ Thumbs.db
 !src/SkipPrologue/Scripts/compiled/*.pex
 !src/KataFixes/Scripts/compiled/
 !src/KataFixes/Scripts/compiled/*.pex
+!src/MagicPatches/Scripts/compiled/
+!src/MagicPatches/Scripts/compiled/*.pex
 !src/EGO21Compat/Scripts/compiled/
 !src/EGO21Compat/Scripts/compiled/*.pex
 !src/BrawlFixes/Scripts/compiled/
