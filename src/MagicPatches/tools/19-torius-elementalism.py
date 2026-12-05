@@ -10,7 +10,8 @@ Magic and Mentalism spells and the Cleric holy fire, Solar Ray and Holy Fire inc
 
   ZP_Torius_ElementalismTomes 000800 (new, UseAll + CalculateFromAllLevelsLessThanOrEqualPlayer): TOMES below.
     Novice-Expert at Level 1, Master 15 (the trader lists' A-C and D levels), Mystical 20 (EGO's Mystical list).
-  TuriousFlammentrunk_CustomMerchandise 0302FE (override): Triumvirate's record (its Enderal conversion wins it) + 000800.
+  TuriousFlammentrunk_CustomMerchandise 0302FE (override): Triumvirate's record with its bundles replaced by their tomes
+    (always in stock), + 000800.
 Kata Fixes' tools/01 takes the shared trader lists A-D, Mark/Return and EGO's Mystical list out of his chest 118050.
 
 TOMES was taken from the website importer's trace of the installed list plus this branch (2026-12-05): Torius' former
@@ -192,10 +193,41 @@ hook = glob.glob(os.path.join(REF, 'mods', 'TriumvirateEnderalPatch', 'LeveledIt
                               '* - 0302FE_Enderal - Forgotten Stories.esm.yaml'))
 assert len(hook) == 1, hook
 t = read(hook[0]).replace('\r\n', NL)
-n = t.count('- Data:')
-assert TORIUS_LIST not in t and n == 26, n
-t = t.rstrip(NL) + f'{NL}- Data:{NL}    Level: 1{NL}    Reference: {TORIUS_LIST}{NL}    Count: 1{NL}'
+refs = re.findall(r'Reference: (.+)', t)
+assert TORIUS_LIST not in refs and len(refs) == 26, len(refs)
+# Curator (2026-12-05): Torius' Triumvirate tomes always in stock. The hook holds Triumvirate's per-school bundles; the
+# Expert/Master ones (_075_/_100_) carry ChanceNone 1 (= 100%: as records they never stock), so each bundle on the hook is
+# replaced by the tomes in it, read from the bundle's load-order winner (Prophecy's copy where Prophecy takes its granted
+# tomes out, else Triumvirate's Enderal conversion). The hook is UseAll: every tome is then always there. Levels: 1,
+# Master bundles (_100_) 15 as on Torius' own list. tools/23 still takes other merchants' exclusive tomes out of it.
+TVR_TREES = [os.path.join(ROOT, 'src', 'Prophecy', 'ProphecyESP', 'LeveledItems'),
+             os.path.join(REF, 'mods', 'TriumvirateEnderalPatch', 'LeveledItems')]
+TVR_BOOKS = os.path.join(REF, 'mods', 'Triumvirate', 'Books')
+flat, seen = [], set()
+
+
+def flatten(ref, level=1):
+    """The tomes a bundle (nested bundles included) holds, each with its level."""
+    hexid, plugin = ref.split(':', 1)
+    assert plugin == 'Triumvirate - Mage Archetypes.esp', ref
+    src = next((h for d in TVR_TREES for h in glob.glob(os.path.join(d, f'* - {hexid}_{plugin}.yaml'))), None)
+    if src is None:                                  # an item: a tome, or one of the staves the hook sells as they are
+        assert glob.glob(os.path.join(REF, 'mods', 'Triumvirate', '*', f'* - {hexid}_{plugin}.yaml')), ref
+        if ref not in seen:
+            seen.add(ref)
+            flat.append((ref, level))
+        return
+    if '_100_' in os.path.basename(src):
+        level = 15
+    for sub in re.findall(r'Reference: (.+?)\r?$', read(src), re.M):
+        flatten(sub, level)
+
+
+for ref in refs:
+    flatten(ref)
+t = t[:t.index('Entries:')] + f'Entries:{NL}' + ''.join(
+    f'- Data:{NL}    Level: {lv}{NL}    Reference: {tm}{NL}    Count: 1{NL}' for tm, lv in flat + [(TORIUS_LIST, 1)])
 with open(os.path.join(LI, os.path.basename(hook[0])), 'w', encoding='utf-8', newline='') as f:
     f.write(t)
 tiers = collections.Counter(x[2] for x in SOLD)
-print(f'ZP_Torius_ElementalismTomes: {len(SOLD)} tomes {dict(tiers)}; 0302FE: 26 Triumvirate bundles + it')
+print(f'ZP_Torius_ElementalismTomes: {len(SOLD)} tomes {dict(tiers)}; 0302FE: 26 Triumvirate bundles flattened to {len(flat)} tomes + it')

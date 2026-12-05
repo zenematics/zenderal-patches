@@ -5,27 +5,67 @@ Flags:
 Entries:
 - Data:
     Level: 1
-    Reference: 43D320:Triumvirate - Mage Archetypes.esp
+    Reference: 41EC7D:Triumvirate - Mage Archetypes.esp
     Count: 1
 - Data:
     Level: 1
-    Reference: 43D322:Triumvirate - Mage Archetypes.esp
+    Reference: 41EC85:Triumvirate - Mage Archetypes.esp
     Count: 1
 - Data:
     Level: 1
-    Reference: 43D326:Triumvirate - Mage Archetypes.esp
+    Reference: 41EC86:Triumvirate - Mage Archetypes.esp
     Count: 1
 - Data:
     Level: 1
-    Reference: 43D328:Triumvirate - Mage Archetypes.esp
+    Reference: 41EC87:Triumvirate - Mage Archetypes.esp
     Count: 1
 - Data:
     Level: 1
-    Reference: 43D31D:Triumvirate - Mage Archetypes.esp
+    Reference: 414A0A:Triumvirate - Mage Archetypes.esp
     Count: 1
 - Data:
     Level: 1
-    Reference: 43D31E:Triumvirate - Mage Archetypes.esp
+    Reference: 414A0B:Triumvirate - Mage Archetypes.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 414A0C:Triumvirate - Mage Archetypes.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 414A03:Triumvirate - Mage Archetypes.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 414A00:Triumvirate - Mage Archetypes.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 414A02:Triumvirate - Mage Archetypes.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 41EC6D:Triumvirate - Mage Archetypes.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 41EC6E:Triumvirate - Mage Archetypes.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 41EC6C:Triumvirate - Mage Archetypes.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 41EC71:Triumvirate - Mage Archetypes.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 41EC72:Triumvirate - Mage Archetypes.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 41EC73:Triumvirate - Mage Archetypes.esp
     Count: 1
 - Data:
     Level: 1
@@ -61,51 +101,27 @@ Entries:
     Count: 1
 - Data:
     Level: 1
-    Reference: 438211:Triumvirate - Mage Archetypes.esp
+    Reference: 41EC7E:Triumvirate - Mage Archetypes.esp
     Count: 1
 - Data:
     Level: 1
-    Reference: 43821B:Triumvirate - Mage Archetypes.esp
+    Reference: 414A0D:Triumvirate - Mage Archetypes.esp
     Count: 1
 - Data:
     Level: 1
-    Reference: 438212:Triumvirate - Mage Archetypes.esp
+    Reference: 414A01:Triumvirate - Mage Archetypes.esp
     Count: 1
 - Data:
     Level: 1
-    Reference: 43821C:Triumvirate - Mage Archetypes.esp
+    Reference: 41EC6F:Triumvirate - Mage Archetypes.esp
     Count: 1
 - Data:
     Level: 1
-    Reference: 4381D6:Triumvirate - Mage Archetypes.esp
+    Reference: 41EC74:Triumvirate - Mage Archetypes.esp
     Count: 1
 - Data:
-    Level: 1
-    Reference: 4381DE:Triumvirate - Mage Archetypes.esp
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 4381D3:Triumvirate - Mage Archetypes.esp
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 4381E0:Triumvirate - Mage Archetypes.esp
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 438202:Triumvirate - Mage Archetypes.esp
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 43820C:Triumvirate - Mage Archetypes.esp
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 438203:Triumvirate - Mage Archetypes.esp
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 43820D:Triumvirate - Mage Archetypes.esp
+    Level: 15
+    Reference: 41EC70:Triumvirate - Mage Archetypes.esp
     Count: 1
 - Data:
     Level: 1

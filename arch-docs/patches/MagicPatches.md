@@ -357,7 +357,14 @@ master rank"). Master Mentalism is hers alone; Mystical tomes only if Mentalism.
 **Applied to Sunwright and Torius the same day** (curator): `tools/15` and `tools/19` now keep a Novice/Apprentice
 spell only if its line reaches a Master rank. Out: Sunwright's Circle of Protection, Life Absorption and Turn Undead
 I–II (his normal list is 48 entries); Torius' Flame Bite, Grounding and Ice Breath I–II (his list is 82 tomes). All
-still sold elsewhere. Website: Gabrielle sells 79 Mentalism tomes + Mark/Return; no tome lost its last source (283 before and
+still sold elsewhere.
+
+**Torius' Triumvirate tomes always in stock (same day, curator).** Triumvirate's Enderal conversion hangs per-school
+bundles on his hook `0302FE`, nested per tier; the Expert/Master tier bundles (`_075_`, `_100_`) carry `ChanceNone` 1,
+which is 100%: as records they never stocked (the website had counted them as a chance). `tools/19` now replaces each
+bundle on the hook with the tomes in it (recursively, from each bundle's winner: Prophecy's copy where Prophecy takes
+granted tomes out, else the conversion's), Level 1, Master bundles 15; the staves on the hook stay. 35 items, minus
+the 5 Masters `tools/23` keeps to Sunwright and Gabrielle: Torius sells all 104 tomes at every restock. Website: Gabrielle sells 79 Mentalism tomes + Mark/Return; no tome lost its last source (283 before and
 after).
 
 ## Sister Envy sells Psionics (2026-12-05)
