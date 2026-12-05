@@ -1,0 +1,54 @@
+FormKey: 000805:Zenderal - Magic Patches.esp
+EditorID: ZP_Kurro_Tomes
+Flags:
+- CalculateFromAllLevelsLessThanOrEqualPlayer
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 000863:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000864:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00086C:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 04DC93:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 129137:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 044E5F:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 048323:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 04D007:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 01FEBA:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 01FEBB:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 01EFD3:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0F7695:Skyrim.esm
+    Count: 1

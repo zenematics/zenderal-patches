@@ -1,0 +1,62 @@
+FormKey: 000804:Zenderal - Magic Patches.esp
+EditorID: ZP_Tarhutie_Tomes
+Flags:
+- CalculateFromAllLevelsLessThanOrEqualPlayer
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 04DC92:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 135730:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 112679:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E176:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 135728:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 135727:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 001CE3:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0008AC:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 044F13:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E139:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 051529:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E131:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 02A426:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E135:Skyrim.esm
+    Count: 1

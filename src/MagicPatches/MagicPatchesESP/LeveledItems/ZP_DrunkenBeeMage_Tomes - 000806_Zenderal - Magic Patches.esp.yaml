@@ -1,0 +1,50 @@
+FormKey: 000806:Zenderal - Magic Patches.esp
+EditorID: ZP_DrunkenBeeMage_Tomes
+Flags:
+- CalculateFromAllLevelsLessThanOrEqualPlayer
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 137794:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000877:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 118052:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00B34D:KataPUMB_SpellPackage.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00B34B:KataPUMB_SpellPackage.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0083FE:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 11C38C:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 11C392:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0672AA:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137449:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0E426B:Skyrim.esm
+    Count: 1

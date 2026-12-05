@@ -3,12 +3,12 @@
 
 Every Master Entropy spell players can get and the lower ranks of those lines (Novice/Apprentice only there: Summon
 Lost One I-II, the Summon Mystic weapons I-II, Death Spark I-II...; Summon Spirit's EGO ranks Ghostly Horse, Spider and
-Vatyr included). Master Entropy is hers alone (tools/23); no quest lock, the Master tier opens at Level 15. Her
-Triumvirate Warlock bundles on her hook AuroraLeklerk_CustomMerchandise 0302F1 stay as they are (she is the only
+Vatyr included). Master Entropy is hers alone (tools/24); no quest lock, the Master tier opens at Level 15. Her
+Triumvirate Warlock bundles on her hook AuroraLeklerk_CustomMerchandise 0302F1 stay (tools/23 flattens them; she is the only
 merchant for four Warlock Psionics spells; Decrepify already went to Sister Envy). Adept/Expert Entropy spells outside
 the Master lines are not added: the Shrouded Mages and Sister Envy's old lists keep them.
 
-Not in her list, on purpose (curator's enemy/quest-only rule, tools/23 keeps them off every list):
+Not in her list, on purpose (curator's enemy/quest-only rule, tools/24 keeps them off every list):
   Call the Glacier Hound, Summon Sun Fylgja - Triumvirate's Master tomes in the Myths and Legends reward chest
     _00E_NQ29_BossChest 14BECE, which Prophecy owns (and loads after this plugin): they stay that quest's reward.
   Summon Gargoyle Guardian - carried by Gargoyles in Enderal's boss (aaaDLC1EncGargoyleBoss1).

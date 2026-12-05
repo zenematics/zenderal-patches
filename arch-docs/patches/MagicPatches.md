@@ -364,7 +364,7 @@ bundles on his hook `0302FE`, nested per tier; the Expert/Master tier bundles (`
 which is 100%: as records they never stocked (the website had counted them as a chance). `tools/19` now replaces each
 bundle on the hook with the tomes in it (recursively, from each bundle's winner: Prophecy's copy where Prophecy takes
 granted tomes out, else the conversion's), Level 1, Master bundles 15; the staves on the hook stay. 35 items, minus
-the 5 Masters `tools/23` keeps to Sunwright and Gabrielle: Torius sells all 104 tomes at every restock. Website: Gabrielle sells 79 Mentalism tomes + Mark/Return; no tome lost its last source (283 before and
+the 5 Masters `tools/24` keeps to Sunwright and Gabrielle: Torius sells all 104 tomes at every restock. Website: Gabrielle sells 79 Mentalism tomes + Mark/Return; no tome lost its last source (283 before and
 after).
 
 ## Sister Envy sells Psionics (2026-12-05)
@@ -402,12 +402,12 @@ stays with the Shrouded Mages.
   76 tomes (28 Master), each row's name, Conjuration half-cost perk (= Entropy) and tier asserted. Summon Spirit's EGO
   ranks (Ghostly Horse, Spider, Vatyr) are in. It **owns her chest `_00E_Merchant_FS_NQ07_Aurora 024A7C`** (EGO's
   record, the winner) + `000803`.
-- Not hers, kept off every list (`tools/23`'s `ENEMY_ONLY`): **Summon Gargoyle Guardian** (carried by Gargoyles in
+- Not hers, kept off every list (`tools/24`'s `ENEMY_ONLY`): **Summon Gargoyle Guardian** (carried by Gargoyles in
   Enderal's boss), **Call the Glacier Hound** and **Summon Sun Fylgja** (Triumvirate tomes in the Myths and Legends
   reward chest `_00E_NQ29_BossChest 14BECE`, which Prophecy owns and which loads after Magic Patches: they stay that
   quest's reward).
 - Kata Fixes' script `;ZP-REMOVE`s Death Beam VI (Books 5) and Ritual of the Damned (29), 4 lines; `.pex` recompiled.
-- `tools/23-merchant-exclusive.py` (was 22) adds her as the fifth keeper and overrides Triumvirate's
+- `tools/24-merchant-exclusive.py` (was 22, then 23) adds her as the fifth keeper and overrides Triumvirate's
   `Shadow_100_Destruction 4381EE` (Draining Mist, fed Sister Envy), `Warlock_100_Destruction 4381FA` (Hurl Into
   Sinistra), `Druid_100_Conjuration 438217` and `Shaman_100_Conjuration 4381DF` (one tome each), and the Undercity
   Shrouded Mage's hook `Wildmage_Undercity_CustomMerchandise 0302F0` (Apocalypse's record, the winner: Grave Curse IV
@@ -417,7 +417,36 @@ stays with the Shrouded Mages.
 (Old Iniath), Summon Mystic Battleaxe V (Fortress Rockwatch), Bow V (Deep Diggers' Hollow) and Sword V (Agnod). Not
 touched: taking them out means disabling placed references. Website: no tome lost its last source (283).
 
-Regeneration order: 02 → 03 → 11 → 14, 04, 08, 15, 16, 17, 18, 19, 20, 21, 22, 23; then Kata Fixes `tools/01`.
+### Every sold spell has a set merchant (2026-12-05)
+
+Curator: after the five school merchants, 73 spells were still sold only by chance (shared random trader lists).
+Each now has a merchant who always stocks it: Novice/Apprentice in Riverville, Adept/Expert in Ark, and Psionics with
+the Drunken Bee's Shrouded Mage ("Psionics is illegal"). The shared random lists are untouched, so other merchants may
+still roll them. Lines are split by tier (Holy Sun Beam I in Riverville, II–III in Ark; Banish, Death Breath, Soul Trap
+likewise).
+
+- `tools/23-set-merchants.py` writes six lists (`UseAll`, Level 1, Mysticals 20), each tome FormKey + spell name asserted:
+
+  | List | Where it goes | Tomes |
+  |---|---|---|
+  | `ZP_Tarhutie_Tomes 000804` | her hook `Tarhutie_CustomMerchandise 0302F7` (Riverville) | 14: Circle of Protection, Life Absorption, Turn Undead I–II, Holy Sun Beam I, Resistance against Poison I, Flame Bite, Grounding, Ice Breath I–II |
+  | `ZP_Kurro_Tomes 000805` | his hook `Kurro_CustomMerchandise 0302F4` (Riverville general store) | 12: Magelight, Candlelight I–III, Detect Dead/Life, Essence Gift I–II, Spectral Chest I, Water Breathing I |
+  | `ZP_DrunkenBeeMage_Tomes 000806` | chest `ZP_Apoc_Merchant_Wildmage_RivervilleChest 1C1E79` | 11: Silence I, Night Eye, Clairvoyance, both Mantras; Banish I, Death Breath I–II, Soul Trap I, Summon Ancestor, Summon Ghostly Wolf |
+  | `ZP_Ora_Tomes 000807` | her hook `OraSteinschlag_CustomMerchandise 0302E3` (Ark marketplace) | 6: Healing Aura I–II, Holy Sun Beam II–III, Resistance against Poison II, Holy Veil |
+  | `ZP_UndercityMage_Tomes 000808` | the Undercity mage's hook `0302F0` (appended by `tools/24`, which rebuilds that hook) | 20: Banish II–III, Death Breath III, Soul Trap II, Fire/Frost/Mud/Soil Elemental I–II, Elemental Wolf, Ghostly Black Bear, Ghostly War Horse; Mysticals Deathstorm, Summon Abomination, Hysteria, Mindstorm, Purge |
+  | `ZP_Gabor_Tomes 000809` | his hook `GaborGaboff_CustomMerchandise 0302D4` (Ark) | 2: Mysticals Lightblade, Panacea |
+
+  **Owns** `0302F4` and `0302E3` (Apocalypse's records + the list), `0302D4` (FS's empty record + the list), chest
+  `1C1E79` (Apocalypse's record + the list).
+- It also flattens Triumvirate's hooks the way `tools/19` flattens Torius': Tarhutie's `0302F7` (+ her list), Aurora's
+  `0302F1` and Sister Envy's `0302ED`, which it now **owns**: Expert/Master bundles had ChanceNone 100%, so Witch Bolt,
+  Cloudkill, Conjure Ravagor/Magister/Leviathan, Iron Maiden, Life Tap and Shadow Dance were by-chance only. Each
+  bundle is read from Prophecy's copy where Prophecy has one. `tools/24` then strips other merchants' exclusives (4).
+  **Rerun 23 when Prophecy changes a Triumvirate tome list.**
+- Website (`import-tomes.py`): Kurro left `LUCKY` (his hook sells tomes). Result: 0 of 562 sold spells by chance only;
+  626 obtainable, 283 unobtainable unchanged.
+
+Regeneration order: 02 → 03 → 11 → 14, 04, 08, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24; then Kata Fixes `tools/01`.
 
 **Magic Patches now masters `The Sunfire's Light.esp`** (eleven masters), so it must load after it. In the Ultra order
 of 2026-12-04 the Sunfire's Light loads at 498 and Magic Patches at 380. The curator's next list update moves it

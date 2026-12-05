@@ -6,7 +6,7 @@ until his quest is done; tools/15 puts every Master Light Magic spell the list m
 those tomes out of every other source, so the quest is the only way to them:
 
   - every leveled list this plugin writes (the trader lists _00ETraderSpellBooksLevelB-D, Emberlord's three, the four
-    _00E_SpellBooksLoot lists, ZP_Apoc_Tomes_R### and the rest): edited in place, so run this after 04, 08, 15-18;
+    _00E_SpellBooksLoot lists, ZP_Apoc_Tomes_R### and the rest): edited in place, so run this after 04, 08, 15-23;
   - Triumvirate's Cleric/Druid/Shaman _100_Restoration tome lists (Mass Immortality, Spirit of the Sun, Shield of Awe;
     one tome each, they fed Torius): Triumvirate's records (the Enderal conversion's, same filename) minus the tome;
   - Legendary Enemies Enhanced's reward list LEE_RewardSpellTome_L40 (Blessing of Life V, Boon V, Flash Heal V), which
@@ -69,6 +69,8 @@ FOREIGN = [
     # the Undercity Shrouded Mage's hook (Apocalypse's record wins it): Grave Curse IV
     ('Apocalypse', '0302F0', FS, 1),
 ]
+# lists appended to a FOREIGN list once it is rebuilt: the Undercity Shrouded Mage's always-stocked tomes (tools/23)
+APPEND = {'0302F0': f'000808:{ME}'}
 # containers of other plugins to override the same way: (reference tree, FormKey hex, plugin, tomes expected in it)
 FOREIGN_CONT = [
     # Triumvirate 2.0's Cleric Psionics stash in the Sun Temple's secret vault (FSSuntempleYeroCave): Exodus out, the
@@ -158,6 +160,10 @@ for tree, hexid, plugin, want in FOREIGN:
         os.remove(out)
     t, n = strip(read(src[0]))
     assert n == want, (hexid, n, want)
+    if hexid in APPEND:
+        e = '\r\n' if '\r\n' in t else '\n'
+        assert 'Entries:' in t and APPEND[hexid] not in t
+        t = t.rstrip('\r\n') + e + f'- Data:{e}    Level: 1{e}    Reference: {APPEND[hexid]}{e}    Count: 1{e}'
     save(out, t)
     total += n
     print(f'{os.path.basename(out)[:-5]}: -{n} (new override)')
@@ -173,7 +179,7 @@ for tree, hexid, plugin, want in FOREIGN_CONT:
     save(os.path.join(ESP, 'Containers', os.path.basename(src[0])), t)
     total += want
     print(f'{os.path.basename(src[0])[:-5]}: -{want} (new override)')
-assert total, 'nothing to take out: rerun 04, 08, 15, 16, 17, 18, 19, 20, 21 and 22 first'
+assert total, 'nothing to take out: rerun 04, 08, 15, 16, 17, 18, 19, 20, 21, 22 and 23 first'
 
 # No other list this plugin writes may still name one.
 for p in glob.glob(os.path.join(ESP, '**', '*.yaml'), recursive=True):

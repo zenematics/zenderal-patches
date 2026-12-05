@@ -4,7 +4,7 @@
 Every Master Mentalism spell players can get, the lower ranks of those lines, her other Mentalism tomes from Adept up,
 and a Novice/Apprentice spell only if its line reaches a Master rank (curator: "no novice/apprentice unless they have
 master rank": Divine Shield I-II stay, Candlelight, Magelight, Essence Gift, Detect Dead/Life go). Master Mentalism is
-hers alone (tools/23); no quest lock, the Master tier opens at Level 15 as on the trader lists. Mystical tomes only if
+hers alone (tools/24); no quest lock, the Master tier opens at Level 15 as on the trader lists. Mystical tomes only if
 Mentalism. Mark and Return stay in her chest (she is their only merchant), and so do the xxOpenSpells books (Ondusi's
 Key). Equilibrium I-III have no half-cost perk (no tier) and stay.
 
