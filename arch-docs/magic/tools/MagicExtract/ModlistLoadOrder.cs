@@ -45,6 +45,7 @@ public sealed class ModlistLoadOrder
     public required IReadOnlyList<PluginEntry> Entries { get; init; }
     public required List<string> Warnings { get; init; }
     public required string BeesModFolder { get; init; }
+    public required string GameData { get; init; }
     public bool BeesEnabled { get; init; }
 
     public IEnumerable<PluginEntry> Included => Entries.Where(e => e.Included);
@@ -144,6 +145,7 @@ public sealed class ModlistLoadOrder
             Entries = entries,
             Warnings = warnings,
             BeesModFolder = Path.Combine(modsDir, "Backported Extended ESL Support"),
+            GameData = gameDataDir,
             BeesEnabled = beesEnabled,
         };
     }

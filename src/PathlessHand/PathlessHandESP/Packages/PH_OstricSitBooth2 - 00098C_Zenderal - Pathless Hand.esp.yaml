@@ -56,7 +56,7 @@ Conditions:
   Data:
     MutagenObjectType: GetStageConditionData
     Quest: 000988:Zenderal - Pathless Hand.esp
-  ComparisonValue: 30
+  ComparisonValue: 20
 - MutagenObjectType: ConditionFloat
   CompareOperator: LessThan
   Data:

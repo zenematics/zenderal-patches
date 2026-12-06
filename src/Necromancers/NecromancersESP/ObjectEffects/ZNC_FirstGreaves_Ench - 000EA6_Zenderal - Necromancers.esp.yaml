@@ -1,0 +1,15 @@
+FormKey: 000EA6:Zenderal - Necromancers.esp
+EditorID: ZNC_FirstGreaves_Ench
+Name:
+  TargetLanguage: English
+  Value: 'Set of the First'
+EnchantmentCost: 386
+EnchantmentAmount: 386
+EnchantType: Enchantment
+Effects:
+- BaseEffect: 049507:Skyrim.esm
+  Data:
+    Magnitude: 30
+- BaseEffect: 07A105:Skyrim.esm
+  Data:
+    Magnitude: 15

@@ -72,7 +72,7 @@ Packages:
 Class: 0C969F:Skyrim.esm
 Name:
   TargetLanguage: English
-  Value: Covenant Necromancer
+  Value: Unsent Phasmalist
 PlayerSkills:
   SkillValues:
   - Key: OneHanded

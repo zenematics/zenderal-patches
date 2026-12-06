@@ -1,0 +1,25 @@
+FormKey: 0052A8:Skyrim.esm
+Flags:
+- HasWater
+Grid:
+  Point: -9, -16
+  Flags: -1259806976
+WaterHeight: 3.4028235E+38
+Regions:
+- 048089:Skyrim.esm
+- 07C977:Skyrim.esm
+Temporary:
+- MutagenObjectType: PlacedObject
+  FormKey: 00099B:EVGAT_Enderal.esp
+  MajorRecordFlagsRaw: 2048
+  SkyrimMajorRecordFlags:
+  - InitiallyDisabled
+  Base: 000850:EVGAnimatedTraversal.esl
+  Emittance: 088237:Skyrim.esm
+  EnableParent:
+    Reference: 000014:Skyrim.esm
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: -34732.926, -62584.08, -30000

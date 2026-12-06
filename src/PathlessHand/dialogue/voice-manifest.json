@@ -1764,84 +1764,201 @@
   "text": "Fourteen. People down here are starting to say your name. That's either very good or very bad. You're one of the Fingers now."
  },
  {
-  "file": "PH04_HAL_010_1",
-  "npc": "Halfcrown",
-  "quest": "PH03_Jobs",
-  "topic": "PH4HalTrouble",
-  "info": "00000B66",
+  "file": "PH08_WEX_001_1",
+  "npc": "Wexley",
+  "quest": "PH08_Ring",
+  "topic": "PH8Hello",
+  "info": "00000E41",
   "response": 1,
-  "text": "We've been poor before. We'll be poor again. Go do your job, and let me worry about the purse."
+  "text": "Fists only, coin up front, and nobody dies. Usually."
  },
  {
-  "file": "PH04_BEN_002_1",
-  "npc": "Benno",
-  "quest": "PH03_Jobs",
-  "topic": "PH4BenWrong",
-  "info": "00000B69",
+  "file": "PH08_WEX_002_1",
+  "npc": "Wexley",
+  "quest": "PH08_Ring",
+  "topic": "PH8Hello",
+  "info": "00000E42",
   "response": 1,
-  "text": "Our backer's gone quiet. In my experience, a quiet man with money is either dead or planning something. And this one isn't dead."
+  "text": "Watching, wagering, or bleeding? I cater to all three."
  },
  {
-  "file": "PH04_TIL_001_1",
-  "npc": "Tilda",
-  "quest": "PH03_Jobs",
-  "topic": "PH4Rumours",
-  "info": "00000B6B",
+  "file": "PH08_WEX_003_1",
+  "npc": "Wexley",
+  "quest": "PH08_Ring",
+  "topic": "PH8Hello",
+  "info": "00000E43",
   "response": 1,
-  "text": "Halfcrown sent the good ale back. Says we'll make do. We've never had to make do."
+  "text": "There they are. The knuckles everyone's talking about."
  },
  {
-  "file": "PH04_TIL_002_1",
-  "npc": "Tilda",
-  "quest": "PH03_Jobs",
-  "topic": "PH4Rumours",
-  "info": "00000B6C",
+  "file": "PH08_WEX_004_1",
+  "npc": "Wexley",
+  "quest": "PH08_Ring",
+  "topic": "PH8Hello",
+  "info": "00000E44",
   "response": 1,
-  "text": "If you've a spare penny, the Honest Penny could use it. Suddenly we're very honest. As in, poor."
+  "text": "Not now, friend, they're going at it!"
  },
  {
-  "file": "PH04_BRK_001_1",
-  "npc": "Brakk",
-  "quest": "PH03_Jobs",
-  "topic": "PH4Rumours",
-  "info": "00000B6D",
+  "file": "PH08_HAG_001_1",
+  "npc": "Hagen",
+  "quest": "PH08_Ring",
+  "topic": "PH8Hello",
+  "info": "00000E45",
   "response": 1,
-  "text": "Guard in the Marketplace stopped looking the other way. Somebody stopped paying him."
+  "text": "Next bout, I'm putting him down. Bet on it."
  },
  {
-  "file": "PH04_BRM_001_1",
-  "npc": "Bram",
-  "quest": "PH03_Jobs",
-  "topic": "PH4Rumours",
-  "info": "00000B6E",
+  "file": "PH08_TOB_001_1",
+  "npc": "Tobin",
+  "quest": "PH08_Ring",
+  "topic": "PH8Hello",
+  "info": "00000E46",
   "response": 1,
-  "text": "Money's short."
+  "text": "Everyone bets on the big one. Everyone loses."
  },
  {
-  "file": "PH04_ODO_001_1",
-  "npc": "Odo",
-  "quest": "PH03_Jobs",
-  "topic": "PH4Rumours",
-  "info": "00000B6F",
+  "file": "PH08_WEX_010_1",
+  "npc": "Wexley",
+  "quest": "PH08_Ring",
+  "topic": "PH8Place",
+  "info": "00000E49",
   "response": 1,
-  "text": "I'm buying at half this week. Not my idea. Someone up top closed their purse."
+  "text": "The Penny's back room. Two fools in a ring, and everybody else pays to watch. Halfcrown takes her cut, the house takes its cut, and I take mine."
  },
  {
-  "file": "PH04_BEN_001_1",
-  "npc": "Benno",
-  "quest": "PH03_Jobs",
-  "topic": "PH4Rumours",
-  "info": "00000B70",
+  "file": "PH08_WEX_020_1",
+  "npc": "Wexley",
+  "quest": "PH08_Ring",
+  "topic": "PH8Bet",
+  "info": "00000E4C",
   "response": 1,
-  "text": "The shadow tax was late this moon. First time in eleven years. The Rhalâta noticed. They notice everything."
+  "text": "Who's carrying your coin? The Anvil, or Little Tobin?"
  },
  {
-  "file": "PH04_HAL_011_1",
-  "npc": "Halfcrown",
-  "quest": "PH03_Jobs",
-  "topic": "PH4Rumours",
-  "info": "00000B71",
+  "file": "PH08_WEX_021_1",
+  "npc": "Wexley",
+  "quest": "PH08_Ring",
+  "topic": "PH8BetOnHagen",
+  "info": "00000E4F",
   "response": 1,
-  "text": "Bring me good work. We need it more than you know."
+  "text": "Hagen the Anvil. Safe money. How much?"
+ },
+ {
+  "file": "PH08_WEX_022_1",
+  "npc": "Wexley",
+  "quest": "PH08_Ring",
+  "topic": "PH8BetOnTobin",
+  "info": "00000E52",
+  "response": 1,
+  "text": "Little Tobin. Brave of you. How much?"
+ },
+ {
+  "file": "PH08_WEX_023_1",
+  "npc": "Wexley",
+  "quest": "PH08_Ring",
+  "topic": "PH8Bet50",
+  "info": "00000E55",
+  "response": 1,
+  "text": "Done. If your man's still standing at the end, you get double back."
+ },
+ {
+  "file": "PH08_WEX_023_1",
+  "npc": "Wexley",
+  "quest": "PH08_Ring",
+  "topic": "PH8Bet100",
+  "info": "00000E58",
+  "response": 1,
+  "text": "Done. If your man's still standing at the end, you get double back."
+ },
+ {
+  "file": "PH08_WEX_023_1",
+  "npc": "Wexley",
+  "quest": "PH08_Ring",
+  "topic": "PH8Bet250",
+  "info": "00000E5B",
+  "response": 1,
+  "text": "Done. If your man's still standing at the end, you get double back."
+ },
+ {
+  "file": "PH08_WEX_030_1",
+  "npc": "Wexley",
+  "quest": "PH08_Ring",
+  "topic": "PH8Fight",
+  "info": "00000E5E",
+  "response": 1,
+  "text": "Purse is a hundred pennies if you win. Fists only. No steel, no spells. Who do you want?"
+ },
+ {
+  "file": "PH08_WEX_031_1",
+  "npc": "Wexley",
+  "quest": "PH08_Ring",
+  "topic": "PH8FightHagen",
+  "info": "00000E61",
+  "response": 1,
+  "text": "Brave or stupid. Into the ring!"
+ },
+ {
+  "file": "PH08_WEX_032_1",
+  "npc": "Wexley",
+  "quest": "PH08_Ring",
+  "topic": "PH8FightTobin",
+  "info": "00000E64",
+  "response": 1,
+  "text": "Careful. He bites. Into the ring!"
+ },
+ {
+  "file": "PH08_WEX_040_1",
+  "npc": "Wexley",
+  "quest": "PH08_Ring",
+  "topic": "PH8BarkStart",
+  "info": "00000E66",
+  "response": 1,
+  "text": "Fighters, to your marks! Ready... fight!"
+ },
+ {
+  "file": "PH08_WEX_041_1",
+  "npc": "Wexley",
+  "quest": "PH08_Ring",
+  "topic": "PH8BarkWinHagen",
+  "info": "00000E68",
+  "response": 1,
+  "text": "Hagen takes it! Pay the winners!"
+ },
+ {
+  "file": "PH08_WEX_042_1",
+  "npc": "Wexley",
+  "quest": "PH08_Ring",
+  "topic": "PH8BarkWinTobin",
+  "info": "00000E6A",
+  "response": 1,
+  "text": "Little Tobin takes it! Who saw that coming?"
+ },
+ {
+  "file": "PH08_WEX_050_1",
+  "npc": "Wexley",
+  "quest": "PH08_Ring",
+  "topic": "PH8BarkPlayerWon",
+  "info": "00000E6C",
+  "response": 1,
+  "text": "Well, look at that. Your purse, champion."
+ },
+ {
+  "file": "PH08_WEX_051_1",
+  "npc": "Wexley",
+  "quest": "PH08_Ring",
+  "topic": "PH8BarkPlayerLost",
+  "info": "00000E6E",
+  "response": 1,
+  "text": "Somebody get them some water. Better luck next time."
+ },
+ {
+  "file": "PH08_WEX_052_1",
+  "npc": "Wexley",
+  "quest": "PH08_Ring",
+  "topic": "PH8BarkPlayerCheated",
+  "info": "00000E70",
+  "response": 1,
+  "text": "Steel in my ring? Out. No purse for cheats."
  }
 ]

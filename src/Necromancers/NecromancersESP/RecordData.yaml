@@ -9,7 +9,7 @@ ModHeader:
   Stats:
     Version: 1.7
   Author: Zenderal
-  Description: The Ebon Covenant, renegade Phasmalist necromancers and death knights, in ritual camps across Vyn.
+  Description: The Unsent, Phasmalists who learned of the Cycle from its dead and mean to stop it happening again, in camps across Vyn.
   MasterReferences:
   - Master: Skyrim.esm
     FileSize: 0
@@ -20,5 +20,7 @@ ModHeader:
   - Master: Enderal SE - Gameplay Overhaul.esp
     FileSize: 0
   - Master: KataPUMB_SpellPackage.esp
+    FileSize: 0
+  - Master: Zenderal - Relentless Sword.esp
     FileSize: 0
   INTV: 1

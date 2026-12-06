@@ -1,15 +1,20 @@
-"""The Ebon Covenant's roster: roles, tiers, camp line-ups and layouts. The only place these live: change them here,
+"""The Unsent's roster: roles, tiers, camp line-ups and layouts. The only place these live: change them here,
 rerun 01-build-records.py (NPC records) and 02-plan-camps.py -> 03-build-camps.py (camps).
 
-Lore (curator 2026-11-29): renegade Phasmalists. Enderal's Phasmalists bind the souls of the dead to their will; the
-Covenant went further and chains them back into corpses and plate. Necromancers in robes raise and summon the dead;
-death knights in full Ebonwraith plate fight beside them. Allied with the undead: every member is also in
+Lore (curator 2026-12-03, "the anti-emissaries"): Phasmalists who spoke with the souls of the last Cycle's chosen
+ones, their dead predecessors, and so learned of the Cycle and the roles it hands out. They mean to stop the player
+and the Keepers from making the same mistake. No one sent them: the High Ones call themselves "the envoys of
+determination" (MQ09, 0EAA89:Skyrim.esm); the Unsent are the envoys nobody chose. The dead they raise are those
+predecessors and their followers. Phasmalists in robes raise and summon the dead; wardens in full Ebonwraith plate
+fight beside them. Allied with the undead: every member is also in
 UndeadFaction 005104 (Ally to itself, Enemy to the player and the town factions, Neutral to bandits), as Enderal's
-bandit-friendly undead are in BanditFriendFaction. Cult name and every in-game name below are working names.
+bandit-friendly undead are in BanditFriendFaction. The cult was the Ebon Covenant (working name) until 2026-12-03;
+the role keys and EditorIDs keep their working names (Necromancer, DeathKnight, Lord...). The Lord role is the
+Second of the Unsent since 2026-12-04 (it was the First): the First is Zen, the curator's boss (zen.py).
 """
 import math
 
-CULT = 'Ebon Covenant'
+CULT = 'The Unsent'
 
 # Enderal has no leveled NPCs: a camp takes the median level of the hostiles around it (02-plan-camps.py).
 TIER_LEVELS = [(13, 1), (25, 2), (38, 3), (999, 4)]          # local level below X -> tier
@@ -28,20 +33,20 @@ def tier_for(level):
 # role: in-game name, kind (necro / knight), tiers it appears in, outfit gear keys (gear.py) with alternatives as
 # tuples (one picked per NPC record), weapons ('1H+shield', '2H', 'staff' or None)
 ROLES = {
-    'Acolyte':     dict(name='Covenant Acolyte', kind='necro', tiers=(1, 2),
+    'Acolyte':     dict(name='Unsent Initiate', kind='necro', tiers=(1, 2),
                         outfit=['NecroTunic', 'NecroHood', 'EclipseGloves', 'EclipseBoots']),
-    'Necromancer': dict(name='Covenant Necromancer', kind='necro', tiers=(2, 3),
+    'Necromancer': dict(name='Unsent Phasmalist', kind='necro', tiers=(2, 3),
                         outfit=['EclipseRobes', 'EclipseHood', 'EclipseGloves', 'EclipseBoots']),
-    'Soulbinder':  dict(name='Covenant Soulbinder', kind='necro', tiers=(3, 4),
+    'Soulbinder':  dict(name='Unsent Soulspeaker', kind='necro', tiers=(3, 4),
                         outfit=['EclipseRobes', 'EclipseCloak', 'EclipseGloves', 'EclipseBoots', 'EclipsePauldron',
                                 'EclipseVambraces', 'EclipseGreaves']),
-    'Squire':      dict(name='Death Knight Squire', kind='knight', tiers=(1, 2),
+    'Squire':      dict(name='Unsent Squire', kind='knight', tiers=(1, 2),
                         outfit=['DKMail', 'DKHelmet', 'DKGreaves'], steel=True),
-    'DeathKnight': dict(name='Death Knight', kind='knight', tiers=(2, 3, 4),
+    'DeathKnight': dict(name='Unsent Warden', kind='knight', tiers=(2, 3, 4),
                         outfit=['DKHalfPlate', ('DKGreathelm', 'DKHelmet'), 'DKGauntlets', 'DKGreaves']),
-    'Champion':    dict(name='Death Knight Champion', kind='knight', tiers=(3, 4),
+    'Champion':    dict(name='Warden-Captain', kind='knight', tiers=(3, 4),
                         outfit=['DKPlate', 'DKGreathelm', 'DKGauntlets', 'DKSabatons']),
-    'Lord':        dict(name='Ebon Lord', kind='lord', tiers=(4,),
+    'Lord':        dict(name='Second of the Unsent', kind='lord', tiers=(4,),
                         outfit=['DKPlate', 'DKCrownedHelmet', 'DKGauntlets', 'DKSabatons'], loot=['LordCrown']),
 }
 # Ebonwraith's robes, gloves, light boots, crowned hood, mask and hooded helmet (that crowned hood over a helmet) are
@@ -176,7 +181,22 @@ MIN_SPACING = 80
 HEADINGS = 12                  # layout headings 02 tries per site
 RING_SCALES = [1.0, 0.75, 0.55, None]   # the ritual ring shrinks before it is dropped (Vyn's forests leave few 300-unit
 RING_NONE_CANDLES = 0.6                 # clearings); with no ring the candles stand closer round the coffin
-PLACE_ORDER = [4, 2, 1, 3]              # scarcest tier first, so the rare high ground goes to the Ebon Lords
+# ---- the ritual circle as built (02's relay_ritual, after planning: PROPS above only reserve its space, so the
+# planning and every camp's place stay as they were). Curator 2026-12-04: attached to the ground, candles round it, a
+# skeleton levitating in the middle with magical effects. Records: build_ritual.py.
+RITE_CANDLES = 10              # 36 degrees apart: the five star points and the five between
+RITE_CANDLE_R = 165            # x the ring scale: just outside the painted ring (r 136)
+RITE_DECAL_TOL = 52            # every ground sample under the decal within this of its centre (its box reaches +-56)
+RITE_LEVITATE = 95             # the skeleton's origin (its feet) above the circle's ground: clear of the decal's box
+RITE_LIGHT_Z = 120             # the violet light, at the skeleton's chest
+RITE_COFFIN = [(r, a) for r in (270, 300, 330, 370, 420) for a in (150, 210, 180, 120, 240, 90, 270, 60, 300, 30, 330)]
+                               # (radius, degrees) in the local frame (fire on +x): the open coffin the dead was taken
+                               # from, outside the circle, the side away from the fire first
+RITE_COFFIN_CLEAR = 100        # the coffin's centre from every member and every other prop
+RITE_BONES = [198, 162, 234, 126, 270, 90, 306, 54]   # degrees: between two candles, away from the fire
+RITE_BONES_OUT = 40            # beyond the candles' radius
+RITE_BONES_CLEAR = 60
+PLACE_ORDER = [4, 2, 1, 3]              # scarcest tier first, so the rare high ground goes to the Seconds
 
 # The AI package every member runs: Enderal's camp bandits' (_DefaultSandboxEditorLocation512, Sandbox template
 # 01C254: eat, sleep, sit, idle markers within 512 of the editor position; used by 108 bandit/mage/witch records).

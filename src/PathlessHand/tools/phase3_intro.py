@@ -443,10 +443,14 @@ class Phase3:
                                             self.stage('Intro', '>=', 35) + self.stage('Intro', '<', 36)))
         self.package('PkgSitBooth1', 'PH_OstricSitBooth1', SIT_SRC, booth,
                      self.stage('Intro', '>=', 36) + self.stage('Intro', '<', 50))
+        # 2026-11-30 (curator: bringing the casket back he got stuck trying to sit): he leaves the bar for his booth
+        # seat once the player HAS the casket (stage 20, the player away in the Nobles Quarter), set behind the seat
+        # by PH_TrialQuest.SeatForReturn, so he is seated with Halfcrown before the player walks in; it was stage 30
+        # (the casket handed over), a walk from the bar with a MoveTo onto the chair itself after 25 s
         self.package('PkgSitBar', 'PH_OstricSitBar', SIT_SRC, self.refs['table1'],
-                     self.stage('Intro', '>=', 50) + self.stage('Trial', '<', 30))
+                     self.stage('Intro', '>=', 50) + self.stage('Trial', '<', 20))
         self.package('PkgSitBooth2', 'PH_OstricSitBooth2', SIT_SRC, booth,
-                     self.stage('Trial', '>=', 30) + self.stage('Trial', '<', 50))
+                     self.stage('Trial', '>=', 20) + self.stage('Trial', '<', 50))
         self.package('PkgLeave', 'PH_OstricLeave', TRAVEL_SRC, self.g.PENNY_DOOR, self.stage('Trial', '>=', 50))
 
     # ---------------------------------------------------------------- npcs, items, globals
@@ -679,7 +683,8 @@ class Phase3:
                  + self.prop('TrialSeen', self.F('TrialSeen')) + self.prop('TrialDone', g.fk(g.ID['TrialDone']))
                  + self.prop('Appointment', self.F('Appointment')) + self.prop('HideoutQuest', g.fk(g.ID['Quest']))
                  + self.prop('ReturnScene', self.F('SceneReturn')) + self.prop('FarewellScene', self.F('SceneFarewell'))
-                 + self.prop('OstricChair', refs['guestchair1']) + self.prop('PennyDoor', g.PENNY_DOOR))
+                 + self.prop('OstricChair', refs['guestchair1']) + self.prop('PennyDoor', g.PENNY_DOOR)
+                 + self.prop('OstricStand', refs['boothstand']))
         self.quest('Trial', 'PH02_Trial', 'One Last Contract', [], 'PH_TrialQuest', props, [], TRIAL_STAGES,
                    TRIAL_OBJECTIVES, [
                        self.alias(0, 'Ostric', forced=self.F('OstricRef'),

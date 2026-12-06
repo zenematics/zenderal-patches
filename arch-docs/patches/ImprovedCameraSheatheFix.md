@@ -607,3 +607,83 @@ future player race without `ActorTypeNPC` gets the same treatment; the log names
 The way out was the second half of the report: the Favorites menu's *Climb out* only selected the dismount spell as
 the breath to cast with Shout, and the power cannot be cast with fighting controls off. Now the menu entry ends the
 ride at once and the Sneak key climbs out too ([`Prophecy.md`](Prophecy.md), Centurion Armor).
+
+## 2026-12-05: Improved Camera 2.0.0.2326 is not recognised - every 2.0 patch is off
+
+**Report (curator):** third person looks like a higher FOV since installing the latest Improved Camera.
+
+**Finding:** the list's IC is now **2.0.0.2326** (`ImprovedCameraSE-2.0.0.2326-RelWithDebInfo.zip`, installed
+2026-11-28; DLL TimeDateStamp `6B0895BE`, md5 `f3c670c3...`; was 2.0.0.2226 `6ADFE470`). ZenICSheatheFix 1.9.0 logs
+`ImprovedCameraSE.dll bytes at RVA 78276 / 367DC match neither build 1.1.2.4228 nor 2.0.0.2226 - NOT patched`, and
+everything IC-2.0-related hangs off `g_ic2Module`, which is only set on a byte match: the FOV hands-off stub,
+`CameraFOV=0`, `ThirdPersonBody=0`, the SmoothCam hold, the entry-frame hold, the near-plane cap and the creature-race
+third person are ALL inactive. The other camera mods are unchanged (checked the same day): FOV mod 100/100 with the
+third-person override at 100 (Settings outranks it), SmoothCam offsets -15, CINEMACAM `CustomFov=0` and zooms off,
+Zen.json untouched (`fThirdPerson` 100).
+
+**Why that is a higher FOV:** 2326's `CAMERA::Manager::UpdateFOV` (now RVA ~34700; disassembled with its shipped pdb)
+is the same routine recompiled: IC state at `[rbx+1B8h]`, hands-off only for state 3 (Free) and states 30 / 34
+(`add eax,-30 ; test eax,0FFFFFFFBh` - the state enum has shifted, Cinematic is no longer 29: re-read the ToString
+table), everything else lerps to the profile FOV and stores it (`movss [rdi+rbp],xmm6` at 34B2E, a single store now).
+So in third person IC again writes its 100 over SmoothCam's 100 - 15 = 85 every frame: 15 degrees wider. Chairs,
+mounts and eating are back on IC's own behaviour too (head camera on chairs, SmoothCam's zoom and the near-plane
+slicing in the eating view).
+
+**To fix:** port the patch to 2326 as a third gated build (sites moved and some byte patterns changed: the cmp 3 / cmp
+1Dh pair and the SetMode Animation branch no longer match; the worldFOV store context matches once at 34B29, the
+pending-flag store twice at B5117 / B5157, the -0.275 zoom writes at 368BB / 3F8D7; manager offsets +1A0 / +1B8 / +23C /
++264 unchanged). The 2226 zip is no longer on disk, and the list ships `mods\ImprovedCameraSE` by Include rule, so a
+compile now would ship 2326 with the patch inactive. Fixed the same day by 1.10.0, below.
+
+## 2026-12-05: 1.10.0: 2.0.0.2326 supported as a third gated build
+
+The curator chose the port over a rollback. The 2.0 builds now share one table (`Ic2Build` in `src/main.cpp`: every
+RVA, context array, the state-name list and IC's own hands-off states), `Patch()` picks the build whose UpdateFOV gate
+bytes match, and every function reads its addresses through `g_b`. 2226 keeps working unchanged.
+
+| What | 2226 | 2326 |
+|---|---|---|
+| Build check (UpdateFOV state gate) | 367DC, 24 bytes | 347B0, 35 bytes |
+| Window replaced by the stub jump | 367DC, 18 bytes | 347B6, 23 bytes |
+| Lerp path / hands-off path | 367EE / 36ACB | 347CD / 34A96 |
+| IC's own hands-off states | 3 Free, 29 Cinematic | 3 Free, 30 Cinematic, 34 SexTFC |
+| Queued FOV in the hands-off path | `movaps xmm6,xmm1` 36ADD | `movaps xmm7,xmm1` 34AA8 |
+| Camera FOV stores (`CameraFOV=0`) | 368FB, 36B63 | 348B9 (`movss [rax],xmm7` after GetRuntimeData2), 34B2E |
+| SetMode Animation branch / force call / exit | 34B46 / 34B64 / 34CFB | 32A0A / 32A26 / 32AD5 |
+| ForceThirdPerson hook func / its `je` | B3EB0 / B3EDA | B5130 / B515A |
+| SetMode pending block / its `je` | 34A9F / 34AA6 | 32963 / 3296A |
+| FurnitureState::OnEnter zoom | 395FB | 379AB |
+| AnimationState::OnEnter force / cart zoom / from first person | 3CF71 / 3CFD3 / 3D077 | 3B9D1 / 3BA33 / 3BABC |
+| Getters: Manager / Plugin | 2E9C0 / 2570 | 1B210 / 17C0 |
+| SetMode entry | 34A30 | 328F0 |
+
+Differences that mattered: the 2326 gate clobbers `eax` inside the replaced window (`add eax,-30`), which neither path
+reads afterwards; the lerp path's store is a 4-byte `movss [rax],xmm7`; the from-first-person check in
+AnimationState::OnEnter is an inlined `cmp [rdi+28h],rax` (32-byte context). The camera-state enum has **Stats Menu at
+25**, every later id one higher, Unknown 35: `HandsOffFOVStates` now runs to 35 in the code default and both ini
+copies (an id the build lacks is ignored at info level). Manager fields, the Modifier, `BasePosition`'s +8 / +1 head
+constants and the zoom value are unchanged, so the SmoothCam hold, the entry-frame hold, the near-plane cap, the
+creature-race third person and Zen.json's `Camera/Firstperson/forward = -10` carry over as they are.
+
+What the unpatched 2326 did to third person, for the record: its lerp path writes the engine's FOV modifier global
+(`HOOK::VARIABLE::fWorldFOVModifier`, 34A8D) from the third-person state's FOV-control node every frame. That global is
+where SmoothCam's per-state offsets live, so they were erased each frame and third person sat at the base 100.
+
+Every 2326 context array was checked against the installed DLL (`tools/verify-sites.py`: all 13 match, each patch range
+inside its context) before the build. Built and deployed to Patch Collection 2026-12-05 21:05 (`compiled/` updated).
+**Unverified in game.** The log should open with `ImprovedCameraSE.dll is build 2.0.0.2326` and a `Patched` line per site.
+
+### Porting to a new Improved Camera build
+
+IC ships its `.pdb`, so a port is mechanical:
+
+1. `dumpbin /disasm ImprovedCameraSE.dll > ic.txt` from a VS developer prompt, with the `.pdb` beside the DLL.
+2. `python tools/icdump.py ic.txt "?UpdateFOV@Manager@CAMERA@@" "?SetMode@Manager@CAMERA@@" "?func@ForceThirdPerson@MISC@HOOK@@"
+   "?OnEnter@FurnitureState@CAMERA@@" "?OnEnter@AnimationState@CAMERA@@"` prints each routine with its bytes; find the
+   same instructions as in the table above. Re-read `?ToString@CameraState@CAMERA@@` for the state enum.
+3. Add the arrays and an `Ic2Build` entry in `src/main.cpp`, add the build to `SITES` in `tools/verify-sites.py`, and
+   run it against the DLL until every site matches.
+4. Build, deploy into Patch Collection, read `ZenICSheatheFix.log`'s first lines after a launch.
+
+**After any Improved Camera update, read that log's first lines**: an unknown build turns every fix off, and since
+1.10.0 the warning says so.

@@ -1,6 +1,6 @@
 """Faction, outfits, weapon lists and NPC records for `Zenderal - Necromancers.esp` (imported by 01-build-records.py).
 
-  * ZNC_CovenantFaction: BanditFaction's relations (FS's winning record) with BanditFriendFaction dropped and Ally to
+  * ZNC_UnsentFaction: BanditFaction's relations (FS's winning record) with BanditFriendFaction dropped and Ally to
     UndeadFaction 005104 added. Every member is ALSO in UndeadFaction, which is Ally to itself: so the undead see
     them as allies without any override of UndeadFaction (FS owns it; nothing in the list overrides it), they inherit
     its Enemy to the player and the town factions, and stay Neutral to bandits. Nothing in Enderal 2.1, EGO or our
@@ -22,7 +22,7 @@ from common import PLUGIN, read, refs, set_top, top_block, winning, write
 import roster
 
 FACTION_FID = 0x860
-BLOCK = {'MISC': (0x861, 0x8F0), 'NPC': (0x900, 0xA00)}      # 0x8F0-0x8FF: gear's belt texture sets
+BLOCK = {'MISC': (0x861, 0x8F0), 'NPC': (0x900, 0x9C0)}      # 0x8F0-0x8FF: gear's belt texture sets; 0x9C0-: build_lore
 UNDEAD_FACTION = '005104:Skyrim.esm'
 BANDIT_FACTION_FILE = ('base-2.1.4.4', 'EnderalFS', 'Factions', 'BanditFaction - 014C6F_Skyrim.esm.yaml')
 BANDIT_FRIEND = '02F431:Enderal - Forgotten Stories.esm'
@@ -50,12 +50,12 @@ def build_faction(ref_root):
     own = f'{FACTION_FID:06X}:{PLUGIN}'
     out = [(own if fk == '014C6F:Skyrim.esm' else fk, r) for fk, r in entries if fk != BANDIT_FRIEND]
     out.append((UNDEAD_FACTION, 'Ally'))
-    lines = [f'FormKey: {own}', 'EditorID: ZNC_CovenantFaction', 'Name:', '  TargetLanguage: English',
+    lines = [f'FormKey: {own}', 'EditorID: ZNC_UnsentFaction', 'Name:', '  TargetLanguage: English',
              f'  Value: {roster.CULT}', 'Relations:']
     for fk, r in out:
         lines += [f'- Target: {fk}', f'  Reaction: {r}']
     lines += ['CrimeValues:', '  Arrest: True', '  AttackOnSight: True', 'VendorValues: {}']
-    return write('Factions', 'ZNC_CovenantFaction', FACTION_FID, '\n'.join(lines)), out
+    return write('Factions', 'ZNC_UnsentFaction', FACTION_FID, '\n'.join(lines)), out
 
 
 def strip_script(t, name):
@@ -111,7 +111,7 @@ def build_npc(fid, edid, donor_text, name, face_fk, outfit_fk, spells, defined, 
             fk = re.search(r'Item: (\S+)', blk.split('\n', 1)[1]).group(1)
             kind, ie = kind_of(fk)
             if fk.endswith(PLUGIN):
-                pass                                  # our own loot (the Ebon Lord's crown)
+                pass                                  # our own loot (the Second of the Unsent's crown)
             elif kind in ('Weapons', 'Armors', 'Ammunitions') or (kind == 'LeveledItems' and WEAPON_LIST.search(ie)):
                 continue
             kept.append(blk)
@@ -223,7 +223,7 @@ def build_all(ids, gear_fk, outfits, defined, kind_of, winner_text, edid_fk, cou
                     t = re.sub(r'^(      Name: RewardExp\n      Data: )\d+', rf'\g<1>{roster.LORD_EP}', t, count=1,
                                flags=re.M)
                 # keywords: TypeHumanoid always (a donor that took it from its template lacks it); ActorTypeBoss
-                # only on the Ebon Lord (the Entropist donors are named bosses)
+                # only on the Second of the Unsent (the Entropist donors are named bosses)
                 kw = top_block(t, 'Keywords')
                 kws = re.findall(r'^- (\S+)', kw, re.M) if kw else []
                 kws = [k for k in kws if k != ACTOR_TYPE_BOSS]

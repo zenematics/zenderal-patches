@@ -114,7 +114,10 @@ ID_SPOREBOLT_MGEF, ID_SPOREBOLT_SPEL = 0x42FF, 0x4300   # Morala's Spore Burst (
                                                    # _00E_VoiceMyradPoisonBall 149754 under the Mechanic keyword (untempered) + the SPEL her script
                                                    # throws (LightbornBolt)
 ID_STONE_BEACON_LIGHT = 0x4301                     # the exit stone's beacon light (2026-11-29 evening): LIGH ZFW_StoneBeaconLight, warm white, placed
-                                                   # with the manifest beam on the stone for the whole run (ZFW_ArenaQuest.PlaceStoneBeacon); next free 0x4302
+                                                   # with the manifest beam on the stone for the whole run (ZFW_ArenaQuest.PlaceStoneBeacon)
+ID_BEND_IN_SOUND = 0x4302                          # SOUN ZFW_LB_TimeBendIn (2026-12-06): the Slow Time shout's in-sound for Tyr's
+                                                   # time bend. Its SNDR VOCShoutFXSlowTimeIn 0ADE24 has no SOUN, and Papyrus plays only
+                                                   # a SOUN (the script had cast the SNDR to Sound: None, silent since 2026-11-28); next free 0x4303
 STONE_REF = 0x961                                  # tools/01's placed exit stone (Base ZFW_FogStone 0x805, at 0, 320, 48): quest property WoodStone
 RACE_WINNERS = [os.path.join(ROOT, 'src', 'EGO21Compat', 'EGO21CompatESP', 'Races'),   # Zenderal - EGO 2.1 Compatibility.esp (Ultra 280): 013748
                 os.path.join(ROOT, 'reference', 'mods', 'EGODSRaces', 'Races'),         # EGO SE - DS Movement Stamina UNIQUE RACES.esp (279)
@@ -318,8 +321,12 @@ LIGHTBORN = [
          armour=('tyrant', 'dark', ('body', 'arm', 'armor', 'boots', 'bracers', 'belt', 'mask', 'hip', 'legs', 'shoulders', 'gloves', 'helmet')),
          weapon=('own', 4), shield='13C557' + SK,          # Masterly Keeper Shield (EGO)
          spells=[('Ghostlight.esl', 0x869, FB_SPARK), ('Ghostlight.esl', 0x86A, FB_CHAIN), ('Ghostlight.esl', 0x86B, FB_FIREBALL),
-                 ('Ghostlight.esl', 0x86C, FB_CHAIN), ('Ghostlight.esl', 0x828, FB_WARD), ('Ghostlight.esl', 0x821, FB_FIREBALL),
+                 ('Ghostlight.esl', 0x86C, FB_CHAIN), ('Ghostlight.esl', 0x828, FB_WARD),
                  (SKY, FB_BOON, FB_BOON)],
+         # Ordinance of Light (Ghostlight 0x821) left his kit on 2026-12-05: its dome places explosion _BL_ExpMegaDome 000849
+         # (Light\LightDomeMegaExplosion.nif) 5.96 s after the cast, and drawing it crashed the render thread under Community
+         # Shaders' LightLimitFix pass (crash-2026-12-05-12-33-57, Necromancers' Zen casting it) - this family's fourth spell.
+         unlearn=[('Ghostlight.esl', 0x821)],
          bless=('Malphas\' Guard', 'The guardian of the gods guards you: Health, Mana and Stamina 200, armor rating 100, 15% of damage reflected.',
                 [('Health', 200), ('Magicka', 200), ('Stamina', 200), ('Armor', 100), ('Reflect', 15)]),
          lines=["I am Malphas. Guardian of the gods, founder of the Order, the one they still pray to. They never told them I was dead. The fog did. Come, Prophet... or whatever you are. Let a dead god stand guard one more time.",
@@ -883,6 +890,8 @@ def main():
           light(ID_GROWTH_LIGHT, 'ZFW_LB_GrowthLight', 360, MANIFEST_COLORS['Morala'], ['Pulse']))   # a growth's glow (2026-11-29)
     write(os.path.join(OUT, 'Lights', 'ZFW_StoneBeaconLight - %06X_%s.yaml' % (ID_STONE_BEACON_LIGHT, PLUGIN)),
           light(ID_STONE_BEACON_LIGHT, 'ZFW_StoneBeaconLight', 2000, '#00FFF2C8', [], fade=2.0))   # the exit stone's beacon (2026-11-29 evening)
+    write(os.path.join(OUT, 'SoundMarkers', 'ZFW_LB_TimeBendIn - %06X_%s.yaml' % (ID_BEND_IN_SOUND, PLUGIN)),   # Tyr's time bend (2026-12-06)
+          ['FormKey: %06X:%s' % (ID_BEND_IN_SOUND, PLUGIN), 'EditorID: ZFW_LB_TimeBendIn', 'SoundDescriptor: 0ADE24:Skyrim.esm'])
     write(os.path.join(OUT, 'EffectShaders', 'ZFW_LB_AuraShader - %06X_%s.yaml' % (ID_AURA_SHADER, PLUGIN)), effect_shader())
     # the emergence: each god's light over the spot, and the beam it descends in
     mlights = []

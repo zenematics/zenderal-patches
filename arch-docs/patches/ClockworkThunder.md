@@ -3,6 +3,7 @@
 - **Source:** `src/ClockworkThunder/`
 - **Ships:** `Zenderal - Clockwork Thunder.esp` + `ZP_ClockworkThunderChainScript.pex` + `ZP_ClockworkThunderStunScript.pex` + 1 generated mesh + 3 generated
   textures (not committed), all inside **Zenderal - Patch Collection** (curator's choice, 2026-11-13)
+- **PG Patcher:** `*\zenderal\clockworkthunder\*` is in its blocklist (2026-12-05, curator): its 2026-11-29 run had swapped our gold reflection cubemap for Community Shaders' dynamic one in a copy that outranked Patch Collection; that copy is in `E:/Zenderal-backups/2026-12-05-pg-unique-copies/` (see [StingAndRise](StingAndRise.md#placement))
 - **FormID block:** `0x800–0x80B`
 - **Pillar:** modern combat (curator's request, 2026-11-13)
 

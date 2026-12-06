@@ -73,7 +73,7 @@ Packages:
 Class: 0C969F:Skyrim.esm
 Name:
   TargetLanguage: English
-  Value: Covenant Acolyte
+  Value: Unsent Initiate
 PlayerSkills:
   SkillValues:
   - Key: OneHanded

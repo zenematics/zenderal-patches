@@ -1,0 +1,9 @@
+FormKey: 000EC6:Zenderal - Necromancers.esp
+EditorID: ZNC_UL_GiveUp
+Name:
+  TargetLanguage: English
+  Value: ZNC_UL_GiveUp
+Quest: 000EC0:Zenderal - Necromancers.esp
+Category: Detection
+Subtype: LostToNormal
+SubtypeName: LOTN

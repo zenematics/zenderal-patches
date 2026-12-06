@@ -2,7 +2,7 @@ FormKey: 000848:Zenderal - Necromancers.esp
 EditorID: ZNC_DKHalberd
 Name:
   TargetLanguage: English
-  Value: "Death Knight Halberd"
+  Value: "Warden's Halberd"
 Model:
   File: LeiteUHTDKmeshes\weapons\halberd.nif
   Data: 0x020000000000000000000000

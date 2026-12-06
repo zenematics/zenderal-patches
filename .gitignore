@@ -212,5 +212,13 @@ __pycache__/
 !src/PathlessHand/Scripts/compiled/*.pex
 # Pathless Hand: per-character recording scripts (tools/00-recording-scripts.py)
 /src/PathlessHand/dialogue/recording/
+# Necromancers: the Unsent recording scripts (tools/build_lore.py)
+/src/Necromancers/dialogue/recording/
 !src/EventualityWeaponFix/Scripts/compiled/
 !src/EventualityWeaponFix/Scripts/compiled/*.pex
+# Necromancers (The Unsent): ritual circles + Zen, First of the Unsent
+!src/Necromancers/Scripts/compiled/
+!src/Necromancers/Scripts/compiled/*.pex
+# MagicPatches: Healing Aura script (2026-12-06)
+!src/MagicPatches/Scripts/compiled/
+!src/MagicPatches/Scripts/compiled/*.pex

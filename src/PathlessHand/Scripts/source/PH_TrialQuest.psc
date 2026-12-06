@@ -20,6 +20,7 @@ Scene Property FarewellScene Auto
 ObjectReference Property OstricChair Auto      ; his booth seat (0x8BF since the ninth round; BoothSeat held the retired 0x8B5 in saves)
 ; renamed 2026-11-20 (was WingDoor, the old wing's door): a save keeps an Auto property's value
 ObjectReference Property PennyDoor Auto
+ObjectReference Property OstricStand Auto      ; behind his booth seat (the intro's standing spot, 0x8B9): his sit works from here
 
 Int Property Fee = 250 AutoReadOnly
 Int Property ExtraForNotLooking = 50 AutoReadOnly
@@ -30,6 +31,9 @@ Float lastNow
 Bool returnStarted
 Bool looked
 Bool begun
+Bool seatPlaced
+Int seatTries
+Float seatWait
 
 ; Utility.GetCurrentRealTime() starts again from 0 at every game launch while `since` is saved: a wait saved in another
 ; session could hold for as long as that session had run. Clock() notices the jump (time going back, or 30 s without a
@@ -77,10 +81,13 @@ Event OnUpdate()
 			SetStage(20)
 			SetObjectiveDisplayed(20)
 		EndIf
+	ElseIf s == 20 && ostric != None
+		SeatForReturn(ostric, now)
 	ElseIf s == 30 && ostric != None
 		If !returnStarted && (ostric.GetDistance(OstricChair) < 160.0 || now - since > 25.0)
 			If ostric.GetDistance(OstricChair) >= 160.0
-				ostric.MoveTo(OstricChair)              ; he took too long or got stuck
+				ostric.MoveTo(OstricStand)              ; he took too long or got stuck: behind the seat, not into it
+				ostric.EvaluatePackage()
 			EndIf
 			returnStarted = True
 			since = now
@@ -103,6 +110,37 @@ Event OnUpdate()
 		EndIf
 	EndIf
 EndEvent
+
+; 2026-11-30 (curator: bringing the casket back, Ostric got stuck trying to sit): from the moment the player has the
+; casket he waits in his booth seat (package PH_OstricSitBooth2 from stage 20), so he is sitting with Halfcrown when
+; the player walks in. While the player is elsewhere he is set behind the seat, where the intro's sit works from; the
+; old stage-30 fallback MoveTo'd him onto the chair itself, which leaves an actor standing inside the furniture. If he
+; is still not seated 6 s after the player is in the room, he is set there again (3 tries, each logged).
+Function SeatForReturn(Actor akOstric, Float afNow)
+	Bool here = PlayerRef.GetParentCell() == akOstric.GetParentCell() && akOstric.Is3DLoaded()
+	If !seatPlaced
+		seatPlaced = True
+		If !here
+			akOstric.MoveTo(OstricStand)
+		EndIf
+		akOstric.EvaluatePackage()
+		Debug.Trace("[PH trial] casket taken: Ostric to his booth seat (player in the Penny: " + here + ")")
+		Return
+	EndIf
+	If !here || akOstric.GetSitState() == 3
+		seatWait = 0.0
+		Return
+	EndIf
+	If seatWait == 0.0 || afNow < seatWait
+		seatWait = afNow
+	ElseIf afNow - seatWait > 6.0 && seatTries < 3
+		seatTries += 1
+		seatWait = afNow
+		Debug.Trace("[PH trial] Ostric not seated 6 s after the player came in (sit state " + akOstric.GetSitState() + "): set behind his seat, try " + seatTries)
+		akOstric.MoveTo(OstricStand)
+		akOstric.EvaluatePackage()
+	EndIf
+EndFunction
 
 ; "I have the casket." (PH_TIF_Trial step 1)
 Function ReturnCasket()

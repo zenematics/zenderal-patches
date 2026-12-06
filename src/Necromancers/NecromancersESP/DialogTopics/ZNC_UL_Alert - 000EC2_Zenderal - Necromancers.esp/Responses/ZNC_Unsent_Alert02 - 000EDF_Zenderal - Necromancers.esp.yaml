@@ -1,0 +1,37 @@
+FormKey: 000EDF:Zenderal - Necromancers.esp
+EditorID: ZNC_Unsent_Alert02
+Flags:
+  Flags:
+  - Random
+PreviousDialog: 000EDE:Zenderal - Necromancers.esp
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: "Did you hear that? Not one of ours."
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetInFactionConditionData
+    Faction: 000860:Zenderal - Necromancers.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  CompareOperator: NotEqualTo
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000E10:Zenderal - Necromancers.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  CompareOperator: NotEqualTo
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000E11:Zenderal - Necromancers.esp
+  ComparisonValue: 1

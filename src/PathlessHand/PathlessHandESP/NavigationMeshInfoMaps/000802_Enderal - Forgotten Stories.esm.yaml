@@ -3,7 +3,7 @@ Version2: 1
 NavMeshVersion: 12
 MapInfos:
 - NavigationMesh: 000807:Zenderal - Pathless Hand.esp
-  Point: 799.1447, -212.2443, -192.6057
+  Point: 1224.4135, -266.1891, -191.2343
   LinkedDoors:
   - Unknown: -460622861
     Door: 000C12:Zenderal - Pathless Hand.esp

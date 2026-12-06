@@ -1,4 +1,4 @@
-"""The Covenant's belts: one texture set per Ebonwraith body piece it wears (tunic, mail, half plate, plate armor).
+"""The Unsent's belts: one texture set per Ebonwraith body piece it wears (tunic, mail, half plate, plate armor).
 
 Ebonwraith 2.0 points every belt at a paid Creation Club texture Enderal does not have (BGSSSE050 Daedric Mail,
 `textures\\CreationClub\\BGSSSE050\\Armor\\DaedricPlate\\DaedricTorso_*.dds`): in game it draws purple. Its other
@@ -7,7 +7,7 @@ Creation Club textures (BGSSSE025, Saints & Seducers) ship with the list's AE co
 this reuses its painter for each of our four body pieces, whose belts each have their own UV layout (checked
 2026-11-29: one UV set per piece, shared by both sexes and the ground model). The belts are leather all over until
 someone picks their metal islands from a render. The robes are the Deathbinder's alone since 2026-11-29 (curator:
-keep the Prophecy set unique); the Covenant's casters wear the Eclipse Mage Outfit, which needs no belt. Swapped in
+keep the Prophecy set unique); the Unsent's casters wear the Eclipse Mage Outfit, which needs no belt. Swapped in
 by model alternate textures (the mod's meshes stay untouched), by each shape's index in the WINNING mesh:
 EBONWRAITH - HDT SMP Patch must stay above the main mod in MO2 (its meshes order their shapes differently).
 

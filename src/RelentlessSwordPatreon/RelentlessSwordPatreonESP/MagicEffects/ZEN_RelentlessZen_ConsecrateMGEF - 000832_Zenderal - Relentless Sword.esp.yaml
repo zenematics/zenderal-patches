@@ -43,7 +43,7 @@ ImpactData: 01C2AF:Skyrim.esm
 DualCastScale: 1
 Description:
   TargetLanguage: English
-  Value: Striking a dead body cleanses and destroys it. Restores <mag> points of Health, Magicka, and Stamina.
+  Value: Striking a dead body cleanses and destroys it. Restores <mag> points of Health, Magicka, and Stamina. With the Smite talent, its pillars of holy light strike 30% harder.
 Conditions:
 - MutagenObjectType: ConditionFloat
   Data:

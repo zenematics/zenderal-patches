@@ -50,6 +50,9 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: PennyDoor
       Object: 000C12:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: OstricStand
+      Object: 0008B9:Zenderal - Pathless Hand.esp
   FileName: ''
 Name:
   TargetLanguage: English

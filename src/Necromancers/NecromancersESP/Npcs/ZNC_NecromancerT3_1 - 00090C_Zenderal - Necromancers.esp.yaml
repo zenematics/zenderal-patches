@@ -81,7 +81,7 @@ Packages:
 Class: 01CE14:Skyrim.esm
 Name:
   TargetLanguage: English
-  Value: Covenant Necromancer
+  Value: Unsent Phasmalist
 PlayerSkills:
   SkillValues:
   - Key: OneHanded

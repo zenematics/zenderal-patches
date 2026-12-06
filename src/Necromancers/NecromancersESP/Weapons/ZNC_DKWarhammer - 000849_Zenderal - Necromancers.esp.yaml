@@ -2,7 +2,7 @@ FormKey: 000849:Zenderal - Necromancers.esp
 EditorID: ZNC_DKWarhammer
 Name:
   TargetLanguage: English
-  Value: "Death Knight Warhammer"
+  Value: "Warden's Warhammer"
 Model:
   File: LeiteUHTDKmeshes\weapons\warhammer.nif
   Data: 0x020000000000000000000000

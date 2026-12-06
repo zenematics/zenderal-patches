@@ -1,0 +1,85 @@
+FormKey: 000E87:Zenderal - Necromancers.esp
+EditorID: ZNC_Rites
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZNC_RitesQuestScript
+Flags:
+- StartGameEnabled
+Priority: 70
+Type: Misc
+Name:
+  TargetLanguage: English
+  Value: "The Unsent's Rites"
+TextDisplayGlobals:
+- 000E88:Zenderal - Necromancers.esp
+- 000E89:Zenderal - Necromancers.esp
+Stages:
+- Index: 0
+  Flags:
+  - StartUpStage
+- Index: 10
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Value: "Across Vyn, the Unsent draw their pentagrams and raise the dead of earlier Cycles. Every rite I break is one less of them."
+- Index: 20
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Value: "The last of the Unsent's rites is broken. Where the last Second of the Unsent fell, a rift has opened: the way to Zen, First of the Unsent."
+- Index: 30
+  LogEntries:
+  - Flags:
+    - CompleteQuest
+    Entry:
+      TargetLanguage: English
+      Value: "Zen, First of the Unsent, is dead. The Unsent will raise no one else."
+NextAliasID: 3
+Objectives:
+- Index: 10
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: "Break the Unsent's rites: <Global=ZNC_RitesBroken>/<Global=ZNC_RitesTotal>"
+  Targets: []
+- Index: 15
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: "Kill the Second of the Unsent"
+  Targets:
+  - AliasID: 2
+    Flags: []
+- Index: 20
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: "Step through the rift where the last Second fell"
+  Targets:
+  - AliasID: 0
+    Flags: []
+- Index: 30
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: "Kill Zen, First of the Unsent"
+  Targets: []
+Aliases:
+- ID: 0
+  Name: Rift
+  Flags:
+  - Optional
+  VoiceTypes: Null
+- ID: 1
+  Name: Second
+  Flags:
+  - Optional
+  - Essential
+  VoiceTypes: Null
+- ID: 2
+  Name: LastSecond
+  Flags:
+  - Optional
+  VoiceTypes: Null

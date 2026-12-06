@@ -812,7 +812,7 @@ Function TimeBend()
 		Return
 	EndIf
 	Arena.AbilityBanner("tyr_timebend")
-	Sound bendIn = Game.GetFormFromFile(0x0ADE24, "Skyrim.esm") as Sound       ; VOCShoutFXSlowTimeIn
+	Sound bendIn = Game.GetFormFromFile(0x4302, Arena.PLUGIN_FILE) as Sound    ; ZFW_LB_TimeBendIn: SOUN of VOCShoutFXSlowTimeIn 0ADE24 (an SNDR is no Sound)
 	If bendIn != None
 		bendIn.Play(Arena.PlayerRef)
 	EndIf
@@ -820,7 +820,7 @@ Function TimeBend()
 	bend.Cast(self, Arena.PlayerRef)
 	Debug.Trace("ZFW: Tyr bends the player's time for " + BEND_SECONDS + " s (player " + (Arena.PlayerRef.GetDistance(self) as Int) + " away)")
 	Utility.Wait(BEND_SECONDS)
-	Sound bendOut = Game.GetFormFromFile(0x03F594, "Skyrim.esm") as Sound      ; VOCShoutFXSlowTimeOutSD
+	Sound bendOut = Game.GetFormFromFile(0x03966B, "Skyrim.esm") as Sound      ; MAGCloakOut: the shout's out-sound file; its own SOUN 049503 plays only under FS's slow-motion spell (RAO's condition)
 	If bendOut != None
 		bendOut.Play(Arena.PlayerRef)
 	EndIf

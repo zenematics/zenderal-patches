@@ -1,0 +1,47 @@
+FormKey: 000E52:Zenderal - Pathless Hand.esp
+EditorID: PH8BetOnTobinI1
+VirtualMachineAdapter:
+  Scripts:
+  - Name: PH_TIF_Ring
+    Properties:
+    - MutagenObjectType: ScriptIntProperty
+      Name: Step
+      Data: 2
+  ScriptFragments:
+    MutagenObjectType: ScriptFragments
+    FileName: PH_TIF_Ring
+    OnEnd:
+      ExtraBindDataVersion: 1
+      ScriptName: PH_TIF_Ring
+      FragmentName: Fragment_0
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+LinkTo:
+- 000E54:Zenderal - Pathless Hand.esp
+- 000E57:Zenderal - Pathless Hand.esp
+- 000E5A:Zenderal - Pathless Hand.esp
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Little Tobin. Brave of you. How much?'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 000E08:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  CompareOperator: NotEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000E28:Zenderal - Pathless Hand.esp
+  ComparisonValue: 2

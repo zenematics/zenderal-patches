@@ -1,0 +1,37 @@
+FormKey: 000ED5:Zenderal - Necromancers.esp
+EditorID: ZNC_Unsent_Idle06
+Flags:
+  Flags:
+  - Random
+PreviousDialog: 000ED4:Zenderal - Necromancers.esp
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: "If they were heroes, why are they all so afraid?"
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetInFactionConditionData
+    Faction: 000860:Zenderal - Necromancers.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  CompareOperator: NotEqualTo
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000E10:Zenderal - Necromancers.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  CompareOperator: NotEqualTo
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000E11:Zenderal - Necromancers.esp
+  ComparisonValue: 1

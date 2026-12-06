@@ -5,7 +5,7 @@ SkyrimMajorRecordFlags:
 - 0x40
 Name:
   TargetLanguage: English
-  Value: "Death Knight Shield"
+  Value: "Warden's Shield"
 WorldModel:
   Male:
     Model:

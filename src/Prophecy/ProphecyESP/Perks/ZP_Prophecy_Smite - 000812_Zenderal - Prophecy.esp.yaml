@@ -30,6 +30,33 @@ Effects:
         MutagenObjectType: HasKeywordConditionData
         Keyword: 01E715:Skyrim.esm
       ComparisonValue: 0
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: HasKeywordConditionData
+        Keyword: 000B87:Zenderal - Prophecy.esp
+      ComparisonValue: 0
   EntryPoint: ApplyCombatHitSpell
   PerkConditionTabCount: 3
   Spell: 000A66:Zenderal - Prophecy.esp
+- MutagenObjectType: PerkEntryPointSelectSpell
+  Conditions:
+  - RunOnTabIndex: 1
+    Conditions:
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: HasKeywordConditionData
+        Keyword: 10AA1A:Skyrim.esm
+      ComparisonValue: 1
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: HasKeywordConditionData
+        Keyword: 01E715:Skyrim.esm
+      ComparisonValue: 0
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: HasKeywordConditionData
+        Keyword: 000B87:Zenderal - Prophecy.esp
+      ComparisonValue: 1
+  EntryPoint: ApplyCombatHitSpell
+  PerkConditionTabCount: 3
+  Spell: 000B88:Zenderal - Prophecy.esp

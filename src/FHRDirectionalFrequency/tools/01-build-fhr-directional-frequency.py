@@ -5,13 +5,19 @@ these directional attacks"). Two parts, both generated here:
 1. OAR user.json overrides for every enemy side-attack submod in FHR's "* - NPC Addon" movesets (Left/Right Light and
    Power attacks). Each is the submod's own config.json verbatim with its Random thresholds raised (OAR's user.json
    replaces config.json): the plain roll 10 -> SIDE_PLAIN, the roll while the enemy carries that side's arrow
-   30 -> SIDE_BUFFED_LIGHT (lights) / 50 -> SIDE_BUFFED_POWER (power attacks). Back attacks are left alone (they are
-   reactions to the player blocking, at 50% already). Written into MO2 mod MOD.
+   30 -> SIDE_BUFFED_LIGHT (lights) / 50 -> SIDE_BUFFED_POWER (power attacks). Back attacks keep FHR's rolls (they are
+   reactions to the target attacking, at 50% already) but get a user.json too, for the opt-out below. Written straight
+   into Zenderal - Patch Collection (the live copy since 1.9): only these user.json files are replaced there.
+   Opt-out (2026-12-04): every side and back submod also refuses a member of ZEN_FHRNoDirectionalFaction (800, in this
+   plugin), so a script that drives an NPC's attacks can keep FHR's side/back steps out of them. The Pathless Hand's
+   ring fighters join it for a bout: FHR's fist side light attack is a feint (a step, FakeHit, no swing), which read as
+   dodging out of the ring. FHR's own NPCDirectionalCooldownSpell can't do it: its cooldown effects only hold while the
+   NPC carries the side marker its last side attack put up.
 2. Plugin FHRDirectionalFrequencyESP: the four side arrow effects 801/802/804/805 (Reforged Directional Combat.esp)
    verbatim with their GetRandomPercent roll raised: light 10 -> ARROW_LIGHT, heavy 15 -> ARROW_HEAVY. The roll runs
    on the enemy's attack window right after an attack of that side (DAC casts EmpoweredDirectionalTrigger 800 on
    MCO_WinOpen/AttackWinStart; each effect needs the side marker that attack's PIE tag put up). The back arrows have
-   no icon in FHR's SIF set (Unused/), so they stay as FHR has them.
+   no icon in FHR's SIF set (Unused/), so they stay as FHR has them. Plus the opt-out faction (new record 800).
 
 Usage: python -I 01-build-fhr-directional-frequency.py
 Reads reference/mods/FHRDirectional (Spriggit 0.40.0) and the installed For Honor Reforged mod. Rerun after an FHR
@@ -28,7 +34,9 @@ ESP = os.path.join(HERE, '..', 'FHRDirectionalFrequencyESP')
 REF = os.path.join(REPO, 'reference', 'mods', 'FHRDirectional', 'MagicEffects')
 MODS = 'E:/Zenderal/mods'
 FHR = 'For Honor Reforged'
-MOD = 'Zenderal - FHR Directional Frequency'
+MOD = 'Zenderal - Patch Collection'       # the live copy since 1.9 (the standalone MO2 mod is gone)
+PLUGIN = 'Zenderal - FHR Directional Frequency.esp'
+NO_DIRECTIONAL = ('000800', 'ZEN_FHRNoDirectionalFaction')
 OAR_REL = ('meshes', 'actors', 'character', 'animations', 'OpenAnimationReplacer')
 
 SIDE_PLAIN = 25.0          # FHR: 10
@@ -45,6 +53,14 @@ ARROWS = {
     '000805': ('EmpoweredLeftLight', 10, ARROW_LIGHT),
 }
 SIDE_SUB = re.compile(r'^(Left|Right) (Light|Power) Attacks?$')
+# FHR names its back submods eight ways (Backward/Back/Backwards, "Light" alone, Buckler, No Shield Equipped)
+BACK_SUB = re.compile(r'^(?:Buckler )?Back(?:ward|wards)? (Light|Power)(?: Attacks?)?(?: No Shield Equipped)?$')
+EXPECT = (120, 49)                        # side, back submods in FHR 2.4's 30 NPC Addons (2026-12-04)
+
+
+def opt_out():
+    return {'condition': 'IsInFaction', 'requiredVersion': '1.0.0.0', 'negated': True,
+            'Faction': {'pluginName': PLUGIN, 'formID': NO_DIRECTIONAL[0].lstrip('0')}}
 
 
 def randoms(node, inside_and_with_effect=False, out=None):
@@ -69,21 +85,38 @@ def randoms(node, inside_and_with_effect=False, out=None):
 def build_oar():
     src_root = os.path.join(MODS, FHR, *OAR_REL)
     out_root = os.path.join(MODS, MOD, *OAR_REL)
-    if os.path.isdir(os.path.join(MODS, MOD, 'meshes')):
-        shutil.rmtree(os.path.join(MODS, MOD, 'meshes'))
-    count = 0
+    # only our own files go: the side/back user.json under each NPC Addon (Patch Collection carries much else)
+    stale = 0
+    if os.path.isdir(out_root):
+        for oar_mod in os.listdir(out_root):
+            if not oar_mod.endswith('- NPC Addon'):
+                continue
+            for sub in os.listdir(os.path.join(out_root, oar_mod)):
+                f = os.path.join(out_root, oar_mod, sub, 'user.json')
+                if (SIDE_SUB.match(sub) or BACK_SUB.match(sub)) and os.path.isfile(f):
+                    os.remove(f)
+                    stale += 1
+    count = back = 0
     for oar_mod in sorted(os.listdir(src_root)):
         if not oar_mod.endswith('- NPC Addon'):
             continue
         for sub in sorted(os.listdir(os.path.join(src_root, oar_mod))):
             m = SIDE_SUB.match(sub)
             sdir = os.path.join(src_root, oar_mod, sub)
-            if not m or not os.path.isfile(os.path.join(sdir, 'config.json')):
+            if not os.path.isfile(os.path.join(sdir, 'config.json')) or not (m or BACK_SUB.match(sub)):
                 continue
             if os.path.exists(os.path.join(sdir, 'user.json')):
                 raise SystemExit(f'{oar_mod}/{sub} already has a user.json; merge by hand')
             cfg = json.load(open(os.path.join(sdir, 'config.json'), encoding='utf-8-sig'))
             new = copy.deepcopy(cfg)
+            new.setdefault('conditions', []).append(opt_out())
+            if not m:                                         # a back submod: FHR's rolls, the opt-out only
+                odir = os.path.join(out_root, oar_mod, sub)
+                os.makedirs(odir, exist_ok=True)
+                with open(os.path.join(odir, 'user.json'), 'w', encoding='utf-8', newline='\n') as fh:
+                    json.dump(new, fh, indent=4)
+                back += 1
+                continue
             power = m.group(2) == 'Power'
             buffed_old, buffed_new = (50.0, SIDE_BUFFED_POWER) if power else (30.0, SIDE_BUFFED_LIGHT)
             plain = buffed = 0
@@ -107,7 +140,9 @@ def build_oar():
             with open(os.path.join(odir, 'user.json'), 'w', encoding='utf-8', newline='\n') as fh:
                 json.dump(new, fh, indent=4)
             count += 1
-    return count
+    if (count, back) != EXPECT:
+        raise SystemExit(f'expected {EXPECT} side/back submods, wrote {count}/{back}: check the FHR update by hand')
+    return count, back, stale
 
 
 def build_esp():
@@ -124,9 +159,17 @@ def build_esp():
         if n != 1:
             raise SystemExit(f'{name}: expected one GetRandomPercent <= {old}, found {n}')
         open(os.path.join(out, name), 'wb').write(text.encode('utf-8'))
+    fdir = os.path.join(ESP, 'Factions')
+    if os.path.isdir(fdir):
+        shutil.rmtree(fdir)
+    os.makedirs(fdir)
+    fid, edid = NO_DIRECTIONAL
+    with open(os.path.join(fdir, f'{edid} - {fid}_{PLUGIN}.yaml'), 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write(f'FormKey: {fid}:{PLUGIN}\nEditorID: {edid}\nFlags:\n- HiddenFromPC\n')
     return len(ARROWS)
 
 
 if __name__ == '__main__':
     print(f'{build_esp()} arrow effects written')
-    print(f'{build_oar()} enemy side-attack user.json overrides written to {MOD}')
+    side, back, stale = build_oar()
+    print(f'{side} side + {back} back user.json overrides written to {MOD} ({stale} old ones replaced)')

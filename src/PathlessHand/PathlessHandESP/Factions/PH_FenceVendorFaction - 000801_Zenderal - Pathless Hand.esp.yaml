@@ -14,5 +14,5 @@ VendorValues:
   OnlyBuysStolenItems: True
 VendorLocation:
   Target:
-    MutagenObjectType: LocationTarget
-    Link: 000803:Zenderal - Pathless Hand.esp
+    MutagenObjectType: LocationCell
+    Link: 000806:Zenderal - Pathless Hand.esp

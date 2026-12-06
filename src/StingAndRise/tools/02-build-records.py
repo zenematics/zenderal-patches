@@ -61,6 +61,11 @@ lists the winners; this script refuses to run if one changed hands).
            Sting's WEAP 800 uses that mesh too
   817 MGEF ZP_StingSlowEffect  <-Enderal's Shadowtongue Oil slow 0F8641 (SpeedMult, Peak Value Modifier): Sting's
            enchantment slows by STING_SLOW% for EFFECT_SECONDS (curator); hidden, named in the venom's text
+  833 LVLI ZP_StingQueenDeathItem  Princess Aisolon's death loot, UseAll: EGO's DeathItemFrostbiteSpiderQueen
+           001D8B (untouched: three other giant spiders share it) + Midnight Sting 800
+  1003C5 NPC_ _20E_UndercityPrincessAisolon (override) <- EGO's record, DeathItem -> 833: Old Aisolon's spider queen
+           (Princess' Hall, the dungeon's end) drops Midnight Sting. Tester evLRise 2026-12-05: her hall gave no
+           reward; curator: "put the weapon on the body of Princess Aisolon". REFR 831 (the Old Vault coffin) retired
 
 Usage:  python src/StingAndRise/tools/02-build-records.py
 """
@@ -143,6 +148,8 @@ EXPECTED_WINNERS = {
     '046008:Skyrim.esm': 'Skyrim.esm',
     '02E1CD:Skyrim.esm': 'Skyrim.esm',                          # WebbedFXS (copied)
     '0F8641:Skyrim.esm': 'Skyrim.esm',                          # Shadowtongue Oil's slow (copied)
+    '1003C5:Skyrim.esm': EGO_ESP,                               # Princess Aisolon (overridden: DeathItem)
+    '001D8B:%s' % EGO_ESP: EGO_ESP,                             # her death loot list (referenced)
 }
 CARRIER = '000813'      # the invisible enchant shader the enchant art needs (see 813 above)
 # The on-hit rework (curator 2026-11-13). Sting: an enemy that dies poisoned bursts into a spiderling that fights for
@@ -250,9 +257,7 @@ def mesh_bounds(model, source=None):
     Yero's bounds fit Qalian's dagger, Blood Needle's are not Pretty's blade, and the Aeterna dagger has none."""
     assets = _assets()
     rel = 'meshes/' + model.replace(chr(92), '/')
-    src, nif = assets.load(os.path.join(assets.MO2, 'mods'), assets.profile_mods(), rel)
-    if src != (source or assets.EXPECT_SOURCE):
-        sys.exit('%s now comes from %s, not %s' % (rel, src, source or assets.EXPECT_SOURCE))
+    nif = _winning_nif(assets, rel, source or assets.EXPECT_SOURCE)
     pts = []
     for k in nif.find('BSTriShape'):
         s = assets.nifse.read_trishape(nif.blocks[k])
@@ -262,6 +267,30 @@ def mesh_bounds(model, source=None):
     lo = [int(math.floor(v)) for v in P.min(0)]
     hi = [int(math.ceil(v)) for v in P.max(0)]
     return 'ObjectBounds:\n  First: %d, %d, %d\n  Second: %d, %d, %d\n' % (*lo, *hi)
+
+
+PG_OUTPUT = 'PG Patcher Output'
+
+
+def _winning_nif(assets, rel, want):
+    """The winning copy of `rel`, which must come from `want`. PG Patcher Output outranks Patch Collection and keeps
+    its own shader-patched copy of meshes we ship there (its 2026-11-29 run: Rise.nif with the gold cubemap swapped
+    for Community Shaders' dynamic one). Its shapes and vertices are its input's (checked), so ours is read."""
+    src, nif = assets.load(os.path.join(assets.MO2, 'mods'), assets.profile_mods(), rel)
+    if src == PG_OUTPUT and want == OWN_SOURCE:
+        p = assets.find_ci(os.path.join(assets.MO2, 'mods', OWN_SOURCE), rel)
+        assert p, (rel, 'is not in', OWN_SOURCE)
+        mine = assets.nifse.Nif(open(p, 'rb').read())
+
+        def shapes(n):
+            return [(assets.name_of(n, k), assets.nifse.read_trishape(n.blocks[k])['pos'].tobytes())
+                    for k in n.find('BSTriShape')]
+        assert shapes(mine) == shapes(nif), (rel, "PG Patcher's copy has other shapes than", OWN_SOURCE + "'s")
+        print('%-48s read from %s (%s holds a shader-patched copy)' % (rel, OWN_SOURCE, PG_OUTPUT))
+        return mine
+    if src != want:
+        sys.exit('%s now comes from %s, not %s' % (rel, src, want))
+    return nif
 
 
 def _assets():
@@ -277,9 +306,7 @@ def swap_targets(model, source=None):
     swaps `1stPersonEbonyDagger:0` at index 3, its fourth shape in that order (after Scb and two blood edges)."""
     assets = _assets()
     rel = 'meshes/' + model.replace(chr(92), '/')
-    src, nif = assets.load(os.path.join(assets.MO2, 'mods'), assets.profile_mods(), rel)
-    if src != (source or assets.EXPECT_SOURCE):
-        sys.exit('%s now comes from %s, not %s' % (rel, src, source or assets.EXPECT_SOURCE))
+    nif = _winning_nif(assets, rel, source or assets.EXPECT_SOURCE)
     order = []
 
     def walk(k):
@@ -770,7 +797,7 @@ def main():
     check_winners()
     for sub in ('Weapons', 'ObjectEffects', 'MagicEffects', 'ArtObjects', 'Keywords', 'Perks', 'ConstructibleObjects',
                 'TextureSets', 'Statics', 'Spells', 'EffectShaders', 'Explosions', 'Npcs', 'Factions',
-                'FormLists', 'Lights'):
+                'FormLists', 'Lights', 'LeveledItems'):
         shutil.rmtree(os.path.join(OUT, sub), ignore_errors=True)
 
     blood = one(os.path.join(EGO, 'Weapons'), '015AA7_Skyrim.esm')
@@ -910,20 +937,19 @@ def main():
         t = sub1(t, r'^EditorID: .*$', 'EditorID: ' + editor_id)
         t = sub1(t, r'^CreatedObject: .*$', 'CreatedObject: %s:%s' % (product, ME))
         rec('ConstructibleObjects', editor_id, formkey, t)
+    queen_loot()
     place_records()
     print('records written to', OUT)
 
 
-# where the daggers are found (curator 2026-11-15, from a shortlist):
-# - Midnight Sting: "Undercity Old Vault", Forgotten Stories' vault in Ark's underworld overrun by tunnel spiders
-#   (level 25): inside the open coffin that lies on a table in its coffin room (CommonCoffinOpen01 ref 02AF7A; the
-#   second coffin 02AF7B is stacked under it and stays below its floor). The cell header is FS's (the only plugin)
-# - Sunrise: "Old Soltyris, The Void", the end of the Sun Path desert ruin: on the Dwemer pedestal (06EEB4) beside the
-#   tome, potions, soul gem and helmet the dungeon already leaves there, clear of each. The header is Skyrim.esm's
-PLACE_STING = dict(cell='FSNQ03Hideout', header='Enderal - Forgotten Stories.esm',
-                   surface='02AF7A:Enderal - Forgotten Stories.esm', top=3.79,      # the coffin's floor (surface.levels)
-                   headings=[math.pi / 2, -math.pi / 2], band=30.0,                # along the coffin; its walls block
-                   blockers=[('02AF7B:Enderal - Forgotten Stories.esm', None)])
+# where the daggers are found:
+# - Midnight Sting: on the body of Princess Aisolon (queen_loot), Old Aisolon's spider queen at the end of the dungeon
+#   below the Undercity's Tar Pit (curator 2026-12-05, after tester evLRise: "this spiderqueen boss ... has literally 0
+#   rewards", and the dagger's theme fits). From 2026-11-15 to 12-05 it lay in the open coffin of FS's Undercity Old
+#   Vault as REFR 831 (retired: never reuse it; a save that had the vault loaded may still hold that ref's state).
+# - Sunrise (curator 2026-11-15, from a shortlist): "Old Soltyris, The Void", the end of the Sun Path desert ruin: on
+#   the Dwemer pedestal (06EEB4) beside the tome, potions, soul gem and helmet the dungeon already leaves there, clear
+#   of each. The header is Skyrim.esm's
 TOME = ((-13.0, -10.0, -1.0), (13.0, 10.0, 6.0))       # a spell tome, generously: its mesh has no shape surface reads
 PLACE_RISE = dict(cell='DesertAltSoltyrisL2KeyLvl2', header='Skyrim.esm', surface='06EEB4:Skyrim.esm',
                   top=87.42,                             # the pedestal's top (PG Patcher Output's mesh; surface.levels)
@@ -933,16 +959,29 @@ PLACE_RISE = dict(cell='DesertAltSoltyrisL2KeyLvl2', header='Skyrim.esm', surfac
                             ('03A2EF:Skyrim.esm', TOME)])                                  # the Wall of Frost tome
 
 
+def queen_loot():
+    """833 LVLI + the 1003C5 NPC_ override: Princess Aisolon drops Midnight Sting with EGO's own queen loot."""
+    t = '\n'.join([
+        'FormKey: 000833:' + ME, 'EditorID: ZP_StingQueenDeathItem', 'Flags:', '- UseAll', 'Entries:',
+        '- Data:', '    Level: 1', '    Reference: 001D8B:' + EGO_ESP, '    Count: 1',       # EGO's queen loot, whole
+        '- Data:', '    Level: 1', '    Reference: 000800:' + ME, '    Count: 1'])            # Midnight Sting
+    rec('LeveledItems', 'ZP_StingQueenDeathItem', '000833', t)
+    n = one(os.path.join(EGO, 'Npcs'), '1003C5_Skyrim.esm')
+    assert 'EditorID: _20E_UndercityPrincessAisolon' in n and 'Race: 04E507:Skyrim.esm' in n
+    assert '\nItems:' not in n and '\nTemplate:' not in n             # no inventory or template that would hide it
+    n = sub1(n, r'^DeathItem: 001D8B:%s$' % re.escape(EGO_ESP), 'DeathItem: 000833:' + ME)
+    write('Npcs/_20E_UndercityPrincessAisolon - 1003C5_Skyrim.esm.yaml', n)
+
+
 def place_records():
-    """831 / 832 REFR: Midnight Sting in the Old Vault's coffin, Sunrise on the Void's pedestal (see PLACE_*)."""
+    """832 REFR: Sunrise on the Void's pedestal (see PLACE_RISE). Midnight Sting is loot now (queen_loot)."""
     sys.path.insert(0, HERE)
     import surface
     spec = importlib.util.spec_from_file_location('sr_assets', os.path.join(HERE, '01-build-assets.py'))
     sr = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(sr)
     files = {}
-    for name, place, model, base, ref in (('Midnight Sting', PLACE_STING, STING_OWN_MODEL, '000800', '000831'),
-                                          ('Sunrise', PLACE_RISE, RISE_OWN_MODEL, '000804', '000832')):
+    for name, place, model, base, ref in (('Sunrise', PLACE_RISE, RISE_OWN_MODEL, '000804', '000832'),):
         f, spot = surface.place_unique(sr, place['cell'], place['header'], place['surface'], place['top'], model,
                                        '%s:%s' % (base, ME), '%s:%s' % (ref, ME), place['headings'],
                                        blockers=place['blockers'], band=place['band'])

@@ -2,7 +2,7 @@ FormKey: 000825:Zenderal - Necromancers.esp
 EditorID: ZNC_EclipseGloves
 Name:
   TargetLanguage: English
-  Value: "Necromancer's Gloves"
+  Value: "Phasmalist's Gloves"
 WorldModel:
   Male:
     Model:

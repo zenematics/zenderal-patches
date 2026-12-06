@@ -1,0 +1,22 @@
+SpriggitSource:
+  PackageName: Spriggit.Yaml.Skyrim
+  Version: 0.40
+ModKey: Zenderal - Jespar Lean Fix.esp
+GameRelease: EnderalSE
+ModHeader:
+  Flags:
+  - Small
+  Stats:
+    Version: 1.7
+  Author: Zenderal
+  Description: The Word of the Dead's last scene - Jespar no longer leans inside the dead pine Happy Little Trees thickened; his lean marker 10A759 moved 17 units out from the tree. Load directly after Zenderal - EPPI Shortcut Lever Fix, before DynDOLOD.esp.
+  MasterReferences:
+  - Master: Skyrim.esm
+    FileSize: 0
+  - Master: Update.esm
+    FileSize: 0
+  - Master: Enderal - Forgotten Stories.esm
+    FileSize: 0
+  - Master: Water for Enderal CS.esp
+    FileSize: 0
+  INTV: 1

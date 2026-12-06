@@ -1,0 +1,26 @@
+FormKey: 000E46:Zenderal - Pathless Hand.esp
+EditorID: PH8HelloI6
+Flags:
+  Flags:
+  - Random
+  - RandomEnd
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Everyone bets on the big one. Everyone loses.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 000E0A:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1

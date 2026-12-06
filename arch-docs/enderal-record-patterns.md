@@ -419,6 +419,15 @@ Travel procedure while farther than the template's distance from data input 12, 
 `_DefaultHoldPositionLinkedRef512WithTravel 101C01` and set inputs 0 and 12 (input 12 as a
 `PackageTargetSpecificReference` when there is no linked ref).
 
+**The reverse trap: a `WithTravel` package walks him back whenever anything moves him past its distance**, root motion
+included, and he stays facing the way he walked. The Penny Ring's brawlers sat on `HoldPositionWithTravel16` copies
+during the fight: every punch (Muay Thai's clips step 20-130 forward) took the attacker more than 16 off his mark, so
+between combos both walked back and stood side-on ("rotate 90 degrees for no reason", 2026-12-04; every combo began
+exactly the marks' distance apart). Once an actor is where he should be and animations will move him, switch to the
+plain template (the Penny Ring's `hold_still_package`, a copy of `MQ07a_SC9_ShootHoldPosition 10A6D5`).
+`Actor.KeepOffsetFromActor` is no substitute: nothing in Skyrim's or Enderal's scripts calls it, and with an offset
+angle of 180 it stood the kept actor 95 degrees off (same test).
+
 ## A "silent" NPC: check the voice file names before the conditions (2026-11-21)
 
 **Retracted:** this entry first said `GetIsID` fails on a Traits-templated speaker (the Pathless Hand's Tilda, Odo
@@ -429,3 +438,66 @@ the engine cuts quest + topic only past 25 characters and so asks for `ph00_hide
 ([`workspace/voice-files.md`](workspace/voice-files.md)). A line without its file flashes its subtitle and moves on,
 which reads in game as an NPC with nothing to say. The lines now use `GetIsReference` on the placed ref (and
 `GetIsAliasRef` for the spawned thug), which also works; keep it, but do not cite this as a reason to avoid `GetIsID`.
+
+## Two NPCs brawling each other in place: `StartCombat` in a pen, never UseWeapon (2026-12-01, revised 2026-12-04)
+
+**Revised 2026-12-04:** fourteen builds of scripted blows (below) never looked like a fight: a tick of ~25 native calls
+takes 0.6 s, and an NPC out of combat has no footwork or guard. The Penny Ring's fifteenth build went back to SureAI's
+archetype, `StartCombat` at each other inside the raised ring, with a full dueling combat style (`csHumanMeleeLvl7`)
+and the script only scoring the hits and pressing combos. With `Dueling` they swung for 3 s, then only circled
+(two duelists wait for each other's opening): the sixteenth build drops Dueling, circling and fallback and adds the
+Fog Wood's press-the-attack backstop (unverified). The rest of this section is the scripted way.
+
+`StartCombat` between two neutral, unarmed NPCs hands them to the combat AI, which in the Penny Ring had them chase each
+other round the tavern (no-circling combat style and Foolhardy notwithstanding; there was no ring then). A **UseWeapon** package
+(`UseWeapon 01C338`, SureAI's `FS_NQR01_FistFighter_01_BattlePkg 043C0C`) with the other fighter as *Target to Attack*
+does **nothing for an unarmed NPC**: they stood 133 apart at full health (it wants a weapon to use). SureAI's own
+Bash Hole pair fight through `StartCombat` (`_00E_FS_NQR01_PitFighterSC.OnInit`) as ghosts, penned by a navcut box: a
+show, not a fight with a loser. What the Penny Ring does (unverified): a hold-and-travel package with **Weapon Drawn**
+to a fight mark each (fists up, facing) for the countdown, a plain hold package from "fight!" (see the reverse trap
+above), both `SetGhost(True)` for the bout so no real hit turns anyone hostile, and the script trades the blows: a
+facing loop in its own thread turns both toward each other a few degrees at a time, `Debug.SendAnimationEvent(attacker, "attackStart")`, then
+`DamageActorValue` + `staggerStart` on the other; an essential fighter at 0 Health bleeds out
+([`patches/PathlessHand.md`](patches/PathlessHand.md), the Penny Ring).
+
+## An NPC standing on a `HoldPosition` package cannot be talked to (2026-11-30, **verified** 2026-12-01)
+
+Twice in the Pathless Hand an NPC whose quest ran and whose lines were all valid opened no talk at all on activation:
+the hideout's Tilda, Odo and Benno on `_DefaultHoldPositionEditorLoc128 0B8178`, then the Penny Ring's Wexley, Hagen
+and Tobin on `HoldPositionWithTravel16 0EE526` (all interrupt flags set; logged `OnActivate`, then
+`IsInDialogueWithPlayer()` False). Both templates run the `HoldPosition` procedure; every speaking cast member runs
+Sandbox, Sit or Travel. To keep someone on a spot and talkable, copy SureAI's `_DefaultSandboxEditorLocation256
+09361E` onto a marker (`LocationTarget`, small radius) with eating, sleeping, sitting and special furniture off and
+low energy ([`patches/PathlessHand.md`](patches/PathlessHand.md), the Penny Ring). **Verified 2026-12-01:** on that
+sandbox Wexley's talk opened at the first activation (`IsInDialogueWithPlayer` True), where 13 activations on
+`HoldPositionWithTravel16` had opened nothing. Related: a start-game quest's dialogue is listed in `SEQ/<plugin>.seq` (FormIDs with the plugin's own master
+index, as xEdit's *Create SEQ File* writes); our plugins shipped none until 2026-11-30 and the hideout's start-game
+dialogue worked anyway, so treat the SEQ as a backstop, not a known cause.
+
+## A vendor faction's `LocationTarget` must link a placed reference (2026-11-29)
+
+A faction's vendor location of type `LocationTarget` means "near this reference" (with the faction's `Radius`). Linking
+a Location record there builds clean, and the vendor is then never in place: the barter window still opens through
+`ShowBarterMenu`, but holds only what the merchant carries, never the merchant chest (the Pathless Hand's Odo and
+Tilda: the restock filled both chests, and Tilda "sold" just her one SPID potion). Enderal 2.1's 70 vendor factions with
+a location: 52 `LocationTarget`, every one a placed ref; 10 `LocationCell` (a cell); 8 `LocationFallback` (`NearSelf`
+etc.). For a merchant who works in one interior, use `LocationCell` with the cell.
+
+## Painting something on the ground: a placed decal, one texture set per size (2026-12-04)
+
+A flat mesh laid on the ground (the Unsent's first ritual pentagrams, a 290-unit glow quad on the camp's metal ring)
+floats over uneven ground and reads as an object, not a marking ("a tiny little metal circle", curator). A **decal**
+follows whatever is under it: a TXST with a `Decal` block (alpha blended, no subtextures; width, height, depth) placed
+as a REFR rotated (90°, 0, yaw) projects straight down onto the terrain, rocks or floor inside its box. Two rules the
+Necromancers build follows (`src/Necromancers/tools/build_ritual.py`): **the ref's scale is ignored**, so one TXST per
+size (the ritual's four: `0xE80–0xE83`), and the box is centred on the ref, so the ground under the whole decal must
+lie within half its depth of the origin (`02` asserts ±56 on depth 112). Unverified in game.
+
+## An activator whose mesh has no collision can never be activated (2026-12-04)
+
+The crosshair picks activators by collision. Dawnguard's portal door `Effects\FXDA14PortalDoor.nif` (vanilla's and the
+loose *Summoning Portals VFX Edit* copy alike) has none, so the Unsent's rift `ZNC_ZenRift` built clean, showed its
+"Step through" text nowhere and could never be used. Check a mesh for a `bhkCollisionObject` before putting it on an
+ACTI meant to be activated. For a portal, make it walk-in instead: `src/Necromancers/Scripts/source/ZNC_RiftScript.psc`
+checks the player's distance every 0.5 s while loaded, arms once they have been 220+ away (so arriving beside it does not
+send them straight back) and sends them within 90; `OnActivate` stays for the console. Unverified in game.

@@ -1,0 +1,23 @@
+FormKey: 000E49:Zenderal - Pathless Hand.esp
+EditorID: PH8PlaceI1
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'The Penny''s back room. Two fools in a ring, and everybody else pays to watch. Halfcrown takes her cut, the house takes its cut, and I take mine.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 000E08:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1

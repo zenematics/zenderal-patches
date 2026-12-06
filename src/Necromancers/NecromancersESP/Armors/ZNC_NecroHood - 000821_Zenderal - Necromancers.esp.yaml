@@ -2,7 +2,7 @@ FormKey: 000821:Zenderal - Necromancers.esp
 EditorID: ZNC_NecroHood
 Name:
   TargetLanguage: English
-  Value: "Acolyte's Hood"
+  Value: "Initiate's Hood"
 WorldModel:
   Male:
     Model:

@@ -2,7 +2,7 @@ FormKey: 000A15:Zenderal - Pathless Hand.esp
 EditorID: PH1Ost06
 Name:
   TargetLanguage: English
-  Value: 'What''s the pay?'
+  Value: 'What does it pay?'
 Branch: 000A14:Zenderal - Pathless Hand.esp
 Quest: 000987:Zenderal - Pathless Hand.esp
 SubtypeName: CUST

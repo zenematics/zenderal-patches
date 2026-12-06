@@ -1,0 +1,12 @@
+FormKey: 000B8C:Zenderal - Prophecy.esp
+EditorID: ZP_Holy_LightshaftDamageHazard_Empowered
+Model:
+  File: Effects\FXEmptyObject.nif
+  Data: 0x020000000000000000000000
+Limit: 1
+Radius: 10
+Lifetime: 0.45
+TargetInterval: 0.2
+Flags:
+- DropToGround
+Spell: 000B8D:Zenderal - Prophecy.esp

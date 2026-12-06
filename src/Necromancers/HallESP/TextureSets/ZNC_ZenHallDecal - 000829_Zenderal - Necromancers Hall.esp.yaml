@@ -1,0 +1,23 @@
+FormKey: 000829:Zenderal - Necromancers Hall.esp
+EditorID: ZNC_ZenHallDecal
+Diffuse: Zenderal\Necromancers\RitualPentagram.dds
+NormalOrGloss: Zenderal\Necromancers\RitualPentagram_n.dds
+Decal:
+  MinWidth: 360
+  MaxWidth: 360
+  MinHeight: 360
+  MaxHeight: 360
+  Depth: 112
+  Shininess: 400
+  ParallaxScale: 1
+  ParallaxPasses: 4
+  Flags:
+  - AlphaBlending
+  - NoSubtextures
+  - 0x10
+  - 0x20
+  - 0x40
+  Unknown: 127
+  Color: '#00FFFFFF'
+Flags:
+- NoSpecularMap

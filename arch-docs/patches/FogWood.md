@@ -727,7 +727,8 @@ an open design question, not a bug of this build.
 | objectives 100+ | **Ability banners (2026-11-29)**: quest objectives `OBJ_ABILITY0` + n, one per `ABILITY_BANNERS` entry in tools/07 (22), shown by the generated `AbilityBanner(key)` / `ShowAbility`; waves use 10+ / 50+, the Lightborn arrivals 90+ |
 | `0x42FE` | **Morala's Spore Growth glow (2026-11-29)**: LIGH `ZFW_LB_GrowthLight` (`MANIFEST_COLORS['Morala']` `#60E080`, Pulse, radius 360, no shadow), placed 40 above each growth by `ZFW_LightbornScript.Raise`, owned and removed by the growth's `ZFW_LB_NodeScript`; quest property `GrowthLight` |
 | `0x42FF`-`0x4300` | **Morala's Spore Burst (2026-11-29 evening)**: MGEF `ZFW_LB_SporeBurst` (Enderal's `_00E_VoiceMyradPoisonBall 149754` copied: aimed poison projectile + explosion, PoisonResist, plus the Mechanic keyword so the temper leaves it whole) and SPEL `ZFW_LB_SporeBolt` (35 a second for 2 s), her `bolt` for `BoltTick` |
-| `0x4301` | **The exit stone's beacon (2026-11-29 evening; curator: "a beacon of Light coming from it so its easy to find within the darkness and fog")**: LIGH `ZFW_StoneBeaconLight` (warm white `#FFF2C8`, radius 2000, steady, fade 2) placed 300 above the stone, with the manifest beam `ZFW_LB_Beam` stood on the stone at `BEACON_SCALE` 1.6 (its top 1638 up, the strips down to the ground) for the whole run: `ZFW_ArenaQuest.PlaceStoneBeacon` at the run's start and every tick (idempotent: back if a load or a cell purge took it), `ClearStoneBeacon` (DoomRef) at the end; quest property `WoodStone` = the placed stone `0x961`. Next free `0x4302` |
+| `0x4301` | **The exit stone's beacon (2026-11-29 evening; curator: "a beacon of Light coming from it so its easy to find within the darkness and fog")**: LIGH `ZFW_StoneBeaconLight` (warm white `#FFF2C8`, radius 2000, steady, fade 2) placed 300 above the stone, with the manifest beam `ZFW_LB_Beam` stood on the stone at `BEACON_SCALE` 1.6 (its top 1638 up, the strips down to the ground) for the whole run: `ZFW_ArenaQuest.PlaceStoneBeacon` at the run's start and every tick (idempotent: back if a load or a cell purge took it), `ClearStoneBeacon` (DoomRef) at the end; quest property `WoodStone` = the placed stone `0x961` |
+| `0x4302` | Tyr's time-bend in-sound (2026-12-06): SOUN `ZFW_LB_TimeBendIn` on SNDR `VOCShoutFXSlowTimeIn 0ADE24` (Papyrus plays only a SOUN, and Skyrim has none for it). Next free `0x4303` |
 | `0x42E4`-`0x42F1` | The constant glow (2026-11-20): MGEF `ZFW_LB_Glow<name>` x7 (`0x42E4`-`0x42EA`, Light archetype on that god's `ZFW_LB_ManifestLight`), SPEL `ZFW_LB_AbGlow<name>` x7 (`0x42EB`-`0x42F1`, abilities on the 7 NPC records) |
 | `0x42F2` | Boss music (2026-11-21): MUSC `ZFW_LB_Music`, the shape of `_00E_Music_Combat_Epic_NoCond 046F7B` (abrupt in, loops, ducks 30 dB, fades out 6 s, priority 23) on `_00E_Battle_Epic_Prophet_NoCond 046F7A` ("Prophet (Epic Battle Theme)" without the generic track's IsInCombat condition); quest property `LightbornMusic` |
 | `0x42F3` | The run's fight music (2026-11-21): MUSC `ZFW_LB_MusicWave`, the shape of FS's arena type `_00E_FS_NQR01_ArenaBattleMusic 043BC7` (abrupt in, loops, priority 25, no fade) on `_00E_Battle_Regular_Bloodthirst 043343`, whose own IsInCombat condition keeps it to the fights; quest property `WaveMusic`. Next free: `0x42F4` |
@@ -916,7 +917,7 @@ the boss-wave caches as before. Their records:
 | 3 Irlanda, 20 | `_30E_SuntempleGuard 0F7705`, `VT_Female_Keeper` | Sovereign bronze, helmet + mask | Scales of Irlanda (Selna's Rage mace model, 32 since 2026-11-20, was 52, absorb health) | csSpellsword | Prophecy's Holy Templar copies: Hallowed Flare, Sun Shards, Consecrate Dead, Sunlight Targe, Wrath of the Heavens; ward VI, Boon VI |
 | 4 Saldrin, 25 | `_00E_Ark_Myradwarden_Duestertal 132E83` (Qyranian), `VT_Male_MyradWarden` | Tyrant bronze, helmet | Golden River (Zar'Ah's shamshir, 30 since 2026-11-20, was 50, shock) + a Flintlock Pistol left, 60 bullets | csSpellsword | Obscure Magic (`KittySpellPack01.esl`): Radiant Oppression, Celestial Vortex, Storm Zone, Water Globe, Blazing Frost, Nature's Fury |
 | 5 Erodan, 30 | `_00E_MQ07b_Brigant 0A9622`, `VT_Male_Nehrimese_Officer01` | Tyrant dark, no helmet | Last Rite (Sanguine greatsword model, 34 since 2026-11-20, was 70, fire) | csHumanBoss2H | Abyssal Wind (`Aero.esl`): Gale Fans, Dancing Blades, Twister, Bladed Poison Bolt; Entropy: Deathstorm, Death Spark, Chaosnova |
-| 6 Malphas, 35 | `_00E_CapitalCityPriesterTalgin 0BECF9`, `VT_Male_Priest` | Tyrant dark, helmet + mask | Guardian's Oath (Al'Rashim's model, 32 since 2026-11-20, was 60, Lightbringer) + Masterly Keeper Shield | csHumanBoss1H | Dark Hierophant (`Ghostlight.esl`): its NPC Penance, Absolution, Retribution, Grand Cross; Chains of Light, Ordinance of Light; Boon VI |
+| 6 Malphas, 35 | `_00E_CapitalCityPriesterTalgin 0BECF9`, `VT_Male_Priest` | Tyrant dark, helmet + mask | Guardian's Oath (Al'Rashim's model, 32 since 2026-11-20, was 60, Lightbringer) + Masterly Keeper Shield | csHumanBoss1H | Dark Hierophant (`Ghostlight.esl`): its NPC Penance, Absolution, Retribution, Grand Cross; Chains of Light; Boon VI (Ordinance of Light out since 2026-12-05) |
 
 Levels 70-100, HealthOffset 3,000-5,500, Mana 900-1,800, every skill 100; ability `ZFW_LB_AbLightborn` = the
 aura (Light archetype on `ZFW_LB_AuraLight` + `ZFW_LB_AuraShader`, GhostFXShaderNew recoloured gold with its
@@ -953,8 +954,13 @@ power attack two, zero = burst + `NodeBroken`):
   within 700 units, `TimeBend` casts SPEL `ZFW_LB_TimeBend 0x42F6` on the player: `ZFW_LB_Slow` -50 SpeedMult and
   the new `ZFW_LB_SlowHands 0x42F4` / `ZFW_LB_SlowLeftHand 0x42F5` -0.5 WeaponSpeedMult / LeftWeaponSpeedMult
   (Mutagen names the latter `LeftWeaponSpeedMultiply`) for 4 s, all three carrying `ZFW_LB_Mechanic` so the spell
-  temper leaves them whole; the world and Tyr run on. Cued by the Slow Time shout's in/out sounds
-  (`VOCShoutFXSlowTimeIn 0ADE24`, `VOCShoutFXSlowTimeOutSD 03F594`) on the player and the gold shader on Tyr, no
+  temper leaves them whole; the world and Tyr run on. Cued by the Slow Time shout's in/out sounds on the player
+  and the gold shader on Tyr. **Both sounds were silent until 2026-12-06:** the script cast the two SNDRs
+  (`VOCShoutFXSlowTimeIn 0ADE24`, `VOCShoutFXSlowTimeOutSD 03F594`) to `Sound`, which only a SOUN is, so both
+  lookups were None. The in-sound now plays through our own SOUN `ZFW_LB_TimeBendIn 0x4302` (no SOUN of Skyrim's
+  wraps `0ADE24`; RAO's winning copy plays `mag_shout_slowtime_in.wav`, in `Skyrim - Sounds.bsa`). The out-sound plays
+  through `MAGCloakOut 03966B` (SNDR `03F25A`, the same `mag_cloak_out.wav`): `03F594`'s own SOUN `049503` would
+  stay silent, because RAO's copy plays only while the player has FS's `_00E_FS_NQR05_SlowMotionSP 02E2BD`. No
   image space modifier (the curator's taste); `ZFW: Tyr bends the player's time` in the log; `BendOff` dispels it when
   his death or the run's end cuts a bend short. The first build (same morning) slowed the world through ConsoleUtil's
   `sgtm 0.5` and doubled Tyr's SpeedMult / WeaponSpeedMult to match: the curator saw Tyr slowed too (his AI, casts and
@@ -1307,6 +1313,16 @@ dooms both at `EndRun` beside the lanterns. The stone's placed ref reaches the s
 recompiled, in Patch Collection. Unverified in game. To check: the beam over the stone from the entry and from the far
 side of the wood in the deepest tiers; `ZFW: the stone's beacon stands at (0, 320, 48)` once per run (and once more after
 a load if the refs were lost); the beam gone after the run ends.
+
+**Malphas loses Ordinance of Light (2026-12-05).** The Necromancers' Zen threw Dark Hierophant's Ordinance of Light
+(`000821:Ghostlight.esl`) in his stage 2 and the game crashed on the render thread (`crash-2026-12-05-12-33-57`,
+`SkyrimSE.exe+15603A7`, a garbage current-shader pointer) drawing its dome explosion `_BL_ExpMegaDome 000849`
+(`Light\LightDomeMegaExplosion.nif`, placed by its dome activator 5.96 s after the cast) under Community Shaders'
+LightLimitFix pass: this family's fourth spell, and a Lightpower mesh again (Irlanda's light shafts were
+`Lightpower\HolyBoltProj.nif`). Malphas learned the same spell: it is out of his `spells` and in his `unlearn`, so a
+save-loaded Malphas drops it at his first tick. Regenerated 02 -> 07, `ZFW_ArenaQuest` recompiled (RaceMenu's
+`NiOverride`/`CharGen` sources come from `RaceMenu.bsa`, IED's from its mod folder), in Patch Collection. Unverified
+in game.
 
 ## Boss music on the Lightborn waves (2026-11-21)
 

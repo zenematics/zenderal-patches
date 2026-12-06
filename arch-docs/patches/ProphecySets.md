@@ -119,7 +119,11 @@ unticked (profile backup `E:/Zenderal-backups/2026-11-19-armor-install/`, script
   hood, mask or hooded helmet, so the Deathbinder's look stays this set's own.
 - **Installed 2026-11-29** (from the archives already in MO2's downloads, each with a `meta.ini`, own plugins
   unticked; profile backup `E:/Zenderal-backups/2026-11-29-prophecy-sets-swap/`): **Desert Trader** (the 2k main
-  file: men's meshes carry a HIMBO body under the top, the Vanilla Refit file is not installed), **Flora Druid** (its
+  file: its men's meshes carry a HIMBO body under the top and HIMBO hands in the gloves), **Desert Trader Vanilla
+  Refit** (added the same evening, own MO2 mod directly BELOW Desert Trader so it wins: the same 83 men's files under
+  `M/`, 72 of them changed, with the vanilla `MaleUnderwearBody` and hands instead; the clothing shapes and their order
+  are identical, so no record or placement changes; the list's men wear Tempered Skins for Males - Dressed Version, a
+  vanilla body), **Flora Druid** (its
   plugin also places a chest in Skyrim's Dragonsreach: never tick it), **EBONWRAITH - Dark Knight Armors and Weapons**
   (crafting-only 2.0) + **EBONWRAITH - HDT SMP Patch** (above it in MO2; the belt swap's indices are the SMP meshes'),
   **Wild Boar Hunter Armor** (one mesh for both sexes). Ebonwraith's plugin has seven recipe EditorIDs ending in a line
@@ -265,5 +269,6 @@ the Vanguard (names and bonuses) are ours, open to the curator's renaming. What 
   our own). Credit each author in the list's credits. For the record, the pages read: Desert Trader (SmolSaltLemon)
   and Ebonwraith (LeiteUHT) allow asset use with credit; Flora Druid, Wild Boar Hunter Armor and Master Thief Armor
   (FafnyB) ask to be asked before asset use; Homebrew Dwemer (Bottlesda) before forks.
-- Desert Trader's men's meshes are its HIMBO build; the list's men are vanilla-bodied, so the "Desert Trader Vanilla
-  Refit" file (86.6 MB, not downloaded) may fit them better at the neck and wrists.
+- Desert Trader Vanilla Refit: installed and enabled in Ultra 2026-11-29 (directly below Desert Trader in MO2;
+  profile backup `E:/Zenderal-backups/2026-11-29-desert-trader-refit/`); the in-game look of the Sorcery set on a
+  man is untested. The co-op profile gets it when it is rebuilt from Ultra.

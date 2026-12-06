@@ -2,7 +2,7 @@ FormKey: 00082F:Zenderal - Necromancers.esp
 EditorID: ZNC_DKCrownedHelmet
 Name:
   TargetLanguage: English
-  Value: "Death Knight Crowned Helmet"
+  Value: "Warden's Crowned Helmet"
 WorldModel:
   Male:
     Model:

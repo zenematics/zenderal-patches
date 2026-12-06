@@ -2,7 +2,7 @@ FormKey: 000841:Zenderal - Necromancers.esp
 EditorID: ZNC_DKBlade
 Name:
   TargetLanguage: English
-  Value: "Death Knight Blade"
+  Value: "Warden's Blade"
 Model:
   File: LeiteUHTDKmeshes\weapons\sword.nif
   Data: 0x020000000000000000000000

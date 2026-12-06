@@ -1,0 +1,72 @@
+FormKey: 000E00:Zenderal - Pathless Hand.esp
+EditorID: PH08_Ring
+VirtualMachineAdapter:
+  Scripts:
+  - Name: PH_RingQuest
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerRef
+      Object: 000014:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PennyCell
+      Object: 000806:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Gold
+      Object: 00000F:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BrawlQuest
+      Object: 11A493:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Wexley
+      Object: 000E08:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Hagen
+      Object: 000E09:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Tobin
+      Object: 000E0A:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: RingFighting
+      Object: 000E2D:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: RingState
+      Object: 000E28:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BetOn
+      Object: 000E29:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Bet
+      Object: 000E2A:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Wins
+      Object: 000E2B:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BarkStart
+      Object: 000E65:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BarkWinHagen
+      Object: 000E67:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BarkWinTobin
+      Object: 000E69:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BarkPlayerWon
+      Object: 000E6B:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BarkPlayerLost
+      Object: 000E6D:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BarkPlayerCheated
+      Object: 000E6F:Zenderal - Pathless Hand.esp
+  FileName: ''
+Name:
+  TargetLanguage: English
+  Value: 'The Penny Ring'
+Flags:
+- StartGameEnabled
+Priority: 60
+Type: Misc
+Stages:
+- Index: 0
+  Flags:
+  - StartUpStage

@@ -116,6 +116,11 @@ them): their pages forbid modification "including creating bug fixes", and a use
      (its one clip, `dw1hm1hmidle d.hkx`, is named for no state), Vanargand's `Sprint`, sets a higher layer replaces
      everywhere) gets `disabled: true` plus
      conditions that can never be true (player AND NOT player).
+   - **NPC factions** (`npc_factions` on a stance, 2026-12-04): every enabled folder of that stance opens with
+     `OR(stance perk, IsInFaction ...)` and `OR(player, IsInFaction ...)` instead of perk + player (`who_conds`),
+     and the Smooth idle chain blocks use the same owner test. Only Mid has one: the Pathless Hand's Penny Ring
+     brawlers, `PH_RingFighterFaction 000E32:Zenderal - Pathless Hand.esp` (curator: "give the fighters the F2
+     stance moveset"), who are unarmed, so Muay Thai `40050`. 02 checks the same two conditions.
    - **Weapon drawn:** a folder whose author requires `IsWeaponDrawn`, or holding a clip the sheathed state plays
      (`mt_sprintforward`), also gets `IsWeaponDrawn` (see the 2026-11-12 postmortem).
    - **Sprint = F4's:** a stance folder holding any `*sprint*` clip gets `NOT IsSprinting` (01 refuses an attack folder
@@ -241,7 +246,8 @@ main file with the same FOMOD options), rerun 01 + 02: the Smooth chain blocks c
 ## Verification (2026-11-10, offline)
 
 `02-verify.py`, FHR re-read from the live profile (364 special submods): every source folder has an overlay
-(0 ungated), enabled ones gated on their stance perk + player, unused ones locked; at most one attack set per
+(0 ungated), enabled ones gated on their stance perk + player (or the stance's NPC factions, since 2026-12-04),
+unused ones locked; at most one attack set per
 weapon pair; every attack-bearing submod × weapon pair × FHR special submod sharing a clip has a covering exception:
 **High 7,695 (Nordic + Elden Sword + Lothric), Mid 7,815, Low 7,444 cases, 0 uncovered** (High was LSdF's 34,216 until 2026-11-10: it is
 checked per skill band too). The check catches a removed exception (mutation test on the copy build: dropping one
@@ -269,6 +275,6 @@ mods holding sprint clips.
   2026-08-31) is OAR: download it and add a `('levi', 'oar', None, {5})` layer to Low to get the HEMA greatsword guard.
 - Wabbajack: the eleven sources are plain Nexus downloads with `.meta` (no Include rule needed); only the overlay mod
   is ours. Settle Elder Creed – Blade with Kars before compiling.
-- First person untouched; NPCs never get it (perks are the player's).
+- First person untouched. NPCs never get it (perks are the player's), except by faction: see *NPC factions* above.
 - Optional upgrades from the 2026-11-10 shortlist, not downloaded: Valhalla Greatsword, Leviathan II Greatsword MCO
   Moveset, SkyMA 2H Battleaxe & Warhammer, Realistic Halberd Poleaxe — each one more layer in `stance_sources.py`.

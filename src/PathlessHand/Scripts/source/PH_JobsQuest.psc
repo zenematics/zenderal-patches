@@ -123,8 +123,12 @@ Event OnInit()
 EndEvent
 
 ; the per-type arrays, and a job a one-job save has running moved into them (2026-11-22)
+; 2026-11-30: never compare an array with None. The game fails that cast ("Cannot cast from None to Int[]") and the
+; temp it used stays broken, so the next creates into it failed too ("Cannot create an array into a non-array
+; variable"): TIndex was never made, Ensure ran again every tick and remade TItem/TActor, wiping a running job's item
+; and target. An array cast to Bool is the safe test.
 Function Ensure()
-	If TIndex != None
+	If TIndex
 		Return
 	EndIf
 	TIndex = new Int[6]
@@ -132,7 +136,7 @@ Function Ensure()
 	TCrimeBase = new Int[6]
 	TItem = new MiscObject[6]
 	TActor = new Actor[6]
-	If Spawned == None
+	If !Spawned
 		Spawned = new Actor[4]
 	EndIf
 	Int t = JobActive.GetValueInt()

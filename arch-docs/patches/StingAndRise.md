@@ -7,7 +7,10 @@
   guard) + 2 generated enchant-art meshes + Blood Boil's burst mesh + the spiderling's venom burst + Rise's sun mote
   and fire nova + Sting's green-gripped diffuse + 7 gold textures (Rise's grip ivory) + 3 ornament textures + 3
   recoloured palettes (not committed), all inside **Zenderal - Patch Collection** (as Clockwork Thunder)
-- **FormID block:** `0x800–0x832` (`0x831`-`0x832` the placed daggers)
+- **FormID block:** `0x800–0x833` (`0x832` placed Sunrise; `0x833` Princess Aïsolôn's death loot; `0x831`, Midnight
+  Sting's old coffin placement, retired: never reuse)
+- **Overrides:** `_20E_UndercityPrincessAisolon 1003C5:Skyrim.esm` (EGO's record, only `DeathItem` changed), owned
+  here
 - **Needs:** powerofthree's Papyrus Extender (every area search: Blood Boil, the venom burst and fire nova, the
   spiderling's first target; as Prophecy's A Willing Sacrifice); an exclusion in Glow Be Gone's toml (`tools/03`,
   below)
@@ -499,20 +502,41 @@ SureAI's own game files.
 
 ## Placement
 
-**Placed 2026-11-15** (curator, each from a shortlist of three), by `tools/02`'s `place_records` with this folder's
+- **Midnight Sting: on the body of Princess Aïsolôn** (2026-12-05). Tester evLRise: the spider queen at the end of
+  Old Aisolon (the cave complex below the Undercity's Tar Pit, where the Blind Miner dies) "has literally 0 rewards",
+  and the dagger's theme fits; the curator: "put the weapon on the body of Princess Aïsolôn". She is
+  `_20E_UndercityPrincessAisolon 1003C5` (level 20, `FrostbiteSpiderRaceGiant`, ActorTypeBoss), placed once: ACHR
+  `1003F1` in `UndercityAltAisolonL3 0FF032` ("Old Aïsolôn, Princess' Hall"), dropping from the ceiling ambush
+  `1002AF`; her script `_00E_UndercityAisolonBossScript` wakes three tunnel-spider swarms at 100/75/50% Health. She
+  carries no items; her loot is EGO's `DeathItemFrostbiteSpiderQueen 001D8B` (UseAll: `09151B`, 4 x `000832:EGO`,
+  `001D8C:EGO`), which three other giant spiders share (`06A2E0`, `1356C6`, `15024A`), so it is left alone: **LVLI
+  `833` `ZP_StingQueenDeathItem`**
+  (UseAll) holds that list whole + Midnight Sting, and **her NPC record is owned here**: EGO's (the winner over FS and
+  Skyrim.esm; `00-scan-overriders` / `EXPECTED_WINNERS` check it) with `DeathItem` → `833`, nothing else changed.
+  A death item, not an `Items` entry: the giant spider never gets a weapon to equip. A save where she is already dead
+  gets no dagger (the death list is rolled at death): `player.additem` it there. The floor of her hall was tried
+  first (bumpy cave dirt over a few ruin tiles, under the daylight shaft `1004BF`) and dropped for her body. Unverified
+  in game.
+- *Until 2026-12-05:* REFR `831` (retired) in the open coffin of FS's Undercity Old Vault (`FSNQ03Hideout
+  02A9C6:FS`, coffin `02AF7A`), placed 2026-11-15 from the curator's shortlist.
+
+**Placed 2026-11-15** (curator, from a shortlist of three), by `tools/02`'s `place_records` with this folder's
 `tools/surface.py` (below):
-- **Midnight Sting**, REFR `831`: "Undercity Old Vault", Forgotten Stories' vault in Ark's underworld overrun by tunnel
-  spiders (level 25; cell `FSNQ03Hideout 02A9C6:FS`, FS's header verbatim, the only plugin with it): **inside the open
-  coffin** that lies on a table in its coffin room (CommonCoffinOpen01 ref `02AF7A`; the coffin stacked under it,
-  `02AF7B`, ends at z 1475.2, under this one's floor), along its length, centred: position (-687.09, 4807.61,
-  1480.64), heading pi/2, 0.1 over the floor (mesh z 3.79, z 1479.0). The two cluttered low tables were passed over.
 - **Sunrise**, REFR `832`: "Old Soltyris, The Void", the end of the Sun Path desert ruin (cell
   `DesertAltSoltyrisL2KeyLvl2 06E4F3`, Skyrim.esm's header): **on the Dwemer pedestal** (`06EEB4`) where the dungeon
   leaves its reward (the Wall of Frost tome, two potions, a soul gem, a helmet), in the free strip beside them, each
   item's mesh 2 units clear (the tome as a 26 x 20 box: its mesh has no shape the reader understands): position
   (471.75, -2373.38, 1054.88), heading 1.963, 0.1 over the top (mesh z 87.42, z 1053.54).
 
-Both lie with **Don't Havok Settle** (still until touched, so they never shove the pedestal's loot). Unverified in game.
+It lies with **Don't Havok Settle** (still until touched, so it never shoves the pedestal's loot). Unverified in game.
+
+**PG Patcher's blocklist** (2026-12-05, curator): `*\zenderal\stingandrise\*` (with Argent Verdict, Clockwork Thunder
+and Owl Bow). PG Patcher's 2026-11-29 run had written its own `rise.nif` into PG Patcher Output, which outranks Patch
+Collection: the same shapes and vertices, but the gold's cubemap `RiseGold_e.dds` swapped for Community Shaders'
+`dynamic1pxcubemap_black.dds`, so from 11-29 to 12-05 Sunrise reflected through Dynamic Cubemaps, not our gold
+cubemap. That copy (and the other three uniques') was moved to `E:/Zenderal-backups/2026-12-05-pg-unique-copies/`
+with the old `settings.json`; put them back to return to PG's look. `tools/02` still reads the geometry from Patch
+Collection's copy if PG ever wins again, after asserting PG's has the same shapes (`_winning_nif`).
 
 `tools/surface.py` (shared: Whisper's and Argent Verdict's placements import it too): reads a cell's refs from the
 reference serializations (Skyrim.esm, FS, EGO merged), samples the winning furniture mesh (node transforms composed,

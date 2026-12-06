@@ -1,0 +1,43 @@
+FormKey: 000E61:Zenderal - Pathless Hand.esp
+EditorID: PH8FightHagenI1
+VirtualMachineAdapter:
+  Scripts:
+  - Name: PH_TIF_Ring
+    Properties:
+    - MutagenObjectType: ScriptIntProperty
+      Name: Step
+      Data: 6
+  ScriptFragments:
+    MutagenObjectType: ScriptFragments
+    FileName: PH_TIF_Ring
+    OnEnd:
+      ExtraBindDataVersion: 1
+      ScriptName: PH_TIF_Ring
+      FragmentName: Fragment_0
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Brave or stupid. Into the ring!'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 000E08:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  CompareOperator: NotEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000E28:Zenderal - Pathless Hand.esp
+  ComparisonValue: 2

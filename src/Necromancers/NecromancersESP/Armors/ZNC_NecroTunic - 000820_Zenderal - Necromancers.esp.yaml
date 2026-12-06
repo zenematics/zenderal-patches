@@ -2,7 +2,7 @@ FormKey: 000820:Zenderal - Necromancers.esp
 EditorID: ZNC_NecroTunic
 Name:
   TargetLanguage: English
-  Value: "Acolyte's Tunic"
+  Value: "Initiate's Tunic"
 WorldModel:
   Male:
     Model:

@@ -1,0 +1,9 @@
+FormKey: 000EC7:Zenderal - Necromancers.esp
+EditorID: ZNC_UL_Fight
+Name:
+  TargetLanguage: English
+  Value: ZNC_UL_Fight
+Quest: 000EC0:Zenderal - Necromancers.esp
+Category: Detection
+Subtype: NormalToCombat
+SubtypeName: NOTC

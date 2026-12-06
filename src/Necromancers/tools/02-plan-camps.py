@@ -1,4 +1,4 @@
-"""Plan the Ebon Covenant's ritual camps across Vyn. Writes `camps.json` (committed; 03-build-camps.py turns it into
+"""Plan the Unsent's camps across Vyn. Writes `camps.json` (committed; 03-build-camps.py turns it into
 placed refs). Deterministic: the same inputs give the same plan.
 
 Curator's brief (2026-11-29): a new enemy faction of renegade Phasmalists, from death knights in full armor to
@@ -38,10 +38,13 @@ REPO = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 _spec = importlib.util.spec_from_file_location('goblins_plan', os.path.join(REPO, 'src', 'Goblins', 'tools', '02-plan-packs.py'))
 G = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(G)                      # reads sys.argv[1] (<all dir>) like this script
+import build_lore                                # noqa: E402
+import build_ritual                              # noqa: E402
 import roster                                    # noqa: E402
 
 CACHE = sys.argv[2] if len(sys.argv) > 2 else None
 OUT = os.path.join(HERE, 'camps.json')
+ZEN_OUT = os.path.join(HERE, 'zen.json')
 OWN = 'Zenderal - Necromancers.esp'
 LOAD_BEFORE = 'PG_1.esp'                         # this plugin sorts right before PG Patcher's / DynDOLOD's plugins
 SEED = 20261129
@@ -58,6 +61,23 @@ CLEAR_NPC = 1500                 # any existing creature: a camp is its own enco
 SITE_SPACING = 9000
 LEVEL_RADIUS = 9000
 LEVEL_MIN_SAMPLES = 4
+# Zen, First of the Unsent's arena (zen.py, curator 2026-12-04): the clearest open ground among the tier-4 sites
+ZEN_SPACING = 6000               # from every camp
+ZEN_RINGS = (0, 100, 200, 300, 400, 500, 600)   # samples out to the arena's edge (ZNC_ZenScript ARENA 600)
+ZEN_ANGLES = 24
+ZEN_INNER = 200                  # every sample this close is walkable (the floor, his footwork)
+ZEN_COVER = 0.85                 # of all samples walkable (2026-12-04: no Vyn site had all of them out to 700)
+ZEN_FLAT = 0.6                   # navmesh flatness a sample needs
+ZEN_HEIGHT = 120                 # every walkable sample within this of the centre's height (spot_ok's own limit)
+ZEN_GRID = 512                   # one candidate per ZEN_GRID square (the pool is every navmesh triangle)
+ZEN_SHORTLIST = 30               # sites passing the test before one is picked (highest level, then the flattest)
+ZEN_FLOOR = 2.4                  # the lit pentagram's scale (quad half 145: radius ~350); the ritual ring the same
+ZEN_PLANE_R = 300                # the floor lies on the plane through the samples this close
+ZEN_TILT = 8                     # degrees: the floor's plane no steeper
+ZEN_PROP_NUDGE = [(0, 0.0)] + [(dr, da) for dr in (0, -40, -80, 40) for da in (0.08, -0.08, 0.16, -0.16, 0.0)
+                               if (dr, da) != (0, 0.0)]   # a prop slot without walkable ground slides to one of these
+OWN_LIT = '000E05:' + OWN        # build_ritual.ID_LIT (ZNC_RitualPentagramLit)
+XMARKER = '000034:Skyrim.esm'    # XMarkerHeading: Zen's hub (his linked ref: the centre he returns to)
 PROP_FLAT = 0.94                 # prop triangles: normal z (about 20 degrees)
 QUEST_EDID = re.compile(r'(^|_)(MQ|NQ|FS_?NQ|FS_?MQ|FSNQ|SQ|CQ)\d|Trigger|TGBX|TravelBox|Scene|Quest', re.I)
 LEVEL_EDID = re.compile(r'^_(\d\d)E_')
@@ -66,7 +86,7 @@ HOSTILE_EDID = re.compile(r'Bandit|LostOne|Skelett|Arp|Wolf|Bear|Baer|Troll|Spid
                           r'Mercenar|Soeldner|Wildmage|Wilder|Morgr|Kristall|Anomal', re.I)
 EXCLUDED = dict(G.EXCLUDED_REGIONS)
 for k in ('139C4D:Skyrim.esm', '09A9BF:Skyrim.esm', '043C5D:Skyrim.esm', '10A875:Skyrim.esm', G.CRYSTAL):
-    EXCLUDED.pop(k, None)        # deserts, Fogville and the Crystal Forest are open to the Covenant
+    EXCLUDED.pop(k, None)        # deserts, Fogville and the Crystal Forest are open to the Unsent
 EXCLUDED.update({'0AEB92:Skyrim.esm': 'tropical idyll'})
 
 
@@ -377,6 +397,116 @@ def main():
                 return False
         return True
 
+    def fit(wx, wy, foot):
+        """(z, rx, ry) of a prop lying on the ground's plane through its footprint (place_props' tilt rule), or None."""
+        pts = [(wx, wy)] + [(wx + foot * math.cos(k * math.pi / 3), wy + foot * math.sin(k * math.pi / 3)) for k in range(6)]
+        got = [(px, py, g[0]) for px, py in pts for g in [ground(px, py, 0.7)] if g]
+        if len(got) < len(pts) - roster.FOOT_MISS or not ground(wx, wy, 0.7):
+            return None
+        P = np.array(got)
+        A = np.c_[P[:, 0] - wx, P[:, 1] - wy, np.ones(len(P))]
+        (gx, gy, z0), *_ = np.linalg.lstsq(A, P[:, 2], rcond=None)
+        nrm = np.array([-gx, -gy, 1.0])
+        nrm /= np.linalg.norm(nrm)
+        if nrm[2] < math.cos(math.radians(roster.MAX_TILT)) or \
+                np.abs(A @ np.array([gx, gy, z0]) - P[:, 2]).max() > roster.TILT_RESIDUAL:
+            return None
+        return z0, nrm
+
+    def relay_ritual(s):
+        """The circle as built (roster RITE_*, build_ritual.py): the planned ring (or the coffin, when the camp had no
+        room for one) marks the centre and its scale; the decal, ten candles, the violet light, the coffin outside the
+        circle, the bones and the floating skeleton (s['ritual']) replace the planned ritual props. No randomness: the
+        same plan gives the same circle."""
+        c = s['center']
+        props = s['props']
+        ring = next((p[8] for p in props if p[0] == 'circle'), None)
+        if ring is None and any(p[0] == 'decal' for p in props):
+            kinds = [p[0] for p in props]               # relaid before the sigil / the glyph (2026-12-05): add them
+            if 'sigil' in kinds:                         # (03 gives a new prop a ref and keeps the others'), and
+                props[kinds.index('sigil')] = build_ritual.sigil_prop(s)[0]   # refresh the sigil's placement
+            else:
+                props.insert(1, build_ritual.sigil_prop(s)[0])
+                if s.get('prop_refs'):
+                    s['prop_refs'].insert(1, '')
+            if 'glyph' not in kinds:
+                props.insert(1, build_ritual.glyph_prop(s))
+                if s.get('prop_refs'):
+                    s['prop_refs'].insert(1, '')
+            return                                       # already relaid (a plan read back)
+        k = ring if ring is not None else roster.RING_NONE_CANDLES
+        fire = next(p for p in props if p[0] == 'fire')
+        theta = math.atan2(fire[3] - c[1], fire[2] - c[0])
+
+        def world(r, deg):
+            a = theta + math.radians(deg)
+            return c[0] + r * math.cos(a), c[1] + r * math.sin(a)
+
+        gc = ground(c[0], c[1], 0.5)
+        assert gc, ('no ground at the circle', c)
+        zc = gc[0]
+        half = build_ritual.decal_width(ring) / 2.0
+        under = [ground(*world(half * f, d), 0.3) for f in (0.33, 0.66, 1.0) for d in range(0, 360, 30)]
+        assert sum(1 for g in under if g) >= len(under) - 3, ('decal: no ground', c)
+        spread = max(abs(g[0] - zc) for g in under if g)
+        assert spread <= roster.RITE_DECAL_TOL, ('decal: ground off its box', c, round(spread))
+        yaw = yaw_to(c[0], c[1], fire[2], fire[3])
+        kept = [p for p in props if p[0] in ('corpse', 'fire', 'firelight', 'sit', 'bedroll', 'firewood', 'chest')]
+        old = {p[0]: p for p in props}
+        out = [['decal', f'{build_ritual.decal_id(ring):06X}:{OWN}', round(c[0], 1), round(c[1], 1), round(zc, 1),
+                round(math.pi / 2, 4), 0.0, round(yaw, 4), 1.0]]
+        # the coffin: outside the circle, away from the fire, clear of the members and the camp's props
+        coffin = None
+        why = collections.Counter()
+        for r, deg in roster.RITE_COFFIN:
+            wx, wy = world(r, deg)
+            if any(math.dist((wx, wy), m[:2]) < roster.RITE_COFFIN_CLEAR for m in s['members']):
+                why['member'] += 1
+                continue
+            if any(math.dist((wx, wy), (p[2], p[3])) < roster.RITE_COFFIN_CLEAR for p in kept):
+                why['prop'] += 1
+                continue
+            f = fit(wx, wy, 90)
+            if f is None or spot_why(wx, wy, f[0], c) or abs(f[0] - zc) > 60:
+                why['ground' if f is None else (spot_why(wx, wy, f[0], c) or 'height')] += 1
+                continue
+            rx, ry, rz = euler(tilt_to(f[1]) @ ref_matrix((0.0, 0.0, yaw_to(wx, wy, c[0], c[1]) + math.pi / 2)))
+            coffin = ['coffin', old['coffin'][1], round(wx, 1), round(wy, 1), round(f[0], 1), round(rx, 4), round(ry, 4),
+                      round(rz % (2 * math.pi), 4), 1.0]
+            break
+        assert coffin, ('no room for the coffin', c, dict(why))
+        out.append(coffin)
+        out.append(['candlelight', f'{build_ritual.ID_LIGHT:06X}:{OWN}', round(c[0], 1), round(c[1], 1),
+                    round(zc + roster.RITE_LIGHT_Z, 1), 0.0, 0.0, 0.0, 1.0])
+        for i in range(roster.RITE_CANDLES):
+            deg = i * 360.0 / roster.RITE_CANDLES
+            for dr, dd in ((0, 0), (-12, 0), (12, 0), (0, 5), (0, -5), (-20, 8), (-20, -8)):
+                wx, wy = world(roster.RITE_CANDLE_R * k + dr, deg + dd)
+                g = ground(wx, wy, 0.5)
+                if g and abs(g[0] - zc) <= 50:
+                    out.append(['candle', old['candle'][1], round(wx, 1), round(wy, 1), round(g[0], 1), 0.0, 0.0,
+                                round(yaw, 4), 1.0])
+                    break
+            else:
+                raise AssertionError(('no ground for candle', i, c))
+        bones = [p for p in props if p[0] in ('skull', 'ribcage')]
+        spots = iter(roster.RITE_BONES)
+        for b in bones:
+            for deg in spots:
+                wx, wy = world(roster.RITE_CANDLE_R * k + roster.RITE_BONES_OUT, deg)
+                g = ground(wx, wy, 0.5)
+                if not g or abs(g[0] - zc) > 50 or math.dist((wx, wy), coffin[2:4]) < roster.RITE_COFFIN_CLEAR or \
+                        any(math.dist((wx, wy), m[:2]) < roster.RITE_BONES_CLEAR for m in s['members']):
+                    continue
+                out.append([b[0], b[1], round(wx, 1), round(wy, 1), round(g[0], 1), 0.0, 0.0, b[7], 1.0])
+                break
+            else:
+                raise AssertionError(('no room for the bones', c))
+        s['props'] = out + kept
+        s['props'].insert(1, build_ritual.sigil_prop(s)[0])   # the violet flames on the circle's ring
+        s['props'].insert(1, build_ritual.glyph_prop(s))       # the glowing pentagram decal over the scorch
+        s['ritual'] = [round(c[0], 1), round(c[1], 1), round(zc + roster.RITE_LEVITATE, 1), round(yaw, 4)]
+
     rng = random.Random(SEED)
     cand = sorted(tris, key=lambda t: t[0])
     rng.shuffle(cand)
@@ -434,13 +564,32 @@ def main():
         site_grid.b[(int(x // 4096), int(y // 4096))].append(cen)
         got[tier] += 1
         rings[ring] += 1
+    plan_zen(pool[4], site_grid, ground, spot_ok, cell_ok, by_grid, markers, yaw_to)
+    bad = []
+    for s in sites:
+        try:
+            relay_ritual(s)
+        except AssertionError as e:
+            bad.append(e.args[0])
+    assert not bad, 'ritual circles that do not fit:\n' + '\n'.join(map(str, bad))
+    build_lore.assign_chests(sites)                    # each camp's chest holds one of the Unsent's documents
     # carry the ref FormIDs 03 gave each surviving camp (saves keep their refs)
+    # (by prop kind, in order: the first build's ring became the decal; a slot with no earlier ref gets '' and 03 a new
+    # FormID; the circle's ref is the floating skeleton's, ritual_ref)
     if os.path.isfile(OUT):
-        old = {tuple(s['center']): (s.get('refs', []), s.get('prop_refs', [])) for s in json.load(open(OUT, encoding='utf-8'))}
+        old = {tuple(s['center']): s for s in json.load(open(OUT, encoding='utf-8'))}
         for s in sites:
-            r, pr = old.get(tuple(s['center']), ([], []))
-            if len(r) == len(s['members']) and len(pr) == len(s['props']):
-                s['refs'], s['prop_refs'] = r, pr
+            o = old.get(tuple(s['center']))
+            if not o:
+                continue
+            if len(o.get('refs', [])) == len(s['members']):
+                s['refs'] = o['refs']
+            pool = collections.defaultdict(list)
+            for p_, r in zip(o['props'], o.get('prop_refs', [])):
+                pool['decal' if p_[0] == 'circle' else p_[0]].append(r)
+            s['prop_refs'] = [pool[p_[0]].pop(0) if pool[p_[0]] else '' for p_ in s['props']]
+            if o.get('ritual_ref'):
+                s['ritual_ref'] = o['ritual_ref']
     with open(OUT, 'w', encoding='utf-8', newline='\n') as fh:
         json.dump(sites, fh, indent=1)
         fh.write('\n')
@@ -455,6 +604,114 @@ def main():
     for s in sorted(sites, key=lambda s: (s['tier'], s['near'])):
         print(f'  T{s["tier"]} lvl {s["level"]:4.1f} ({s["level_samples"]:3}) {s["near"]:32} {s["near_dist"]:5}  '
               f'cell {s["cell"]}  {" ".join(s["roles"])}')
+
+
+def plan_zen(pool, site_grid, ground, spot_ok, cell_ok, by_grid, markers, yaw_to):
+    """Zen's arena: among the tier-4 candidates (one per ZEN_GRID square, highest local level first), the first
+    ZEN_SHORTLIST whose ZEN_RINGS x ZEN_ANGLES samples are walkable navmesh within ZEN_HEIGHT of the centre: all of
+    them within ZEN_INNER, ZEN_COVER of the whole disc; of those the highest level, then the best covered, then the
+    flattest. Writes zen.json: the centre, Zen, his hub and the circle's
+    props. No randomness: camps.json is untouched."""
+    seen, short = set(), []
+    for cen, lv, nlv in sorted(pool, key=lambda e: (-round(e[1], 1), e[0])):
+        x, y, z = cen
+        key = (int(x // ZEN_GRID), int(y // ZEN_GRID))
+        if key in seen or site_grid.near(x, y, ZEN_SPACING):
+            continue
+        seen.add(key)
+        samples, total, inner_ok = [], 0, True
+        for r in ZEN_RINGS:
+            for k in range(ZEN_ANGLES if r else 1):
+                a = 2 * math.pi * k / ZEN_ANGLES
+                sx, sy = x + r * math.cos(a), y + r * math.sin(a)
+                total += 1
+                g = ground(sx, sy, ZEN_FLAT)
+                if g and abs(g[0] - z) <= ZEN_HEIGHT and spot_ok(sx, sy, g[0], cen):
+                    samples.append((sx, sy, g[0]))
+                elif r <= ZEN_INNER:
+                    inner_ok = False
+                    break
+            if not inner_ok:
+                break
+        if not inner_ok or len(samples) < ZEN_COVER * total:
+            continue
+        P = np.array([s_ for s_ in samples if math.dist(s_[:2], (x, y)) <= ZEN_PLANE_R])
+        A = np.c_[P[:, 0] - x, P[:, 1] - y, np.ones(len(P))]
+        (gx, gy, _), *_ = np.linalg.lstsq(A, P[:, 2], rcond=None)
+        if 1.0 / math.sqrt(gx * gx + gy * gy + 1.0) <= math.cos(math.radians(ZEN_TILT)):
+            continue                                # the floor lies on that plane: no steeper than ZEN_TILT
+        cells_used = {G.cell_of(sx, sy) for sx, sy, _ in samples}
+        if all(cl in by_grid and cell_ok(cl) for cl in cells_used):
+            short.append((round(lv, 1), round(len(samples) / total, 2), -float(np.std([s_[2] for s_ in samples])),
+                          cen, lv, nlv, samples))
+            if len(short) >= ZEN_SHORTLIST:
+                break
+    assert short, 'no arena for Zen'
+    _, cover, _, cen, lv, nlv, samples = max(short, key=lambda e: (e[0], e[1], e[2]))
+    x, y, z = cen
+    near = min(markers, key=lambda m: math.dist(m['pos'][:2], (x, y)))
+    face = yaw_to(x, y, near['pos'][0], near['pos'][1])           # he looks the way the player most likely comes
+
+    def plane(cx, cy, radius):
+        P = np.array([s_ for s_ in samples if math.dist(s_[:2], (cx, cy)) <= radius])
+        A = np.c_[P[:, 0] - cx, P[:, 1] - cy, np.ones(len(P))]
+        (gx, gy, z0), *_ = np.linalg.lstsq(A, P[:, 2], rcond=None)
+        nrm = np.array([-gx, -gy, 1.0])
+        return nrm / np.linalg.norm(nrm), float(z0)
+
+    def on_ground(px, py, flat=0.5):
+        g = ground(px, py, flat)
+        return g[0] if g else None
+
+    props = []
+    nrm, z0 = plane(x, y, ZEN_PLANE_R)
+    assert nrm[2] > math.cos(math.radians(ZEN_TILT)), ('arena too steep', nrm)
+    rx, ry, rz = euler(tilt_to(nrm) @ ref_matrix((0.0, 0.0, face)))
+    rot = [round(rx, 4), round(ry, 4), round(rz % (2 * math.pi), 4)]
+    props.append(['floor', OWN_LIT, round(x, 1), round(y, 1), round(z0 + 2.0, 1)] + rot + [ZEN_FLOOR])
+    props.append(['circle', '14F4AE:Skyrim.esm', round(x, 1), round(y, 1), round(z0 - 3.0, 1)] + rot + [ZEN_FLOOR])
+    props.append(['candlelight', '088238:Skyrim.esm', round(x, 1), round(y, 1), round(z0 + 140.0, 1), 0.0, 0.0, 0.0, 1.0])
+    props.append(['hub', XMARKER, round(x, 1), round(y, 1), round(z0, 1), 0.0, 0.0, round(face, 4), 1.0])
+
+    def ring(kind, base, n, radius, offset, scale=1.0, tilt=False, facing=True):
+        for k in range(n):
+            for dr, da in ZEN_PROP_NUDGE:           # the slot, else the nearest walkable spot beside it
+                a = offset + 2 * math.pi * k / n + da
+                px, py = x + (radius + dr) * math.cos(a), y + (radius + dr) * math.sin(a)
+                pz = on_ground(px, py)
+                if pz is not None and abs(pz - z) <= ZEN_HEIGHT:
+                    break
+            else:
+                continue
+            yaw = yaw_to(px, py, x, y) if facing else (a * 2.7) % (2 * math.pi)
+            r_ = [0.0, 0.0, round(yaw % (2 * math.pi), 4)]
+            if tilt:
+                n2, z2 = plane(px, py, 160)
+                if len([s_ for s_ in samples if math.dist(s_[:2], (px, py)) <= 160]) >= 3 and n2[2] > math.cos(math.radians(12)):
+                    r3 = euler(tilt_to(n2) @ ref_matrix((0.0, 0.0, yaw)))
+                    r_ = [round(r3[0], 4), round(r3[1], 4), round(r3[2] % (2 * math.pi), 4)]
+            props.append([kind, base, round(px, 1), round(py, 1), round(pz, 1)] + r_ + [scale])
+
+    ring('candle', '0368B8:Skyrim.esm', 12, 165 * ZEN_FLOOR, math.pi / 12)
+    ring('coffin', '0EB094:Skyrim.esm', 4, 500, face + math.pi / 4, tilt=True)
+    ring('corpse', '14DA95:Skyrim.esm', 3, 640, face + math.pi / 3)
+    ring('skull', '0C49EF:Skyrim.esm', 6, 470, face + 0.3, tilt=True, facing=False)
+    ring('ribcage', '0C49ED:Skyrim.esm', 3, 560, face + 1.1, tilt=True, facing=False)
+    assert sum(p_[0] == 'coffin' for p_ in props) >= 3, 'coffins'
+    zen = [round(x, 1), round(y, 1), round(z0 + 4.0, 1), round(face, 4)]
+    g = G.cell_of(x, y)
+    site = dict(level=lv, level_samples=nlv, center=[round(v, 1) for v in cen], cell=list(g), cell_fk=by_grid[g]['fk'],
+                near=near['marker_name'], near_dist=round(math.dist(near['pos'][:2], (x, y))),
+                roughness=round(float(np.std([s_[2] for s_ in samples])), 1), cover=cover, shortlist=len(short), zen=zen, props=props)
+    if os.path.isfile(ZEN_OUT):                     # carry 03's ref FormIDs when the arena did not move
+        old = json.load(open(ZEN_OUT, encoding='utf-8'))
+        if old.get('center') == site['center'] and len(old.get('prop_refs', [])) == len(props):
+            site['zen_ref'], site['prop_refs'] = old.get('zen_ref'), old['prop_refs']
+    with open(ZEN_OUT, 'w', encoding='utf-8', newline='\n') as fh:
+        json.dump(site, fh, indent=1)
+        fh.write('\n')
+    print(f'Zen: arena at {site["center"]} (cell {site["cell"]}, level {lv:.1f}), {site["near_dist"]} from '
+          f'{site["near"]}, roughness {site["roughness"]}, cover {cover}, {len(props)} props; {len(short)} sites shortlisted')
 
 
 if __name__ == '__main__':

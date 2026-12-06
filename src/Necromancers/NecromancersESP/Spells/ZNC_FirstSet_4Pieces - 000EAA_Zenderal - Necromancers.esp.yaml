@@ -1,0 +1,37 @@
+FormKey: 000EAA:Zenderal - Necromancers.esp
+EditorID: ZNC_FirstSet_4Pieces
+Name:
+  TargetLanguage: English
+  Value: 'Set of the First: Set Bonus (III)'
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'The dead remember: an enemy you slay rises and fights for you for 60 seconds. Below a third of your Health, the Ward of the First: armor rating +<150> and magic resistance +<25>%.'
+BaseCost: 119
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Ability
+Effects:
+- BaseEffect: 000EAE:Zenderal - Necromancers.esp
+  Data: {}
+- BaseEffect: 0CAB90:Skyrim.esm
+  Data:
+    Magnitude: 150
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    CompareOperator: LessThan
+    Data:
+      MutagenObjectType: GetActorValuePercentConditionData
+      ActorValue: Health
+    ComparisonValue: 0.34
+- BaseEffect: 0B7A35:Skyrim.esm
+  Data:
+    Magnitude: 25
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    CompareOperator: LessThan
+    Data:
+      MutagenObjectType: GetActorValuePercentConditionData
+      ActorValue: Health
+    ComparisonValue: 0.34

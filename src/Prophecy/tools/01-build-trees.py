@@ -1300,9 +1300,10 @@ Priority: 128
                                         **shout_grants})                        # the 50%-fever powers, as shouts (replaces faith4's spell)
     guard_staggers(write)
     write_set_counters(write)
+    write_smite_empowered(write, faith)
     # the fixed IDs sit after everything allocated in sequence: a new record appended above must start past them
     assert nxt <= SET_COUNTER_FIRST, f'allocated records reach 0x{nxt:03X}, into the set counters at 0x{SET_COUNTER_FIRST:03X}'
-    nxt = EFFIGY_CHAIN_ID + 1
+    nxt = SMITE_EMPOWERED_FIRST_ID + len(SMITE_EMPOWERED)
     print(f'records copied {len(copy)}, perks {len(nodes)}, next free ID 0x{nxt:03X}, models {len(models)}, scripts {len(scripts)}')
 
 
@@ -1343,18 +1344,26 @@ RP_BLOCKING = ('  Conditions:\n'
                '      MutagenObjectType: GetEquippedItemTypeConditionData\n      ItemSource: Left\n    ComparisonValue: 9\n'
                '  - MutagenObjectType: ConditionFloat\n    Data:\n      MutagenObjectType: IsBlockingConditionData\n'
                '    ComparisonValue: 1\n')
+def smite_entry(empowered, spell):
+    """faith3's ApplyCombatHitSpell entry: silver melee weapons, with (1) or without (0) ZP_SmiteEmpowered on the
+    weapon. The two entries are exclusive, so which one the engine reads first never matters."""
+    def kw(keyword, value):
+        return ('    - MutagenObjectType: ConditionFloat\n      Data:\n'
+                f'        MutagenObjectType: HasKeywordConditionData\n        Keyword: {keyword}\n'
+                f'      ComparisonValue: {value}\n')
+    return ('- MutagenObjectType: PerkEntryPointSelectSpell\n  Conditions:\n  - RunOnTabIndex: 1\n    Conditions:\n'
+            + kw(WEAPMATERIALSILVER, 1) + kw(WEAPTYPEBOW, 0) + kw(smite_empowered('kw'), empowered)
+            + f'  EntryPoint: ApplyCombatHitSpell\n  PerkConditionTabCount: 3\n  Spell: {spell}\n')
+
+
 FAITH_NEW = {
     'faith1': lambda f: '',      # Consecrate Dead: the spell is granted by the menu (write_menu grants)
     'faith2': lambda f: f"Effects:\n- MutagenObjectType: PerkAbilityEffect\n  Ability: {f['rpab']}\n",
     # Smite: its own combat hit spell, on melee hits only (bows and muskets keep the shared gun hit spell: one
     # ApplyCombatHitSpell per hit)
-    'faith3': lambda f: ('Effects:\n- MutagenObjectType: PerkEntryPointSelectSpell\n  Conditions:\n  - RunOnTabIndex: 1\n'
-                         '    Conditions:\n    - MutagenObjectType: ConditionFloat\n      Data:\n'
-                         f'        MutagenObjectType: HasKeywordConditionData\n        Keyword: {WEAPMATERIALSILVER}\n'
-                         '      ComparisonValue: 1\n    - MutagenObjectType: ConditionFloat\n      Data:\n'
-                         f'        MutagenObjectType: HasKeywordConditionData\n        Keyword: {WEAPTYPEBOW}\n'
-                         '      ComparisonValue: 0\n  EntryPoint: ApplyCombatHitSpell\n  PerkConditionTabCount: 3\n'
-                         f"  Spell: {f['smitespell']}\n"),
+    # (2026-12-05) two exclusive entries: a weapon with ZP_SmiteEmpowered (Relentless) takes the empowered copy
+    'faith3': lambda f: ('Effects:\n' + smite_entry(0, f['smitespell'])
+                         + smite_entry(1, smite_empowered('hitspell'))),
     'faith4': lambda f: '',      # Wrath of the Lightborn: granted by the menu
 }
 
@@ -5699,6 +5708,85 @@ SET_COUNTER_TREES = ('Faith', 'Firearms', 'Gadgets', 'Shadow', 'MartialArts', 'G
 # effigy, so the player and the other effigy were fair game. The effigies cast this copy of Flow State's chain
 # lightning, whose effect lands only on actors hostile to the player. Fixed ID, read by ZenProphecyRage.json.
 EFFIGY_CHAIN_ID = 0xB86
+# Relentless (2026-12-05, curator: Zen's sword "makes smites 30% stronger"). A perk on the player can't raise Smite's
+# damage: the 40-point pillar is a hazard the sky-bolt's script places with PlaceAtMe (no owner), and only the beams are
+# RemoteCast blamed on the player (_LIP_LightshaftSkyboltActivatorScript, disassembled). So a silver weapon carrying
+# keyword ZP_SmiteEmpowered (Zenderal - Relentless Sword.esp's Relentless, both forms; it masters Prophecy) takes
+# faith3's second entry: the same rolls, placing a copy of the whole sky-bolt chain whose pillar and beams hit
+# SMITE_EMPOWERED_MULT harder. The copies are made from this run's own records, so they never drift from Smite.
+# Fixed IDs: the keyword is read by the sword's plugin, never move it.
+SMITE_EMPOWERED_FIRST_ID = 0xB87
+SMITE_EMPOWERED_MULT = 1.3
+SMITE_EMPOWERED = ('kw', 'hitspell', 'effect', 'explosion', 'activator', 'hazard', 'pillar', 'beams')   # 0xB87-0xB8E
+
+
+def smite_empowered(key):
+    return f'{SMITE_EMPOWERED_FIRST_ID + SMITE_EMPOWERED.index(key):06X}:{MOD}'
+
+
+def write_smite_empowered(write, faith):
+    """Relentless's Smite: hit spell -> effect -> explosion -> sky-bolt activator -> pillar hazard + beam spell, each a
+    copy of Smite's own record with the next link repointed, the two damage spells scaled. Run after every other
+    record is on disk."""
+    e = {k: smite_empowered(k) for k in SMITE_EMPOWERED}
+
+    def read(fk):
+        h, plugin = fk.split(':', 1)
+        assert plugin == MOD, fk
+        ps = glob.glob(os.path.join(ESP, '*', f'* - {h}_{MOD}.yaml'))
+        assert len(ps) == 1, (fk, ps)
+        return os.path.basename(os.path.dirname(ps[0])), open(ps[0], encoding='utf-8').read().replace('\r\n', '\n')
+
+    def field(t, pat, what):
+        m = re.search(pat, t, re.M)
+        assert m, f'Smite chain: no {what}'
+        return m.group(1)
+
+    def bump(m):
+        v = round(float(m.group(2)) * SMITE_EMPOWERED_MULT, 4)
+        return f'{m.group(1)}{int(v) if v == int(v) else v}\n'
+
+    def copy(src, key, edid, subs=(), scale=False):
+        ty, t = read(src)
+        for pat, repl in ((r'^FormKey: .*$', f'FormKey: {e[key]}'), (r'^EditorID: .*$', f'EditorID: {edid}')):
+            t, n = re.subn(pat, repl, t, count=1, flags=re.M)
+            assert n == 1, (edid, pat)
+        for old, new in subs:
+            n = t.count(old)
+            assert n >= 1, (edid, old)
+            t = t.replace(old, new)
+        if scale:
+            # the damage effects are this plugin's; the beams' stagger push (Skyrim.esm 0153D3) keeps its 0.25
+            t, n = re.subn(rf'(- BaseEffect: [0-9A-F]{{6}}:{re.escape(MOD)}\n  Data:\n(?:    .*\n)*?    Magnitude: )(\S+)\n',
+                           bump, t)
+            assert n == 2, (edid, 'damage effects scaled', n)
+        write(ty, t)
+        return t
+
+    hit, eff = faith['smitespell'], faith['smiteme']
+    _, efft = read(eff)
+    expl = field(efft, r'Name: ExplosionRef\n      Object: (.+?)\s*$', 'ExplosionRef on the Smite effect')
+    _, explt = read(expl)
+    acti = field(explt, r'^PlacedObject: (.+?)\s*$', "PlacedObject on Smite's explosion")
+    _, actit = read(acti)
+    hazd = field(actit, r'Name: DamageEffect\n      Object: (.+?)\s*$', "DamageEffect on the sky-bolt")
+    beams = field(actit, r'Name: LightshaftSpell\n      Object: (.+?)\s*$', "LightshaftSpell on the sky-bolt")
+    _, hazdt = read(hazd)
+    pillar = field(hazdt, r'^Spell: (.+?)\s*$', "Spell on the pillar hazard")
+    write('Keywords', f"FormKey: {e['kw']}\nEditorID: ZP_SmiteEmpowered\nColor: '#00000000'\n")
+    copy(pillar, 'pillar', 'ZP_Holy_LightshaftHazardDamage_Empowered', scale=True)
+    copy(beams, 'beams', 'ZP_Holy_LightshaftScatterProjSpell_Empowered', scale=True)
+    copy(hazd, 'hazard', 'ZP_Holy_LightshaftDamageHazard_Empowered', [(f'Spell: {pillar}\n', f"Spell: {e['pillar']}\n")])
+    copy(acti, 'activator', 'ZP_Holy_LightshaftActivator_Empowered',
+         [(f'Name: DamageEffect\n      Object: {hazd}\n', f"Name: DamageEffect\n      Object: {e['hazard']}\n"),
+          (f'Name: LightshaftSpell\n      Object: {beams}\n', f"Name: LightshaftSpell\n      Object: {e['beams']}\n")])
+    copy(expl, 'explosion', 'ZP_Holy_LightShaftExpSpawnActivator_Empowered',
+         [(f'PlacedObject: {acti}\n', f"PlacedObject: {e['activator']}\n")])
+    copy(eff, 'effect', 'ZP_Prophecy_SmiteEmpowered_Effect',
+         [(f'Name: ExplosionRef\n      Object: {expl}\n', f"Name: ExplosionRef\n      Object: {e['explosion']}\n")])
+    t = copy(hit, 'hitspell', 'ZP_Prophecy_SmiteEmpowered_HitSpell', [(f'- BaseEffect: {eff}\n', f"- BaseEffect: {e['effect']}\n")])
+    assert t.count(f"- BaseEffect: {e['effect']}\n") == 2 and eff not in t, "Relentless's Smite: both rolls repointed"
+    print(f"Relentless's Smite: {len(SMITE_EMPOWERED)} records 0x{SMITE_EMPOWERED_FIRST_ID:03X}+, x{SMITE_EMPOWERED_MULT}")
 
 
 def write_set_counters(write):

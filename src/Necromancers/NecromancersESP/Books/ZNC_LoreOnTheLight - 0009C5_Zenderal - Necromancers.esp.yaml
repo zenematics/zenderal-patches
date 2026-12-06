@@ -1,0 +1,22 @@
+FormKey: 0009C5:Zenderal - Necromancers.esp
+EditorID: ZNC_LoreOnTheLight
+ObjectBounds:
+  First: -8, -5, 0
+  Second: 8, 5, 0
+Name:
+  TargetLanguage: English
+  Value: 'On the Light'
+Model:
+  File: Clutter\Books\NoteBorder06.nif
+  Data: 0x020000000000000000000000
+BookText:
+  TargetLanguage: English
+  Value: "<font face='$HandwrittenFont'>Something I cannot put to the others yet.\n\nThe dead curse many things. Their officers, the weather, their wives. Never once have I heard one curse the gods. They thank them. Every one, in the same words, as if reading from the same page.\n\nA man does not thank the fire that burned his house down.\n\nUnless he was taught to, a long time before the fire.\n\nBurn this when you have read it. Or don't. I find I am past being careful."
+PickUpSound: 0C7A54:Skyrim.esm
+PutDownSound: 0C7A56:Skyrim.esm
+Keywords:
+- 0937A2:Skyrim.esm
+Type: NoteOrScroll
+Teaches:
+  MutagenObjectType: BookTeachesNothing
+InventoryArt: 01541C:Skyrim.esm

@@ -141,11 +141,14 @@ def source(read, cell_file, base_root):
     return header, out, _navmesh_block(nav_src)
 
 
-def build(read, cell_file, base_root, fk, take, cell_local, navm_local):
+def build(read, cell_file, base_root, fk, take, cell_local, navm_local, pull=()):
     """Copy the Bee. take() hands out FormIDs. Returns a dict:
        header (Bee's header fields to reuse), persistent/temporary (lists of YAML items), navmesh (YAML item),
        mapping (Bee FK -> ours), door (our door FK), door_block (its item, teleport still the Bee's: replaced by
-       the caller), navm (our NAVM FK), dropped (Bee FK -> reason)."""
+       the caller), navm (our NAVM FK), dropped (Bee FK -> reason), pulled.
+       pull: (base EditorID, (x, y, z)) of objects to leave out like LEAVE_OUT_LATE (their FormIDs stay unused) and hand
+       back instead, cleaned like every copy, as pulled = [(EditorID, (x, y, z), 'Persistent'|'Temporary', item)] with
+       `  FormKey: PULLED`: the caller places them elsewhere under new FormIDs (ringroom.py: the Penny Ring's room)."""
     bases = _bases(base_root)
     header, items, nav = source(read, cell_file, base_root)
     all_fks = {fk_ for _, _, fk_, _ in items}
@@ -195,7 +198,12 @@ def build(read, cell_file, base_root, fk, take, cell_local, navm_local):
         elif any(base_of(blk)[1] == ed and math.dist((x, y), at) < 40 for ed, at in LEAVE_OUT_LATE):
             dropped[k] = 'left out (curator)'
             riders.add(mapping.pop(k))
+        elif any(base_of(blk)[1] == ed and math.dist((x, y, z), at) < 0.5 for ed, at in pull):
+            dropped[k] = 'pulled'
+            riders.add(mapping.pop(k))
     assert sum(1 for v in dropped.values() if v == 'left out (curator)') == len(LEAVE_OUT_LATE), 'LEAVE_OUT_LATE missed'
+    assert sum(1 for v in dropped.values() if v == 'pulled') == len(pull), \
+        ('pull missed', len(pull), sum(1 for v in dropped.values() if v == 'pulled'))
     navm = fk(navm_local)
     mapping[SRC_NAVM] = navm
     cell = fk(cell_local)
@@ -205,10 +213,10 @@ def build(read, cell_file, base_root, fk, take, cell_local, navm_local):
     def remap(text):
         return fk_re.sub(lambda m: mapping.get(m.group(1), m.group(1)), text)
 
-    persistent, temporary = [], []
+    persistent, temporary, pulled = [], [], []
     door_block = None
     for lst, typ, k, blk in items:
-        if k in dropped:
+        if k in dropped and dropped[k] != 'pulled':
             continue
         b = blk
         for key in ('EditorID', 'Version2', 'LocationReference', 'PersistentLocation', 'Owner', 'FactionRank'):
@@ -226,7 +234,8 @@ def build(read, cell_file, base_root, fk, take, cell_local, navm_local):
                     keep.append(e)
             new = ('  LinkedReferences:\n' + ''.join(keep)) if keep else ''
             b = b.replace(links, new, 1)
-        b = re.sub(r'^  FormKey: \S+$', f'  FormKey: {mapping[k]}', b, count=1, flags=re.M)
+        b = re.sub(r'^  FormKey: \S+$', '  FormKey: ' + ('PULLED' if k in dropped else mapping[k]), b, count=1,
+                   flags=re.M)
         b = remap(b)
         leftover = [x for x in fk_re.findall(b) if x in all_fks or x == SRC_NAVM]
         assert not leftover, ('copy still names a Bee ref', k, leftover)
@@ -234,6 +243,10 @@ def build(read, cell_file, base_root, fk, take, cell_local, navm_local):
         if k == SRC_DOOR:
             door_block = b
             continue                     # the caller adds it with its new teleport
+        if k in dropped:
+            p = re.search(r'  Placement:\n    Position: (.*)', b)
+            pulled.append((base_of(blk)[1], tuple(float(v) for v in p.group(1).split(',')), lst, b))
+            continue
         (persistent if lst == 'Persistent' else temporary).append(b)
     assert door_block, 'the Bee door was not copied'
 
@@ -248,7 +261,7 @@ def build(read, cell_file, base_root, fk, take, cell_local, navm_local):
     centre = [sum(v[i] for v in verts) / len(verts) for i in range(3)]
     return dict(header=header, persistent=persistent, temporary=temporary, navmesh=n, mapping=mapping,
                 door=mapping[SRC_DOOR], door_block=door_block, navm=navm, centre=centre, dropped=dropped,
-                copied=len(mapping) - 1)
+                copied=len(mapping) - 1, pulled=pulled)
 
 
 def navi(fs_name, navm, door, cell, centre):

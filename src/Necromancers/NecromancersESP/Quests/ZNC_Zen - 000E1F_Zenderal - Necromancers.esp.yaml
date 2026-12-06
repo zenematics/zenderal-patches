@@ -1,0 +1,9 @@
+FormKey: 000E1F:Zenderal - Necromancers.esp
+EditorID: ZNC_Zen
+Flags:
+- StartGameEnabled
+Priority: 80
+Type: Misc
+Name:
+  TargetLanguage: English
+  Value: 'Zen, First of the Unsent'

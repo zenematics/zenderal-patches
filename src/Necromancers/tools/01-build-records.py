@@ -1,5 +1,5 @@
-"""Build the records of `Zenderal - Necromancers.esp` (curator 2026-11-29): the Ebon Covenant, a renegade
-Phasmalist cult of necromancers in robes and death knights in plate, allied with the undead, hostile like bandits.
+"""Build the records of `Zenderal - Necromancers.esp` (curator 2026-11-29): the Unsent (named
+2026-12-03), renegade Phasmalists in robes and wardens in plate, allied with the undead, hostile like bandits.
 
   * gear (build_gear.py, stats in gear.py): Ebonwraith's armor and weapons under our own records;
   * faction, weapon lists, outfits, NPCs (build_npcs.py, roster in roster.py).
@@ -22,13 +22,20 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import (BASE21, EGO, NAME, PLUGIN, REF, ROOT, index_defined, read)   # noqa: E402
 import build_gear                         # noqa: E402
 import build_npcs                         # noqa: E402
+import build_ritual                       # noqa: E402
 import roster                             # noqa: E402
+import zen                                # noqa: E402
+import build_lore                         # noqa: E402
 
 ALL = sys.argv[1]
 PLUGINS_TXT = 'E:/Zenderal/profiles/Ultra/plugins.txt'
 KATA = os.path.join(REF, 'mods', 'KataPUMBSpellPackage')
 GENERATED = ['ArmorAddons', 'Armors', 'Weapons', 'Statics', 'Factions', 'LeveledItems', 'Outfits', 'Npcs',
-             'TextureSets']
+             'TextureSets', 'Activators', 'Keywords', 'FormLists', 'CombatStyles', 'Perks', 'Spells', 'MagicEffects',
+             'EffectShaders', 'Globals', 'Quests', 'DialogTopics', 'VoiceTypes', 'MusicTypes', 'MusicTracks',
+             'ObjectEffects', 'Books', 'Containers']
+TRUEHUD_INI = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'SKSE', 'Plugins', 'TrueHUD',
+                           'TrueHUD_ZenderalNecromancers.ini')
 
 
 def chain():
@@ -122,11 +129,22 @@ def main():
             assert src != 'mihailancientskeletonsesp', (e, 'won by Mihail')
             undead[e] = edid_fk(e)
             print(f'  undead T{tier} {e:36} {edid_fk(e):28} wins: {src}')
+    # the ritual circles (build_ritual.py) and Zen, First of the Unsent (zen.py)
+    by_tier = {t: [undead[e] for e in roster.UNDEAD[t]] for t in roster.UNDEAD}
+    build_ritual.build(by_tier, counts)
+    _, donor = winner_text(zen.FACE_DONOR)
+    own = {}
+    index_root(ROOT, own)
+    defined.update(own)
+    zen_fk = zen.build(gear_fk, fac_fk, by_tier[4], donor, defined, counts)
+    zen.truehud_ini(TRUEHUD_INI)
+    build_lore.build()                                 # the Unsent's lines, documents and chests
+    print(f'ritual circles + Zen {zen_fk}: ' + ', '.join(f'{k} {v}' for k, v in sorted(counts.items()) if 'ritual' in k or 'ZEN' in k))
     # what 03-build-camps.py places: every (role, tier)'s records and the undead bases
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'records.json'), 'w', encoding='utf-8',
               newline='\n') as fh:
-        json.dump({'npcs': {f'{r}:{t}': v for (r, t), v in npcs.items()}, 'undead': undead, 'gear': gear_fk}, fh,
-                  indent=1)
+        json.dump({'npcs': {f'{r}:{t}': v for (r, t), v in npcs.items()}, 'undead': undead, 'gear': gear_fk,
+                   'zen': zen_fk}, fh, indent=1)
         fh.write('\n')
 
 

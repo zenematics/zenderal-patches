@@ -1,0 +1,23 @@
+FormKey: 000E6C:Zenderal - Pathless Hand.esp
+EditorID: PH8BarkPlayerWonI
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Well, look at that. Your purse, champion.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 000E08:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1

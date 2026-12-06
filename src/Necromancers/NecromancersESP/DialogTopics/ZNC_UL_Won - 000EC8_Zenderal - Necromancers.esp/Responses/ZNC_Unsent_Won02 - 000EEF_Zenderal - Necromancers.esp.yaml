@@ -1,0 +1,38 @@
+FormKey: 000EEF:Zenderal - Necromancers.esp
+EditorID: ZNC_Unsent_Won02
+Flags:
+  Flags:
+  - Random
+  - RandomEnd
+PreviousDialog: 000EEE:Zenderal - Necromancers.esp
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: "Another one for the coffin. Maybe this one will answer."
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetInFactionConditionData
+    Faction: 000860:Zenderal - Necromancers.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  CompareOperator: NotEqualTo
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000E10:Zenderal - Necromancers.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  CompareOperator: NotEqualTo
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000E11:Zenderal - Necromancers.esp
+  ComparisonValue: 1

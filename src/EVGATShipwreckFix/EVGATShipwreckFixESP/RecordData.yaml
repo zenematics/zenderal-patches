@@ -1,0 +1,26 @@
+SpriggitSource:
+  PackageName: Spriggit.Yaml.Skyrim
+  Version: 0.40
+ModKey: Zenderal - EVGAT Shipwreck Fix.esp
+GameRelease: EnderalSE
+ModHeader:
+  Flags:
+  - Small
+  Stats:
+    Version: 1.7
+  Author: Zenderal
+  Description: EVG Animated Traversal's climb set by the Galleon Wreck (000998-00099B) disabled - it climbed SureAI's wreck 020F4B, which Ships of the First Vassals sinks, so it hung in the air. Load directly after Zenderal - Jespar Lean Fix, before DynDOLOD.esp.
+  MasterReferences:
+  - Master: Skyrim.esm
+    FileSize: 0
+  - Master: Update.esm
+    FileSize: 0
+  - Master: Enderal - Forgotten Stories.esm
+    FileSize: 0
+  - Master: EVGAnimatedTraversal.esl
+    FileSize: 0
+  - Master: EVGAT_Enderal.esp
+    FileSize: 0
+  - Master: Water for Enderal CS.esp
+    FileSize: 0
+  INTV: 1

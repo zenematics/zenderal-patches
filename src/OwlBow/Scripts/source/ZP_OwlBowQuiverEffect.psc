@@ -3,7 +3,7 @@ Scriptname ZP_OwlBowQuiverEffect extends ActiveMagicEffect
 three air swells in turn, started on arrowAttach (cut to peak at BowDrawn), stopped on a cancelled draw or the next
 draw; on the shot a wing beat, or on every 5th shot the owl's hoot and a guaranteed critical hit (CritReady = 1
 until the next shot; perk CritPerk reads it); the arrow right after it, fired SkyPitch degrees or more up, rains ice
-on the nearest enemy (IceRain; skyReady). Setup() repairs an effect carried over in a save from an older build.}
+on the nearest enemy (IceRain; skyReady), each shard RainBase + RainPerPoint per point of Elementalism. Setup() repairs an effect carried over in a save from an older build.}
 
 Ammo Property IceArrow Auto
 Sound Property ReleaseHoot Auto
@@ -23,6 +23,9 @@ Float Property RainEvery = 0.12 AutoReadOnly
 Float Property RainHeight = 700.0 AutoReadOnly
 Float Property RainAimed = 0.7 AutoReadOnly          ; share of shards aimed at a hostile in the storm
 Int Property RainRefresh = 4 AutoReadOnly             ; shards between rescans of who is in the storm
+Float Property RainBase = 15.0 AutoReadOnly          ; damage per shard at Elementalism 0 (02 RAIN_DAMAGE = the value at 50)
+Float Property RainPerPoint = 0.3 AutoReadOnly       ; + per point of Elementalism: 30 at 50, 45 at 100
+Float Property SkillCap = 100.0 AutoReadOnly
 Int Property CritEvery = 5 AutoReadOnly
 Int Property Stock = 50 AutoReadOnly
 
@@ -139,10 +142,20 @@ EndEvent
 ; actor casts along its facing); its markers go once the next ten have fallen.
 Function IceRain(Float afPitch)
 	Actor target = NearestHostile(wielder, RainRange)
-	Debug.Trace("[ZP Snowveil rain] sky shot at pitch " + afPitch + ", target " + target)
 	If !target || !IceShard || !EmptyActivator
+		Debug.Trace("[ZP Snowveil rain] sky shot at pitch " + afPitch + ", target " + target + ": nothing to rain on")
 		Return
 	EndIf
+	; the shard's damage by the wielder's Elementalism (Destruction), set on the spell before the first cast
+	Float skill = wielder.GetActorValue("Destruction")
+	If skill > SkillCap
+		skill = SkillCap
+	ElseIf skill < 0.0
+		skill = 0.0
+	EndIf
+	Float damage = RainBase + RainPerPoint * skill
+	IceShard.SetNthEffectMagnitude(0, damage)
+	Debug.Trace("[ZP Snowveil rain] sky shot at pitch " + afPitch + ", target " + target + ", Elementalism " + skill + ": " + damage + " a shard")
 	ObjectReference[] marks = new ObjectReference[22]
 	Actor[] inStorm = new Actor[16]
 	Float cx = target.GetPositionX()

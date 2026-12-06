@@ -48,6 +48,8 @@ TARGETS = {
     '10A043:Skyrim.esm': "EFSH FrostChillrendFXShader (copied: the enchant art's invisible carrier shader)",
     '0F8641:Skyrim.esm': "MGEF _00E_A1_ShadowtongueoilSlowME (Sting's slow copied)",
     '10AA1A:Skyrim.esm': "KYWD WeapMaterialSilver (on Rise, referenced)",
+    '1003C5:Skyrim.esm': "NPC_ _20E_UndercityPrincessAisolon (Old Aisolon's spider queen, overridden: drops Sting)",
+    '001D8B:Enderal SE - Gameplay Overhaul.esp': "LVLI DeathItemFrostbiteSpiderQueen (her loot, inside ours)",
 }
 
 

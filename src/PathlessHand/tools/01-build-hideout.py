@@ -26,6 +26,7 @@ import math
 import os
 import re
 import shutil
+import struct
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -40,9 +41,11 @@ MODS = os.path.join(REPO, 'reference', 'mods')
 PLUGIN = 'Zenderal - Pathless Hand.esp'
 RAO = 'Reverb and Ambiance Overhaul - Enderal.esp'
 MASTERS = ['Skyrim.esm', 'Update.esm', 'Enderal - Forgotten Stories.esm', RAO]
-GENERATED = ['Cells', 'DialogBranches', 'DialogTopics', 'Factions', 'Globals', 'Locations', 'Npcs', 'Outfits', 'Quests',
+GENERATED = ['SoundMarkers', 'Cells', 'DialogBranches', 'DialogTopics', 'Factions', 'Globals', 'Locations', 'Npcs', 'Outfits', 'Quests',
              'Packages', 'Scenes', 'MiscItems', 'FormLists', 'Spells', 'MagicEffects', 'NavigationMeshInfoMaps',
-             'ArmorAddons', 'Armors', 'TextureSets', 'Containers', 'Keys', 'Scrolls', 'ObjectEffects', 'LeveledItems']
+             'ArmorAddons', 'Armors', 'TextureSets', 'Containers', 'Keys', 'Scrolls', 'ObjectEffects', 'LeveledItems',
+             'CombatStyles']
+SEQ = os.path.normpath(os.path.join(HERE, '..', 'seq', 'Zenderal - Pathless Hand.seq'))   # shipped as SEQ/<plugin>.seq
 FS = 'Enderal - Forgotten Stories.esm'
 SK = ':Skyrim.esm'
 
@@ -62,7 +65,10 @@ ID = {
     'ThugRef1': 0x8C8, 'ThugRef2': 0x8C9, 'ThugRef3': 0x8CA,
     'Appointment': 0x985,       # written by phase3_intro (the intro's visit opens the gates)
 }
-COPY_BASE, COPY_LIMIT = 0xC00, 0xE80    # the Drunken Bee's objects copied into the Penny (529 on 2026-11-20)
+# the copied objects of the Penny (The False Dog: 0xC00-0xDC1 on 2026-11-21); 0xE00-0xE7F is the Penny Ring's
+# (tools/fightclub.py, 2026-11-30), 0xE80+ phase 5's, 0xF00-0xF7F the Penny Ring's room (tools/ringroom.py and
+# fightclub.py, 2026-12-04)
+COPY_BASE, COPY_LIMIT = 0xC00, 0xE00
 NPC_IDS = {'Halfcrown': 0x810, 'Odo': 0x811, 'Benno': 0x812, 'Brakk': 0x813, 'Bram': 0x814, 'Tilda': 0x815}
 OUTFIT_IDS = {'member': 0x820, 'leader': 0x821, 'twins': 0x822, 'ostric': 0x823}
 ARMOR_BASE = 0x830          # TXST, ARMA, ARMO copies of Master Thief: 0x830-0x86F
@@ -466,8 +472,14 @@ def factions(refs):
         s = re.sub(r'^Version2: .*\n', '', s, flags=re.M)
         s, n = re.subn(r'^MerchantContainer: .*$', f'MerchantContainer: {refs[CHESTS[key][0]]}', s, flags=re.M)
         assert n == 1
-        s, n = re.subn(r'^    Link: .*$', f'    Link: {fk(ID["Location"])}', s, flags=re.M)
-        assert n == 1
+        # the vendor's place: IN the Penny cell. Until 2026-11-29 this kept the source's LocationTarget ("near
+        # reference") and pointed it at our Location record, which is no reference: the engine found the vendor out of
+        # place, so the barter window showed only what Odo and Tilda carried (her one SPID potion) and never their
+        # chests (curator's report). Enderal's 52 LocationTarget vendors all link a placed ref; its 10 LocationCell
+        # vendors name a cell, as here.
+        s, n = re.subn(r'^(VendorLocation:\n  Target:\n)    MutagenObjectType: LocationTarget\n    Link: .*$',
+                       rf'\1    MutagenObjectType: LocationCell\n    Link: {fk(ID["PennyCell"])}', s, flags=re.M)
+        assert n == 1, (edid, 'vendor location')
         write(f'Factions/{fname(edid, fk(ID[key]))}.yaml', s)
 
 
@@ -762,7 +774,9 @@ def cells(npc_keys):
     arrivals)."""
     global PENNY_CELL_FK, PENNY_DOOR
     ids = Ids(COPY_BASE, COPY_LIMIT)
-    p = penny.build(read, cell_file, BASE, fk, ids.take, ID['PennyCell'], ID['PennyNavmesh'])
+    import ringroom                                   # the Penny Ring's room east of the back room (2026-12-04)
+    p = penny.build(read, cell_file, BASE, fk, ids.take, ID['PennyCell'], ID['PennyNavmesh'], pull=ringroom.PULL)
+    ringroom.apply(p, fk)
     PENNY_CELL_FK, PENNY_DOOR = fk(ID['PennyCell']), p['door']
     nav = navmesh('NavigationMeshes:\n' + p['navmesh'])
     base_market_sk = read(cell_file(os.path.join(BASE, 'Skyrim'), MARKET))
@@ -870,6 +884,9 @@ def cells(npc_keys):
                     f'  Placement:\n    Position: {x}, {y}, {FLOOR}\n    Rotation: 0, 0, {math.radians(rz % 360):.6f}\n')
     mx, my, mz = PENNY_MUSIC[1]
     temp.append(placed(REF_IDS['bardmusic'], PENNY_MUSIC[0], mx, my, mz, 0, False))
+    # the Penny Ring in the back room (2026-11-30): its ring, fighters, ring leader and patrons (tools/fightclub.py)
+    import fightclub
+    pers.extend(fightclub.penny_refs(sys.modules[__name__], nav))
     # copies a package or script names must be persistent (the three role refs are persistent in the Bee already)
     role_fks = {refs[r] for r in BEE_ROLES}
     assert all(any(f'  FormKey: {k}\n' in b for b in pers + temp) for k in role_fks)
@@ -1356,6 +1373,29 @@ def check(defined):
     return len(emitted), len(own)
 
 
+def write_seq():
+    """SEQ/<plugin>.seq: the start-game-enabled quests that own dialogue, as the plugin's own FormIDs (master index =
+    number of masters), what xEdit's "Create SEQ File" writes. Skyrim loads such a quest's dialogue from it; the Penny
+    Ring (2026-11-30, a new start-game quest in a plugin the save already had) ran its scripts and said nothing."""
+    owners = set()
+    for f in glob.glob(os.path.join(ESP, 'DialogTopics', '*', 'RecordData.yaml')):
+        m = re.search(r'^Quest: ([0-9A-F]{6}):' + re.escape(PLUGIN) + '$', read(f), re.M)
+        if m:
+            owners.add(int(m.group(1), 16))
+    ids = []
+    for f in glob.glob(os.path.join(ESP, 'Quests', '*.yaml')):
+        t = read(f)
+        m = re.search(r'^FormKey: ([0-9A-F]{6}):' + re.escape(PLUGIN) + '$', t, re.M)
+        if m and re.search(r'^Flags:\n(?:- .*\n)*- StartGameEnabled$', t, re.M) and int(m.group(1), 16) in owners:
+            ids.append(int(m.group(1), 16))
+    assert ids, 'no start-game quest with dialogue'
+    os.makedirs(os.path.dirname(SEQ), exist_ok=True)
+    with open(SEQ, 'wb') as out:
+        for i in sorted(ids):
+            out.write(struct.pack('<I', (len(MASTERS) << 24) | i))
+    print('  SEQ: ' + ', '.join('%03X' % i for i in sorted(ids)))
+
+
 def main():
     for d in GENERATED:
         shutil.rmtree(os.path.join(ESP, d), ignore_errors=True)
@@ -1381,10 +1421,13 @@ def main():
     manifest = dialogue(Ids(DIALOG_BASE, 0x980))
     manifest += phase3_intro.build(sys.modules[__name__], refs, npc_refs, fk(OUTFIT_IDS['ostric']))
     manifest += phase4_jobs.build(sys.modules[__name__], refs, npc_refs)
+    import fightclub
+    manifest += fightclub.build(sys.modules[__name__], refs, npc_refs)
     with open(os.path.join(HERE, '..', 'dialogue', 'voice-manifest.json'), 'w', encoding='utf-8', newline='\n') as f:
         json.dump(manifest, f, indent=1, ensure_ascii=False)
         f.write('\n')
     n_emitted, n_own = check(defined)
+    write_seq()
     print(f'wrote {ESP}')
     print(f'  arrival in the Penny {arrivals[0]}, in the Marketplace {arrivals[1]}')
     print(f'  {len(refs) + len(npc_refs)} placed refs, {len(CAST)} NPCs, {len(manifest)} voiced lines wired, '

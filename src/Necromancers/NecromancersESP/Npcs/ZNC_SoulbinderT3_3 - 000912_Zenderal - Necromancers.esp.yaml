@@ -78,7 +78,7 @@ Packages:
 Class: 01CE14:Skyrim.esm
 Name:
   TargetLanguage: English
-  Value: Covenant Soulbinder
+  Value: Unsent Soulspeaker
 PlayerSkills:
   SkillValues:
   - Key: OneHanded

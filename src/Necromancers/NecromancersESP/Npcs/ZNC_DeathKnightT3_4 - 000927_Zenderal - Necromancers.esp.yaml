@@ -75,7 +75,7 @@ Packages:
 Class: 01CE16:Skyrim.esm
 Name:
   TargetLanguage: English
-  Value: Death Knight
+  Value: Unsent Warden
 PlayerSkills:
   SkillValues:
   - Key: OneHanded

@@ -2,7 +2,7 @@ FormKey: 000832:Zenderal - Necromancers.esp
 EditorID: ZNC_DKSabatons
 Name:
   TargetLanguage: English
-  Value: "Death Knight Sabatons"
+  Value: "Warden's Sabatons"
 WorldModel:
   Male:
     Model:

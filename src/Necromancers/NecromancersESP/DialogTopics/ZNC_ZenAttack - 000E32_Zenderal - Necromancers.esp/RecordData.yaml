@@ -1,0 +1,9 @@
+FormKey: 000E32:Zenderal - Necromancers.esp
+EditorID: ZNC_ZenAttack
+Name:
+  TargetLanguage: English
+  Value: ZNC_ZenAttack
+Quest: 000E1F:Zenderal - Necromancers.esp
+Category: Combat
+Subtype: Attack
+SubtypeName: ATCK

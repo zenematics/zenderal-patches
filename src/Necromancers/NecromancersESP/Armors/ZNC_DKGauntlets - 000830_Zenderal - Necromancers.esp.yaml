@@ -2,7 +2,7 @@ FormKey: 000830:Zenderal - Necromancers.esp
 EditorID: ZNC_DKGauntlets
 Name:
   TargetLanguage: English
-  Value: "Death Knight Gauntlets"
+  Value: "Warden's Gauntlets"
 WorldModel:
   Male:
     Model:

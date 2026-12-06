@@ -16,6 +16,16 @@
   `tools/01-build-hideout.py` (+ `tools/phase3_intro.py`, `tools/phase4_jobs.py`) — see
   [Phase 2 as built](#phase-2-as-built-2026-11-20), [Phase 3 as built](#phase-3-as-built-2026-11-20) and
   [Phase 4 as built](#phase-4-as-built-2026-11-20).
+- **Dialled back for now (2026-12-06, curator):** *"dial back the pathless hand quest progression to just the intro
+  and the radiant quests. in a later update we will expand on the questline and Ostric. just have the Radiant quest
+  infinitely repeat."* What ships: the intro (*A Nervous Patron*), the trial (*One Last Contract*, kept: it is the
+  intro's end and grants the membership the jobs need), the radiant jobs, which already repeat without end (no
+  counter cap; each report stops, resets and re-offers its type), the ranks (top rank at 14 jobs) and the Penny Ring.
+  **Off:** the PH04 rumour hellos and Halfcrown's / Benno's "trouble" topics, which foreshadow the unbuilt purge:
+  `STORY_RUMOURS = False` in `tools/phase4_jobs.py`. They were the last IDs of phase 4's pool (`0xB64–0xB71`), so no
+  other FormID moved, and setting the flag back restores the same IDs. Their 9 recordings stay installed (unused).
+  The plugin rebuilt against the deployed one differs by exactly those 14 records. Phases 5-7 (purge, hunt, pardon)
+  stay design for the later update.
 - **Curator's brief (2026-11-20):** a thieves' guild in Ark's Undercity with repeatable (radiant) jobs, a
   Nobleman Benefactor who introduces the player and later betrays the guild to the city guard, a hideout bar with a
   guarded private booth, five job types, a purge after 20 jobs, a hunt for the Benefactor and a pardon quest. Fully
@@ -96,7 +106,7 @@ wants to cut ties. The rest of this section is design built around that, not End
 |---|---|---|
 | 1 | **Intro** (scripted) | The Benefactor at a corner table of The Fat Leoran (Nobles Quarter), in sellsword armor, jumpy, over-tipping. He hires the player to walk him to the Undercity. Comic escort (he insists on routes, startles at rats, carries himself a little too well when a thug steps out). Brakk lets him through: he has an appointment. Bram lets him into the booth. He and Halfcrown talk like partners settling accounts; he is "winding down his interests below"; one last contract: a sealed casket. Halfcrown gives it to the player as a trial, since he wants an outsider |
 | 2 | **The trial job** (scripted) | Steal the casket from a noble house (a fixed location, built like the heirloom job) and bring it back sealed. Ostric pays, says goodbye a little too warmly, and leaves for good. Membership, guild key, the fence and the jobs open |
-| 3 | **Radiant jobs** (repeatable, below) | From Halfcrown in the booth. Ranks with the job count. Rumour lines track the backer's money drying up |
+| 3 | **Radiant jobs** (repeatable, below) | From Halfcrown in the booth. Ranks with the job count. Rumour lines track the backer's money drying up (**off since 2026-12-06**: for now the jobs repeat without end and nothing follows them) |
 | 4 | **The purge** (after 20 jobs) | Tilda stumbles out of the Marketplace door, wounded: the guards came in with a key. Inside, a raid captain of the Holy Order's guard (*"The Sublime said there'd be a booth in the back"*). **Brakk dies holding the entrance hall** (curator, 2026-11-20); Bram, who only ever says one word, kneels by him: *"...He talked enough. For both of us."* Aftermath: they knew the door, the knock and where the books were; only Ostric knew all three |
 | 5 | **The hunt** | His room upstairs at The Fat Leoran (a "Sublime" living in an inn) → his ledger → **Golden Sickle's Basement** `13B612`, where he is buying his council seat from the Sickle's treasurer. The mask comes off for good (*"No more Mysir. No more peach."*): he explains himself, then fights like the sellsword he was. The treasurer, spared, gives up the receipts: half of Ostric's gold went to the Commander who signed the raid writ |
 | 6 | **The pardon** | Two routes. Confront the Commander with the receipts (Rhetoric): he signs. Or, if he refuses, steal his seal for Benno, who forges the pardon. Halfcrown makes the player a **Ghost** of the Hand (rank 4) and gives them Ostric's armor; the jobs reopen |
@@ -239,6 +249,24 @@ recorded), `direction` and `condition` are for the recording and the build. **Th
 rumours (12), PH05 purge (22), PH06 hunt (22), PH07 pardon and epilogue (30). Radiant briefings never name a person
 or a place: the job's note and its objective carry those.
 
+**The player's lines (DBVO), 2026-12-04:** the player's choices are spoken by the list's two DBVO voices (Gary,
+Mer), which only cover Enderal's own dialogue: **68 of the questline's 73 choices have no file in either pack**
+(the five covered: *What do you want?*, *Who are you?*, *What's in it for me?*, *What's the pay?*, *What is this
+place?*). [`src/PathlessHand/dialogue/dbvo-player-lines.csv`](../../src/PathlessHand/dialogue/dbvo-player-lines.csv)
+is the recording sheet (`python tools/dbvo-player-lines.py sheet src/PathlessHand/PathlessHandESP`, rerun after any
+topic change); Odo's priced scroll line gets five names (raw + 46/68/91/114 gold), one recording. Install per voice
+into `Zenderal - Pathless Hand` with `tools/dbvo-player-lines.py install ... --voice gary|mer`. Pack rules, levels and
+where the audio comes from (Gary = the Vampire ElevenLabs voice, ~1,600 characters for all 68 lines; Mer = the
+Witcher's Ciri, not extended): [`voice-files.md`](../workspace/voice-files.md#the-players-side-dbvo-voice-packs).
+**Curator's decision 2026-12-04: the player's side stays silent in both voices** (no Gary-only voicing, since Mer
+can't be extended). DBVO 2 has no per-topic exclusion (its whole option set is `default_options.json`), so the five
+covered choices were **reworded** off the packs' text the same day, in `lines.csv` and the topics' YAML:
+*What do you want from me?* (`PH1Ost01`), *And who are you?* (`PH1Ost03`), *What does it pay?* (`PH1Ost06`), *And
+what's in it for me?* (`PH1Hal02`), *What is this place, then?* (`PH8Place`). The sheet now reads 73 of 73 unmatched in
+both packs. **A new player choice must not copy an Enderal line word for word**, or DBVO voices it: run the `sheet`
+step after adding topics and reword any `in pack` row. Rebuilt (round-trip: only the usual Mutagen-default
+differences, none in dialogue) and deployed 2026-12-04 11:51; NPC voice files are named by topic/INFO ID, untouched.
+
 **Recording scripts:** `python src/PathlessHand/tools/00-recording-scripts.py` writes one text file per character to
 `src/PathlessHand/dialogue/recording/` (gitignored): the casting note, then each line with its file name, situation,
 direction and exact text. `--only Ostric,Bram` / `--quest PH05` narrow it. Rerun after any sheet change.
@@ -269,8 +297,21 @@ the fighters (twins, Halfcrown, the Benefactor) get a short set of combat barks 
 `<file>.mp3`/`.wav` that the plugin has an INFO for (`dialogue/voice-manifest.json`) into a `.fuz` with Fog Wood's
 pipeline (imported from `src/FogWood/tools/03-install-rogue-voice.py`), lip sync from the INFO's own text (it asserts
 plugin, manifest and sheet agree), into `mods/Zenderal - Pathless Hand/Sound/Voice/Zenderal - Pathless Hand.esp/`.
-**Every line is installed 1.2× louder** (curator 2026-11-20 after the first test; `--gain`, default 1.2; samples past
-0.9 are bent by a tanh limiter toward 0.99, so nothing clips: the loudest recording peaks at 0.91).
+**Loudness: each line's speech is ×1.8 (+5.1 dB) over its recording** (`--boost-db`, default `20·log10(1.2 × 1.5)`).
+History: 2026-11-20 after the first test the curator asked for 20% louder (×1.2, a tanh soft clipper at 0.9);
+**2026-12-06 "they need to be increased by 50%"**: ×1.5 on that. A fixed ×1.8 would have pushed up to 1.3% of a
+line's samples into the soft clipper, and a fixed ×1.8 into a limiter raised the peaky lines only +1.1 dB. So the
+installer uses Zen's loudness stage (imported from `src/Necromancers/tools/07-install-zen-voice.py`): per line, the
+gain (1-3×) whose result, through a lookahead peak limiter (ceiling −1.5 dBFS, 3 ms ramps), reaches the target speech
+RMS (samples above 1%). The decoded xWMA is asserted to have no full-scale sample. Measured over the 214 wired
+recordings, every line is +3.5 dB over the 2026-11-20 install except two that hit the 3× cap (`PH03_CLM_004_1`
++3.3 dB, `PH03_HAL_032_1` +3.2 dB). The limiter pulls peaks down 4.9 dB at the median and 10.7 dB at the deepest.
+The pre-raise files are in `E:/Zenderal-backups/2026-12-06-pathless-hand-voice-before-50pct/`.
+**Verified on the deployed files** (each `.fuz`'s xWMA decoded before and after, same samples): 239 files rewritten,
+speech +3.2 to +3.6 dB (median +3.52), no full-scale sample, every lip present. The thug's two ambush lines also went
+under `VT_Female_Bandit_01` (the 2026-11-21 gang's voices; only the leader says them). Not rewritten: the 11 files
+of the PH04 rumour lines switched off the same day (no INFO), still at the old level. Rerun the installer when the
+rumours come back.
 Recordings for quests not built yet are listed and skipped: **rerun it after each phase is built** and after any text
 change. **Voice type = the Traits template's winning one**, not the record's `Voice` field: Tilda's template
 `103256` is overridden by FS with `VT_FS_Female_Generic_05 02E7E3` while her record copies base Enderal's
@@ -405,6 +446,15 @@ Player alias (ID 1 in both quests) joins each scene as a silent actor so it can 
 **Vendors:** Tilda = `PH_BarVendorFaction` (copy of the False Dog's, food and drink), Odo = `PH_FenceVendorFaction`
 (copy of the Undercity fences': **only buys stolen goods**). Trade opens from their own topics through fragment
 `PH_TIF_Barter` (`ShowBarterMenu`), Enderal's per-merchant pattern (there is no generic barter topic).
+
+**Postmortem: both shops sold nothing (2026-11-29, curator: "she only sells 1 potion").** The restock ran (log:
+`Tilda restocked: 29 kinds of item`, `Odo restocked: 52`), yet the barter window held only what the merchant carried:
+Tilda's one potion is SPID's (NPC Potions gives humanoids one). The vendor factions kept their sources' vendor
+location type, `LocationTarget` (near a reference), and the generator pointed it at our Location record
+`PH_HonestPennyLocation 0x803`, which is no reference. The engine then counts the vendor as out of place, and an
+out-of-place vendor's barter window leaves out the merchant chest. All 52 of Enderal 2.1's `LocationTarget` vendor
+factions link a placed ref; its 10 `LocationCell` ones name a cell. Both factions are now `LocationCell` → the Penny
+cell `0x806`. Unverified in game.
 
 **The shops (2026-11-28, curator: their stock was not suited to them).**
 - **What was wrong:** Odo's daily restock re-added base Enderal's Undercity fence list (Marksman/Light Armor learning
@@ -748,7 +798,7 @@ Ostric, the ambush thug, two items and two globals; scripts `PH_IntroQuest`, `PH
 Gaboff's top-floor chest `09878F` in **Gaboff's Premium Wares** (Nobles Quarter; Adept lock; made persistent for the
 alias/property; no quest or list mod touches it — FS_NQ02 only names Mara Gaboff). Benno's three briefing topics.
 Ark's crime gold is watched: if it rose during the job, `PH_TrialSeen` = 1 and Halfcrown says "You were seen".
-"I have the casket." → Ostric walks to the booth (`PH_OstricSitBooth2`) → **return scene** → "I didn't look." /
+"I have the casket." → Ostric (already in his booth seat, below) → **return scene** → "I didn't look." /
 "Maybe I did." (his mask slips) → **farewell scene** → 250 gold (+50 if the player said they didn't look),
 `PH00_Hideout.JoinGuild` (gates open for good), the **Pathless Hand Penny** (`0x984`, the guild's sign at the door),
 `PH_TrialDone` = 1, `PH_Appointment` = 0 → Ostric walks to the wing's door (`PH_OstricLeave`) and is disabled (stage
@@ -836,7 +886,12 @@ hold one job of each type at once, and there is no daily wait.** Each type has a
 (`0x8D0`–`0x8D4`: 0 offerable, 1 running, 2 done/report it, 3 failed/report it, 4 not offerable now) and a seen
 global `PH_JobSeen<t>` (`0x8D5`–`0x8D9`). These replace the one-job `PH_JobActive`/`JobResult`/`JobSeen`/`JobReady`/
 `NextJob`/`NextVariant`, which are kept only so a running job carries over. `PH_JobsQuest.Ensure` moves a one-job
-save's running job into the per-type arrays once, then zeroes `PH_JobActive`.
+save's running job into the per-type arrays once, then zeroes `PH_JobActive`. **Until 2026-11-30 it never managed
+to:** it opened with `If TIndex != None`, a cast the game fails, and the broken temp made the three `new Int[6]` after
+it fail too (`Cannot create an array into a non-array variable`, every tick since 2026-11-22). `TIndex` stayed None,
+so `Ensure` ran every tick and remade `TItem`/`TActor`, wiping a running heirloom/evidence/contract/jail job's item
+and target (a reason to retest every job type). Now `If TIndex` / `If !Spawned`
+([`workspace/papyrus.md`](../workspace/papyrus.md), "Never compare an array to None"); unverified in game.
 - *Got any work for me?* gets Halfcrown's new **`PH03_HAL_006`** ("Always. Depends what you've got the stomach for.",
   appended to `lines.csv`; recorded and installed 2026-11-22) while any type is offerable, or *You've already got work* when none
   is.
@@ -860,8 +915,10 @@ target's own objective. Every 2 s the script watches each running job; reports p
 contract 1.5, panic 1.0, jail 1.3), **half if seen**: Ark + Undercity crime gold rose during the job (a paid-off
 bounty lowers the baseline). Ranks: Cutpurse at 3 jobs, Shadow 8, Fingers 14 (`PH_GuildFaction` rank + Halfcrown's
 rank line once the dialogue closes). Rumour hellos (Tilda, Brakk, Bram, Odo, Benno, Halfcrown) at 5-18 jobs, 40% of
-the time; Halfcrown's *Is the guild in trouble?* (15 jobs) and Benno's *Something's wrong* (17). `PH_JobsDone` is
-what phase 5 counts for the purge.
+the time; Halfcrown's *Is the guild in trouble?* (15 jobs) and Benno's *Something's wrong* (17). **All three off
+since 2026-12-06** (`STORY_RUMOURS = False`; the curator dialled the questline back to the intro and endless radiant
+jobs, see Status): switch them back on with the purge. `PH_JobsDone` is what phase 5 counts for the purge; nothing
+caps it, and past rank 3 (14 jobs) the jobs simply go on.
 
 | Job (quest, journal name) | Target, from the tables in `tools/phase4_jobs.py` | Done when | Failed when |
 |---|---|---|---|
@@ -937,3 +994,431 @@ Odo's priced prompt, the scroll's flash; pay halved after a bounty; the rank lin
 (`<Global=PH_ScrollPrice>`) relies on the board's TextDisplayGlobals; marks and prisoners are spawned by `PlaceAtMe`
 at persistent markers in unloaded cells; a freed prisoner holds position in the Penny (default package) until the
 player leaves, then is deleted; panic pickpockets inside houses do not count.
+
+## Ostric waits seated for the casket (2026-11-30)
+
+**Curator:** bringing the casket back, Ostric got stuck trying to sit down; have him already seated with Halfcrown when
+the player walks in. **Cause:** he sat at a bar table until stage 30 (the casket handed over), then walked to his booth
+chair; after 25 s the script `MoveTo`'d him onto the chair itself, which leaves an actor standing inside the furniture.
+In the intro he sits in the same chair fine, starting from his standing spot behind it (`boothstand 0x8B9`). **Now:**
+`PH_OstricSitBar` ends and `PH_OstricSitBooth2` starts at **stage 20** (the player has the casket, away in the Nobles
+Quarter); `PH_TrialQuest.SeatForReturn` sets him on `boothstand` while the Penny is unloaded (new property
+`OstricStand`), so he sits before the player reaches the back room, and if he is still not seated 6 s after the player
+is in the cell it sets him there again (3 tries, `[PH trial]`). The stage-30 fallback uses `boothstand` too. Unverified
+in game.
+
+## The Penny Ring (2026-11-30)
+
+**Curator:** "make this end of the Honest Penny a small boxing fight club with 2 guys brawling and some patrons around,
+have there be a ring leader who takes bets and can also sign you up to fist fight"; "keep access to Halfcrown clear
+still". Generator `tools/fightclub.py` (its docstring has the whole shape), quest `PH08_Ring 0xE00` (script
+`PH_RingQuest`, fragment `PH_TIF_Ring`), records `0xE00–0xE3F`, dialogue `0xE40–0xE7F` (the Penny copy's allocator
+now stops at `0xE00`).
+
+- **Where** (until the ninth build, 2026-12-04: since then a raised ring in its own room east of here, see the eighth
+  test below): the copied False Dog's storage room (clothesline, crates, SureAI's *Bets of the night* board
+  `_00E_UndercityPromotionPlaylist`). The walk to Halfcrown crosses it: from the common room (west) to Bram's
+  antechamber door (south, x 1170–1300, y −576; navmesh triangles 96–99). The ring is the 100-unit circle on the open
+  floor farthest from that walk, centre (1280, −245), 101 clear of it; everyone stands ≥ 73 from it. East of the ring
+  (crates, clothesline) is off the navmesh, so the crowd stands north and south-east. `penny_refs` fits each spot
+  (navmesh 25 all round, clear of the walk, 45 apart) and asserts.
+- **Who** (Ark NPCs as Traits templates): **Wexley Bell** the ring leader (Ark's herald `0C2E28`, `VT_Herold`), at
+  the ring's south-west edge beside the walk; **Hagen the Anvil** and **Little Tobin** (harbour workers `0C68BC` /
+  `0C68C0`, Skyrim's Ragged Trousers `PrisonerPantsOutfit 0A1984`, no weapon, essential, `Foolhardy`: never flee);
+  three patrons on SureAI's Fat Leoran spectator packages (applause, crossed arms, drinking; `Travel` to their own spot,
+  unconditioned). All `Assistance: HelpsNobody`, no faction, no crime faction: a stray blow stays between two.
+  Wexley's `IsGhost` (Ark's crier is untouchable) is dropped from the copy. **Wexley sits (sixth build,** curator
+  2026-12-04: "often gets in the way of the fighters ... sat down near the fighters by the end of the bar"): a common
+  chair `0xE33` (`CommonChair01L 06D911`) at (1334, -100), 16 from the bar's end (the counter wall along y -64, Tilda
+  behind it, ends near x 1360 north of the ring; behind its west end there is no floor, only barrels and crates),
+  facing the ring; his placed ref links to it and SureAI's `_DefaultSitLinkedRef 0DD723` comes before his sandbox
+  (now round the chair), as Halfcrown and Odo sit; Patrons A and B moved off that strip to the ring's south and east
+  sides. **Until 2026-12-04 (tenth build): he now stands by the ring's step, the chair is gone** (below). **Packages (third build):** SureAI's
+  `_DefaultSandboxEditorLocation256 09361E` copied onto each one's spot (radius 64 Wexley, 48 the fighters; no eating,
+  sleeping, sitting or special furniture; energy 10), `0xE20–0xE22` reused. Until then they held their spots on
+  `HoldPositionWithTravel16`, and no talk ever opened (second test, below).
+- **Bouts** (curator 2026-11-30: "when one gets knocked into downstate they both get up and have a 15 second break and
+  then repeat"): while the player is in the Penny, the first "fight!" 6 s after they walk in, then 15 s (`Break`)
+  after each knockdown, held while Wexley is in dialogue: `PH_RingFighting 0xE2D` = 1 at the bout's start walks both
+  to their fight marks (below), Wexley's "Ready... fight!", 3 s later the blows start;
+  the bout ends when one bleeds out (essential) or on health left after 90 s (or when the player leaves); `StopCombat` +
+  `StopCombatAlarm`, the winner announced, both healed 2 s later and back to their corners. Log `[PH ring]`.
+- **The fight is scripted, no combat AI** (fifth build; combos since the sixth, below). `StartCombat` sent them chasing round the tavern (third
+  test); SureAI's UseWeapon pit-fight package (below) left them standing 133 apart at full health (fourth test). Now
+  `PH_RingHagenBattle 0xE2E` / `PH_RingTobinBattle 0xE2F` are hold-and-travel packages (`hold_at_package`) to each
+  fighter's **fight mark** (`0xE30`/`0xE31`, XMarkerHeadings 36 either side of the ring's centre on the line between
+  the corners, 72 apart, facing each other) with **Weapon Drawn** (fists up), conditioned on `PH_RingFighting` = 1
+  and listed before the corner sandbox. Both are **ghosts** for the bout (`SetGhost`: no real punch lands, so nobody
+  turns hostile and the combat AI never starts), and `PH_RingQuest.Blow()` trades the punches: every 1.0-1.8 s one
+  fighter at random is turned to face the other (`SetAngle` by `GetHeadingAngle`) and swings (`attackStart` /
+  `attackStartLeftHand` by animation event), and 0.4 s later the other takes 10-18 Health (1 in 4 a heavy blow,
+  22-32) and staggers (`staggerMagnitude` 0.15 / 0.6, `staggerStart`); at 0 Health the essential fighter bleeds out
+  (`BleedOutStart` sent if the engine has not) = the knockdown; `BleedOutStop` on healing. 172 Health = about 10
+  blows, ~15 s a bout. A fighter more than 120 from his mark is set back on it; one in combat is stopped. Traces:
+  the first three blows of each bout (with `IsAttacking`), and every 10 s blows / health / distance.
+  `PH_RingBrawlStyle 0xE2C` stays on the records, unused by a scripted bout.
+- **Bets:** *I'd like to place a bet.* → *On Hagen / On Tobin* → *Fifty / A hundred / Two hundred and fifty
+  pennies* (each needs the gold), any time with no bet on and no player fight. Once the talk is over the screen fades
+  to black (`Game.FadeOutGame`, Fog Wood's pattern), a running bout is called off, both are healed and set in their
+  corners, and the bet's match starts as it fades in (curator: "When you bet on a fight it fades to black and the
+  match starts"); a winning bet pays double.
+- **The player's fight:** *Sign me up for a fight.* (no bet on) → *I'll take Hagen / Tobin* → a running bout is called
+  off → Enderal's own brawl
+  (`_00E_PlayerFunctions.GetBrawlControl().Brawl`, SureAI's `DGIntimidateQuest 11A493`, our BrawlFixes fork):
+  stage 15 / the opponent bleeding out = won (100-penny purse, `PH_RingWins` + 1: Wexley's "knuckles" hello),
+  180 = lost, 150 = a weapon or spell (no purse).
+- **Lines:** 20 (`PH08_*` in `dialogue/lines.csv`), **voiced 2026-11-30** (the curator's recordings, installed by
+  `tools/03-install-voice.py --src ... --only PH08_...` over the placeholders; `PH08_WEX_023` answers all three stakes,
+  so 22 files). Before that they were silent placeholders: `--silent` installs a silent `.fuz` of each unrecorded
+  line's reading time (never over an installed file); `--src` replaces them.
+
+**First test (2026-11-30, the curator's Save94, made before the ring existed): no dialogue from Wexley, Hagen or Tobin
+and no bout.** The Papyrus log had no `[PH ring]` line in the whole run. The records are the same shape as the
+hideout's working dialogue (quest, branches, `GetIsReference` conditions), and Save94 holds no change form in
+`0xE00–0xE7F` (checked with a change-form scan: the Bee copy of 2026-11-20 used `0xC00–0xE10`, but this save never
+kept one of those), so the quest's FormIDs are clean. Two things the log does show:
+- **The bout clock restarted after every long menu.** The waits ran on `Utility.GetCurrentRealTime()`, and any gap over
+  30 s counted as a new session (a load) and restarted them; the run had a 3-minute menu (no log line 17:30:51 →
+  17:34:02), so the 75 s wait never ran out. Since then `RingClock` counts the seconds of play the quest has ticked
+  through (it stops in menus and is kept in the save): no session rule at all.
+- **Silence on all three means the quest most likely never ran** (Hagen's hello has no condition but his ref), although
+  a quest new to a plugin starts when an existing save loads (Prophecy's `ZP_ProphecyLevelWatch`, verified). Not
+  settled, so the second build logs it: `PH_RingQuest` traces its start, the first tick after a load or a long menu
+  and the player's arrival; Wexley, Hagen and Tobin carry `PH_RingActor` (logs each activation: quest running, ring
+  state, voice, package, then whether the talk opened); and `PH_HideoutQuest.EnsureRing` starts `PH08_Ring` whenever
+  it finds it stopped (each 3 s tick in the Penny and hourly), logged `[PH hideout] PH08_Ring ... was not running`.
+
+**Second test (2026-11-30 18:37, same save): the quest ran, nobody could be talked to.** The log settled the first
+test's open question: `PH08_Ring started` at the load, a bout started, Hagen and Tobin fought. But Wexley (13
+activations) and Tobin (4) each logged `PH08_Ring running TRUE` and, a second later, `in dialogue with the player
+False`; their bark (`Say`) was not heard either. The records are exactly the hideout's working shape (binary DIAL/INFO
+dumped: same `QNAM`, `DATA`, `TIFC`, `CTDA` `GetIsReference` to the right ref), the race allows player dialogue, no
+Enderal or list-mod greeting outranks ours (scanned: Goodbye hellos by quest priority), and the voice type is not it
+(Halfcrown's lacks *Allow Default Dialog* and talks; Tobin's has it and did not). **What only the ring's three had:
+a `HoldPosition`-procedure package** (`HoldPositionWithTravel16`), the same thing the hideout's Tilda, Odo and Benno
+stood on in their own first tests, when their dialogue menu never opened either (above): that menu opened once they
+moved to ambient packages. So the third build moves them to sandbox packages (above). Two backstops ship with it, in
+case it is the quest's dialogue instead: **`SEQ/Zenderal - Pathless Hand.seq`** (start-game quests with dialogue,
+`804`/`987`/`9A0`/`E00` with the plugin's own index, what xEdit's *Create SEQ File* writes; `01-build-hideout.write_seq`,
+shipped through the manifest's `files`), and **`PH_HideoutQuest.EnsureRing` restarts `PH08_Ring` once per save by
+script** (`RingRestart`; a script-started quest loads its dialogue), then calls `PH_RingQuest.Restarted()`.
+Also seen in that log and fixed: the jobs board's `Ensure` (array compared with None, below in phase 4).
+
+**Third test (2026-11-30 19:00): the fighters ran around and never fought** (curator: "the fighters don't actually
+fight each other they just run around"). The hideout's one-time restart ran (`restarted by script ... Start() TRUE`);
+"fight!" put both in combat with each other, and 3 s later Tobin was 280 from his corner, then Hagen 343: the leash
+pulled them back twice. `StartCombat` between two neutral NPCs hands them to the combat AI, which chased without
+punching even with the no-circling style. SureAI never does an NPC-vs-NPC brawl that way (above): the fourth build
+uses their pit-fight package. No Wexley activation in that run's log, so the talk fix is still untested.
+
+**Fourth test (2026-12-01 21:01, Save94 again, so the hideout restarted the quest once more): Wexley talks, the
+fighters stand still** (curator: "the fighters don't fight"). Wexley's activation now opened the talk (`in dialogue
+with the player TRUE`), the curator bet 50 on Tobin and the fade-to-black match started: **the sandbox package was
+the fix for the talk** (the hold-position rule, `enderal-record-patterns.md`, now verified). Both fighters sat on their
+UseWeapon packages 133 apart at 172 Health for 30 s of each bout, out of combat: UseWeapon wants a weapon to use
+(*UseInventoryWeapons*, *NumWeaponsToAcquire*), and SureAI's pit pair carry none either: their fight is the
+`StartCombat` in `_00E_FS_NQR01_PitFighterSC.OnInit`, as ghosts, inside a navcut box. Hagen and Tobin, activated
+mid-bout on that package, did not talk (expected; between bouts they are on the sandbox). Fifth build: the scripted
+bout above.
+
+**Fifth test (2026-12-04 09:26, a 41 s recording + log): single punches, then staring; nobody ever went down; the
+fighters jumped about; Wexley stood in their way.** 51 blows over the 90 s limit and both ended near full Health:
+**the NPCs' own health regeneration outhealed the punches** (Hagen 117 → 172 between ticks). Eight "went into
+combat" and eleven "strayed" lines: each `MoveTo` back onto the mark was a visible jump, and the distance swung 72-223
+while the script dealt damage whatever the distance. Frames show the two with arms down most of the time, one at the
+far wall beside a patron, one pressed into Wexley. **Sixth build:** health regeneration off for the bout
+(`HealRate` 0, the base value restored after); both fighters in their own faction `PH_RingFighterFaction 0xE32`
+(allied to itself) and `IgnoreFriendlyHits`, so a punch never starts real combat (the combat AI is what walked them
+off); no mid-bout `MoveTo` (only a fighter 400+ from his mark, i.e. lost); "fight!" waits until both are within 40 of
+their marks (4 s at most) and draws their fists (`DrawWeapon`, again whenever they drop them between combos);
+**combos**: a fighter at random throws 2-4 punches, the next `attackStart` sent 0.15 s after each lands (MCO buffers
+it into the combo window), a quarter of them blocked (`blockStart`/`blockStop` on the other, 2-4 a punch); each punch
+lands on the attacker's `HitFrame` animation event (`RegisterForAnimationEvent` on both for the bout; 0.2 s after a
+`weaponSwing` if no hit frame follows; a 1.2 s timer if neither comes) and only within 135 and ±60° in front: 8-13,
+the combo's last punch +6-10 with a 0.35 stagger, others a 0.12 stagger 40% of the time. Traces: each bout's first 12
+animation events, first 4 hits and 3 misses, and every 10 s combos / hits / misses / health / distance.
+
+**Sixth test (2026-12-04 09:48, log): "the fighters still barely register hits on each other and they use the
+dodge animation which takes them far out of the fight".** No `HitFrame` ever came (only `weaponSwing` /
+`weaponLeftSwing` / `MCO_WinOpen` / `attackStop`); the first combos missed at 184-214 apart, two combos in the first
+10 s landed nothing, then three blocked hits. **The "dodge" is For Honor Reforged's NPC fist set.** `Brawler - NPC
+Addon` replaces an NPC's unarmed `MCO_Attack*` with a side attack on a `Random < 25` roll per side (FHR's own 10,
+raised by our [`FHRDirectionalFrequency`](FHRDirectionalFrequency.md)), so one punch in two went sideways, and with a
+back attack (50%) while the target is attacking. Its side light clips are feints: a 1.4 s step with footscuffs, a
+`FakeHit` at 0.55 s and no swing event at all (read from the clips with `src/FHRFirstPerson/tools/hkx_annotate.py`).
+The plain `Brawler/Normal Attacks` that should play carry `WeaponSwing`/`weaponLeftSwing` and then `FakeHit` 0.03-0.12
+s later; only `MCO_Attack6` and the power attacks have a `HitFrame`. Nothing else makes these NPCs dodge: TK Dodge,
+Timed Block-Dodge and Counter (its timed dodge is off and player-only), Dynamic Dodge Animation and Combat Pathing
+Revolution all checked; no other enabled DLL names a dodge event. **Seventh build:** before each punch the script cast
+FHR's own `NPCDirectionalCooldownSpell 0008B9:For Honor Balance Patch.esp` on the attacker (wrong, see the seventh
+test below). A punch lands on the swing's `FakeHit`/`HitFrame` (registered for the bout),
+0.2 s after the swing if neither comes, and never without a swing; a `FakeHit` with no swing is counted as a feint and
+traced (the cooldown did not hold). Every landed punch plays a sound (SOUN `PH_RingPunchSound 0xE34` = Skyrim's
+`WPNImpactUnarmedVsFlesh`, the combo's last `PH_RingPunchHeavySound 0xE35` = `FXMeleePunchLarge`) and flinches the
+victim (`staggerStart` at 0, 0.12 30% of the time, 0.3 on the last punch; a blocked punch none); the angle allowance
+is ±75°. A combo starts only with the two within 115 (their hold-and-travel packages walk a fighter back once he is
+16+ off his mark; a trace after 6 s of waiting), and stops early when the victim is knocked out of reach.
+
+**Seventh test (2026-12-04 10:10, an 18 s recording + log): "nothing changed".** Three feints in the first 10 s
+(`FakeHit` with no swing, at 172 and 223 apart), the frames show Tobin lunging out of the ring to the table by the
+camera and walking back; the one clean punch landed (8 on Hagen, at 69 apart, `FakeHit` after `weaponSwing`, as
+planned). **FHR's cooldown spell can't switch the feints off:** FHR casts it itself, through Dynamic Animation
+Casting on every NPC `HitFrame`/`fakeHit` (`SKSE/Plugins/_DynamicAnimationCasting/ForHonorBalance.toml`), and each
+cooldown effect carries the condition `HasMagicEffect` + that side's marker (`LeftLight 000880` for the left light
+cooldown), which the attack's PIE tag puts up. So a cooldown only holds right after a side attack of that side; cast on
+a fighter without the marker it does nothing OAR sees. **Also Hagen was back at full Health 7 s after a hit** (163.9 →
+172, about FHR-less vanilla `HealRate` 0.7% a second): `SetActorValue("HealRate", 0)` did not stop regeneration.
+**Eighth build:** an opt-out faction of our own, `ZEN_FHRNoDirectionalFaction 000800:Zenderal - FHR Directional
+Frequency.esp` (new record in [`FHRDirectionalFrequency`](FHRDirectionalFrequency.md), whose generator now gives every
+FHR NPC Addon side **and back** submod a user.json with `NOT IsInFaction` it: 120 + 49, written straight into Patch
+Collection). The fighters join it in `Prepare` and leave in `Release` (`GetFormFromFile`, so no master); the fight!
+trace prints their membership. Each bout tick, health a fighter regained since the last punch is taken off again
+(`KeepDown`, traced 3 times with HealRate x HealRateMult); `FakeHit` landing, the punch sounds and the flinches stay.
+
+**Eighth test (2026-12-04 10:27, log + a screenshot of the back room's east wall): "the fighters often miss and hit
+other NPCs watching the fight", "Tobin seems to win everytime"; the curator asked for a boxing ring in a new room
+("a further attaching room from the highlighted area ... a Boxing Ring that has a small step to access and has the 2
+fighters in ... people watching all around it").** The eighth build worked where it was aimed: **0 feints in eight
+bouts** (the FHR opt-out faction holds) and 28-44 landed hits a bout. What the log shows:
+- **The stray hits are real punches.** The fighters are ghosts for the bout, so their `attackStart` swings are real
+  Precision attacks that pass through each other, and a patron standing in the swing (three stood within 73 of the
+  floor ring) took the blow.
+- **"Tobin wins every time" is a streak:** Hagen won the first four (two of them stalemates called on points, where a
+  tie goes to Hagen), Tobin the next four. The attacker of each combo was a coin toss.
+- **Drift and a stalemate:** a stagger pushes a fighter back and his hold-and-travel package never walks him back
+  (it travels once): Hagen stood 125-155 off his mark; two whole bouts went by at 115.5 apart (Tobin 45 off his mark)
+  against the 115 closing range, 1 and 0 combos, decided on points.
+
+**Ninth build (2026-12-04): the ring room** (`tools/ringroom.py`, called by `01-build-hideout.py` right after
+`penny.build()`; its docstring has the whole shape):
+- **The room:** the back room's east bay gets a twin 512 east under a copy of its stone vault. The east wall is
+  **moved**, not rebuilt: 23 False Dog pieces (window, window light, stone base, logs, the stacked table and chairs,
+  crates, barrel, clothesline, the *Bets of the night* board) go 512 east under new FormIDs `0xF00–0xF16`, left out of
+  the copy by `penny.build(pull=...)`, which pops them after the copy's IDs are handed out, so no other copy FormID
+  moves (still `0xC00–0xDC1`). Two more (a chair and a barrel mid-wall) are left out. New: four floor tiles, the vault,
+  north and south walls and a corner log (copies of Penny refs), `0xF17–0xF24`.
+- **The ring:** Riften's stockade deck `StockadeScaffoldTop0Sided01 0533C0` 40 above the floor on a slightly smaller
+  copy of itself, its posts `0183DA` and three-sided ropes `0183D9` (open side west), a step of two half-size decks
+  before the open side, an Imperial candle chandelier `05F21D` and a warm light `07B8C5` over it (`0xF25–0xF2C`).
+  Centre (1680, −320), deck top −160.
+- **The navmesh:** SureAI's six triangles east of the line 86-85-90-91 are replaced by a grid over both bays with
+  holes for the ring, the step and the two clutter corners, a ramp up the step and the ring's top inside the posts
+  (±94), zipped to SureAI's line (`navedit.py`, new `compact()`): 279 vertices, 347 triangles (208 new); connectivity
+  and the floor area asserted. The round trip keeps it byte for byte.
+- **People** (`fightclub.py`, `0xF40–0xF57`): the corners and FIGHT marks on the deck (corners 60 from the centre,
+  marks 36, 72 apart), their sandbox radius 48 → 28; **seven patrons on the floor all round it** (two west either side
+  of the step, two north, two south, one east; four new ones, `PatronD–G`), each ≥ 64 from the deck and ≥ 60 apart,
+  **flagged `IsGhost`** so a missed punch passes through them; Wexley stays on his chair at the bar's end (tenth build:
+  standing by the step instead, below). Every marker
+  is a new FormID (a save keeps a placed ref where an earlier build had it); the floor ring's `0xE10–0xE18`,
+  `0xE30`, `0xE31`, `0xE33` are retired (`RETIRED`, never reuse).
+- **The bout** (`PH_RingQuest`): the corners and marks are read by FormID (`0xF40–0xF43`; the four `Corner*`/`Fight*`
+  Auto properties are gone: a save keeps their old values). **The one who has thrown fewer combos this bout attacks
+  three times in four.** A punch's damage is scaled to its victim's base Health (`Scale`), so both go down after the
+  same share. **Drift:** apart beyond `Closing` (now 125) for `ApartFor` 3 s → `PH_RingFighting` is switched off and
+  on again so both hold packages travel anew; the second time in a row the one still `Drift` 30+ off his mark is set on
+  it (`Recentre`, traced; replaced by step-ins in the eleventh build, below). `Lost` 400 → 200 (off the deck). Traces: wins so far and both base Health at each start;
+  each bout's combos, hits and wins per fighter, and how often they were set back.
+
+**Ninth test (2026-12-04 11:55, a 16 s recording + log): "theres no light until you step over into the new room".**
+From the back room the new bay was black (only the chandelier's flames and the people showed); one step past the old
+wall line and it was lit (the window's blue, the candle light on the ring), one step back and black again. **Cause:
+the False Dog's room markers.** Its main room box (RoomMarker `00001F`, the copy's `0xC0D`, two portals `0xD72` /
+`0xD73` naming it) spans x −67…1510, i.e. it ends at the old east wall. While the camera is inside a room the engine
+draws only that room's lights (and those of rooms seen through its portals); the bay was in no room, so its lights
+were dropped; outside every room nothing is culled, so stepping in lit it. **Tenth build:** `ringroom.widen_room`
+stretches that box 512 east (x −67…2022, centre 977.5, half extent 1044.7; its south face stays on the antechamber
+room's north face, y −588.3), same FormID (room markers never take a change form). The bout itself ran as built: the
+two stayed 39–62 apart, 10 hits and 10 misses in the first 20 s, nothing needed `Recentre`; one feint at 152 apart
+despite the opt-out faction. Unverified in game (tenth build deployed 12:01).
+
+**Same morning, the curator's screenshot of the room (the woman on the step's south side circled): "Move Wexley to
+stand up here instead of the woman, remove that chair now" and "give the fighters the F2 stance moveset".**
+Still the tenth build (deployed 12:20, plugin + `PH_RingQuest.pex`):
+- **Wexley stands** on Patron E's old spot, the floor marker `0xF49` (1400, -445), 155 from the deck, facing the
+  ring: his chair `0xF44` is gone (retired, `RETIRED`) and so is `_DefaultSitLinkedRef` from his packages; his
+  sandbox `0xE22` is round that marker at radius 32 (a sandbox, never a hold: a `HoldPosition` NPC cannot be talked
+  to). The marker did not move, so a save's copy of it is right. **Patron E** moved to a new marker, `SpotH 0xF58`
+  (1505, -125), the west side by the step's north end; same asserts as every spot (navmesh, off the walk, >= 40 from
+  the ring, >= 60 apart).
+- **The fighters box in Muay Thai**, the Mid stance's (F2) fist set (cheming1228's *Skyrim Martial Arts - Muay
+  thai*, DAR `40050`, installed untouched): [`StanceMovesets`](StanceMovesets.md) `npc_factions` gates every Mid
+  folder on "F2 perk or `PH_RingFighterFaction 0xE32`" and "player or that faction", so only Hagen and Tobin
+  among NPCs get it, and only unarmed folders match them. Their guard idle and their attacks come from it (FHR's
+  special submods keep their exceptions; the fighters are in FHR's opt-out faction during a bout anyway).
+- **Muay Thai's clips send no `weaponSwing`**: each punch or kick goes `preHitFrame` then `HitFrame` (0.06-0.1 s
+  later, `Hitframe` in the power attacks), so the bout script would have counted every one as a feint.
+  `PH_RingQuest` registers `preHitFrame` and treats it as the swing. The bout still sends only `attackStart`
+  (light attacks: `mco_attack1-9`, kicks in 3-6 and 9). Its clips carry forward motion (20-220 units); `Recentre`
+  covers drift.
+
+**Tenth test (2026-12-04 12:22, log): "the fighters fubble around too much and often just do single punches, not
+following up and they have very poor tracking of their target".** The log, read against Muay Thai's clip annotations
+(`hkx_annotate.read`):
+- **Single punches.** A combo's next press went out after `LandHit` had done all its work (about a dozen calls on
+  actors, roughly a frame each, plus a 0.15 s wait), so 0.7-0.9 s after the hit. Muay Thai's jabs open their window
+  at 0.37-0.4 s and close it at 1.0 s (`mco_attack1/2/7/8`; kicks 0.6-0.83 to 1.17-1.33; `mco_attack9` has none).
+  Every late press was refused: `attackStop`, then "miss (Timer), swing seen False". 13 hits in 8 combos; the SIGMA
+  set in the 12:05 test had chained 18 in 7.
+- **Fumbling.** 9 of 13 clean punches staggered the victim (every clean punch flinched at magnitude 0 or more).
+- **Tracking.** They only faced each other at a combo's start, and a punch counted from up to 135 apart (`Reach`):
+  punches thrown into the air at 95.
+
+**Eleventh build** (`PH_RingQuest.pex` only, deployed 12:37):
+- **Follow-ups on the window.** `LandHit` decides the next punch before any call that costs a frame. The press goes
+  in on the attacker's `MCO_WinOpen` (`pressQueued`), or at once if that window already opened while the hit was
+  being counted (`windowOpen`). It falls back to `attackStop` (a fresh attack), and the combo ends if neither comes
+  within 2 s. The event trace now runs after the handling.
+- **Facing.** Both face each other before every punch (`NextPunch`), not only at a combo's start. `Face` skips
+  turns under 4 degrees.
+- **Step-ins.** Further apart than `Closing` 90, the next attacker (`PickAttacker`) steps in to `StepTo` 68 from
+  the other (`StepIn`). His FIGHT mark moves there, facing the other. The other's mark moves onto the spot he stands
+  on, so neither hold package walks anyone back. He walks there with `PathToReference` at pace 0.3, in its own
+  thread (`SendModEvent("PH_RingStep")` -> `OnRingStep`): one that never returned would otherwise stop the ring's
+  tick. A step is given 4 s, with two tries, then the combo starts from where they stand. `Recentre` (walk both
+  back to fixed marks) is gone. **The marks move with the fight:** each bout puts them home first (`HomeMarks`:
+  0.6 of the way from the ring's centre, between the corners, to each corner, = fightclub's 36 / 60). "Lost" is now
+  140 from the ring's centre or 25 below the deck (`OffDeck`), then back on his home mark.
+- **Reach** 135 -> 100. **Only a combo's last clean punch staggers** (0.3); the others only make the punch sound.
+  The pause between combos is 0.5-1.2 s (was 0.7-1.6).
+- Traces: `stepped in: reached X, apart A -> B` (first 6 and every failure), `step-in timed out`, `no window ... in 2
+  s`; bout lines count follow-ups, steps, failed steps and refused presses.
+
+Unverified in game.
+
+**Eleventh test (2026-12-04 12:48, log + a 90 s recording): "the fighting still looks rigid and jittery", then "they
+need to attack faster, track better and not teleport / jitter".** The follow-ups worked (31 in the first bout, up from
+almost none). What the log and the recording show:
+- **Teleports:** `Face` snapped both men round with an instant `SetAngle` before every punch, by up to 54-77 degrees
+  (the misses' angles).
+- **Jitter:** with the per-punch stagger gone, nothing made room. Muay Thai's punches carry the attacker 20-50
+  forward each, so most punches landed at 38-42 apart, bodies overlapping, and the engine shoved them apart frame by
+  frame.
+- **Step-ins:** `PathToReference` counts ~30 units as "arrived": one step "reached" without moving (91.6 -> 91.6),
+  another took over 4 s, and one came back after its combo had already run.
+- **Nine combos cut short by my own race:** `Swing` set `swungAt` after a call, so a swing's 0.2 s wait could see the
+  next punch half set up and count it as refused ("miss (Swing), swing seen False").
+- **Pace:** Muay Thai's attacks are 1.33-1.67 s long, the next combo waited for a 0.5 s tick and a 0.5-1.2 s pause.
+
+**Twelfth build** (`PH_RingQuest.pex` only, deployed 12:59):
+- **The defender keeps `Gap` 60 in front of the attacker, facing him, with `KeepOffsetFromActor`** (`Guard`: offset
+  0, 60, 0 in the attacker's frame, 180 degrees, run beyond 70 off, hold within 12). The engine's own movement makes
+  him give ground as the punches carry the attacker forward and walk back in after a stagger. Because he always
+  stands in front of the attacker, nobody is turned by script mid-bout. Roles switch by moving the offset to the other
+  man (they already stand squared up, so the spot is where he is). The attacker is swapped when the defender has no
+  room behind him and the attacker has (`RoomBehind`: 60 back still inside +-85 of the centre). A combo starts once
+  the defender is within `Closing` 85 and within 30 degrees ahead, or after 2 s (then the attacker turns smoothly,
+  "slow start"). Step-ins, `PathToReference` and the moving FIGHT marks are gone; `HomeMarks` still resets the marks
+  each bout (an eleventh-build save may hold them moved). **`KeepOffsetFromActor` is used nowhere in Enderal's
+  scripts: unproven here**; the first four combos trace apart / angle / the defender's angle to check it.
+- **No snaps:** `SmoothFace` turns at most 6 degrees a frame, used only at the fight's start and for a slow start.
+- **Faster:** WeaponSpeedMult 1.35 for the bout (set in `Prepare` before the fight package draws the fists, the
+  graph's `weaponSpeedMult` set at the fight's start too, restored in `Release`; MCO's attack behavior reads
+  `weaponSpeedMult`, unverified for fists). 0.25 s tick during a bout, 0.3-0.8 s between combos, combos 2-5 punches.
+- **The race:** a punch counter (`punchNo`), raised before any call in `Swing`.
+
+Unverified in game.
+
+**Twelfth test (2026-12-04 13:01, log + recording): "the fighters turn away from their opponent, they just seem to
+rotate 90 degrees for no reason".** The recording shows them side-on or back to back between exchanges. Two causes,
+both ours (Muay Thai's clips carry `animmotion` forward keys only, 20-130 a clip, no `animrotation`):
+- **The fight package walked them back to their marks.** `PH_Ring*Battle` is a `HoldPositionWithTravel16` copy: the
+  moment a punch's forward motion had carried a fighter more than 16 off his FIGHT mark, its Travel procedure walked
+  him back, and he stayed facing the way he had walked. Every combo after the first began exactly 75.1 apart, the
+  two marks' spacing (fightclub `FIGHT_GAP` 36 a side), with the attacker 21-28 degrees off.
+- **`KeepOffsetFromActor` did not do what its signature suggests.** With offset angle 180 the defender stood 95
+  degrees off the attacker (combo 1), and from combo 2 on he was 75 away, not 60: the package's travel won.
+
+**Thirteenth build** (plugin + `PH_RingQuest.pex`, deployed 13:14):
+- **From "fight!" `PH_RingFighting` = 2:** each fighter's first package is now `PH_RingHagenHold 0xF59` /
+  `PH_RingTobinHold 0xF5A` (fightclub `hold_still_package`: Skyrim's `MQ07a_SC9_ShootHoldPosition` on the plain
+  `HoldPosition` template `0503D0`, which never travels; Weapon Drawn, no Combat override). Value 1 still walks them to
+  their marks during the countdown. A save from the twelfth build mid-bout switches on its next tick (`holding`).
+- **No `Guard`, no `KeepOffsetFromActor`** (cleared at the fight's start and in `Release` for old saves). The roles
+  still swap for room behind the defender (`RoomBehind`); nothing makes him give ground but the punches' push.
+- **A facing loop in its own thread** (`Hold` sends mod event `PH_RingFace` -> `OnRingFace`): for the whole fight each
+  fighter is turned toward the other by at most `MaxTurn` 8 degrees a pass, left alone within `Deadband` 3. A pass is
+  six native calls (each waits for a frame), so each man is corrected about ten times a second. `SmoothFace` is left
+  only at the fight's start; the slow start no longer turns anyone (the loop does).
+- Traces: the 10 s bout line gives the loop's passes, turns and largest correction; `facing loop over: N passes in T s`
+  at the fight's end; the first four combos still trace the defender's angle (should now read under 10).
+
+**Thirteenth test (2026-12-04 13:22, log + 29 s recording): "the fighters barely do anything now".** The facing
+worked: every traced angle was under 4 degrees. But they stood chest to chest 39 apart and punched once every 4-6 s;
+every follow-up punch was a timer miss. The recording shows Tobin's combo-4 punch start at 13:22:53.8, the moment the
+combo was traced; the script handled its swing event at :00. So the attacks were prompt and the script was late: the
+facing loop had no wait in it, and once both faced each other it made only getter calls (`GetHeadingAngle` returns at
+once), so it spun without ever letting go of the script. The animation events and the tick queued behind it (the log
+comes in 3 s bursts; no 10 s bout line in 32 s). And with no walk back to the marks, nothing parted them after the
+first punches.
+
+**Fourteenth build** (`PH_RingQuest.pex` only, deployed 13:30):
+- **The facing loop waits `FacePause` 0.1 s each pass** (`workspace/papyrus.md`: a `While` loop must wait each pass).
+- **Clinches are broken by a knock-back:** a combo's last clean punch inside `Clinch` 55 staggers at 0.5 (Skyrim's
+  medium stagger, ~60 back; 0.3 further out), and a combo that ends inside `Clinch` without one knocks the defender
+  back all the same (`clinchBreaks`; not when the bout is called off).
+- **No idle wait before a combo:** a combo starts as soon as the attacker faces the defender (or after 0.6 s); the old
+  2 s wait for the defender to come within `Closing` waited for something nobody moves any more.
+- **Timing traces in real seconds:** the bout line now comes every 10 real seconds (`timing:` ticks, average and
+  longest tick, longest gap between ticks; swing events, average / longest seconds after `attackStart`; clinch
+  breaks), and the first six punches trace `punch N: swing event X s after attackStart` (Muay Thai's own lead is
+  0.17-0.47 s to `preHitFrame`; much more means the script is still waiting on something).
+
+**Fourteenth test (2026-12-04, log): "fights are still slow, rigid and not fluid", then "the fighters should block
+when they can and combo when attacking".** The paced loop worked: swing events now arrive 0.26-0.83 s after
+`attackStart` (Muay Thai's own lead), no more 3 s bursts. What is left is the scripted bout itself: a bout tick takes
+0.6 s on average (up to 1.4 s: each native call waits a frame or more, and a tick makes about 25), so a script can
+start a combo, wait for its hit and decide the next only a couple of times a second; and an NPC out of combat has no
+footwork at all (no circling, stepping in or out, guard up between blows; he faces where he walks). Fourteen builds of
+moving, turning and timing two men by script have reached the ceiling of that approach.
+
+**Fifteenth build** (plugin + `PH_RingQuest.pex`, deployed 13:49): **the combat AI fights the bout**, as SureAI's own
+Bash Hole pit fighters do (`_00E_FS_NQR01_PitFighterSC`: `StartCombat` at the other, ghosts, a dueling combat style,
+a navcut pen; the ring is ours). The third test's chase round the tavern happened with no ring and a stripped style.
+- **"fight!" (`UseCombatAI`, `AutoReadOnly` True):** the plain hold packages as before (`HoldStill`: they apply only
+  when combat lapses), then `Hagen.StartCombat(Tobin)` / `Tobin.StartCombat(Hagen)`. Each tick `Engage` starts it
+  again for a man whose combat target is not the other (the AI may drop a target it cannot hurt; a save may load out of
+  combat); counted as `StartCombat again`. No facing loop, no scripted combos, no `StopCombat` on the tick.
+- **`PH_RingBrawlStyle` is Skyrim's `csHumanMeleeLvl7 0E6C50` verbatim** (offensive 0.92, defensive 0.77: they block;
+  circling 0.73, fallback 0.41, `Dueling`; power attacks on a blocker 3.2x). It was `csHumanMeleeLvl1` stripped of
+  blocking, circling and fallback for the scripted bouts. **`PH_RingFighterFaction` is no longer allied to itself**
+  (the fifth build's alliance kept stray real punches from starting combat; now combat is the point). The Stance
+  Overlays still read its membership (Muay Thai). Nobody in the club helps anybody (`HelpsNobody`), and the fighters
+  stay ghosts for the bout, so the engine's own hits do nothing.
+- **The script scores** (`AIEvent` / `AILand`): each fighter's own swing (`weaponSwing`, `weaponLeftSwing`,
+  Muay Thai's `preHitFrame`) is counted on its `HitFrame`/`FakeHit` within 1 s, or 0.25 s after the swing when no hit
+  frame comes; a hit frame with no swing is a feint. A counted swing lands within `Reach` 100 and 60 degrees in front:
+  8-13 damage, a power attack (PO3 `IsPowerAttacking`) +6-10 and a stagger (0.3, 0.5 inside `Clinch`). On a raised
+  guard (the victim's graph variable `IsBlocking`) a light blow does 1-3, a power attack `GuardBreak` 0.5 of its
+  damage and still staggers. Same `Scale`, health clamp (`KeepDown`), bleed-out and sounds as before.
+- **Combos:** a counted punch starts a pressed combo 65% of the time (`ChainChance`; not within 1 s of the last one's
+  end): 1-3 more `attackStart`s, each sent on the attacker's own `MCO_WinOpen`. A stagger empties the victim's chain.
+- **The ring:** a fighter more than `Lost` 140 off his mark or 25 under the deck is still set back on it (`OffDeck`);
+  the deck is linked to the floor by the step's ramp, so the AI's fallback could take one down it. Watch the
+  `lost: back on his mark` lines.
+- **`UseCombatAI = False`** brings back the fourteenth build's scripted bouts unchanged.
+- Traces: every 10 real seconds `combat AI: swings, hits (power, on a guard), missed, feints, combo presses,
+  StartCombat again, targets, apart, health`; the first six hits and four misses with distance, angle, power, guard.
+
+**Fifteenth test (2026-12-04 14:02, log): "now they don't fight at all, just move around each other".** The combat AI
+took them: both swung within 3 s of "fight!" (three hits, one combo press), and both stayed in combat with the right
+target for the whole 30 s (`StartCombat again` 0). After those first swings neither attacked again: 25 s of circling
+60, 98, 128 apart. That is the dueling style: a duelist holds at his distance and waits for an opening (circle 0.73,
+fallback 0.41), and two duelists wait for each other. The Fog Wood's gods stalled the same way (FogWood `tools/07`
+`AGGRESSIVE` + `PressTick`).
+
+**Sixteenth build** (plugin + `PH_RingQuest.pex`, deployed 14:08):
+- **`PH_RingBrawlStyle`:** `csHumanMeleeLvl7` without `Dueling`, circling, fallback and stalk time; offensive 1.0,
+  avoid-threat 0; defensive 0.6 so a guard still goes up.
+- **`Press`, the Fog Wood's `PressTick`:** each tick, a fighter with no swing of his own for `PressIdle` 1.5 s,
+  within `PressRange` 140 and facing his man (45 degrees) drops a raised guard (`blockStop`) and attacks:
+  `attackStart`, or `PressPower` 25% of the time the fist power-attack idle's own event
+  `attackPowerStartForwardH2HRightHand` (MCODirectionalPowerAttacks). Never while staggered (`IsStaggering`),
+  attacking (`IsAttacking`), bleeding out or knocked down (PO3 `GetActorKnockState`). Swings and combo presses reset
+  the clock.
+- **Traces:** the 10 s `combat AI:` line adds `pressed`, each man's `GetCombatState`, guard (`IsBlocking`), Stamina
+  and `IsHostileToActor`; the first six presses are traced with distance, angle, guard and combat state.
+
+Unverified in game.
+
+Unverified in game (ninth build deployed 2026-12-04: plugin + `PH_RingQuest.pex`).

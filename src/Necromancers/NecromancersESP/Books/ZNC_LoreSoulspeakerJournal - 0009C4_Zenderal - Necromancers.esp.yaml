@@ -1,0 +1,21 @@
+FormKey: 0009C4:Zenderal - Necromancers.esp
+EditorID: ZNC_LoreSoulspeakerJournal
+ObjectBounds:
+  First: -11, -15, -3
+  Second: 11, 15, 3
+Name:
+  TargetLanguage: English
+  Value: 'Journal of a Soulspeaker'
+Model:
+  File: Clutter\Books\TatteredDiary.nif
+  Data: 0x020000000000000000000000
+BookText:
+  TargetLanguage: English
+  Value: "<font face='$HandwrittenFont'>I.\nI used to think the Phasmalists' great sin was asking. Now I think it was the answers.\n\nII.\nQuestioned a woman tonight who swore she was the last. Not the last of her family. The last. That nothing would ever need doing again, because she had done it. She was very calm about it. She has been dead longer than Ark has had a name.\n\nIII.\nThey are not all from one turning. I have counted three at least. Perhaps more; the oldest no longer remember enough to be counted. Each turning has its one. Each one was told the same thing. Each one believed it.\n\nIV.\nThe Keepers burned a circle two valleys over. No questioning first, no trial, no record. They did not want to know what we had heard. Or they knew it already.\n\nV.\nThe Second asked me today whether I would stop it, if I could. I asked him which part he meant. He said that was the right answer, and walked off before I could ask what the wrong one was.\n\nVI.\nThe First is not like us. He does not question the dead. They come to him and wait, as though he were one of them who forgot to stay down. I asked him once where he had been. He said: \"Up.\" Nothing else."
+Keywords:
+- 0937A2:Skyrim.esm
+Teaches:
+  MutagenObjectType: BookTeachesNothing
+Value: 24
+Weight: 1
+InventoryArt: 08ADAF:Skyrim.esm

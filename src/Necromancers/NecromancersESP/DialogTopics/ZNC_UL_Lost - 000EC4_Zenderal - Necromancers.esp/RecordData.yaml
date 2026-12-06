@@ -1,0 +1,9 @@
+FormKey: 000EC4:Zenderal - Necromancers.esp
+EditorID: ZNC_UL_Lost
+Name:
+  TargetLanguage: English
+  Value: ZNC_UL_Lost
+Quest: 000EC0:Zenderal - Necromancers.esp
+Category: Detection
+Subtype: CombatToLost
+SubtypeName: COLO

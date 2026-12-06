@@ -5,6 +5,8 @@ arrow models and snowfall art, all shipped in **Zenderal - Patch Collection**. C
 over a series of rendered mocks. **Unverified in game. Not placed yet** (location still open); for testing,
 `help "Snowveil"` in the console, then `player.additem <id> 1`.
 
+**PG Patcher:** `*\zenderal\owlbow\*` is in its blocklist (2026-12-05, curator): its 2026-11-29 run had swapped the silver reflection cubemap for Community Shaders' dynamic one in a copy that outranked Patch Collection; that copy is in `E:/Zenderal-backups/2026-12-05-pg-unique-copies/`.
+
 ## The look (tools/01)
 
 - **Model:** Real Bows' Daedric bow by **DecimusMaximus** (open permissions; credit him). Pretty Enderal Armory ships
@@ -341,5 +343,6 @@ Rerun 01 after a Pretty Enderal Armory update (Real Bows' mesh/texture) or an Ar
   - Now 70% of the shards (`RainAimed`) are RemoteCast at a hostile inside the storm: the target, or any other within 400, rescanned every 4 shards (`HostilesNear`). Each falls from 700 above it with ±60 jitter. The rest still land at random spots for the look.
   - Damage per shard 15 → 30.
   - The log now shows the pitch read at release. It used to be read after the enemy scan, by when the aim had come down.
+- **Scales with Elementalism (2026-12-05, curator).** Before each rain the script sets the shard's damage effect (index 0 of `81D`) with SKSE `SetNthEffectMagnitude` from the wielder's Elementalism (`Destruction`, capped at 100): `RainBase` 15 + `RainPerPoint` 0.3 per point. That gives 15 at 0, 30 at 50 (the old fixed value; `RAIN_DAMAGE` in 02 stays 30 as the record default) and 45 at 100. This is Caldera's rule. The slow is unchanged. The log line gives the skill and the damage per shard. Unverified in game.
 
 **Renamed Snowfall (2026-11-20, curator).** `NAME` in `tools/02` sets the in-game name on the bow `800`, its quiver ability `805` and effect `808`, and the crit perk `81B`. Files, EditorIDs, texture/sound file names and the `[ZP Snowveil …]` log tags keep their old names.

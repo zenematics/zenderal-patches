@@ -1,0 +1,22 @@
+FormKey: 0009C6:Zenderal - Necromancers.esp
+EditorID: ZNC_LoreOrdersOfTheSecond
+ObjectBounds:
+  First: -8, -5, 0
+  Second: 8, 5, 0
+Name:
+  TargetLanguage: English
+  Value: 'Orders of the Second'
+Model:
+  File: Clutter\Books\NoteBorder11.nif
+  Data: 0x020000000000000000000000
+BookText:
+  TargetLanguage: English
+  Value: "<font face='$HandwrittenFont'>To every circle of the Unsent:\n\n1. No circle within a day's walk of Ark until the Keepers' patrols thin out. Two circles were lost this month for the sake of a shorter road.\n\n2. Keep the old dead in their graves until they are called. We question them. We do not spend them on spite.\n\n3. Some of you have asked what to do if the one the dead describe walks into your circle. Nothing different. Let them see. Let them hear. If they will not listen, they will not listen. The ones before did not either, and we have the graves to prove it.\n\n4. Whoever breaks the last of our circles is to come before the First, living or otherwise. He has waited long enough to say what he has to say.\n\n5. We are not sent. Remember it when you are afraid.\n\nThe Second"
+PickUpSound: 0C7A54:Skyrim.esm
+PutDownSound: 0C7A56:Skyrim.esm
+Keywords:
+- 0937A2:Skyrim.esm
+Type: NoteOrScroll
+Teaches:
+  MutagenObjectType: BookTeachesNothing
+InventoryArt: 01541C:Skyrim.esm

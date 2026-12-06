@@ -1,0 +1,9 @@
+FormKey: 000EC8:Zenderal - Necromancers.esp
+EditorID: ZNC_UL_Won
+Name:
+  TargetLanguage: English
+  Value: ZNC_UL_Won
+Quest: 000EC0:Zenderal - Necromancers.esp
+Category: Detection
+Subtype: CombatToNormal
+SubtypeName: COTN

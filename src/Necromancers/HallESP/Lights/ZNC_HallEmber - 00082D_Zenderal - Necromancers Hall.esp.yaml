@@ -1,0 +1,18 @@
+FormKey: 00082D:Zenderal - Necromancers Hall.esp
+EditorID: ZNC_HallEmber
+ObjectBounds:
+  First: -38, -40, -74
+  Second: 38, 40, 48
+Time: -1
+Radius: 300
+Color: '#00A8341C'
+Flags:
+- Dynamic
+- Flicker
+FalloffExponent: 1
+FOV: 90
+NearClip: 1
+FlickerPeriod: 0.6666667
+FlickerIntensityAmplitude: 0.3
+FlickerMovementAmplitude: 15
+FadeValue: 1.6

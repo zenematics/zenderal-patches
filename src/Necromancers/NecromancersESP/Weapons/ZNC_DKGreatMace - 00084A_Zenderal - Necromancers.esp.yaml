@@ -2,7 +2,7 @@ FormKey: 00084A:Zenderal - Necromancers.esp
 EditorID: ZNC_DKGreatMace
 Name:
   TargetLanguage: English
-  Value: "Death Knight Great Mace"
+  Value: "Warden's Great Mace"
 Model:
   File: LeiteUHTDKmeshes\weapons\greatmace.nif
   Data: 0x020000000000000000000000

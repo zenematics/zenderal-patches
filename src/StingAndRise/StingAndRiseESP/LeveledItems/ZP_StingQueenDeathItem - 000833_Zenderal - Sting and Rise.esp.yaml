@@ -1,0 +1,13 @@
+FormKey: 000833:Zenderal - Sting and Rise.esp
+EditorID: ZP_StingQueenDeathItem
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 001D8B:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000800:Zenderal - Sting and Rise.esp
+    Count: 1

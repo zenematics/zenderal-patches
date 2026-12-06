@@ -1,0 +1,23 @@
+FormKey: 000E81:Zenderal - Necromancers.esp
+EditorID: ZNC_RitualDecal75
+Diffuse: Zenderal\Necromancers\RitualScorch.dds
+NormalOrGloss: Zenderal\Necromancers\RitualPentagram_n.dds
+Decal:
+  MinWidth: 218
+  MaxWidth: 218
+  MinHeight: 218
+  MaxHeight: 218
+  Depth: 112
+  Shininess: 400
+  ParallaxScale: 1
+  ParallaxPasses: 4
+  Flags:
+  - AlphaBlending
+  - NoSubtextures
+  - 0x10
+  - 0x20
+  - 0x40
+  Unknown: 127
+  Color: '#00FFFFFF'
+Flags:
+- NoSpecularMap

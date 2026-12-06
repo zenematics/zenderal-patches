@@ -59,6 +59,8 @@ SLOW, SLOW_SECONDS = 30, 4
 FREEZE_CHANCE, FREEZE_SECONDS = 5, 3   # curator: 5% to freeze weak targets
 FLAPS = 8                     # tools/03's single wing beats (SnowveilShotFlap1..8.wav)
 RAIN_DAMAGE, RAIN_SLOW, RAIN_SLOW_SECONDS = 30, 30, 4   # per shard (curator: the "strong finisher"; 15 hit too softly, 2026-11-20)
+# RAIN_DAMAGE is only the record value: the quiver script sets it before each rain from Elementalism (15 + 0.3/point,
+# capped at 100; 2026-12-05), so 30 = Elementalism 50.
 CHARGE = 3000
 VALUE = 1500
 BOUNDS = ('-19, -63, -4', '7, 63, 4')   # tools/01's mesh: plumes to 62.2 and z 4, string -18.7, grip feathers 6.5

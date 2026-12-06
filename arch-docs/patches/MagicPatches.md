@@ -178,3 +178,70 @@ already like that, so its override is verbatim; it is kept so this plugin owns a
 Verified: builds clean and round-trips; the new plugin differs from the previous live copy only by these 15 MGEFs and
 the master (both serialized and compared). Deployed to Patch Collection; previous copy in
 `E:/Zenderal-backups/2026-11-19-magic-patches-shield-stack`. **Unverified in game.**
+
+## Healing Aura and Stable Spellwork vs food and potions (2026-12-06)
+
+Two player reports (GreaseLord, 2026-11-17, still happening 2026-11-20):
+
+**1. Healing Aura healed ~100% of Health a second after eating.** EGO's Healing Aura (`XionHealAura 0008A2`, Rank II
+`XionHealAura2 0008A5`) is a PeakValueModifier on `HealRate`, +100 / +150. Base Enderal's player ability
+`_00E_Game_AbHealRateDamageFull 01DA25` takes `HealRateMult` down by 99, to 1%. So the aura alone gives
+100 × 1% = 1% of max Health a second, as its text says. Enderal Food & Harvest builds food the other way round: the
+Pretzel `0B360E` gives `HealRate` +1 and `HealRateMult` +100 for 180 s, and 19 more foods give up to +200. Eat one with
+the aura up and the multiplier is 101%: (100 + 1) × 101% ≈ 100% of max Health a second. EGO's own foods (`HealRate`
++70 to +160) multiplied by Food & Harvest's `HealRateMult` blow up the same way. Those are not changed here.
+
+`tools/14-healing-aura-and-stable-spellwork.py` writes both MGEFs: EGO's records verbatim, archetype turned `Script`
+with `ZMP_HealingAuraScript` (`Scripts/source`). Once a second, while the caster is out of combat, it restores
+magnitude / 100 % of max Health (SKSE `GetActorValueMax`), capped at what is missing. The magnitude is 100 or 150, so
+1% or 1.5%. `fCombatHealthRegenRateMult` is 0 in this list, so the old aura did nothing in combat either. Food's own
+regen now adds on top instead of multiplying the aura. Restoration magnitude perks still scale it, as they scaled the
+old `HealRate`.
+
+**2. Stable Spellwork lengthened potions and food.** A water bottle's 1 Stamina over 20 s ran for 40 s. EGO's perk
+`XionSpellIncreasedDuration 0083E8` (Ranks I–III: ×1.4 / ×1.7 / ×2 `ModSpellDuration`) filters its spell tab only
+by damage keywords, and the entry point also runs for ingestibles. The same tool adds five spell-tab conditions to
+each of its three entries: `EPMagic_SpellHasKeyword` `VendorItemPotion 08CDEC` / `VendorItemFood 08CDEA` /
+`VendorItemFoodRaw 0A0E56` / `VendorItemPoison 08CDED` / `VendorItemIngredient 08CDEB` == 0.
+
+- **Engine check (SkyrimSE.exe 1.7.104):** `EPMagic_SpellHasKeyword`'s condition function (`0x14033EC60`) calls the
+  item's `BGSKeywordForm::HasKeyword` (vtable +0x20). That is `0x140151AA0` for `SpellItem`, `AlchemyItem` and
+  `IngredientItem` alike, and it checks the item's own keywords (`0x1401D89E0`) before its effects' keywords. So an
+  ALCH's vendor keyword counts.
+- Of the 418 winning ALCH, only FS's werewolf Chymicums / Wolf Blood and Immersive Interactions' Training carry none
+  of these keywords, so they keep the bonus.
+
+EGO wins all three records in Ultra (master-aware scan, 2026-12-06). The step writes only those three files.
+
+**Magic Patches now ships a script.** The manifest has `scripts`, and the live copy is in Patch Collection's
+`Scripts/`.
+
+Verified so far:
+- The plugin builds clean and round-trips.
+- The new plugin differs from the previous live copy only by these three records (both serialized and compared).
+- Deployed to Patch Collection; the previous copy is in `E:/Zenderal-backups/2026-12-06-magic-patches`.
+
+**Unverified in game.**
+
+## Ritual of the Damned's text (2026-12-06)
+
+Player report (evLRise, 2026-11-17): the tome's spell promises −80% cost for Entropy spells; what it gives is +2
+summons.
+
+`KataPUMB_SpellPackage.esp`'s Ritual of the Damned (`Kata_Spell_CowlOfDeath 00717D`, tome `00717E`) has one effect,
+the cloak `Kata_CowlOfDeath_Cast 007179`. Its description is what the spell menu shows, and it still reads like the
+Cowl of Death it was copied from ("all Entropy spells cost 80% less, last 50% more and are 10% stronger"). What the
+spell actually does is the ability `Kata_AB_CowlOfDeath 007178`:
+- Health −50 and Stamina −50 (`00717B`/`00717C`).
+- The perk `Kata_RitualOfTheDamnedPerk 007E9A` ("Erodan's Recital"): `ModCommandedActorLimit` +2 for summon and
+  raise-dead spells.
+
+`00717B`'s own text says the same, and nothing in the pack lowers Entropy costs. So the bug is the text, not the
+effect.
+
+`tools/15-ritual-of-the-damned-text.py` writes `007179`: Kata's record verbatim with the description replaced. It now
+reads: lose 50 Health and 50 Stamina, have 2 more summoned or raised minions, recast to remove. Only Kata defines it.
+Kata's other pack (`KataPUMBSpellPack.esp`) has its own Ritual of the Damned (+1 summon, its text is right); that one
+is untouched.
+
+Deployed to Patch Collection together with the section above. **Unverified in game.**

@@ -1,0 +1,9 @@
+FormKey: 000EC5:Zenderal - Necromancers.esp
+EditorID: ZNC_UL_Hunt
+Name:
+  TargetLanguage: English
+  Value: ZNC_UL_Hunt
+Quest: 000EC0:Zenderal - Necromancers.esp
+Category: Detection
+Subtype: LostIdle
+SubtypeName: LOIL

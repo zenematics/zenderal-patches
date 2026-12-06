@@ -9,6 +9,7 @@ Scriptname PH_HideoutQuest extends Quest
    Marketplace).
  - Logs ([PH hideout]) each conversation opened with the cast and their state while the player is in the Penny: the
    first test found Tilda, Odo and Benno with no dialogue at all.
+ - Starts the Penny Ring (PH08_Ring) if it is not running: its first test (2026-11-30) found it silent.
  Testing: cqf PH00_Hideout JoinGuild / LeaveGuild / RestockFence / Migrate.}
 
 Actor Property PlayerRef Auto
@@ -40,6 +41,7 @@ ObjectReference Property BoothDoor Auto         ; Halfcrown's door, locked the s
 
 Float LastRestockDay = -1.0
 Int StockVersion
+Int RingRestart                                 ; 1 once EnsureRing restarted PH08_Ring by script (2026-11-30)
 Bool Ticking = False
 Bool InTick = False
 Cell LastCell
@@ -63,7 +65,37 @@ Event OnUpdateGameTime()
 	EndIf
 	UpdateGates()
 	StartTicking()
+	EnsureRing()
 EndEvent
+
+; the Penny Ring's quest is start-game enabled; should a save not have started it, start it here (logged).
+; Once per save it is also restarted by script (RingRestart): a start-game quest that a save started on loading ran its
+; scripts but had no dialogue in the second test (2026-11-30); a quest started by script loads its dialogue.
+Function EnsureRing()
+	Quest ring = Game.GetFormFromFile(0x000E00, "Zenderal - Pathless Hand.esp") as Quest
+	If ring == None
+		Return
+	EndIf
+	If RingRestart < 1
+		RingRestart = 1
+		If ring.IsRunning()
+			ring.Stop()
+			Int n = 0
+			While ring.IsRunning() && n < 25
+				Utility.Wait(0.2)
+				n += 1
+			EndWhile
+		EndIf
+		Bool started = ring.Start()
+		Debug.Trace("[PH hideout] PH08_Ring (the Penny Ring) restarted by script for its dialogue: Start() " + started)
+		(ring as PH_RingQuest).Restarted()
+		Return
+	EndIf
+	If !ring.IsRunning()
+		Bool ok = ring.Start()
+		Debug.Trace("[PH hideout] PH08_Ring (the Penny Ring) was not running: Start() " + ok)
+	EndIf
+EndFunction
 
 Function StartTicking()
 	RegisterForMenu("Dialogue Menu")
@@ -88,6 +120,9 @@ Event OnUpdate()
 	EndIf
 	Cell here = PlayerRef.GetParentCell()
 	If here != None && (here == PennyCell || here == MarketCell)
+		If here == PennyCell
+			EnsureRing()
+		EndIf
 		If here != LastCell
 			Migrate()                     ; just arrived: everyone home
 			If here == PennyCell
@@ -173,7 +208,7 @@ Function Restock(ObjectReference akChest, LeveledItem akList, Int aiShop, String
 	akChest.AddItem(akList, 1, True)
 	Int extras = 0
 	Int i = 0
-	While ExtraShops != None && i < ExtraShops.Length
+	While ExtraShops && i < ExtraShops.Length       ; never "!= None" on an array: that cast fails in game
 		If ExtraShops[i] == aiShop
 			Form f = Game.GetFormFromFile(ExtraIds[i], ExtraPlugins[i])
 			If f != None

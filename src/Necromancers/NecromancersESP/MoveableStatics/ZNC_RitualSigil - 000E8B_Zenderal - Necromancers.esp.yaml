@@ -1,0 +1,8 @@
+FormKey: 000E8B:Zenderal - Necromancers.esp
+EditorID: ZNC_RitualSigil
+ObjectBounds:
+  First: -145, -145, -12
+  Second: 145, 145, 60
+Model:
+  File: Zenderal\Necromancers\RitualSigil.nif
+LoopingSound: 0DDE3B:Skyrim.esm

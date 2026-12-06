@@ -2,7 +2,7 @@ FormKey: 00082A:Zenderal - Relentless Sword.esp
 EditorID: JS_RelentlessSwordZen
 Name:
   TargetLanguage: English
-  Value: Relentless Zen
+  Value: Relentless
 Model:
   File: johnskyrim\relentless\relentless_zen.nif
   Data: 0x020000000000000000000000
@@ -19,6 +19,7 @@ Keywords:
 - 10AA1A:Skyrim.esm
 - 14CE9A:Skyrim.esm
 - 0C27BD:Skyrim.esm
+- 000B87:Zenderal - Prophecy.esp
 Description:
   TargetLanguage: English
   Value: ''

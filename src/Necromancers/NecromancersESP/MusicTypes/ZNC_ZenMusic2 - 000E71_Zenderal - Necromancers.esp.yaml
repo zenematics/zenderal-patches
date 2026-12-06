@@ -1,0 +1,10 @@
+FormKey: 000E71:Zenderal - Necromancers.esp
+EditorID: ZNC_ZenMusic2
+Flags:
+- AbruptTransition
+- CycleTracks
+Data:
+  Priority: 21
+FadeDuration: 2
+Tracks:
+- 000E76:Zenderal - Necromancers.esp

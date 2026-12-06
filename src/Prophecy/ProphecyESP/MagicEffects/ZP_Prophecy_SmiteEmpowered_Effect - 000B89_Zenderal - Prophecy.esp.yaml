@@ -1,0 +1,29 @@
+FormKey: 000B89:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_SmiteEmpowered_Effect
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZP_HolyPlaceExplosion
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ExplosionRef
+      Object: 000B8A:Zenderal - Prophecy.esp
+Name:
+  TargetLanguage: English
+  Value: Smite
+Flags:
+- NoMagnitude
+- NoArea
+- NoDuration
+- Painless
+- HideInUI
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+TargetType: Touch
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''

@@ -7,6 +7,7 @@
 - **Ships:** `Zenderal - Argent Verdict.esp` + its own mesh `meshes/Zenderal/ArgentVerdict/ArgentVerdict.nif` (the
   spiked gauntlet; `ArgentVerdictGauntlet.nif` until 2026-11-15) + 7 generated textures from `tools/01` and the
   Smite's from `tools/03` (not committed), inside **Zenderal - Patch Collection** (as Sting and Rise)
+- **PG Patcher:** `*\zenderal\argentverdict\*` is in its blocklist (2026-12-05, curator): its 2026-11-29 run had swapped our silver reflection cubemap for Community Shaders' dynamic one in a copy that outranked Patch Collection; that copy is in `E:/Zenderal-backups/2026-12-05-pg-unique-copies/` (see [StingAndRise](StingAndRise.md#placement))
 - **FormID block:** `0x800–0x860` (`0x802` retired: the first build's texture swap; `0x806`–`0x807` retired: the
   gauntlet's own record and first-person static while it was compared with the hand head; `0x80C`, `0x845`–`0x847`,
   `0x84B`, `0x84F`–`0x860` the Smite (version 3), its charges and orbs (`0x85E` retired); `0x841`–`0x844`,

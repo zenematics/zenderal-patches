@@ -70,7 +70,7 @@ Packages:
 Class: 01CE16:Skyrim.esm
 Name:
   TargetLanguage: English
-  Value: Death Knight Squire
+  Value: Unsent Squire
 PlayerSkills:
   SkillValues:
   - Key: OneHanded

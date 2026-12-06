@@ -1,0 +1,22 @@
+FormKey: 0009C7:Zenderal - Necromancers.esp
+EditorID: ZNC_LoreLetterFromTheFirst
+ObjectBounds:
+  First: -8, -5, 0
+  Second: 8, 5, 0
+Name:
+  TargetLanguage: English
+  Value: 'Letter from the First'
+Model:
+  File: Clutter\Books\NotePlain07.nif
+  Data: 0x020000000000000000000000
+BookText:
+  TargetLanguage: English
+  Value: "<font face='$HandwrittenFont'>To those who keep the circles,\n\nYou call me the First as though it were an honour. It is only an order of arrival.\n\nI walked the road they walk now. I heard the call in my sleep and thought it was meant for me alone. I climbed where they will climb. I was told what they will be told, and I believed it, as they will.\n\nI came back. None of the others did. I am not certain I came back whole.\n\nDo not pity the one the dead describe. Do not hate them either. They are doing exactly what they were made to do, as I did.\n\nKeep my hall dark. The sun has seen enough of me.\n\nZ."
+PickUpSound: 0C7A54:Skyrim.esm
+PutDownSound: 0C7A56:Skyrim.esm
+Keywords:
+- 0937A2:Skyrim.esm
+Type: NoteOrScroll
+Teaches:
+  MutagenObjectType: BookTeachesNothing
+InventoryArt: 01541C:Skyrim.esm

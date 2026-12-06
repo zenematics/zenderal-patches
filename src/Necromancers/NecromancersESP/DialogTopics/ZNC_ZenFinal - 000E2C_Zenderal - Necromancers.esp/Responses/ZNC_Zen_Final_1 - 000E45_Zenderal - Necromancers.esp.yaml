@@ -1,0 +1,46 @@
+FormKey: 000E45:Zenderal - Necromancers.esp
+EditorID: ZNC_Zen_Final_1
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZNC_ZenLineInfo
+    Properties:
+    - MutagenObjectType: ScriptIntProperty
+      Name: Gate
+      Data: 5
+  ScriptFragments:
+    MutagenObjectType: ScriptFragments
+    FileName: ZNC_ZenLineInfo
+    OnBegin:
+      ExtraBindDataVersion: 1
+      ScriptName: ZNC_ZenLineInfo
+      FragmentName: Fragment_0
+    OnEnd:
+      ExtraBindDataVersion: 1
+      ScriptName: ZNC_ZenLineInfo
+      FragmentName: Fragment_1
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'When the Keepers smile at you... remember me. I was the First. You will not be the last.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000E10:Zenderal - Necromancers.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000E1D:Zenderal - Necromancers.esp
+  ComparisonValue: 5

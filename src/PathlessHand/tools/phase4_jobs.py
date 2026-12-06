@@ -162,6 +162,11 @@ DROP_PROMPTS = {2: "I'm dropping the evidence job.", 3: "I'm dropping the contra
 OFFERS = {1: ['PH03_HAL_010', 'PH03_HAL_011'], 2: ['PH03_HAL_020', 'PH03_HAL_021'], 3: ['PH03_HAL_030', 'PH03_HAL_031'],
           4: ['PH03_HAL_040', 'PH03_HAL_041'], 5: ['PH03_HAL_050', 'PH03_HAL_051']}
 RANK_LINES = ['PH04_HAL_001', 'PH04_HAL_002', 'PH04_HAL_003']
+# Story hooks off (2026-12-06, curator: 'dial back ... to just the intro and the radiant quests', the questline and
+# Ostric come in a later update). These hellos and the two topics foreshadow the purge (PH05), which is not built,
+# so infinite jobs would promise a payoff that never comes. They are the LAST IDs this pool takes, so switching them
+# off shifts no other FormID, and switching them back on restores the same IDs. Their recordings stay installed.
+STORY_RUMOURS = False
 RUMOUR_HELLOS = [('PH04_TIL_001', 5), ('PH04_TIL_002', 14), ('PH04_BRK_001', 8), ('PH04_BRM_001', 15),
                  ('PH04_ODO_001', 12), ('PH04_BEN_001', 10), ('PH04_HAL_011', 18)]
 CLIENT_BARKS = {'Greet': '001', 'Slow': '003', 'Guards': '004', 'Seen': '005', 'Home': '006'}
@@ -371,6 +376,8 @@ class Phase4(p3.Phase3):
                              for name, num in CLIENT_BARKS.items()}
         # ranks and rumours (PH04)
         self.rank_topics = [self.scene_topic('Jobs', key, f'PH4Rank{i + 1}') for i, key in enumerate(RANK_LINES)]
+        if not STORY_RUMOURS:
+            return
         self.player_topic('Jobs', 'PH4HalTrouble', self.rows['PH04_HAL_010'][0]['prompt'],
                           [('PH04_HAL_010', hal + self.g4('JobsDone', 15, '>='), None, None)])
         self.player_topic('Jobs', 'PH4BenWrong', self.rows['PH04_BEN_002'][0]['prompt'],

@@ -1,0 +1,5 @@
+{
+  "name": "skyrim-vanity-system",
+  "version-string": "1.4.10",
+  "dependencies": ["fmt", "spdlog", "xbyak", "nlohmann-json", "rapidcsv", "directxmath", "directxtk", "simpleini", "toml11"]
+}

@@ -102,6 +102,14 @@ mods were installed still crash on load (Engine Fixes in region-sound code, then
 their loaded crystal elementals use the removed golem forms. Older saves load. Reinstalling the two golem mods from
 MO2's downloads would bring those saves back.
 
+## Beard Mask Fix's cowl dropped (2026-11-29)
+
+Its `DBArmorHelmetSP 0E1F17` was Beard Mask Fix's Skyrim Ancient Shrouded Cowl, which in Enderal is the Eye of the
+Scarlett Night; loading last, it would have won over [`ScarlettNightHoodFix`](ScarlettNightHoodFix.md). Dropped from
+the YAML by hand and the plugin rebuilt: 511 records, exactly `0E1F17` fewer, same 48 masters (`BeardMaskFix.esp` is
+still needed by `05ABC4`). A full rerun leaves it out by itself, since the fix's record has no unresolved reference.
+Deployed to Patch Collection; previous copy in `E:/Zenderal-backups/2026-11-29-scarlett-night-hood/`.
+
 ## Regeneration after Pretty 2.1, and two scan fixes (2026-11-11)
 
 This was a full rerun (00a → 00b → 01) after the Pretty Enderal Armory 2.1 update and the other regenerated patches.
