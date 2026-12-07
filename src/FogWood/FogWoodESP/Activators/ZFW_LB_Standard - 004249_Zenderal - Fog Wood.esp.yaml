@@ -8,12 +8,12 @@ VirtualMachineAdapter:
       Name: Arena
       Object: 000804:Zenderal - Fog Wood.esp
 ObjectBounds:
-  First: -80, -16, 0
-  Second: 79, 16, 422
+  First: -9, -80, 0
+  Second: 17, 80, 420
 Name:
   TargetLanguage: English
   Value: 'Tyr''s Standard'
 Model:
-  File: Architecture\Farmhouse\FarmBannerPost01.nif
+  File: Clutter\CivilWar\CivilWarBanner02.nif
   Data: 0x020000000000000000000000
 Flags: []

@@ -50,7 +50,8 @@ Writes, all in the 0x4200 block (FogWood.md has the table):
     face AND its race at load, so the quest script SetRace-s the placed actor onto the copy before it is enabled
     (ZFW_ArenaQuest.SpawnLightborn / LightbornRace); each record's own Race: names the copy too. The double keeps its template's race.
   * their fight mechanics live in ZFW_LightbornScript (one per NPC record, Kind 0-6) with the nodes they raise as
-    ACTIs ZFW_LB_Pillar / Standard / Growth (ZFW_LB_NodeScript counts the player's hits; a Spore Growth, 2026-11-29, goes at one
+    ACTIs ZFW_LB_Pillar / Standard (Enderal's war-camp banner CivilWarBanner02 since 2026-12-07; the farmhouse banner post
+    looked like one more lantern post) / Growth (ZFW_LB_NodeScript counts the player's hits; a Spore Growth, 2026-11-29, goes at one
     hit or a touch, on tools/08's green-lit copy of the mesh, with LIGH ZFW_LB_GrowthLight placed beside it).
   * Ability banners (2026-11-29): objectives OBJ_ABILITY0.. from ABILITY_BANNERS, shown by the generated AbilityBanner(key)
     (ZFW_ArenaQuest.ShowAbility): the large wave-style text for every Lightborn ability. Morala's AI heals (Boon VI, Flash
@@ -1091,7 +1092,10 @@ def main():
           activator(ID_PILLAR, 'ZFW_LB_Pillar', 'Blessed Pillar', 'ZFW_LB_NodeScript',
                     r'Enderal\ForgottenStories\Architecture\AncientTemple\AncientTempleSmallPillar.nif', ('-20, -19, 0', '20, 19, 64')))
     write(os.path.join(OUT, 'Activators', 'ZFW_LB_Standard - %06X_%s.yaml' % (ID_STANDARD, PLUGIN)),
-          activator(ID_STANDARD, 'ZFW_LB_Standard', "Tyr's Standard", 'ZFW_LB_NodeScript', r'Architecture\Farmhouse\FarmBannerPost01.nif', ('-80, -16, 0', '79, 16, 422')))
+          # 2026-12-07 (curator: "make them the same asset as the War banner instead of lamp posts as its conflicting with the ones around the
+          # wood"): the civil-war camp banner Enderal plants at the Nehrimese war camp (CivilWarBanner02 060165, 4 placements; 01 is the same
+          # pole, 1 placement), not the farmhouse banner post, which read as one more lantern post among the wave lanterns
+          activator(ID_STANDARD, 'ZFW_LB_Standard', "Tyr's Standard", 'ZFW_LB_NodeScript', r'Clutter\CivilWar\CivilWarBanner02.nif', ('-9, -80, 0', '17, 80, 420')))
     write(os.path.join(OUT, 'Activators', 'ZFW_LB_Growth - %06X_%s.yaml' % (ID_GROWTH, PLUGIN)),
           activator(ID_GROWTH, 'ZFW_LB_Growth', 'Spore Growth', 'ZFW_LB_NodeScript',
                     GROWTH_MESH, ('-149, -76, 7', '94, 99, 93'), activate='Tear out'))   # 2026-11-29: our re-lit copy of FS_NQ07\blackreachtinymushroom01.nif; a touch breaks it
