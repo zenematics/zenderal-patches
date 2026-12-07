@@ -77,13 +77,14 @@ FormList Property Lightborn Auto
 FormList Property Blessings Auto
 {ZFW_LB_Blessings: the ability each one leaves the player who kills it, same order; all removed when the run ends.}
 MusicType Property LightbornMusic Auto
-{ZFW_LB_Music (tools/07, 2026-11-21): Enderal's epic battle theme "Prophet" for the Lightborn waves, on the music stack
- from the first sign of the god to its death or the run's end (BossMusic) - the way SureAI's MQ08 / MQ11a / MQ13c / MQ16
- fights Add() _00E_Music_Combat_Epic.}
+{ZFW_LB_Music (tools/07, 2026-11-21): the Lightborn waves' music, on the music stack from the first sign of the god to
+ its death or the run's end (BossMusic) - the way SureAI's MQ08 / MQ11a / MQ13c / MQ16 fights Add() _00E_Music_Combat_Epic.
+ Was Enderal's "Prophet"; since 2026-12-07 the curator's "Tension Bow", Tyr's theme, and the fallback: each god's own
+ theme type comes from FLST ZFW_LB_MusicTypes by FormID (LightbornTheme).}
 MusicType Property WaveMusic Auto
-{ZFW_LB_MusicWave (tools/07, 2026-11-21): FS's Rhalata arena music "Bloodthirst" for the ordinary waves, on the stack
- from the arrival in the wood to the run's end (RunMusic); its track plays only while the player is in combat, so the
- wood's atmosphere returns between waves, and the boss type outranks it under a Lightborn.}
+{ZFW_LB_MusicWave (tools/07, 2026-11-21): the run's music, on the stack from the arrival in the wood to the run's end
+ (RunMusic); the boss type outranks it under a Lightborn. Was FS's "Bloodthirst" (in combat only); since 2026-12-07 the
+ curator's "Hidden Place" and "Bones", cycled, through the gaps between waves too ("Keep it playing").}
 GlobalVariable Property SayGate Auto
 {ZFW_LB_SayGate: 1 while a Lightborn says its arrival line, 2 its wounded line (the INFOs condition on it).}
 Topic Property TopicArrive Auto
@@ -235,7 +236,7 @@ Float Property PLACE_TIMEOUT = 120.0 AutoReadOnly
  a second wave on top of a slow one (2026-12-07: 20-30 placements of ~12 latent calls each outlast TICK_TIMEOUT on a slow
  machine, and the second SpawnWave overwrote the first's slots - its actors stayed alive and off the books). Past this
  long the placing thread is taken for dead and the loop goes on.}
-String Property BUILD = "2026-12-07d" AutoReadOnly
+String Property BUILD = "2026-12-07e" AutoReadOnly
 {The script build, in the run's first log line and the stone's status line: a player's log says which build they ran.}
 Float Property WIPE_TIMEOUT = 30.0 AutoReadOnly
 {The wipe worker (OnWipe: corpse Disable/Delete, the doomed queue, drops, ground) has this long; past it the tick abandons
@@ -397,7 +398,8 @@ Bool InTick = False
 Bool Manifesting = False                        ; a Lightborn is emerging (SpawnLightborn): no wave logic until it lands
 Float ManifestStarted = 0.0                     ; (2026-11-20: wave 10's emergence outlasted TICK_TIMEOUT under Papyrus lag,
                                                 ; the loop "took over", saw no active wave and spawned wave 11 on top of Esara)
-Bool BossMusicOn = False                        ; LightbornMusic is on the music stack (BossMusic)
+Bool BossMusicOn = False                        ; a Lightborn theme is on the music stack (BossMusic)
+MusicType BossTheme = None                      ; the theme BossMusic put on (per god since 2026-12-07); taken off by the same hand
 Bool RunMusicOn = False                         ; WaveMusic is on the music stack (RunMusic)
 Bool GatherAsked = False                        ; the stone asked for a gather; the loop acts on it (GatherToStone)
 ObjectReference GatherStone = None              ; the stone the player activated for it
@@ -887,9 +889,15 @@ Function OnGameLoaded()
 			WaveMusic.Remove()                  ; a load mid-run: the music stack is not trusted across it, so off and on
 			WaveMusic.Add()                     ; again, once (the wave music first, the boss type above it)
 		EndIf
-		If BossMusicOn && LightbornMusic != None
-			LightbornMusic.Remove()
-			LightbornMusic.Add()
+		If BossMusicOn
+			MusicType theme = BossTheme
+			If theme == None
+				theme = LightbornMusic
+			EndIf
+			If theme != None
+				theme.Remove()
+				theme.Add()
+			EndIf
 		EndIf
 		RegisterForSingleUpdate(1.0)
 	Else
@@ -2716,7 +2724,7 @@ Function SpawnLightborn(Int aiKind)
 	Manifesting = True                          ; Tick() leaves the waves alone until the landing (or MANIFEST_TIMEOUT)
 	ManifestStarted = Utility.GetCurrentRealTime()
 	Debug.Trace("ZFW: wave " + Wave + ": Lightborn " + aiKind + " (" + a.GetDisplayName() + ") manifests " + (spot.GetDistance(PlayerRef) as Int) + " units from the player")
-	BossMusic(True)                             ; "Prophet" cuts in as the fog closes, 9 s before the god lands
+	BossMusic(True, aiKind)                     ; the god's own theme cuts in as the fog closes, 9 s before it lands
 	ManifestBegin(aiKind, spot)
 	Utility.Wait(1.5)
 	If ManifestAborted(a)
@@ -3098,22 +3106,46 @@ Function RemoveBlessings()
 	BlessingsGiven = 0
 EndFunction
 
-Function BossMusic(Bool abOn)
-	{The Lightborn waves' music (curator, 2026-11-21): LightbornMusic goes on the music stack as the god starts to
-	 manifest and comes off when it dies or the run ends. Added once, removed once (BossMusicOn); Remove on a type that
-	 is not on the stack is harmless. OnGameLoaded puts it back after a load mid-fight.}
-	If LightbornMusic == None
-		Return
-	EndIf
+Function BossMusic(Bool abOn, Int aiKind = -1)
+	{The Lightborn waves' music (curator, 2026-11-21): the god's theme goes on the music stack as it starts to manifest
+	 and comes off when it dies or the run ends. Added once, removed once (BossMusicOn); Remove on a type that is not on
+	 the stack is harmless. OnGameLoaded puts it back after a load mid-fight. Since 2026-12-07 each god has its own
+	 (LightbornTheme; BossTheme remembers which went on, so the same one comes off).}
+	MusicType theme = None
 	If abOn && !BossMusicOn
-		LightbornMusic.Add()
+		theme = LightbornTheme(aiKind)
+		If theme == None
+			Return
+		EndIf
+		theme.Add()
+		BossTheme = theme
 		BossMusicOn = True
-		Debug.Trace("ZFW: boss music on")
+		Debug.Trace("ZFW: boss music on: " + theme + " (Lightborn " + aiKind + ")")
 	ElseIf !abOn && BossMusicOn
-		LightbornMusic.Remove()
+		theme = BossTheme
+		If theme == None
+			theme = LightbornMusic
+		EndIf
+		If theme != None
+			theme.Remove()
+		EndIf
+		BossTheme = None
 		BossMusicOn = False
 		Debug.Trace("ZFW: boss music off")
 	EndIf
+EndFunction
+
+MusicType Function LightbornTheme(Int aiKind)
+	{The music type of Lightborn aiKind: FLST ZFW_LB_MusicTypes (tools/07, kind order, read by FormID: no quest property),
+	 LightbornMusic (Tyr's) when the list or the entry is missing.}
+	FormList types = Game.GetFormFromFile(0x4312, PLUGIN_FILE) as FormList
+	If types != None && aiKind >= 0 && aiKind < types.GetSize()
+		MusicType t = types.GetAt(aiKind) as MusicType
+		If t != None
+			Return t
+		EndIf
+	EndIf
+	Return LightbornMusic
 EndFunction
 
 Function RunMusic(Bool abOn)

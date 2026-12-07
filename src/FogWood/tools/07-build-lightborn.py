@@ -64,7 +64,12 @@ Writes, all in the 0x4200 block (FogWood.md has the table):
     ZFW_LB_WaveTrack / ZFW_LB_BossTrack on Music\Zenderal\FogWood\ZFW_LB_WaveMusic.xwm / ZFW_LB_BossMusic.xwm, the
     curator's licensed AuraSound "Hidden Place" and Synthezx "Tension Bow" (Motion Array), encoded by tools/09 into Patch
     Collection, never committed; the two MUSC cycle them (until then Enderal's Bloodthirst / Prophet). No IsInCombat
-    condition on the wave track: it plays through the whole run, the gaps between waves included.
+    condition on the wave track: it plays through the whole run, the gaps between waves included (curator: "Keep it playing").
+    Same night: a theme per god ("lets make the lightborn each have their own theme song", six more Synthezx wavs) - MUST
+    ZFW_LB_Track_<god> + MUSC ZFW_LB_Music_<god> for kinds 1-6 (Tyr keeps ZFW_LB_BossTrack / ZFW_LB_Music on Tension Bow),
+    FLST ZFW_LB_MusicTypes in kind order, read by FormID in ZFW_ArenaQuest.BossMusic (LightbornTheme; the LightbornMusic
+    property is the fallback); THEMES below says which wav is whose (tools/09 encodes them). And a second track the run's
+    type cycles with Hidden Place: MUST ZFW_LB_WaveTrack2 on AuraSound's Bones ("add this as another song to cycle").
   * 7 blessings ZFW_LB_Bless<name> (abilities on the player until the run ends) + their effects.
   * dialogue: Misc topics ZFW_LB_Arrive / ZFW_LB_Wounded (script Say, gated by GLOB ZFW_LB_SayGate) and Combat
     topics Attack / PowerAttack / Taunt / Death, 8 lines a Lightborn, each INFO on GetIsID.
@@ -124,8 +129,28 @@ ID_BEND_IN_SOUND = 0x4302                          # SOUN ZFW_LB_TimeBendIn (202
                                                    # time bend. Its SNDR VOCShoutFXSlowTimeIn 0ADE24 has no SOUN, and Papyrus plays only
                                                    # a SOUN (the script had cast the SNDR to Sound: None, silent since 2026-11-28)
 ID_LB_WAVE_TRACK, ID_LB_BOSS_TRACK = 0x4303, 0x4304   # MUST ZFW_LB_WaveTrack / ZFW_LB_BossTrack (2026-12-07): the curator's own music for the
-MUSIC_FOLDER = r'Music\Zenderal\FogWood'            # run and the Lightborn waves (tools/09 encodes the wavs into Patch Collection); next free 0x4305
+MUSIC_FOLDER = r'Music\Zenderal\FogWood'            # run and Tyr's wave (tools/09 encodes the wavs into Patch Collection)
 LB_WAVE_FILE, LB_BOSS_FILE = 'ZFW_LB_WaveMusic.xwm', 'ZFW_LB_BossMusic.xwm'
+ID_LB_WAVE_TRACK2 = 0x4305                            # MUST ZFW_LB_WaveTrack2 (2026-12-07 night): the run's second track, cycled with the first
+LB_WAVE_FILE2 = 'ZFW_LB_WaveMusic2.xwm'
+ID_LB_THEME_TRACK0, ID_LB_THEME_MUSIC0 = 0x4306, 0x430C   # MUST ZFW_LB_Track_<god> (..0x430B) + MUSC ZFW_LB_Music_<god> (..0x4311) for kinds 1-6: a theme
+ID_LB_MUSIC_LIST = 0x4312                             # per god (2026-12-07 night); FLST ZFW_LB_MusicTypes = the 7 types in kind order (Tyr = ZFW_LB_Music);
+#                                                     # next free 0x4313
+# Which wav is whose (the curator's Motion Array licence; tools/09 encodes them, file names from theme_file()). Picked 2026-12-07 by
+# character and by measure (tempo comb on the spectral flux, loudest-quarter RMS): Tyr keeps Tension Bow, the one the curator chose when
+# the gods shared a theme and the first god met (~160 BPM); Esara, the archer who leaps away, Unbroken Bow (~140); Morala's grove the
+# slowest and quietest piece, Arco Adagio; Irlanda's judgement Burning Strings (~140); Saldrin's doubles and progress Iron Arpeggio (a
+# pattern repeating itself, the longest); Erodan's wind and rites Iron Storm (half-time ~70, the heaviest); Malphas, the last, Broken Bow
+# (the fastest, ~194). One line each to change.
+THEMES = {'Tyr': 'MA_Synthezx_Tension Bow.wav', 'Esara': 'MA_Synthezx_Unbroken Bow.wav', 'Morala': 'MA_Synthezx_Arco Adagio.wav',
+          'Irlanda': 'Synthezx_Burning Strings.wav', 'Saldrin': 'MA_Synthezx_Iron Arpeggio.wav', 'Erodan': 'MA_Synthezx_Iron Storm.wav',
+          'Malphas': 'MA_Synthezx_Broken Bow.wav'}
+WAVE_WAVS = ['MA_AuraSound_HiddenPlace_Main.wav', 'MA_AuraSound_Bones_Main.wav']   # the run's two tracks, cycled, in this order
+
+
+def theme_file(key):
+    """The xwm a god's theme plays from (Tyr's is the first build's ZFW_LB_BossMusic.xwm)."""
+    return LB_BOSS_FILE if key == 'Tyr' else 'ZFW_LB_Music_%s.xwm' % key
 STONE_REF = 0x961                                  # tools/01's placed exit stone (Base ZFW_FogStone 0x805, at 0, 320, 48): quest property WoodStone
 RACE_WINNERS = [os.path.join(ROOT, 'src', 'EGO21Compat', 'EGO21CompatESP', 'Races'),   # Zenderal - EGO 2.1 Compatibility.esp (Ultra 280): 013748
                 os.path.join(ROOT, 'reference', 'mods', 'EGODSRaces', 'Races'),         # EGO SE - DS Movement Stamina UNIQUE RACES.esp (279)
@@ -582,18 +607,21 @@ def spore_bolt_mgef():
     return s.rstrip('\n').split('\n')
 
 
-def music_type(local, edid, track, priority=23, ducks=True, fade=6):
+def music_type(local, edid, tracks, priority=23, ducks=True, fade=6):
     """Defaults = the shape of _00E_Music_Combat_Epic_NoCond 046F7B (the scripted epic type: cuts in at once, loops, ducks
-    the track under it 30 dB, fades out over 6 s) on one track; priority 23 beats the generic combat music (65; No Combat
-    Music's 100), the wood's Dead Forest atmosphere (95) and Combat_Epic's own 56. ducks=False, fade=0, priority 25 = FS's
-    arena type 043BC7 (the boss type outranks it while both are on the stack)."""
+    the track under it 30 dB, fades out over 6 s) on its tracks (one, or a list CycleTracks plays in order); priority 23
+    beats the generic combat music (65; No Combat Music's 100), the wood's Dead Forest atmosphere (95) and Combat_Epic's
+    own 56. ducks=False, fade=0, priority 25 = FS's arena type 043BC7 (the boss type outranks it while both are on the
+    stack)."""
+    if isinstance(tracks, str):
+        tracks = [tracks]
     lines = ['FormKey: ' + fk(local), 'EditorID: ' + edid, 'Flags:', '- AbruptTransition', '- CycleTracks']
     if ducks:
         lines += ['- DucksCurrentTrack']
     lines += ['Data:', '  Priority: %d' % priority]
     if ducks:
         lines += ['  DuckingDecibel: 30']
-    return lines + ['FadeDuration: %d' % fade, 'Tracks:', '- ' + track]
+    return lines + ['FadeDuration: %d' % fade, 'Tracks:'] + ['- ' + k for k in tracks]
 
 
 def music_track(local, edid, filename):
@@ -923,16 +951,29 @@ def main():
               spell(ID_GLOW_SPEL0 + kind, 'ZFW_LB_AbGlow' + lb['key'], lb['name'] + "'s Light", 'The fog lights a dead god from within.',
                     [(fk(ID_GLOW_MGEF0 + kind), 1, 0)]))
     assert ID_GLOW_MGEF0 + len(LIGHTBORN) <= ID_GLOW_SPEL0 and ID_GLOW_SPEL0 + len(LIGHTBORN) <= ID_LB_MUSIC
-    # the two tracks (2026-12-07): the curator's own music, encoded by tools/09 into Patch Collection
+    # the tracks (2026-12-07): the curator's own music, encoded by tools/09 into Patch Collection
     write(os.path.join(OUT, 'MusicTracks', 'ZFW_LB_WaveTrack - %06X_%s.yaml' % (ID_LB_WAVE_TRACK, PLUGIN)), music_track(ID_LB_WAVE_TRACK, 'ZFW_LB_WaveTrack', LB_WAVE_FILE))
+    write(os.path.join(OUT, 'MusicTracks', 'ZFW_LB_WaveTrack2 - %06X_%s.yaml' % (ID_LB_WAVE_TRACK2, PLUGIN)), music_track(ID_LB_WAVE_TRACK2, 'ZFW_LB_WaveTrack2', LB_WAVE_FILE2))
     write(os.path.join(OUT, 'MusicTracks', 'ZFW_LB_BossTrack - %06X_%s.yaml' % (ID_LB_BOSS_TRACK, PLUGIN)), music_track(ID_LB_BOSS_TRACK, 'ZFW_LB_BossTrack', LB_BOSS_FILE))
-    # the boss music (curator 2026-11-21): on the stack as the god starts to manifest, off when it dies (ZFW_ArenaQuest.BossMusic)
+    # the boss music (curator 2026-11-21): on the stack as the god starts to manifest, off when it dies (ZFW_ArenaQuest.BossMusic);
+    # since 2026-12-07 night a theme per god: ZFW_LB_Music is Tyr's (and the script's fallback), kinds 1-6 get their own track + type
+    assert list(THEMES) == [lb['key'] for lb in LIGHTBORN], 'THEMES is in kind order, one per Lightborn'
+    assert ID_LB_THEME_TRACK0 + len(LIGHTBORN) - 1 <= ID_LB_THEME_MUSIC0 and ID_LB_THEME_MUSIC0 + len(LIGHTBORN) - 1 <= ID_LB_MUSIC_LIST
     write(os.path.join(OUT, 'MusicTypes', 'ZFW_LB_Music - %06X_%s.yaml' % (ID_LB_MUSIC, PLUGIN)), music_type(ID_LB_MUSIC, 'ZFW_LB_Music', fk(ID_LB_BOSS_TRACK)))
+    themes = [fk(ID_LB_MUSIC)]
+    for kind, lb in enumerate(LIGHTBORN):
+        if kind == 0:
+            continue
+        tr, mu = ID_LB_THEME_TRACK0 + kind - 1, ID_LB_THEME_MUSIC0 + kind - 1
+        write(os.path.join(OUT, 'MusicTracks', 'ZFW_LB_Track_%s - %06X_%s.yaml' % (lb['key'], tr, PLUGIN)), music_track(tr, 'ZFW_LB_Track_' + lb['key'], theme_file(lb['key'])))
+        write(os.path.join(OUT, 'MusicTypes', 'ZFW_LB_Music_%s - %06X_%s.yaml' % (lb['key'], mu, PLUGIN)), music_type(mu, 'ZFW_LB_Music_' + lb['key'], fk(tr)))
+        themes.append(fk(mu))
+    write(os.path.join(OUT, 'FormLists', 'ZFW_LB_MusicTypes - %06X_%s.yaml' % (ID_LB_MUSIC_LIST, PLUGIN)), formlist(ID_LB_MUSIC_LIST, 'ZFW_LB_MusicTypes', themes))
     # the run's music (curator 2026-11-21): on the stack from the arrival to the run's end (ZFW_ArenaQuest.RunMusic); since 2026-12-07
-    # our own track with no IsInCombat condition, so it plays through the gaps between waves too
+    # our own tracks with no IsInCombat condition, so they play through the gaps between waves too, cycled in order
     assert ID_LB_MUSIC_WAVE == ID_LB_MUSIC + 1
     write(os.path.join(OUT, 'MusicTypes', 'ZFW_LB_MusicWave - %06X_%s.yaml' % (ID_LB_MUSIC_WAVE, PLUGIN)),
-          music_type(ID_LB_MUSIC_WAVE, 'ZFW_LB_MusicWave', fk(ID_LB_WAVE_TRACK), priority=25, ducks=False, fade=0))
+          music_type(ID_LB_MUSIC_WAVE, 'ZFW_LB_MusicWave', [fk(ID_LB_WAVE_TRACK), fk(ID_LB_WAVE_TRACK2)], priority=25, ducks=False, fade=0))
     write(os.path.join(OUT, 'FormLists', 'ZFW_LB_ManifestLights - %06X_%s.yaml' % (ID_MLIGHT_LIST, PLUGIN)),
           formlist(ID_MLIGHT_LIST, 'ZFW_LB_ManifestLights', mlights))
     write(os.path.join(OUT, 'Activators', 'ZFW_LB_Beam - %06X_%s.yaml' % (ID_BEAM, PLUGIN)),

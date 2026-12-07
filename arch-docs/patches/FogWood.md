@@ -729,7 +729,11 @@ an open design question, not a bug of this build.
 | `0x42FF`-`0x4300` | **Morala's Spore Burst (2026-11-29 evening)**: MGEF `ZFW_LB_SporeBurst` (Enderal's `_00E_VoiceMyradPoisonBall 149754` copied: aimed poison projectile + explosion, PoisonResist, plus the Mechanic keyword so the temper leaves it whole) and SPEL `ZFW_LB_SporeBolt` (35 a second for 2 s), her `bolt` for `BoltTick` |
 | `0x4301` | **The exit stone's beacon (2026-11-29 evening; curator: "a beacon of Light coming from it so its easy to find within the darkness and fog")**: LIGH `ZFW_StoneBeaconLight` (warm white `#FFF2C8`, radius 2000, steady, fade 2) placed 300 above the stone, with the manifest beam `ZFW_LB_Beam` stood on the stone at `BEACON_SCALE` 1.6 (its top 1638 up, the strips down to the ground) for the whole run: `ZFW_ArenaQuest.PlaceStoneBeacon` at the run's start and every tick (idempotent: back if a load or a cell purge took it), `ClearStoneBeacon` (DoomRef) at the end; quest property `WoodStone` = the placed stone `0x961` |
 | `0x4302` | Tyr's time-bend in-sound (2026-12-06): SOUN `ZFW_LB_TimeBendIn` on SNDR `VOCShoutFXSlowTimeIn 0ADE24` (Papyrus plays only a SOUN, and Skyrim has none for it) |
-| `0x4303`–`0x4304` | The curator's own music (2026-12-07): MUST `ZFW_LB_WaveTrack` on `Music\Zenderal\FogWood\ZFW_LB_WaveMusic.xwm` (AuraSound's "Hidden Place", the run) and `ZFW_LB_BossTrack` on `ZFW_LB_BossMusic.xwm` (Synthezx's "Tension Bow", the Lightborn waves); single tracks, no condition; the files from `tools/09` into Patch Collection, never committed. Next free `0x4305` |
+| `0x4303`–`0x4304` | The curator's own music (2026-12-07): MUST `ZFW_LB_WaveTrack` on `Music\Zenderal\FogWood\ZFW_LB_WaveMusic.xwm` (AuraSound's "Hidden Place", the run) and `ZFW_LB_BossTrack` on `ZFW_LB_BossMusic.xwm` (Synthezx's "Tension Bow", the Lightborn waves); single tracks, no condition; the files from `tools/09` into Patch Collection, never committed |
+| `0x4305` | The run's second track (2026-12-07 night): MUST `ZFW_LB_WaveTrack2` on `ZFW_LB_WaveMusic2.xwm` (AuraSound's "Bones"); `ZFW_LB_MusicWave` cycles it with the first |
+| `0x4306`–`0x430B` | A theme per god (2026-12-07 night): MUST `ZFW_LB_Track_<god>` for kinds 1–6 (Esara Unbroken Bow, Morala Arco Adagio, Irlanda Burning Strings, Saldrin Iron Arpeggio, Erodan Iron Storm, Malphas Broken Bow) on `ZFW_LB_Music_<god>.xwm`; Tyr keeps `0x4304` (Tension Bow) |
+| `0x430C`–`0x4311` | MUSC `ZFW_LB_Music_<god>` for kinds 1–6, `ZFW_LB_Music`'s shape on each god's track |
+| `0x4312` | FLST `ZFW_LB_MusicTypes`: the seven types in kind order (Tyr = `0x42F2`), read by FormID in `ZFW_ArenaQuest.LightbornTheme`. Next free `0x4313` |
 | `0x42E4`-`0x42F1` | The constant glow (2026-11-20): MGEF `ZFW_LB_Glow<name>` x7 (`0x42E4`-`0x42EA`, Light archetype on that god's `ZFW_LB_ManifestLight`), SPEL `ZFW_LB_AbGlow<name>` x7 (`0x42EB`-`0x42F1`, abilities on the 7 NPC records) |
 | `0x42F2` | Boss music (2026-11-21): MUSC `ZFW_LB_Music`, the shape of `_00E_Music_Combat_Epic_NoCond 046F7B` (abrupt in, loops, ducks 30 dB, fades out 6 s, priority 23) on `_00E_Battle_Epic_Prophet_NoCond 046F7A` ("Prophet (Epic Battle Theme)" without the generic track's IsInCombat condition); quest property `LightbornMusic`. Since 2026-12-07 on `ZFW_LB_BossTrack 0x4304` |
 | `0x42F3` | The run's fight music (2026-11-21): MUSC `ZFW_LB_MusicWave`, the shape of FS's arena type `_00E_FS_NQR01_ArenaBattleMusic 043BC7` (abrupt in, loops, priority 25, no fade) on `_00E_Battle_Regular_Bloodthirst 043343`, whose own IsInCombat condition keeps it to the fights; quest property `WaveMusic`. Since 2026-12-07 on `ZFW_LB_WaveTrack 0x4303`, no condition. Next free: `0x42F4` |
@@ -1492,6 +1496,24 @@ Enderal's Bloodthirst / Prophet sit at -15.2 / -15.3, Zen's intense loops at -8.
 (`Music\Zenderal\FogWood\`), plugin rebuilt and deployed there. Unverified in game. To check: the run music from the
 arrival, Tension Bow cutting in as a god manifests and Hidden Place back at its death; whether the boss track wants more
 level (`--boss-db`) or the wave track the old in-combat gate.
+
+**A theme per god and a second run track (same night).** Curator: "Keep it playing" (the run music through the gaps),
+"lets make the lightborn each have their own theme song" (six more Synthezx wavs) and "add this as another song to cycle
+for normal waves" (AuraSound's "Bones"). `tools/07` writes MUST `ZFW_LB_Track_<god>` `0x4306`–`0x430B` + MUSC
+`ZFW_LB_Music_<god>` `0x430C`–`0x4311` for kinds 1–6 (Tyr keeps `ZFW_LB_BossTrack` / `ZFW_LB_Music` on Tension Bow) and
+FLST `ZFW_LB_MusicTypes 0x4312` in kind order; `BossMusic(True, aiKind)` takes the god's type from the list by FormID
+(`LightbornTheme`, no quest property, `LightbornMusic` the fallback), remembers it in `BossTheme` and takes the same one
+off at the death / the run's end / the load-time re-add. The run's type cycles `ZFW_LB_WaveTrack` and `ZFW_LB_WaveTrack2
+0x4305` ("Bones", 126 s) in order. Which wav is whose is `tools/07`'s `THEMES`, picked by character and by measure (a
+tempo comb on the spectral flux; `tools/09` reads the table): Tyr Tension Bow (~160 BPM, the pick made when the gods
+shared a theme, the first god met), Esara the archer Unbroken Bow (~140), Morala's grove the slowest and quietest piece
+Arco Adagio, Irlanda's judgement Burning Strings (~140), Saldrin's doubles Iron Arpeggio (the longest, a pattern repeating
+itself), Erodan's wind Iron Storm (half-time ~70, the heaviest), Malphas last Broken Bow (the fastest, ~194). One line each
+to change. `tools/09` now takes `--music-dir` and encodes all nine (or `--only`); every theme lands at -11.5 to -11.9 dBFS
+loudest-quarter RMS (the -9.5 target is out of reach for pieces mastered near full scale; the limiter worked on 42–67% of
+each), Bones at -12.8 (it was already at -11.7 and came down 0.3 dB). Script `BUILD` 2026-12-07e, plugin and pex in Patch
+Collection. Unverified in game. To check: `ZFW: boss music on: <type> (Lightborn N)` naming a different type per god,
+the second run track after Hidden Place's end, and whether the god themes want more level.
 
 ## Postmortem: wave 10 skipped to 11 over Esara (2026-11-20)
 

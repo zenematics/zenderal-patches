@@ -1,0 +1,12 @@
+FormKey: 00430E:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_Music_Irlanda
+Flags:
+- AbruptTransition
+- CycleTracks
+- DucksCurrentTrack
+Data:
+  Priority: 23
+  DuckingDecibel: 30
+FadeDuration: 6
+Tracks:
+- 004308:Zenderal - Fog Wood.esp

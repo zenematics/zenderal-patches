@@ -1,0 +1,12 @@
+FormKey: 004311:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_Music_Malphas
+Flags:
+- AbruptTransition
+- CycleTracks
+- DucksCurrentTrack
+Data:
+  Priority: 23
+  DuckingDecibel: 30
+FadeDuration: 6
+Tracks:
+- 00430B:Zenderal - Fog Wood.esp

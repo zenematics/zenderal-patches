@@ -1,22 +1,27 @@
-r"""The Fog Wood's music (curator 2026-12-07: "add this as the normal wave music" - AuraSound's "Hidden Place"; "I changed the
-music I want for lightborn" - Synthezx's "Tension Bow"; both Motion Array, the curator's licence: the audio is never
-committed). Each whole track, its silent ends trimmed, brought to a loudest-quarter RMS target, soft-clipped and
-peak-limited (Necromancers tools/09's chain: Enderal's own battle music sits at -15 dBFS and the curator wanted Zen's
-"double the volume"), encoded with the Creation Kit's xwmaencode (Enderal's own music is xWMA; 48 kHz stereo, 192 kbps)
-into
+r"""The Fog Wood's music (curator 2026-12-07: "add this as the normal wave music" - AuraSound's "Hidden Place", then "add this
+as another song to cycle for normal waves" - AuraSound's "Bones"; "lets make the lightborn each have their own theme song" -
+seven Synthezx pieces, Tyr's "Tension Bow" first; all Motion Array, the curator's licence: the audio is never committed).
+Each whole track, its silent ends trimmed, brought to a loudest-quarter RMS target, soft-clipped and peak-limited
+(Necromancers tools/09's chain: Enderal's own battle music sits at -15 dBFS and the curator wanted Zen's "double the
+volume"), encoded with the Creation Kit's xwmaencode (Enderal's own music is xWMA; 48 kHz stereo, 192 kbps) into
 
-    <target>\Music\Zenderal\FogWood\ZFW_LB_WaveMusic.xwm      the run (MUSC ZFW_LB_MusicWave, from the arrival to the end)
-    <target>\Music\Zenderal\FogWood\ZFW_LB_BossMusic.xwm      the Lightborn waves (MUSC ZFW_LB_Music, over the run's)
+    <target>\Music\Zenderal\FogWood\ZFW_LB_WaveMusic.xwm, ZFW_LB_WaveMusic2.xwm   the run (MUSC ZFW_LB_MusicWave cycles them)
+    <target>\Music\Zenderal\FogWood\ZFW_LB_BossMusic.xwm                         Tyr (MUSC ZFW_LB_Music, over the run's)
+    <target>\Music\Zenderal\FogWood\ZFW_LB_Music_<god>.xwm                       the other six (MUSC ZFW_LB_Music_<god>)
 
-which tools/07's MUST ZFW_LB_WaveTrack / ZFW_LB_BossTrack name. The music types cycle their one track, so a track's end
-is followed by its start. Run
+which tools/07's MUST records name; WHICH wav is whose is tools/07's THEMES / WAVE_WAVS (read here). A one-track type
+cycles its track, so its end is followed by its start. Run
 
-    python -I src/FogWood/tools/09-install-music.py --wave "<MA_AuraSound_HiddenPlace_Main.wav>" --boss "<MA_Synthezx_Tension Bow.wav>"
-        [--target <MO2 mod folder>]   default <modlistRoot>/mods/Zenderal - Patch Collection (the Fog Wood's live copy)
+    python src/FogWood/tools/09-install-music.py --music-dir "<the folder holding the wavs>"
+        [--only <xwm name> ...]        encode only these (default: all nine)
+        [--target <MO2 mod folder>]    default <modlistRoot>/mods/Zenderal - Patch Collection (the Fog Wood's live copy)
         [--wave-db -12] [--boss-db -9.5]   loudest-quarter RMS targets, dBFS (Enderal's Bloodthirst / Prophet: -15.2 / -15.3;
                                            Zen's intense loops: -8.8, the level the curator approved)
+
+(no -I: numpy is in the user site).
 """
 import argparse
+import importlib.util
 import json
 import os
 import shutil
@@ -33,7 +38,14 @@ TOOLS = json.load(open(os.path.join(ROOT, '.claude', 'config', 'tools.json'), en
 CK_TOOLS = os.path.join(os.path.dirname(os.path.dirname(TOOLS['papyrusCompiler'])), 'Tools')
 XWMAENCODE = os.path.join(CK_TOOLS, 'Audio', 'xwmaencode.exe')
 FOLDER = os.path.join('Music', 'Zenderal', 'FogWood')   # = tools/07 MUSIC_FOLDER
-FILES = {'wave': 'ZFW_LB_WaveMusic.xwm', 'boss': 'ZFW_LB_BossMusic.xwm'}   # = tools/07 LB_WAVE_FILE / LB_BOSS_FILE
+
+
+def lightborn_tool():
+    """tools/07, for THEMES / WAVE_WAVS / theme_file / LB_WAVE_FILE(2): one table of which wav is whose."""
+    spec = importlib.util.spec_from_file_location('build_lightborn', os.path.join(HERE, '07-build-lightborn.py'))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 BITRATE = 192000
 TRIM_DB = -60.0                 # the ends are cut where the track first/last rises above this
@@ -156,23 +168,34 @@ def encode(name, src, target_db, out_dir, work):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--wave', required=True, help='the run music wav (MA_AuraSound_HiddenPlace_Main.wav)')
-    ap.add_argument('--boss', required=True, help='the Lightborn music wav (MA_Synthezx_Tension Bow.wav)')
+    ap.add_argument('--music-dir', required=True, help="the folder holding the curator's wavs (tools/07 THEMES / WAVE_WAVS name them)")
+    ap.add_argument('--only', nargs='*', default=None, help='xwm names to encode (default all)')
     ap.add_argument('--target', default=os.path.join(TOOLS['modlistRoot'], 'mods', 'Zenderal - Patch Collection'))
     ap.add_argument('--wave-db', type=float, default=-12.0)
     ap.add_argument('--boss-db', type=float, default=-9.5)
     args = ap.parse_args()
     assert os.path.isfile(XWMAENCODE), XWMAENCODE
     assert os.path.isdir(args.target), args.target
+    assert os.path.isdir(args.music_dir), args.music_dir
+    lb = lightborn_tool()
+    jobs = [(lb.LB_WAVE_FILE, lb.WAVE_WAVS[0], args.wave_db), (lb.LB_WAVE_FILE2, lb.WAVE_WAVS[1], args.wave_db)]
+    jobs += [(lb.theme_file(key), wav, args.boss_db) for key, wav in lb.THEMES.items()]
+    assert len({j[0] for j in jobs}) == len(jobs), 'two tracks on one file'
+    if args.only:
+        missing = set(args.only) - {j[0] for j in jobs}
+        assert not missing, missing
+        jobs = [j for j in jobs if j[0] in args.only]
+    for name, wav, _ in jobs:
+        assert os.path.isfile(os.path.join(args.music_dir, wav)), (name, wav)
     out_dir = os.path.join(args.target, FOLDER)
     os.makedirs(out_dir, exist_ok=True)
     work = tempfile.mkdtemp(prefix='fogwood_music_')
     try:
-        encode(FILES['wave'], args.wave, args.wave_db, out_dir, work)
-        encode(FILES['boss'], args.boss, args.boss_db, out_dir, work)
+        for name, wav, db in jobs:
+            encode(name, os.path.join(args.music_dir, wav), db, out_dir, work)
     finally:
         shutil.rmtree(work, ignore_errors=True)
-    print('into', out_dir)
+    print('%d files into %s' % (len(jobs), out_dir))
     return 0
 
 
