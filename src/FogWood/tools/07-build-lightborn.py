@@ -60,6 +60,11 @@ Writes, all in the 0x4200 block (FogWood.md has the table):
     elementals (quest property WoodElemental = _26E_ForestElemental 11AAC6) summoned periodically; three more banners.
   * The exit stone's beacon (same evening): LIGH ZFW_StoneBeaconLight + quest property WoodStone (the placed stone 0x961); the
     arena stands the manifest beam on the stone at 1.6x for the whole run (PlaceStoneBeacon).
+  * Music (2026-12-07, curator: "add this as the normal wave music" / "I changed the music I want for lightborn"): MUST
+    ZFW_LB_WaveTrack / ZFW_LB_BossTrack on Music\Zenderal\FogWood\ZFW_LB_WaveMusic.xwm / ZFW_LB_BossMusic.xwm, the
+    curator's licensed AuraSound "Hidden Place" and Synthezx "Tension Bow" (Motion Array), encoded by tools/09 into Patch
+    Collection, never committed; the two MUSC cycle them (until then Enderal's Bloodthirst / Prophet). No IsInCombat
+    condition on the wave track: it plays through the whole run, the gaps between waves included.
   * 7 blessings ZFW_LB_Bless<name> (abilities on the player until the run ends) + their effects.
   * dialogue: Misc topics ZFW_LB_Arrive / ZFW_LB_Wounded (script Say, gated by GLOB ZFW_LB_SayGate) and Combat
     topics Attack / PowerAttack / Taunt / Death, 8 lines a Lightborn, each INFO on GetIsID.
@@ -117,7 +122,10 @@ ID_STONE_BEACON_LIGHT = 0x4301                     # the exit stone's beacon lig
                                                    # with the manifest beam on the stone for the whole run (ZFW_ArenaQuest.PlaceStoneBeacon)
 ID_BEND_IN_SOUND = 0x4302                          # SOUN ZFW_LB_TimeBendIn (2026-12-06): the Slow Time shout's in-sound for Tyr's
                                                    # time bend. Its SNDR VOCShoutFXSlowTimeIn 0ADE24 has no SOUN, and Papyrus plays only
-                                                   # a SOUN (the script had cast the SNDR to Sound: None, silent since 2026-11-28); next free 0x4303
+                                                   # a SOUN (the script had cast the SNDR to Sound: None, silent since 2026-11-28)
+ID_LB_WAVE_TRACK, ID_LB_BOSS_TRACK = 0x4303, 0x4304   # MUST ZFW_LB_WaveTrack / ZFW_LB_BossTrack (2026-12-07): the curator's own music for the
+MUSIC_FOLDER = r'Music\Zenderal\FogWood'            # run and the Lightborn waves (tools/09 encodes the wavs into Patch Collection); next free 0x4305
+LB_WAVE_FILE, LB_BOSS_FILE = 'ZFW_LB_WaveMusic.xwm', 'ZFW_LB_BossMusic.xwm'
 STONE_REF = 0x961                                  # tools/01's placed exit stone (Base ZFW_FogStone 0x805, at 0, 320, 48): quest property WoodStone
 RACE_WINNERS = [os.path.join(ROOT, 'src', 'EGO21Compat', 'EGO21CompatESP', 'Races'),   # Zenderal - EGO 2.1 Compatibility.esp (Ultra 280): 013748
                 os.path.join(ROOT, 'reference', 'mods', 'EGODSRaces', 'Races'),         # EGO SE - DS Movement Stamina UNIQUE RACES.esp (279)
@@ -140,14 +148,12 @@ ID_GLOW_MGEF0, ID_GLOW_SPEL0 = 0x42E4, 0x42EB     # the constant glow (2026-11-2
 GLOW_RADIUS, GLOW_FADE = 1000, 2.0                # the manifest lights double as each god's aura: radius / brightness (were 700 / 1)
 ID_LB_MUSIC, ID_LB_MUSIC_WAVE = 0x42F2, 0x42F3    # MUSC ZFW_LB_Music / ZFW_LB_MusicWave (2026-11-21): the Lightborn waves' boss music, the run's
                                                   # fight music (next free: 0x42F4)
-LB_MUSIC_TRACK = '046F7A' + SK                    # _00E_Battle_Epic_Prophet_NoCond, 'Prophet (Epic Battle Theme)': Enderal's own boss theme - the one
-                                                  # track of _00E_Music_Combat_Epic, which MQ08 / MQ11a / MQ13c / MQ16 Add() for their fights (2.1's
-                                                  # bosses' _00E_CombatSoundtrackScript is gone, so it is otherwise unheard). The _NoCond copy: the
-                                                  # generic type's 0951F5 carries IsInCombat on the player, and the god emerges out of combat.
-LB_WAVE_TRACK = '043343' + SK                     # _00E_Battle_Regular_Bloodthirst, FS's Rhalata arena music (_00E_FS_NQR01_ArenaBattleMusic 043BC7):
-                                                  # its own IsInCombat condition plays it in the fights and yields between waves. Alternatives, all shipped:
-                                                  # 02F7B7 The Black Guardian (MQ17 final boss; its type plays once, no loop), 02E2C3:FS Battle of the
-                                                  # Fleshless (Tharael's), 0B6E26 Bone Hunter (dark combat), 043343 Bloodthirst (FS's Rhalata arena)
+# Until 2026-12-07 the two types played Enderal's own tracks: the boss type _00E_Battle_Epic_Prophet_NoCond 046F7A ('Prophet (Epic
+# Battle Theme)', the one track of _00E_Music_Combat_Epic, which MQ08 / MQ11a / MQ13c / MQ16 Add() for their fights; the _NoCond
+# copy because the generic type's 0951F5 carries IsInCombat on the player and the god emerges out of combat), the run type
+# _00E_Battle_Regular_Bloodthirst 043343 (FS's Rhalata arena music, whose own IsInCombat condition yielded between waves).
+# Alternatives, all shipped: 02F7B7 The Black Guardian (plays once), 02E2C3:FS Battle of the Fleshless, 0B6E26 Bone Hunter.
+# Now the curator's own tracks (ID_LB_WAVE_TRACK / ID_LB_BOSS_TRACK, tools/09).
 SPELL_TEMPER_TOTAL = 0.25                    # every Lightborn spell at the player lands at this share of its magnitude (curator: at least -75%)...
 SPELL_TEMPER = round(SPELL_TEMPER_TOTAL / BOSS_DEALT, 3)   # ...Enemy Threat's boss bonus (BOSS_DEALT) included: the perk itself is 0.192
 LB_RESIST_MAGIC, LB_RESIST_ELEMENT = 60, 40  # the aura's resistances (curator 2026-11-28: 'good resistance to spells'; were 40 / 30): an elemental
@@ -590,6 +596,12 @@ def music_type(local, edid, track, priority=23, ducks=True, fade=6):
     return lines + ['FadeDuration: %d' % fade, 'Tracks:', '- ' + track]
 
 
+def music_track(local, edid, filename):
+    """A single-track MUST on one of our xwm files (the shape of Enderal's _00E_Battle_Epic_Prophet_NoCond 046F7A: no condition,
+    the type that holds it decides when it plays). Enderal's own music is xWMA; tools/09 writes the file."""
+    return ['FormKey: ' + fk(local), 'EditorID: ' + edid, 'Type: SingleTrack', 'TrackFilename: data\\' + MUSIC_FOLDER + '\\' + filename]
+
+
 def formlist(local, edid, items):
     return ['FormKey: ' + fk(local), 'EditorID: ' + edid, 'Items:'] + ['- ' + k for k in items]
 
@@ -911,13 +923,16 @@ def main():
               spell(ID_GLOW_SPEL0 + kind, 'ZFW_LB_AbGlow' + lb['key'], lb['name'] + "'s Light", 'The fog lights a dead god from within.',
                     [(fk(ID_GLOW_MGEF0 + kind), 1, 0)]))
     assert ID_GLOW_MGEF0 + len(LIGHTBORN) <= ID_GLOW_SPEL0 and ID_GLOW_SPEL0 + len(LIGHTBORN) <= ID_LB_MUSIC
+    # the two tracks (2026-12-07): the curator's own music, encoded by tools/09 into Patch Collection
+    write(os.path.join(OUT, 'MusicTracks', 'ZFW_LB_WaveTrack - %06X_%s.yaml' % (ID_LB_WAVE_TRACK, PLUGIN)), music_track(ID_LB_WAVE_TRACK, 'ZFW_LB_WaveTrack', LB_WAVE_FILE))
+    write(os.path.join(OUT, 'MusicTracks', 'ZFW_LB_BossTrack - %06X_%s.yaml' % (ID_LB_BOSS_TRACK, PLUGIN)), music_track(ID_LB_BOSS_TRACK, 'ZFW_LB_BossTrack', LB_BOSS_FILE))
     # the boss music (curator 2026-11-21): on the stack as the god starts to manifest, off when it dies (ZFW_ArenaQuest.BossMusic)
-    write(os.path.join(OUT, 'MusicTypes', 'ZFW_LB_Music - %06X_%s.yaml' % (ID_LB_MUSIC, PLUGIN)), music_type(ID_LB_MUSIC, 'ZFW_LB_Music', LB_MUSIC_TRACK))
-    # the run's fight music (curator 2026-11-21): on the stack from the arrival to the run's end (ZFW_ArenaQuest.RunMusic); the
-    # track's own IsInCombat condition leaves the wood's atmosphere to the gaps between waves
+    write(os.path.join(OUT, 'MusicTypes', 'ZFW_LB_Music - %06X_%s.yaml' % (ID_LB_MUSIC, PLUGIN)), music_type(ID_LB_MUSIC, 'ZFW_LB_Music', fk(ID_LB_BOSS_TRACK)))
+    # the run's music (curator 2026-11-21): on the stack from the arrival to the run's end (ZFW_ArenaQuest.RunMusic); since 2026-12-07
+    # our own track with no IsInCombat condition, so it plays through the gaps between waves too
     assert ID_LB_MUSIC_WAVE == ID_LB_MUSIC + 1
     write(os.path.join(OUT, 'MusicTypes', 'ZFW_LB_MusicWave - %06X_%s.yaml' % (ID_LB_MUSIC_WAVE, PLUGIN)),
-          music_type(ID_LB_MUSIC_WAVE, 'ZFW_LB_MusicWave', LB_WAVE_TRACK, priority=25, ducks=False, fade=0))
+          music_type(ID_LB_MUSIC_WAVE, 'ZFW_LB_MusicWave', fk(ID_LB_WAVE_TRACK), priority=25, ducks=False, fade=0))
     write(os.path.join(OUT, 'FormLists', 'ZFW_LB_ManifestLights - %06X_%s.yaml' % (ID_MLIGHT_LIST, PLUGIN)),
           formlist(ID_MLIGHT_LIST, 'ZFW_LB_ManifestLights', mlights))
     write(os.path.join(OUT, 'Activators', 'ZFW_LB_Beam - %06X_%s.yaml' % (ID_BEAM, PLUGIN)),

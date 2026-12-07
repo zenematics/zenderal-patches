@@ -728,10 +728,11 @@ an open design question, not a bug of this build.
 | `0x42FE` | **Morala's Spore Growth glow (2026-11-29)**: LIGH `ZFW_LB_GrowthLight` (`MANIFEST_COLORS['Morala']` `#60E080`, Pulse, radius 360, no shadow), placed 40 above each growth by `ZFW_LightbornScript.Raise`, owned and removed by the growth's `ZFW_LB_NodeScript`; quest property `GrowthLight` |
 | `0x42FF`-`0x4300` | **Morala's Spore Burst (2026-11-29 evening)**: MGEF `ZFW_LB_SporeBurst` (Enderal's `_00E_VoiceMyradPoisonBall 149754` copied: aimed poison projectile + explosion, PoisonResist, plus the Mechanic keyword so the temper leaves it whole) and SPEL `ZFW_LB_SporeBolt` (35 a second for 2 s), her `bolt` for `BoltTick` |
 | `0x4301` | **The exit stone's beacon (2026-11-29 evening; curator: "a beacon of Light coming from it so its easy to find within the darkness and fog")**: LIGH `ZFW_StoneBeaconLight` (warm white `#FFF2C8`, radius 2000, steady, fade 2) placed 300 above the stone, with the manifest beam `ZFW_LB_Beam` stood on the stone at `BEACON_SCALE` 1.6 (its top 1638 up, the strips down to the ground) for the whole run: `ZFW_ArenaQuest.PlaceStoneBeacon` at the run's start and every tick (idempotent: back if a load or a cell purge took it), `ClearStoneBeacon` (DoomRef) at the end; quest property `WoodStone` = the placed stone `0x961` |
-| `0x4302` | Tyr's time-bend in-sound (2026-12-06): SOUN `ZFW_LB_TimeBendIn` on SNDR `VOCShoutFXSlowTimeIn 0ADE24` (Papyrus plays only a SOUN, and Skyrim has none for it). Next free `0x4303` |
+| `0x4302` | Tyr's time-bend in-sound (2026-12-06): SOUN `ZFW_LB_TimeBendIn` on SNDR `VOCShoutFXSlowTimeIn 0ADE24` (Papyrus plays only a SOUN, and Skyrim has none for it) |
+| `0x4303`–`0x4304` | The curator's own music (2026-12-07): MUST `ZFW_LB_WaveTrack` on `Music\Zenderal\FogWood\ZFW_LB_WaveMusic.xwm` (AuraSound's "Hidden Place", the run) and `ZFW_LB_BossTrack` on `ZFW_LB_BossMusic.xwm` (Synthezx's "Tension Bow", the Lightborn waves); single tracks, no condition; the files from `tools/09` into Patch Collection, never committed. Next free `0x4305` |
 | `0x42E4`-`0x42F1` | The constant glow (2026-11-20): MGEF `ZFW_LB_Glow<name>` x7 (`0x42E4`-`0x42EA`, Light archetype on that god's `ZFW_LB_ManifestLight`), SPEL `ZFW_LB_AbGlow<name>` x7 (`0x42EB`-`0x42F1`, abilities on the 7 NPC records) |
-| `0x42F2` | Boss music (2026-11-21): MUSC `ZFW_LB_Music`, the shape of `_00E_Music_Combat_Epic_NoCond 046F7B` (abrupt in, loops, ducks 30 dB, fades out 6 s, priority 23) on `_00E_Battle_Epic_Prophet_NoCond 046F7A` ("Prophet (Epic Battle Theme)" without the generic track's IsInCombat condition); quest property `LightbornMusic` |
-| `0x42F3` | The run's fight music (2026-11-21): MUSC `ZFW_LB_MusicWave`, the shape of FS's arena type `_00E_FS_NQR01_ArenaBattleMusic 043BC7` (abrupt in, loops, priority 25, no fade) on `_00E_Battle_Regular_Bloodthirst 043343`, whose own IsInCombat condition keeps it to the fights; quest property `WaveMusic`. Next free: `0x42F4` |
+| `0x42F2` | Boss music (2026-11-21): MUSC `ZFW_LB_Music`, the shape of `_00E_Music_Combat_Epic_NoCond 046F7B` (abrupt in, loops, ducks 30 dB, fades out 6 s, priority 23) on `_00E_Battle_Epic_Prophet_NoCond 046F7A` ("Prophet (Epic Battle Theme)" without the generic track's IsInCombat condition); quest property `LightbornMusic`. Since 2026-12-07 on `ZFW_LB_BossTrack 0x4304` |
+| `0x42F3` | The run's fight music (2026-11-21): MUSC `ZFW_LB_MusicWave`, the shape of FS's arena type `_00E_FS_NQR01_ArenaBattleMusic 043BC7` (abrupt in, loops, priority 25, no fade) on `_00E_Battle_Regular_Bloodthirst 043343`, whose own IsInCombat condition keeps it to the fights; quest property `WaveMusic`. Since 2026-12-07 on `ZFW_LB_WaveTrack 0x4303`, no condition. Next free: `0x42F4` |
 
 A regeneration with the same `SEED` and parameters gives the same IDs. **Changing the patch size, the tree
 rules or the seed renumbers the refs**: fine while nothing ships, never after.
@@ -1473,6 +1474,24 @@ takes it off and puts it back once, below the boss type. The track keeps its own
 through the fights and the wood's Dead Forest atmosphere returns in the 8 s between waves; under a Lightborn the boss
 type's priority 23 outranks it and Prophet plays, Bloodthirst returning when the god dies. Log: `ZFW: run music on` /
 `off`. Unverified in game.
+
+**The curator's own tracks (2026-12-07):** "add this as the normal wave music" (AuraSound's "Hidden Place", 104 s) and
+"I changed the music I want for lightborn" (Synthezx's "Tension Bow", 134 s; a Helvv Kryd "Holy Wars" file was named first
+and withdrawn minutes later), both Motion Array under the curator's licence, never committed. `tools/07` writes MUST
+`ZFW_LB_WaveTrack 0x4303` / `ZFW_LB_BossTrack 0x4304` (single tracks on `data\Music\Zenderal\FogWood\ZFW_LB_WaveMusic.xwm` /
+`ZFW_LB_BossMusic.xwm`, the shape of the Prophet `_NoCond` track: no condition) and points `ZFW_LB_MusicWave` / `ZFW_LB_Music`
+at them; the types' flags, priorities and the script are unchanged. **The wave track has no IsInCombat condition**, so
+unlike Bloodthirst it plays through the gaps between waves too (the curator asked for "the normal wave music", not fight
+music; the Dead Forest atmosphere is heard only before the arrival and after the end). `tools/09-install-music.py` encodes
+the wavs (Necromancers `tools/09`'s chain: ends trimmed at -60 dBFS with 5 / 50 ms fades so the cycle's restart has no
+gap, gain to a loudest-quarter RMS target, tanh soft clip past 0.6, lookahead limiter at -2.5 dBFS, 16-bit TPDF dither,
+xwmaencode 192 kbps, decoded back and asserted under full scale) into Patch Collection. Measured: Hidden Place -14.3 ->
+-13.1 dBFS (target -12, +2.3 dB; the limiter took the rest), Tension Bow -12.9 -> -11.9 dBFS (target -9.5, +3.4 dB; the
+track is mastered near full scale, so the limiter worked on 62% of it and the target was out of reach without pumping);
+Enderal's Bloodthirst / Prophet sit at -15.2 / -15.3, Zen's intense loops at -8.8. Both files in Patch Collection
+(`Music\Zenderal\FogWood\`), plugin rebuilt and deployed there. Unverified in game. To check: the run music from the
+arrival, Tension Bow cutting in as a god manifests and Hidden Place back at its death; whether the boss track wants more
+level (`--boss-db`) or the wave track the old in-combat gate.
 
 ## Postmortem: wave 10 skipped to 11 over Esara (2026-11-20)
 
