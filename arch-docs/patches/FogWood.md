@@ -1443,6 +1443,18 @@ only; `ZFW_ArenaQuest.pex` in Patch Collection. Unverified in game. To check: a 
 pairs after each clear, no `did not finish` line, and, if one appears, the step and ref it names and the wave going on.
 What to ask a reporter for: all four `Papyrus.*.log` files (they rotate per launch) and whether they play co-op.
 
+## The god rose out of a chest (2026-12-07 night)
+
+Curator, mid-run: "make sure random chests don't spawn on top of where the Lightborn appear. my current run all of them
+are rising from a chest. it looks awful". `ManifestSpot` picked the Lightborn's vertex among the 40 cache markers and the
+12 spawn markers (the one most in front of the player, 350-900 units out) without looking at `CacheUsed`, and
+`PlaceChests` puts a Fogbound Cache exactly on a cache marker: 6 at the start and 3 after every boss wave, kept for the
+run, so by wave 35 some 27 of the 40 markers carry one and almost every pick in range did. Now a cache marker whose
+`CacheUsed` entry is set is skipped (the chest sits on it; lantern posts stand on lattice cell centres, 128 clear of
+every vertex, and need no check), and the pick is traced: `ZFW: manifest spot <ref> at N units, K cache markers with
+chests skipped`. Chests placed later (after the god's wave is cleared) may land where it stood: it has moved on by then.
+Script `BUILD` 2026-12-07f. Unverified in game.
+
 ## Boss music on the Lightborn waves (2026-11-21)
 
 The curator: "can we add boss music and which enderal music would you recommend?" Enderal has one boss theme of its

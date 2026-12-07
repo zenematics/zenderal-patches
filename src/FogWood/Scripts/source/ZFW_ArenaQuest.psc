@@ -236,7 +236,7 @@ Float Property PLACE_TIMEOUT = 120.0 AutoReadOnly
  a second wave on top of a slow one (2026-12-07: 20-30 placements of ~12 latent calls each outlast TICK_TIMEOUT on a slow
  machine, and the second SpawnWave overwrote the first's slots - its actors stayed alive and off the books). Past this
  long the placing thread is taken for dead and the loop goes on.}
-String Property BUILD = "2026-12-07e" AutoReadOnly
+String Property BUILD = "2026-12-07f" AutoReadOnly
 {The script build, in the run's first log line and the stone's status line: a player's log says which build they ran.}
 Float Property WIPE_TIMEOUT = 30.0 AutoReadOnly
 {The wipe worker (OnWipe: corpse Disable/Delete, the doomed queue, drops, ground) has this long; past it the tick abandons
@@ -2935,7 +2935,9 @@ EndFunction
 
 ObjectReference Function ManifestSpot()
 	{The clear lattice vertex a Lightborn emerges on: a cache or spawn marker between MANIFEST_MIN and MANIFEST_MAX from
-	 the player, the one most in front of them (so the light is seen); none there, the nearest beyond MANIFEST_MIN.}
+	 the player, the one most in front of them (so the light is seen); none there, the nearest beyond MANIFEST_MIN.
+	 A cache marker holding a Fogbound Cache is skipped (2026-12-07, curator: "all of them are rising from a chest. it
+	 looks awful": by wave 35 some 27 of the 40 markers carry one, and the pick had not looked).}
 	Float fx = Math.Sin(PlayerRef.GetAngleZ())
 	Float fy = Math.Cos(PlayerRef.GetAngleZ())
 	Float px = PlayerRef.GetPositionX()
@@ -2945,16 +2947,25 @@ ObjectReference Function ManifestSpot()
 	ObjectReference nearest = None
 	Float nearestD = 1000000.0
 	Int n = CacheMarkers.Length + SpawnMarkers.Length
+	Int skipped = 0
 	Int i = 0
 	While i < n
 		ObjectReference m
 		If i < CacheMarkers.Length
-			m = CacheMarkers[i]
+			If CacheUsed && i < CacheUsed.Length && CacheUsed[i]
+				m = None                        ; a chest stands on this vertex: the god will not rise out of it
+				skipped += 1
+			Else
+				m = CacheMarkers[i]
+			EndIf
 		Else
 			m = SpawnMarkers[i - CacheMarkers.Length]
 		EndIf
-		Float d = m.GetDistance(PlayerRef)
-		If d >= MANIFEST_MIN
+		Float d = 0.0
+		If m != None
+			d = m.GetDistance(PlayerRef)
+		EndIf
+		If m != None && d >= MANIFEST_MIN
 			If d < nearestD
 				nearest = m
 				nearestD = d
@@ -2975,6 +2986,7 @@ ObjectReference Function ManifestSpot()
 	If best == None
 		best = SpawnMarkers[0]
 	EndIf
+	Debug.Trace("ZFW: manifest spot " + best + " at " + (best.GetDistance(PlayerRef) as Int) + " units, " + skipped + " cache markers with chests skipped")
 	Return best
 EndFunction
 
