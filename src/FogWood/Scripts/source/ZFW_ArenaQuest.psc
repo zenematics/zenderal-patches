@@ -230,6 +230,13 @@ Float Property STALL_SECONDS = 60.0 AutoReadOnly
 {No kill for this long with LAST_FEW or fewer alive: every remaining spawn that cannot see the player is brought
  to them, wherever it stands (NO_KILL_SECONDS only fetches the far ones), and a spawn bleeding out at 0 Health is
  killed outright (an essential base never dies on its own). Each is logged.}
+Float Property PLACE_TIMEOUT = 120.0 AutoReadOnly
+{SpawnWave holds the wave logic (Placing) while it places a wave: a tick that takes over after TICK_TIMEOUT must not start
+ a second wave on top of a slow one (2026-12-07: 20-30 placements of ~12 latent calls each outlast TICK_TIMEOUT on a slow
+ machine, and the second SpawnWave overwrote the first's slots - its actors stayed alive and off the books). Past this
+ long the placing thread is taken for dead and the loop goes on.}
+String Property BUILD = "2026-12-07c" AutoReadOnly
+{The script build, in the run's first log line and the stone's status line: a player's log says which build they ran.}
 Float Property TICK_TIMEOUT = 30.0 AutoReadOnly
 {A tick that has not finished in this long died of an error (its InTick flag never cleared): the next one runs.}
 Float Property MANIFEST_TIMEOUT = 120.0 AutoReadOnly
@@ -396,6 +403,9 @@ ObjectReference StoneBeaconRef = None            ; the exit stone's beacon beam 
 ObjectReference StoneBeaconLightRef = None
 Int StallTraces = 0                             ; per wave: how many times the remaining spawns were logged
 Float TickStarted = 0.0
+Bool Placing = False                            ; SpawnWave is placing a wave (PLACE_TIMEOUT)
+Float PlacingStarted = 0.0
+Int LoadedCount = 0                             ; living spawns with 3D, counted by ProcessDeaths each tick
 Int EPRank = 0
 Actor[] Spawned
 Bool[] SpawnedElite
@@ -838,6 +848,7 @@ Function OnGameLoaded()
 		InTick = False
 		Busy = False                            ; a save made inside StartRun/EndRun kept it: every tick and the stone returned at once
 		TickStarted = 0.0
+		Placing = False
 		If Manifesting
 			ManifestStarted = now               ; the old session's stamp never timed out (the clock restarts at 0 each launch): every
 		EndIf                                   ; tick returned early, no wave came and the stone's call was ignored (users, 2026-12-07)
@@ -917,6 +928,7 @@ Function StoneActivated(ObjectReference akStone)
 	EndIf
 	If Running || PlayerRef.GetWorldSpace() == FogWoodWorld
 		If Running && RunMsg != None
+			RunStatus(akStone)
 			Int choice = RunMsg.Show()
 			If choice == 0
 				GatherToStone(akStone)
@@ -939,6 +951,46 @@ Function StoneActivated(ObjectReference akStone)
 			EndIf
 		EndIf
 	EndIf
+EndFunction
+
+Function RunStatus(ObjectReference akStone)
+	{One line of the run's state on the stone's activation (notification + log), so a player can report a dead wave
+	 without a log (2026-12-07): the wave, the books, how many have 3D, how many are disabled, the nearest, the clocks.}
+	Int listed = 0
+	Int loaded = 0
+	Int disabled = 0
+	Float nearest = -1.0
+	Int i = 0
+	While i < Spawned.Length
+		Actor a = Spawned[i]
+		If a != None && !a.IsDead()
+			listed += 1
+			If a.Is3DLoaded()
+				loaded += 1
+			EndIf
+			If a.IsDisabled()
+				disabled += 1
+			EndIf
+			Float d = a.GetDistance(PlayerRef)
+			If nearest < 0.0 || d < nearest
+				nearest = d
+			EndIf
+		EndIf
+		i += 1
+	EndWhile
+	Float now = Utility.GetCurrentRealTime()
+	String line = "Wave " + Wave + ": " + listed + " listed, " + loaded + " loaded, " + disabled + " disabled, nearest " + (nearest as Int)
+	If !WaveActive
+		line += "; next wave in " + ((NextWaveAt - now) as Int) + " s"
+	EndIf
+	If Manifesting
+		line += "; a god emerges (" + ((now - ManifestStarted) as Int) + " s)"
+	EndIf
+	If Placing
+		line += "; placing (" + ((now - PlacingStarted) as Int) + " s)"
+	EndIf
+	Debug.Notification(line)
+	Debug.Trace("ZFW status (build " + BUILD + ", stone " + akStone + "): " + line + "; active " + WaveActive + ", busy " + Busy + ", in tick " + InTick + ", gather asked " + GatherAsked)
 EndFunction
 
 Function StartRun()
@@ -1002,7 +1054,8 @@ Function StartRun()
 	PlaceChests(CHESTS_AT_START)
 	ShowBanner(OBJ_START)
 	PlaceStoneBeacon()
-	Debug.Trace("ZFW: run started")
+	Placing = False
+	Debug.Trace("ZFW: run started: script build " + BUILD + ", co-op plugin " + Game.IsPluginInstalled("SkyrimTogether.esp") + ", dev plugin " + Game.IsPluginInstalled(DEV_PLUGIN_FILE) + ", " + SpawnMarkers.Length + " spawn markers, " + CacheMarkers.Length + " cache markers, tier 1 themes " + Tier1.GetSize() + ", in the wood " + (PlayerRef.GetWorldSpace() == FogWoodWorld) + ", " + Spawned.Length + " slots")
 	If DevMode()
 		Debug.Notification("Fog Wood dev mode: console and god mode allowed")
 		Debug.Trace("ZFW: dev mode (" + DEV_PLUGIN_FILE + " loaded, ZFW_DevMode 1): the console does not end this run and god mode is not refused")
@@ -1021,6 +1074,7 @@ Function EndRun(Bool abDied)
 	Running = False
 	WaveActive = False
 	Manifesting = False
+	Placing = False
 	RunMusic(False)
 	UnregisterForMenu("Console")
 	HideBanner()
@@ -1137,6 +1191,11 @@ Function Tick()
 		Int alive = ProcessDeaths()
 		If alive == 0
 			WaveCleared()
+		ElseIf LoadedCount == 0 && Utility.GetCurrentRealTime() - LastKillAt > NO_KILL_SECONDS && Utility.GetCurrentRealTime() - LastGatherAt > NO_KILL_SECONDS
+			Debug.Trace("ZFW: wave " + Wave + ": " + alive + " on the books and none has 3D for " + (NO_KILL_SECONDS as Int) + " s: brought to the player and audited")
+			TraceSpawns("unloaded")
+			GatherLastFew(alive, True)
+			LastGatherAt = Utility.GetCurrentRealTime()
 		ElseIf alive <= LAST_FEW && Utility.GetCurrentRealTime() - LastKillAt > NO_KILL_SECONDS && Utility.GetCurrentRealTime() - LastGatherAt > NO_KILL_SECONDS
 			Bool stalled = Utility.GetCurrentRealTime() - LastKillAt > STALL_SECONDS
 			If StallTraces < 3
@@ -1151,7 +1210,11 @@ Function Tick()
 		If CorpseCount > 0 && Utility.GetCurrentRealTime() >= CorpseWipeAt
 			ClearCorpses()                      ; the ground is cleaned each wave (curator, 2026-11-09)
 		EndIf
-		If Utility.GetCurrentRealTime() >= NextWaveAt
+		If Placing && Utility.GetCurrentRealTime() - PlacingStarted > PLACE_TIMEOUT
+			Debug.Trace("ZFW: wave " + Wave + "'s placing did not finish in " + PLACE_TIMEOUT + " s; the loop takes over")
+			Placing = False
+		EndIf
+		If !Placing && Utility.GetCurrentRealTime() >= NextWaveAt
 			ClearCorpses()
 			ClearDrops()
 			SweepGround()
@@ -1164,6 +1227,7 @@ Int Function ProcessDeaths()
 	{Counts the living; a dead spawn is stripped, drops its loot once, leaves its alias and joins the corpse list;
 	 a live one is kept on the player.}
 	Int alive = 0
+	LoadedCount = 0
 	Int i = 0
 	While i < Spawned.Length
 		Actor a = Spawned[i]
@@ -1182,6 +1246,9 @@ Int Function ProcessDeaths()
 				Spawned[i] = None
 			Else
 				alive += 1
+				If a.Is3DLoaded()
+					LoadedCount += 1
+				EndIf
 				If a.IsDisabled()
 					a.Enable()                  ; 2026-12-07: a spawn a save or an error left disabled stands invisible and never dies
 					If TraceBudget > 0
@@ -1282,6 +1349,8 @@ EndFunction
 Function SpawnWave(Int aiWave)
 	Wave = aiWave
 	CurrentWave.SetValue(aiWave)
+	Placing = True
+	PlacingStarted = Utility.GetCurrentRealTime()
 	If aiWave > BestWave.GetValue() as Int
 		BestWave.SetValue(aiWave)
 	EndIf
@@ -1290,12 +1359,20 @@ Function SpawnWave(Int aiWave)
 	Int lb = LightbornWave(aiWave)
 	If lb >= 0
 		SpawnLightborn(lb)
+		Placing = False
 		Return
 	EndIf
 	FormList theme = PickTheme(TierFor(aiWave))
 	FormList regulars = theme.GetAt(0) as FormList
 	FormList elites = theme.GetAt(1) as FormList
 	FormList bosses = theme.GetAt(2) as FormList
+	If theme == None || regulars == None || regulars.GetSize() == 0
+		Debug.Trace("ZFW: wave " + aiWave + ": no theme to spawn (tier " + TierFor(aiWave) + ", theme " + theme + ", regulars " + regulars + "); the next wave is tried in " + (NEXT_WAVE_DELAY as Int) + " s")
+		Debug.Notification("The fog brought nothing: wave " + aiWave + " has no theme. Report this on the Discord with your Papyrus log.")
+		NextWaveAt = Utility.GetCurrentRealTime() + NEXT_WAVE_DELAY
+		Placing = False
+		Return
+	EndIf
 	String shown = theme.GetAt(3).GetName()
 	Float pack = (theme.GetAt(4) as GlobalVariable).GetValue()
 	Bool bossWave = (aiWave % BOSS_EVERY) == 0
@@ -1320,9 +1397,11 @@ Function SpawnWave(Int aiWave)
 	Int[] order = ShuffledMarkers()
 	Int nMarkers = SpawnMarkers.Length
 	String bossName = ""
+	Int placed = 0
 	Int i = 0
 	While i < count && i < Spawned.Length
 		If !Running || Busy
+			Placing = False
 			Return                              ; the run ended under us (alias bleedout, console): place no more
 		EndIf
 		ObjectReference marker = SpawnMarkers[order[i % nMarkers]]
@@ -1338,7 +1417,12 @@ Function SpawnWave(Int aiWave)
 		; placed DISABLED: a live spawn runs its own AI with its own factions at once, and two species next
 		; to each other were already fighting before Prepare reached them (a fight survives the faction change)
 		Actor a = marker.PlaceAtMe(base, 1, False, True) as Actor
+		If a == None && TraceBudget > 0
+			TraceBudget -= 1
+			Debug.Trace("ZFW: wave " + aiWave + ": nothing placed at marker " + marker + " from base " + base + " (pool " + pool + ", " + pool.GetSize() + " entries)")
+		EndIf
 		If a != None
+			placed += 1
 			If i >= nMarkers                    ; second and third spawn on a marker: spread them out
 				a.SetPosition(marker.GetPositionX() + Utility.RandomFloat(-SPREAD, SPREAD), marker.GetPositionY() + Utility.RandomFloat(-SPREAD, SPREAD), marker.GetPositionZ())
 			EndIf
@@ -1346,11 +1430,11 @@ Function SpawnWave(Int aiWave)
 			If boss
 				bossName = a.GetDisplayName()
 			EndIf
+			a.Enable()
 			ReferenceAlias slot = GetAlias(i + 1) as ReferenceAlias
 			If slot != None
-				slot.ForceRefTo(a)
+				slot.ForceRefTo(a)                ; after Enable (2026-12-07): an alias without Allow Disabled takes no disabled reference
 			EndIf
-			a.Enable()
 			a.IgnoreFriendlyHits()                ; again once the actor runs: set on a disabled actor it may not have taken
 			a.RestoreActorValue("Health", 100000.0)
 			a.StartCombat(PlayerRef)
@@ -1365,8 +1449,14 @@ Function SpawnWave(Int aiWave)
 		i += 1
 	EndWhile
 	If !Running || Busy
+		Placing = False
 		Return
 	EndIf
+	Debug.Trace("ZFW: wave " + aiWave + ": placed " + placed + " of " + count + " " + shown + " (regulars " + regulars.GetSize() + ", elites " + elites.GetSize() + ", bosses " + bosses.GetSize() + ") in " + ((Utility.GetCurrentRealTime() - PlacingStarted) as Int) + " s")
+	If placed == 0
+		Debug.Notification("The fog brought nothing: wave " + aiWave + " placed no enemies. Report this on the Discord with your Papyrus log.")
+	EndIf
+	Placing = False
 	WaveActive = True
 	LastKillAt = Utility.GetCurrentRealTime()
 	LastGatherAt = 0.0

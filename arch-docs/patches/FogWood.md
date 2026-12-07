@@ -1356,6 +1356,53 @@ game. To check: a save made during a Lightborn's rise, reloaded, with the `loade
 on a stuck wave, the stone's call, then `N of M spawns stand at the stone after the audit`, the `off the books` lines naming
 what was wrong, and either the ring filled or the wave forced on.
 
+## The users' dead waves on a fresh run (2026-12-07 evening)
+
+Curator: "the waves not spawning feedback from other users ... on a fresh run". Not the reload case above, then. What
+was checked, so nobody checks it again: the shipped **Patch Collection 2.7.1** (Nexus 1128, uploaded 2026-12-07 14:28Z,
+reinstalled here 14:53) carries the same `Zenderal - Fog Wood.esp` and the same scripts as the live copy except
+`ZFW_ArenaQuest.pex`, which is commit 9a4517fb's (everything up to the beacon; the morning's audit came after the
+upload). The entry, spawn and cache markers are persistent refs in the worldspace's persistent cell and the quest's
+`SpawnMarkers` / `CacheMarkers` / `EntryMarker` / `Themes` / `Tier*` property values have not changed since the first commit
+(8c356d31, 2026-11-07); every later property was *added* (a new property is filled from the plugin on load; only a changed
+value is kept by a save). The Rogue's "Take me" path runs `StartRun` with no `QUEST_VERSION` restart check (only the stone's
+`OnActivate` has one, and the Vyn stone is gone), but nothing a stale instance captured decides the spawning. No script
+mutates a theme FormList. `SpawnWave` itself places on persistent markers from the tier's lists, in the same cells the
+grid loads, and `WatchFar` pulls every spawn farther than 1800 to the player after 5 ticks, so a wave that was placed
+cannot stay out of sight. Co-op was looked at too: patch 0012 removes a *disabled* temporary actor server-wide, and the
+arena places every spawn disabled first; but Skyrim Together's `DiscoveryService::VisitForms` only discovers actors in
+the high process list **with 3D**, so a disabled placement is never requested from the server and the rule cannot fire on
+a fresh spawn (the shipped co-op exe is the 0012 build, md5 634a9977). **Users' installs write a Papyrus log**: the shipped
+profile `Enderal.ini` has `bEnableLogging=1` / `bEnableTrace=1`, so a reporter's `Documents\My Games\Skyrim Special
+Edition\Logs\Script\Papyrus.0.log` (OneDrive variant possible) is the evidence to ask for, with whether they play the
+co-op profile.
+
+**The one machine-dependent hole, closed.** `OnUpdate`'s takeover after `TICK_TIMEOUT` (30 s) was written for a tick that
+died; a *slow* `SpawnWave` outlasts it too: 20-30 placements of ~12 latent calls each take ~5-8 s here and 30 s+ on a slow
+machine (Papyrus runs per real frame; frame generation does not help it), and the takeover tick saw no active wave,
+`NextWaveAt` passed, and started `SpawnWave(Wave + 1)` on top of the running one: the second overwrote `Spawned[i]` from
+slot 0, so the first wave's actors stayed alive and off the books, `Wave` jumped, and whatever was listed decided the
+clear. `Placing` is now set for the whole of `SpawnWave` (cleared on every exit) and the tick starts no wave while it is
+up; `PLACE_TIMEOUT` 120 s takes a placing thread for dead. Reset in `StartRun`, `EndRun` and `OnGameLoaded`.
+
+**Evidence for the next report.** The run's first line is `ZFW: run started: script build <BUILD>, co-op plugin <bool>,
+dev plugin <bool>, N spawn markers, N cache markers, tier 1 themes N, in the wood <bool>, N slots` (`BUILD` is a constant
+stamped per script build: `2026-12-07c` now). Every horde wave logs `ZFW: wave N: placed P of C <theme> (regulars R, elites
+E, bosses B) in S s`, a marker/base that placed nothing is logged (budgeted), and a wave that placed nothing, or found no
+theme, shows **"The fog brought nothing: wave N ... Report this on the Discord with your Papyrus log."** The stone's
+activation during a run first shows and logs a status line (`RunStatus`): `Wave N: L listed, D loaded, X disabled, nearest
+U; next wave in S s / a god emerges (S s) / placing (S s)`, with `active`, `busy`, `in tick` and `gather asked` in the log
+line, so a screenshot of the stone's menu carries the state even without a log. And `ProcessDeaths` counts the living
+with 3D (`LoadedCount`): a wave with spawns on the books and **none loaded for 20 s** is traced (`TraceSpawns("unloaded")`),
+brought to the player and audited (`GatherLastFew(alive, True)`), whatever its size (the stall path needed 3 or fewer).
+
+**ForceRefTo after Enable.** The 40 spawn aliases are `Optional` only, without *Allow Disabled*, and `SpawnWave` forced each
+spawn into its alias while the actor was still disabled; the CK's rule is that an alias without that flag does not take a
+disabled reference, so the alias (its sandbox `PackageData`, its `OnHit` evidence) very likely never filled - which would
+be why no `ZFW hit:` line was ever seen. The force now follows `Enable()`. The Lightborn's force (slot 1, while disabled)
+is left as it was, deliberately: a package the god never had is not a change to make blind. Script only;
+`ZFW_ArenaQuest.pex` in Patch Collection. Unverified in game.
+
 ## Boss music on the Lightborn waves (2026-11-21)
 
 The curator: "can we add boss music and which enderal music would you recommend?" Enderal has one boss theme of its
