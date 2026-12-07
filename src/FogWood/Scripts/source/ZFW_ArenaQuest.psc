@@ -235,8 +235,13 @@ Float Property PLACE_TIMEOUT = 120.0 AutoReadOnly
  a second wave on top of a slow one (2026-12-07: 20-30 placements of ~12 latent calls each outlast TICK_TIMEOUT on a slow
  machine, and the second SpawnWave overwrote the first's slots - its actors stayed alive and off the books). Past this
  long the placing thread is taken for dead and the loop goes on.}
-String Property BUILD = "2026-12-07c" AutoReadOnly
+String Property BUILD = "2026-12-07d" AutoReadOnly
 {The script build, in the run's first log line and the stone's status line: a player's log says which build they ran.}
+Float Property WIPE_TIMEOUT = 30.0 AutoReadOnly
+{The wipe worker (OnWipe: corpse Disable/Delete, the doomed queue, drops, ground) has this long; past it the tick abandons
+ it, logs the step and ref it was on, and never touches that ref again (RememberHung). 2026-12-07: two players' waves
+ cleared and no next wave came - a latent call in the wipe that never returned had hung the tick, and every TICK_TIMEOUT
+ takeover re-entered it. The tick no longer waits on any Disable or Delete.}
 Float Property TICK_TIMEOUT = 30.0 AutoReadOnly
 {A tick that has not finished in this long died of an error (its InTick flag never cleared): the next one runs.}
 Float Property MANIFEST_TIMEOUT = 120.0 AutoReadOnly
@@ -406,6 +411,19 @@ Float TickStarted = 0.0
 Bool Placing = False                            ; SpawnWave is placing a wave (PLACE_TIMEOUT)
 Float PlacingStarted = 0.0
 Int LoadedCount = 0                             ; living spawns with 3D, counted by ProcessDeaths each tick
+Bool Wiping = False                             ; the wipe worker (OnWipe) is running (WIPE_TIMEOUT)
+Float WipeStarted = 0.0
+String WipeStep = ""                            ; what the worker is doing, for the timeout's trace
+ObjectReference WipeRef = None                  ; the ref the worker is acting on
+Bool DropsAsked = False                         ; the next wipe also rotates the drops (a new wave)
+Bool GroundAsked = False                        ; ... and sweeps the ground
+Actor[] ToWipe                                  ; corpses handed to the worker by ClearCorpses (the tick never Disables)
+Int ToWipeCount = 0
+String TickStep = ""                            ; what the tick is doing, for the takeover's trace
+ObjectReference TickRef = None                  ; the ref the tick is acting on
+ObjectReference[] HungRefs                      ; refs whose latent call hung a tick or the wipe: never touched again this run
+String[] HungSteps                              ; the step each hung at (a ref-less step is skipped for the run)
+Int HungCount = 0
 Int EPRank = 0
 Actor[] Spawned
 Bool[] SpawnedElite
@@ -463,6 +481,8 @@ Event OnInit()
 	LastY = new Float[40]
 	StillFor = new Int[40]
 	FarFor = new Int[40]
+	ToWipe = new Actor[80]
+	RegisterForModEvent("ZFW_Wipe", "OnWipe")
 	RegisterForSingleUpdate(3.0)
 EndEvent
 
@@ -849,6 +869,8 @@ Function OnGameLoaded()
 		Busy = False                            ; a save made inside StartRun/EndRun kept it: every tick and the stone returned at once
 		TickStarted = 0.0
 		Placing = False
+		Wiping = False                          ; the worker thread did not survive the load
+		RegisterForModEvent("ZFW_Wipe", "OnWipe")
 		If Manifesting
 			ManifestStarted = now               ; the old session's stamp never timed out (the clock restarts at 0 each launch): every
 		EndIf                                   ; tick returned early, no wave came and the stone's call was ignored (users, 2026-12-07)
@@ -989,6 +1011,12 @@ Function RunStatus(ObjectReference akStone)
 	If Placing
 		line += "; placing (" + ((now - PlacingStarted) as Int) + " s)"
 	EndIf
+	If Wiping
+		line += "; wiping (" + WipeStep + ", " + ((now - WipeStarted) as Int) + " s)"
+	EndIf
+	If HungCount > 0
+		line += "; " + HungCount + " hung"
+	EndIf
 	Debug.Notification(line)
 	Debug.Trace("ZFW status (build " + BUILD + ", stone " + akStone + "): " + line + "; active " + WaveActive + ", busy " + Busy + ", in tick " + InTick + ", gather asked " + GatherAsked)
 EndFunction
@@ -1055,6 +1083,16 @@ Function StartRun()
 	ShowBanner(OBJ_START)
 	PlaceStoneBeacon()
 	Placing = False
+	Wiping = False
+	DropsAsked = False
+	GroundAsked = False
+	ToWipeCount = 0
+	TickStep = ""
+	TickRef = None
+	HungRefs = new ObjectReference[8]
+	HungSteps = new String[8]
+	HungCount = 0
+	RegisterForModEvent("ZFW_Wipe", "OnWipe")
 	Debug.Trace("ZFW: run started: script build " + BUILD + ", co-op plugin " + Game.IsPluginInstalled("SkyrimTogether.esp") + ", dev plugin " + Game.IsPluginInstalled(DEV_PLUGIN_FILE) + ", " + SpawnMarkers.Length + " spawn markers, " + CacheMarkers.Length + " cache markers, tier 1 themes " + Tier1.GetSize() + ", in the wood " + (PlayerRef.GetWorldSpace() == FogWoodWorld) + ", " + Spawned.Length + " slots")
 	If DevMode()
 		Debug.Notification("Fog Wood dev mode: console and god mode allowed")
@@ -1081,7 +1119,7 @@ Function EndRun(Bool abDied)
 	Game.FadeOutGame(True, True, 0.0, 1.0)
 	Utility.Wait(1.0)
 	ClearSpawns()
-	ClearCorpses()
+	ClearCorpses(True)
 	ClearDrops()
 	ClearChests()
 	ClearLanterns()
@@ -1137,7 +1175,9 @@ Event OnUpdate()
 		If now - TickStarted < TICK_TIMEOUT
 			Return                              ; the previous tick is still running (placing a wave takes seconds)
 		EndIf
-		Debug.Trace("ZFW: a tick did not finish in " + TICK_TIMEOUT + " s; the loop takes over")
+		Debug.Trace("ZFW: a tick did not finish in " + TICK_TIMEOUT + " s at " + TickStep + " on " + TickRef + " (wave " + Wave + "); the loop takes over, and that is never touched again")
+		Debug.Notification("The fog stumbled (" + TickStep + ") and goes on.")
+		RememberHung(TickStep, TickRef)
 	EndIf
 	InTick = True                               ; Papyrus runs every event on its own thread: without this flag the tick
 	TickStarted = now                           ; that arrived while SpawnWave was still placing saw no active wave and
@@ -1147,10 +1187,15 @@ EndEvent
 
 Function Tick()
 	{One second of the run. Never two at once: OnUpdate's InTick guard.}
-	DeleteDoomed()                              ; the bodies ClearCorpses() disabled on the previous tick
+	If Wiping && Utility.GetCurrentRealTime() - WipeStarted > WIPE_TIMEOUT
+		Debug.Trace("ZFW: the wipe did not finish in " + WIPE_TIMEOUT + " s at " + WipeStep + " on " + WipeRef + "; abandoned, and that is never touched again")
+		RememberHung(WipeStep, WipeRef)
+		Wiping = False
+	EndIf
 	If Busy
 		Return
 	EndIf
+	StartWipe(0)                                ; whatever Doom/DoomRef queued, and the asks: on the worker, never on this thread
 	If PlayerRef.GetWorldSpace() != FogWoodWorld
 		EndRun(False)                           ; the player left by other means
 		Return
@@ -1160,6 +1205,8 @@ Function Tick()
 		EndRun(False)
 		Return
 	EndIf
+	TickStep = "beacon"
+	TickRef = None
 	PlaceStoneBeacon()                          ; idempotent: back if a load or a cell purge took it
 	If Outside(PlayerRef)
 		Debug.Notification("The fog turns you back.")
@@ -1179,6 +1226,7 @@ Function Tick()
 	If GatherAsked
 		GatherAsked = False
 		If WaveActive && GatherStone != None
+			TickStep = "GatherAll"
 			GatherAll(GatherStone)
 		Else
 			Debug.Trace("ZFW: the stone called between waves: the next wave comes")
@@ -1188,12 +1236,16 @@ Function Tick()
 		GatherStone = None
 	EndIf
 	If WaveActive
+		TickStep = "ProcessDeaths"
+		TickRef = None
 		Int alive = ProcessDeaths()
 		If alive == 0
+			TickStep = "WaveCleared"
 			WaveCleared()
 		ElseIf LoadedCount == 0 && Utility.GetCurrentRealTime() - LastKillAt > NO_KILL_SECONDS && Utility.GetCurrentRealTime() - LastGatherAt > NO_KILL_SECONDS
 			Debug.Trace("ZFW: wave " + Wave + ": " + alive + " on the books and none has 3D for " + (NO_KILL_SECONDS as Int) + " s: brought to the player and audited")
 			TraceSpawns("unloaded")
+			TickStep = "GatherLastFew"
 			GatherLastFew(alive, True)
 			LastGatherAt = Utility.GetCurrentRealTime()
 		ElseIf alive <= LAST_FEW && Utility.GetCurrentRealTime() - LastKillAt > NO_KILL_SECONDS && Utility.GetCurrentRealTime() - LastGatherAt > NO_KILL_SECONDS
@@ -1203,6 +1255,7 @@ Function Tick()
 				Debug.Trace("ZFW: wave " + Wave + ": " + alive + " left, no kill for " + ((Utility.GetCurrentRealTime() - LastKillAt) as Int) + " s, stalled " + stalled)
 				TraceSpawns("left")
 			EndIf
+			TickStep = "GatherLastFew"
 			GatherLastFew(alive, stalled)
 			LastGatherAt = Utility.GetCurrentRealTime()
 		EndIf
@@ -1215,9 +1268,11 @@ Function Tick()
 			Placing = False
 		EndIf
 		If !Placing && Utility.GetCurrentRealTime() >= NextWaveAt
+			DropsAsked = True                   ; the worker rotates the drops and sweeps the ground beside the placing
+			GroundAsked = True
 			ClearCorpses()
-			ClearDrops()
-			SweepGround()
+			TickStep = "SpawnWave"
+			TickRef = None
 			SpawnWave(Wave + 1)
 		EndIf
 	EndIf
@@ -1237,7 +1292,12 @@ Int Function ProcessDeaths()
 				If RemembranceEffect != None && PlayerRef.HasMagicEffect(RemembranceEffect)
 					PlayerRef.RestoreActorValue("Health", LB_HEALTH_ON_KILL * PlayerRef.GetBaseActorValue("Health"))
 				EndIf
-				GiveDrops(a, SpawnedElite[i], SpawnedBoss[i])
+				TickRef = a
+				TickStep = "GiveDrops"
+				If !IsHung(a)
+					GiveDrops(a, SpawnedElite[i], SpawnedBoss[i])
+				EndIf
+				TickStep = "ProcessDeaths"
 				ClearSlot(i)
 				If CorpseCount < Corpses.Length
 					Corpses[CorpseCount] = a
@@ -1261,12 +1321,17 @@ Int Function ProcessDeaths()
 						WoundedSaid = True
 						SayLine(a, 2, TopicWounded)
 					EndIf
-					If Outside(a)                   ; knocked through the edge wall: the player cannot follow
-						Relocate(a)
+					TickRef = a
+					TickStep = "watch"
+					If !IsHung(a)
+						If Outside(a)               ; knocked through the edge wall: the player cannot follow
+							Relocate(a)
+						EndIf
+						Refocus(a)
+						WatchStuck(a, i)
+						WatchFar(a, i)
 					EndIf
-					Refocus(a)
-					WatchStuck(a, i)
-					WatchFar(a, i)
+					TickStep = "ProcessDeaths"
 				EndIf
 			EndIf
 		EndIf
@@ -1355,7 +1420,12 @@ Function SpawnWave(Int aiWave)
 		BestWave.SetValue(aiWave)
 	EndIf
 	ApplyDarkness(aiWave)
-	PlaceLanterns()
+	TickStep = "PlaceLanterns"
+	TickRef = None
+	If !IsHungStep("PlaceLanterns")
+		PlaceLanterns()
+	EndIf
+	TickStep = "SpawnWave"
 	Int lb = LightbornWave(aiWave)
 	If lb >= 0
 		SpawnLightborn(lb)
@@ -1405,6 +1475,8 @@ Function SpawnWave(Int aiWave)
 			Return                              ; the run ended under us (alias bleedout, console): place no more
 		EndIf
 		ObjectReference marker = SpawnMarkers[order[i % nMarkers]]
+		TickStep = "placing"
+		TickRef = marker
 		Bool boss = bossWave && i == 0
 		Bool elite = !boss && i >= count - nElites
 		FormList pool = regulars
@@ -1696,7 +1768,8 @@ Function GatherLastFew(Int aiAlive, Bool abStalled)
 	Int i = 0
 	While i < Spawned.Length
 		Actor a = Spawned[i]
-		If a != None && !a.IsDead()
+		If a != None && !a.IsDead() && !IsHung(a)
+			TickRef = a
 			If a.GetActorValue("Health") <= 0.0
 				If abStalled
 					Debug.Trace("ZFW: " + a.GetDisplayName() + " (" + a + ") bleeds out at 0 Health and will not die: killed")
@@ -1756,7 +1829,8 @@ Int Function AuditSpawns(String asWhy, ObjectReference akStone)
 	Int i = 0
 	While i < Spawned.Length
 		Actor a = Spawned[i]
-		If a != None && !a.IsDead()
+		If a != None && !a.IsDead() && !IsHung(a)
+			TickRef = a
 			String why = ""
 			If a.IsDeleted()
 				why = "deleted"
@@ -1859,7 +1933,7 @@ Function GatherAll(ObjectReference akStone)
 	i = 0
 	While i < Spawned.Length
 		Actor a = Spawned[i]
-		If a != None && !a.IsDead()
+		If a != None && !a.IsDead() && !IsHung(a)
 			GatherOne(a, akStone, k, n + minions)
 			k += 1
 		EndIf
@@ -1898,6 +1972,7 @@ Function GatherOne(Actor akActor, ObjectReference akStone, Int aiIndex, Int aiTo
 		TraceBudget -= 1
 		Debug.Trace("ZFW: gathered " + akActor.GetDisplayName() + " (" + akActor + ") from " + akActor.GetDistance(akStone) + " units off the stone to the ring at " + r)
 	EndIf
+	TickRef = akActor
 	akActor.MoveTo(akStone, r * Math.Cos(ang), r * Math.Sin(ang), GATHER_DROP, False)
 	akActor.StopCombat()
 	akActor.StartCombat(PlayerRef)
@@ -2024,23 +2099,149 @@ Function ClearSpawns()
 	EndWhile
 EndFunction
 
-Function ClearCorpses()
-	{The listed corpses, then every other dead arena actor in the wood (SweepCorpses). One trace per call, outside
-	 the budget: the 2026-11-10 log could not say whether the wipe ran, the target/hit traces had spent it.}
-	Int listed = CorpseCount
+Function ClearCorpses(Bool abNow = False)
+	{The listed corpses go to the wipe worker (OnWipe), which disables them, deletes them a second later, sweeps every
+	 other dead arena actor in the wood and, when asked, the drops and the ground; the tick never waits on a Disable or
+	 Delete (2026-12-07: a latent call in this wipe that never returned hung the tick for good - wave cleared, no next
+	 wave; two player reports, spiders and Vatyrs). abNow (EndRun): here and now, as before.}
+	If abNow
+		Int j = 0
+		While j < CorpseCount
+			If Corpses[j] != None
+				Doom(Corpses[j])
+				Corpses[j] = None
+			EndIf
+			j += 1
+		EndWhile
+		CorpseCount = 0
+		SweepCorpses()
+		Return
+	EndIf
+	If Wiping
+		Return                                  ; the worker is still on the last batch: these wait a tick
+	EndIf
+	If !ToWipe
+		ToWipe = new Actor[80]
+	EndIf
+	Int listed = 0
 	Int i = 0
 	While i < CorpseCount
-		If Corpses[i] != None
-			Doom(Corpses[i])
-			Corpses[i] = None
+		If Corpses[i] != None && ToWipeCount < ToWipe.Length
+			ToWipe[ToWipeCount] = Corpses[i]
+			ToWipeCount += 1
+			listed += 1
 		EndIf
+		Corpses[i] = None
 		i += 1
 	EndWhile
 	CorpseCount = 0
-	Int swept = SweepCorpses()
-	If listed > 0 || swept > 0
-		Debug.Trace("ZFW: doomed " + listed + " listed corpses, swept " + swept + " other dead arena actors")
+	StartWipe(listed)
+EndFunction
+
+Function StartWipe(Int aiListed)
+	{Starts the wipe worker when there is anything for it: handed corpses, the doomed queue, or the drop/ground asks.}
+	If Wiping
+		Return
 	EndIf
+	If ToWipeCount == 0 && DoomedCount == 0 && DoomedRefCount == 0 && !DropsAsked && !GroundAsked
+		Return
+	EndIf
+	Wiping = True
+	WipeStarted = Utility.GetCurrentRealTime()
+	WipeStep = "start"
+	WipeRef = None
+	If aiListed > 0 || DropsAsked || GroundAsked
+		Debug.Trace("ZFW: wipe asked: " + aiListed + " listed corpses, " + DoomedCount + " doomed, drops " + DropsAsked + ", ground " + GroundAsked)
+	EndIf
+	RegisterForModEvent("ZFW_Wipe", "OnWipe")
+	SendModEvent("ZFW_Wipe")
+EndFunction
+
+Event OnWipe(String asEventName, String asStringArg, Float afNumArg, Form akSender)
+	{The wipe worker, on its own thread (StartWipe). Every ref it acts on is in WipeRef, so an abandoned worker's
+	 culprit is known (Tick) and skipped from then on.}
+	Int disabled = 0
+	Int i = 0
+	WipeStep = "disable"
+	While i < ToWipeCount
+		Actor a = ToWipe[i]
+		If a != None
+			WipeRef = a
+			If !IsHung(a)
+				Doom(a)
+				disabled += 1
+			EndIf
+		EndIf
+		ToWipe[i] = None
+		i += 1
+	EndWhile
+	ToWipeCount = 0
+	Utility.Wait(1.0)                           ; Disable() and Delete() a second apart (Doom's rule)
+	WipeStep = "delete"
+	Int deleted = DoomedCount + DoomedRefCount
+	DeleteDoomed()
+	WipeStep = "sweep corpses"
+	WipeRef = None
+	Int swept = SweepCorpses()
+	If DropsAsked
+		DropsAsked = False
+		WipeStep = "drops"
+		ClearDrops()
+	EndIf
+	If GroundAsked
+		GroundAsked = False
+		WipeStep = "ground"
+		SweepGround()
+	EndIf
+	WipeStep = "done"
+	WipeRef = None
+	If disabled > 0 || deleted > 0 || swept > 0
+		Debug.Trace("ZFW: wipe done: " + disabled + " corpses disabled, " + deleted + " deleted, " + swept + " swept, in " + ((Utility.GetCurrentRealTime() - WipeStarted) as Int) + " s")
+	EndIf
+	Wiping = False
+EndEvent
+
+Function RememberHung(String asStep, ObjectReference akRef)
+	{A step (and the ref it was on) that hung a tick or the wipe worker: the last 8 are kept for the run.}
+	If !HungRefs
+		HungRefs = new ObjectReference[8]
+		HungSteps = new String[8]
+		HungCount = 0
+	EndIf
+	Int slot = HungCount % 8
+	HungRefs[slot] = akRef
+	HungSteps[slot] = asStep
+	HungCount += 1
+EndFunction
+
+Bool Function IsHung(ObjectReference akRef)
+	{True for a ref whose latent call hung a tick or the wipe this run: nothing touches it again.}
+	If !HungRefs || akRef == None
+		Return False
+	EndIf
+	Int i = 0
+	While i < HungRefs.Length
+		If HungRefs[i] == akRef
+			Return True
+		EndIf
+		i += 1
+	EndWhile
+	Return False
+EndFunction
+
+Bool Function IsHungStep(String asStep)
+	{True for a ref-less step that hung a tick this run (the lantern post): skipped for the run.}
+	If !HungSteps
+		Return False
+	EndIf
+	Int i = 0
+	While i < HungSteps.Length
+		If HungSteps[i] == asStep && HungRefs[i] == None
+			Return True
+		EndIf
+		i += 1
+	EndWhile
+	Return False
 EndFunction
 
 Int Function SweepCorpses()
@@ -2057,7 +2258,8 @@ Int Function SweepCorpses()
 	Int i = 0
 	While i < found.Length
 		Actor a = found[i] as Actor
-		If a != None && a != PlayerRef && !a.IsDisabled() && a.IsDead() && a.IsInFaction(ArenaFaction) && a.GetWorldSpace() == FogWoodWorld
+		If a != None && a != PlayerRef && !a.IsDisabled() && a.IsDead() && a.IsInFaction(ArenaFaction) && a.GetWorldSpace() == FogWoodWorld && !IsHung(a)
+			WipeRef = a
 			Doom(a)
 			swept += 1
 		EndIf
@@ -2107,7 +2309,10 @@ Function DeleteDoomed()
 	If Doomed
 		While i < DoomedCount
 			If Doomed[i] != None
-				Doomed[i].Delete()
+				WipeRef = Doomed[i]
+				If !IsHung(Doomed[i])
+					Doomed[i].Delete()
+				EndIf
 				Doomed[i] = None
 			EndIf
 			i += 1
@@ -2118,7 +2323,10 @@ Function DeleteDoomed()
 		i = 0
 		While i < DoomedRefCount
 			If DoomedRefs[i] != None
-				DoomedRefs[i].Delete()
+				WipeRef = DoomedRefs[i]
+				If !IsHung(DoomedRefs[i])
+					DoomedRefs[i].Delete()
+				EndIf
 				DoomedRefs[i] = None
 			EndIf
 			i += 1
@@ -2133,8 +2341,11 @@ Function RotateDrops()
 	Int i = 0
 	While i < OldDropCount
 		If OldDrops[i] != None
-			OldDrops[i].Disable()
-			OldDrops[i].Delete()
+			WipeRef = OldDrops[i]
+			If !IsHung(OldDrops[i])
+				OldDrops[i].Disable()
+				OldDrops[i].Delete()
+			EndIf
 			OldDrops[i] = None
 		EndIf
 		i += 1
@@ -2172,7 +2383,8 @@ Function SweepType(Int aiFormType)
 	Int i = 0
 	While i < found.Length
 		ObjectReference r = found[i]
-		If r != None && !r.IsDisabled() && r.GetWorldSpace() == FogWoodWorld
+		If r != None && !r.IsDisabled() && r.GetWorldSpace() == FogWoodWorld && !IsHung(r)
+			WipeRef = r
 			r.Disable()
 			r.Delete()
 			swept += 1

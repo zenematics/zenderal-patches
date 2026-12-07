@@ -1403,6 +1403,40 @@ be why no `ZFW hit:` line was ever seen. The force now follows `Enable()`. The L
 is left as it was, deliberately: a package the god never had is not a change to make blind. Script only;
 `ZFW_ArenaQuest.pex` in Patch Collection. Unverified in game.
 
+## The wipe worker: a cleared wave whose next never came (2026-12-07 night)
+
+Two reports the same evening narrowed the users' dead waves: GreaseLord ("I was fighting spiders the both times this
+occurred, the pc wasn't doing anything in particular since the wave had ended, and yes i did get a pop up saying i cleared
+it") and a second player on a Vatyr wave. So the wave CLEARED (`WaveCleared` ran: popup, blessing, banner) and the next
+never came, with the player idle. Between a clear and the next placement the tick does nothing but wipe: `DeleteDoomed` at
+its head, `ClearCorpses` (Disable each listed corpse, `SweepCorpses` over every dead arena actor in the wood) at
+`CorpseWipeAt`, then `ClearDrops` (Disable + Delete each old drop) and `SweepGround` (Disable + Delete every loose item,
+ammo, soul gem and potion within 6000) right before `SpawnWave`, which places the lantern post first. Every one of those
+is a latent call on a reference, and a latent call that never returns (a ref the engine is tearing down, a corpse the
+Dismembering Framework is rebuilding, a drop in a cell the player left) hangs its Papyrus thread for good. The
+`TICK_TIMEOUT` takeover then starts a fresh tick, which walks the same arrays and re-enters the same call on the same ref.
+The loop was dead with only "a tick did not finish in 30 s" lines in the log; the stone's call could not help because
+`AuditSpawns` leaves the dead to `ProcessDeaths`. The theme is coincidental (spider dismembering is shelved; DF has no
+spider data).
+
+The tick no longer waits on any Disable or Delete. `ClearCorpses` hands the listed corpses to `ToWipe` and `StartWipe`
+sends a mod event to the quest itself (`ZFW_Wipe` -> `OnWipe`), which runs on its own thread: Disable each handed corpse
+(`Doom`), wait 1 s, `DeleteDoomed`, `SweepCorpses`, and, when the tick asked for a new wave (`DropsAsked` / `GroundAsked`),
+`ClearDrops` + `SweepGround` beside the placing. `StartWipe(0)` runs every tick, so whatever any path `Doom`ed or `DoomRef`ed
+is deleted by the worker too; `EndRun` still wipes synchronously (`ClearCorpses(True)`). Past `WIPE_TIMEOUT` 30 s the tick
+abandons the worker (its thread stays hung, nothing waits on it) and logs the step and ref it was on.
+
+Every step records what it acts on: `TickStep` / `TickRef` on the tick (beacon, GatherAll, ProcessDeaths, GiveDrops,
+watch, WaveCleared, GatherLastFew, PlaceLanterns, placing with the marker, SpawnWave) and `WipeStep` / `WipeRef` on the
+worker (disable, delete, sweep corpses, drops, ground). A takeover now logs `ZFW: a tick did not finish in 30 s at <step>
+on <ref> (wave N); the loop takes over, and that is never touched again`, shows "The fog stumbled (<step>) and goes
+on." on screen, and `RememberHung` blacklists that ref (or the ref-less step, the lantern post) for the run: `IsHung` is
+checked before every GiveDrops, watcher, gather, audit, Doom, Delete and sweep on that ref, so the next tick cannot
+re-enter the same call. The stone's status line adds `wiping (<step>, S s)` and `N hung`. `BUILD` 2026-12-07d. Script
+only; `ZFW_ArenaQuest.pex` in Patch Collection. Unverified in game. To check: a run's log with `wipe asked` / `wipe done`
+pairs after each clear, no `did not finish` line, and, if one appears, the step and ref it names and the wave going on.
+What to ask a reporter for: all four `Papyrus.*.log` files (they rotate per launch) and whether they play co-op.
+
 ## Boss music on the Lightborn waves (2026-11-21)
 
 The curator: "can we add boss music and which enderal music would you recommend?" Enderal has one boss theme of its
