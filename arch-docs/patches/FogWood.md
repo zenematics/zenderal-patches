@@ -733,7 +733,8 @@ an open design question, not a bug of this build.
 | `0x4305` | The run's second track (2026-12-07 night): MUST `ZFW_LB_WaveTrack2` on `ZFW_LB_WaveMusic2.xwm` (AuraSound's "Bones"); `ZFW_LB_MusicWave` cycles it with the first |
 | `0x4306`–`0x430B` | A theme per god (2026-12-07 night): MUST `ZFW_LB_Track_<god>` for kinds 1–6 (Esara Unbroken Bow, Morala Arco Adagio, Irlanda Burning Strings, Saldrin Iron Arpeggio, Erodan Iron Storm, Malphas Broken Bow) on `ZFW_LB_Music_<god>.xwm`; Tyr keeps `0x4304` (Tension Bow) |
 | `0x430C`–`0x4311` | MUSC `ZFW_LB_Music_<god>` for kinds 1–6, `ZFW_LB_Music`'s shape on each god's track |
-| `0x4312` | FLST `ZFW_LB_MusicTypes`: the seven types in kind order (Tyr = `0x42F2`), read by FormID in `ZFW_ArenaQuest.LightbornTheme`. Next free `0x4313` |
+| `0x4312` | FLST `ZFW_LB_MusicTypes`: the seven types in kind order (Tyr = `0x42F2`), read by FormID in `ZFW_ArenaQuest.LightbornTheme` |
+| `0x4313` | The run's third track (2026-12-07 night, "on rotation with the others"): MUST `ZFW_LB_WaveTrack3` on `ZFW_LB_WaveMusic3.xwm` (AuraSound's "Hide and Seek"); the run's type cycles the three in order. Next free `0x4314` |
 | `0x42E4`-`0x42F1` | The constant glow (2026-11-20): MGEF `ZFW_LB_Glow<name>` x7 (`0x42E4`-`0x42EA`, Light archetype on that god's `ZFW_LB_ManifestLight`), SPEL `ZFW_LB_AbGlow<name>` x7 (`0x42EB`-`0x42F1`, abilities on the 7 NPC records) |
 | `0x42F2` | Boss music (2026-11-21): MUSC `ZFW_LB_Music`, the shape of `_00E_Music_Combat_Epic_NoCond 046F7B` (abrupt in, loops, ducks 30 dB, fades out 6 s, priority 23) on `_00E_Battle_Epic_Prophet_NoCond 046F7A` ("Prophet (Epic Battle Theme)" without the generic track's IsInCombat condition); quest property `LightbornMusic`. Since 2026-12-07 on `ZFW_LB_BossTrack 0x4304` |
 | `0x42F3` | The run's fight music (2026-11-21): MUSC `ZFW_LB_MusicWave`, the shape of FS's arena type `_00E_FS_NQR01_ArenaBattleMusic 043BC7` (abrupt in, loops, priority 25, no fade) on `_00E_Battle_Regular_Bloodthirst 043343`, whose own IsInCombat condition keeps it to the fights; quest property `WaveMusic`. Since 2026-12-07 on `ZFW_LB_WaveTrack 0x4303`, no condition. Next free: `0x42F4` |
@@ -1513,7 +1514,10 @@ approved the mapping the same night ("Mapping stands"). One line each to change.
 loudest-quarter RMS (the -9.5 target is out of reach for pieces mastered near full scale; the limiter worked on 42–67% of
 each), Bones at -12.8 (it was already at -11.7 and came down 0.3 dB). Script `BUILD` 2026-12-07e, plugin and pex in Patch
 Collection. Unverified in game. To check: `ZFW: boss music on: <type> (Lightborn N)` naming a different type per god,
-the second run track after Hidden Place's end, and whether the god themes want more level.
+the second run track after Hidden Place's end, and whether the god themes want more level. A third run track followed the
+same night ("add this one for the standard fogwood waves on rotation with the others"): `ZFW_LB_WaveTrack3 0x4313` on AuraSound's
+"Hide and Seek" (115 s, -12.7 dBFS); the run's tracks are lists in `tools/07` (`ID_LB_WAVE_TRACKS`, `LB_WAVE_FILES`, `WAVE_WAVS`, a
+wav path under `--music-dir`), so a fourth is one entry in each.
 
 ## Postmortem: wave 10 skipped to 11 over Esara (2026-11-20)
 

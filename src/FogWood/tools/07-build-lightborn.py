@@ -69,8 +69,9 @@ Writes, all in the 0x4200 block (FogWood.md has the table):
     Same night: a theme per god ("lets make the lightborn each have their own theme song", six more Synthezx wavs) - MUST
     ZFW_LB_Track_<god> + MUSC ZFW_LB_Music_<god> for kinds 1-6 (Tyr keeps ZFW_LB_BossTrack / ZFW_LB_Music on Tension Bow),
     FLST ZFW_LB_MusicTypes in kind order, read by FormID in ZFW_ArenaQuest.BossMusic (LightbornTheme; the LightbornMusic
-    property is the fallback); THEMES below says which wav is whose (tools/09 encodes them). And a second track the run's
-    type cycles with Hidden Place: MUST ZFW_LB_WaveTrack2 on AuraSound's Bones ("add this as another song to cycle").
+    property is the fallback); THEMES below says which wav is whose (tools/09 encodes them). And more tracks the run's
+    type cycles with Hidden Place: MUST ZFW_LB_WaveTrack2 on AuraSound's Bones ("add this as another song to cycle"),
+    ZFW_LB_WaveTrack3 on AuraSound's Hide and Seek ("on rotation with the others"); WAVE_WAVS / LB_WAVE_FILES / ID_LB_WAVE_TRACKS.
   * 7 blessings ZFW_LB_Bless<name> (abilities on the player until the run ends) + their effects.
   * dialogue: Misc topics ZFW_LB_Arrive / ZFW_LB_Wounded (script Say, gated by GLOB ZFW_LB_SayGate) and Combat
     topics Attack / PowerAttack / Taunt / Death, 8 lines a Lightborn, each INFO on GetIsID.
@@ -134,9 +135,13 @@ MUSIC_FOLDER = r'Music\Zenderal\FogWood'            # run and Tyr's wave (tools/
 LB_WAVE_FILE, LB_BOSS_FILE = 'ZFW_LB_WaveMusic.xwm', 'ZFW_LB_BossMusic.xwm'
 ID_LB_WAVE_TRACK2 = 0x4305                            # MUST ZFW_LB_WaveTrack2 (2026-12-07 night): the run's second track, cycled with the first
 LB_WAVE_FILE2 = 'ZFW_LB_WaveMusic2.xwm'
+ID_LB_WAVE_TRACK3 = 0x4313                            # MUST ZFW_LB_WaveTrack3 (2026-12-07 night, "on rotation with the others"): the third
+LB_WAVE_FILE3 = 'ZFW_LB_WaveMusic3.xwm'
+ID_LB_WAVE_TRACKS = [ID_LB_WAVE_TRACK, ID_LB_WAVE_TRACK2, ID_LB_WAVE_TRACK3]   # the run's tracks, cycled in this order (ZFW_LB_MusicWave)
+LB_WAVE_FILES = [LB_WAVE_FILE, LB_WAVE_FILE2, LB_WAVE_FILE3]
 ID_LB_THEME_TRACK0, ID_LB_THEME_MUSIC0 = 0x4306, 0x430C   # MUST ZFW_LB_Track_<god> (..0x430B) + MUSC ZFW_LB_Music_<god> (..0x4311) for kinds 1-6: a theme
 ID_LB_MUSIC_LIST = 0x4312                             # per god (2026-12-07 night); FLST ZFW_LB_MusicTypes = the 7 types in kind order (Tyr = ZFW_LB_Music);
-#                                                     # next free 0x4313
+#                                                     # next free 0x4314 (0x4313 = ID_LB_WAVE_TRACK3)
 # Which wav is whose (the curator's Motion Array licence; tools/09 encodes them, file names from theme_file()). Picked 2026-12-07 by
 # character and by measure (tempo comb on the spectral flux, loudest-quarter RMS): Tyr keeps Tension Bow, the one the curator chose when
 # the gods shared a theme and the first god met (~160 BPM); Esara, the archer who leaps away, Unbroken Bow (~140); Morala's grove the
@@ -146,7 +151,8 @@ ID_LB_MUSIC_LIST = 0x4312                             # per god (2026-12-07 nigh
 THEMES = {'Tyr': 'MA_Synthezx_Tension Bow.wav', 'Esara': 'MA_Synthezx_Unbroken Bow.wav', 'Morala': 'MA_Synthezx_Arco Adagio.wav',
           'Irlanda': 'Synthezx_Burning Strings.wav', 'Saldrin': 'MA_Synthezx_Iron Arpeggio.wav', 'Erodan': 'MA_Synthezx_Iron Storm.wav',
           'Malphas': 'MA_Synthezx_Broken Bow.wav'}
-WAVE_WAVS = ['MA_AuraSound_HiddenPlace_Main.wav', 'MA_AuraSound_Bones_Main.wav']   # the run's two tracks, cycled, in this order
+WAVE_WAVS = ['MA_AuraSound_HiddenPlace_Main.wav', 'MA_AuraSound_Bones_Main.wav',   # the run's tracks (under --music-dir), cycled, in
+             os.path.join('MA_AuraSound_HideAndSeek', 'MA_AuraSound_HideAndSeek_Main.wav')]   # this order; one per LB_WAVE_FILES entry
 
 
 def theme_file(key):
@@ -953,8 +959,10 @@ def main():
                     [(fk(ID_GLOW_MGEF0 + kind), 1, 0)]))
     assert ID_GLOW_MGEF0 + len(LIGHTBORN) <= ID_GLOW_SPEL0 and ID_GLOW_SPEL0 + len(LIGHTBORN) <= ID_LB_MUSIC
     # the tracks (2026-12-07): the curator's own music, encoded by tools/09 into Patch Collection
-    write(os.path.join(OUT, 'MusicTracks', 'ZFW_LB_WaveTrack - %06X_%s.yaml' % (ID_LB_WAVE_TRACK, PLUGIN)), music_track(ID_LB_WAVE_TRACK, 'ZFW_LB_WaveTrack', LB_WAVE_FILE))
-    write(os.path.join(OUT, 'MusicTracks', 'ZFW_LB_WaveTrack2 - %06X_%s.yaml' % (ID_LB_WAVE_TRACK2, PLUGIN)), music_track(ID_LB_WAVE_TRACK2, 'ZFW_LB_WaveTrack2', LB_WAVE_FILE2))
+    assert len(ID_LB_WAVE_TRACKS) == len(LB_WAVE_FILES) == len(WAVE_WAVS)
+    for n, (tid, wfile) in enumerate(zip(ID_LB_WAVE_TRACKS, LB_WAVE_FILES)):
+        wedid = 'ZFW_LB_WaveTrack' + ('' if n == 0 else str(n + 1))
+        write(os.path.join(OUT, 'MusicTracks', '%s - %06X_%s.yaml' % (wedid, tid, PLUGIN)), music_track(tid, wedid, wfile))
     write(os.path.join(OUT, 'MusicTracks', 'ZFW_LB_BossTrack - %06X_%s.yaml' % (ID_LB_BOSS_TRACK, PLUGIN)), music_track(ID_LB_BOSS_TRACK, 'ZFW_LB_BossTrack', LB_BOSS_FILE))
     # the boss music (curator 2026-11-21): on the stack as the god starts to manifest, off when it dies (ZFW_ArenaQuest.BossMusic);
     # since 2026-12-07 night a theme per god: ZFW_LB_Music is Tyr's (and the script's fallback), kinds 1-6 get their own track + type
@@ -974,7 +982,7 @@ def main():
     # our own tracks with no IsInCombat condition, so they play through the gaps between waves too, cycled in order
     assert ID_LB_MUSIC_WAVE == ID_LB_MUSIC + 1
     write(os.path.join(OUT, 'MusicTypes', 'ZFW_LB_MusicWave - %06X_%s.yaml' % (ID_LB_MUSIC_WAVE, PLUGIN)),
-          music_type(ID_LB_MUSIC_WAVE, 'ZFW_LB_MusicWave', [fk(ID_LB_WAVE_TRACK), fk(ID_LB_WAVE_TRACK2)], priority=25, ducks=False, fade=0))
+          music_type(ID_LB_MUSIC_WAVE, 'ZFW_LB_MusicWave', [fk(k) for k in ID_LB_WAVE_TRACKS], priority=25, ducks=False, fade=0))
     write(os.path.join(OUT, 'FormLists', 'ZFW_LB_ManifestLights - %06X_%s.yaml' % (ID_MLIGHT_LIST, PLUGIN)),
           formlist(ID_MLIGHT_LIST, 'ZFW_LB_ManifestLights', mlights))
     write(os.path.join(OUT, 'Activators', 'ZFW_LB_Beam - %06X_%s.yaml' % (ID_BEAM, PLUGIN)),

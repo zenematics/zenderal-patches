@@ -5,7 +5,7 @@ Each whole track, its silent ends trimmed, brought to a loudest-quarter RMS targ
 (Necromancers tools/09's chain: Enderal's own battle music sits at -15 dBFS and the curator wanted Zen's "double the
 volume"), encoded with the Creation Kit's xwmaencode (Enderal's own music is xWMA; 48 kHz stereo, 192 kbps) into
 
-    <target>\Music\Zenderal\FogWood\ZFW_LB_WaveMusic.xwm, ZFW_LB_WaveMusic2.xwm   the run (MUSC ZFW_LB_MusicWave cycles them)
+    <target>\Music\Zenderal\FogWood\ZFW_LB_WaveMusic.xwm, ZFW_LB_WaveMusic2.xwm, ZFW_LB_WaveMusic3.xwm   the run (MUSC ZFW_LB_MusicWave cycles them)
     <target>\Music\Zenderal\FogWood\ZFW_LB_BossMusic.xwm                         Tyr (MUSC ZFW_LB_Music, over the run's)
     <target>\Music\Zenderal\FogWood\ZFW_LB_Music_<god>.xwm                       the other six (MUSC ZFW_LB_Music_<god>)
 
@@ -13,7 +13,7 @@ which tools/07's MUST records name; WHICH wav is whose is tools/07's THEMES / WA
 cycles its track, so its end is followed by its start. Run
 
     python src/FogWood/tools/09-install-music.py --music-dir "<the folder holding the wavs>"
-        [--only <xwm name> ...]        encode only these (default: all nine)
+        [--only <xwm name> ...]        encode only these (default: all ten)
         [--target <MO2 mod folder>]    default <modlistRoot>/mods/Zenderal - Patch Collection (the Fog Wood's live copy)
         [--wave-db -12] [--boss-db -9.5]   loudest-quarter RMS targets, dBFS (Enderal's Bloodthirst / Prophet: -15.2 / -15.3;
                                            Zen's intense loops: -8.8, the level the curator approved)
@@ -178,7 +178,7 @@ def main():
     assert os.path.isdir(args.target), args.target
     assert os.path.isdir(args.music_dir), args.music_dir
     lb = lightborn_tool()
-    jobs = [(lb.LB_WAVE_FILE, lb.WAVE_WAVS[0], args.wave_db), (lb.LB_WAVE_FILE2, lb.WAVE_WAVS[1], args.wave_db)]
+    jobs = [(wfile, wav, args.wave_db) for wfile, wav in zip(lb.LB_WAVE_FILES, lb.WAVE_WAVS)]
     jobs += [(lb.theme_file(key), wav, args.boss_db) for key, wav in lb.THEMES.items()]
     assert len({j[0] for j in jobs}) == len(jobs), 'two tracks on one file'
     if args.only:
