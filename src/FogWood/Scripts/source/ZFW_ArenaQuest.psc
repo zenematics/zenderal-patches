@@ -179,6 +179,9 @@ Float Property GATHER_DROP = 64.0 AutoReadOnly
  GATHER_RING_OUTER, GATHER_DROP above the stone's height so the rolling ground is landed on, never entered.
  tools/01 keeps the ENTRY_CLEAR square (768 units round the entry) free of trunks and the stone stands 320 north
  of the entry, so the outer ring stays inside it. Nodes (standards, growths, pillars) stay where they are.}
+Float Property GATHER_SETTLE = 1.5 AutoReadOnly
+{Seconds the stone's call waits after moving the spawns before it audits them (AuditSpawns, 2026-12-07): a moved actor's
+ 3D takes a moment to load beside the player.}
 Float Property MANIFEST_MIN = 350.0 AutoReadOnly
 Float Property MANIFEST_MAX = 900.0 AutoReadOnly
 Float Property MANIFEST_ENTER_CLIP = 5.0 AutoReadOnly
@@ -831,7 +834,20 @@ Function OnGameLoaded()
 	HolsterRebuilt = False
 	EnsureGuide()
 	If Running
+		Float now = Utility.GetCurrentRealTime()
 		InTick = False
+		Busy = False                            ; a save made inside StartRun/EndRun kept it: every tick and the stone returned at once
+		TickStarted = 0.0
+		If Manifesting
+			ManifestStarted = now               ; the old session's stamp never timed out (the clock restarts at 0 each launch): every
+		EndIf                                   ; tick returned early, no wave came and the stone's call was ignored (users, 2026-12-07)
+		If NextWaveAt > now + NEXT_WAVE_DELAY
+			NextWaveAt = now + NEXT_WAVE_DELAY  ; a stamp from the old clock waited minutes between waves
+		EndIf
+		LastKillAt = now
+		LastGatherAt = 0.0
+		CorpseWipeAt = now
+		Debug.Trace("ZFW: loaded mid-run: wave " + Wave + ", active " + WaveActive + ", manifesting " + Manifesting + ", gather asked " + GatherAsked + ", " + CountAlive() + " on the books; the clocks are rebased")
 		FriendlyFire(True)
 		RegisterForMenu("Console")
 		If RunMusicOn && WaveMusic != None
@@ -1120,19 +1136,7 @@ Function Tick()
 	If WaveActive
 		Int alive = ProcessDeaths()
 		If alive == 0
-			WaveActive = False
-			Debug.Trace("ZFW: wave " + Wave + " cleared, " + CorpseCount + " corpses listed")
-			If LightbornKind >= 0
-				GrantBlessing(LightbornKind)
-				LightbornCleanup()
-			EndIf
-			ShowBanner(OBJ_CLEARED)
-			If Wave % BOSS_EVERY == 0
-				PlaceChests(CHESTS_PER_BOSS)
-				Debug.Notification("The fog has left new caches in the wood.")
-			EndIf
-			CorpseWipeAt = Utility.GetCurrentRealTime() + CORPSE_WIPE_DELAY
-			NextWaveAt = Utility.GetCurrentRealTime() + NEXT_WAVE_DELAY
+			WaveCleared()
 		ElseIf alive <= LAST_FEW && Utility.GetCurrentRealTime() - LastKillAt > NO_KILL_SECONDS && Utility.GetCurrentRealTime() - LastGatherAt > NO_KILL_SECONDS
 			Bool stalled = Utility.GetCurrentRealTime() - LastKillAt > STALL_SECONDS
 			If StallTraces < 3
@@ -1178,6 +1182,13 @@ Int Function ProcessDeaths()
 				Spawned[i] = None
 			Else
 				alive += 1
+				If a.IsDisabled()
+					a.Enable()                  ; 2026-12-07: a spawn a save or an error left disabled stands invisible and never dies
+					If TraceBudget > 0
+						TraceBudget -= 1
+						Debug.Trace("ZFW: " + a.GetDisplayName() + " (" + a + ") was disabled on the books: enabled")
+					EndIf
+				EndIf
 				If a.GetActorValue("Health") > 0.0 ; dying: StartCombat on it only logs an error
 					If a == LightbornRef && !WoundedSaid && a.GetActorValuePercentage("Health") < 0.5
 						WoundedSaid = True
@@ -1611,6 +1622,89 @@ Function GatherLastFew(Int aiAlive, Bool abStalled)
 		EndIf
 		i += 1
 	EndWhile
+	If abStalled
+		AuditSpawns("stalled", None)            ; 2026-12-07: what cannot be reached leaves the books, and the wave can end
+	EndIf
+EndFunction
+
+Function WaveCleared()
+	{The wave is over: the trace, a Lightborn's blessing and cleanup, the banner, caches on a boss wave, the corpse wipe
+	 and the next wave's timers. From the tick (ProcessDeaths counts nobody) and from the stone's call when nothing stands
+	 after its audit (ForceNextWave, 2026-12-07).}
+	WaveActive = False
+	Debug.Trace("ZFW: wave " + Wave + " cleared, " + CorpseCount + " corpses listed")
+	If LightbornKind >= 0
+		GrantBlessing(LightbornKind)
+		LightbornCleanup()
+	EndIf
+	ShowBanner(OBJ_CLEARED)
+	If Wave % BOSS_EVERY == 0
+		PlaceChests(CHESTS_PER_BOSS)
+		Debug.Notification("The fog has left new caches in the wood.")
+	EndIf
+	CorpseWipeAt = Utility.GetCurrentRealTime() + CORPSE_WIPE_DELAY
+	NextWaveAt = Utility.GetCurrentRealTime() + NEXT_WAVE_DELAY
+EndFunction
+
+Function ForceNextWave()
+	{Nothing stands after the stone's call and its audit: the wave ends now and the next comes in FORCED_WAVE_DELAY s
+	 (curator, 2026-12-07: "if non left standing forces next wave").}
+	Debug.Trace("ZFW: wave " + Wave + ": nothing stands after the stone's call; the wave is forced on")
+	WaveCleared()
+	NextWaveAt = Utility.GetCurrentRealTime() + FORCED_WAVE_DELAY
+	Debug.Notification("Nothing stands in the fog. The next wave comes.")
+EndFunction
+
+Int Function AuditSpawns(String asWhy, ObjectReference akStone)
+	{Every spawn still on the books, looked at one by one (curator, 2026-12-07: "waves are getting stuck again even after
+	 calling enemies to the stone, make sure the stone checks for left over enemies"): the dead are left to ProcessDeaths;
+	 a deleted one is gone from the world and leaves the books; a disabled one is enabled; one at 0 Health that will not
+	 die is killed; with a stone, one that did not arrive on its ring is moved there again, and one that has no 3D beside
+	 the stone a second after that is gone from the world too (Doom, off the books). Returns how many stand; every one
+	 taken off is traced with what it was.}
+	Int standing = 0
+	Int i = 0
+	While i < Spawned.Length
+		Actor a = Spawned[i]
+		If a != None && !a.IsDead()
+			String why = ""
+			If a.IsDeleted()
+				why = "deleted"
+			ElseIf a.GetActorValue("Health") <= 0.0
+				why = "at 0 Health and not dead: killed"
+				a.KillEssential(PlayerRef)
+			Else
+				If a.IsDisabled()
+					a.Enable()
+					Debug.Trace("ZFW " + asWhy + ": " + a.GetDisplayName() + " (" + a + ") was disabled: enabled")
+				EndIf
+				If akStone != None && (a.GetDistance(akStone) > GATHER_RING_OUTER + 300.0 || !a.Is3DLoaded())
+					Debug.Trace("ZFW " + asWhy + ": " + a.GetDisplayName() + " (" + a + ") is " + (a.GetDistance(akStone) as Int) + " from the stone with 3D " + a.Is3DLoaded() + ": moved to the ring again")
+					a.MoveTo(akStone, GATHER_RING, 0.0, GATHER_DROP, False)
+					Utility.Wait(1.0)
+					a.StopCombat()
+					a.StartCombat(PlayerRef)
+					If !a.Is3DLoaded()
+						why = "no 3D beside the stone"
+					EndIf
+				EndIf
+			EndIf
+			If why != ""
+				Debug.Trace("ZFW " + asWhy + ": " + a.GetDisplayName() + " (" + a + ") " + why + "; off the books (distance " + (a.GetDistance(PlayerRef) as Int) + ", disabled " + a.IsDisabled() + ", health " + (a.GetActorValue("Health") as Int) + ", z " + (a.GetPositionZ() as Int) + ")")
+				If why == "no 3D beside the stone"
+					Doom(a)
+				EndIf
+				If why != "at 0 Health and not dead: killed"
+					ClearSlot(i)
+					Spawned[i] = None
+				EndIf
+			Else
+				standing += 1
+			EndIf
+		EndIf
+		i += 1
+	EndWhile
+	Return standing
 EndFunction
 
 Int Function CountAlive()
@@ -1652,7 +1746,10 @@ EndFunction
 
 Function GatherAll(ObjectReference akStone)
 	{Every living spawn, then every living Lightborn minion, set on the ring round the stone (GATHER_RING) and
-	 restarted on the player. The wave goes on: nothing is killed, no cache is skipped. Logged like a stall.}
+	 restarted on the player. The wave goes on: nothing is killed, no cache is skipped. Logged like a stall. Since
+	 2026-12-07 the call then waits GATHER_SETTLE s and audits the books (AuditSpawns: whatever is not standing beside
+	 the stone leaves them), and with nothing standing the wave is forced on (ForceNextWave): "waves are getting stuck
+	 again even after calling enemies to the stone".}
 	Int n = 0
 	Int i = 0
 	While i < Spawned.Length
@@ -1682,7 +1779,15 @@ Function GatherAll(ObjectReference akStone)
 		(LightbornRef as ZFW_LightbornScript).GatherMinions(akStone, k, n + minions)
 	EndIf
 	LastGatherAt = Utility.GetCurrentRealTime()
-	Debug.Notification("The fog brings them to the stone.")
+	Utility.Wait(GATHER_SETTLE)
+	Int standing = AuditSpawns("after the gather", akStone)
+	Debug.Trace("ZFW: wave " + Wave + ": " + standing + " of " + n + " spawns stand at the stone after the audit")
+	TraceSpawns("at the stone")
+	If standing == 0
+		ForceNextWave()
+	Else
+		Debug.Notification("The fog brings " + standing + " to the stone.")
+	EndIf
 EndFunction
 
 Function GatherOne(Actor akActor, ObjectReference akStone, Int aiIndex, Int aiTotal)

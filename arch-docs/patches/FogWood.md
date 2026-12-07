@@ -1324,6 +1324,38 @@ save-loaded Malphas drops it at his first tick. Regenerated 02 -> 07, `ZFW_Arena
 `NiOverride`/`CharGen` sources come from `RaceMenu.bsa`, IED's from its mod folder), in Patch Collection. Unverified
 in game.
 
+## The stone's audit (2026-12-07)
+
+Curator: "waves are getting stuck again even after calling enemies to the stone, make sure the stone checks for left over
+enemies and teleports them close to the stone and if non left standing forces next wave". No log of the stuck wave survived
+(the day's four Papyrus logs are a new character's prologue), so the stone's call now settles the question itself. `GatherAll`
+moves every living spawn and minion to the ring as before, waits `GATHER_SETTLE` 1.5 s, and runs `AuditSpawns("after the
+gather", stone)` over every spawn still on the books: the dead are left to `ProcessDeaths`; a **deleted** one leaves the books;
+a **disabled** one is enabled; one at **0 Health that will not die** is `KillEssential`ed; one **more than 740 from the stone
+or without 3D** is moved onto the ring once more (1 s, combat restarted), and if it still has **no 3D beside the stone** it is
+gone from the world: `Doom`ed and off the books. Each one taken off is traced with its distance, disabled state, Health and
+z. Then `TraceSpawns("at the stone")` logs what stands, and with **nothing standing `ForceNextWave`** ends the wave through
+the same `WaveCleared` the tick uses (blessing, banner, caches, corpse wipe) and brings the next in `FORCED_WAVE_DELAY` 3 s
+("Nothing stands in the fog. The next wave comes."); otherwise "The fog brings N to the stone." The stall path
+(`GatherLastFew`, no kill for 60 s) runs the same audit without a stone.
+
+**"Its users that are reporting dead waves with nothing spawning"** (same day) points past stragglers at the loop itself,
+and the code has the hole: a save made mid-run keeps the quest's real-time stamps and flags from the old session, and
+`Utility.GetCurrentRealTime()` restarts at 0 every launch (the CLAUDE.md trap). A save during a Lightborn's emergence keeps
+`Manifesting` true with `ManifestStarted` on the old clock, so `now - ManifestStarted` is negative and the 120 s timeout
+never elapses: every tick returns early, no wave is cleared or spawned, and the stone's call (`GatherAsked`) is never read.
+A save inside `StartRun` / `EndRun` keeps `Busy` true: the tick and the stone both return at once. A save between waves keeps
+`NextWaveAt` minutes ahead on the new clock. `OnGameLoaded` had reset only `InTick`; now, when a run is loaded, it clears
+`Busy` and `TickStarted`, restamps `ManifestStarted` (the emergence gets its timeout afresh, then the loop takes over),
+pulls a stale `NextWaveAt` to `NEXT_WAVE_DELAY`, resets `LastKillAt` / `LastGatherAt` / `CorpseWipeAt`, and logs `ZFW: loaded
+mid-run: wave N, active B, manifesting B, gather asked B, K on the books; the clocks are rebased`. `ProcessDeaths` also enables
+any living spawn found disabled (a spawn an error or a save left disabled stood invisible and never died). The compile needs
+RaceMenu's Papyrus sources, which its current version ships only inside `RaceMenu.bsa`: extracted to `papyrus-source/racemenu/`
+(gitignored) and that folder is the import path now. Script only; `ZFW_ArenaQuest.pex` in Patch Collection. Unverified in
+game. To check: a save made during a Lightborn's rise, reloaded, with the `loaded mid-run` line and the next wave coming;
+on a stuck wave, the stone's call, then `N of M spawns stand at the stone after the audit`, the `off the books` lines naming
+what was wrong, and either the ring filled or the wave forced on.
+
 ## Boss music on the Lightborn waves (2026-11-21)
 
 The curator: "can we add boss music and which enderal music would you recommend?" Enderal has one boss theme of its
