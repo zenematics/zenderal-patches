@@ -126,6 +126,8 @@ TRACKER_SET = [k + ':Skyrim.esm' for k in ('0508C6', '0508C4', '0508C8')]   # Se
 ID_PACKS = {1.0: (0x813, 'ZFW_PackFull'), 0.5: (0x814, 'ZFW_PackHalf'), 0.35: (0x815, 'ZFW_PackThird'), 0.7: (0x816, 'ZFW_PackMost')}
 # 0x80D ZFW_HealthPotions (was ZFW_Potions), 0x817 ZFW_ManaPotions
 ID_THEMES_ALL, ID_WAVE_SIZE = 0x818, 0x819   # every theme in order (objective index = theme index); the wave's pack size
+ID_ELITE_CAPS = {2: (0x83D, 'ZFW_EliteCapTwo')}   # a theme list's optional [5]: a GlobalFloat capping its elites (2026-12-07, curator:
+ELITE_CAP = {'Spirits': 2, 'RestlessSpirits': 2}  # Crystal Ghosts "maybe 1 or 2 as elites never an entire horde"; the Ice Storm monks too)
 # Quest objectives = the wave banner (curator, 2026-11-06: "large in the centre screen like the quest text"): the
 # script shows objective OBJ_WAVE0 + theme index (or OBJ_BOSS0 + index on a boss wave) with text replacement
 # <Global=ZFW_CurrentWave>, <Global=ZFW_WaveSize> and <Alias=ZFW_Spawn01> (the boss fills alias 1).
@@ -242,10 +244,15 @@ THEMES = [
      ['04D9C6' + SK, '11C3BC' + SK],
      ['0D9404' + SK],                                   # Ice Bear L29
      ['13F526' + SK]),                                  # Powerful Brown Bear
+    # 2026-12-07 (curator: "we should never have every enemy doing frost damage as it completely just removes the players
+    # stamina, remove Crystal Spectres from the waves, you have maybe 1 or 2 as elites"): the three regulars were all frost
+    # (Ancestral Spirit = WispRace with NPCWispVolley's Ice Volley + frost slow; Crystal Ghost L20/L30 = IceWraithRace) and
+    # the elites/boss the L40 Crystal Ghost. Now two Guardian Ghosts (melee, SkeletonRace) to one Ancestral Spirit, the L40
+    # Crystal Ghost only as an elite and at most two of them (ELITE_CAP), the revenant Ghostly Monk as the boss.
     ('Spirits', 'Spirits', [4], 1.0,
-     ['0B631B' + SK, '10A86F' + SK, '1400CB' + SK],     # Ancestral Spirit, Crystal Specters
-     ['150190' + SK],
-     ['150190' + SK]),
+     ['107183' + SK, '107183' + SK, '0B631B' + SK],     # Guardian Ghost L25 x2, Ancestral Spirit L25
+     ['150190' + SK],                                   # Crystal Ghost L40, capped at 2
+     ['141FF0' + SK]),                                  # Ghostly Monk L40 (revenant)
     ('VatyrWarband', 'Vatyr Warband', [4], 1.0,
      ['12E284' + SK, '12E287' + SK, '12EBD5' + SK],
      ['12EBEA' + SK],
@@ -291,7 +298,7 @@ THEMES = [
     # Guardians (melee ghost skeletons, vanilla race) to 2 Spectral Apothecarii in the pool
     ('RestlessSpirits', 'Restless Spirits', [3, 4], 0.7,
      ['107183' + SK, '107183' + SK, '107183' + SK, '106869' + SK, '106866' + SK],   # Conjured Guardian L25 x3, Apothecarius L23 x2
-     ['141FEE' + SK],                                  # Monk (ghost) L40
+     ['141FEE' + SK],                                  # Monk (ghost) L40: Ice Storm, so capped at 2 (ELITE_CAP, 2026-12-07)
      ['141FF0' + SK]),
 ]
 # Enderal's Health / Mana Potions Cheap, Standard, Quality, Exclusive (02E-05E_Genesungstrank / _Manatrank): the
@@ -708,6 +715,10 @@ def main():
     for scale, (local, edid) in ID_PACKS.items():
         write(os.path.join(OUT, 'Globals', '%s - %06X_%s.yaml' % (edid, local, PLUGIN)),
               ['MutagenObjectType: GlobalFloat', 'FormKey: ' + fk(local), 'EditorID: ' + edid, 'Data: ' + repr(float(scale))])
+    for cap, (local, edid) in ID_ELITE_CAPS.items():
+        write(os.path.join(OUT, 'Globals', '%s - %06X_%s.yaml' % (edid, local, PLUGIN)),
+              ['MutagenObjectType: GlobalFloat', 'FormKey: ' + fk(local), 'EditorID: ' + edid, 'Data: ' + repr(float(cap))])
+    assert all(k in {th[0] for th in THEMES} for k in ELITE_CAP) and all(v in ID_ELITE_CAPS for v in ELITE_CAP.values()), ELITE_CAP
 
     tiers = {t: [] for t in range(1, 6)}
     seen = set()
@@ -734,8 +745,11 @@ def main():
               formlist(b_id, 'ZFW_Theme_%s_Bosses' % edid, bosses))
         write(os.path.join(OUT, 'Messages', 'ZFW_Theme_%s_Name - %06X_%s.yaml' % (edid, m_id, PLUGIN)),
               message(m_id, 'ZFW_Theme_%s_Name' % edid, shown, [], name=shown))
+        entries = [fk(r_id), fk(e_id), fk(b_id), fk(m_id), fk(ID_PACKS[pack][0])]
+        if edid in ELITE_CAP:
+            entries.append(fk(ID_ELITE_CAPS[ELITE_CAP[edid]][0]))   # [5]: the script caps this theme's elites (SpawnWave)
         write(os.path.join(OUT, 'FormLists', 'ZFW_Theme_%s - %06X_%s.yaml' % (edid, t_id, PLUGIN)),
-              formlist(t_id, 'ZFW_Theme_%s' % edid, [fk(r_id), fk(e_id), fk(b_id), fk(m_id), fk(ID_PACKS[pack][0])]))
+              formlist(t_id, 'ZFW_Theme_%s' % edid, entries))
         for t in in_tiers:
             tiers[t].append(fk(t_id))
     for t, local in enumerate(ID_TIERS, 1):

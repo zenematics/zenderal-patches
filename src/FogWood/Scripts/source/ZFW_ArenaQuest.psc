@@ -31,7 +31,7 @@ ObjectReference[] Property SpawnMarkers Auto
 WorldSpace Property FogWoodWorld Auto
 FormList Property Tier1 Auto
 {Each tier is a FormList of THEMES; a theme is a FormList: [0] regulars, [1] elites, [2] bosses, [3] a Message
- whose name is shown, [4] a GlobalVariable scaling the pack size.}
+ whose name is shown, [4] a GlobalVariable scaling the pack size, [5] (optional) a GlobalVariable capping the elites.}
 FormList Property Tier2 Auto
 FormList Property Tier3 Auto
 FormList Property Tier4 Auto
@@ -236,7 +236,7 @@ Float Property PLACE_TIMEOUT = 120.0 AutoReadOnly
  a second wave on top of a slow one (2026-12-07: 20-30 placements of ~12 latent calls each outlast TICK_TIMEOUT on a slow
  machine, and the second SpawnWave overwrote the first's slots - its actors stayed alive and off the books). Past this
  long the placing thread is taken for dead and the loop goes on.}
-String Property BUILD = "2026-12-07f" AutoReadOnly
+String Property BUILD = "2026-12-07g" AutoReadOnly
 {The script build, in the run's first log line and the stone's status line: a player's log says which build they ran.}
 Float Property WIPE_TIMEOUT = 30.0 AutoReadOnly
 {The wipe worker (OnWipe: corpse Disable/Delete, the doomed queue, drops, ground) has this long; past it the tick abandons
@@ -1468,6 +1468,12 @@ Function SpawnWave(Int aiWave)
 	Int nElites = 1 + (aiWave - 1) / ELITE_EVERY
 	If nElites > MAX_ELITES
 		nElites = MAX_ELITES
+	EndIf
+	If theme.GetSize() > 5                      ; 2026-12-07: a theme's own elite cap (tools/02 ELITE_CAP: Crystal Ghosts, Ice Storm monks
+		GlobalVariable cap = theme.GetAt(5) as GlobalVariable   ; "maybe 1 or 2 as elites never an entire horde of them")
+		If cap != None && nElites > cap.GetValue() as Int
+			nElites = cap.GetValue() as Int
+		EndIf
 	EndIf
 	If nElites > count - 1
 		nElites = count - 1

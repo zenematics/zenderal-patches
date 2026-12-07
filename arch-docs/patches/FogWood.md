@@ -189,7 +189,8 @@ A `PATCH`x`PATCH` (6x6) cell arena, cells -3..2 on both axes (24,576 units squar
   re-rolled once). A theme `ZFW_Theme_<X> 0x4000+5n` is a FormList the script reads by index: [0] regulars (one kind),
   [1] elites, [2] bosses, [3] a MESG whose `Name` is shown ("Wave 4: 22 Fleshless Lost Ones, 2 elite."), [4] a
   GlobalVariable scaling the pack (`ZFW_PackFull/Most/Half/Third 0x813/0x816/0x814/0x815` = 1 / 0.7 / 0.5 / 0.35:
-  trolls, bears, giants, Lost One lords come in smaller packs). Pack size `20 + 2*(wave-1)`, cap `MAX_SPAWNS` 30 (the
+  trolls, bears, giants, Lost One lords come in smaller packs), [5] (optional, 2026-12-07) a GlobalVariable capping
+  that theme's elites (`ZFW_EliteCapTwo 0x83D` = 2: the Spirits' Crystal Ghosts, the Restless Spirits' Ice Storm monks). Pack size `20 + 2*(wave-1)`, cap `MAX_SPAWNS` 30 (the
   arrays hold 40; this many live actors with the list's physics, dismemberment and equipment-display plugins is
   untested), times the theme's scale, never under 6, spread over the 12 markers (shuffled; the second and third on a
   marker are offset up to 120 units). The 26 themes are the `THEMES` table in `tools/02` (below).
@@ -696,7 +697,8 @@ an open design question, not a bug of this build.
 | `0x830`-`0x838` | lore topics *Who are you?* / *What walks in the fog?* / *Is there anything to gain in there?* (branch / topic / INFO each) |
 | `0x839` | CLFM `ZFW_DakeyrasHair` (the preset's near-black hair) |
 | `0x83A`-`0x83B` | ARMA + ARMO `ZFW_DakeyrasCuirass`: the Tracker cuirass on the mask-hidden mesh copies (`tools/05`) |
-| `0x83C` | PACK `ZFW_DakeyrasSit`: `_DefaultSitLinkedRef` without the interrupts that stand him up; `0x83D`-`0x84F` free |
+| `0x83C` | PACK `ZFW_DakeyrasSit`: `_DefaultSitLinkedRef` without the interrupts that stand him up |
+| `0x83D` | GLOB `ZFW_EliteCapTwo` = 2 (2026-12-07): a theme list's optional [5], caps that theme's elites (the Spirits' Crystal Ghosts, the Restless Spirits' Ice Storm monks); `0x83E`-`0x84F` free |
 | `0x850`-`0x88F` | the 64 cells |
 | `0x8B0`-`0x8EF` | their 64 landscapes |
 | `0x910`-`0x933` | the 36 navmeshes |
@@ -762,7 +764,7 @@ rules or the seed renumbers the refs**: fine while nothing ships, never after.
 | 3, 4, 5 | Snow Wolves and Werewolves | Young Snow Wolf, Snow Wolf, Elemental Wolf : 3 Werewolves (50/50) | Werewolf Alpha | Werewolf Alpha | 1 |
 | 3 | Cave Trolls | L5/15/25 | L33 | L33 | 0.35 |
 | 3 | Bears | Young Brown Bear, Brown Bear | Ice Bear L29 | Powerful Brown Bear | 0.5 |
-| 4 (10-12) | Spirits | Ancestral Spirit, Crystal Specters L20/30 | Crystal Specter L40 | Crystal Specter L40 | 1 |
+| 4 (10-12) | Spirits | 2 Conjured Guardians (melee) : 1 Ancestral Spirit (frost volley) (Ancestral Spirit + Crystal Specters L20/30 until 2026-12-07) | Crystal Specter L40, **at most 2** | Monk ghost 02 L40 (was the Crystal Specter) | 1 |
 | 4 | Vatyr Warband | `_30E_Vatyr01-03` | Vatyr Leader L35 | Vatyr Leader L55 | 1 |
 | 4, 5 | Lords of the Lost Ones and their Dead | 1 Lord L35 : 3 Withered Lost Ones (melee) | Lord L38 | Lord L55 | 0.5 |
 | 5 (13+) | Elder Vatyrs | `_45E_Vatyr01-03` | Vatyr Leader L55 | Vatyr Leader L55 | 1 |
@@ -771,13 +773,15 @@ rules or the seed renumbers the refs**: fine while nothing ships, never after.
 | 1, 2 | Bandits (humans, 2026-11-06) | 6 L10 bandits + 3 archers | L17 / L20 bandits | L20 bandit | 1 |
 | 3 | Marauders | 5 L20 bandits + 2 archers | Mercenaries L25 | Mercenary (High Elf) | 1 |
 | 2, 3 | Wild Mages and Thralls | 4 L20 bandit melee : 3 L12/L26 Wild Mages (a whole wave of casters was too much, curator 2026-11-06) | L30 / L33 Wild Mages | the Oorbaya-summoning Wild Mage | 0.7 |
-| 3, 4 | Restless Spirits | 3 Conjured Guardians (melee) : 2 Spectral Apothecarii (casters) | Monk ghost L40 | Monk ghost | 0.7 |
+| 3, 4 | Restless Spirits | 3 Conjured Guardians (melee) : 2 Spectral Apothecarii (shock casters) | Monk ghost L40 (Ice Storm), **at most 2** since 2026-12-07 | Monk ghost | 0.7 |
 
 Humans: Enderal's generic bandits, Wild Mages and mercenaries (the `_RangeNNNN`/`_Aggressive` suffix is only the
 base's aggro variant); their gear goes with `RemoveAllItems` like every other corpse. Never the `NoRespawn` (Unique)
 bandits. Not used, on purpose: elementals (hit registration, above), goblin shamans (lightning crash), Mihail-race
 skeletons (horde crash), Oorbayas and wisps as regulars (floating), Nehrimese soldiers and Rhalata (main-quest
-factions).
+factions). **Never a horde that is all frost** (curator 2026-12-07: "it completely just removes the players stamina"; frost
+damage takes Stamina with Health): Crystal Ghosts are Ice Wraiths (race bite `crIceWraithBite` = Health + Stamina), so
+they are elites only, two at most (below).
 
 ## Regenerating
 
@@ -1454,6 +1458,33 @@ run, so by wave 35 some 27 of the 40 markers carry one and almost every pick in 
 every vertex, and need no check), and the pick is traced: `ZFW: manifest spot <ref> at N units, K cache markers with
 chests skipped`. Chests placed later (after the god's wave is cleared) may land where it stood: it has moved on by then.
 Script `BUILD` 2026-12-07f. Unverified in game.
+
+## No all-frost hordes: the Crystal Spectres are elites (2026-12-07 night)
+
+Curator: "we should never have every enemy doing frost damage as it completely just removes the players stamina, remove
+Crystal Spectres from the waves, you have maybe 1 or 2 as elites never an entire horde of them". The tier-4 Spirits theme
+was that horde: regulars Ancestral Spirit (WispRace: EGO's record casts `NPCWispVolley`, frost + slow, and EGO's WispRace
+bites `crWispMelee`, frost) and the L20/L30 Crystal Ghosts (`_20E`/`_30E_Kristallgeist`, IceWraithRace, whose power
+bites carry `crIceWraithBite`: Health + Stamina), with the L40 Crystal Ghost as elite and boss. Every frost hit in
+Enderal drains Stamina as well, so a 20-30 pack of them left the player unable to attack or dodge.
+
+- **Spirits now:** regulars two Conjured Guardians (`_25E_SkelettGhost 107183`, SkeletonRace, melee; EGO's winning
+  record keeps the vanilla race) to one Ancestral Spirit `0B631B` (the one frost kind, a third of the pack); elites the
+  L40 Crystal Ghost `150190`, **capped at 2**; boss the revenant Monk ghost 02 `141FF0` (EGO: Ice Spike + reanimation, a
+  single caster). The L30/L40 guardian ghosts (`_30E`/`_40E_SkelettGhost`) would have fitted tier 4 better, but Lost
+  Ones Revised re-races them onto `mihailancientskeletons.esp`'s race, which `tools/02` refuses (Enemy Density's horde
+  crashes); the L25 guardian is the strongest vanilla-race one.
+- **The cap:** a theme FormList's optional **[5]** entry is a GlobalVariable; `SpawnWave` reads it after `MAX_ELITES`
+  and before the `count - 1` clamp (`theme.GetSize() > 5`, so the 24 other lists are unchanged). `ZFW_EliteCapTwo 0x83D`
+  = 2 is written by `tools/02` (`ID_ELITE_CAPS`), and `ELITE_CAP = {'Spirits': 2, 'RestlessSpirits': 2}` appends it: the
+  Restless Spirits' elite is the Monk ghost 01 `141FEE` (EGO: `NPCIceStorm`, frost area), so up to 5 of them at wave 13+
+  was the same trouble in a smaller pack. Script `BUILD` 2026-12-07g.
+- **Checked and left alone** (every regular's own and race abilities and race attack spells read, winning records
+  included): the Snow Wolves' `AbFrostCreature` is `AbResistFrost` alone (EGO's record; their bites are plain), the Ice
+  Bears have no ability at all, the Spiders' Frost Crawler elite bites a frost *slow* with no frost damage, the Elemental
+  Wolf is fire. No other theme has a frost regular.
+
+Deployed into Patch Collection (the watcher, `deploy12.log`). Unverified in game.
 
 ## Boss music on the Lightborn waves (2026-11-21)
 
