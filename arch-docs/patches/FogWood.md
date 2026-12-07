@@ -1508,8 +1508,8 @@ off at the death / the run's end / the load-time re-add. The run's type cycles `
 tempo comb on the spectral flux; `tools/09` reads the table): Tyr Tension Bow (~160 BPM, the pick made when the gods
 shared a theme, the first god met), Esara the archer Unbroken Bow (~140), Morala's grove the slowest and quietest piece
 Arco Adagio, Irlanda's judgement Burning Strings (~140), Saldrin's doubles Iron Arpeggio (the longest, a pattern repeating
-itself), Erodan's wind Iron Storm (half-time ~70, the heaviest), Malphas last Broken Bow (the fastest, ~194). One line each
-to change. `tools/09` now takes `--music-dir` and encodes all nine (or `--only`); every theme lands at -11.5 to -11.9 dBFS
+itself), Erodan's wind Iron Storm (half-time ~70, the heaviest), Malphas last Broken Bow (the fastest, ~194); the curator
+approved the mapping the same night ("Mapping stands"). One line each to change. `tools/09` now takes `--music-dir` and encodes all nine (or `--only`); every theme lands at -11.5 to -11.9 dBFS
 loudest-quarter RMS (the -9.5 target is out of reach for pieces mastered near full scale; the limiter worked on 42–67% of
 each), Bones at -12.8 (it was already at -11.7 and came down 0.3 dB). Script `BUILD` 2026-12-07e, plugin and pex in Patch
 Collection. Unverified in game. To check: `ZFW: boss music on: <type> (Lightborn N)` naming a different type per god,
