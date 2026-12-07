@@ -1,0 +1,26 @@
+FormKey: 000915:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_StarseerRanger_NeckGaiter
+Name:
+  TargetLanguage: English
+  Value: '(Set of the Starseer Ranger) Neck Gaiter of the Starseer Ranger'
+WorldModel:
+  Male:
+    Model:
+      File: Spellstrider\mask\spellstrider_mask_go.nif
+BodyTemplate:
+  FirstPersonFlags:
+  - 0x4000
+  ActsLike44: True
+  ArmorType: Clothing
+Race: 000019:Skyrim.esm
+Keywords:
+- 06BBE8:Skyrim.esm
+- 08F95B:Skyrim.esm
+- 0C27BD:Skyrim.esm
+Description:
+  TargetLanguage: English
+Armature:
+- 000905:Zenderal - Prophecy Armor Sets.esp
+Value: 300
+Weight: 1
+ArmorRating: 0

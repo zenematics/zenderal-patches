@@ -11,6 +11,10 @@ text, a direction and when it plays). Record each line as <file>.wav / .mp3 (any
                                                    of its reading time, so its subtitle stays up
         [--target <MO2 mod folder>]                default <modlistRoot>/mods/Zenderal - Necromancers
     python src/Necromancers/tools/07-install-zen-voice.py --lines   # the sheet, for the recording session
+    python src/Necromancers/tools/07-install-zen-voice.py --final-sound [--target ...]
+        his last words as a plain .wav (Sound/FX/Zenderal/Necromancers/ZenFinal.wav) from the installed .fuz: the
+        dialogue line is never voiced in bleedout (it begins and ends at once), so his defeat plays this instead
+        (2026-12-07). Written after every install that includes ZNC_Zen_Final_1.
 
 Each line becomes a .fuz with Fog Wood's pipeline (src/FogWood/tools/03-install-rogue-voice.py, imported: the
 recording to 44.1 kHz mono, LipGenerator with the record's exact text, xwmaencode, LIPFuzer) at
@@ -51,6 +55,8 @@ TOOLS = json.load(open(os.path.join(ROOT, '.claude', 'config', 'tools.json'), en
 CEILING = 10 ** (-1.5 / 20)     # the limiter's ceiling; xWMA's overshoot is checked on the decoded file
 RADIUS = 0.003                  # s: the limiter's gain reaches a peak's need this long before it, recovers as long
 MAX_GAIN = 3.0                  # no line is raised more than this, whatever --boost-db asks
+FINAL_LINE = 'ZNC_Zen_Final_1'  # his last words: also written as a plain sound (final_sound)
+FINAL_SOUND = os.path.join('Sound', 'FX', 'Zenderal', 'Necromancers', 'ZenFinal.wav')   # = zen.py FINAL_SOUND_FILE
 
 
 def fogwood_voice():
@@ -128,6 +134,39 @@ def decoded_full_scale(xwm, work, exe):
     return int((np.abs(pcm.astype(np.int32)) >= 32767).sum())
 
 
+def final_sound(target, fw, infos):
+    """His last words as a plain sound (zen.py ID_FINAL_SNDR plays FINAL_SOUND): said in bleedout, the dialogue line
+    begins and ends in the same second with no voice (20:16 log, 2026-12-05: every other line ends after its length),
+    so ZNC_ZenScript.Defeat plays this when the line's End comes at once. Decoded from the installed .fuz's xWMA, so it
+    is the same take at the same loudness. -> the .wav's path."""
+    quest, topic, local, _ = infos[FINAL_LINE]
+    fuz = os.path.join(target, 'Sound', 'Voice', PLUGIN, VOICE, fw.voice_name(quest, topic, local, 1) + '.fuz')
+    assert os.path.isfile(fuz), 'no installed %s: install the line first' % fuz
+    b = open(fuz, 'rb').read()
+    assert b[:4] == b'FUZE', fuz
+    lip = int.from_bytes(b[8:12], 'little')
+    xwm = b[12 + lip:]
+    assert xwm[:4] == b'RIFF' and xwm[8:12] == b'XWMA', fuz
+    work = tempfile.mkdtemp(prefix='zen_final_')
+    src = os.path.join(work, 'final.xwm')
+    with open(src, 'wb') as fh:
+        fh.write(xwm)
+    import subprocess, wave
+    wav = os.path.join(work, 'final.wav')
+    subprocess.run([fw.XWMAENCODE, src, wav], capture_output=True, check=True)
+    w = wave.open(wav, 'rb')
+    secs = w.getnframes() / float(w.getframerate())
+    shape = (w.getnchannels(), w.getsampwidth(), w.getframerate())
+    w.close()
+    assert secs > 3.0 and shape[1] == 2, (secs, shape)
+    dst = os.path.join(target, FINAL_SOUND)
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    shutil.copyfile(wav, dst)
+    shutil.rmtree(work, ignore_errors=True)
+    print('%s: %.1f s, %d ch, %d Hz -> %s' % (FINAL_LINE, secs, shape[0], shape[2], dst))
+    return dst
+
+
 def load(path):
     with open(path, encoding='utf-8') as fh:
         return yaml.safe_load(fh)
@@ -159,12 +198,17 @@ def main():
     ap.add_argument('--boost-db', type=float, default=6.0)
     ap.add_argument('--silent', action='store_true')
     ap.add_argument('--lines', action='store_true', help='print the sheet and stop')
+    ap.add_argument('--final-sound', action='store_true',
+                    help='only write his last words as a plain sound from the installed .fuz (final_sound)')
     ap.add_argument('--target', default=os.path.join(TOOLS['modlistRoot'], 'mods', 'Zenderal - Necromancers'))
     args = ap.parse_args()
     sheet = list(csv.DictReader(io.open(SHEET, encoding='utf-8-sig')))
     if args.lines:
         for r in sheet:
             print('%-22s [%s] %s\n%24s(%s; %s)' % (r['file'], r['kind'], r['text'], '', r['direction'], r['when']))
+        return
+    if args.final_sound:
+        final_sound(args.target, fogwood_voice(), plugin_lines())
         return
     assert args.src or args.silent, '--src (recordings) or --silent is required'
     fw = fogwood_voice()
@@ -225,6 +269,8 @@ def main():
         done += 1
     shutil.rmtree(work, ignore_errors=True)
     print('\n%d lines installed into %s (%d silent placeholders)' % (done, out_dir, len(silenced)))
+    if FINAL_LINE in dict(jobs) and FINAL_LINE not in silenced:
+        final_sound(args.target, fw, infos)
     missing = sorted(n for n in by_name if not os.path.isfile(os.path.join(
         out_dir, fw.voice_name(infos[n][0], infos[n][1], infos[n][2], 1) + '.fuz')))
     if missing:

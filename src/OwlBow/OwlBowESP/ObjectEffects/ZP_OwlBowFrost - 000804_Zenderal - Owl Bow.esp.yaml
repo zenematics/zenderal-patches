@@ -24,3 +24,6 @@ Effects:
     Data:
       MutagenObjectType: GetRandomPercentConditionData
     ComparisonValue: 5
+- BaseEffect: 00081E:Zenderal - Owl Bow.esp
+  Data:
+    Duration: 1

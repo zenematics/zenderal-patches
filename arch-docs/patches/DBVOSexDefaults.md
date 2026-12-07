@@ -91,3 +91,22 @@ disabled standalone mod) replaced; backup `E:/Zenderal-backups/2026-10-27-dbvo-s
 unverified in game.** On a new game the log should show `new game: player is male` and
 `DBVO reloaded its defaults: male profile is live`. To check, look in `ZenDBVOSexDefaults.log` (`My Games/Skyrim Special
 Edition/SKSE/`) for `DBVO reloaded its defaults: female profile is live` after a female chargen.
+
+## 1.3.0 (2026-12-07): saves made before character creation
+
+Curator: after character creation, no player voice to Sirius. Testing from a save made on the ship before the
+race menu: that save's DBVO co-save holds the silent profile (volume 0), restored on load. 1.2.0 only switched
+the voice on for such a save if `default_options.json` still held `silent.json`, but an earlier session's new
+game had already left `male.json` there (Settings' copy last written 11:35, before every test that day), so it
+did nothing and the voice stayed at 0. 1.3.0 also switches it on when the race menu closes while MQP02 is
+running at stage 7-16 (Enderal's own character creation; 17 = done). `ApplyProfile` reloads DBVO's defaults
+even when the file already holds the profile. Unverified in game.
+
+## 1.4.0 (2026-12-07): saves made on the ship after character creation
+
+Test of 1.3.0: still silent, but that test loaded a save made after the race menu (no race-menu line in the log;
+ZenDBVOLipSync saw DBVO start the player voice once, for a "..." line). Saves made during today's tests carry
+DBVO's muted settings in their co-save and never show the race menu again. 1.4.0 applies the player's profile
+on `kPostLoadGame` while MQP02 is running past stage 17 (the ship, after character creation, until 115).
+Saves made after leaving the ship with the voice muted are not repaired: set the volume in DBVO's MCM.
+Unverified in game.

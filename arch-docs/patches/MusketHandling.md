@@ -1,7 +1,7 @@
 # MusketHandling
 
 - **Source:** `src/MusketHandling/`
-- **Ships:** *(no plugin — `SKSE/Plugins/ZenMusketHandling.dll` + `ZenMusketHandling.ini`)*
+- **Ships:** *(no plugin — `SKSE/Plugins/ZenMusketHandling.dll` + `ZenMusketHandling.ini` + generated `ZenMusketHandling_Barrels.txt` (1.8.0))*
 - **FormID block:** _(none)_
 
 ## Goal
@@ -164,3 +164,203 @@ turned into reloads, each loaded on `reloadStop` 2.46 s later; no shot fired emp
 ## 1.6.0 (2026-11-20): no aim penalty with Run and Gun
 
 AmiableGlobe: Prophecy's Run and Gun promises full speed while aiming a musket, but this plugin's `[Aim] SpeedMultPenalty` (35) still applied on top of the graph flag the talent sets. New ini key `[Aim] NoPenaltyPerk = <plugin>|<hex id>` (shipped as `Zenderal - Prophecy.esp|000818`): with that perk on the player the penalty is 0. The perk is looked up once, on the first aim check after data load (`NoPenaltyPerk ... -> found` in the log). Unverified in game.
+
+## 5. The gun points at the crosshair (1.8.0–1.8.4, 2026-12-06)
+
+**Reports (curator, 2026-12-06):** in third person the aimed pistol pointed below and right of the dot; in first
+person the Clockwork Thunder's ring scope swung round the dot while walking (about ±140 px at 1440p in the
+recording; centred standing still). The curator's words: "I want the gun to point up towards the crosshair not the
+crosshair to move to the barrel. in first person ... I want it static and the gun to behave the same when primed to
+fire". The dot stays at the screen's centre; the gun is moved onto it.
+
+**Where the first-person bob comes from.** In the first-person skeleton `Camera1st [Cam1]` hangs straight off
+`NPC Root`, while the arms hang off `NPC Spine2` (`Root → LookNode → Translate → Rotate → COM → Spine → Spine1 →
+Spine2 → clavicles`). SpellAimTrace measured the render camera exactly at `Camera1st` (the first-person pass's own
+camera; Improved Camera's world camera can stand elsewhere, see 1.8.4 below). So any motion of
+`LookNode`…`Spine2` in the clips that play (the walk/run layer; Zenderal - Musket Aim Fix ships only the aim, idle,
+release and reload clips, not the movement) moves the gun against the camera. The fix does not depend on which clip it
+is.
+
+**Barrel lines** (`tools/01-build-barrel-lines.py` → `data/SKSE/Plugins/ZenMusketHandling_Barrels.txt`, generated,
+committed): one line per gun mesh, `model|kind|origin|direction`, in the frame of the node the mesh hangs from
+(`Weapon`/`Shield`), with the mesh root's own transform applied.
+- **Muskets:** the ADS eye line, i.e. the camera's forward ray at frame 0 of the deployed `ADS <mesh>`
+  `crossbow_idledrawn` ([`FlintlockOverhaul`](FlintlockOverhaul.md) `tools/06`, Zenderal - Musket Aim Fix). Its origin
+  is moved along the line to level with the front sight. The script asserts that the front sight measures
+  `-SIGHT_DROP_DEG` within 0.3° and the roll is under 0.3°. Clockwork Thunder's mesh gets the Nehrimese rifle's line
+  after a barrel-slab check (top and lateral centre of the front 30% agree within 0.3 units). Its ring scope lifts
+  the rear sight, so the sight-line check cannot be used on it.
+- **Pistols:** the bore from the muzzle centre (`PistolRamrodReload` `pistol_bore`). The models come from the
+  Flintlock pistols' FirstPersonModel statics, which are also the 3P model ([`LoopPistolAnims`](LoopPistolAnims.md)),
+  plus Reversal Shadow.
+- **Rerun** after any musket ADS rebuild (FlintlockOverhaul `tools/06`), a new gun mesh, or a pistol mesh change.
+  Then copy the txt into Patch Collection.
+
+**Runtime.** Third person runs in `PlayerCharacter::Update` (vtable 0 vfunc 0xAD, main thread, after the original).
+First person runs right before the frame is drawn (1.8.3: the `Renderer::Begin` call in `Main::Draw`, ID 36555 +0x47),
+after every update of the frame, and lines the gun up with **the camera the first-person pass draws from** (1.8.4: the
+first-person camera node, not Improved Camera's world camera; see the strafing postmortem below):
+- The gun is a biped object of the current view (`GetBiped(firstPerson)`) whose part model, WNAM static model or
+  WEAP model is in the file. The left hand is slot `kShield` or a parent node named `Shield*`. Its hand node must be
+  sane (finite, unit rotation, scale 0.5–2, within 1000 units of the camera).
+- **Aimed** means one of:
+  - A pistol hand whose `MagicCaster` state is not `kNone` and whose `fZenPistolReloadL/R` is below 0.5.
+  - A musket in attack state kBowDraw/Drawn/Releasing/Released.
+  - In **first person only**, a drawn musket at kNone too: the Musket Aim Fix holds it at the eye whenever it is
+    drawn.
+  - Excluded: our own on-demand reload (`reloadStart` taken, until `reloadStop` or 6 s) and the engine's
+    kBowAttached/NextAttack/FollowThrough states.
+- **Sights** (first person, a musket): the eye line is laid on the first-person camera's ray: from
+  `FirstPersonState::firstPersonCameraObj`'s world position along the world camera's forward (1.8.4). `NPC Spine2` of
+  the 1P skeleton is turned about the eye line's point onto that forward, then slid so that point is on the ray. That is exactly
+  the ADS clip's frame-0 sight picture (front sight 1° under the dot), wherever the walk put the arms. The shot's kick
+  moves `Camera1st` with the arms, so it still shows.
+- **Point** (pistols in both views, muskets in third person): the camera's ray is traced along `kProjectile` for
+  `MaxDistance` (8000), passing through the player. The distance is kept at least `MinAimDistance` (400) past the
+  turning bone and smoothed over 0.1 s, so an edge passing under the dot does not snap the gun. The gun is turned
+  about its pivot so the barrel points at that point: the aiming hand's `NPC R/L UpperArm` for a pistol, `NPC Spine2`
+  for a musket. Eight iterations, since turning moves the muzzle; a turn that still misses by more than 1° is not
+  applied (logged as "turn does not reach the crosshair"). In first person (a pistol) the point is taken as far along
+  the first-person camera's ray (1.8.4), so the bore points at the dot as the 1P pass draws it; what the dot is on is
+  still traced from the world camera.
+- **Held by state (1.8.1).** The correction comes on over `BlendTime` (0.15 s) when the gun is aimed and goes off over
+  the same time when it is no longer aimed or the player sprints. How far off the raw pose is does not fade it; only a
+  gun really lowered lets go: past `SightsMaxAngle` 45° / `SightsMaxOffset` 60 units (sights) or `PointMaxAngle` 45°
+  (point). Reload and sheathe are not "aimed", so they stay their clips.
+- **How the bone is moved:** the target world transform is converted into the bone's local transform under its
+  (unchanged) parent, and the bone's subtree is updated (`NiAVObject::Update`), so arms, hands and the gun follow.
+  The game's next animation update writes the local again. A local the game did not write again (no animation update
+  in between) is put back before the next correction, so nothing piles up. The log counts both cases.
+- Shots: Hit Where You Aim aims them at the crosshair's point, as before 1.7.0. No hook of ours.
+- **Log** (`Log=1`):
+  - `Gun aim on: … turning '<bone>'` / `Gun aim off: …` when a hand's correction starts or ends.
+  - Every `TraceSeconds` per hand: frames corrected, weight, barrel error now and at most (degrees, units), what is
+    left after the move (should be ~0), and how often the game wrote our pose again vs left it alone.
+  - 1.8.4, first person: `1P: corrected before drawing in N frames; first-person camera vs Improved Camera's world
+    camera up to G units; left when the first-person pass reads its camera at most Y (R reads; that camera moved since
+    the correction up to D units); camera root vs rendering camera up to Z deg`. G is how far IC's camera stands from the
+    one that draws the gun (~16 while strafing, ~1 standing). Y is measured from the position the 1P pass really uses
+    (a hook on ID 36561 +0x368, its call to ID 50786) and should be ~0; D should be 0; Z checks the camera root's
+    axes against the world `NiCamera`, whose rotation the 1P camera copies.
+  - At load: `Renderer::Begin … hooked at ID 36555 +0x47 (it called ID 77245 as the game does)` and `First-person
+    camera read … hooked at ID 36561 +0x368 (it called ID 50786 …)`, or which other plugin's hook they chained onto.
+
+`[GunAim]` keys: `Enabled`, `Sights`, `SightsMaxAngle`, `SightsMaxOffset`, `Point`, `PointMaxAngle`,
+`MinAimDistance`, `BlendTime`, `MaxDistance`, `TraceSeconds`. 1.6.0's DLL and ini:
+`E:/Zenderal-backups/2026-12-06-musket-handling-1.6.0/`. 1.8.4 deployed into Patch Collection 2026-12-06. Aiming
+(1.8.1) and the flicker fix (1.8.2) verified by the curator; 1.8.3 changed nothing for strafing (curator); **1.8.4
+(strafing) unverified in game.** To check:
+- 1P musket, strafing left and right: the scope stays on the dot (the 1.8.4 trace's Y ~0 while G reads ~16).
+- 1P musket, walking and running: the scope ring stays round the dot; the gun still kicks on a shot; reload, sprint
+  and sheathe look as before.
+- 3P pistol and 3P musket aim: the barrel points at the dot, near and far.
+- 1P pistol aim: the bore on the dot.
+- The log's `gun aim` lines: "left after the move" ~0; "the game wrote again" counting up every frame. If the gun
+  still bobs while the log shows the correction, something moves the arms or the camera later in the frame than this
+  hook.
+- No change on bows, staves or spells (no barrel line, never touched).
+
+**1.8.0's test (2026-12-06, curator + recording `2026.12.06 - 15.37.16`): "the musket flickers" in both views, and in
+third person "the rounds aren't landing on the crosshair".** Three causes, the first two fixed in 1.8.1:
+- **Flicker = the error fade.** 1.8.0 scaled the correction down as the raw pose's error grew (full to 8°/4 units, none
+  from 20°/15). Walking carried the raw 1P pose up to 14 units off and a quick look up past 20°, so the correction
+  dropped out for a frame or two and came back: the gun jumped ~118 px (recording, 3360×1440) and frame generation
+  drew the jump as a ghosted flicker. Held by state since (above).
+- **Third person flapped and fell short.** The same fade flapped on and off at its edge. The aim point could be as near
+  as 100 units past the muzzle, where turning the spine or shoulder cannot bring the barrel onto it in three
+  iterations (residuals up to 22° in the log). Now `MinAimDistance` 400 past the pivot, eight iterations, and a turn
+  that misses is not applied.
+- **The 3P crosshair itself moved: SmoothCam's `use3DBowAimCrosshair` was on again.** It puts the bow/crossbow
+  crosshair where a parallel shot from the weapon would land, while Hit Where You Aim sends the shot to the screen
+  centre: the dot and the hits disagreed. It was set off on 2026-10-29 ([`ThirdPersonSpellAim`](ThirdPersonSpellAim.md))
+  but `Zenderal - Settings`' `SmoothCam.json` read `true` (last written 14:30 that day), and **all three winning
+  SmoothCam presets turn it on** (1 Apostate, 2 Veldun fomod files, 3 Hellblade), so a preset load undoes it. Settings
+  now ships copies of `SmoothCamPreset1/2/3.json` with both 3D crosshairs off (`use3DMagicCrosshair` off too), next to
+  its `SmoothCam.json`. Backup: `E:/Zenderal-backups/2026-12-06-smoothcam-3d-crosshair/`.
+
+**1.8.1's test (2026-12-06, recording `2026.12.06 - 15.53.08`): "aiming is good now, however the muskets still flicker
+/ look fuzzy when aiming".** Measured in the recording (Laplacian sharpness of a fixed box on the Clockwork Thunder, 1P
+sights): the gun alternates crisp / smeared on every other frame, ~1300 vs ~500, while the arm (1.15×) and the
+background (1.3×) barely change, and **it does so with the camera perfectly still** (177 still frames: same pattern).
+Its position holds within ~1 px. The 14:32 recording, before any correction, shows no such split (the gun ~1.1–1.7×,
+like the scene). So frame generation interpolates the gun as if it moved: its motion vectors are wrong.
+
+**Cause, from the disassembly (1.7.104):** `NiAVObject::UpdateWorldData` (vtable slot 0x30, ID 70539) copies `world`
+into `previousWorld` (+0xB0, what the renderer draws motion from) only on a node's **first** update in a frame: it
+compares `lastUpdatedFrameCounter` (+0x104) with a global counter that `Renderer::End` (ID 77246) increments, unless the
+`NiUpdateData` flags carry 0x2. If the game's skeleton update reached the bones without that copy, this plugin's
+`Update` is the frame's first and records this frame's **uncorrected** pose as "last frame". The gun then seems to jump
+by the whole correction every frame. Which writer the engine's skeleton update uses was not settled statically (58
+full copies of +0xB0 in the exe), so **1.8.2** measures it and fixes it in the same build:
+- `UpdateKeepPrevious` snapshots `previousWorld` for every node of the moved subtree before the `Update`. Where the
+  `Update` changed it, i.e. did the frame's copy, it is set to the world this plugin left on that node at the end of
+  its hook the frame before, which is what was drawn. Where the engine had already copied, nothing is touched, so the
+  fix cannot make motion vectors worse in that case. It only uses last frame's value when the previous frame ran too.
+- The trace line adds "previous positions our update overwrote N (set back to last frame's M, error up to X units)".
+  N > 0 with X at the size of the correction confirms the cause; N = 0 means the cause is elsewhere (next suspects: the
+  renderer's own per-geometry previous transform, or frame generation's optical flow on the gold's moving reflections
+  and the tube's lightning).
+
+**1.8.2's test (2026-12-06, recording `2026.12.06 - 16.05.19`): "the muskets no longer flicker but ... when strafing
+left or right in first person the musket no longer aims towards the crosshair".** In the recording the musket stays
+parallel to the view but sits beside it while strafing, so in perspective it looks angled towards the screen centre (the
+small ring that seems to move is the rifle's front aperture sight, not the HUD dot). The 1.8.2 log agrees: the raw eye
+line was ~1 unit off the ray standing, **14.9–16.3 units** in the strafe windows, all corrected in our hook ("left after
+the move" 0.02), so the error came in later in the frame.
+
+**1.8.3's theory, which was wrong: Improved Camera's `CAMERA::Manager::ResolveWeaponPositions`** (IC 2.0.0.2326, RVA 0x34330, read from its
+.pdb-named disassembly). It runs inside IC's `PlayerCamera::Update` hook, i.e. after `PlayerCharacter::Update`. When
+first-person arms are on, a hands state is set and the camera type at `manager+0x1B8` is 0, it takes delta = IC's camera
+position (`manager+0x1DC`) minus the vanilla camera position (`manager+0x5C`). For each of the 1P `WEAPON`,
+`NPC L MagicNode [LMag]`, `NPC R MagicNode [RMag]` and `NPC Head MagicNode [Hmag]` nodes, a lambda (0x34580) adds that delta,
+rotated into the parent's frame, to the node's **local translate** and calls `UpdateWorldData` (vfunc 0x30). IC's camera
+is the 3P head anchor; strafing swings it ~16 units sideways from the vanilla `Camera1st`. 1.8.2 had already slid
+`Spine2` (arms and gun) onto the ray measured at the player update, so IC then shifted the gun by the same amount again:
+double compensation. The animation writes `WEAPON`'s local every frame, so IC's add does not pile up.
+
+**1.8.3 fix:** first person is corrected at the end of the frame's updates instead: a `write_call<5>` on Main::Draw's
+call to `BSGraphics::Renderer::Begin` (ID 36555 +0x47, ID 77245), main thread, once per player update (a flag set in
+the player update; pauses and loading screens draw without one). There the gun's line already carries IC's shift and the
+camera is final, so `Spine2` is moved by what is really left. Only `Renderer::End` (ID 77246 +0xBB) advances the frame
+counter `UpdateWorldData` compares against, so this is still the game's frame. The engine's update has already copied
+`previousWorld` (motion vectors stay right; the trace's "previous positions our update overwrote" should read 0 in
+first person). Third person stays in the player update. Each pass puts back only its own poses (`g_applied[pass]`). If the
+Begin site is not a 5-byte call at load, first person stays in the player update and the log says so. The Begin hook is
+kept in 1.8.4 (it is the frame's last point before drawing).
+
+**1.8.3's test (2026-12-06): "that didn't change anything".** Its log: right before drawing, the raw eye line was still
+**16.0 units** off the world camera's ray in every strafe window ("barrel off 0.9 deg / 16.0 units now"), and the move
+left 0.02. So IC's shift never reached the gun (its conditions do not hold in this setup), and the gun had been put
+exactly on the world camera's ray and still showed 16 units beside the dot. The "left on the drawn frame 21.4" read at
+`Renderer::End` was measured against the world camera after the draw had moved things: meaningless.
+
+**Real cause: the first-person pass draws from its own camera** (1.7.104 disassembly):
+- ID 36561 +0x368 calls ID 50786 with the `PlayerCamera` and an out point. 50786 returns
+  `PlayerCamera+0xB8` (`cameraStates[kFirstPerson]`, the `FirstPersonState`) `+0x58` (`firstPersonCameraObj`, the 1P
+  skeleton's `Camera1st`) world translate (`+0xA0`), or globals 410468–410470 if there is none. The result lands at
+  IDs 415027–415029.
+- ID 107123 (called from 36559 +0x27C) sets the 1P `NiCamera` (ID 415007): position = that point (plus the
+  precision shift it also applies to the 1P scene root, so it cancels), rotation copied from the world scene camera.
+  Improved Camera hooks 107123 +0x106 (`NiCamera_Projection_FirstPerson`), but only to change the 1P FOV.
+- Improved Camera places only the world camera (the scene and the HUD dot). Its camera is the 3P head anchor, which
+  the strafe clips swing ~16 units sideways, while `Camera1st` hangs off the 1P skeleton's `NPC Root`. The ADS clip
+  lines the sights up with `Camera1st`, so without this plugin the gun sits on the dot while strafing. 1.8.0–1.8.3
+  slid it onto the world camera's ray: 16 units away from the camera that draws it. Standing still the two cameras
+  are ~1 unit apart, which is why aiming looked right.
+
+**1.8.4 fix:** first person aims along the first-person camera's ray: position = `firstPersonCameraObj`'s world
+translate, forward = the world camera's (the 1P camera copies its rotation). Sights lay the eye line on that ray; a 1P
+pistol's aim point is taken as far along it. What the dot is on is still traced from the world camera, and third
+person is unchanged. The trace hooks the 50786 call (ID 36561 +0x368) and measures what is left on the gun from the
+position the 1P pass really reads, plus how far IC's camera stands from it.
+
+**History: 1.7.0/1.7.1 moved the dot instead (removed in 1.8.0).** The first reading of the request ("Crosshair follows
+barrel", picked from a question) moved Vel'dun's `_root.HUDMovieBaseInstance.Crosshair` to where the barrel pointed,
+from `HUDMenu::AdvanceMovie`, and aimed the gun's shot there through HWYA's launch-angle call (ID 44200 +0x201). Lessons
+kept:
+- `HUDMenu::AdvanceMovie` runs on **worker threads** (six thread IDs, never the main thread). Node transforms read
+  there were torn: the 1P `WEAPON` node came back at the world's origin (~80,000 units from the camera) on many
+  frames, and shots aimed from such a sample went 45–80° wide. Read skeleton transforms on the main thread.
+- A GFx display object keeps `_x`/`_y` in **twips** (1/20 unit): a position read back is up to 0.025 off what was
+  written. A 0.01 "did someone else move it" check took every frame's moved position as the clip's own place and the
+  dot ran off the screen for good.

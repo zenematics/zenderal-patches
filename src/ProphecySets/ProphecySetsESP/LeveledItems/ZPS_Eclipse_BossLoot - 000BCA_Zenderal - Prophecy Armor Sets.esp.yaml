@@ -1,0 +1,33 @@
+FormKey: 000BCA:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_Eclipse_BossLoot
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 000A14:Zenderal - Prophecy Armor Sets.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000A12:Zenderal - Prophecy Armor Sets.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000A13:Zenderal - Prophecy Armor Sets.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000A10:Zenderal - Prophecy Armor Sets.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000A16:Zenderal - Prophecy Armor Sets.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000A11:Zenderal - Prophecy Armor Sets.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000A15:Zenderal - Prophecy Armor Sets.esp
+    Count: 1

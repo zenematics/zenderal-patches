@@ -6,7 +6,7 @@ Name:
 EquipmentType: 013F44:Skyrim.esm
 Description:
   TargetLanguage: English
-  Value: 'The mote of night broke the ward of blades: the Second of the Unsent can be harmed.'
+  Value: 'The mote of night broke the ward of blades: the one it warded can be harmed, for a while.'
 Flags:
 - ManualCostCalc
 - IgnoreResistance

@@ -58,7 +58,7 @@ SMOKE_INVISIBLE_SECONDS = 10
 # Ice Shot is a talent (a shout) with Flame Shot's cooldown since 2026-10-28 (curator): IceCooldown = EGO's Fire Arrow
 # RecoveryTime (110, all ranks), and no Magicka cost - the 50 Magicka replaced the first build's cooldown on 2026-10-23
 ARC = {'ElementDamage': 10, 'IceArrows': 3, 'IceSeconds': 1, 'IceMagicka': 0, 'IceCooldown': 110, 'IceDamage': 25,
-       'FreezeSeconds': 8, 'OwlDrain': 10, 'OwlRegen': 2}
+       'FreezeSeconds': 8, 'OwlDrain': 10, 'OwlRegen': 2, 'OwlActive': 10, 'OwlCooldown': 20}
 # Necromancy's numbers (curator's design 2026-10-23; the balance is ours). A Willing Sacrifice deals half the summon's
 # base Health - SureAI's own Corpse Explosion rule (_00E_FS_Entropy_CorpseExplosionSC) - to each enemy within
 # 300 units (14 ft; Enderal's Fireball is 12 ft), with a 15 s cooldown so it cannot be chained with Revive.
@@ -145,7 +145,7 @@ DRAGONS_BREATH = {'Every': 7, 'Damage': 60}
 # usable with credit) boardable Steam Centurion as a Prophecy power. The mod's plugin never loads in Enderal (Skyrim
 # cells, Tamriel = MQP01Home, NAVI 012FB4, DLC masters); its Centurion closure is copied here under our IDs with the
 # three scripts rewritten (ZP_Centurion*). Duration / cooldown = the mod's defaults.
-CENTURION = {'Duration': 180, 'Cooldown': 300}   # 5 -> 7 in the Martial Arts balance pass (curator 2026-11-12)
+CENTURION = {'Duration': 180, 'Cooldown': 300, 'RebuildCost': 30}   # 5 -> 7 in the Martial Arts balance pass (curator 2026-11-12); RebuildCost in Spare Parts after the armor is destroyed (curator 2026-12-07)
 SHADE_VEIL_DETECT = 50   # Shade Veil: ModDetectionSneakSkill Add, SureAI's "percent" (Infiltrator: Devious 15)
 NIGHTFALL_FEVER = 50     # Shadow's capstone power: Arcane Fever per use; refused at this much or more (as Wrath)
 # Druid's numbers (curator 2026-10-27). Force of Nature's 60 s are Triumvirate's own (its spell 28E6EB); the familiars
@@ -274,7 +274,7 @@ TREES = [
     ('gad5', 'Overclock', 'Your Clockwork Turret power deploys two turrets side by side, and they fire 2% faster with every shot, up to 200%.', None, [o('056C9F'), o('056CA7')], ['gad4']),
     # Centurion Armor (2026-11-13): a second capstone off Overclock (EXTRA_CAPSTONES), allocated after everything
     # else (GADGETS_LATE_NODES_2) so no older ID moved. Numbers = CENTURION, defined above
-    ('gad7', 'Starling Power Armor', 'Grants the "Starling Power Armor" power: call a gilded Starling war machine to your side. It follows you and fights for you, and activating it lets you climb in and pilot it for 3 minutes: attack with either arm, hold Activate to put your weight behind every blow - the left arm then bursts in a shock nova, and lightning chains from whoever the right arm strikes - hold Shout to breathe steam or an element chosen with the Favorites key, and hold the Tween Menu key to fly. Afterwards it needs 5 minutes to cool. Use the power again to recall the armor, or to climb out; sneak and activate it to dismiss it.', None, [], ['gad5']),
+    ('gad7', 'Starling Power Armor', f'Grants the "Starling Power Armor" power: call a gilded Starling war machine to your side. It follows you and fights for you, and activating it lets you climb in and pilot it for 3 minutes: attack with either arm, hold Activate to put your weight behind every blow - the left arm then bursts in a shock nova, and lightning chains from whoever the right arm strikes - hold Shout to breathe steam or an element chosen with the Favorites key, and hold the Tween Menu key to fly. Afterwards it needs 5 minutes to cool. Use the power again to recall the armor, or to climb out; sneak and activate it to dismiss it. If the armor is destroyed, rebuilding it costs {CENTURION["RebuildCost"]} Spare Parts.', None, [], ['gad5']),
   ]),
   # Shadow (2026-10-27, curator's design): Triumvirate's Shadow Mage spells, granted by the menu (SHADOW_GRANTS; Magic
   # Patches prices them), and Nightfall as a fever-priced power (write_shadow). Allocated after every older block
@@ -370,7 +370,7 @@ TREES = [
     ('arc1', 'Arcane Arsenal', f'Grants the "Arcane Arsenal" power: choose Fire, Frost or Lightning, and your bow hits deal {ARC["ElementDamage"]} extra damage of that element.', None, [], []),
     ('arc2', 'No Distractions', 'While you aim a bow, a Spell Ward (Rank II) surrounds you. It fades when you fire or lower the bow.', None, [], ['arc1']),
     ('arc3', 'Ice Shot', f'Grants the "Ice Shot" talent ({ARC["IceCooldown"]} seconds cooldown): with a bow equipped, add {ARC["IceArrows"]} ice arrows to your quiver. They deal {ARC["IceDamage"]} frost damage and freeze a weak target - no higher level than you, never a unique foe - solid for {ARC["FreezeSeconds"]} seconds, and your next arrow shatters it.', None, [], ['arc1']),
-    ('arc4', "Andrasta's Owl", f'Your bow hits send a barn owl to attack the target. It fights at your side until it is killed, each later hit sends it after that target, and each of its strikes drains {ARC["OwlDrain"]} Magicka from its target and gives it to you. While it is out, you regenerate {ARC["OwlRegen"]} Magicka per second. Only one owl can be out at a time.', None, [], ['arc2', 'arc3']),
+    ('arc4', "Andrasta's Owl", f'Your bow hits send a barn owl to attack the target for {ARC["OwlActive"]} seconds, or until it is killed; each later hit sends it after that target. Each of its strikes drains {ARC["OwlDrain"]} Magicka from its target and gives it to you, and while it is out you regenerate {ARC["OwlRegen"]} Magicka per second. Afterwards it needs {ARC["OwlCooldown"]} seconds to return.', None, [], ['arc2', 'arc3']),
     ('arc5', 'Arcane Echo', 'Grants the "Arcane Echo" power: use it while dual casting a spell to store that spell. Your fully drawn bow shots in combat then also release the stored spell toward your crosshair. Only works with spells cast at others.', o('010258'), [], ['arc4']),  # Ordinator's Lion's Arrow, renamed (curator 2026-10-23)
   ]),
   # Necromancy (2026-10-23, curator's design): all hand-built - see write_necro. Allocated after every older block
@@ -1303,7 +1303,7 @@ Priority: 128
     write_smite_empowered(write, faith)
     # the fixed IDs sit after everything allocated in sequence: a new record appended above must start past them
     assert nxt <= SET_COUNTER_FIRST, f'allocated records reach 0x{nxt:03X}, into the set counters at 0x{SET_COUNTER_FIRST:03X}'
-    nxt = SMITE_EMPOWERED_FIRST_ID + len(SMITE_EMPOWERED)
+    nxt = CENTURION_DESTROYED_ID + 1
     print(f'records copied {len(copy)}, perks {len(nodes)}, next free ID 0x{nxt:03X}, models {len(models)}, scripts {len(scripts)}')
 
 
@@ -1346,13 +1346,16 @@ RP_BLOCKING = ('  Conditions:\n'
                '    ComparisonValue: 1\n')
 def smite_entry(empowered, spell):
     """faith3's ApplyCombatHitSpell entry: silver melee weapons, with (1) or without (0) ZP_SmiteEmpowered on the
-    weapon. The two entries are exclusive, so which one the engine reads first never matters."""
+    weapon. The two entries are exclusive, so which one the engine reads first never matters. Tab 2 (the target) must
+    be alive (curator 2026-12-07: Smite proc'd on corpses)."""
     def kw(keyword, value):
         return ('    - MutagenObjectType: ConditionFloat\n      Data:\n'
                 f'        MutagenObjectType: HasKeywordConditionData\n        Keyword: {keyword}\n'
                 f'      ComparisonValue: {value}\n')
+    alive = ('  - RunOnTabIndex: 2\n    Conditions:\n    - MutagenObjectType: ConditionFloat\n      Data:\n'
+             '        MutagenObjectType: GetDeadConditionData\n      ComparisonValue: 0\n')
     return ('- MutagenObjectType: PerkEntryPointSelectSpell\n  Conditions:\n  - RunOnTabIndex: 1\n    Conditions:\n'
-            + kw(WEAPMATERIALSILVER, 1) + kw(WEAPTYPEBOW, 0) + kw(smite_empowered('kw'), empowered)
+            + kw(WEAPMATERIALSILVER, 1) + kw(WEAPTYPEBOW, 0) + kw(smite_empowered('kw'), empowered) + alive
             + f'  EntryPoint: ApplyCombatHitSpell\n  PerkConditionTabCount: 3\n  Spell: {spell}\n')
 
 
@@ -2095,6 +2098,8 @@ def write_centurion(c, write, nova):
     write('FormLists', f"FormKey: {c['gear']}\nEditorID: ZP_Centurion_Gear\nItems: []\n")
     # the right arm's power swing (2026-11-15): 1 from the swing until its hit (the Rage DLL clears it) or 2 s
     write('Globals', f"MutagenObjectType: GlobalShort\nFormKey: {c['arm']}\nEditorID: ZP_Centurion_RightArm\nData: 0\n")
+    # destroyed (2026-12-07): set by ZP_CenturionActor.OnDeath (or by the power finding a dead one); the next summon costs Spare Parts
+    write('Globals', f"MutagenObjectType: GlobalShort\nFormKey: {CENTURION_DESTROYED}\nEditorID: ZP_Centurion_Destroyed\nData: 0\n")
     # the companion: Enderal's Starling Centurion (EGO's record: its stats, combat style, sounds, steam-breath ability)
     # on our armor race, a teammate on SureAI's follow package; no template, no EP on death, no loot
     t = open(CENTURION_NPC_BASE, encoding='utf-8').read().replace('\r\n', '\n')
@@ -2102,7 +2107,7 @@ def write_centurion(c, write, nova):
     t = re.sub(r'^EditorID: .*$', 'EditorID: ZP_Centurion_Companion', t, count=1, flags=re.M)
     t = vmad(t, 'ZP_CenturionActor', [('RideSpell', c['ride']), ('CoolEffect', c['coolme']), ('CoolMsg', c['coolmsg']),
                                       ('Gear', c['gear']), ('Duration', c['duration']), ('EquipSound', c['equipmark']),
-                                      ('CenturionList', c['list'])])
+                                      ('CenturionList', c['list']), ('Destroyed', CENTURION_DESTROYED)])
     for pat, repl in [
             (r'^  TemplateFlags:\n  - Factions\n', '  Flags:\n  - Protected\n  - DoesNotBleed\n'),
             (r'^Factions:\n(?:- .*\n(?:  .*\n)*)', f'Factions:\n- Faction: {PLAYER_FACTION}\n  Fluff: 0x000000\n'),
@@ -2156,6 +2161,15 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: ActivateSound
       Object: {c['actmark']}
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Destroyed
+      Object: {CENTURION_DESTROYED}
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SpareParts
+      Object: {SPARE_PARTS}
+    - MutagenObjectType: ScriptIntProperty
+      Name: RebuildCost
+      Data: {CENTURION['RebuildCost']}
 Name:
   TargetLanguage: English
   Value: {A}
@@ -3099,7 +3113,14 @@ SoundLevel: 1
                                                                   ('PlayerFaction', 'Object', PLAYER_FACTION),
                                                                   ('RavenBrain', 'Object', late['ravenab']),
                                                                   ('BirdBase', 'Object', late['ravennpc']),
-                                                                  ('SpawnSound', 'Object', late['cawmarker'])]))))
+                                                                  ('SpawnSound', 'Object', late['cawmarker']),
+                                                                  ('CooldownEffect', 'Object', owl_cooldown('cdme'))]))))
+    # its time out and cooldown (curator 2026-12-07: "10 second active, 20 second cooldown" - enemies fought the owl, a
+    # ghost in their face while the bow was drawn, and ignored the player): RavenBrain removes the owl after OwlActive
+    # seconds and casts the cooldown spell on the player (on its death too); the send effect refuses while its effect is
+    # on. Fixed IDs after Relentless's Smite block.
+    cooldown_records(write, 'ZP_Prophecy_SendOwl', "Andrasta's Owl", {'cdspell': owl_cooldown('cdspell'), 'cdme': owl_cooldown('cdme')},
+                     ARC['OwlCooldown'])
     # the owl: Triumvirate's raven record (its winning copy) with no sound types - its only one was the looping crow
     # call TVR_Primal_Descriptor_Crow_Conscious 000853 - named Barn Owl, wearing the owl skin, with the owl's
     # Magicka-drain perk in place of Triumvirate's TVR_Primal_Perk_ExtraDamageTaken 181F3A
@@ -3158,7 +3179,9 @@ Priority: 128
     write('MagicEffects', mgef(late['ravenabme'], 'ZP_Prophecy_SendRaven_RavenEffect', "Andrasta's Owl", '',
                                hidden + ['NoDeathDispel'], '  Type: Script\n', cast='ConstantEffect',
                                vmad=script('ZP_RavenBrainEffect', [('Ravens', 'Object', a['ravenlist']),
-                                                                   ('PlayerMagickaPerSecond', 'Float', ARC['OwlRegen'])])))
+                                                                   ('PlayerMagickaPerSecond', 'Float', ARC['OwlRegen']),
+                                                                   ('ActiveSeconds', 'Float', ARC['OwlActive']),
+                                                                   ('Cooldown', 'Object', owl_cooldown('cdspell'))])))
 
     # --- Lion's Arrow, bows only: its in-combat effect (ORD_LionsArrow_Script, OnPlayerBowShot) only with a bow
     p = [x for x in glob.glob(os.path.join(ESP, 'Spells', '*.yaml')) if os.path.basename(x).startswith('ZP_ORD_Arc_LionsArrow_Spell_Ab - ')]
@@ -5601,7 +5624,7 @@ def cooldown_records(write, edid, name, ids, cooldown):
     write('MagicEffects', f"FormKey: {ids['cdme']}\nEditorID: {edid}_CooldownEffect\nName:\n  TargetLanguage: English\n  Value: {name}\n"
                           "Flags:\n- Recover\nArchetype:\n  MutagenObjectType: MagicEffectArchetype\n  Type: Script\n"
                           "CastType: FireAndForget\nDualCastScale: 1\nCastingSoundLevel: Silent\nSounds: []\n"
-                          f"Description:\n  TargetLanguage: English\n  Value: '{name} can be used again in <dur> seconds.'\n")
+                          f'Description:\n  TargetLanguage: English\n  Value: "{name} can be used again in <dur> seconds."\n')   # double-quoted: Andrasta's
 
 
 def add_talent_cooldown(edid, name, power, cooldown, ids, write):
@@ -5718,6 +5741,18 @@ EFFIGY_CHAIN_ID = 0xB86
 SMITE_EMPOWERED_FIRST_ID = 0xB87
 SMITE_EMPOWERED_MULT = 1.3
 SMITE_EMPOWERED = ('kw', 'hitspell', 'effect', 'explosion', 'activator', 'hazard', 'pillar', 'beams')   # 0xB87-0xB8E
+# Andrasta's Owl's cooldown spell + effect (2026-12-07), after the Smite block
+OWL_COOLDOWN_FIRST_ID = SMITE_EMPOWERED_FIRST_ID + len(SMITE_EMPOWERED)                                 # 0xB8F-0xB90
+OWL_COOLDOWN = ('cdspell', 'cdme')
+
+
+def owl_cooldown(key):
+    return f'{OWL_COOLDOWN_FIRST_ID + OWL_COOLDOWN.index(key):06X}:{MOD}'
+
+
+# the Starling Power Armor's "destroyed" flag (2026-12-07): 1 once the companion has died, cleared when it is rebuilt for Spare Parts
+CENTURION_DESTROYED_ID = OWL_COOLDOWN_FIRST_ID + len(OWL_COOLDOWN)                                     # 0xB91
+CENTURION_DESTROYED = f'{CENTURION_DESTROYED_ID:06X}:{MOD}'
 
 
 def smite_empowered(key):

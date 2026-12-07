@@ -58,6 +58,21 @@ after any change.
   The start trigger needs another source.
 - `no ….fuz` → the prompt text differs from what DBVO hashed (DBVO also logs a `raw=` variant).
 
+## Face reset after dialogue (1.1.0, 2026-12-07)
+
+Curator's report: the player's facial expression often stayed stuck after a conversation. Nothing in the
+list takes a dialogue mood off the player again (the engine's dialogue emotion, CCC or an expression mod
+may leave it on). When `MenuTopicManager::menuOpen` goes from true to false, the same per-frame
+`PlayerCharacter::Update` tick now does what Papyrus `ResetExpression` does: under the face data's lock it
+clears the expression override, then calls `BSFaceGenAnimationData::Reset(0, expression, modifiers +
+phonemes, custom, eyes open)` (ID 26586). It does it once more 1 s later (`ResetAgainAfterSeconds`) in
+case a mod puts the mood back as the menu closes; opening another dialogue cancels the second reset.
+Every reset logs `[Expression] face reset (...): expression was N[, override on]` in `ZenDBVOLipSync.log`
+— N is the strongest mood index before the reset (7 = neutral), so the log shows whether a mood was stuck.
+
+ini: `ResetExpressionAfterDialogue=1` (0 turns it off), `ResetAgainAfterSeconds=1` (0 = only once).
+Live copy in Patch Collection. **Unverified in game.**
+
 ## The `.lip` format
 
 Reverse-engineered from the pack. `tools/lipdump.py` decodes every one of the 3551 files and asserts

@@ -1044,7 +1044,7 @@
      "index": 40,
      "perk": 2893,
      "name": "Starling Power Armor",
-     "description": "Grants the \"Starling Power Armor\" power: call a gilded Starling war machine to your side. It follows you and fights for you, and activating it lets you climb in and pilot it for 3 minutes: attack with either arm, hold Activate to put your weight behind every blow - the left arm then bursts in a shock nova, and lightning chains from whoever the right arm strikes - hold Shout to breathe steam or an element chosen with the Favorites key, and hold the Tween Menu key to fly. Afterwards it needs 5 minutes to cool. Use the power again to recall the armor, or to climb out; sneak and activate it to dismiss it.",
+     "description": "Grants the \"Starling Power Armor\" power: call a gilded Starling war machine to your side. It follows you and fights for you, and activating it lets you climb in and pilot it for 3 minutes: attack with either arm, hold Activate to put your weight behind every blow - the left arm then bursts in a shock nova, and lightning chains from whoever the right arm strikes - hold Shout to breathe steam or an element chosen with the Favorites key, and hold the Tween Menu key to fly. Afterwards it needs 5 minutes to cool. Use the power again to recall the armor, or to climb out; sneak and activate it to dismiss it. If the armor is destroyed, rebuilding it costs 30 Spare Parts.",
      "image": "Data\\Interface\\ProphecyPics\\ZP_Prophecy_StarlingPowerArmor.dds",
      "parents": [
       39
@@ -2915,7 +2915,7 @@
      "index": 115,
      "perk": 2385,
      "name": "Andrasta's Owl",
-     "description": "Your bow hits send a barn owl to attack the target. It fights at your side until it is killed, each later hit sends it after that target, and each of its strikes drains 10 Magicka from its target and gives it to you. While it is out, you regenerate 2 Magicka per second. Only one owl can be out at a time.",
+     "description": "Your bow hits send a barn owl to attack the target for 10 seconds, or until it is killed; each later hit sends it after that target. Each of its strikes drains 10 Magicka from its target and gives it to you, and while it is out you regenerate 2 Magicka per second. Afterwards it needs 20 seconds to return.",
      "image": "Data\\Interface\\ProphecyPics\\ZP_Prophecy_SendaRaven.dds",
      "parents": [
       111,

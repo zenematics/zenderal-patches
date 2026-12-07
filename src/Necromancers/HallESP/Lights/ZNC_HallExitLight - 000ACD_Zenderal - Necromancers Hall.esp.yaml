@@ -1,0 +1,18 @@
+FormKey: 000ACD:Zenderal - Necromancers Hall.esp
+EditorID: ZNC_HallExitLight
+ObjectBounds:
+  First: -38, -40, -74
+  Second: 38, 40, 48
+Time: -1
+Radius: 520
+Color: '#00FFD27A'
+Flags:
+- Dynamic
+- Flicker
+FalloffExponent: 1
+FOV: 90
+NearClip: 1
+FlickerPeriod: 3
+FlickerIntensityAmplitude: 0.08
+FlickerMovementAmplitude: 0
+FadeValue: 2.0

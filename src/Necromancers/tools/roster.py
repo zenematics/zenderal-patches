@@ -129,6 +129,15 @@ UNDEAD = {
        # 40E skeleton ghost wins on Mihail's race in the full load order (Lost Ones Revised); 01 refuses those
 }
 
+# Zen's raised dead in his stages 2 and 4 (zen.py ID_SUMMONS): the tier-4 dead plus undead mages and archers (curator
+# 2026-12-07: "for the undead waves on stage 2 and 4 add some variety, some undead mages and archers"). Enderal's
+# own, all in UndeadFaction like the rest (none turns on the others), levels 25-30 like the tier-4 three: the desert
+# Lost One mage (two records of one look, so mages come as often as archers: RaiseDead picks evenly), the Lost One
+# archer (30 arrows) and the skeleton archer (15, vanilla SkeletonRace). Uniques (the Lost Fire Mage, 07E's mage) and
+# the Apothecarius ghosts (a faction more) left out.
+ZEN_UNDEAD = UNDEAD[4] + ['_30E_LostOneMageDesert_Aggressive', '_30E_LostOneMageDesert_Range1500',
+                          '_28E_LostOne01Bow_Aggressive', '_25E_SkelettBogen_Aggressive']
+
 
 def camp_lineup(rng, tier):
     out = []

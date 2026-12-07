@@ -236,7 +236,21 @@ def build_temp(mb_body, cbbe, fitted, tmp):
     dst.save()
 
 
-def splice(raw, tmp):
+VALID_SHADER_TYPES = range(0, 20)     # BSLightingShaderType 0 Default .. 19 Dismemberment
+
+
+def shader_types(nif_bytes):
+    """{shape name: Skyrim shader type} of every BSTriShape in a nif."""
+    n = nifse.Nif(nif_bytes)
+    out = {}
+    for k in n.find('BSTriShape'):
+        b = n.blocks[k]
+        sh = struct.unpack_from('<i', b, nifse.av_fields(b)['end'] + 20)[0]
+        out[n.string(struct.unpack_from('<i', b, 0)[0])] = struct.unpack_from('<I', n.blocks[sh], 0)[0]
+    return out
+
+
+def splice(raw, tmp, cbbe_types):
     out = nifse.Nif(raw)
     assert out.tobytes() == raw, 'nifse round trip'
     new = nifse.Nif(open(tmp, 'rb').read())
@@ -277,7 +291,11 @@ def splice(raw, tmp):
         struct.pack_into('<i', sb, f['coll'], -1)
         struct.pack_into('<iii', sb, ne + 16, k_skin, k_shader, k_alpha)
         sh = out.blocks[k_shader]
-        struct.pack_into('<i', sh, 0, out.add_string(''))           # shader name
+        # SSE BSLightingShaderProperty: offset 0 is the Skyrim SHADER TYPE, the name is at 4. The 2026-11-29 build
+        # wrote a string index (25) over the type here: no such type, so Community Shaders' LoadBinary built no
+        # material and crashed writing into null+0xC whenever an MB woman's body loaded (player crash 2026-12-07).
+        struct.pack_into('<I', sh, 0, cbbe_types[name])               # CBBE's own type for this shape
+        struct.pack_into('<i', sh, 4, -1)                             # no name, as CBBE's
         struct.pack_into('<i', sh, nifse.LSP_TEXSET, k_tset)
         struct.pack_into('<i', sh, nifse.LSP_CTRL, -1)
         kb = out.blocks[k_skin]
@@ -310,15 +328,23 @@ def main():
         NifFile_nodes = mbn.nodes
         mb_body = next(s for s in mbn.shapes if s.name == MB_SHAPE)
         assert len(mbn.shapes) == 1, [s.name for s in mbn.shapes]
-        cb = NifFile(os.path.join(CBBE, 'femalebody_%s.nif' % w))
+        cb_path = os.path.join(CBBE, 'femalebody_%s.nif' % w)
+        cb = NifFile(cb_path)
         cbody = next(s for s in cb.shapes if s.name == 'CBBE')
+        cbbe_types = shader_types(open(cb_path, 'rb').read())
         print('weight %s' % w)
         fitted = {}
         for name in UNDERWEAR:
             fitted[name] = fit(next(s for s in cb.shapes if s.name == name), cbody, mb_body)
         tmp = os.path.join(tempfile.mkdtemp(prefix='mbuw_'), 'uw.nif')
         build_temp(mb_body, cb, fitted, tmp)
-        data = splice(raw, tmp)
+        data = splice(raw, tmp, cbbe_types)
+        types = shader_types(data)
+        assert types[MB_SHAPE] == shader_types(raw)[MB_SHAPE], types
+        for name in UNDERWEAR:
+            assert types[name] == cbbe_types[name], (name, types[name], cbbe_types[name])
+        assert all(t in VALID_SHADER_TYPES for t in types.values()), types
+        print('  shader types %s' % types)
         out = os.path.join(outdir, 'FemaleBody_%s.nif' % w)
         open(out, 'wb').write(data)
         back = NifFile(out)

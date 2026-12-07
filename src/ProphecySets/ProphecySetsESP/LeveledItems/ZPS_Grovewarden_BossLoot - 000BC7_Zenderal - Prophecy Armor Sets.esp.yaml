@@ -1,0 +1,25 @@
+FormKey: 000BC7:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_Grovewarden_BossLoot
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 000950:Zenderal - Prophecy Armor Sets.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000951:Zenderal - Prophecy Armor Sets.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000953:Zenderal - Prophecy Armor Sets.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000952:Zenderal - Prophecy Armor Sets.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000954:Zenderal - Prophecy Armor Sets.esp
+    Count: 1

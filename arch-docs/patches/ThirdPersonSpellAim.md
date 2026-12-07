@@ -53,6 +53,15 @@ correction + target leading on, `MCM/Config/HitWhereYouAim/settings.ini`).
 Backups: `E:\Zenderal-backups\SmoothCamMagicCrosshair\` (the original `SmoothCam.json`, and the
 one with the magic crosshair on).
 
+**It came back on (found 2026-12-06).** `Settings`' `SmoothCam.json` read `use3DBowAimCrosshair: true` again, and
+every SmoothCam preset that wins in the list turns it on (`SmoothCamPreset1.json` Apostate, `2` Veldun fomod files,
+`3` Hellblade; Taz's and Vagabond's too). Loading a preset or saving SmoothCam's menu after one undoes this fix: the
+third-person musket/bow dot moved off the screen centre where HWYA sends the shots
+([`MusketHandling`](MusketHandling.md) section 5). `Zenderal - Settings/SKSE/Plugins/` now also ships copies of the
+three winning presets with both 3D crosshairs `false` (nothing else changed, asserted by the script that wrote them);
+Settings outranks every preset mod. If a preset mod is added or updated, copy its preset over again with the two keys
+off. Backup of the `true` file: `E:/Zenderal-backups/2026-12-06-smoothcam-3d-crosshair/`.
+
 ## Status
 
 Installed 2026-10-29. Tagged "AI Assisted" and 10 days old on install. **Verified in game 2026-10-29** (Consecrate Dead hits the corpse under the crosshair in third person).

@@ -1,0 +1,188 @@
+FormKey: 01C6B6:Enderal - Forgotten Stories.esm
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
+EditorID: _40E_NQBounty03_02_Giant
+SkyrimMajorRecordFlags:
+- Compressed
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _00E_CombatSoundtrackScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_Music_Combat_Regular
+      Object: 0773F1:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ActorTypeBoss
+      Object: 090CA9:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerLevel
+      Object: 012595:Skyrim.esm
+  - Name: _00E_DeadBodyCleanupScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_DeathContainer
+      Object: 046D86:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_NPCDumpMarker
+      Object: 13458F:Skyrim.esm
+  - Name: _00E_EPOnDeath
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BlameSpellKeyword
+      Object: 05BD16:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: EPFaction
+      Object: 039DCE:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerRef
+      Object: 000014:Skyrim.esm
+    - MutagenObjectType: ScriptIntProperty
+      Name: RewardExp
+      Data: 400
+ObjectBounds:
+  First: -35, -25, 0
+  Second: 35, 25, 268
+Configuration:
+  Flags:
+  - Female
+  - Essential
+  - Unique
+  Level:
+    MutagenObjectType: NpcLevel
+    Level: 40
+  CalcMaxLevel: 100
+  SpeedMultiplier: 90
+  HealthOffset: 500
+Factions:
+- Faction: 005104:Skyrim.esm
+  Fluff: 0x000000
+- Faction: 03C755:Skyrim.esm
+  Fluff: 0x000000
+DeathItem: 000BC4:Zenderal - Prophecy Armor Sets.esp
+Voice: 096D4C:Skyrim.esm
+Race: 0131F9:Skyrim.esm
+ActorEffect:
+- 001DEA:Enderal SE - Gameplay Overhaul.esp
+WornArmor: 150383:Skyrim.esm
+Perks:
+- Perk: 001E9B:Enderal SE - Gameplay Overhaul.esp
+  Rank: 1
+  Fluff: 0x000000
+Items:
+- Item:
+    Item: 150386:Skyrim.esm
+    Count: 1
+AIData:
+  Aggression: Aggressive
+  Confidence: Foolhardy
+  EnergyLevel: 50
+  Assistance: HelpsAllies
+  AggroRadiusBehavior: True
+  Warn: 750
+  WarnOrAttack: 750
+  Attack: 1000
+Keywords:
+- 013796:Skyrim.esm
+- 03C700:Skyrim.esm
+- 090CA9:Skyrim.esm
+Class: 023C0C:Skyrim.esm
+Name:
+  TargetLanguage: English
+  Value: The Manhunter
+PlayerSkills:
+  SkillValues:
+  - Key: OneHanded
+    Value: 90
+  - Key: TwoHanded
+    Value: 90
+  - Key: Archery
+    Value: 5
+  - Key: Block
+    Value: 62
+  - Key: Smithing
+    Value: 5
+  - Key: HeavyArmor
+    Value: 62
+  - Key: LightArmor
+    Value: 5
+  - Key: Pickpocket
+    Value: 5
+  - Key: Lockpicking
+    Value: 5
+  - Key: Sneak
+    Value: 33
+  - Key: Alchemy
+    Value: 5
+  - Key: Speech
+    Value: 5
+  - Key: Alteration
+    Value: 5
+  - Key: Conjuration
+    Value: 5
+  - Key: Destruction
+    Value: 5
+  - Key: Illusion
+    Value: 5
+  - Key: Restoration
+    Value: 5
+  - Key: Enchanting
+    Value: 5
+  SkillOffsets:
+  - Key: OneHanded
+    Value: 0
+  - Key: TwoHanded
+    Value: 0
+  - Key: Archery
+    Value: 0
+  - Key: Block
+    Value: 0
+  - Key: Smithing
+    Value: 0
+  - Key: HeavyArmor
+    Value: 0
+  - Key: LightArmor
+    Value: 0
+  - Key: Pickpocket
+    Value: 0
+  - Key: Lockpicking
+    Value: 0
+  - Key: Sneak
+    Value: 0
+  - Key: Alchemy
+    Value: 0
+  - Key: Speech
+    Value: 0
+  - Key: Alteration
+    Value: 0
+  - Key: Conjuration
+    Value: 0
+  - Key: Destruction
+    Value: 0
+  - Key: Illusion
+    Value: 0
+  - Key: Restoration
+    Value: 0
+  - Key: Enchanting
+    Value: 0
+  Health: 1125
+  Stamina: 295
+  GearedUpWeapons: 1
+CombatStyle: 028349:Skyrim.esm
+NAM5: 255
+Height: 1
+Weight: 1
+SoundLevel: Normal
+Sound:
+  MutagenObjectType: NpcInheritSound
+  InheritsSoundsFrom: 150387:Skyrim.esm
+DefaultPackageList: 021E81:Skyrim.esm
+TextureLighting: '#00F8FAFC'
+FaceMorph:
+  NoseLongVsShort: -0.4
+  JawNarrowVsWide: 1
+  BrowsUpVsDown: 0.4
+  BrowsForwardVsBack: -0.4
+  ChinUpVsDown: 0.4
+  ChinUnderbiteVsOverbite: 0.8
+MajorFlags:
+- 0x40000

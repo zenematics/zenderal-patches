@@ -1,0 +1,29 @@
+FormKey: 000BCC:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_Deathbinder_BossLoot
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 03AD7F:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000B14:Zenderal - Prophecy Armor Sets.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000B10:Zenderal - Prophecy Armor Sets.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000B13:Zenderal - Prophecy Armor Sets.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000B11:Zenderal - Prophecy Armor Sets.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000B12:Zenderal - Prophecy Armor Sets.esp
+    Count: 1

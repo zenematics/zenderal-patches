@@ -14,7 +14,7 @@ Configuration:
     Level: 100
   SpeedMultiplier: 100
   DispositionBase: 35
-  HealthOffset: 300
+  HealthOffset: 100
   TemplateFlags:
   - Traits
 Factions:
@@ -127,7 +127,7 @@ PlayerSkills:
     Value: 0
   - Key: Enchanting
     Value: 0
-  Health: 300
+  Health: 200
   Magicka: 100
   Stamina: 200
 CombatStyle: 000E15:Zenderal - Necromancers.esp

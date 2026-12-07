@@ -23,6 +23,13 @@ meshes\\magic\\lightspellprojectile.nif: same shapes, size and scale), with
 
 Only the flash moves to a second NiAlphaProperty; every block not listed is the source's byte for byte (asserted).
 
+The mote is touched with the activate key (curator 2026-12-06: "the dark mote needs to properly interacted with not
+simply walked near"): the crosshair finds an activator only through its collision, so the root carries a havok sphere
+of PICK_RADIUS on layer 15 (NONCOLLIDABLE), the way vanilla's harvestable flora (nirnroot, mountain flowers) and
+Kagrumez's control gem volume do: the pick ray sees it, the player walks through it. The blocks are copied from those
+meshes (the nirnroot's fixed rigid body and collision object, Kagrumez's sphere), only the shape link and radius
+changed, and the root's BSXFlags gain Havok (2).
+
 Usage:  python 10-build-night-mote.py [--out <dir>] [--corona-scale <s>]
 """
 import argparse
@@ -50,6 +57,13 @@ import _bsa  # noqa: E402
 
 B = chr(92)
 SRC = ('Skyrim - Meshes1.bsa', 'meshes' + B + 'magic' + B + 'lightspellprojectile.nif')
+PICK_BODY = 'meshes' + B + 'plants' + B + 'floranirnroot01.nif'     # bhkRigidBody 3 (layer 15, fixed) + bhkCollisionObject 4
+PICK_SPHERE = ('meshes' + B + 'dlc02' + B + 'dungeons' + B + 'dwemer' + B + 'animated' + B + 'dwekagrumezpanel01' + B +
+               'kagrumezcontrolgemact01.nif')                         # bhkSphereShape 70 (c_ActivatableVolume)
+PICK_RADIUS = 22.0               # units at scale 1 (x MOTE_BLACK_SCALE 1.5 in game): the corona's violet ring and a margin
+HAVOK_SCALE = 69.99125           # SSE units per havok unit
+LAYER_NONCOLLIDABLE = 15
+BSX_HAVOK = 2
 OUT_MESH = os.path.join('meshes', 'Zenderal', 'Necromancers', 'NightMote.nif')
 OUT_PAL = os.path.join('textures', 'Zenderal', 'Necromancers', 'NightMoteCorona.dds')
 PAL_PATH = 'textures' + B + 'Zenderal' + B + 'Necromancers' + B + 'NightMoteCorona.dds'   # as the nif names it
@@ -141,7 +155,56 @@ def alpha_at(b):
     return 12 + 4 * nextra
 
 
-def build(src_bytes, corona_scale=CORONA_SCALE):
+def pick_templates():
+    """The vanilla blocks the pick volume is copied from: (rigid body, collision object, sphere)."""
+    body = coll = sphere = None
+    for bsa in ('Skyrim - Meshes0.bsa', 'Skyrim - Meshes1.bsa'):
+        data, listing = _bsa.listing(os.path.join(DATA, bsa))
+        if PICK_BODY in listing:
+            f = nifse.Nif(_bsa.read(data, listing[PICK_BODY]))
+            assert f.btype(3) == 'bhkRigidBody' and f.btype(4) == 'bhkCollisionObject', PICK_BODY
+            rb = bytes(f.blocks[3])
+            assert rb[4] == LAYER_NONCOLLIDABLE and rb[224] == 5, ('nirnroot body: layer 15, fixed', rb[4], rb[224])
+            assert struct.unpack_from('<4f', rb, 52) == (0.0, 0.0, 0.0, 0.0), 'nirnroot body translation'
+            body, coll = rb, bytes(f.blocks[4])
+        if PICK_SPHERE in listing:
+            f = nifse.Nif(_bsa.read(data, listing[PICK_SPHERE]))
+            assert f.btype(70) == 'bhkSphereShape' and len(f.blocks[70]) == 8, PICK_SPHERE
+            assert f.blocks[71][4] == LAYER_NONCOLLIDABLE, 'Kagrumez volume layer'
+            sphere = bytes(f.blocks[70])
+    assert body and coll and sphere, 'pick templates not found'
+    return body, coll, sphere
+
+
+def add_pick(n, body, coll, sphere):
+    """The pick volume on the root (the docstring's last paragraph); returns the new blocks' indices."""
+    sh = bytearray(sphere)
+    struct.pack_into('<f', sh, 4, PICK_RADIUS / HAVOK_SCALE)
+    shape_k = n.add_block('bhkSphereShape', bytes(sh))
+    rb = bytearray(body)
+    struct.pack_into('<i', rb, 0, shape_k)
+    body_k = n.add_block('bhkRigidBody', bytes(rb))
+    co = bytearray(coll)
+    flags = struct.unpack_from('<H', co, 4)[0]
+    struct.pack_into('<i', co, 0, 0)
+    struct.pack_into('<i', co, 6, body_k)
+    coll_k = n.add_block('bhkCollisionObject', bytes(co))
+    root = bytearray(n.blocks[0])
+    at = nifse.av_fields(root)['coll']
+    assert struct.unpack_from('<i', root, at)[0] == -1, 'the root already has collision'
+    struct.pack_into('<i', root, at, coll_k)
+    n.blocks[0] = root
+    nextra = struct.unpack_from('<I', root, 4)[0]
+    bsx = [e for e in struct.unpack_from('<%di' % nextra, root, 8) if n.btype(e) == 'BSXFlags']
+    assert len(bsx) == 1, 'BSXFlags'
+    x = bytearray(n.blocks[bsx[0]])
+    struct.pack_into('<I', x, 4, struct.unpack_from('<I', x, 4)[0] | BSX_HAVOK)
+    n.blocks[bsx[0]] = x
+    return {'shape': shape_k, 'body': body_k, 'coll': coll_k, 'bsx': bsx[0], 'flags': flags}
+
+
+def build(src_bytes, corona_scale=CORONA_SCALE, pick_blocks=None):
+    pick_blocks = pick_blocks or pick_templates()
     n = nifse.Nif(src_bytes)
     before = [bytes(b) for b in n.blocks]
     want = {GLOW_SHADER: 'FXGlowSpotLinear', FLASH_SHADER: 'FXBrightFash01', SWIRL_SHADER: 'DarkSwirls',
@@ -177,10 +240,25 @@ def build(src_bytes, corona_scale=CORONA_SCALE):
     for k, old in enumerate(before):
         if k not in changed:
             assert bytes(n.blocks[k]) == old, ('block changed', k)
+    pick = add_pick(n, *pick_blocks)
+    root_changed = {0, pick['bsx']}
+    for k, old in enumerate(before):
+        if k in root_changed or k in changed:
+            continue
+        assert bytes(n.blocks[k]) == old, ('block changed by the pick volume', k)
     out = n.tobytes()
     # read it back
     r = nifse.Nif(out)
-    assert len(r.blocks) == len(before) + 1
+    assert len(r.blocks) == len(before) + 4
+    rr = r.blocks[0]
+    assert struct.unpack_from('<i', rr, nifse.av_fields(rr)['coll'])[0] == pick['coll']
+    assert r.btype(pick['coll']) == 'bhkCollisionObject' and r.btype(pick['body']) == 'bhkRigidBody'
+    assert r.btype(pick['shape']) == 'bhkSphereShape'
+    assert struct.unpack_from('<iHi', r.blocks[pick['coll']], 0) == (0, pick['flags'], pick['body'])
+    assert struct.unpack_from('<i', r.blocks[pick['body']], 0)[0] == pick['shape']
+    assert r.blocks[pick['body']][4] == LAYER_NONCOLLIDABLE
+    assert abs(struct.unpack_from('<f', r.blocks[pick['shape']], 4)[0] * HAVOK_SCALE - PICK_RADIUS) < 1e-3
+    assert struct.unpack_from('<I', r.blocks[pick['bsx']], 4)[0] & BSX_HAVOK
     assert struct.unpack_from('<H', r.blocks[dark_k], alpha_at(r.blocks[dark_k]))[0] == NORMAL_BLEND
     assert struct.unpack_from('<i', r.blocks[FLASH], GEOM_ALPHA_AT)[0] == dark_k
     assert struct.unpack_from('<i', r.blocks[GLOW], GEOM_ALPHA_AT)[0] == SRC_ALPHA_BLOCK

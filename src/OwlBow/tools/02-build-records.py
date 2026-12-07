@@ -35,6 +35,8 @@
            FrostSlowFFAimed 0B729F at RAIN_SLOW% for RAIN_SLOW_SECONDS (TrapIceSpike01 07E569's pair).
            ZP_OwlBowQuiverEffect RemoteCasts it from FXEmptyActivator 0B79FF markers high above to markers on the
            ground, as Clockwork Thunder's bolts fly marker to marker
+  81E MGEF ZP_OwlBowOwlRelay      script ZP_OwlBowOwlRelayEffect on the enchantment (1 s): calls Prophecy's Andrasta's
+           Owl (2026-12-06) when the wielder has its talent, forms by GetFormFromFile, no Prophecy master
   81C REFR                        Snowveil laid across the arms of the Ice King's throne (131163) in Old Hatolis, Ice
            King's Hall (cell MaxNordwindgebirgeL4 130C29; curator's pick 2026-11-19). The cell header is Skyrim.esm's,
            the only plugin that defines the cell or the throne (tools/00-scan-overriders.py -> overriders.json)
@@ -268,6 +270,35 @@ Effects:
     Data:
       MutagenObjectType: GetRandomPercentConditionData
     ComparisonValue: {FREEZE_CHANCE}
+- BaseEffect: {fk(0x81E)}
+  Data:
+    Duration: 1
+""")
+
+    # 81E Andrasta's Owl relay (curator 2026-12-06: "Andrastas Owl doesn't trigger when using Snowfall"): Prophecy's
+    # owl rides the shared bow-hit spell (ApplyCombatHitSpell, one spell per hit), so Snowfall's own enchantment, which
+    # the engine casts apart from that slot, calls the owl too. No Prophecy master: the script finds its forms by file
+    rec('MagicEffects', 'ZP_OwlBowOwlRelay', 0x81E, f"""FormKey: {fk(0x81E)}
+EditorID: ZP_OwlBowOwlRelay
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZP_OwlBowOwlRelayEffect
+{name("Andrasta's Owl")}Flags:
+- NoMagnitude
+- NoArea
+- HideInUI
+- Painless
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+TargetType: Touch
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''
 """)
 
     # 805 the quiver ability, 808 its effect

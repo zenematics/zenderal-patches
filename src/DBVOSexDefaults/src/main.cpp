@@ -24,7 +24,7 @@
 // called, and the log says so.
 
 SKSEPluginInfo(
-	.Version = REL::Version{ 1, 2, 0, 0 },
+	.Version = REL::Version{ 1, 4, 0, 0 },
 	.Name = "ZenDBVOSexDefaults"sv,
 	.Author = "Zenderal"sv,
 	.StructCompatibility = SKSE::StructCompatibility::Independent,
@@ -126,6 +126,21 @@ namespace
 		return silent && !silent->empty() && ReadFile(kDefaultsPath) == silent;
 	}
 
+	// 1.3.0 (2026-12-07, curator: no player voice to Sirius after character creation): a save made on the ship
+	// before character creation carries DBVO's silent settings (volume 0) in its co-save, and DBVO restores them
+	// when it loads. DefaultsAreSilent() misses that once any earlier new game has already switched
+	// default_options.json to a voice, so the voice stayed at 0. The race menu closing while MQP02 is still before
+	// its character-creation-done stage 17 is Enderal's own character creation: switch the voice on then too.
+	bool PrologueCharacterCreation()
+	{
+		const auto* mqp02 = RE::TESForm::LookupByID<RE::TESQuest>(0x003158);  // MQP02:Skyrim.esm
+		if (!mqp02 || !mqp02->IsEnabled() || mqp02->IsStopping() || mqp02->IsCompleted()) {
+			return false;
+		}
+		const auto stage = mqp02->GetCurrentStageID();
+		return stage >= 7 && stage < 17;
+	}
+
 	// Queued on the main thread: by then DBVO's revert for this new game has run, so our reload wins.
 	void ApplyForCurrentPlayer(const char* a_when)
 	{
@@ -156,7 +171,7 @@ namespace
 			}
 			if (g_freshGame) {
 				ApplyForCurrentPlayer("RaceSex menu closed on a new game");
-			} else if (DefaultsAreSilent()) {
+			} else if (DefaultsAreSilent() || PrologueCharacterCreation()) {
 				g_appliedSex = -1;
 				ApplyForCurrentPlayer("RaceSex menu closed on a save made before character creation");
 			}
@@ -169,7 +184,7 @@ namespace
 SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse);
-	SKSE::log::info("ZenDBVOSexDefaults 1.2.0 loading, runtime {}", REL::Module::get().version().string());
+	SKSE::log::info("ZenDBVOSexDefaults 1.4.0 loading, runtime {}", REL::Module::get().version().string());
 
 	SKSE::GetMessagingInterface()->RegisterListener([](SKSE::MessagingInterface::Message* a_msg) {
 		switch (a_msg->type) {
@@ -189,6 +204,18 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 			break;
 		case SKSE::MessagingInterface::kPreLoadGame:
 			g_freshGame = false;
+			break;
+		case SKSE::MessagingInterface::kPostLoadGame:
+			// 1.4.0 (2026-12-07): a save made on the ship AFTER character creation, while 1.2.0 had left the
+			// voice muted, keeps volume 0 in its DBVO co-save and never shows the race menu again. While the
+			// prologue ship quest is still running past character creation (MQP02 stage 17 until it completes at
+			// 115), the player's voice profile is applied on load.
+			if (const auto* mqp02 = RE::TESForm::LookupByID<RE::TESQuest>(0x003158);
+				mqp02 && mqp02->IsEnabled() && !mqp02->IsStopping() && !mqp02->IsCompleted() &&
+				mqp02->GetCurrentStageID() >= 17) {
+				g_appliedSex = -1;
+				ApplyForCurrentPlayer("save loaded on the prologue ship after character creation");
+			}
 			break;
 		default:
 			break;

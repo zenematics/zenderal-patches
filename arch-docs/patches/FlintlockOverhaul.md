@@ -348,7 +348,7 @@ near its muzzle; skinned, model-space-normal and vertex-colour flags cleared). T
 Rendered in both views (side view in 3P, the 1P camera): ball at the pouch, beside the hand and at the muzzle; rod
 along the barrel at the grab, out of the muzzle under the fist at both strokes, home under the barrel at the stow.
 **Tick `Zenderal - Musket Ramrod Reload.esp` in MO2's plugin list** (the mod alone is not enough). Run order:
-`tools/06` → `09` → `10` → `11` → `12` (09 rebuilds the mod folder; 12 needs the two .wavs, see below).
+`tools/06` → `09` → `10` → `11` → `12` (09 rebuilds the mod folder; 12 needs the two .wavs, see below). **After `tools/06`, also rerun [`MusketHandling`](MusketHandling.md)'s `tools/01-build-barrel-lines.py`** (1.7.0: the dot follows each musket's ADS eye line, read from these clips) and copy `ZenMusketHandling_Barrels.txt` into Patch Collection.
 
 **In game, 2026-11-01** (traced, `SpellAimTrace` 1.4.x): with the plugin unticked, every `AnimObjLoad` named a
 missing record and nothing attached. Ticked: both props **load and attach in first and third person** (the game

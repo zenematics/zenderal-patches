@@ -1745,6 +1745,17 @@ Persistent:
   Placement:
     Position: 2170.0000, -6580.0000, 1482.6106
     Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0008F7:Zenderal - Necromancers Hall.esp
+  MajorRecordFlagsRaw: 3072
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000E8A:Zenderal - Necromancers.esp
+  Scale: 1.6
+  Placement:
+    Position: 1870.0000, -6580.0000, 1444.8762
+    Rotation: 0, 0, 1.570796
 Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 00086C:Zenderal - Necromancers Hall.esp
@@ -7723,6 +7734,15 @@ Temporary:
   Base: 00082E:Zenderal - Necromancers Hall.esp
   Placement:
     Position: 2170.0000, -6580.0000, 1622.6106
+    Rotation: 0, 0, 0.000000
+- MutagenObjectType: PlacedObject
+  FormKey: 0008F8:Zenderal - Necromancers Hall.esp
+  Base: 000ACD:Zenderal - Necromancers Hall.esp
+  EnableParent:
+    Reference: 0008F7:Zenderal - Necromancers Hall.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 1870.0000, -6580.0000, 1564.8762
     Rotation: 0, 0, 0.000000
 - MutagenObjectType: PlacedObject
   FormKey: 00082F:Zenderal - Necromancers Hall.esp

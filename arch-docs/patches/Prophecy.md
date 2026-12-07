@@ -136,7 +136,7 @@ the merge talent; `FAITH_CAPSTONE` tells `weave_stats`. The six stat talents sta
 |---|---|---|
 | `faith1` 0x810 root | Consecrate Dead | the spell, granted by the menu (`write_menu` grants) |
 | `faith2` 0x811 | Righteous Path (was Sunlight Targe) | ability `0xA63`. Script `ZP_RighteousPathEffect` sends the Reflector Beam at each attacker the player blocks (Kittytails' hit logic). 25% magic resistance, disease immunity and a `TurnUnFXShader` glow are gated on IsBlocking + left hand item type 0 or 9 (`RP_BLOCKING`), so a spell in the left hand counts (Dual Wield Parrying) and a shield or left weapon does not. Her summoned shield is NOT used: equipping it would push a spell out of the left hand |
-| `faith3` 0x812 | Smite (was Hallowed Flare) | its own `ApplyCombatHitSpell` on weapons with `WeapMaterialSilver 10AA1A`, not bows (bows and muskets keep the shared gun hit spell; one combat hit spell per hit). Hit spell `0xA66`, 15% roll on its effect `0xA67`, which places Hallowed Flare's player explosion (the sky-bolt) on the target via `ZP_HolyPlaceExplosion`. **Relentless (2026-12-05):** a second, exclusive entry for weapons with `ZP_SmiteEmpowered 0xB87` (both forms of Relentless, Zen's sword, [RelentlessSwordPatreon](RelentlessSwordPatreon.md)) casts `0xB88`, whose chain `0xB89–0xB8E` is `write_smite_empowered`'s copy of Smite's with the pillar (40 → 52) and the nine beams (10 → 13) ×1.3. The copies are made from that run's own records, after everything else is written. A player perk could not do it: the pillar is a hazard the sky-bolt script places with `PlaceAtMe` (no owner); only the beams are `RemoteCast` blamed on the player |
+| `faith3` 0x812 | Smite (was Hallowed Flare) | its own `ApplyCombatHitSpell` on weapons with `WeapMaterialSilver 10AA1A`, not bows (bows and muskets keep the shared gun hit spell; one combat hit spell per hit). Hit spell `0xA66`, 15% roll on its effect `0xA67`, which places Hallowed Flare's player explosion (the sky-bolt) on the target via `ZP_HolyPlaceExplosion`. **Relentless (2026-12-05):** a second, exclusive entry for weapons with `ZP_SmiteEmpowered 0xB87` (both forms of Relentless, Zen's sword, [RelentlessSwordPatreon](RelentlessSwordPatreon.md)) casts `0xB88`, whose chain `0xB89–0xB8E` is `write_smite_empowered`'s copy of Smite's with the pillar (40 → 52) and the nine beams (10 → 13) ×1.3. The copies are made from that run's own records, after everything else is written. A player perk could not do it: the pillar is a hazard the sky-bolt script places with `PlaceAtMe` (no owner); only the beams are `RemoteCast` blamed on the player. **Corpses no longer proc it (2026-12-07, curator):** both entries carry a tab-2 (target) `GetDead == 0` condition (`smite_entry`'s `alive`); a hit on a dead body selects no Smite spell. Unverified in game |
 | `faith5` 0x814 merge | Templar | unchanged, fever-free |
 | `faith4` 0x813 capstone | Wrath of the Lightborn (was Wrath of the Heavens) | the spell (`0xA43`), granted by the menu. No Mana (curator), 50% Arcane Fever, cloak reach 45 → 20 ft. **Fixed the same day:** the first version put `LastFlattered > -50` on every effect; the engine re-checks an active effect's conditions, so the cast's own +50% fever ended the cloak after one volley. Now `0xA43` holds only the gate effect `0xA6A` (`ZP_WrathGate`). It checks fever once at cast: at 50% or more it refuses with a message (100% kills); otherwise it casts the cloak `0xA6B` (the balanced Wrath, no conditions, full 60 s) and the fever spell `0xA6C` (`11A4B6` at 50). Code: `wrath_split` |
 
@@ -673,6 +673,14 @@ plugin never loads; `reference/mods/AshihitoPowerArmor/` (serialized) and `refer
 - **Power** `ZP_Centurion_Power` (lesser power, granted by the menu; `ZP_CenturionPowerEffect`): while piloting ->
   climb out (dispels the ride); a living Centurion in `ZP_Centurion_List` -> recalled to the player's side; otherwise a
   new companion is placed 200 units ahead, a teammate (`SetPlayerTeammate`), one at a time.
+  **Rebuilding a destroyed armor costs 30 Spare Parts (curator 2026-12-07):** GLOB `ZP_Centurion_Destroyed` `0xB91`
+  (`CENTURION_DESTROYED`, fixed ID after the owl cooldown; next free `0xB92`) is set to 1 by `ZP_CenturionActor.OnDeath`
+  (logs `[ZP Centurion] destroyed by`) and, as a backstop, by the power's `Current()` when the list still holds a
+  corpse. With it set, the summon branch wants `RebuildCost` (`CENTURION['RebuildCost']`, 30) of `SpareParts`
+  (`0773ED` `_00E_CraftingPieces`, the Utility Droid's currency): takes them, clears the global, "You rebuild your
+  Starling Power Armor for 30 Spare Parts."; too few = a notification and no armor. A sneak-dismissed armor (disabled
+  and deleted, no death) comes back free, and recall is free. The GLOB is the persistent flag (a save keeps `Auto`
+  property values, so no script variable). The talent text ends with the cost. Unverified in game.
 - **Companion** `ZP_Centurion_Companion`: Enderal's Starling Centurion record (EGO's `100CD1`: level 35, +390
   Health, combat style `09035B`, steam breath ability, Centurion sounds) on **our armor race** `ZP_Centurion_Race`
   (the mod's: `CenturionSkeleton.nif` on the vanilla `SteamProject.hkx` graph, `ArmorRace` = DwarvenCenturionRace,
@@ -1783,6 +1791,19 @@ changed no older record but the gun hit spell and the menu arrays (diffed 2026-1
     `SetGhost`s it while the player has `bBowDrawn` or `IsAttacking`, and for 3 polls (1.5 s) after, enough for an
     arrow in flight. It is solid again otherwise, so enemies can still kill it. Only script variables were added,
     so a running brain in a save picks this up.
+  - **10 s active, 20 s cooldown (curator 2026-12-07: "all enemies seem to ignore the player").** Until then the owl
+    stayed out until killed, and three things made it a permanent taunt: it hovers 70 units in front of the enemy's
+    head and bites, so the combat AI takes it as its threat; it is a ghost whenever the bow is drawn (nearly always
+    for an archer), so enemies swung at something they could never hit; and a killed owl cost nothing, the next arrow
+    brought another. Now `ZP_RavenBrainEffect` counts its polls (`ActiveSeconds` 10, `ARC['OwlActive']`) and
+    removes the owl (`Leave()`: Ravens cleared, `Cooldown` spell `0xB8F` cast on the player, body disabled and
+    deleted; `OnDying` does the same), and `ZP_SendRavenEffect` sends no owl while the player carries its Recover
+    effect `0xB90` (`CooldownEffect`; "Andrasta's Owl can be used again in <dur> seconds" in Active Effects;
+    `cooldown_records`, the talents' shared cooldown shape, now double-quotes the description for the apostrophe).
+    Hits during the 10 s still redirect it and do not extend it. Fixed IDs `OWL_COOLDOWN_FIRST_ID` after the Smite
+    block; next free `0xB91`. A save's running brain keeps the old script's variables, so an owl already out when
+    the build lands stays until killed once; the next one follows the new rule. Logs `[ZP Owl] ... leaves after` /
+    `killed by`. Unverified in game.
   - **+2 Magicka per second while the owl lives** (curator, same day): `ZP_RavenBrainEffect` restores
     `PlayerMagickaPerSecond` (`ARC['OwlRegen']`) × its 0.5 s poll to the player on every update. The regen is a
     script tick, not an ability, so it stops the moment the owl dies or is removed.

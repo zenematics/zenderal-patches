@@ -70,7 +70,7 @@ ID_TEMPER = 0xE18                              # PERK: his spells at the player 
 ID_RUSH_MGEF = 0xE19
 ID_RUSH_SPEL = 0xE1A
 ID_SHADER = 0xE1B                              # EFSH: his dark aura (stages 1 and 4) and the shifts
-ID_SUMMONS = 0xE1C                             # FLST: the undead he raises (the tier-4 camps' dead)
+ID_SUMMONS = 0xE1C                             # FLST: the undead he raises (roster.ZEN_UNDEAD: tier-4 dead, mages, archers)
 ID_SAYGATE = 0xE1D                             # GLOB: opens one scripted line at a time
 ID_DEFEATED = 0xE1E                            # GLOB: 1 once he is dead
 ID_QUEST = 0xE1F                               # QUST: his lines (start game enabled)
@@ -97,23 +97,46 @@ ID_WARD_MGEF = 0xE94                           # the Second's ward: its art (Pen
 ID_WARD_SPEL = 0xE95                           # ability
 ID_NIGHT_MGEF = 0xE96                          # the player's buff once the mote of night is touched
 ID_NIGHT_SPEL = 0xE97                          # ability
+ID_NIGHT_ACTI = 0xE98                          # ACTI: the mote of night the player touches (activate key; 2026-12-06)
+ID_LIGHT_KYWD = 0xE99                          # KYWD: Ghostlight's light damage, given by his script (AddKeywordToForm):
+#                                                his temper perk takes it off him and his Echoes (stage 3's storms hurt him)
+NIGHT_SCRIPT = 'ZNC_NightMoteScript'           # the touch: tells ZNC_ZenScript.MoteTouched
+ID_FINAL_SNDR = 0xE9A                          # SNDR: his last words as a plain sound (final_sound_records)
+ID_FINAL_SOUND = 0xE9B                         # SOUN: ZNC_ZenScript.Defeat plays it when the dialogue line is unvoiced
+FINAL_SOUND_FILE = 'data\\sound\\fx\\Zenderal\\Necromancers\\ZenFinal.wav'   # = 07-install-zen-voice.py FINAL_SOUND
+VOICE_CATEGORY = '0876BD:' + S                 # AudioCategoryVOCGeneral: the voice slider
+VOICE_OUTPUT = '10F216:' + S                   # SOMDialogue3D4000: a voice at the speaker
+# his light storms hit harder in stages 3 and 4 (curator 2026-12-07: "make the stage 3 and 4 clones and AOE magic do
+# more damage"): ZNC_ZenScript.LightPower sets the storm spell's Health damage to LIGHT_HEALTH_BASE x LIGHT_MULT while his
+# fight lasts (SKSE, not saved) and back after; check_light asserts the script's base against Kittytail's record
+LIGHT_SPELL_YAML = os.path.join(REF, 'mods', 'DarkHierophantMagic', 'Spells',
+                                '_BL_OppressiveBarrierHazardDamage - 00081F_Ghostlight.esl.yaml')
+LIGHT_HEALTH_MGEF = '000806:Ghostlight.esl'      # _BL_HazardDamageMGEF: Health, its first effect
 # The night mote was the Boethiah shrine's orb until the 17:48 test: an additive glow in a blue palette, so it read as
 # one more white mote (curator: "all the motes were the same color"); then Enderal's Black Stone until the 18:09 test
 # ("just a black colored crystal, it needs to be a black mote of light"). Now the white motes' own mesh made a black
 # sun: a black core in a violet corona (10-build-night-mote.py writes it into the MO2 mod, not committed).
 MOTE_MODELS = {'white': 'Magic\\LightSpellProjectile.nif',
                'black': 'Zenderal\\Necromancers\\NightMote.nif'}
-MOTE_BOUNDS = {'white': ((-16, -16, -16), (16, 16, 16)), 'black': ((-16, -16, -16), (16, 16, 16))}
+MOTE_BOUNDS = {'white': ((-16, -16, -16), (16, 16, 16)), 'black': ((-22, -22, -22), (22, 22, 22))}
+# the mote of night's pick sphere (10-build-night-mote.py PICK_RADIUS): the crosshair finds an activator only
+# through collision, so the black sun carries a layer-15 sphere the player walks through
 HALL_BOWL = '109802:' + S                      # WinterholdPit01: the eight fire bowls ZNC_ZenScript.MoteSpot names
 HALL_HUB = '000828:Zenderal - Necromancers Hall.esp'   # his hub marker (08-build-hall.py ID['hub'])
 
 ZEN_LEVEL = 100                                # curator 2026-12-05 (was 60); his Echoes share it
-ZEN_HEALTH = 1800                              # HealthOffset: each of his four stages (Enemy Threat halves damage taken)
+ZEN_HEALTH = 3600                              # HealthOffset: each of his four stages (Enemy Threat halves damage taken);
+ZEN_BASE_HEALTH = 1000                         # 1800 + 500 doubled (curator 2026-12-07: "double Zens current health")
 ZEN_MAGICKA, ZEN_STAMINA = 900, 600
 ZEN_EP = 1500                                  # _00E_EPOnDeath RewardExp (the Seconds pay 400)
 ATTACK_CHANCE = 50                             # % of his Attack barks that are said (curator 2026-12-05: "a little
 #                                                less frequent"; a failed roll is silence: his voice type has no other)
-ECHO_HEALTH = 300
+ECHO_HEALTH = 100                              # HealthOffset; 300 + 300 halved (curator 2026-12-07: "give the clones
+ECHO_BASE_HEALTH = 200                         # lower health"; a slain Echo heals him 25%)
+IMMUNE_PARALYSIS = '0F23C5:' + S               # ImmuneParalysis / ImmuneStrongUnrelentingForce: every paralysis in the
+IMMUNE_GRAB = '0172AC:' + S                    # list but 2 asks HasKeyword == 0, Malviser's Gauntlet's grab the other
+#                                                (curator 2026-12-07: "make it so Zen can't be disarmed or immobilized";
+#                                                the rest is his script's: ShakeOff, Rearm, KeepSpeed)
 BOSS_KYWD = '090CA9:' + S                      # ActorTypeBoss: Enemy Threat's boss rules + TrueHUD's bar (ini below)
 TYPE_HUMANOID = '03C700:' + S
 GHOST_ABILITY = '0D2056:' + S                  # GhostAbilityNew: the Echoes are see-through
@@ -323,7 +346,8 @@ def mgef_shock():
 
 def temper_perk():
     """Mod Spell Magnitude x SPELL_TEMPER for spells without ZNC_Mechanic (tab 1) cast at the player, a teammate or a
-    commanded actor (tab 2): the Fog Wood Lightborn's temper (Enemy Threat's ZET_BossPerk shape)."""
+    commanded actor (tab 2): the Fog Wood Lightborn's temper (Enemy Threat's ZET_BossPerk shape). And his own light
+    lands at 0 on him and his Echoes (ID_LIGHT_KYWD)."""
     def cond(data, value, or_flag=False):
         out = ['    - MutagenObjectType: ConditionFloat']
         if or_flag:
@@ -341,6 +365,15 @@ def temper_perk():
     lines += cond(['MutagenObjectType: IsCommandedActorConditionData'], 1)
     lines += ['  EntryPoint: ModSpellMagnitude', '  PerkConditionTabCount: 3', '  Modification: Multiply',
               f'  Value: {float(SPELL_TEMPER)!r}']
+    # his own light (curator 2026-12-06: "THe Aoe on stage 3 also hurts Zen"): Retribution's rune and the storm it
+    # leaves (Ghostlight 000805/000814, hazard 000842's spell 00081F: 000806/000807) hit everything in them. His script
+    # gives those four effects ZNC_ZenLight at runtime (this plugin does not master Ghostlight); on him and his Echoes
+    # (both carry this perk) a spell with it lands at 0, the Kittytail perk shape (tab 1 = the spell).
+    lines += ['- MutagenObjectType: PerkEntryPointModifyValue', '  Conditions:', '  - RunOnTabIndex: 1',
+              '    Conditions:']
+    lines += cond(['MutagenObjectType: EPMagic_SpellHasKeywordConditionData', 'Keyword: ' + fk(ID_LIGHT_KYWD)], 1)
+    lines += ['  EntryPoint: ModIncomingSpellMagnitude', '  PerkConditionTabCount: 2', '  Modification: Multiply',
+              '  Value: 0']
     write('Perks', 'ZNC_ZenSpellTemper', ID_TEMPER, '\n'.join(lines))
 
 
@@ -369,6 +402,10 @@ def echo_blade():
     s = set_top(s, 'Name', "Name:\n  TargetLanguage: English\n  Value: 'Echo Blade'\n")
     s = re.sub(r'^ObjectEffect: .*\n', '', s, flags=re.M)               # the Consecrate contact: the real blade's only
     s = re.sub(r'^EnchantmentAmount: .*\n', '', s, flags=re.M)
+    # Relentless carries Prophecy's ZP_SmiteEmpowered since 2026-12-05 (a player-perk keyword): the Echoes need none,
+    # and this plugin does not master Prophecy (deserialize: "Could not map FormKey to a master index")
+    s = re.sub(r'^- [0-9A-F]{6}:Zenderal - Prophecy\.esp\n', '', s, flags=re.M)
+    assert 'Prophecy.esp' not in s
     s, k = re.subn(r'^(  NumProjectiles: )', r'  Flags:\n  - CantDrop\n  - NonPlayable\n\1', s, count=1, flags=re.M)
     assert k == 1
     s = s.rstrip('\n') + '\nMajorFlags:\n- NonPlayable\n'
@@ -427,13 +464,14 @@ def zen_npc(donor_text, factions, race, shield_fk):
     extra = ['Items:', '- Item:', '    Item: ' + SWORD, '    Count: 1', '- Item:', '    Item: ' + shield_fk, '    Count: 1',
              '- Item:', '    Item: ' + GOLD, '    Count: 750',
              'Packages:', '- ' + PACKAGE, 'Perks:', '- Perk: ' + fk(ID_TEMPER), '  Rank: 1',
-             'Keywords:', '- ' + BOSS_KYWD, '- ' + TYPE_HUMANOID]
+             'Keywords:', '- ' + BOSS_KYWD, '- ' + TYPE_HUMANOID, '- ' + IMMUNE_PARALYSIS, '- ' + IMMUNE_GRAB]
     anchor = r'^(AttackRace: .*\n)' if re.search(r'^AttackRace: ', t, re.M) else r'^(Race: .*\n)'
     t = re.sub(anchor, lambda m: m.group(1) + '\n'.join(extra) + '\n', t, count=1, flags=re.M)
     assert 'Items:\n' in t, 'AttackRace / Race'
     t = re.sub(r'^(Name:\n(?:  .*\n)+)', lambda m: m.group(1) + '\n'.join(skills(100)) + '\n', t, count=1, flags=re.M)
     t = re.sub(r'^  Health: \d+\n  Magicka: \d+\n  Stamina: \d+\n', '', t, flags=re.M)
-    t = re.sub(r'^(  SkillOffsets:\n(?:  - .*\n    .*\n)+)', r'\1  Health: 500\n  Magicka: 500\n  Stamina: 400\n',
+    t = re.sub(r'^(  SkillOffsets:\n(?:  - .*\n    .*\n)+)',
+               r'\1  Health: %d\n  Magicka: 500\n  Stamina: 400\n' % ZEN_BASE_HEALTH,
                t, count=1, flags=re.M)
     for k in ('HeadParts', 'FaceMorph', 'FaceParts', 'TintLayers'):      # skin = the facegen tint (06)
         assert top_block(t, k), ('face donor lacks', k)
@@ -487,7 +525,7 @@ def echo_npc(race, factions):
              '  Mood: Angry', '  Assistance: HelpsAllies', '  AggroRadiusBehavior: False', '  Warn: 0',
              '  WarnOrAttack: 0', '  Attack: 0', 'Packages:', '- ' + PACKAGE, 'Class: ' + CLASS, 'Name:',
              '  TargetLanguage: English', "  Value: 'Echo of Zen'"] + skills(80) + [
-             '  Health: 300', '  Magicka: 100', '  Stamina: 200', 'CombatStyle: ' + fk(ID_STYLE0 + 2), 'NAM5: 255',
+             f'  Health: {ECHO_BASE_HEALTH}', '  Magicka: 100', '  Stamina: 200', 'CombatStyle: ' + fk(ID_STYLE0 + 2), 'NAM5: 255',
              f'Height: {HEIGHT}', 'Weight: 50', 'SoundLevel: Normal', 'DefaultOutfit: ' + fk(ID_OUTFIT)]
     write('Npcs', 'ZNC_ZenEcho', ID_ECHO, '\n'.join(lines))
 
@@ -585,12 +623,39 @@ def music():
             + ['Data:', f'  Priority: {priority}', f'FadeDuration: {fade}', 'Tracks:', '- ' + fk(ID_MUSIC_TRACK0 + n)]))
 
 
+def final_sound_records():
+    """His last words as a plain sound (curator 2026-12-07: "Zens death voice lines still dont play"). Said in bleedout,
+    the dialogue line begins and ends in the same second, unvoiced: the 2026-12-05 20:16 log has line 5 begin and end
+    at once while every other line ends after its length. ZNC_ZenScript.Defeat plays this SOUN on him then; the .wav is
+    07-install-zen-voice.py's decode of the installed .fuz (the same take, as loud), not committed."""
+    write('SoundDescriptors', 'ZNC_ZenFinalSD', ID_FINAL_SNDR, '\n'.join([
+        'FormKey: ' + fk(ID_FINAL_SNDR), 'EditorID: ZNC_ZenFinalSD', 'Type: Standard', 'Category: ' + VOICE_CATEGORY,
+        'SoundFiles:', '- ' + FINAL_SOUND_FILE, 'OutputModel: ' + VOICE_OUTPUT, 'LoopAndRumble: {}', 'Priority: 128']))
+    write('SoundMarkers', 'ZNC_ZenFinalSound', ID_FINAL_SOUND, '\n'.join([
+        'FormKey: ' + fk(ID_FINAL_SOUND), 'EditorID: ZNC_ZenFinalSound', 'FormVersion: 43',
+        'SoundDescriptor: ' + fk(ID_FINAL_SNDR)]))
+
+
+def check_light(script):
+    """LightPower's base = Kittytail's record: the storm spell's first effect is its Health damage at that magnitude."""
+    rec = read(LIGHT_SPELL_YAML)
+    m = re.search(r'^Effects:\n- BaseEffect: (\S+)\n  Data:\n    Magnitude: ([0-9.]+)', rec, re.M)
+    assert m and m.group(1) == LIGHT_HEALTH_MGEF, (LIGHT_SPELL_YAML, m and m.group(1))
+    src = read(script)
+    b = re.search(r'^Float Property LIGHT_HEALTH_BASE = ([0-9.]+) AutoReadOnly', src, re.M)
+    i = re.search(r'^Int Property LIGHT_SPELL = (0x[0-9A-Fa-f]+) AutoReadOnly', src, re.M)
+    assert b and float(b.group(1)) == float(m.group(2)), ('LIGHT_HEALTH_BASE', b and b.group(1), m.group(2))
+    assert i and int(i.group(1), 16) == 0x81F, ('LIGHT_SPELL', i and i.group(1))
+
+
 def motes():
     """Stage 2's motes and the Seconds' ward (curator 2026-12-05: "8 white motes of light ... Randomise 1 of them to be a
     Black color ... the 2nd unsent is immune to all damage (put an effect on him from Dark Hierophant that has swords
     surrounding him) this is removed when you interact with the correct mote"). ZNC_ZenScript places the motes by the
     hall's eight fire bowls (MoteSpot; check_motes asserts the table against the hall) and checks the player's distance
-    to the dark one (walked into, never activated: neither mesh has collision). The ward is a ghost flag plus this ability, whose effect carries Ghostlight's
+    to the dark one. Since 2026-12-06 the mote of night is an activator (ID_NIGHT_ACTI, its mesh a layer-15 pick
+    sphere): touched with the activate key, it opens a 10 s window on the Second, then the ward returns; it moves to
+    another bowl every 10 s (curator). The MSTT ZNC_MoteOfNight stays for saves that placed one. The ward is a ghost flag plus this ability, whose effect carries Ghostlight's
     Penance Aura swords _BL_BladesCloakFanInFX (0x85A), set by SKSE MagicEffect.SetHitEffectArt at runtime: this plugin
     does not master Ghostlight."""
     for local, edid, key in ((ID_MOTE_WHITE, 'ZNC_MoteOfLight', 'white'), (ID_MOTE_BLACK, 'ZNC_MoteOfNight', 'black')):
@@ -598,6 +663,13 @@ def motes():
         write('MoveableStatics', edid, local, '\n'.join([
             'FormKey: ' + fk(local), 'EditorID: ' + edid, 'ObjectBounds:', '  First: %d, %d, %d' % lo,
             '  Second: %d, %d, %d' % hi, 'Model:', '  File: ' + MOTE_MODELS[key]]))
+    lo, hi = MOTE_BOUNDS['black']
+    write('Activators', 'ZNC_MoteOfNightTouch', ID_NIGHT_ACTI, '\n'.join([
+        'FormKey: ' + fk(ID_NIGHT_ACTI), 'EditorID: ZNC_MoteOfNightTouch', 'VirtualMachineAdapter:', '  Scripts:',
+        '  - Name: ' + NIGHT_SCRIPT, 'Name:', '  TargetLanguage: English', '  Value: ' + q('Mote of Night'),
+        'ActivateTextOverride:', '  TargetLanguage: English', '  Value: ' + q('Touch'), 'ObjectBounds:',
+        '  First: %d, %d, %d' % lo, '  Second: %d, %d, %d' % hi, 'Model:', '  File: ' + MOTE_MODELS['black'],
+        'Flags: []']))
     for local, edid, color, radius in ((ID_MOTE_WHITE_LIGHT, 'ZNC_MoteOfLightGlow', '#00E8EEFF', 220),
                                        (ID_MOTE_BLACK_LIGHT, 'ZNC_MoteOfNightGlow', '#00682A9A', 200)):
         write('Lights', edid, local, '\n'.join([
@@ -621,11 +693,11 @@ def motes():
             'Flags:', '- ManualCostCalc', '- IgnoreResistance', '- NoAbsorbOrReflect', 'Type: Ability', 'Effects:',
             '- BaseEffect: ' + fk(mgef), '  Data: {}']))
 
-    ward = 'Blades of light ward the Second of the Unsent: nothing harms it until the mote of night is found.'
+    ward = 'Blades of light ward the Second of the Unsent, and Zen at the last: nothing harms them until the mote of night is found.'
     effect(ID_WARD_MGEF, 'ZNC_SecondWardEffect', 'Ward of Blades',
            ['NoDuration', 'NoMagnitude', 'NoArea', 'HideInUI', 'Painless', 'FXPersist'], ward)
     ability(ID_WARD_SPEL, 'ZNC_SecondWard', 'Ward of Blades', ID_WARD_MGEF, ward)
-    night = 'The mote of night broke the ward of blades: the Second of the Unsent can be harmed.'
+    night = 'The mote of night broke the ward of blades: the one it warded can be harmed, for a while.'
     effect(ID_NIGHT_MGEF, 'ZNC_MoteOfNightEffect', 'Mote of Night', ['NoDuration', 'NoMagnitude', 'NoArea', 'Painless'],
            night)
     ability(ID_NIGHT_SPEL, 'ZNC_MoteOfNightBuff', 'Mote of Night', ID_NIGHT_MGEF, night)
@@ -726,13 +798,15 @@ def check_script(path, names):
 
 
 def build(gear_fk, faction_fk, undead_fks, donor_text, defined, counts):
-    """Every Zen record. gear_fk: gear.py key -> FormKey; undead_fks: the tier-4 dead he raises."""
+    """Every Zen record. gear_fk: gear.py key -> FormKey; undead_fks: the dead he raises (roster.ZEN_UNDEAD)."""
     factions = [faction_fk, '005104:' + S]
     write('VoiceTypes', 'ZNC_ZenVoice', ID_VOICE, 'FormKey: ' + fk(ID_VOICE) + '\nEditorID: ZNC_ZenVoice')
     for n, (src, me, ma, ra, st, rel) in enumerate(STYLES):
         combat_style(ID_STYLE0 + n, f'ZNC_ZenStyle{n + 1}', src, (me, ma, ra, st), rel, STYLE_OVERRIDES.get(n + 1))
     write('Keywords', 'ZNC_Mechanic', ID_MECHANIC, f"FormKey: {fk(ID_MECHANIC)}\nEditorID: ZNC_Mechanic\nColor: '#00000000'")
     write('Keywords', 'ZNC_ZenHub', ID_HUB_LINK, f"FormKey: {fk(ID_HUB_LINK)}\nEditorID: ZNC_ZenHub\nColor: '#00000000'")
+    write('Keywords', 'ZNC_ZenLight', ID_LIGHT_KYWD,
+          f"FormKey: {fk(ID_LIGHT_KYWD)}\nEditorID: ZNC_ZenLight\nColor: '#00000000'")
     temper_perk()
     mgef_shock()
     effect_shader()
@@ -765,6 +839,7 @@ def build(gear_fk, faction_fk, undead_fks, donor_text, defined, counts):
     n_lines = dialogue()
     music()
     motes()
+    final_sound_records()
     for f in glob.glob(os.path.join(ROOT, 'Npcs', 'ZNC_Zen*.yaml')):
         bad = sorted(r for r in refs(read(f)) if r not in defined and not r.endswith(PLUGIN)
                      and not r.endswith(RS_PLUGIN) and r not in PLACED_REFS)
@@ -781,6 +856,7 @@ def build(gear_fk, faction_fk, undead_fks, donor_text, defined, counts):
                           'ID_MUSIC0': ID_MUSIC0, 'ID_MOTE_WHITE': ID_MOTE_WHITE, 'ID_MOTE_BLACK': ID_MOTE_BLACK,
                           'ID_MOTE_WHITE_LIGHT': ID_MOTE_WHITE_LIGHT, 'ID_MOTE_BLACK_LIGHT': ID_MOTE_BLACK_LIGHT,
                           'ID_WARD_MGEF': ID_WARD_MGEF, 'ID_WARD_SPEL': ID_WARD_SPEL, 'ID_NIGHT_SPEL': ID_NIGHT_SPEL,
+                          'ID_NIGHT_ACTI': ID_NIGHT_ACTI, 'ID_LIGHT_KYWD': ID_LIGHT_KYWD, 'ID_FINAL_SOUND': ID_FINAL_SOUND,
                           'ID_BARK_READY': ID_BARK_READY, 'ID_BARK_LAST': ID_BARK_LAST, 'ID_FIRST0': ID_SET_ARMO0,
                           **{'ID_OLD_' + n: int(gear_fk[k].split(':')[0], 16)
                              for n, k in zip(('PLATE', 'GAUNTLETS', 'GREAVES', 'CROWN'), ZEN_OUTFIT)}})
@@ -792,6 +868,7 @@ def build(gear_fk, faction_fk, undead_fks, donor_text, defined, counts):
         and 'Function Fragment_1(' in line, LINE_SCRIPT
     check_script(os.path.join(ROOT, '..', 'Scripts', 'source', SET_SCRIPT + '.psc'), {'ID_RAISE': ID_SET_RAISE})
     check_motes(script)
+    check_light(script)
     gates = {key: gate for key, _, _, _, _, gate in TOPICS if gate}
     assert all(gates[key] == n + 1 for n, (key, *_rest) in enumerate(TOPICS) if gates.get(key)), 'gate = topic order + 1'
     src = read(script)

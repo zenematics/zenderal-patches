@@ -31,7 +31,7 @@ Configuration:
     Level: 100
   SpeedMultiplier: 100
   DispositionBase: 35
-  HealthOffset: 1800
+  HealthOffset: 3600
 Factions:
 - Faction: 000860:Zenderal - Necromancers.esp
   Fluff: 0x000000
@@ -57,6 +57,8 @@ Perks:
 Keywords:
 - 090CA9:Skyrim.esm
 - 03C700:Skyrim.esm
+- 0F23C5:Skyrim.esm
+- 0172AC:Skyrim.esm
 AIData:
   Aggression: Unaggressive
   Confidence: Foolhardy
@@ -146,7 +148,7 @@ PlayerSkills:
     Value: 0
   - Key: Enchanting
     Value: 0
-  Health: 500
+  Health: 1000
   Magicka: 500
   Stamina: 400
 HeadParts:

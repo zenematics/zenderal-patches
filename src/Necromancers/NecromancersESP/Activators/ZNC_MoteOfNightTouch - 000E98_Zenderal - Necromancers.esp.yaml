@@ -1,0 +1,17 @@
+FormKey: 000E98:Zenderal - Necromancers.esp
+EditorID: ZNC_MoteOfNightTouch
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZNC_NightMoteScript
+Name:
+  TargetLanguage: English
+  Value: 'Mote of Night'
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: 'Touch'
+ObjectBounds:
+  First: -22, -22, -22
+  Second: 22, 22, 22
+Model:
+  File: Zenderal\Necromancers\NightMote.nif
+Flags: []

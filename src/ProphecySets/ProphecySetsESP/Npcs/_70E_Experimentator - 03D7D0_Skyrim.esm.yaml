@@ -1,0 +1,233 @@
+FormKey: 03D7D0:Skyrim.esm
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
+EditorID: _70E_Experimentator
+SkyrimMajorRecordFlags:
+- Compressed
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _00E_38E_UniYogoshSC
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_A1_DevourSoul_DisintegrateFXS
+      Object: 03C664:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_FXShadowWispParticleAttach
+      Object: 092A96:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_MAGEldritchShockExplosion
+      Object: 046B2B:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DefaultAshPileGhostBlack
+      Object: 10D6EF:Skyrim.esm
+  - Name: _00E_CombatSoundtrackScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_Music_Combat_Regular
+      Object: 0773F1:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ActorTypeBoss
+      Object: 090CA9:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerLevel
+      Object: 012595:Skyrim.esm
+  - Name: _00E_EPOnDeath
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BlameSpellKeyword
+      Object: 05BD16:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: EPFaction
+      Object: 039DCE:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerRef
+      Object: 000014:Skyrim.esm
+    - MutagenObjectType: ScriptIntProperty
+      Name: RewardExp
+      Data: 500
+ObjectBounds:
+  First: -26, -30, 0
+  Second: 26, 30, 133
+Configuration:
+  MagickaOffset: 800
+  StaminaOffset: 80
+  Level:
+    MutagenObjectType: NpcLevel
+    Level: 60
+  SpeedMultiplier: 100
+  HealthOffset: 1300
+Factions:
+- Faction: 02F431:Enderal - Forgotten Stories.esm
+  Fluff: 0x000000
+- Faction: 005104:Skyrim.esm
+  Fluff: 0x000000
+- Faction: 03C755:Skyrim.esm
+  Fluff: 0x000000
+- Faction: 046EA4:Skyrim.esm
+  Fluff: 0x000000
+DeathItem: 000BCC:Zenderal - Prophecy Armor Sets.esp
+Voice: 01F4A3:Skyrim.esm
+Race: 0F1182:Skyrim.esm
+ActorEffect:
+- 001E26:Enderal SE - Gameplay Overhaul.esp
+WornArmor: 092A4F:Skyrim.esm
+AttackRace: 0F1182:Skyrim.esm
+Attacks:
+- AttackData:
+    DamageMult: 1.25
+    Chance: 1
+    Spell: 001F50:Enderal SE - Gameplay Overhaul.esp
+    Flags:
+    - OverrideData
+    StrikeAngle: 35
+    StaminaMult: 1
+  AttackEvent: attackStart_Attack1
+- AttackData:
+    DamageMult: 1.25
+    Chance: 1
+    Spell: 001F50:Enderal SE - Gameplay Overhaul.esp
+    Flags:
+    - OverrideData
+    StrikeAngle: 35
+    StaminaMult: 1
+  AttackEvent: attackStart_Attack2
+- AttackData:
+    DamageMult: 1.25
+    Chance: 1
+    Spell: 001F50:Enderal SE - Gameplay Overhaul.esp
+    Flags:
+    - PowerAttack
+    - OverrideData
+    StrikeAngle: 35
+    Stagger: 0.5
+    StaminaMult: 1
+  AttackEvent: attackStart_TouchPush
+- AttackData:
+    DamageMult: 1.25
+    Chance: 1
+    Spell: 001F50:Enderal SE - Gameplay Overhaul.esp
+    Flags:
+    - BashAttack
+    - OverrideData
+    StrikeAngle: 35
+    Stagger: 1
+    StaminaMult: 1
+  AttackEvent: bashStart
+Items:
+- Item:
+    Item: 00000F:Skyrim.esm
+    Count: 90
+- Item:
+    Item: 050882:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 0670F3:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 1037F6:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 139A81:Skyrim.esm
+    Count: 1
+AIData:
+  Confidence: Foolhardy
+  EnergyLevel: 100
+  AggroRadiusBehavior: True
+  Attack: 1000
+Keywords:
+- 090CA9:Skyrim.esm
+Class: 0C969F:Skyrim.esm
+Name:
+  TargetLanguage: English
+  Value: The Experimenter
+PlayerSkills:
+  SkillValues:
+  - Key: OneHanded
+    Value: 32
+  - Key: TwoHanded
+    Value: 5
+  - Key: Archery
+    Value: 5
+  - Key: Block
+    Value: 5
+  - Key: Smithing
+    Value: 5
+  - Key: HeavyArmor
+    Value: 5
+  - Key: LightArmor
+    Value: 32
+  - Key: Pickpocket
+    Value: 5
+  - Key: Lockpicking
+    Value: 5
+  - Key: Sneak
+    Value: 59
+  - Key: Alchemy
+    Value: 5
+  - Key: Speech
+    Value: 5
+  - Key: Alteration
+    Value: 59
+  - Key: Conjuration
+    Value: 5
+  - Key: Destruction
+    Value: 85
+  - Key: Illusion
+    Value: 5
+  - Key: Restoration
+    Value: 59
+  - Key: Enchanting
+    Value: 5
+  SkillOffsets:
+  - Key: OneHanded
+    Value: 0
+  - Key: TwoHanded
+    Value: 0
+  - Key: Archery
+    Value: 0
+  - Key: Block
+    Value: 0
+  - Key: Smithing
+    Value: 0
+  - Key: HeavyArmor
+    Value: 0
+  - Key: LightArmor
+    Value: 0
+  - Key: Pickpocket
+    Value: 0
+  - Key: Lockpicking
+    Value: 0
+  - Key: Sneak
+    Value: 0
+  - Key: Alchemy
+    Value: 0
+  - Key: Speech
+    Value: 0
+  - Key: Alteration
+    Value: 0
+  - Key: Conjuration
+    Value: 70
+  - Key: Destruction
+    Value: 70
+  - Key: Illusion
+    Value: 0
+  - Key: Restoration
+    Value: 0
+  - Key: Enchanting
+    Value: 0
+  Health: 763
+  Magicka: 652
+  Stamina: 130
+  GearedUpWeapons: 1
+CombatStyle: 08EE3A:Skyrim.esm
+NAM5: 255
+Height: 1
+Weight: 1
+SoundLevel: Normal
+Sound:
+  MutagenObjectType: NpcInheritSound
+  InheritsSoundsFrom: 03BE3C:Skyrim.esm
+DefaultPackageList: 021E81:Skyrim.esm
+TextureLighting: '#00808080'
+MajorFlags:
+- 0x40000

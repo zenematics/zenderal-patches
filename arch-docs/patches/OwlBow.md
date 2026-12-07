@@ -345,4 +345,21 @@ Rerun 01 after a Pretty Enderal Armory update (Real Bows' mesh/texture) or an Ar
   - The log now shows the pitch read at release. It used to be read after the enemy scan, by when the aim had come down.
 - **Scales with Elementalism (2026-12-05, curator).** Before each rain the script sets the shard's damage effect (index 0 of `81D`) with SKSE `SetNthEffectMagnitude` from the wielder's Elementalism (`Destruction`, capped at 100): `RainBase` 15 + `RainPerPoint` 0.3 per point. That gives 15 at 0, 30 at 50 (the old fixed value; `RAIN_DAMAGE` in 02 stays 30 as the record default) and 45 at 100. This is Caldera's rule. The slow is unchanged. The log line gives the skill and the damage per shard. Unverified in game.
 
+## Andrasta's Owl relay (2026-12-06)
+
+Curator: "Andrastas Owl doesn't trigger when using Snowfall". Prophecy's Arcane Archery talent Andrasta's Owl (perk `000951:Zenderal - Prophecy.esp`) rides Prophecy's shared bow-hit spell `000910`, which the engine applies through `ApplyCombatHitSpell` (one spell per hit). No cause specific to Snowfall was found:
+
+- Snowfall's hidden Ice Arrows `802` are real arrow projectiles. The Rage DLL log shows Arcane Arsenal's art on each one (`IceArrowFlight`).
+- The arrow-hit code (ID 43710, `SkyrimSE.exe` 1.7.104, disassembled) runs the entry point with the projectile's `weaponSource` (`+0x1B8`). It applies the arrow's enchantment (`+0x1E8`) and poison (`+0x1F0`) separately, so an enchanted bow does not block it.
+- No perk entry in the list's serialized plugins keys on anything only Snowfall has.
+
+So Snowfall now calls the owl itself. Its enchantment `804` carries a 1 s script effect `81E` (`ZP_OwlBowOwlRelayEffect`), which the engine casts on every arrow hit apart from the hit-spell slot. The script:
+
+- needs the talent (`HasPerk 000951`);
+- finds Prophecy's forms with `GetFormFromFile`: list `968`, brain `97D`, owl `97F`, caw `981`; the Owl Bow takes no Prophecy master;
+- waits 0.4 s, then follows `ZP_SendRavenEffect`'s rules: one stamped owl (`Variable08` = 7), fetched if far, redirected to each new target;
+- logs `[ZP Snowfall owl]`.
+
+Prophecy's `ZP_SendRavenEffect` now logs `[ZP Owl] hit spell on ...` at its start, so a test shows whether the normal path also fires with Snowfall. If it does, the relay only redirects the same owl; remove the relay or the trace once that is known. Unverified in game.
+
 **Renamed Snowfall (2026-11-20, curator).** `NAME` in `tools/02` sets the in-game name on the bow `800`, its quiver ability `805` and effect `808`, and the crit perk `81B`. Files, EditorIDs, texture/sound file names and the `[ZP Snowveil …]` log tags keep their old names.

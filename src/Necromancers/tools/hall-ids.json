@@ -1,5 +1,8 @@
 {
  "added": {
+  "exit:light": "8F8",
+  "exit:light_base": "ACD",
+  "exit:portal": "8F7",
   "fill:0BDA3A:Skyrim.esm:-288": "FFE",
   "fill:0BDA3A:Skyrim.esm:-576": "FFF",
   "fill:0BDA3B:Skyrim.esm:-288": "8F3",
@@ -1019,9 +1022,6 @@
   "141822:Skyrim.esm": "000FF5"
  },
  "released": [
-  "8F7",
-  "8F8",
-  "ACD",
   "AD0",
   "AD1",
   "AD5",

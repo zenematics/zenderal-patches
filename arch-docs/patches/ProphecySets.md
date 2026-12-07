@@ -1,24 +1,30 @@
 # ProphecySets → `Zenderal - Prophecy Armor Sets.esp`
 
 - **Status:** built and laid out 2026-11-19; Sorcery, Druidic and Rage re-sourced, Necromancy's set and the
-  Vanguard added 2026-11-29 ([below](#2026-11-29-re-sourced-sets-necromancy-and-the-vanguard)). The binary reads back
-  as intended (Spriggit round trip: rebuilding from the round-tripped YAML gives the same bytes). xEdit not run.
-  **Unverified in game.**
+  Vanguard added 2026-11-29 ([below](#2026-11-29-re-sourced-sets-necromancy-and-the-vanguard)). **Since 2026-12-07
+  every set drops from a unique endgame boss** instead of lying in a dungeon
+  ([Which boss drops each set](#which-boss-drops-each-set-2026-12-07)). The binary reads back as intended (Spriggit
+  round trip). xEdit not run. **Unverified in game.**
 - **Shape:** patch, ESL, HEDR 1.7. New records `0x800–0xA7F` (ten sets, `0x40` each), `0xB00–0xB3F` (the eleventh,
-  Necromancy) and `0xB80–0xBBF` (the twelfth, the Vanguard); 70 placed pieces `0xA80–0xACF` + `0xB40–0xB55`
-  (`REF_MORE` blocks, reserved to `0xB7F`); the Starling Tinker's trim addon and texture sets `0xAD0–0xAE2` (block to
-  `0xAEF`); the Deathbinder's belt texture set `0xAF0`; plus twelve interior CELL header overrides copied verbatim from
-  their winners (see [Where the sets lie](#where-the-sets-lie-2026-11-19)). One script, `ZPS_BannerRallyEffect`.
-- **Masters:** Skyrim.esm, Update.esm, Enderal - Forgotten Stories.esm, `Zenderal - Flintlock Overhaul.esp`,
-  `Zenderal - Prophecy.esp`. It loads after both (the masters enforce it). Its only overrides are the ten cell
-  headers, each identical to its winner, so its place relative to EVGAT / Occlusioned Dungeons / Dust Pit Revised
-  does not matter.
+  Necromancy) and `0xB80–0xBBF` (the twelfth, the Vanguard); the Starling Tinker's trim addon and texture sets
+  `0xAD0–0xAE2` (block to `0xAEF`); the Deathbinder's belt texture set `0xAF0`; the bosses' loot lists `0xBC0–0xBCD`.
+  **Retired, never reuse:** the placed refs of 2026-11-19 to 12-06, `0xA80–0xACF` and `0xB40–0xB5F` (`02-boss-loot.py`
+  fails if a record takes one). Overrides: the 14 boss NPC records (EGO's, only DeathItem changed; this plugin
+  **owns** them). One script, `ZPS_BannerRallyEffect`.
+- **Masters:** Skyrim.esm, Update.esm, Enderal - Forgotten Stories.esm, `Enderal SE - Gameplay Overhaul.esp` (since
+  2026-12-07: the bosses' records are EGO's), `Zenderal - Flintlock Overhaul.esp`, `Zenderal - Knight of the Path.esp`
+  (since 2026-12-06: the Faith boss drops its shield), `Zenderal - Prophecy.esp`. It loads after all of them (the
+  masters enforce it). Nothing else in Ultra touches the 14 bosses (`00-scan-bosses.py`).
 - **Ships in:** its own MO2 mod `Zenderal - Prophecy Armor Sets` (deployed 2026-11-19), ticked in Ultra with its
   plugin right after `Zenderal - Owl Bow.esp` (MO2 had appended it after Vyn Full Extend, which must stay last;
   profile backup `E:/Zenderal-backups/2026-11-19-prophecy-sets-tick/`). The co-op profile gets it when it is
   rebuilt from Ultra. Before the next compile it needs a Wabbajack Include rule or a move into Patch Collection.
+  **By 2026-12-06 it was in Patch Collection** (same file, and the standalone mod unticked in Ultra and co-op): the
+  live copy is Patch Collection's. Deploy into both folders so they stay identical.
 - **Needs:** the third-party armor mods below, installed with their own plugins **unticked** (their meshes and
-  textures only). It also needs Prophecy's set counters, so it needs a Prophecy build from 2026-11-19 or later.
+  textures only). The Faith set's heavy pieces also need the MO2 mods `Zenderal - Knight of the Path`
+  (the meshes) and `Enderal Remastered Armory Part 1` (their textures), both ticked in Ultra. It also needs
+  Prophecy's set counters, so it needs a Prophecy build from 2026-11-19 or later.
 - **Needs powerofthree's Papyrus Extender** for the Banner-Bearer's rally count (already in the list).
 - **Generated** by `src/ProphecySets/tools/01-build-sets.py` from the mods' serialized plugins in
   `reference/mods/<Name>/`. Re-serialize a mod there and rerun the generator after it updates.
@@ -38,11 +44,11 @@ pattern, "(Set of the X) Helm of the X".
 
 | Tree | Set (curator's name) | Source mod (Nexus SE) | Type | Counted pieces | I (2 pieces) | II (3) | III (4) |
 |---|---|---|---|---|---|---|---|
-| Faith | Lightborn Penitent | Lifesworn Vestiges (136837) + SMP patch | heavy (curator 2026-11-20; built light the day before) | Helm, Gambeson, Gloves, Boots (+ Cloak) | magic resistance +10% | Light Magic (Restoration) +15% | Smite twice as often; Consecrate Dead heals +50% |
+| Faith | Lightborn Penitent | Knight of the Path (our own: ERA Part 1's Righteous Path remaster, [`KnightOfThePath`](KnightOfThePath.md)), heavy; Lifesworn Vestiges (136837) + SMP patch its light variant (2026-12-06; Lifesworn was the heavy set from 2026-11-20, light the day before) | heavy + light | Plate Helm, Plate Cuirass, Gauntlets, Sabatons (heavy) / Helm, Gambeson, Gloves, Boots (light) (+ Cloak) | magic resistance +10% | Light Magic (Restoration) +15% | Smite twice as often; Consecrate Dead heals +50% |
 | Glory | Banner-Bearer | Landsknecht Set (198349) | heavy | Helm, Harness, Gauntlets, Sabatons (+ Beret) | Stamina +30 | power attacks cost 20% less Stamina | 3+ enemies within 400 in combat: melee +10% damage |
 | Rage | Bloodsworn | Wild Boar Hunter Armor (123933), heavy; Gorm Armor (119257, Fuse00 HDT-SMP) its light variant (2026-11-29) | heavy + light | Horned Helm, Cuirass, Gauntlets, Greaves (heavy) / Ram Helm, Coat, Bracers, Boots (light) (+ Fur Cloak) | Health +30 | below half Health, melee +15% | Rage builds 20% faster (curator's figure) |
 | Firearms | Powder Duelist | Inquisitor HDT-SMP (73980) | light | Hat ×4 variants, Coat, Gloves, Boots (+ Cape) | muskets +10% crit chance | pistols and muskets +10% damage | Ricochet Rounds +20% chance |
-| Arcane Archery | Starseer Ranger | Scout HDT-SMP (160961) | light | Hood, Jerkin, Bracers, Boots | Mana +30 | bows +10% damage | Arcane Arsenal's elements +50%; Andrasta's Owl drains twice as much |
+| Arcane Archery | Starseer Ranger | Spellstrider Armor (the curator's archive, 2026-12-06; was Scout HDT-SMP 160961) | light | Hood, Tunic, Gauntlet, Boots (+ Cloak, Neck Gaiter) | Mana +30 | bows +10% damage | Arcane Arsenal's elements +50%; Andrasta's Owl drains twice as much |
 | Druidic | Grovewarden | Flora Druid (149385) (2026-11-29; was Woodland Wizard Robes) | cloth | Antlered Helm, Bark Cuirass, Gloves, Boots (+ Totem) | Mana regen +20% | Health regen +25%, poison resistance +15% | one more commanded ally; melee attackers take 15% back |
 | Shadow | Veilwalker | Master Thief Armor (141700), black | light | Hood, Leathers, Gloves, Boots (+ Mantle, Belt, Scabbard, Knife Sheath) | Sneak 10% more effective | dagger sneak attacks ×1.5 | Darkness gathers 50% faster |
 | Martial Arts | Dust Pit Brawler | Adventurer's Tunic (131889), sleeveless red | light | Tunic, Wraps, Boots | unarmed +8, Stamina regen +25% | **(3 pieces)** Iron Fist 15% of Stamina; Invoker every 5th hit | — |
@@ -53,8 +59,13 @@ pattern, "(Set of the X) Helm of the X".
 
 Armor ratings are EGO's forged-ladder light (15 / 34.5 / 13.5 / 14.5) or heavy (38 / 58 / 32 / 31) values for
 head / body / hands / feet; cloth pieces have 0. Extras (in brackets) are clothing with no rating, weight 1 and value
-300, and they **do not count** toward the set. Every piece carries `MagicDisallowEnchanting`, as Enderal's own set
-pieces do. The Dust Pit Brawler has no helm, so its last tier comes at 3 pieces.
+300, and they **do not count** toward the set. **The counted pieces can be enchanted** (since 2026-12-07, curator:
+"aren't enchantable but look to be so"): until then every piece carried `MagicDisallowEnchanting`, copied from
+Enderal's own set pieces, but all 68 of those (base, FS and EGO's winning records) also carry an enchantment of their
+own, and ours carry none (the bonuses come from the set script), so ours read as plain gear the enchanting table
+refused. Their slot keywords take 43-71 of the list's enchantments each; `_00E_ArmorSetScript` counts the base form, so
+an enchanted piece still counts. The extras keep the keyword: no enchantment's `WornRestrictions` list names their
+slots, so the table would list them with nothing to apply. The Dust Pit Brawler has no helm, so its last tier comes at 3 pieces.
 
 ## How it works
 
@@ -131,17 +142,74 @@ unticked (profile backup `E:/Zenderal-backups/2026-11-19-armor-install/`, script
   those two bytes changed to `__` (lookup only; the installed plugin is untouched).
 - **Gorm** was downloaded but not installed at first (dropped for Fluted Armor); it was already installed for the
   Pathless Hand (`Gorm HDT-SMP Armor`) when it became the Bloodsworn's light variant.
+- **Spellstrider Armor** (2026-12-06): a friend's unreleased mod, used with their OK; from the curator's `SpellstriderArmor.zip`, an MO2 mod folder zipped after
+  its FOMOD (HDT-SMP tunic physics, glowing hand mark; `meta.ini` has no Nexus id). Extracted into its own MO2 mod
+  `Spellstrider Armor` without the archive's `meta.ini` (written anew) and a stray `PyFFI-2.2.3` wheel left inside
+  `meshes/`. Ticked in Ultra and co-op where Scout HDT-SMP Armor was, Scout unticked (no set uses it any more;
+  folder kept); its `SpellstriderArmor.esp` listed unticked (profile backup
+  `E:/Zenderal-backups/2026-12-06-spellstrider-set/`). Serialized to `reference/mods/SpellstriderArmor`.
+  **The same evening its files moved into Patch Collection** (below) and the standalone MO2 mod was unticked again
+  in both profiles, its plugin lines removed (backup `E:/Zenderal-backups/2026-12-06-spellstrider-fold/`); the
+  folder stays as the source to copy from.
 
 These mods ship to players through Wabbajack (downloaded from Nexus). Our plugin only points at their paths and
-copies none of their files, as with Pretty's models.
+copies none of their files, as with Pretty's models. **The exception is Spellstrider Armor**, which is on no mod site.
 
-## Where the sets lie (2026-11-19)
+## Which boss drops each set (2026-12-07)
 
-The curator chose "placed in the world", picked one cell per set from two shortlists (the first shortlist,
-"My picks"), and chose the pieces **laid out** rather than in a chest. Every piece is a placed reference of its armor
-record (`0xA80–0xACF`, 8 per set in `SETS` order for the first ten; more blocks of 8 from `0xB40` in `REF_MORE`: the
-Deathbinder's, the Bloodsworn's ninth piece, the Vanguard's), lying still (Don't Havok Settle), with no owner (none of
-the cells has one). Alternative heads and the cosmetic extras are placed too, so all 70 pieces can be found.
+Curator: "put all the armors on unique endgame bosses instead of just laying around" (the same day, just before, the
+Faith and Rage light variants were to get dungeons of their own: "place the light armor variants in different
+dungeons"; that build was never deployed, and its idea lives on as their own bosses). Every piece of a set, counted
+pieces, alternative heads and extras alike, is in the boss's **death item**: a Use All leveled item
+`ZPS_<set>_BossLoot` holding the boss's own death item first (three have one), then one of each piece. The death item
+is handed out at death, so the boss never wears the set. The Faith and Rage sets are split: the light variant
+(`LightArmor` pieces, and the extras whose model lies in their folder: the Lifesworn cloak) drops from a boss of its
+own, `'<set>.light'` in `tools/bosses.py`. 14 bosses, 77 pieces.
+
+| Set | Boss | Level | Where | Drops |
+|---|---|---|---|---|
+| Lightborn Penitent, heavy | Archivist `144815` (draugr warrior) | 45 | Destroyed Abbey, Basement | Knight of the Path plate ×4 + its shield + his own loot |
+| Lightborn Penitent, light | Sister Celea `01C6B4:FS` (block master) | 35 | Duneville's Crypt, bounty | Lifesworn ×4 + cloak |
+| Banner-Bearer | Expedition Leader Melren `036A1D` | 65 | Old Iniath, Glacial Pass | 5 |
+| Bloodsworn, heavy | Ralaf Crocco `14F5A3` (barbarian) | 45 | Undercity, Tarpit, bounty | Wild Boar Hunter ×4 + fur cloak |
+| Bloodsworn, light | The Manhunter `01C6B6:FS` (giant) | 40 | Vyn, bounty | Gorm ×4 + its own loot |
+| Powder Duelist | Malgor `13F2E8` | 40 | Powder Mines, Sulfur Stillhouse | 8 (hats) |
+| Starseer Ranger | Poldir `1497FC` (elven conjurer) | 40 | Hermit Cave, bounty | 6 |
+| Grovewarden | Esartira `1357BD` | 35 | Goldenforst, Princess Dal'Marak's Grave | 5 |
+| Veilwalker | Urtas `148756` | 55 | Thalgard, Myrad Hall | 8 |
+| Dust Pit Brawler | Mogar Bitterstone `13B902` | 40 | Kynea Grotto | 3 |
+| Eclipse (Sorcery) | Bordam `0211C0` (high elf conjurer) | 60 | Vyn, the north-west coast | 7 |
+| Starling Tinker | Nehrimese Scientist `1501A2` | 55 | Old Hatolis, Ice King's Hall | 5 |
+| Deathbinder | The Experimenter `03D7D0` (necromancer) | 60 | Fortress Rockwatch | 5 + his own loot |
+| Vanguard | The Colossus `03D822` | 70 | Vyn, a north-west summit | 6 |
+
+**How they were picked** (`tools/bosses.py`, which says why for each): from the 91 `ActorTypeBoss` NPCs (Enemy
+Threat's list) at level 35 and up, those whose base record is placed exactly once (a death item rides on the base:
+every placed copy would drop the set; counted over Skyrim.esm + FS cells and worldspaces) and is no other NPC's
+template, whose winning record is EGO's (Flintlock Overhaul, UCR × EGO and Unresolved References Cleanup own nine
+others: one owner per record), that can die, and that no quest spawns (Ryneus, the Avatar, the Ishyian ghost left
+out). None is one of Enemy Threat's adds. Matched to the sets by class and place; the curator approved the 14
+picks the same day ("Keep them"). **The four bounty targets** (Celea, the Manhunter, Poldir, Ralaf Crocco) carry Essential in EGO's 2.0-era
+record (Enderal 2.1's own says Protected); the bounty target script `_00E_NQ_Bounty01_TargetScript` calls
+`SetEssential(false)` when the quest enables them, so they die (read, not tested).
+
+**How it is generated:** `01-build-sets.py`, then `00-scan-bosses.py` (the live load order's chain per boss →
+`bosses.json`), then `02-boss-loot.py`: it copies each boss's winning record verbatim from its serialization
+(EGO's `reference/mods/EGO`; it refuses a winner it does not read, and a templated record), points `DeathItem` at the
+list (inserted between Factions and Voice where EGO's record has none), and asserts that every armor of the plugin
+drops from exactly one boss, that every form the new records name belongs to a master, and that no record takes a
+retired ref ID. Rerun `00` then `02` after EGO updates or when a plugin starts touching a boss.
+
+The Inquisitor's hats named the worn (skinned) hat as their male world model, so a dropped hat drew wrong for
+everyone but women: `01-build-sets.py` (`GROUND_MODEL_FIX`) gives both sexes the ground model `Inq_Hat_go.nif`.
+
+### Until 2026-12-07: laid out in dungeons (retired)
+
+From 2026-11-19 the curator had chosen "placed in the world", one cell per set from two shortlists ("My picks"),
+the pieces **laid out** rather than in a chest: placed references of the armor records (`0xA80–0xACF`, then
+`REF_MORE` blocks from `0xB40`), lying still, plus twelve CELL header overrides copied verbatim from their winners.
+The tools (`places.py`, `00-scan-cells.py`, `02-place-sets.py`, `cells.json`) were removed on 2026-12-07; they are in
+commit `9a4517fb` if a set is ever to be placed again. Their notes:
 
 | Set | Cell (in game) | EditorID | Where | Header copied from |
 |---|---|---|---|---|
@@ -177,12 +245,9 @@ the cells has one). Alternative heads and the cosmetic extras are placed too, so
 - Ground models lie as their nifs have them, except the Powder Duelist's four hats, which stand upright (`POSE`,
   crown up, read from renders). The old Eclipse robe, hood and mantle had poses too; they went with the Eclipse Mage
   Outfit (2026-11-29).
-- The Inquisitor's hats named the worn (skinned) hat as their male world model, so a dropped hat drew wrong for
-  everyone but women: `01-build-sets.py` (`GROUND_MODEL_FIX`) gives both sexes the ground model `Inq_Hat_go.nif`.
-- `02` writes a top-down render of each layout to `tools/layouts/` (ignored by git) and asserts each piece's mesh,
-  read back from the record's placement, lies where the layout put it. Round trip of the built plugin: all 57
-  refs and all ten headers identical.
-- Rerun `00` then `02` when one of these cells changes in the load order (or a set's mod changes its ground models).
+- `02` wrote a top-down render of each layout to `tools/layouts/` and asserted each piece's mesh, read back from the
+  record's placement, lay where the layout put it.
+- A save that loaded one of those cells may still hold its refs; their IDs stay retired.
 
 ## The Starling Tinker's own look (2026-11-20)
 
@@ -260,9 +325,78 @@ the Vanguard (names and bonuses) are ours, open to the curator's renaming. What 
 - **3BA genital shapes:** Desert Trader's women's top carries 3BA's `3BA_Vagina` / `3BA_Anus` shapes on
   `femalebody_etc_v2_1.dds`, which no mod in the list provides; they sit under the trousers (an uncounted extra).
 
+## 2026-12-06: the Faith set's heavy and light variants
+
+Curator: "make our Knight of the Path the Faith set armor for heavy and the current one we have for Faith as the
+light armor version". The Lightborn Penitent is now built like the Bloodsworn:
+
+- **Heavy:** our own [`KnightOfThePath`](KnightOfThePath.md) records (ERA Part 1's Righteous Path remaster), read
+  from `src/KnightOfThePath/KnightOfThePathESP` (`SOURCE_DIRS` in `01`: a source that is one of our plugins, not a
+  `reference/mods` serialization). Its four addons are copied as for any source mod; this plugin does not master
+  Knight of the Path, it only names its mesh paths (`armor\zenderal\knightofthepath\`, shipped by the MO2 mod
+  `Zenderal - Knight of the Path`, textures from ERA). Plate Helm `0x810`, Plate Cuirass `0x811`, Gauntlets `0x812`,
+  Sabatons `0x813`. The shield is not a set piece (the generator makes armor pieces only); see the next bullets.
+- **Light:** Lifesworn Vestiges, the same piece names (so the same EditorIDs) with `LIGHT_VARIANT`: Helm `0x814`,
+  Gambeson `0x815`, Gloves `0x816`, Boots `0x817`; the Cloak extra `0x818`.
+- **IDs moved:** the Lifesworn pieces were `0x810–0x814` and their addons `0x800–0x804`; the heavy pieces took those
+  IDs. A test save holding an old Lifesworn piece now holds the heavy piece of that ID. Nothing outside this plugin
+  names a piece's ID (Prophecy's tier III reads the counter `ZP_SetCount_Faith`).
+- **Placed:** all nine round the loot chest in Monastery Westgard, and **Knight of the Path's own shield** `000811`
+  beside them (curator: "Yes, place it" once its forge recipe was gone; its only source). **Since 2026-12-07 they
+  drop from bosses instead:** the heavy pieces and the shield from the Archivist, the light pieces and the cloak from
+  Sister Celea ([Which boss drops each set](#which-boss-drops-each-set-2026-12-07)). `02-boss-loot.py`'s `FOREIGN`
+  puts a record of another of our plugins in a set's loot, so this plugin masters Knight of the Path. The shield
+  keeps the Forged Righteous Path shield's stats and its temper recipe.
+- Deployed 2026-12-06 into `Zenderal - Prophecy Armor Sets` (backup `E:/Zenderal-backups/2026-12-06-faith-set-knight/`).
+  Knight of the Path's forge recipes were removed the same day (curator: "Hide the recipes"), so the heavy look is
+  this set's alone; its tempering stays. Unverified in game.
+
+## 2026-12-06: the Arcane Archery set on Spellstrider Armor
+
+Curator, with the archive: "make this the Arcane archer armor set". The Starseer Ranger keeps its name, tiers and
+IDs; only its look changed, from Scout HDT-SMP to **Spellstrider Armor**: a hooded midnight-blue tunic with steel
+arm and leg plates, belts and SMP skirt, one plate gauntlet on the right hand and the bare left hand carrying the
+glowing mark, and an SMP cloak.
+
+- **Pieces:** Hood `0x910` (`SpellstriderHoodPlain`), Tunic `0x911` (`SpellstriderCuirass`), Gauntlet `0x912`
+  (`SpellstriderBracers`), Boots `0x913`; extras (not counted, clothing) Cloak `0x914` and Neck Gaiter `0x915`
+  (the mod's slot-44 mask). Addons `0x900–0x905`; the mod's Khajiit/Argonian/beast addons are dropped by `BEAST`.
+  The mod made its boots and gauntlet heavy and its tunic light; all four are light here, at the set's stats.
+- **IDs reused:** `0x910`/`0x913` keep their EditorIDs; the Jerkin and Bracers became the Tunic and Gauntlet under the
+  same IDs, so a test save's old Scout piece is now the Spellstrider piece of that slot.
+- **Placed:** six refs `0xAA0–0xAA5` round the loot chest in Old Soltyris, Firmament; since 2026-12-07 the six drop
+  from Poldir instead.
+- **Assets checked:** every texture the meshes name is in the mod or in the game's BSAs (the cuirass's cubemaps are
+  vanilla `Skyrim - Textures3.bsa`), except the hood's env mask `textures\leiteuhtelves\necrohood_m.dds`, which no
+  mod ships; the hood's shader has environment mapping off, so it is never read. The meshes carry no body shape (the
+  gauntlet's bare hand is a skin-tint shape). The cloak has only a men's mesh, which the mod uses for women too.
+  Its gauntlet addon has no first-person model (the world model is drawn).
+- Deployed 2026-12-06 into Patch Collection and `Zenderal - Prophecy Armor Sets` (backup
+  `E:/Zenderal-backups/2026-12-06-spellstrider-set/`). Unverified in game.
+- **Whose it is:** a friend of the curator's, unreleased; the friend gave the curator access to use it (2026-12-06).
+  It is on no mod site, so Wabbajack could not fetch it. **The curator chose to fold it into Patch Collection**
+  (2026-12-06, over hosting the archive): the 67 files the set uses, byte for byte (md5-checked), at their own paths
+  `meshes\Spellstrider\` (18 MB) and `textures\Spellstrider\` (580 MB): the worn models (both weight halves, men and
+  women, first person), the ground models, the two SMP XMLs and every texture those models name. Left out: the 22
+  Khajiit/Argonian meshes (the set drops those addons), the mod's plugin and its `meta.ini`. The list does not need
+  the standalone mod any more (the placement then read the meshes from Patch Collection: same output).
+  To refresh after the friend updates it: replace the standalone folder, then copy the used files again
+  (`tools/05-fold-spellstrider.py --copy`: lists them from the set's records, copies what changed). The textures are the
+  mod's 4k originals (22 MB each); halving them would cut ~430 MB, not done (the friend's files are shipped as they
+  are). Credit the friend by the name they choose.
+
 ## Open
 
-- Ticking the MO2 mod, a Wabbajack Include rule (or folding it into Patch Collection), and the in-game test.
+- The in-game test (the plugin and Spellstrider Armor's files are in Patch Collection since 2026-12-06), and the
+  friend's name for the credits.
+- The boss drops (2026-12-07): kill a boss (`player.moveto` its ref, or `kill` it) and check its corpse holds its
+  set; the four bounty bosses only once their bounty is taken. Picks approved by the curator 2026-12-07.
+  Deployed 2026-12-07 into Patch Collection and `Zenderal - Prophecy Armor Sets` (backup
+  `E:/Zenderal-backups/2026-12-07-sets-boss-loot/`).
+- The enchanting (2026-12-07): take a counted piece to an arcane enchanter; it should be listed and take its slot's
+  enchantments, and still count toward its set once enchanted. Deployed the same day into both folders (md5
+  `79ffce09462b`; the deployed plugin's serialization differs from the last build only in the 61 keyword lines; backup
+  `E:/Zenderal-backups/2026-12-07-sets-enchantable/`).
 - Permissions: **curator's decision (2026-11-29): "We still should require the original mods so perms should not
   matter."** The list installs every source mod from Nexus through Wabbajack, and this plugin only names their mesh
   and texture paths; none of their files are copied, modified or shipped (the belt and Starling Tinker textures are

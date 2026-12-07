@@ -257,6 +257,24 @@ def sale_records():
         write('%s/Responses/%s - %s_%s.yaml' % (tdir, edid, info, ME), '\n'.join(out))
 
 
+SEQ = os.path.join(ROOT, 'src', 'ClockworkThunder', 'seq', 'Zenderal - Clockwork Thunder.seq')   # shipped as SEQ/<plugin>.seq
+
+
+def write_seq():
+    """SEQ/<plugin>.seq: the sale quest's FormID (master index = number of masters), what xEdit's "Create SEQ File"
+    writes. A start-game-enabled quest that owns dialogue, added to a plugin a save already has, keeps its dialogue
+    unloaded without it: the sale never showed on existing saves (2026-12-07; the Pathless Hand's Penny Ring, 11-30)."""
+    import struct
+    head = read(os.path.join(OUT, 'RecordData.yaml'))
+    masters = len(re.findall(r'^  - Master: ', head, re.M))
+    assert masters == 6, masters
+    os.makedirs(os.path.dirname(SEQ), exist_ok=True)
+    data = struct.pack('<I', (masters << 24) | int(SALE_QUEST, 16))
+    with open(SEQ, 'wb') as out:
+        out.write(data)
+    print('  SEQ: ' + data.hex())
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--mods', default=os.path.join(TOOLS['modlistRoot'], 'mods'))
@@ -528,6 +546,7 @@ def main():
         write(g, read(os.path.join(BASE, g)))
     write('Cells/GroupRecordData.yaml', '{}')     # what Spriggit writes back for this plugin's cell group
     sale_records()
+    write_seq()
     print('rifle root bounds %s .. %s' % (lo.round(1), hi.round(1)))
     print('placed at %.1f, %.1f, %.1f rotation %s' % (x, y, z, (rx, round(ry, 4), rz)))
     print('records written to', OUT)

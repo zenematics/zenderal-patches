@@ -14,4 +14,4 @@ CastingSoundLevel: Silent
 Sounds: []
 Description:
   TargetLanguage: English
-  Value: 'Veil Wyrm can be used again in <dur> seconds.'
+  Value: "Veil Wyrm can be used again in <dur> seconds."

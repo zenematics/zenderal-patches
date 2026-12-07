@@ -17,11 +17,17 @@ withered (Enderal's own _00E_Ark_BannerOrderWithered), crypt music. Not copied: 
 markers, books, loot, containers, the pews and every other furniture, the wooden scaffold, the light-shaft dust,
 clutter but the candles and sconces, the potted plants, the main quest's two failsafe triggers, editor markers, the
 upper gallery's scrap of navmesh 0D8F2C. All six load doors stay, sealed: no teleport, no navmesh door link, a
-key-only lock (the hall has no way out but the rift). Every copy loses its EditorID; links between copies are remapped.
+key-only lock (the way out is a rift: back to the rite, or once Zen is dead the exit to the real Sun Temple). Every
+copy loses its EditorID; links between copies are remapped.
 
 Added (persistent where a script looks them up), all IDs new (saves keep a placed ref where an earlier build had it):
   entry  the entry marker at ENTRY, at the nave's west end facing east (COCMarkerHeading: coc ZNC_ZenHall lands here)
   rift   the rift back out at RIFT_AT, at the head of the stairs down to the west door (walk into it: ZNC_RiftScript)
+  exit   the way out once Zen is dead (curator 2026-12-06: "there's no way out"): the rift EXIT_OUT in front of his
+         circle on the nave floor, facing it, INITIALLY DISABLED, with a gold light (ZNC_HallExitLight) whose enable
+         parent it is. ZNC_RitesQuestScript.OpenExit enables it as he dies (CheckExit on a save from before it), and
+         ZNC_RiftScript sends the player through it to the real Sanctum's west door, where Ark's door lands them. Its
+         FormID is ZNC_RiftScript.HALL_EXIT = ZNC_RitesQuestScript.HALL_EXIT (asserted)
   zen    Zen, linked (ZNC_ZenHubLink 0xE22) to his hub at HUB, on the crossing in front of Malphas' statue, facing the
          nave; the blood pentagram decal, candles round it, skulls and ribcages, two crucified dead flanking the statue
   lights ZNC_HallEmber (the Sanctum's fireplace light, dimmer and redder) on every copied fire and over six candle
@@ -149,6 +155,10 @@ BASES = {'candle': '0368B8' + SK, 'skull': '0C49EF' + SK, 'ribcage': '0C49ED' + 
 LIGHT_Z = 140
 ENTRY = (700.0, -6580.0)                # the nave's west end; the rift behind, at the head of the stairs
 RIFT_AT = (330.0, -6580.0)
+EXIT_OUT = 300.0                        # the exit: this far from HUB toward the entry, past the crossing's step
+EXIT_LIGHT = dict(Radius='520', Color="'#00FFD27A'", FadeValue='2.0', FlickerPeriod='3',
+                  FlickerIntensityAmplitude='0.08', FlickerMovementAmplitude='0')   # the Sun Temple's gold
+SCRIPTS = os.path.join(HERE, '..', 'Scripts', 'source')
 FACE_EAST = math.pi / 2
 NAVI_UNKNOWN2 = -1511415748             # constant on every Enderal NAVI entry (src/FogWood/tools/01)
 
@@ -278,8 +288,11 @@ class Nav:
         return [sum(v[i] for v in self.v) / len(self.v) for i in range(3)]
 
 
-def placed(local, base, x, y, z, rz, persistent=False, extra='', scale=None):
+def placed(local, base, x, y, z, rz, persistent=False, extra='', scale=None, disabled=False):
+    assert persistent or not disabled
     flags = '  MajorRecordFlagsRaw: 1024\n  SkyrimMajorRecordFlags:\n  - 0x400\n' if persistent else ''
+    if disabled:
+        flags = '  MajorRecordFlagsRaw: 3072\n  SkyrimMajorRecordFlags:\n  - 0x400\n  - InitiallyDisabled\n'
     sc = f'  Scale: {scale}\n' if scale else ''
     return (f'- MutagenObjectType: PlacedObject\n  FormKey: {fk(local)}\n{flags}  Base: {base}\n{extra}{sc}'
             f'  Placement:\n    Position: {x:.4f}, {y:.4f}, {z:.4f}\n    Rotation: 0, 0, {rz % (2 * math.pi):.6f}\n')
@@ -633,6 +646,21 @@ def main():
                 f'  Placement:\n    Position: {hx:.4f}, {hy:.4f}, {hz:.4f}\n'
                 f'    Rotation: {math.pi / 2:.6f}, 0, {face % (2 * math.pi):.6f}\n')
     temp.append(placed(ID['circle_light'], fk(ID['circle_base']), hx, hy, hz + LIGHT_Z, 0.0))
+    # the way out once he is dead: toward the entry past the crossing's step, on the nave floor, facing his circle
+    xx, xy = hx + EXIT_OUT * math.sin(face), hy + EXIT_OUT * math.cos(face)
+    xz = nav.height(xx, xy, hz, 120)
+    assert xz is not None, 'the exit is off the navmesh'
+    for i in range(8):
+        a = i * math.pi / 4
+        assert nav.height(xx + 90 * math.cos(a), xy + 90 * math.sin(a), xz) is not None, 'the exit at the navmesh edge'
+    exit_id, exit_light, exit_light_base = (added_id('exit:portal'), added_id('exit:light'),
+                                            added_id('exit:light_base'))
+    for script in ('ZNC_RiftScript.psc', 'ZNC_RitesQuestScript.psc'):
+        m = re.search(r'^Int Property HALL_EXIT = 0x([0-9A-F]+) AutoReadOnly', read(os.path.join(SCRIPTS, script)), re.M)
+        assert m and int(m.group(1), 16) == exit_id, (script, 'HALL_EXIT must be 0x%X' % exit_id)
+    pers.append(placed(exit_id, RIFT, xx, xy, xz, face + math.pi, True, scale=RIFT_SCALE, disabled=True))
+    temp.append(placed(exit_light, fk(exit_light_base), xx, xy, xz + 120, 0.0,
+                       extra=f'  EnableParent:\n    Reference: {fk(exit_id)}\n    Unknown: 0x000000\n'))
     props = []
     for i in range(CANDLES):
         a = face + 2 * math.pi * i / CANDLES
@@ -737,6 +765,8 @@ def main():
     write(f'Lights/ZNC_HallEmber - {ID["ember"]:06X}_{HALL}.yaml', light_record(fire, ID['ember'], 'ZNC_HallEmber', EMBER))
     write(f'Lights/ZNC_HallCircleLight - {ID["circle_base"]:06X}_{HALL}.yaml',
           light_record(fire, ID['circle_base'], 'ZNC_HallCircleLight', CIRCLE))
+    write(f'Lights/ZNC_HallExitLight - {exit_light_base:06X}_{HALL}.yaml',
+          light_record(fire, exit_light_base, 'ZNC_HallExitLight', EXIT_LIGHT))
 
     # the decal's texture set (build_ritual.decal's shape, our width)
     w = DECAL_WIDTH
@@ -794,7 +824,7 @@ def main():
           f'{len(WALLS)} walls, navmesh {nav_cut[0]} -> {nav_cut[0] - nav_cut[1]} triangles; {len(dropped)} left out ('
           + '; '.join(f'{n} {r}' for r, n in sorted(why_n.items(), key=lambda t: -t[1])) + '), '
           f'{sealed} doors sealed, {embers} fires as embers, {banners} banners withered; entry {ex:.0f}, {ey:.0f}, '
-          f'{ez:.0f}; rift {rx:.0f}, {ry:.0f}; Zen at {hx:.0f}, {hy:.0f}, {hz:.0f} ({math.dist((hx, hy), (ex, ey)):.0f} '
+          f'{ez:.0f}; rift {rx:.0f}, {ry:.0f}; exit 0x{exit_id:X} at {xx:.0f}, {xy:.0f}, {xz:.0f}; Zen at {hx:.0f}, {hy:.0f}, {hz:.0f} ({math.dist((hx, hy), (ex, ey)):.0f} '
           f'from the entry; arena floor within {arena_dz:.0f} of his circle out to {ARENA}; {len(spot_room)} spawn '
           f'spots, {min(spot_room):.0f}+ from the navmesh edge); {placed_n} props; '
           f'{len(ids)} own FormIDs; masters: {", ".join(masters)}')

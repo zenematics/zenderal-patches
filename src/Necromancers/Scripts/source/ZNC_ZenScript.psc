@@ -2,10 +2,11 @@ Scriptname ZNC_ZenScript extends Actor
 {Zenderal - Necromancers: Zen, First of the Unsent (tools/zen.py; curator 2026-12-04/05). Four stages, each ended in
  his circle with a full heal: he vanishes and rises out of the ground in black magic (Shift). 1 sword and shield, 70%
  spell absorb, dashes; 2 he levitates (Nocturnal's hover) up to where Malphas' statue points, casts nothing and cannot
- be hurt while the dead and a Second of the Unsent come, each Second warded until the player walks into the one dark
- mote among eight over the fire bowls (each Second slain takes a quarter of his Health; the fourth ends the stage); 3 the
- blade with two Echoes and Retribution's light storms round his target; 4 all of it: three Echoes, the dead rising
- fast, never more than TOTAL_CAP of his own at once. Doc: Necromancers.md.}
+ be hurt while the dead and a Second of the Unsent come, each Second warded but for WARD_WINDOW s after the player
+ touches the one dark mote among eight over the fire bowls (each Second slain takes a quarter of his Health; the fourth
+ ends the stage); 3 the blade with two Echoes and Retribution's light storms round his target; 4 all of it: three
+ Echoes, the dead rising fast, never more than TOTAL_CAP of his own at once. Never paralysed, grabbed, disarmed or
+ slowed past SPEED_FLOOR. Doc: Necromancers.md.}
 
 String Property PLUGIN = "Zenderal - Necromancers.esp" AutoReadOnly
 String Property SWORD_PLUGIN = "Zenderal - Relentless Sword.esp" AutoReadOnly
@@ -44,9 +45,12 @@ Int Property ID_WARD_MGEF = 0xE94 AutoReadOnly        ; its art set here (SetWar
 Int Property ID_WARD_SPEL = 0xE95 AutoReadOnly
 Int Property ID_NIGHT_SPEL = 0xE97 AutoReadOnly       ; the player's buff
 Int Property ID_SWORDS_ART = 0x85A AutoReadOnly       ; Ghostlight _BL_BladesCloakFanInFX: Penance Aura's swords
+Int Property ID_NIGHT_ACTI = 0xE98 AutoReadOnly       ; ACTI ZNC_MoteOfNightTouch: the mote of night, touched with the
+                                                      ; activate key (ZNC_NightMoteScript -> MoteTouched; 2026-12-06)
 Int Property MOTES = 8 AutoReadOnly
 Float Property MOTE_HEIGHT = 100.0 AutoReadOnly       ; over its fire bowl's origin (bowl top +34, candles to +60)
-Float Property MOTE_REACH = 130.0 AutoReadOnly        ; the player this close (level) touches it: beside its pedestal
+Float Property WARD_WINDOW = 10.0 AutoReadOnly        ; curator 2026-12-06: the Second open this long, then warded again
+Float Property MOTE_MOVE_EVERY = 10.0 AutoReadOnly    ; and the mote of night to another bowl this often while it is
 Float Property MOTE_WHITE_SCALE = 1.5 AutoReadOnly
 Float Property MOTE_BLACK_SCALE = 1.5 AutoReadOnly    ; the white motes' own mesh made a black sun (tools/10)
 ; the shift: vanish, black magic round his circle, rise out of the ground (Shift)
@@ -135,6 +139,37 @@ Float Property BAR_FADE = 2.5 AutoReadOnly           ; TrueHUD ignores a combat 
 Float Property AOE_HEIGHT = 200.0 AutoReadOnly
 Float Property AOE_NEAR = 220.0 AutoReadOnly
 Float Property AOE_FAR = 320.0 AutoReadOnly
+; his own light never hurts him or his Echoes (curator 2026-12-06): Retribution's rune and the storm it leaves carry
+; ZNC_ZenLight (LightKeyword), which his temper perk takes to 0 on them. The storm's Health damage x LIGHT_MULT while
+; his fight lasts (LightPower; curator 2026-12-07: "AOE magic do more damage"); zen.py check_light asserts the base.
+Int Property ID_LIGHT_KYWD = 0xE99 AutoReadOnly
+Int Property LIGHT_SPELL = 0x81F AutoReadOnly         ; Ghostlight _BL_OppressiveBarrierHazardDamage: the storm's hit
+Float Property LIGHT_HEALTH_BASE = 40.0 AutoReadOnly  ; its first effect (_BL_HazardDamageMGEF 0x806, Health)
+Float Property LIGHT_MULT = 2.0 AutoReadOnly
+Float Property ECHO_DAMAGE = 0.8 AutoReadOnly         ; an Echo's AttackDamageMult (0.5 until 2026-12-07: "more damage")
+; never held (curator 2026-12-07: "make it so Zen can't be disarmed or immobilized"): his record carries
+; ImmuneParalysis and ImmuneStrongUnrelentingForce; a paralysis or grab that asks neither is dispelled (ShakeOff), a
+; dropped blade taken back (Rearm), and no slow takes him under SPEED_FLOOR of his stage's speed (KeepSpeed)
+Int Property ARCH_DISARM = 9 AutoReadOnly             ; PO3 GetEffectArchetypeAsInt (CommonLib's ArchetypeID)
+Int Property ARCH_PARALYSIS = 21 AutoReadOnly
+Int Property ARCH_GRAB = 45 AutoReadOnly
+Float Property SPEED_FLOOR = 0.6 AutoReadOnly
+; stage 3 dashes more (curator 2026-12-06): a dash every STAGE3_DASH_EVERY s, and up close a blink or a leap away
+Float Property STAGE3_DASH_EVERY = 3.0 AutoReadOnly
+Float Property STAGE3_CLOSE_DASH = 0.6 AutoReadOnly
+; the A-pose (curator 2026-12-06: "stuck A posing" after stage 2): his skeleton's rest pose, hands and head over his
+; feet in his own frame, as fractions of the head's height (XPMSE skeleton.nif: hands +-28.9, 1.8, 72.8; head 0, -1.5,
+; 120.3). Held still there for POSE_KICK s, his graph is kicked (PoseTick).
+Float Property POSE_HAND_X = 0.240 AutoReadOnly
+Float Property POSE_HAND_Y = 0.015 AutoReadOnly
+Float Property POSE_HAND_Z = 0.605 AutoReadOnly
+Float Property POSE_TOLERANCE = 0.04 AutoReadOnly
+Float Property POSE_STILL = 0.3 AutoReadOnly          ; units a node may move between ticks and still count as frozen
+Float Property POSE_KICK = 1.0 AutoReadOnly
+; his last words: in bleedout the dialogue line begins and ends at once, unvoiced (the 2026-12-05 20:16 log: line 5
+; begins and ends in one second, every other line after its length); then the same take plays as a sound on him
+Int Property ID_FINAL_SOUND = 0xE9B AutoReadOnly      ; SOUN ZNC_ZenFinalSound (07-install-zen-voice.py writes its .wav)
+Float Property FINAL_EARLY_END = 1.0 AutoReadOnly
 Float Property BOLT_MIN = 300.0 AutoReadOnly
 Float Property BOLT_MAX = 2000.0 AutoReadOnly
 Float Property BARK_EVERY = 10.0 AutoReadOnly
@@ -148,6 +183,7 @@ Float Property FINAL_BEGIN_WAIT = 2.5 AutoReadOnly    ; the last words must have
 Float Property FINAL_LINE_MAX = 14.0 AutoReadOnly     ; Final_1 runs 7.2 s; never wait longer than this for its end
 Float Property FINAL_LINE_LEN = 7.6 AutoReadOnly      ; and never less: its End fragment came at once (20:16 test)
 Float Property ECHO_HEAL = 0.25 AutoReadOnly          ; an Echo the player slays heals him this much of his Health
+Float Property HEAL_LINK = 0.5 AutoReadOnly           ; stages 3-4: the player's healing heals him by this share (HealLinkTick)
 Float Property FINALE_RING = 8.0 AutoReadOnly         ; the finale's hit plays out before his music comes off
 Int Property MODE_FRONT = 0 AutoReadOnly
 Int Property MODE_SIDE = 1 AutoReadOnly
@@ -190,6 +226,20 @@ Int CombatDrops
 Int LastCombat = -1
 Bool SecondWarded
 Bool WardHinted
+Bool ZenWardHinted              ; stage 4's hint shown (his own ward)
+Bool ZenWardSet                 ; stage 4: the motes placed and his ward put on (Stage4WardTick)
+Bool SecondHeard                ; the ward line said for this Second (once per Second, not per window)
+Float WardBackAt                ; the open Second is warded again then (0: no window open)
+Float NextMoteMove
+Float WantSpeed                 ; his stage's SpeedMult (Speed)
+Float SpeedBoost                ; SpeedMult KeepSpeed has added against slows
+Bool LightOn                    ; LightPower raised the storm
+Int PoseTicks                   ; PoseTick: ticks held still in the rest pose
+Int PoseKicks
+Float[] PoseLast
+Bool HealLinkOn                 ; HealLinkTick: LastMissing holds a sample of this stage
+Float LastMissing               ; the player's missing Health (maximum - current) at the last tick
+Float HealLinkSum               ; healing passed on since the last trace
 Int BlackAt = -1
 ObjectReference BlackMote
 ObjectReference BlackLight
@@ -219,6 +269,8 @@ Event OnLoad()
 	DropOrdinance()
 	NoGlow()
 	ResetClocks(Utility.GetCurrentRealTime())
+	LightKeyword()                                ; PO3's keyword and SKSE's magnitude are not saved
+	LightPower(Stage >= 3 && Stage <= 4)
 	If Stage >= 1 && Stage <= 4
 		Music(Stage, True)                        ; a loaded save's music stack may not hold it
 	EndIf
@@ -229,9 +281,34 @@ Event OnLoad()
 			Second.RemoveSpell(ward)
 			Second.AddSpell(ward, False)
 		EndIf
+		If BlackMote && BlackMote.GetBaseObject() != Game.GetFormFromFile(ID_NIGHT_ACTI, PLUGIN)
+			MoveBlack()                           ; a save's mote of night from before it could be touched
+		EndIf
 		ResumeHover()
+	ElseIf Stage == 4
+		SetWardArt()
+		Spell ownWard = Game.GetFormFromFile(ID_WARD_SPEL, PLUGIN) as Spell
+		If ownWard && SecondWarded
+			RemoveSpell(ownWard)
+			AddSpell(ownWard, False)
+		EndIf
 	EndIf
 	RegisterForSingleUpdate(1.0)
+EndEvent
+
+Event OnMagicEffectApply(ObjectReference akCaster, MagicEffect akEffect)
+	{Never held (curator 2026-12-07): a paralysis or grab his record's keywords did not stop is dispelled, a disarm's
+	 dropped blade taken back. Traced with the effect.}
+	If !akEffect || IsDead() || Stage >= 5
+		Return
+	EndIf
+	Int kind = PO3_SKSEFunctions.GetEffectArchetypeAsInt(akEffect)
+	If kind == ARCH_PARALYSIS || kind == ARCH_GRAB
+		ShakeOff(akEffect, kind)
+	ElseIf kind == ARCH_DISARM
+		Utility.Wait(0.3)                         ; the blade is dropped as the effect lands
+		Rearm("disarmed by " + akEffect.GetName())
+	EndIf
 EndEvent
 
 Event OnUnload()
@@ -268,11 +345,7 @@ Event OnUpdate()
 		FightTick(now)
 	EndIf
 	If Is3DLoaded() && Stage < 5 && !IsDead()
-		If Stage == 2
-			RegisterForSingleUpdate(0.25)             ; the mote of night is walked through, not stood in
-		Else
-			RegisterForSingleUpdate(TICK)
-		EndIf
+		RegisterForSingleUpdate(TICK)
 	EndIf
 EndEvent
 
@@ -288,6 +361,7 @@ Event OnDeath(Actor akKiller)
 	ClearSummons()
 	ClearEchoes()
 	ClearMotes()
+	LightPower(False)
 	Stage = 5
 	GlobalVariable beaten = Game.GetFormFromFile(ID_DEFEATED, PLUGIN) as GlobalVariable
 	If beaten
@@ -346,6 +420,7 @@ EndFunction
 
 Function StartStage(Int aiStage)
 	Stage = aiStage
+	ZenWardSet = False
 	Music(aiStage, False)
 	Float now = Utility.GetCurrentRealTime()
 	SetActorValue("AttackDamageMult", DAMAGE_MULT)
@@ -376,8 +451,9 @@ Function StartStage(Int aiStage)
 		Hierophant(False)
 		Shield(False)
 		Blade(True)
-		SummonEchoes(2, False)
-		NextEcho = now + 25.0
+		LightKeyword()
+		LightPower(True)
+		NextEcho = now + 25.0                     ; his first Echoes come once he fights again (Shift: StageEchoes)
 		NextAoe = now + 5.0
 	Else
 		SetActorValue("AbsorbChance", 50.0)
@@ -386,7 +462,8 @@ Function StartStage(Int aiStage)
 		Shield(False)
 		Blade(True)
 		Hierophant(True)
-		SummonEchoes(3, False)
+		LightKeyword()
+		LightPower(True)
 		NextSummon = now + 3.0
 		NextAoe = now + 6.0
 		NextEcho = now + 25.0
@@ -431,6 +508,7 @@ EndFunction
 
 Function FightTick(Float afNow)
 	HoldHealth("tick")
+	HealLinkTick()
 	If (Stage == 1 || Stage == 3) && GetActorValuePercentage("Health") <= SHIFT_AT
 		Shift()
 		Return
@@ -441,12 +519,23 @@ Function FightTick(Float afNow)
 		Stage2Tick(afNow)
 		Return
 	EndIf
+	If WantsBlade()
+		Weapon sword = Game.GetFormFromFile(ID_SWORD, SWORD_PLUGIN) as Weapon
+		If sword && GetItemCount(sword) == 0
+			Rearm("his blade gone from his hands")    ; a disarm no effect event told of
+		EndIf
+	EndIf
+	KeepSpeed()
+	If !Rushing
+		PoseTick()
+	EndIf
 	ObjectReference hub = GetLinkedRef(Hub())
 	If hub && GetDistance(hub) > LEASH
 		Home(hub)
 		Return
 	EndIf
 	If Stage == 4
+		Stage4WardTick(afNow)
 		If afNow >= NextSummon
 			RaiseDead(3, TOTAL_CAP)
 			NextSummon = Utility.GetCurrentRealTime() + 4.0
@@ -481,7 +570,8 @@ EndFunction
 
 Function Stage2Tick(Float afNow)
 	{Over his circle, out of reach, casting nothing: the enemies are a Second of the Unsent at a time and the dead every
-	 10 s. A Second stands warded until the player walks into the mote of night (TouchTick). A Second slain takes
+	 10 s. A Second stands warded but for WARD_WINDOW s after the player touches the mote of night (MoteTouched), which
+	 moves to another bowl every MOTE_MOVE_EVERY s while the ward stands (curator 2026-12-06). A Second slain takes
 	 SECOND_SHARE of his stage Health (his boss bar stays up: KeepCombat) and moves the mote of night; the
 	 SECONDS_TO_FALL-th brings him down into stage 3.}
 	If FloatZ > 0.0 && Math.Abs(GetPositionZ() - FloatZ) > 40.0 && afNow - ResumedAt > 3.0
@@ -489,11 +579,24 @@ Function Stage2Tick(Float afNow)
 	ElseIf Hovering
 		KeepLevitating(afNow)
 	EndIf
-	TouchTick()
+	If Second && !Second.IsDead() && !SecondWarded && WardBackAt > 0.0 && afNow >= WardBackAt
+		WardBackAt = 0.0
+		Ward(Second)                              ; the window is over: the blades return
+		Spell gone = Game.GetFormFromFile(ID_NIGHT_SPEL, PLUGIN) as Spell
+		If gone
+			Game.GetPlayer().RemoveSpell(gone)
+		EndIf
+		MoveBlack()
+		Debug.Notification("The blades of light return to the Second.")
+		Debug.Trace("ZNC Zen: the window closes: the Second warded again, the mote of night over bowl " + BlackAt)
+	ElseIf SecondWarded && afNow >= NextMoteMove
+		MoveBlack()
+	EndIf
 	If Second && Second.IsDead()
 		SecondsDown += 1
 		Second = None
 		SecondWarded = False
+		WardBackAt = 0.0
 		Spell night = Game.GetFormFromFile(ID_NIGHT_SPEL, PLUGIN) as Spell
 		If night
 			Game.GetPlayer().RemoveSpell(night)
@@ -561,6 +664,13 @@ Function Shift()
 	If hub
 		MoveTo(hub, 0.0, 0.0, 0.0, False)
 	EndIf
+	If from == 2
+		; out of Nocturnal's hover: the default state again once the MoveTo has rebuilt his graph, as SureAI's Father
+		; fight ends its float (IdleForceDefaultState, the motion type, a wait, IdleForceDefaultState); he stood in his
+		; rest pose after this shift (curator 2026-12-06: "stuck A posing")
+		Utility.Wait(0.5)
+		Debug.SendAnimationEvent(self, "IdleForceDefaultState")
+	EndIf
 	SetAngle(0.0, 0.0, FacePlayer())
 	RestoreActorValue("Health", 100000.0)
 	Utility.Wait(UNSEEN)
@@ -578,7 +688,18 @@ Function Shift()
 	EndIf
 	RejoinCombat("stage " + next)
 	EvaluatePackage()
+	PoseTicks = 0
+	PoseKicks = 0
 	Busy = False
+	Debug.Trace("ZNC Zen: stage " + next + " under way: " + PoseText())
+	If next >= 3
+		; his Echoes once he fights again: placing them waits for each one's 3D (ArmEcho), and inside the shift that
+		; held him out of combat, standing still, for seconds (curator 2026-12-06: "not moving after stage 2")
+		SummonEchoes(next - 1, False)
+	EndIf
+	If next == 4
+		Stage4WardTick(Utility.GetCurrentRealTime())  ; the motes and his own ward of blades
+	EndIf
 EndFunction
 
 Function Vanish()
@@ -762,6 +883,7 @@ Function Defeat()
 	StopCombat()
 	StopCombatAlarm()
 	Music(0, False)
+	LightPower(False)
 	Utility.Wait(1.0)
 	Float began = FinalLine()
 	If began < 0.0
@@ -769,25 +891,39 @@ Function Defeat()
 		StopCombat()
 		began = FinalLine()
 	EndIf
+	; in bleedout the line begins and ends at once with no voice (the 20:16 log); an End within FINAL_EARLY_END of the
+	; Begin, or no Begin at all, plays the same take as a sound on him, its text as a notification
+	Float waited = 0.0
+	Float endedAt = -1.0
 	If began >= 0.0
-		; the whole recording, End fragment or not: at 20:16 the End came with the Begin and he died 1 s into the line
-		Float waited = 0.0
-		Float endedAt = -1.0
-		While (waited < FINAL_LINE_LEN || EndedGate != LINE_FINAL) && waited < FINAL_LINE_MAX
-			If endedAt < 0.0 && EndedGate == LINE_FINAL
-				endedAt = waited
-			EndIf
+		While waited < FINAL_EARLY_END && EndedGate != LINE_FINAL
 			Utility.Wait(0.25)
 			waited += 0.25
 		EndWhile
+		If EndedGate == LINE_FINAL
+			endedAt = waited
+		EndIf
+	EndIf
+	Bool asSound = began < 0.0 || endedAt >= 0.0
+	If asSound
+		Sound words = Game.GetFormFromFile(ID_FINAL_SOUND, PLUGIN) as Sound
+		Int played = 0
+		If words
+			played = words.Play(self)
+		EndIf
+		Debug.Notification("When the Keepers smile at you... remember me. I was the First. You will not be the last.")
+		Debug.Trace("ZNC Zen: the last words as a sound (dialogue began " + began + " s, its End after " + endedAt + " s; sound " + words + ", instance " + played + "; bleeding out " + IsBleedingOut() + ")")
+	EndIf
+	; the whole recording before he falls
+	While (waited < FINAL_LINE_LEN || (!asSound && EndedGate != LINE_FINAL)) && waited < FINAL_LINE_MAX
 		If endedAt < 0.0 && EndedGate == LINE_FINAL
 			endedAt = waited
 		EndIf
-		Debug.Trace("ZNC Zen: the last words began after " + began + " s; their End came after " + endedAt + " s; he fell after " + waited + " s")
-		Utility.Wait(0.5)
-	Else
-		Debug.Trace("ZNC Zen: the last words never began (bleeding out " + IsBleedingOut() + ", in combat " + GetCombatState() + ")")
-	EndIf
+		Utility.Wait(0.25)
+		waited += 0.25
+	EndWhile
+	Debug.Trace("ZNC Zen: the last words began after " + began + " s; their End came after " + endedAt + " s; as a sound " + asSound + "; he fell after " + waited + " s")
+	Utility.Wait(0.5)
 	Music(MUSIC_FINALE, False)                    ; the track's last hit, once, as he dies
 	SetGhost(False)
 	GlobalVariable beaten = Game.GetFormFromFile(ID_DEFEATED, PLUGIN) as GlobalVariable
@@ -824,6 +960,8 @@ Function ResetFight()
 	SetActorValue("Aggression", 0.0)
 	RestoreActorValue("Health", 100000.0)
 	Hierophant(False)
+	LightPower(False)
+	Speed(100.0)
 	Blade(True)
 	Shield(True)
 	GetActorBase().SetEssential(True)
@@ -991,6 +1129,8 @@ Function CallSecond()
 	Rise_FX(m)
 	m.StartCombat(target)
 	Second = m
+	SecondHeard = False
+	WardBackAt = 0.0
 	Ward(m)
 	Bark(LINE_SUMMON)
 	Debug.Trace("ZNC Zen: calls a Second of the Unsent (" + (SecondsDown + 1) + " of " + SECONDS_TO_FALL + "), warded; the mote of night over bowl " + BlackAt)
@@ -1001,7 +1141,7 @@ EndFunction
 Function PlaceMotes()
 	{Curator 2026-12-05: "8 white motes of light", "1 of them ... Black", over the hall's eight fire bowls (the
 	 candle pedestals along the carpet; by the nave columns until the 17:48 test). A Second of the Unsent stands
-	 warded until the player walks into the mote of night (TouchTick); each Second slain moves it to another bowl
+	 warded but for a window after the player touches the mote of night (MoteTouched); it moves to another bowl
 	 (MoveBlack). Faded in without waiting: Enable(True) holds the script for each fade (21 s for the sixteen).}
 	ObjectReference hub = GetLinkedRef(Hub())
 	Form white = Game.GetFormFromFile(ID_MOTE_WHITE, PLUGIN)
@@ -1079,11 +1219,13 @@ Float Function MoteSpot(Int aiBowl)
 EndFunction
 
 Function MoveBlack()
-	{The mote of night to another bowl (each Second slain); the mote of light over that bowl goes out, the one it
-	 left comes back.}
+	{The mote of night to another bowl (each Second slain, each ward's return, and every MOTE_MOVE_EVERY s while the
+	 ward stands); the mote of light over that bowl goes out, the one it left comes back. The mote is the activator
+	 ID_NIGHT_ACTI (touched with the activate key), bound to him here.}
 	ObjectReference hub = GetLinkedRef(Hub())
-	Form black = Game.GetFormFromFile(ID_MOTE_BLACK, PLUGIN)
+	Form black = Game.GetFormFromFile(ID_NIGHT_ACTI, PLUGIN)
 	Form glow = Game.GetFormFromFile(ID_MOTE_BLACK_LIGHT, PLUGIN)
+	NextMoteMove = Utility.GetCurrentRealTime() + MOTE_MOVE_EVERY
 	If !hub || !black || !MoteRefs
 		Return
 	EndIf
@@ -1099,12 +1241,19 @@ Function MoveBlack()
 	DropRef(BlackLight)
 	BlackLight = None
 	BlackMote = PlaceMote(hub, pick, black, MOTE_BLACK_SCALE)
+	ZNC_NightMoteScript touch = BlackMote as ZNC_NightMoteScript
+	If touch
+		touch.Bind(self)
+	EndIf
 	If glow
 		BlackLight = PlaceMote(hub, pick, glow, 1.0)
 	EndIf
 	Shine(pick, False)
 	BlackAt = pick
-	Debug.Trace("ZNC Zen: the mote of night over bowl " + pick + " (was " + was + ")")
+	If was >= 0
+		DarkBurst(BlackMote)
+	EndIf
+	Debug.Trace("ZNC Zen: the mote of night over bowl " + pick + " (was " + was + "), bound " + (touch != None))
 EndFunction
 
 Function Shine(Int aiBowl, Bool abOn)
@@ -1124,19 +1273,19 @@ Function Shine(Int aiBowl, Bool abOn)
 	EndIf
 EndFunction
 
-Function TouchTick()
-	{The player walks into the mote of night while a warded Second stands: the ward breaks (BreakWard). The meshes have
-	 no collision, so the mote is walked into, never activated.}
-	If !SecondWarded || !BlackMote || !Second || Second.IsDead() || BlackMote.IsDisabled()
+Function MoteTouched(ObjectReference akMote)
+	{The player touched the mote of night with the activate key (ZNC_NightMoteScript; curator 2026-12-06: "properly
+	 interacted with not simply walked near"): a warded Second's ward breaks for WARD_WINDOW s (BreakWard).}
+	If akMote != BlackMote || (Stage != 2 && Stage != 4) || Busy || IsDead() || akMote.IsDisabled()
+		Debug.Trace("ZNC Zen: a mote of night touched that is not the live one (" + akMote + ", live " + BlackMote + ", stage " + Stage + ")")
 		Return
 	EndIf
-	Actor p = Game.GetPlayer()
-	Float dx = p.GetPositionX() - BlackMote.GetPositionX()
-	Float dy = p.GetPositionY() - BlackMote.GetPositionY()
-	Float dz = BlackMote.GetPositionZ() - p.GetPositionZ()
-	If dx * dx + dy * dy <= MOTE_REACH * MOTE_REACH && dz > -80.0 && dz < MOTE_HEIGHT + 120.0
-		BreakWard(p)
+	Actor held = WardHolder()
+	If !SecondWarded || !held || held.IsDead()
+		Debug.Notification("The mote of night stirs. No ward stands.")
+		Return
 	EndIf
+	BreakWard(Game.GetPlayer())
 EndFunction
 
 Function Ward(Actor akSecond)
@@ -1149,19 +1298,25 @@ Function Ward(Actor akSecond)
 		akSecond.AddSpell(ward, False)
 	EndIf
 	SecondWarded = True
-	If !WardHinted
+	If akSecond == self
+		If !ZenWardHinted
+			ZenWardHinted = True
+			Debug.Notification("Blades of light ward Zen himself. Touch the mote of night.")
+		EndIf
+	ElseIf !WardHinted
 		WardHinted = True
-		Debug.Notification("Blades of light ward the Second of the Unsent. Find the mote of night.")
+		Debug.Notification("Blades of light ward the Second of the Unsent. Touch the mote of night.")
 	EndIf
 EndFunction
 
 Function BreakWard(Actor akPlayer)
 	SecondWarded = False
 	Spell ward = Game.GetFormFromFile(ID_WARD_SPEL, PLUGIN) as Spell
-	If Second
-		Second.SetGhost(False)
+	Actor held = WardHolder()
+	If held
+		held.SetGhost(False)
 		If ward
-			Second.RemoveSpell(ward)
+			held.RemoveSpell(ward)
 		EndIf
 	EndIf
 	Spell night = Game.GetFormFromFile(ID_NIGHT_SPEL, PLUGIN) as Spell
@@ -1173,10 +1328,14 @@ Function BreakWard(Actor akPlayer)
 	If BlackLight
 		BlackLight.DisableNoWait(True)
 	EndIf
-	Debug.Notification("The ward of blades breaks.")
-	Debug.Trace("ZNC Zen: the player touched the mote of night over bowl " + BlackAt + ": the Second's ward breaks")
-	SayLine(LINE_WARD)
-	NextBark = Utility.GetCurrentRealTime() + BARK_EVERY
+	WardBackAt = Utility.GetCurrentRealTime() + WARD_WINDOW
+	Debug.Notification("The ward of blades breaks. Strike now!")
+	Debug.Trace("ZNC Zen: the player touched the mote of night over bowl " + BlackAt + ": the ward of " + held + " (stage " + Stage + ") breaks for " + WARD_WINDOW + " s")
+	If !SecondHeard
+		SecondHeard = True                        ; his line once per Second, not at every window
+		SayLine(LINE_WARD)
+		NextBark = Utility.GetCurrentRealTime() + BARK_EVERY
+	EndIf
 EndFunction
 
 Function SetWardArt()
@@ -1212,9 +1371,55 @@ Function ClearMotes()
 	BlackLight = None
 	BlackAt = -1
 	SecondWarded = False
+	WardBackAt = 0.0
+	ZenWardSet = False
 	Spell night = Game.GetFormFromFile(ID_NIGHT_SPEL, PLUGIN) as Spell
 	If night
 		Game.GetPlayer().RemoveSpell(night)
+	EndIf
+	Spell ownWard = Game.GetFormFromFile(ID_WARD_SPEL, PLUGIN) as Spell
+	If ownWard && HasSpell(ownWard)
+		RemoveSpell(ownWard)                      ; stage 4's ward on him (the callers set his ghost flag themselves)
+	EndIf
+EndFunction
+
+Actor Function WardHolder()
+	{Who the ward of blades is on: the Second of stage 2, Zen himself in stage 4.}
+	If Stage == 4
+		Return self
+	EndIf
+	Return Second
+EndFunction
+
+Function Stage4WardTick(Float afNow)
+	{Curator 2026-12-07: "also add the mote mechanic to stage 4 and have the shield of swords on Zen". As stage 2's, on
+	 him: the eight motes over the fire bowls, his ward of blades (a ghost: nothing harms him) until the player touches
+	 the mote of night; WARD_WINDOW s to strike, then the blades return and the mote moves, and every MOTE_MOVE_EVERY s
+	 while the ward stands. Placed once per stage 4 (ZenWardSet), so a save from before this build gets them too.}
+	If Busy || IsDead() || IsBleedingOut()
+		Return
+	EndIf
+	If !ZenWardSet
+		ZenWardSet = True
+		SecondHeard = False                       ; his ward line once in stage 4
+		PlaceMotes()
+		WardBackAt = 0.0
+		Ward(self)
+		Debug.Trace("ZNC Zen: stage 4: the motes placed and the ward of blades on him; the mote of night over bowl " + BlackAt)
+		Return
+	EndIf
+	If !SecondWarded && WardBackAt > 0.0 && afNow >= WardBackAt
+		WardBackAt = 0.0
+		Ward(self)
+		Spell gone = Game.GetFormFromFile(ID_NIGHT_SPEL, PLUGIN) as Spell
+		If gone
+			Game.GetPlayer().RemoveSpell(gone)
+		EndIf
+		MoveBlack()
+		Debug.Notification("The blades of light return to Zen.")
+		Debug.Trace("ZNC Zen: the window closes: he is warded again, the mote of night over bowl " + BlackAt)
+	ElseIf SecondWarded && afNow >= NextMoteMove
+		MoveBlack()
 	EndIf
 EndFunction
 
@@ -1261,9 +1466,96 @@ EndFunction
 ; ---- loadout
 
 Function Speed(Float afValue)
+	If SpeedBoost != 0.0
+		ModActorValue("SpeedMult", -SpeedBoost)       ; KeepSpeed's help off first, whatever ModActorValue modifies
+		SpeedBoost = 0.0
+	EndIf
+	WantSpeed = afValue
 	SetActorValue("SpeedMult", afValue)
 	ModActorValue("CarryWeight", 1.0)                 ; SpeedMult only takes once the carry weight changes
 	ModActorValue("CarryWeight", -1.0)
+EndFunction
+
+Function KeepSpeed()
+	{No slow holds him (curator 2026-12-07: "can't be ... immobilized"): his SpeedMult never stays under SPEED_FLOOR of
+	 his stage's speed. What a slow takes past that is added back (SpeedBoost) and handed back as the slow ends. Not in
+	 stage 2 (he hovers).}
+	If WantSpeed <= 0.0 || Stage == 2 || IsDead()
+		Return
+	EndIf
+	Float now = GetActorValue("SpeedMult")
+	Float raw = now - SpeedBoost                      ; what he would have without the help
+	Float least = WantSpeed * SPEED_FLOOR
+	Float need = 0.0
+	If raw < least
+		need = least - raw
+	EndIf
+	Float change = need - SpeedBoost
+	If change > -1.0 && change < 1.0
+		Return
+	EndIf
+	ModActorValue("SpeedMult", change)
+	ModActorValue("CarryWeight", 1.0)
+	ModActorValue("CarryWeight", -1.0)
+	If SpeedBoost == 0.0 || need == 0.0
+		Debug.Trace("ZNC Zen: SpeedMult " + (now as Int) + " of " + (WantSpeed as Int) + ": " + (change as Int) + " (held at " + (least as Int) + " at least)")
+	EndIf
+	SpeedBoost = need
+EndFunction
+
+Bool Function WantsBlade()
+	Return !Busy && (Stage == 1 || Stage == 3 || Stage == 4)
+EndFunction
+
+Function Rearm(String asWhy)
+	{A disarm dropped his blade: the dropped one taken back into his hands (never left for the player: Relentless has
+	 one source, him), or a new one if none lies near.}
+	Weapon sword = Game.GetFormFromFile(ID_SWORD, SWORD_PLUGIN) as Weapon
+	If !sword || IsDead() || Stage >= 5
+		Return
+	EndIf
+	String how = "kept"
+	If GetItemCount(sword) == 0
+		ObjectReference dropped = Game.FindClosestReferenceOfTypeFromRef(sword, self, 3000.0)
+		If dropped && !dropped.IsDisabled()
+			AddItem(dropped, 1, True)
+			how = "picked up from the floor"
+		Else
+			AddItem(sword, 1, True)
+			how = "none on the floor, a new one"
+		EndIf
+	EndIf
+	If WantsBlade() && GetEquippedWeapon(False) != sword
+		EquipItem(sword, False, True)
+	EndIf
+	Debug.Trace("ZNC Zen: rearmed (" + asWhy + "): his blade " + how + ", in his hand " + (GetEquippedWeapon(False) == sword))
+EndFunction
+
+Function ShakeOff(MagicEffect akEffect, Int aiKind)
+	{A paralysis or grab on him is dispelled (PO3 lists the effect's live instances); tried for 0.3 s, since the event
+	 can come before the effect is active.}
+	Int n = 0
+	Int tries = 0
+	While tries < 4
+		ActiveMagicEffect[] live = PO3_SKSEFunctions.GetActiveMagicEffects(self, akEffect)
+		If live
+			Int i = 0
+			While i < live.Length
+				If live[i]
+					live[i].Dispel()
+					n += 1
+				EndIf
+				i += 1
+			EndWhile
+		EndIf
+		If n > 0
+			tries = 4
+		Else
+			Utility.Wait(0.1)
+			tries += 1
+		EndIf
+	EndWhile
+	Debug.Trace("ZNC Zen: shook off " + akEffect.GetName() + " (archetype " + aiKind + "): " + n + " dispelled")
 EndFunction
 
 Function Blade(Bool abOn)
@@ -1481,7 +1773,7 @@ Bool Function ArmEcho(Actor akEcho, Weapon akBlade, Actor akTarget)
 	If akBlade && akEcho.GetEquippedWeapon() != akBlade
 		akEcho.EquipItem(akBlade, False, True)
 	EndIf
-	akEcho.SetActorValue("AttackDamageMult", 0.5)
+	akEcho.SetActorValue("AttackDamageMult", ECHO_DAMAGE)
 	akEcho.SetActorValue("WeaponSpeedMult", 1.3)
 	akEcho.StartCombat(akTarget)
 	Return True
@@ -1497,6 +1789,8 @@ Function AoeVolley(Int aiCount)
 	If !target || target.IsDead() || !sp || !empty
 		Return
 	EndIf
+	LightKeyword()                                ; his storms never hurt him or his Echoes
+	LightPower(True)
 	ObjectReference[] marks = new ObjectReference[6]
 	Float tx = target.GetPositionX()
 	Float ty = target.GetPositionY()
@@ -1562,8 +1856,169 @@ Function BoltTick(Float afNow)
 	EndIf
 	Spell sp = Game.GetFormFromFile(HierophantID(pick), HIEROPHANT) as Spell
 	If sp && !IsDead() && !Busy
+		LightKeyword()
 		sp.Cast(self, target)
 	EndIf
+EndFunction
+
+; ---- his own light: never at him, harder at the player
+
+Function LightKeyword()
+	{Retribution's rune (Ghostlight 0x805, its stagger 0x814) and the storm's hit (0x806, 0x807) get ZNC_ZenLight (PO3,
+	 not saved: set again on load and before each storm), which his temper perk lands at 0 on him and his Echoes
+	 (curator 2026-12-06: "THe Aoe on stage 3 also hurts Zen").}
+	Keyword k = Game.GetFormFromFile(ID_LIGHT_KYWD, PLUGIN) as Keyword
+	If !k
+		Return
+	EndIf
+	LightTag(0x805, k)
+	LightTag(0x814, k)
+	LightTag(0x806, k)
+	LightTag(0x807, k)
+EndFunction
+
+Function LightTag(Int aiId, Keyword akKey)
+	MagicEffect fx = Game.GetFormFromFile(aiId, HIEROPHANT) as MagicEffect
+	If fx && !fx.HasKeyword(akKey)
+		PO3_SKSEFunctions.AddKeywordToForm(fx, akKey)
+		Debug.Trace("ZNC Zen: " + fx.GetName() + " (Ghostlight " + aiId + ") is his own light now: " + fx.HasKeyword(akKey))
+	EndIf
+EndFunction
+
+Function LightPower(Bool abOn)
+	{The storm's Health damage (Ghostlight's _BL_OppressiveBarrierHazardDamage, effect 0) x LIGHT_MULT while his
+	 stages 3 and 4 last, back to the record's LIGHT_HEALTH_BASE after (curator 2026-12-07: "AOE magic do more damage").
+	 SKSE, not saved: set again on load. Kittytail's spell is shared, so it is never left raised.}
+	Spell sp = Game.GetFormFromFile(LIGHT_SPELL, HIEROPHANT) as Spell
+	If !sp
+		Return
+	EndIf
+	MagicEffect hit = Game.GetFormFromFile(0x806, HIEROPHANT) as MagicEffect
+	If sp.GetNthEffectMagicEffect(0) != hit
+		Debug.Trace("ZNC Zen: the storm's first effect is not its Health damage; left alone")
+		Return
+	EndIf
+	Float want = LIGHT_HEALTH_BASE
+	If abOn
+		want = LIGHT_HEALTH_BASE * LIGHT_MULT
+	EndIf
+	If sp.GetNthEffectMagnitude(0) != want
+		sp.SetNthEffectMagnitude(0, want)
+		Debug.Trace("ZNC Zen: his storm's Health damage " + want)
+	EndIf
+	LightOn = abOn
+EndFunction
+
+Int Function FightStage()
+	Return Stage
+EndFunction
+
+; ---- the rest pose watchdog
+
+Function PoseTick()
+	{Stood in his skeleton's rest pose (the A-pose the curator saw after stage 2, 2026-12-06), held still: after
+	 POSE_KICK s his graph's default state again (and his package), 2 s later a MoveTo onto himself, which rebuilds the
+	 graph. Each kick traced with the pose.}
+	If !Is3DLoaded() || IsBleedingOut() || PO3_SKSEFunctions.GetActorKnockState(self) != 0
+		PoseTicks = 0
+		Return
+	EndIf
+	If !PoseLast
+		PoseLast = new Float[9]
+	EndIf
+	Float[] now = PoseNow()
+	If !now
+		Return
+	EndIf
+	Bool still = True
+	Int i = 0
+	While i < 9
+		If Math.Abs(now[i] - PoseLast[i]) > POSE_STILL
+			still = False
+		EndIf
+		PoseLast[i] = now[i]
+		i += 1
+	EndWhile
+	If !still || !RestPose(now)
+		PoseTicks = 0
+		Return
+	EndIf
+	PoseTicks += 1
+	Float held = PoseTicks * TICK
+	If held >= POSE_KICK && PoseKicks == 0
+		PoseKicks = 1
+		Debug.Trace("ZNC Zen: in his rest pose " + held + " s (" + PoseText() + "): his graph's default state again")
+		Debug.SendAnimationEvent(self, "IdleForceDefaultState")
+		EvaluatePackage()
+	ElseIf held >= POSE_KICK + 2.0 && PoseKicks == 1
+		PoseKicks = 2
+		Debug.Trace("ZNC Zen: still in his rest pose " + held + " s (" + PoseText() + "): a MoveTo onto himself")
+		MoveTo(self, 0.0, 0.0, 0.0, False)
+		HoldHealth("pose: after MoveTo")
+		EvaluatePackage()
+	ElseIf held >= POSE_KICK + 6.0 && PoseKicks == 2
+		PoseKicks = 3
+		Debug.Trace("ZNC Zen: still in his rest pose after both kicks (" + PoseText() + ")")
+	EndIf
+EndFunction
+
+Float[] Function PoseNow()
+	{Hands and head over his feet in his own frame (x right, y forward, z up), in units: [lx ly lz rx ry rz hx hy hz].
+	 None without his 3D.}
+	Float[] p = new Float[9]
+	Float ax = GetPositionX()
+	Float ay = GetPositionY()
+	Float az = GetPositionZ()
+	Float a = GetAngleZ()
+	Float c = Math.Cos(a)
+	Float s = Math.Sin(a)
+	String[] nodes = new String[3]
+	nodes[0] = "NPC L Hand [LHnd]"
+	nodes[1] = "NPC R Hand [RHnd]"
+	nodes[2] = "NPC Head [Head]"
+	Int i = 0
+	While i < 3
+		Float wx = NetImmerse.GetNodeWorldPositionX(self, nodes[i], False)
+		Float wy = NetImmerse.GetNodeWorldPositionY(self, nodes[i], False)
+		Float wz = NetImmerse.GetNodeWorldPositionZ(self, nodes[i], False)
+		If wx == 0.0 && wy == 0.0 && wz == 0.0
+			Return None
+		EndIf
+		Float dx = wx - ax
+		Float dy = wy - ay
+		p[i * 3] = dx * c - dy * s
+		p[i * 3 + 1] = dx * s + dy * c
+		p[i * 3 + 2] = wz - az
+		i += 1
+	EndWhile
+	Return p
+EndFunction
+
+Bool Function RestPose(Float[] akPose)
+	{Both hands where the rest pose holds them, as fractions of the head's height, and the head over his feet.}
+	Float h = akPose[8]
+	If h < 50.0
+		Return False
+	EndIf
+	Float tol = POSE_TOLERANCE
+	If Math.Abs(akPose[0] / h + POSE_HAND_X) > tol || Math.Abs(akPose[3] / h - POSE_HAND_X) > tol
+		Return False
+	EndIf
+	If Math.Abs(akPose[1] / h - POSE_HAND_Y) > tol || Math.Abs(akPose[4] / h - POSE_HAND_Y) > tol
+		Return False
+	EndIf
+	If Math.Abs(akPose[2] / h - POSE_HAND_Z) > tol || Math.Abs(akPose[5] / h - POSE_HAND_Z) > tol
+		Return False
+	EndIf
+	Return Math.Abs(akPose[6] / h) <= tol && Math.Abs(akPose[7] / h) <= tol
+EndFunction
+
+String Function PoseText()
+	Float[] p = PoseNow()
+	If !p
+		Return "no 3D"
+	EndIf
+	Return "hands L " + (p[0] as Int) + "," + (p[1] as Int) + "," + (p[2] as Int) + " R " + (p[3] as Int) + "," + (p[4] as Int) + "," + (p[5] as Int) + ", head " + (p[6] as Int) + "," + (p[7] as Int) + "," + (p[8] as Int) + "; rest pose " + RestPose(p) + ", knock " + PO3_SKSEFunctions.GetActorKnockState(self) + ", weapon drawn " + IsWeaponDrawn() + ", in combat " + GetCombatState()
 EndFunction
 
 ; ---- moving: dash, blink, flee, press
@@ -1581,13 +2036,27 @@ Function RushTick(Float afNow)
 	EndIf
 	Float d = GetDistance(target)
 	Float every = 4.0
+	If Stage == 3
+		every = STAGE3_DASH_EVERY                 ; curator 2026-12-06: "make Zen Dash ... more in stage 3" (was 7 s, no blink)
+	EndIf
 	If d < RUSH_MIN
-		If Stage == 3 || Utility.RandomFloat(0.0, 1.0) > BLINK_CHANCE
-			NextRush = afNow + 1.5
+		Float chance = BLINK_CHANCE
+		If Stage == 3
+			chance = STAGE3_CLOSE_DASH
+		EndIf
+		If Utility.RandomFloat(0.0, 1.0) > chance
+			NextRush = afNow + 1.0
 			Return
 		EndIf
-		If Stage == 4 && Utility.RandomFloat(0.0, 1.0) < 0.5
-			Flee(target)
+		Float leap = 0.0
+		If Stage == 4
+			leap = 0.5
+		ElseIf Stage == 3
+			leap = 0.35
+		EndIf
+		If Utility.RandomFloat(0.0, 1.0) < leap
+			Flee(target)                          ; away, and the next tick dashes back in
+			every = 1.0
 		Else
 			Blink(target)
 		EndIf
@@ -1596,9 +2065,6 @@ Function RushTick(Float afNow)
 			Return
 		EndIf
 		Rush(target)
-		If Stage == 3
-			every = 7.0
-		EndIf
 	EndIf
 	NextRush = Utility.GetCurrentRealTime() + every
 EndFunction
@@ -2070,6 +2536,58 @@ Function EchoSlain(Actor akEcho, Actor akKiller)
 	Debug.Trace("ZNC Zen: the player slew an Echo: +" + (heal as Int) + " Health (" + (hp as Int) + " -> " + (LastHp as Int) + " of " + (full as Int) + ")")
 EndFunction
 
+Function HealLinkTick()
+	{Curator 2026-12-07: "if the player uses Light magic to heal, it also heals Zen by at a 50% reduced rate", "on stage
+	 3 and 4", "actually make it any source of healing". Each tick of stages 3-4, the Health the player got back since
+	 the last tick (spells, potions, food, abilities, regeneration) heals him by HEAL_LINK of it. Counted as the drop in
+	 the player's missing Health: Arcane Fever and Fortify Health move maximum and current together and count nothing.
+	 Held off HoldHealth as an Echo's heal is; the healed Health is his new ceiling.}
+	Actor player = Game.GetPlayer()
+	If Stage < 3 || Stage > 4 || Busy || IsDead() || IsBleedingOut() || player.IsDead() || player.GetParentCell() != GetParentCell()
+		HealLinkOn = False
+		Return
+	EndIf
+	Float php = player.GetActorValue("Health")
+	Float ppct = player.GetActorValuePercentage("Health")
+	If ppct <= 0.0
+		HealLinkOn = False
+		Return
+	EndIf
+	Float missing = php / ppct - php
+	If missing < 0.0
+		missing = 0.0
+	EndIf
+	Float gain = LastMissing - missing
+	Bool counted = HealLinkOn && gain > 0.05
+	HealLinkOn = True
+	LastMissing = missing
+	If !counted
+		Return
+	EndIf
+	Float hp = GetActorValue("Health")
+	Float pct = GetActorValuePercentage("Health")
+	Float full = StageMax
+	If pct > 0.01
+		full = hp / pct
+	EndIf
+	Float heal = gain * HEAL_LINK
+	If hp + heal > full
+		heal = full - hp
+	EndIf
+	If heal <= 0.0
+		Return
+	EndIf
+	HealGrace = Utility.GetCurrentRealTime() + 1.0
+	RestoreActorValue("Health", heal)
+	LastHp = GetActorValue("Health")
+	HealGrace = 0.0
+	HealLinkSum += heal
+	If HealLinkSum >= 25.0 || gain >= 40.0
+		Debug.Trace("ZNC Zen: the player's healing heals him too: +" + (HealLinkSum as Int) + " since the last line (this tick the player +" + (gain as Int) + ", he " + (hp as Int) + " -> " + (LastHp as Int) + " of " + (full as Int) + ")")
+		HealLinkSum = 0.0
+	EndIf
+EndFunction
+
 Float Function FinalLine()
 	{Says his last words; the seconds it took them to begin, -1 if they did not within FINAL_BEGIN_WAIT.}
 	BegunGate = 0
@@ -2197,6 +2715,10 @@ Function ResetClocks(Float afNow)
 	LapseAt = afNow - BAR_FADE
 	LastSwing = afNow
 	LastTick = afNow
+	NextMoteMove = afNow + MOTE_MOVE_EVERY
+	If WardBackAt > 0.0
+		WardBackAt = afNow + WARD_WINDOW          ; a save made inside a window: a whole window again
+	EndIf
 EndFunction
 
 Function MakeLists()

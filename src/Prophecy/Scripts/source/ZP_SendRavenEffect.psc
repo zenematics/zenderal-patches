@@ -4,7 +4,8 @@ Scriptname ZP_SendRavenEffect extends ActiveMagicEffect
 its Health and the RavenBrain ability, plays SpawnSound once and sets it on the target. BirdBase is Prophecy's Barn Owl
 (Triumvirate's Call Raven creature wearing Mihail's owl1go.nif, no sound types; its strikes drain Magicka to the
 player). With an owl out, the hit redirects it to the new target (and fetches it if it was left behind). One bird at a
-time, kept in Ravens; it stays until it is killed. RavenBrain (ZP_RavenBrainEffect, on the bird) flies it and cleans
+time, kept in Ravens; it stays 10 s or until it is killed (RavenBrain's ActiveSeconds), then the player carries
+CooldownEffect for 20 s and no owl is sent (curator 2026-12-07; until then it stayed until killed). RavenBrain (ZP_RavenBrainEffect, on the bird) flies it and cleans
 up when it dies - this effect owns nothing, because a hit-spell effect's own conditions are re-checked while it runs
 and ended the first build's raven after 2 seconds.
 Every bird this build places is stamped (MarkerAV = MarkerValue). A bird without the stamp is an older build's raven -
@@ -16,6 +17,7 @@ Faction Property PlayerFaction Auto
 Spell Property RavenBrain Auto
 ActorBase Property BirdBase Auto
 Sound Property SpawnSound Auto
+MagicEffect Property CooldownEffect Auto    ; on the player while the owl is on cooldown: no owl is sent
 Float Property HealthBase = 50.0 Auto
 Float Property HealthPerLevel = 5.0 Auto
 Float Property FetchDistance = 3000.0 Auto
@@ -23,6 +25,7 @@ String Property MarkerAV = "Variable08" AutoReadOnly
 Float Property MarkerValue = 7.0 AutoReadOnly
 
 Event OnEffectStart(Actor akTarget, Actor akCaster)
+	Debug.Trace("[ZP Owl] hit spell on " + akTarget + " from " + akCaster)
 	If !akCaster || akTarget.IsDead() || akTarget.IsPlayerTeammate()
 		Return                                  ; a stray arrow into the owl or a follower sends nothing at them
 	EndIf
@@ -47,6 +50,9 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 		Return
 	EndIf
 	Ravens.Revert()
+	If CooldownEffect && (akCaster as Actor).HasMagicEffect(CooldownEffect)
+		Return                                  ; on cooldown: the next owl waits
+	EndIf
 	Actor bird = akCaster.PlaceActorAtMe(BirdBase)
 	If !bird
 		Return

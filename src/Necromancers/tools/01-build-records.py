@@ -121,8 +121,10 @@ def main():
     print(', '.join(f'{k} {v}' for k, v in sorted(counts.items())))
     # the undead each tier places beside the Covenant: resolved and checked here (03-build-camps.py places them)
     undead = {}
-    for tier, edids in roster.UNDEAD.items():
+    for tier, edids in list(roster.UNDEAD.items()) + [('Zen', roster.ZEN_UNDEAD)]:
         for e in edids:
+            if e in undead:
+                continue
             src, t = winner_text(e)
             race = re.search(r'^Race: (\S+)', t, re.M)
             assert not (race and race.group(1).endswith(':mihailancientskeletons.esp')), (e, 'Mihail skeleton')
@@ -136,7 +138,7 @@ def main():
     own = {}
     index_root(ROOT, own)
     defined.update(own)
-    zen_fk = zen.build(gear_fk, fac_fk, by_tier[4], donor, defined, counts)
+    zen_fk = zen.build(gear_fk, fac_fk, [undead[e] for e in roster.ZEN_UNDEAD], donor, defined, counts)
     zen.truehud_ini(TRUEHUD_INI)
     build_lore.build()                                 # the Unsent's lines, documents and chests
     print(f'ritual circles + Zen {zen_fk}: ' + ', '.join(f'{k} {v}' for k, v in sorted(counts.items()) if 'ritual' in k or 'ZEN' in k))

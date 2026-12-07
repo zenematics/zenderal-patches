@@ -3,7 +3,7 @@ Scriptname ZNC_RitesQuestScript extends Quest
  fewer are left, the Second of the Unsent comes through the conjuration portal to each rite that kindles; beaten
  (alias 1 keeps him essential) he goes the way he came. At the last rite he is mortal (alias 2), and once he and the
  rite are both down a rift to Zen's hall opens behind his body. ZNC_RiftScript sends the player through and back;
- ZNC_ZenScript reports Zen's death.}
+ ZNC_ZenScript reports Zen's death, which opens the hall's exit to the real Sun Temple.}
 
 String Property PLUGIN = "Zenderal - Necromancers.esp" AutoReadOnly
 Int Property ID_BROKEN = 0xE88 AutoReadOnly
@@ -30,6 +30,16 @@ Int Property ID_INK = 0x0F4575 AutoReadOnly      ; ShadowmereTransFXS: inky smok
 Int Property ID_DARK_BURST = 0x0EBB73 AutoReadOnly ; FXDragonPriestSmallExplosion (no damage, no screen effect)
 Int Property ID_DUST = 0x0EEFB1 AutoReadOnly     ; _00E_FXDustExplosion
 Int Property ID_PROBE = 0x000034 AutoReadOnly    ; XMarkerHeading
+
+; the way out of the hall once Zen is dead (curator 2026-12-06)
+String Property HALL_PLUGIN = "Zenderal - Necromancers Hall.esp" AutoReadOnly
+Int Property HALL_EXIT = 0x8F7 AutoReadOnly      ; = ZNC_RiftScript.HALL_EXIT (08-build-hall.py asserts both)
+Int Property ID_DEFEATED = 0xE1E AutoReadOnly    ; ZNC_ZenDefeated, set as he dies (ZNC_ZenScript)
+Int Property TEMPLE_DOOR = 0x0BE5DF AutoReadOnly ; SuntempleSanctum 0BCB8C's west door (persistent): the anchor
+Float Property TEMPLE_DX = 2048.0 AutoReadOnly   ; from it to (2320, -6580, 1480.8): before the real Malphas statue
+Float Property TEMPLE_DY = -12.0 AutoReadOnly    ; (2614, -6587), between the kneeling spot (2228) and the candles
+Float Property TEMPLE_DZ = 296.8 AutoReadOnly    ; (2397+); the navmesh's height, clear 60 round (curator 2026-12-06)
+Float Property TEMPLE_FACING = 91.4 AutoReadOnly ; degrees: facing the statue
 
 ObjectReference LastCircle
 ObjectReference LastSecond
@@ -439,9 +449,21 @@ Function Leave()
 	ElseIf ReturnPoint
 		p.MoveTo(ReturnPoint)
 	Else
-		Debug.Notification("The rift leads nowhere.")                ; came in by the console: leave the same way
-		Debug.Trace("ZNC rites: no rift and no return point to go back to", 1)
+		Debug.Trace("ZNC rites: no rift and no return point to go back to: the Sun Temple")   ; came in by the console
+		ToTemple()
 	EndIf
+EndFunction
+
+Function ToTemple()
+	ObjectReference sanctum = Game.GetFormFromFile(TEMPLE_DOOR, "Skyrim.esm") as ObjectReference
+	If !sanctum
+		Debug.Trace("ZNC rites: no Sun Temple door " + TEMPLE_DOOR, 1)
+		Return
+	EndIf
+	Actor p = Game.GetPlayer()
+	p.MoveTo(sanctum, TEMPLE_DX, TEMPLE_DY, TEMPLE_DZ, False)
+	p.SetAngle(0.0, 0.0, TEMPLE_FACING)
+	Debug.Trace("ZNC rites: out of the hall into the Sun Temple (" + sanctum + ")")
 EndFunction
 
 ; ---- ZNC_ZenScript
@@ -451,4 +473,37 @@ Function ZenDead()
 		SetStage(30)
 		SetObjectiveCompleted(30)
 	EndIf
+	OpenExit(True)
+EndFunction
+
+; the hall's exit (08-build-hall.py): placed disabled, its gold light follows it (enable parent)
+Function OpenExit(Bool abShow)
+	ObjectReference way = Game.GetFormFromFile(HALL_EXIT, HALL_PLUGIN) as ObjectReference
+	If !way
+		Debug.Trace("ZNC rites: no hall exit (" + HALL_PLUGIN + " missing or older than the exit)", 1)
+		Return
+	EndIf
+	If !way.IsDisabled()
+		Return
+	EndIf
+	way.EnableNoWait(True)
+	If abShow
+		Place(ID_DARK_BURST, way)
+		Debug.Notification("Zen is dead. Before his circle, a way back to the Sun Temple has opened.")
+	EndIf
+	Debug.Trace("ZNC rites: the hall's exit is open (" + way + ", shown " + abShow + ")")
+EndFunction
+
+; ZNC_RiftScript (the hall's rift back, once a load): Zen beaten in a save from before the exit
+Function CheckExit()
+	If ZenBeaten()
+		OpenExit(False)
+	EndIf
+EndFunction
+
+Bool Function ZenBeaten()
+	{Zen is dead: the quest past his fight or his defeated global set. Until then the hall's rift back stays shut
+	 (ZNC_RiftScript; curator 2026-12-06: "the portal to leave should only be accessible once Zen is dead").}
+	GlobalVariable beaten = Game.GetFormFromFile(ID_DEFEATED, PLUGIN) as GlobalVariable
+	Return GetStage() >= 30 || (beaten && beaten.GetValue() >= 1.0)
 EndFunction

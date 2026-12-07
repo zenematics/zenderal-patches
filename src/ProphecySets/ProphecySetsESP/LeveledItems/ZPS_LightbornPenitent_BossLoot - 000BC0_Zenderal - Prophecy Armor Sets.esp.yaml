@@ -1,0 +1,29 @@
+FormKey: 000BC0:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_LightbornPenitent_BossLoot
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 03AD7F:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000812:Zenderal - Prophecy Armor Sets.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000811:Zenderal - Prophecy Armor Sets.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000810:Zenderal - Prophecy Armor Sets.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000813:Zenderal - Prophecy Armor Sets.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000811:Zenderal - Knight of the Path.esp
+    Count: 1

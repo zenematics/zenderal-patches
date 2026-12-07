@@ -93,7 +93,11 @@
   "_25E_Skelett03_Aggressive": "090BBE:Skyrim.esm",
   "_26E_LostOne01_Range1200": "11C3F4:Skyrim.esm",
   "_38E_LostOneLord01_Aggressive": "04807D:Skyrim.esm",
-  "_30E_LostOneDesert05": "090BBC:Skyrim.esm"
+  "_30E_LostOneDesert05": "090BBC:Skyrim.esm",
+  "_30E_LostOneMageDesert_Aggressive": "02F51D:Enderal - Forgotten Stories.esm",
+  "_30E_LostOneMageDesert_Range1500": "047DAD:Skyrim.esm",
+  "_28E_LostOne01Bow_Aggressive": "02F51B:Enderal - Forgotten Stories.esm",
+  "_25E_SkelettBogen_Aggressive": "02F51C:Enderal - Forgotten Stories.esm"
  },
  "gear": {
   "NecroTunic": "000820:Zenderal - Necromancers.esp",

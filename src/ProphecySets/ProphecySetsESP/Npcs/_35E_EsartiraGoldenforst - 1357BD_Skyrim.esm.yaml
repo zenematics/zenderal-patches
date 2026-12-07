@@ -1,0 +1,189 @@
+FormKey: 1357BD:Skyrim.esm
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
+EditorID: _35E_EsartiraGoldenforst
+SkyrimMajorRecordFlags:
+- Compressed
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _00E_CombatSoundtrackScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_Music_Combat_Regular
+      Object: 0773F1:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ActorTypeBoss
+      Object: 090CA9:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerLevel
+      Object: 012595:Skyrim.esm
+  - Name: _00E_EPOnDeath
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BlameSpellKeyword
+      Object: 05BD16:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: EPFaction
+      Object: 039DCE:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerRef
+      Object: 000014:Skyrim.esm
+    - MutagenObjectType: ScriptIntProperty
+      Name: RewardExp
+      Data: 350
+ObjectBounds:
+  First: -22, -14, 0
+  Second: 22, 14, 128
+Configuration:
+  Flags:
+  - Female
+  MagickaOffset: 250
+  StaminaOffset: 200
+  Level:
+    MutagenObjectType: NpcLevel
+    Level: 35
+  SpeedMultiplier: 100
+  DispositionBase: 35
+  HealthOffset: 450
+Factions:
+- Faction: 014C6F:Skyrim.esm
+  Fluff: 0x000000
+DeathItem: 000BC7:Zenderal - Prophecy Armor Sets.esp
+Race: 013744:Skyrim.esm
+ActorEffect:
+- 027EB6:Skyrim.esm
+- 05AD5E:Skyrim.esm
+- 13CB1D:Skyrim.esm
+Perks:
+- Perk: 001D7F:Enderal SE - Gameplay Overhaul.esp
+  Rank: 1
+  Fluff: 0x000000
+Items:
+- Item:
+    Item: 068522:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 07C995:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 12E361:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 1337DB:Skyrim.esm
+    Count: 20
+AIData:
+  Confidence: Brave
+  EnergyLevel: 50
+  Responsibility: NoCrime
+  Assistance: HelpsAllies
+  AggroRadiusBehavior: True
+  Warn: 1200
+  WarnOrAttack: 900
+  Attack: 900
+Keywords:
+- 090CA9:Skyrim.esm
+Class: 042DC6:Skyrim.esm
+Name:
+  TargetLanguage: English
+  Value: Esartira
+PlayerSkills:
+  SkillValues:
+  - Key: OneHanded
+    Value: 5
+  - Key: TwoHanded
+    Value: 5
+  - Key: Archery
+    Value: 5
+  - Key: Block
+    Value: 5
+  - Key: Smithing
+    Value: 5
+  - Key: HeavyArmor
+    Value: 5
+  - Key: LightArmor
+    Value: 5
+  - Key: Pickpocket
+    Value: 5
+  - Key: Lockpicking
+    Value: 5
+  - Key: Sneak
+    Value: 5
+  - Key: Alchemy
+    Value: 5
+  - Key: Speech
+    Value: 5
+  - Key: Alteration
+    Value: 5
+  - Key: Conjuration
+    Value: 5
+  - Key: Destruction
+    Value: 5
+  - Key: Illusion
+    Value: 5
+  - Key: Restoration
+    Value: 5
+  - Key: Enchanting
+    Value: 5
+  SkillOffsets:
+  - Key: OneHanded
+    Value: 50
+  - Key: TwoHanded
+    Value: 0
+  - Key: Archery
+    Value: 60
+  - Key: Block
+    Value: 0
+  - Key: Smithing
+    Value: 0
+  - Key: HeavyArmor
+    Value: 25
+  - Key: LightArmor
+    Value: 25
+  - Key: Pickpocket
+    Value: 0
+  - Key: Lockpicking
+    Value: 0
+  - Key: Sneak
+    Value: 0
+  - Key: Alchemy
+    Value: 0
+  - Key: Speech
+    Value: 0
+  - Key: Alteration
+    Value: 75
+  - Key: Conjuration
+    Value: 0
+  - Key: Destruction
+    Value: 0
+  - Key: Illusion
+    Value: 75
+  - Key: Restoration
+    Value: 0
+  - Key: Enchanting
+    Value: 0
+  Health: 29285
+  Magicka: 13104
+  Stamina: 8236
+  GearedUpWeapons: 1
+HeadParts:
+- 0E4DA2:Skyrim.esm
+- 0EAA72:Skyrim.esm
+HairColor: 0A0434:Skyrim.esm
+CombatStyle: 001F18:Enderal SE - Gameplay Overhaul.esp
+NAM5: 255
+Height: 1
+SoundLevel: Normal
+DefaultOutfit: 1357BE:Skyrim.esm
+HeadTexture: 0F2066:Skyrim.esm
+TextureLighting: '#009B8B84'
+FaceParts:
+  Nose: 13
+  Eyes: 11
+  Mouth: 15
+TintLayers:
+- Index: 34
+  Color: '#00A95452'
+  InterpolationValue: 0.37
+  Preset: 545
+MajorFlags:
+- 0x40000

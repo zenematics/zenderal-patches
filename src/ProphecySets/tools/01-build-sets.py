@@ -163,8 +163,9 @@ LIGHT_VARIANT = ('light', 'ArmorMaterialLeather')     # a counted piece's own (a
 
 def set_base(i):
     """First ID of set i's 0x40 block: 0x800.. for the first ten; the eleventh (Necromancy, 2026-11-29) after the
-    placed refs (0xA80-0xACF) and the Starling Tinker's look (0xAD0-0xAEF); 0xB40-0xB7F are more placed refs
-    (02-place-sets.py's REF_MORE), so the twelfth (the Vanguard) starts at 0xB80."""
+    placed refs (0xA80-0xACF) and the Starling Tinker's look (0xAD0-0xAEF); 0xB40-0xB7F were more placed refs, so the
+    twelfth (the Vanguard) starts at 0xB80. The placed refs (0xA80-0xACF, 0xB40-0xB5F) are retired since the sets
+    drop from bosses (2026-12-07, 02-boss-loot.py, whose loot lists are 0xBC0-0xBCD): never reuse them."""
     return 0x800 + 0x40 * i if i < 10 else (0xB00, 0xB80)[i - 10]
 
 
@@ -182,11 +183,18 @@ class MIX(tuple):
 # (key, tree, display, armor type, material, source mod, [(slot, source ARMO EditorID, piece name)], extras,
 #  tiers [(description, [effects])])
 SETS = [
-    # heavy (curator 2026-11-20: "Lightborn penitent should be a heavy armor"; built light on 2026-11-19)
-    ('LightbornPenitent', 'Faith', 'Lightborn Penitent', 'heavy', 'ArmorMaterialSteelPlate', 'LifeswornVestiges',
-     [('head', 'gvlt_lifesworn_helmet', 'Helm'), ('body', 'gvlt_lifesworn_armor', 'Gambeson'),
-      ('hands', 'gvlt_lifesworn_gloves', 'Gloves'), ('feet', 'gvlt_lifesworn_boots', 'Boots')],
-     [('gvlt_lifesworn_cape', 'Cloak')],
+    # Knight of the Path (ERA Part 1's Righteous Path remaster, our own plugin's records) heavy, and Lifesworn Vestiges
+    # as its light variant (curator 2026-12-06: "make our Knight of the Path the Faith set armor for heavy and the
+    # current one we have for Faith as the light armor version"; Lifesworn was the heavy set from 2026-11-20, light
+    # on 2026-11-19). Lifesworn's piece names are kept, so their EditorIDs stay
+    ('LightbornPenitent', 'Faith', 'Lightborn Penitent', 'heavy', 'ArmorMaterialSteelPlate', 'KnightOfThePath',
+     [('head', 'ZEN_KnightOfThePathHelmet', 'Plate Helm'), ('body', 'ZEN_KnightOfThePathCuirass', 'Plate Cuirass'),
+      ('hands', 'ZEN_KnightOfThePathGauntlets', 'Gauntlets'), ('feet', 'ZEN_KnightOfThePathBoots', 'Sabatons'),
+      ('head', 'LifeswornVestiges/gvlt_lifesworn_helmet', 'Helm', LIGHT_VARIANT),
+      ('body', 'LifeswornVestiges/gvlt_lifesworn_armor', 'Gambeson', LIGHT_VARIANT),
+      ('hands', 'LifeswornVestiges/gvlt_lifesworn_gloves', 'Gloves', LIGHT_VARIANT),
+      ('feet', 'LifeswornVestiges/gvlt_lifesworn_boots', 'Boots', LIGHT_VARIANT)],
+     [('LifeswornVestiges/gvlt_lifesworn_cape', 'Cloak')],
      [('Increases magic resistance by 10%.', [av('resist_magic', 10)]),
       ('Light Magic spells are 15% stronger.',
        [perk(EP('ModSpellMagnitude', 1.15, {1: [is_spell(), school('Restoration')]}))]),
@@ -227,10 +235,13 @@ SETS = [
        [perk(EP('ModAttackDamage', 1.1, {0: [item_type(12)]}),
              EP('ModSpellMagnitude', 1.1, {1: [C('EPMagic_SpellHasKeyword', {'Keyword': FLINTLOCK_SHOT}, value=1)]}))]),
       ('Ricochet Rounds are 20% more likely to ricochet.', [MARKER])]),
-    ('StarseerRanger', 'ArcaneArchery', 'Starseer Ranger', 'light', 'ArmorMaterialLeather', 'ScoutArmor',
-     [('head', '_Fuse00_HelmetOutfitScout', 'Hood'), ('body', '_Fuse00_ArmorOutfitScout', 'Jerkin'),
-      ('hands', '_Fuse00_ArmsOutfitScout', 'Bracers'), ('feet', '_Fuse00_BootsOutfitScout', 'Boots')],
-     [],
+    # Spellstrider Armor (curator 2026-12-06: "make this the Arcane archer armor set"; was Scout HDT-SMP): the hooded
+    # midnight-blue tunic with SMP, one gauntlet and the glowing mark on the bare hand. The mod's boots and gauntlet
+    # are heavy and its tunic light; all four are light here. Its cloak and neck gaiter (slot 44) do not count
+    ('StarseerRanger', 'ArcaneArchery', 'Starseer Ranger', 'light', 'ArmorMaterialLeather', 'SpellstriderArmor',
+     [('head', 'SpellstriderHoodPlain', 'Hood'), ('body', 'SpellstriderCuirass', 'Tunic'),
+      ('hands', 'SpellstriderBracers', 'Gauntlet'), ('feet', 'SpellstriderBoots', 'Boots')],
+     [('SpellstriderCloak', 'Cloak'), ('SpellstriderMask', 'Neck Gaiter')],
      [('Increases Mana by 30 points.', [av('magicka', 30)]),
       ('Bows do 10% more damage.', [perk(EP('ModAttackDamage', 1.1, {0: [item_type(7)]}))]),
       ("Arcane Arsenal's elements hit 50% harder, and Andrasta's Owl drains Mana twice as fast.", [MARKER])]),
@@ -328,9 +339,14 @@ def index_forms():
     return defined
 
 
+# a source that is one of our own plugins: read from its Spriggit folder, not reference/mods (the Faith set's heavy
+# pieces are the Knight of the Path's, curator 2026-12-06; its meshes ship in MO2 mod `Zenderal - Knight of the Path`)
+SOURCE_DIRS = {'KnightOfThePath': os.path.join(REPO, 'src', 'KnightOfThePath', 'KnightOfThePathESP')}
+
+
 def mod_records(mod, folder):
     out = {}
-    for f in glob.glob(os.path.join(REF, 'mods', mod, folder, '*.yaml')):
+    for f in glob.glob(os.path.join(SOURCE_DIRS.get(mod, os.path.join(REF, 'mods', mod)), folder, '*.yaml')):
         m = re.match(r'(.+) - ([0-9A-F]{6})_(.+)\.yaml$', os.path.basename(f))
         out[m.group(1)] = (f'{m.group(2)}:{m.group(3)}', f)
     return out
@@ -498,8 +514,12 @@ def build_set(i, spec, defined, counts):
                 kws.append(pmat)
             kws.append('VendorItemClothing' if ptype == 'cloth' else 'VendorItemArmor')
         else:
-            kws += ['ArmorClothing', 'VendorItemClothing']
-        kws.append('MagicDisallowEnchanting')
+            # extras carry no slot keyword any enchantment's WornRestrictions list names: at the table they would show
+            # with every enchantment greyed out, so they stay unenchantable
+            kws += ['ArmorClothing', 'VendorItemClothing', 'MagicDisallowEnchanting']
+        # counted pieces are enchantable (curator 2026-12-07: "aren't enchantable but look to be so"). Enderal's own
+        # set pieces carry MagicDisallowEnchanting because each also has an enchantment of its own; ours have none
+        # (the set bonus comes from _00E_ArmorSetScript), so the keyword left a plain-looking piece the table refused
         lines = [f'FormKey: {fid:06X}:{PLUGIN}', f'EditorID: {edid}']
         if counted:
             props = [('__Config_SetBonusesList', f'{bonuses_fl:06X}:{PLUGIN}'), ('__Config_SetGlobal', counter),

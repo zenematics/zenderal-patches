@@ -408,6 +408,13 @@ Both responses need `GetIsID` Yerai, `814` = 0, and `GetInCell 14B5A2` run on th
 EditorID (to 25 in all) and the response's local FormID; both EditorIDs are short, so nothing is cut (asserted).
 The plugin round-trips through Spriggit (only quoting differs). **Unverified in game.**
 
+**SEQ file (2026-12-07).** Saves made before the sale existed never offered it (curator's report). On such a save, a
+start-game-enabled quest that owns dialogue has its dialogue loaded only from `SEQ\<plugin>.seq`, which is what xEdit's
+"Create SEQ File" writes. The Pathless Hand's Penny Ring hit the same thing on 2026-11-30. `tools/02`'s `write_seq` now
+writes `src/ClockworkThunder/seq/Zenderal - Clockwork Thunder.seq`. That file is 4 bytes, `0F 08 00 06`: the local
+FormID `80F` with master index 6, the number of masters. The manifest ships it to `SEQ/`, and it was copied into Patch
+Collection's `Seq\`. **Unverified in game.**
+
 ## Regenerate
 
 ```

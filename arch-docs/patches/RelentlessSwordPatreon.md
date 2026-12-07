@@ -88,7 +88,11 @@ The 2H Zen `00082B` and the other six blades are unchanged.
   vanilla's `BoundSwordEnchantment 069CE7`; the weapon's charge is 1000 so it never runs dry) carries
   `ZEN_RelentlessZen_ConsecrateMGEF 000832`, a contact copy of Prophecy's `ZP_Holy_ConsecrateMGEF 000A30` (same
   `_LIP_ConsecrateScript` + `ZP_HolyPlaceExplosion` and property values; projectile, casting art/light and cast sounds dropped,
-  Touch). Conditions: `GetDead == 1`, not already under `000832` or the spell's `000A30`, no `MagicNoReanimate`. The script
+  Touch). Conditions: `GetDead == 1`, not already under `000832` or the spell's `000A30`. **Skeletons too since
+  2026-12-07** (curator: "The Relentless Sword concecrate dead doesn't work on skeletons"): the copy was made on
+  2026-10-31, before Prophecy's spell dropped its *no `MagicNoReanimate 06F6FB`* condition (2026-11-08, every skeleton
+  race carries that keyword), so it still refused them; the condition is gone here too (deployed into Patch
+  Collection, unverified in game). The script
   disintegrates the body into an ash pile (the ash pile keeps the loot) and casts Prophecy's 30-point heal `000A41` on the wielder.
   **Masters `Zenderal - Prophecy.esp`** for those records, and needs its two scripts (Prophecy ships them).
 - **Unverified in game.** Whether the engine runs a weapon enchantment on a hit against a dead actor is not proven here; the

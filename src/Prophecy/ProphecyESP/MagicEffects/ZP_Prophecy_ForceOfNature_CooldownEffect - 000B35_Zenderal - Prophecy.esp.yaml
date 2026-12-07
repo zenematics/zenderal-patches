@@ -14,4 +14,4 @@ CastingSoundLevel: Silent
 Sounds: []
 Description:
   TargetLanguage: English
-  Value: 'Force of Nature can be used again in <dur> seconds.'
+  Value: "Force of Nature can be used again in <dur> seconds."

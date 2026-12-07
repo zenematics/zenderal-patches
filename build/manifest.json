@@ -2046,7 +2046,8 @@
         {
           "from": "src/ClockworkThunder/Scripts/source",
           "to": "Scripts/Source"
-        }
+        },
+        { "from": "src/ClockworkThunder/seq/Zenderal - Clockwork Thunder.seq", "to": "SEQ" }
       ]
     },
     {
