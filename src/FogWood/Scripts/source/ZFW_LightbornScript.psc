@@ -29,6 +29,8 @@ Float Property BEND_SECONDS = 3.0 AutoReadOnly
 Float Property BEND_EVERY = 40.0 AutoReadOnly
 Float Property BEND_FIRST = 20.0 AutoReadOnly
 Float Property BEND_RANGE = 700.0 AutoReadOnly
+Float Property CLOTH_HEIGHT = 390.0 AutoReadOnly
+{Where Tyr's standard's cloth hangs: CivilWarBanner02's crossbar runs at z 387-399 (Prophecy's War Banner measured it).}
 Float Property DRAG_FIRST = 25.0 AutoReadOnly
 {Esara's Chronal Drag (SPEL ZFW_LB_ChronalDrag, tools/07: -30% SpeedMult for 3 s since 2026-12-08, was -40% for 5 s): the first
  this long after her landing, then one every DRAG_EVERY s (was 12 s, then every 15 s), and never while she leaps or within
@@ -412,7 +414,8 @@ ObjectReference Function Raise(Activator akBase, Float afDistance, Int aiHits, I
 		pz = ground[0]
 	EndIf
 	n.SetPosition(px, py, pz)
-	n.SetAngle(0.0, 0.0, Utility.RandomFloat(0.0, 360.0))
+	Float heading = Utility.RandomFloat(0.0, 360.0)
+	n.SetAngle(0.0, 0.0, heading)
 	ObjectReference glow = None
 	If akGlow != None
 		glow = PlaceAtMe(akGlow, 1, False, True)
@@ -420,13 +423,30 @@ ObjectReference Function Raise(Activator akBase, Float afDistance, Int aiHits, I
 			glow.SetPosition(px, py, pz + 40.0)
 		EndIf
 	EndIf
-	(n as ZFW_LB_NodeScript).Setup(self, aiHits, aiTag, glow)
+	ObjectReference cloth = None
+	If akBase == Arena.StandardBase && Arena.StandardCloth != None
+		; 2026-12-08 (curator: "Tyr's banners have no banners on them, it's just the post"): CivilWarBanner02 is a bare frame, two
+		; uprights and a crossbar, so Enderal's Nehrimese cloth (_00E_BannerNehrimesian, a wind-blown MoveableStatic hung from its
+		; origin) goes on the crossbar, turned with the frame - as Prophecy's War Banner hangs it (ZP_WarBannerEffect)
+		cloth = PlaceAtMe(Arena.StandardCloth, 1, False, True)
+		If cloth != None
+			cloth.SetPosition(px, py, pz + CLOTH_HEIGHT * afScale)
+			cloth.SetAngle(0.0, 0.0, heading)
+			If afScale != 1.0
+				cloth.SetScale(afScale)
+			EndIf
+		EndIf
+	EndIf
+	(n as ZFW_LB_NodeScript).Setup(self, aiHits, aiTag, glow, cloth)
 	If afScale != 1.0
 		n.SetScale(afScale)
 	EndIf
 	n.Enable()
 	If glow != None
 		glow.Enable()
+	EndIf
+	If cloth != None
+		cloth.Enable()
 	EndIf
 	Nodes[slot] = n
 	If slot >= NodeCount

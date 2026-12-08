@@ -241,6 +241,9 @@ VirtualMachineAdapter:
       Name: StandardBase
       Object: 004249:Zenderal - Fog Wood.esp
     - MutagenObjectType: ScriptObjectProperty
+      Name: StandardCloth
+      Object: 0EAC23:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
       Name: GrowthBase
       Object: 00424A:Zenderal - Fog Wood.esp
     - MutagenObjectType: ScriptObjectProperty

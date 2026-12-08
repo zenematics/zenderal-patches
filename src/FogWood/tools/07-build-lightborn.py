@@ -50,7 +50,8 @@ Writes, all in the 0x4200 block (FogWood.md has the table):
     face AND its race at load, so the quest script SetRace-s the placed actor onto the copy before it is enabled
     (ZFW_ArenaQuest.SpawnLightborn / LightbornRace); each record's own Race: names the copy too. The double keeps its template's race.
   * their fight mechanics live in ZFW_LightbornScript (one per NPC record, Kind 0-6) with the nodes they raise as
-    ACTIs ZFW_LB_Pillar / Standard (Enderal's war-camp banner CivilWarBanner02 since 2026-12-07; the farmhouse banner post
+    ACTIs ZFW_LB_Pillar / Standard (Enderal's war-camp banner CivilWarBanner02 since 2026-12-07, with Enderal's Nehrimese cloth
+    _00E_BannerNehrimesian 0EAC23 hung on its crossbar by Raise since 2026-12-08 - the frame alone is a bare post; the farmhouse banner post
     looked like one more lantern post) / Growth (ZFW_LB_NodeScript counts the player's hits; a Spore Growth, 2026-11-29, goes at one
     hit or a touch, on tools/08's green-lit copy of the mesh, with LIGH ZFW_LB_GrowthLight placed beside it).
   * Ability banners (2026-11-29): objectives OBJ_ABILITY0.. from ABILITY_BANNERS, shown by the generated AbilityBanner(key)
@@ -891,7 +892,7 @@ def patch_quest(dark_list):
     # itself 'is not the right type' for a Sound property, Papyrus log 2026-11-20, and Play() aborted on None)
     props += obj('ManifestShader', fk(ID_AURA_SHADER)) + obj('ManifestSound', '02095F' + SK) + obj('ManifestBurst', '0225AF' + SK)
     props += obj('ChronalDrag', fk(ID_SLOW_SPEL)) + obj('BindingChains', fk(ID_CHAINS_SPEL)) + obj('PillarWard', fk(ID_WARD_SPEL))
-    props += obj('PillarBase', fk(ID_PILLAR)) + obj('StandardBase', fk(ID_STANDARD)) + obj('GrowthBase', fk(ID_GROWTH)) + obj('GrowthLight', fk(ID_GROWTH_LIGHT)) + obj('MarkLight', fk(ID_MARK_LIGHT))
+    props += obj('PillarBase', fk(ID_PILLAR)) + obj('StandardBase', fk(ID_STANDARD)) + obj('StandardCloth', '0EAC23' + SK) + obj('GrowthBase', fk(ID_GROWTH)) + obj('GrowthLight', fk(ID_GROWTH_LIGHT)) + obj('MarkLight', fk(ID_MARK_LIGHT))
     props += obj('SaldrinDouble', fk(ID_DOUBLE)) + obj('SpectralWarrior', '107183' + SK) + obj('SpectralArcher', '04807E' + SK) + obj('SpectralChampion', '0B631B' + SK) + obj('WoodElemental', '11AAC6' + SK)   # _26E_ForestElemental, Morala's grove (2026-11-29 evening)
     props += obj('WoodStone', fk(STONE_REF))   # the exit stone's beacon stands on it (2026-11-29 evening)
     props += obj('FutureStrike', '03BC85' + SK) + obj('UnstableBlast', '13C22B' + SK) + obj('RemembranceEffect', fk(ID_MGEF0 + EFFECT_ORDER.index('Remembrance')))
@@ -1111,7 +1112,9 @@ def main():
     write(os.path.join(OUT, 'Activators', 'ZFW_LB_Standard - %06X_%s.yaml' % (ID_STANDARD, PLUGIN)),
           # 2026-12-07 (curator: "make them the same asset as the War banner instead of lamp posts as its conflicting with the ones around the
           # wood"): the civil-war camp banner Enderal plants at the Nehrimese war camp (CivilWarBanner02 060165, 4 placements; 01 is the same
-          # pole, 1 placement), not the farmhouse banner post, which read as one more lantern post among the wave lanterns
+          # pole, 1 placement), not the farmhouse banner post, which read as one more lantern post among the wave lanterns.
+          # The frame carries no cloth (the curator, 2026-12-08: 'just the post'): ZFW_LightbornScript.Raise hangs the quest's
+          # StandardCloth (_00E_BannerNehrimesian 0EAC23) at CLOTH_HEIGHT on it, Prophecy's War Banner pattern
           activator(ID_STANDARD, 'ZFW_LB_Standard', "Tyr's Standard", 'ZFW_LB_NodeScript', r'Clutter\CivilWar\CivilWarBanner02.nif', ('-9, -80, 0', '17, 80, 420')))
     write(os.path.join(OUT, 'Activators', 'ZFW_LB_Growth - %06X_%s.yaml' % (ID_GROWTH, PLUGIN)),
           activator(ID_GROWTH, 'ZFW_LB_Growth', 'Spore Growth', 'ZFW_LB_NodeScript',

@@ -99,6 +99,10 @@ Spell Property GhostAbility Auto
 Spell Property StaggerSpell Auto
 Activator Property PillarBase Auto
 Activator Property StandardBase Auto
+Form Property StandardCloth Auto
+{_00E_BannerNehrimesian 0EAC23, a MoveableStatic (Papyrus has no type for it): the wind-blown cloth Raise hangs on Tyr's
+ standard's crossbar (2026-12-08, curator: the standards were bare posts; CivilWarBanner02 is a frame alone, as Prophecy's War
+ Banner found).}
 Activator Property GrowthBase Auto
 Light Property MarkLight Auto
 Light Property GrowthLight Auto

@@ -1,7 +1,7 @@
 Scriptname ZFW_LB_NodeScript extends ObjectReference
 {Zenderal - Fog Wood: a thing a Lightborn raises and the player must break - Malphas' blessed pillars, Tyr's
  standards, Morala's growths (ACTIs ZFW_LB_Pillar / Standard / Growth). Setup gives it its owner, its hits, a tag and
- (a growth) the glow light placed with it; every hit from outside the arena faction takes one (a spell or a power attack
+ (a growth) the glow light placed with it, (a standard) the banner cloth hung on it; every hit from outside the arena faction takes one (a spell or a power attack
  two), and the player's touch (OnActivate) breaks it outright (2026-11-29, curator: the Spore Growths must "actually
  disappear when interacted with / hit with melee / spell" - Morala raises them with one hit); at zero it bursts, tells
  its owner (NodeBroken), takes its glow with it and goes. Remove is the owner's way of clearing the ones still standing.}
@@ -10,14 +10,16 @@ ZFW_ArenaQuest Property Arena Auto
 ZFW_LightbornScript Property Owner Auto Hidden
 Int Property Tag Auto Hidden
 ObjectReference Property Glow Auto Hidden
+ObjectReference Property Cloth Auto Hidden
 Int Hits = 0
 Bool Broken = False
 
-Function Setup(ZFW_LightbornScript akOwner, Int aiHits, Int aiTag, ObjectReference akGlow = None)
+Function Setup(ZFW_LightbornScript akOwner, Int aiHits, Int aiTag, ObjectReference akGlow = None, ObjectReference akCloth = None)
 	Owner = akOwner
 	Hits = aiHits
 	Tag = aiTag
 	Glow = akGlow
+	Cloth = akCloth
 	Broken = False
 EndFunction
 
@@ -72,12 +74,17 @@ Function Break()
 EndFunction
 
 Function Remove()
-	{The node and its glow light gone, no burst, nothing told (the owner's Finish on the ones still standing).}
+	{The node, its glow light and its cloth gone, no burst, nothing told (the owner's Finish on the ones still standing).}
 	Broken = True
 	If Glow != None
 		Glow.Disable()
 		Glow.Delete()
 		Glow = None
+	EndIf
+	If Cloth != None
+		Cloth.Disable()
+		Cloth.Delete()
+		Cloth = None
 	EndIf
 	Disable()
 	Delete()
