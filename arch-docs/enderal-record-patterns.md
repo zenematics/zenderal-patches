@@ -501,3 +501,13 @@ loose *Summoning Portals VFX Edit* copy alike) has none, so the Unsent's rift `Z
 ACTI meant to be activated. For a portal, make it walk-in instead: `src/Necromancers/Scripts/source/ZNC_RiftScript.psc`
 checks the player's distance every 0.5 s while loaded, arms once they have been 220+ away (so arriving beside it does not
 send them straight back) and sends them within 90; `OnActivate` stays for the console. Unverified in game.
+
+## A non-autocalc NPC's `HealthOffset` does not reach the game (2026-12-07)
+
+Zen (`src/Necromancers`, no `AutoCalcStats`, level 100) has base Health 1000 + `HealthOffset` 3600 in his record, yet
+his full Health in game was 1855, less than the offset alone (Papyrus `GetActorValue / GetActorValuePercentage`, the
+18:26 test). A "double his Health" that doubled both fields only raised the base part (1355 to 1855). What else makes
+up the 1855 is unproven (base + race 55 + 100 levels × 8 fits, but Enderal's `fNPCHealthLevelBonus` is 5). Put an NPC's
+Health in its base value (`PlayerSkills` `Health`), never in the offset, and for a boss whose number matters set it by
+script and log it: `ZNC_ZenScript.FullHealth` measures `GetActorValueMax("Health")` (SKSE) and moves the base by the
+difference with `SetActorValue`. The same likely holds for Magicka/Stamina offsets. Unverified in game.

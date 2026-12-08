@@ -103,6 +103,12 @@ ID_LIGHT_KYWD = 0xE99                          # KYWD: Ghostlight's light damage
 NIGHT_SCRIPT = 'ZNC_NightMoteScript'           # the touch: tells ZNC_ZenScript.MoteTouched
 ID_FINAL_SNDR = 0xE9A                          # SNDR: his last words as a plain sound (final_sound_records)
 ID_FINAL_SOUND = 0xE9B                         # SOUN: ZNC_ZenScript.Defeat plays it when the dialogue line is unvoiced
+# 0xE9C-0xE9E: his death's three explosions, retired 2026-12-07 night (never reuse): seen in game as purple and
+# blue boxes (death_burst says why). The burst is now the fight's own motes, flying out (ZNC_ZenScript.MoteBurst).
+# 0xE9F (LIGH, his death's white flash) and 0xEB0 (EXPL, Shatter Soul redrawn in white), retired 2026-12-07 (never
+# reuse): the 23:04 test saw the room light up white, no explosion. The explosion is Arcane Cross's (death_burst).
+ID_CROSS_BURST = 0x84A                         # Ghostlight's _BL_ExpFlare: Arcane Cross's (Grand Cross 0x86C) explosion
+CROSS_BURST_YAML = os.path.join(REF, 'mods', 'DarkHierophantMagic', 'Explosions', '_BL_ExpFlare - 00084A_Ghostlight.esl.yaml')
 FINAL_SOUND_FILE = 'data\\sound\\fx\\Zenderal\\Necromancers\\ZenFinal.wav'   # = 07-install-zen-voice.py FINAL_SOUND
 VOICE_CATEGORY = '0876BD:' + S                 # AudioCategoryVOCGeneral: the voice slider
 VOICE_OUTPUT = '10F216:' + S                   # SOMDialogue3D4000: a voice at the speaker
@@ -112,6 +118,14 @@ VOICE_OUTPUT = '10F216:' + S                   # SOMDialogue3D4000: a voice at t
 LIGHT_SPELL_YAML = os.path.join(REF, 'mods', 'DarkHierophantMagic', 'Spells',
                                 '_BL_OppressiveBarrierHazardDamage - 00081F_Ghostlight.esl.yaml')
 LIGHT_HEALTH_MGEF = '000806:Ghostlight.esl'      # _BL_HazardDamageMGEF: Health, its first effect
+# His own light never lands on him or his Echoes (curator 2026-12-06; again after the 2026-12-07 18:35 test: "The AOE on
+# stage 3 and 4 still damage Zen, he needs to be immune to it"). The temper perk's Mod Incoming Spell Magnitude x0 on the
+# PO3 keyword (ID_LIGHT_KYWD) did nothing in that test although the log showed all four effects carrying it: the storm
+# still struck him, and killed his Echoes (two "fell to None"). So Kittytail's attack spells he, his storm and his AI use
+# are overridden here, verbatim but for one condition on every effect: the target lacks his temper perk (only he and his
+# Echoes carry it). Effect conditions are checked each time an effect lands. This plugin masters Ghostlight.esl for it.
+OWN_LIGHT_SPELLS = ['00081F', '00086B', '000869', '00086A']   # the storm's hit, Retribution, Penance, Absolution
+GHOSTLIGHT_SPELLS = os.path.join(REF, 'mods', 'DarkHierophantMagic', 'Spells')
 # The night mote was the Boethiah shrine's orb until the 17:48 test: an additive glow in a blue palette, so it read as
 # one more white mote (curator: "all the motes were the same color"); then Enderal's Black Stone until the 18:09 test
 # ("just a black colored crystal, it needs to be a black mote of light"). Now the white motes' own mesh made a black
@@ -125,7 +139,8 @@ HALL_BOWL = '109802:' + S                      # WinterholdPit01: the eight fire
 HALL_HUB = '000828:Zenderal - Necromancers Hall.esp'   # his hub marker (08-build-hall.py ID['hub'])
 
 ZEN_LEVEL = 100                                # curator 2026-12-05 (was 60); his Echoes share it
-ZEN_HEALTH = 3600                              # HealthOffset: each of his four stages (Enemy Threat halves damage taken);
+ZEN_HEALTH = 3600                              # HealthOffset, which never reaches the game (18:26 test: full 1855); his real
+#                                                maximum is set by ZNC_ZenScript.FullHealth (ZEN_MAX 2710). Each of his four stages;
 ZEN_BASE_HEALTH = 1000                         # 1800 + 500 doubled (curator 2026-12-07: "double Zens current health")
 ZEN_MAGICKA, ZEN_STAMINA = 900, 600
 ZEN_EP = 1500                                  # _00E_EPOnDeath RewardExp (the Seconds pay 400)
@@ -184,7 +199,8 @@ LINE_SCRIPT = 'ZNC_ZenLineInfo'                # the scripted lines' Begin/End f
 # (the Wardens and the Seconds keep theirs), each enchanted, on Enderal's set mechanism as the Pathless Hand's set: every
 # piece runs _00E_ArmorSetScript (2.1's ArmorSetListener version, the Tracker cuirass's VMAD), which counts the pieces
 # worn into ID_SET_COUNT and holds bonus spell i while i + 2 are worn. Effects: base Enderal's constant-self enchantment
-# effects (EGO's records where it overrides them). Block 0xEA0-0xEBF (0xEB0-0xEBF free).
+# effects (EGO's records where it overrides them). Block 0xEA0-0xEAF (0xEB0 retired: his death's white burst for one
+# build, 2026-12-07; 0xEB1-0xEBF free).
 ID_SET_ARMO0 = 0xEA0                           # ARMO x4, FIRST_SET order
 ID_SET_ENCH0 = 0xEA4                           # ENCH x4
 ID_SET_BONUS0 = 0xEA8                          # SPEL x3: held while 2, 3, 4 pieces are worn
@@ -636,6 +652,42 @@ def final_sound_records():
         'SoundDescriptor: ' + fk(ID_FINAL_SNDR)]))
 
 
+def death_burst():
+    """His death's explosion (curator 2026-12-07 night: "rise up in the air and explode in white and black light, then
+    dropping to the floor"; after the 23:04 test: "there's no actual explosion the room just lights up white, use the
+    spell effect for Arcane Cross"; then "it needs to burst from Zen in the air not on the floor below him"):
+    ZNC_ZenScript.DeathBlast places Ghostlight's own _BL_ExpFlare (Grand Cross's impact; no enchantment, so no damage)
+    at his chest where he floats, with the dragon priest's black smoke bursts round it. No record of ours: this checks the flare is what the script expects. Three builds came first, all retired:
+    three explosion copies (0xE9C-0xE9E) drawn as purple and blue boxes (21:36: Enderal's ExplosionBlackAndWhite.nif
+    names palettes nothing in the list ships and carries strip particles; the vanilla mass illusion meshes hung their
+    ground planes in the air in Glorious Gradients' blue and purple); the fight's motes thrown out under a white flash
+    (LIGH 0xE9F), seen as the hall lighting up (22:08); Enderal's Shatter Soul explosion redrawn in white (EXPL 0xEB0)
+    under the same flash, seen the same way (23:04)."""
+    t = read(CROSS_BURST_YAML)
+    assert 'Model:' in t and 'File: Light' + chr(92) + 'LightBigExplosion.nif' in t, CROSS_BURST_YAML
+    assert 'ObjectEffect:' not in t and 'PlacedObject:' not in t and 'SpawnProjectile:' not in t, \
+        ('the flare carries a hit of its own', CROSS_BURST_YAML)
+
+
+def own_light_conditions():
+    """Ghostlight's OWN_LIGHT_SPELLS, copied from the serialized plugin, each effect given 'the target lacks
+    ZNC_ZenSpellTemper' (Subject = the target): his storms, rune, swords and beam never land on him or an Echo."""
+    cond = ['  Conditions:', '  - MutagenObjectType: ConditionFloat', '    Data:',
+            '      MutagenObjectType: HasPerkConditionData', '      Perk: ' + fk(ID_TEMPER), '    ComparisonValue: 0']
+    os.makedirs(os.path.join(ROOT, 'Spells'), exist_ok=True)
+    for fid in OWN_LIGHT_SPELLS:
+        hits = [f for f in os.listdir(GHOSTLIGHT_SPELLS) if f.endswith(f' - {fid}_Ghostlight.esl.yaml')]
+        assert len(hits) == 1, (fid, hits)
+        t = read(os.path.join(GHOSTLIGHT_SPELLS, hits[0]))
+        assert '\n  Conditions:' not in t, (fid, 'already has effect conditions')
+        head, eff = t.split('\nEffects:\n', 1)
+        blocks = re.findall(r'- BaseEffect: \S+\n  Data:\n(?:    \S+: \S+\n)+', eff)
+        assert blocks and ''.join(blocks) == eff, (fid, 'effects not all plain BaseEffect/Data blocks')
+        out = head + '\nEffects:\n' + ''.join(b + '\n'.join(cond) + '\n' for b in blocks)
+        with open(os.path.join(ROOT, 'Spells', hits[0]), 'w', encoding='utf-8', newline='\r\n') as fh:
+            fh.write(out)
+
+
 def check_light(script):
     """LightPower's base = Kittytail's record: the storm spell's first effect is its Health damage at that magnitude."""
     rec = read(LIGHT_SPELL_YAML)
@@ -707,7 +759,7 @@ def first_set(gear_fk):
     """The Set of the First (FIRST_SET): his pieces, their enchantments, the set bonus, its lists and counter, and the
     reanimation the four-piece bonus casts. Returns the pieces' FormKeys in ZEN_OUTFIT order."""
     assert [g for g, *_ in FIRST_SET] == ZEN_OUTFIT, 'FIRST_SET copies his outfit, in its order'
-    assert ID_SET_BONUS0 + len(SET_BONUS) == ID_SET_LIST and ID_SET_RAISE <= 0xEBF
+    assert ID_SET_BONUS0 + len(SET_BONUS) == ID_SET_LIST and ID_SET_RAISE < 0xEB0
     vm = top_block(read(os.path.join(REF21, 'Armors', SET_SRC_ARMOR)), 'VirtualMachineAdapter')
     assert '_00E_ArmorSetScript' in vm and 'ArmorSetListener' in vm, "not 2.1's set script"
     for src, ours in zip(SET_SRC_IDS, (ID_SET_BONUS_LIST, ID_SET_COUNT, ID_SET_LIST)):
@@ -808,6 +860,7 @@ def build(gear_fk, faction_fk, undead_fks, donor_text, defined, counts):
     write('Keywords', 'ZNC_ZenLight', ID_LIGHT_KYWD,
           f"FormKey: {fk(ID_LIGHT_KYWD)}\nEditorID: ZNC_ZenLight\nColor: '#00000000'")
     temper_perk()
+    own_light_conditions()
     mgef_shock()
     effect_shader()
     write('FormLists', 'ZNC_ZenSummons', ID_SUMMONS,
@@ -840,6 +893,7 @@ def build(gear_fk, faction_fk, undead_fks, donor_text, defined, counts):
     music()
     motes()
     final_sound_records()
+    death_burst()
     for f in glob.glob(os.path.join(ROOT, 'Npcs', 'ZNC_Zen*.yaml')):
         bad = sorted(r for r in refs(read(f)) if r not in defined and not r.endswith(PLUGIN)
                      and not r.endswith(RS_PLUGIN) and r not in PLACED_REFS)
@@ -858,6 +912,7 @@ def build(gear_fk, faction_fk, undead_fks, donor_text, defined, counts):
                           'ID_WARD_MGEF': ID_WARD_MGEF, 'ID_WARD_SPEL': ID_WARD_SPEL, 'ID_NIGHT_SPEL': ID_NIGHT_SPEL,
                           'ID_NIGHT_ACTI': ID_NIGHT_ACTI, 'ID_LIGHT_KYWD': ID_LIGHT_KYWD, 'ID_FINAL_SOUND': ID_FINAL_SOUND,
                           'ID_BARK_READY': ID_BARK_READY, 'ID_BARK_LAST': ID_BARK_LAST, 'ID_FIRST0': ID_SET_ARMO0,
+                          'ID_CROSS_BURST': ID_CROSS_BURST,
                           **{'ID_OLD_' + n: int(gear_fk[k].split(':')[0], 16)
                              for n, k in zip(('PLATE', 'GAUNTLETS', 'GREAVES', 'CROWN'), ZEN_OUTFIT)}})
     assert all(gear_fk[k].endswith(':' + PLUGIN) for k in ZEN_OUTFIT), 'his old pieces are this plugin\'s'

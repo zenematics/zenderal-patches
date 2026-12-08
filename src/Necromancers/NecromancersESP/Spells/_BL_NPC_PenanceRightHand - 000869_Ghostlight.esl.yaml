@@ -1,0 +1,46 @@
+FormKey: 000869:Ghostlight.esl
+EditorID: _BL_NPC_PenanceRightHand
+Name:
+  TargetLanguage: English
+  Value: Penance
+MenuDisplayObject: 00083A:Ghostlight.esl
+EquipmentType: 013F42:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+- AreaEffectIgnoresLOS
+- NoAbsorbOrReflect
+ChargeTime: 0.1
+CastType: FireAndForget
+TargetType: Aimed
+HalfCostPerk: 0C44C0:Skyrim.esm
+Effects:
+- BaseEffect: 00080D:Ghostlight.esl
+  Data:
+    Magnitude: 60
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      Perk: 000E18:Zenderal - Necromancers.esp
+    ComparisonValue: 0
+- BaseEffect: 0153D3:Skyrim.esm
+  Data:
+    Magnitude: 0.25
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      Perk: 000E18:Zenderal - Necromancers.esp
+    ComparisonValue: 0
+- BaseEffect: 00080E:Ghostlight.esl
+  Data:
+    Magnitude: 60
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      Perk: 000E18:Zenderal - Necromancers.esp
+    ComparisonValue: 0

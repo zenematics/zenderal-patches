@@ -135,6 +135,11 @@ UNDEAD = {
 # Lost One mage (two records of one look, so mages come as often as archers: RaiseDead picks evenly), the Lost One
 # archer (30 arrows) and the skeleton archer (15, vanilla SkeletonRace). Uniques (the Lost Fire Mage, 07E's mage) and
 # the Apothecarius ghosts (a faction more) left out.
+# Our own copies of undead that carry a unique (undead_copies.py; curator 2026-12-07 night: "the Unsent Skeletons are
+# dropping Selna armor set pieces. stop this."): EditorID -> (the copy's FormID, its EditorID, items left out). The
+# Lost One Lord's template carries Selna's Vizor 034920, one Lord's loot in Enderal.
+UNDEAD_COPIES = {'_38E_LostOneLord01_Aggressive': (0xE8E, 'ZNC_LostOneLord', ['034920:Skyrim.esm'])}
+
 ZEN_UNDEAD = UNDEAD[4] + ['_30E_LostOneMageDesert_Aggressive', '_30E_LostOneMageDesert_Range1500',
                           '_28E_LostOne01Bow_Aggressive', '_25E_SkelettBogen_Aggressive']
 

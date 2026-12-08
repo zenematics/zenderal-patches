@@ -58,7 +58,46 @@
   last words play as a sound when the dialogue line goes unvoiced; the hall's rift back is shut while he lives
   (Zen, below: The 2026-12-07 round). Plugin rebuilt (the Echo blade had picked up Prophecy's `ZP_SmiteEmpowered`
   from Relentless, which this plugin does not master: dropped), five scripts compiled, mote mesh and the last
-  words' `.wav` built, all deployed into both mods. Unverified in game.
+  words' `.wav` built, all deployed into both mods. Unverified in game. **2026-12-07 evening** (curator after the
+  18:26–18:36 test: the storms still hurt Zen, the heal link did nothing, he stood still at the start of stage 3; then
+  "hits against Zen when he has clones active heal him", "clones spawn every 15 seconds", "make the clones no longer
+  heal Zen"): Kittytail's four attack spells are overridden with a "not on Zen or an Echo" condition on every effect
+  (the plugin **masters `Ghostlight.esl`** since), the Echoes, the raised dead and the storm volleys are placed in
+  their own threads, a watch thread measures the player's healing, and the **Echo bond** makes every blow heal Zen
+  while one of his Echoes stands (Zen, below: The 2026-12-07 evening round). Unverified in game.
+  **2026-12-07 night** ("stage 3 he still just stands there static for a 10 seconds"): the shift clears stage 2 in a
+  worker thread, leaves the hover with Nocturnal's exit so the stage-3 rise plays, says line 3 (never heard before)
+  and dashes as the stage starts (Zen, below: The 2026-12-07 night round). Unverified in game. **Later the same
+  night** ("after stage 2, Zen does not rise from the ground and is not present on stage 3"): the exit buried him in
+  Nocturnal's sunk pose for all of stage 3; out of the hover his 3D and graph are now rebuilt unseen before the rise,
+  and the rise is checked to sink and climb (Zen, below: the stage-3 rise and Nocturnal's graph). Unverified in game.
+  **Late the same night**, after a full fight (21:36 log): "after boss fight it teleported me straight out, thats not
+  what I want, you need to be able to loot the body and leave at your own pace via the portal we had before, it should
+  only be active as a portal after you kill Zen", "the portal should be the opposite side of the room from the statue
+  on the stairs going down", "the particles on explosion of Zens death didn't work they were purple / blue boxes, the
+  animation of him rising did work though", "reduce the frequency of undead spawning to 1 every 10 seconds", "as soon
+  as Zens health reaches 0 he teleports to the spot to rise up and explode, during this he says his death dialog", "I
+  mean immediately teleports with the black smoke effect already used": the exit before his circle is retired and the
+  rift back on the west stairs is the way out once he is dead; at 0 Health he vanishes in the shifts' smoke at once,
+  his last words playing over the rise; his burst is the fight's own motes thrown out of his chest (the three
+  explosions are gone); one dead every 10 s in stages 2 and 4 (Zen, below: The 2026-12-07 late-night round).
+  Unverified in game.
+  **After the 22:08 fight** (a recording): "revert the undead spawn to how it was before its too little now", "his
+  death animation still plays after dialog I want it at the same time as the nocturnal rise and he still needs to
+  explode": 3 dead every 10 s (stage 2) and every 4 s (stage 4) again; his last words begin with Nocturnal's rise, and
+  nothing is cleared one by one before it (the tendrils' ground probes and the clearing had held him unseen 9 s, his
+  words over before he rose); he explodes in a white burst of our own (Enderal's Shatter Soul redrawn in white,
+  `ZNC_ZenDeathBurst 0xEB0`, the since deleted `tools/15-build-death-burst.py`) inside a ring of black smoke bursts;
+  the fight's workers stand down at his death (his ward of blades went back on him in the air, and an Echo worker's
+  "We are the Unsent. We are many." ran over the death). Zen, below: His death.
+  **After the 23:04 test:** "everything works great but there's no actual explosion the room just lights up white, use
+  the spell effect for Arcane Cross": the white flash and the white burst are gone (`0xE9F`, `0xEB0` retired, never
+  reuse); Arcane Cross's own explosion (Ghostlight's `_BL_ExpFlare 00084A`) goes off on the floor under him, the black
+  smoke kept. The log of that test: his words and the rise 3.95 s after his Health ran out, the burst 8.7 s after the
+  words began, the kill 12 s after 0 Health.
+  **Then** (curator, before a test): "you misunderstood where to place the arcane cross effect, it needs to burst from
+  Zen in the air not on the floor below him": the flare is placed at his chest where he floats (the smoke's marker,
+  before it moves), the floor marker gone. Unverified in game.
 - **Shape:** patch, ESL, HEDR 1.7. Records `0x800–0x9FF` (gear: addons `0x800–0x814`, armor `0x820–0x834`, weapons
   `0x840–0x84A`, first-person statics `0x850–0x85A`; faction `0x860`, weapon lists and outfits `0x861–0x870`, belt
   texture sets `0x8F0–0x8F3`, NPCs `0x900–0x935` (block to `0x9BF`); the lore's documents `0x9C0–0x9C7` and chests
@@ -66,15 +105,20 @@
   `0xEC0–0xEFF`)); placed refs `0xA00–0xDFF`, `0xF1F–0xFFF` and `0x8B0–0x8C7` (192 actors, 853 props + 31 floating dead in 31 camps,
   41 Vyn cells; the five camps re-sited onto even ground on 2026-12-08 took `0xF1F–0xF7F`, `0xFC1–0xFFF` and
   `0x8B0–0x8C7`, 197 refs retired: never reuse). Ritual circles: records `0xE00–0xE0D` and `0xE80–0xE8D` (decals, lights, the rites quest and its
-  globals, the rift), the 31 floating skeletons at the old pentagram refs `0xD67–0xD85`, and the relaid camps' new
+  globals, the rift; `0xE8E` is the Lost One Lord copy `ZNC_LostOneLord`, 2026-12-07 night), the 31 floating skeletons at the old pentagram refs `0xD67–0xD85`, and the relaid camps' new
   props spill into `0xF80–0xF82`, the 31 violet sigils (`0xE8B`, 2026-12-05) into `0xF83–0xFA1` and their glowing decals (`0xE0A–0xE0D`) into `0xFA2–0xFC0` (`03` takes free IDs from `0xA00–0xDFF`, then `0xF80–0xFFF`, `0xF1F–0xF7F`, `0x8B0–0x8EF`). Zen: records
   `0xE10–0xE7F` (`0xE10–0xE23`, topics `0xE28–0xE34`, lines `0xE40–0xE55` (room to `0xE6F`), music types
   `0xE70–0xE74` + tracks `0xE75–0xE79`; the rest reserved), the motes `0xE90–0xE97`, the mote of night's
   activator `ZNC_MoteOfNightTouch 0xE98`, keyword `ZNC_ZenLight 0xE99`, his last words as a sound
-  (`ZNC_ZenFinalSD 0xE9A` + `ZNC_ZenFinalSound 0xE9B`, 2026-12-07; next free `0xE9C`), the Set of the First
-  `0xEA0–0xEAF` (room to `0xEBF`); his outdoor arena's
-  refs `0xF00–0xF1E` are retired (never reuse: a save keeps a placed ref). Overrides: only the Vyn WRLD header and
-  the camps' 41 cell headers, each copied verbatim from its winner. **The hall** is a second plugin,
+  (`ZNC_ZenFinalSD 0xE9A` + `ZNC_ZenFinalSound 0xE9B`, 2026-12-07), his death's white flash `ZNC_ZenDeathFlash 0xE9F`
+  (2026-12-07 night, retired the same night; its three explosions `0xE9C–0xE9E` were retired the same night, never reuse;
+  `0xE90–0xE9F` full), the Set of the First
+  `0xEA0–0xEAF`, `0xEB0` retired (his death's white burst `ZNC_ZenDeathBurst` for one build, 2026-12-07; never
+  reuse; `0xEB1–0xEBF` free); his outdoor arena's
+  refs `0xF00–0xF1E` are retired (never reuse: a save keeps a placed ref). Overrides: the Vyn WRLD header and
+  the camps' 41 cell headers, each copied verbatim from its winner, and since 2026-12-07 evening four of
+  Kittytail's spells (`0x81F`, `0x86B`, `0x869`, `0x86A:Ghostlight.esl`, verbatim + a condition per effect: the
+  evening round). **The hall** is a second plugin,
   `Zenderal - Necromancers Hall.esp` (ESL, HEDR 1.7, masters Skyrim/Update/FS and this plugin): entry marker `0x80B`,
   cell `0x80C`, navmesh `0x80D`, rift `0x80E` + light `0x80F`, the exit `0x8F7` + its light `0x8F8` (base
   `ZNC_HallExitLight 0xACD`; from the ledger, 2026-12-06), hub `0x828`, decal TXST `0x829` + decal `0x82A`,
@@ -200,6 +244,19 @@ I `_08E_LostOne`, `_14E_LostOne`; II `_16E_LostOneBlackVer1`, `_20E_Skelett_Rang
 III `_25E_Skelett02/03`, `_26E_LostOne01`; IV `_38E_LostOneLord01_Aggressive`, `_30E_LostOneDesert05`,
 `_25E_Skelett03`. **Never a skeleton on Mihail's race** (Enemy Density's crash postmortems): `01` refuses one, and
 did: `_40E_SkelettGhost_Range1200` wins on that race in the full load order (Lost Ones Revised).
+
+**The Lost One Lord is our own copy, `ZNC_LostOneLord 0xE8E`** (2026-12-07 night, curator: "the Unsent Skeletons are
+dropping Selna armor set pieces. stop this."). Enderal's `_38E_LostOneLord01_Aggressive 04807D` takes its inventory
+from its template `_38E_LostOneLord01_Range1200 13CA4B`, which carries **Selna's Vizor** (`_15E_HSet_SelnasVizor
+034920`, one piece of Enderal's Selna set, meant to drop from a Lord or two). The Unsent place that Lord in tier-IV
+camps (5 refs), raise it at the tier-IV rites (`ZNC_RisenT4`) and in Zen's waves (`ZNC_ZenSummons`), so the Vizor
+dropped again and again. The copy (`tools/undead_copies.py`, table `roster.UNDEAD_COPIES`) is the winning record
+(UCR's EGO patch's) without the Inventory template flag and with the template's items minus the Vizor (left: `090A15`);
+death item and outfits stay the template's (asserted), everything else still comes from the template. `01` writes it
+and puts its FormKey into `records.json`'s `undead`, so `03` and the FormLists use it. No other undead the Unsent use
+carries a Selna piece (scan over `01`'s load-order chain: items, inventory templates, death items, outfits, nested
+leveled lists). On the curator's existing saves, a Lord already placed in a visited camp may keep the Vizor in its saved
+inventory, and a dropped one stays where it lies.
 
 ## The gear (`tools/gear.py`, `build_gear.py`)
 
@@ -451,8 +508,8 @@ for the last time. this is if you interrupt all Rituals".
   `0x80E` leads back: 160 in front of the outdoor rift, or
   to `ReturnPoint` if there is none, or with neither (came in by the console) to the real Sun Temple (until
   2026-12-06 it said "The rift leads nowhere." and left the player in the hall). Zen's death sets stage 30
-  (quest complete; the log entry carries `CompleteQuest`) and opens the hall's exit to the Sun Temple (Hall of the
-  First, below).
+  (quest complete; the log entry carries `CompleteQuest`) and opens the rift back (until 2026-12-07 night it opened
+  the hall's exit to the Sun Temple instead: Hall of the First, below).
 
 ### The Second at the last rites (2026-12-06, `ZNC_RitesQuestScript`, `ZNC_RitualScript`)
 
@@ -597,6 +654,17 @@ each as it is and darkened): **"A, the Sanctum"**. Both earlier builds' IDs are 
   at the west door, where Ark's door `0BCB93` does. The dark copy gives way to the real temple in the same room. The
   rift back still leads to the outdoor rift. `08` asserts the exit's ID against both scripts' `HALL_EXIT`. Its three
   IDs came off the ledger's released list: floor and trim statics of an earlier build, nothing a save keeps.
+  **Retired 2026-12-07 night** (curator, after the 21:36 fight: "after boss fight it teleported me straight out ... you
+  need to be able to loot the body and leave at your own pace via the portal we had before, it should only be active
+  as a portal after you kill Zen"). It faded in 300 from his circle on the line from the entry, armed once the player
+  stood 140 away, and the walk to his body crossed it: the player stood in the Sun Temple 3 s after it opened. Now
+  `ZenDead` never enables it and says "Zen is dead. The rift on the west stairs will take you back."; `ShutExit`
+  disables it in a save where it opened (the rift back's first tick, `CheckExit`), and `ZNC_RiftScript` on the exit
+  disables itself and sends nobody. The way out is the **rift back** `0x80E` at the head of the west stairs, the far
+  side of the hall from the statue (curator: "the opposite side of the room from the statue on the stairs going
+  down"), shut while he lives, unchanged in place; it leads where the player came in from (`Leave`: the outdoor rift,
+  `ReturnPoint`, or the Sun Temple when they came by the console). The exit's records stay in the hall plugin,
+  placed disabled.
 - **Zen's circle** at (2170, −6580), on the crossing in front of Malphas' statue (2614, −6587), picked from the
   navmesh on a 15-unit grid (a scratchpad script): the crossing stands 38 over the nave in a step 180–200 west of it,
   so the circle sits east of the most open spot (320 clear, but on the step). 240 clear of every navmesh edge; the
@@ -623,9 +691,9 @@ bosses"; and the stages:
 | Stage | Curator | Built |
 |---|---|---|
 | 1 | melee, buffs, absorbs most magic (high %, not immune), highly mobile, lots of dashing; 2026-12-05: "wield a Sword and Shield" | Relentless Zen and the Warden's Shield (`ZNC_DKShield 0x833`, in his inventory; stage 1's style defensive 0.35 so he blocks), Spell Absorb 70%, speed 130, weapon speed 1.3, dashes |
-| 2 | ranged magic, 3 undead every 10 s; 2026-12-05: "Float up into the air and become immune, he floats up to where the Malphas statue is pointing in the centre of the arena", "spawns waves of undead and the Second of the unsent ... each time you kill the 2nd of the unsent it removes 25% of Zens stage 2 health" | sword and shield put away (prevent-equip), sheathed, **no spells at all** (curator, later 2026-12-05: "He should not cast anything while hes in stage 2"; his record and race carry none, the Dark Hierophant set is taken off and the script's bolts are stage 4 only); he **levitates** over his circle (below) and cannot be hurt (ghost). The enemies are the dead and one **Second of the Unsent** (`ZNC_LordT4_1/2 0x934/0x935`, TrueHUD boss bars) at a time, 3 s into the stage and 5 s after each falls; each slain sets his Health to 75 / 50 / 25% of the stage's, the fourth brings him down into stage 3. 3 dead every 10 s (8 standing at most). Each Second stands **warded** until the player walks into the one **mote of night** among eight motes over the fire bowls (below) |
-| 3 | melee with clones of himself, area magic spawning round the area; 2026-12-05: "You added the pentagrams as AOEs, don't ever do this its not clear enough they damage you, instead there is a Dark hierophant AOE that was used in stage 2" | the blade again (no shield), 2 **Echoes** (`0xE11`, his face via Traits template, a non-playable copy of the sword `0xE21`, vanish to dust on death; one the player slays heals Zen 25%, since 20:30), and every 8 s a **Retribution** volley (below) |
-| 4 | a mix of everything; 2026-12-05: "undead spawning rapidly to a limit of 20 in total (just to help performance never go over this) have 3 clones of Zen spawn and the AOEs"; 2026-12-07: "also add the mote mechanic to stage 4 and have the shield of swords on Zen" | **warded** himself (the motes as in stage 2, 10 s windows), blade + spells, absorb 50%, speed 135, weapon speed 1.4, **3 Echoes** (back 25 s after all three fall), 3 dead every 4 s, a Retribution volley every 9 s, the bolt every 9 s |
+| 2 | ranged magic, 3 undead every 10 s (one every 10 s for one build, 2026-12-07 night: "too little now"); 2026-12-05: "Float up into the air and become immune, he floats up to where the Malphas statue is pointing in the centre of the arena", "spawns waves of undead and the Second of the unsent ... each time you kill the 2nd of the unsent it removes 25% of Zens stage 2 health" | sword and shield put away (prevent-equip), sheathed, **no spells at all** (curator, later 2026-12-05: "He should not cast anything while hes in stage 2"; his record and race carry none, the Dark Hierophant set is taken off and the script's bolts are stage 4 only); he **levitates** over his circle (below) and cannot be hurt (ghost). The enemies are the dead and one **Second of the Unsent** (`ZNC_LordT4_1/2 0x934/0x935`, TrueHUD boss bars) at a time, 3 s into the stage and 5 s after each falls; each slain sets his Health to 75 / 50 / 25% of the stage's, the fourth brings him down into stage 3. 3 dead every 10 s (8 standing at most). Each Second stands **warded** until the player walks into the one **mote of night** among eight motes over the fire bowls (below) |
+| 3 | melee with clones of himself, area magic spawning round the area; 2026-12-05: "You added the pentagrams as AOEs, don't ever do this its not clear enough they damage you, instead there is a Dark hierophant AOE that was used in stage 2" | the blade again (no shield), 2 **Echoes** (`0xE11`, his face via Traits template, a non-playable copy of the sword `0xE21`, vanish to dust on death; a new set 15 s after the last falls; while one stands every blow **heals** Zen (the Echo bond, 2026-12-07 evening; a slain Echo healed him 25% from 2026-12-05 20:30 until then)), and every 8 s a **Retribution** volley (below) |
+| 4 | a mix of everything; 2026-12-05: "undead spawning rapidly to a limit of 20 in total (just to help performance never go over this) have 3 clones of Zen spawn and the AOEs"; 2026-12-07: "also add the mote mechanic to stage 4 and have the shield of swords on Zen" | **warded** himself (the motes as in stage 2, 10 s windows), blade + spells, absorb 50%, speed 135, weapon speed 1.4, **3 Echoes** (a new set 15 s after the last falls; blows heal him while one stands), 3 dead every 4 s (one every 10 s for one build, 2026-12-07 night), a Retribution volley every 9 s, the bolt every 9 s |
 
 - **Never more than 20 of his own** (`TOTAL_CAP`, every stage): the dead, the Echoes and a Second count together;
   nothing spawns past it. The dead's array holds 20 (a save's old 12-slot array is grown on load), and a shift deletes
@@ -785,8 +853,16 @@ bosses"; and the stages:
   within 220, a power attack); closer than 260, a 40% chance (stages 1 and 4; stage 3 60% since 2026-12-07, was none) of a **blink** round the target, or in
   stage 4 half of those (stage 3 35%) a **flee** (600 out, never past `ARENA` 225 from his circle; the next dash 1 s later); and **press** (no swing for
   2.5 s within 200 → swing, 35% power). None of them in stage 2.
-- **Damage:** level 100 (curator 2026-12-05, was 60; his Echoes too), Health 3600 offset + 1000 base since 2026-12-07
-  (curator: "double Zens current health"; was 1800 + 500); Enemy Threat's `ActorTypeBoss` rules apply, so his own spells at the player are
+- **Damage:** level 100 (curator 2026-12-05, was 60; his Echoes too). **Health: 2710 in every stage**, set by the
+  script (`FullHealth`, `ZEN_MAX`, at each stage start and on a load mid-fight). His record reads base 1000 +
+  `HealthOffset` 3600 since 2026-12-07 (curator: "double Zens current health"; was 500 + 1800), but the offset never
+  reaches the game: the 18:26 test measured his full Health at 1855 (the Echo heal line `of 1855`, a refill to 1879),
+  under the offset alone, so the doubling only took him from about 1355 to 1855 ("but it didn't seem changed").
+  What makes up the 1855 is not proven (base 1000 + race 55 + 100 levels × 8 fits exactly, but Enderal's
+  `fNPCHealthLevelBonus` is 5). `FullHealth` measures his maximum (SKSE `GetActorValueMax`) and moves his base value
+  (`SetActorValue`, saved with him) by the difference, whatever the engine adds; log `his full Health A -> B (why;
+  base b -> b', now c, level L)`. 2710 = twice the 1355 he had before the request. The Echoes' offsets likely do
+  nothing either (their Health is unmeasured). Enemy Threat's `ActorTypeBoss` rules apply, so his own spells at the player are
   tempered by perk `0xE18` (×0.192 = 0.25 after the boss ×1.3, the Lightborn's numbers) and his melee by
   `DAMAGE_MULT` 0.77. TrueHUD boss bar: `data/SKSE/Plugins/TrueHUD/TrueHUD_ZenderalNecromancers.ini` (Zen and the
   two Seconds; Echoes left out).
@@ -912,7 +988,8 @@ bosses"; and the stages:
     `0x807:Ghostlight.esl`) get `ZNC_ZenLight 0xE99` at runtime (PO3 `AddKeywordToForm`, not saved: `LightKeyword` on
     load, each stage 3/4 start and before each volley and bolt), and his temper perk `0xE18` gains an entry: Mod
     Incoming Spell Magnitude ×0 for a spell with that keyword, on Zen and his Echoes (both carry the perk). Why
-    the storm hit its own caster at all is not known (its damage comes from the hazard the rune leaves).
+    the storm hit its own caster at all is not known (its damage comes from the hazard the rune leaves). **This
+    did nothing** (18:26 test); effect conditions replaced it in the evening round.
   - **Twice the storm:** `LightPower` sets the storm spell `_BL_OppressiveBarrierHazardDamage 0x81F`'s Health damage
     (its effect 0, `0x806`) from 40 to 80 (`LIGHT_MULT` 2) through stages 3 and 4, and back to 40 at his defeat,
     death and reset (SKSE `SetNthEffectMagnitude`, not saved: set again on load). The spell is Kittytail's and the Fog
@@ -948,14 +1025,77 @@ bosses"; and the stages:
     recording's 7.6 s. `07-install-zen-voice.py --final-sound` writes `ZenFinal.wav` from the installed `.fuz`'s
     xWMA (decoded by `xwmaencode`, 7.2 s, the same take and level), and does so after any install that includes the
     final line. Log: `the last words as a sound (dialogue began S s, its End after E s; sound …, instance N; …)`, and
-    `as a sound True` in the closing line. A voiced line (End after its length) plays no sound.
+    `as a sound True` in the closing line. A voiced line (End after its length) plays no sound. **Since 2026-12-07
+    late night** the dialogue line is no longer tried: the sound plays at once, as he vanishes (`LastWords`, His death
+    below); `FinalLine`, `FINAL_EARLY_END`, `FINAL_BEGIN_WAIT` and `FINAL_LINE_MAX` are gone.
+  - **His death** (2026-12-07 night, curator: "can we give him a animated death animation, have him disappear like at
+    the end of stage 1, then rise up in the air and explode in white and black light, then dropping to the floor";
+    late the same night: "as soon as Zens health reaches 0 he teleports to the spot to rise up and explode, during this
+    he says his death dialog", "I mean immediately teleports with the black smoke effect already used"; after the
+    22:08 test: "his death animation still plays after dialog I want it at the same time as the nocturnal rise and he
+    still needs to explode"). `Defeat`, at 0 Health (his bleedout in stage 4 with no Echo standing):
+    - First thing, the stage shifts' smoke on him (`VanishStart`: ink, the dark burst, the fade); a ghost; the combat
+      lines' gate shut; his motes and ward (`DoomMotes`), Echoes and dead (`DoomEchoes`, `DoomSummons`) handed to the
+      cleanup worker (`CleanupAsync`), as the shifts do; the music off. Nothing waits on the game here: in the 22:08
+      test the previous build cleared everything one by one and laid the tendrils (`BlackMagic`, five ground probes)
+      before he went, and that held him 9 s (last words at :50, gone at :59, risen at :06), the words over before the
+      rise. The tendrils are not laid at his death any more.
+    - `DeathRise`: unseen, out of his bleedout (`SetNoBleedoutRecovery(False)`, Health back, `Unbind`; if still down
+      after 1.5 s, `bleedOutStop`), sheathed, onto his circle, the default state; then his **last words**
+      (`LastWords`: the recording as the sound `ZNC_ZenFinalSound 0xE9B` on him, its text as a notification) as he
+      comes up out of the floor in Nocturnal's rise (`RiseFromGround(2)`) and on up to stage 2's float point under
+      Malphas' arm (`Rise`, 325 up). Until the 22:08 test the words began at 0 Health, before the vanish.
+    - In the air the ink gathers on him (`DEATH_GATHER` 1.5 s at least) while what the fight left on him is done
+      (aggression 0, `StopCombatAlarm`, his light storms' power off, `DressFirst`).
+    - **The explosion** (`DeathBlast`) on his last word (the recording's `FINAL_LINE_LEN` 7.6 s from its start, never
+      more than `BURST_WORDS_MAX` 8 s past the gather): the ink stops, **Arcane Cross's explosion** bursts from his
+      chest where he floats (Ghostlight's own `_BL_ExpFlare 00084A`, Grand Cross `0x86C`'s impact:
+      `Light\LightBigExplosion.nif`, a flare with a light column rising from it, its light and both sounds,
+      as when the spell's sword strikes a target in the air; no enchantment, so no damage; placed by form ID, no
+      record of ours, `zen.py death_burst` asserts the model and that it carries no hit), and eight of the dragon
+      priest's black smoke bursts (`FXDragonPriestSmallExplosion 0EBB73`, the shifts' "black smoke") on a sphere 110
+      out round it. A worker (`OnZenBurst`) deletes the marker 5 s later. For one build the flare went off on the
+      floor under him: "it needs to burst from Zen in the air not on the floor below him". Its mesh has one strip particle system (`StreaksAdd`),
+      the render-thread crash family's shape, placed once while the fight's other effects are cleared (unverified).
+      **Retired the same night:** a white flash (LIGH `0xE9F`, radius 1400) with Enderal's Shatter Soul explosion
+      redrawn in white at his chest three times (EXPL `0xEB0`, the deleted `tools/15-build-death-burst.py`): after
+      the 23:04 test, "there's no actual explosion the room just lights up white, use the spell effect for Arcane
+      Cross". Never reuse `0xE9F` or `0xEB0`.
+    - `Defeat` then plays the finale, stops the float (`StopTranslation`, `SetDontMove(False)`,
+      `SetRestrained(False)`, `SetMotionType(1)`) and kills him, so his body drops to the floor below the float
+      point, with his loot.
+    - The fight's workers stand down at stage 5: in the 22:08 test a tick already inside `Stage4WardTick` put his
+      motes and **ward of blades** back on him while he died (the swords round him in the air: its natives let the
+      death in between its check and its work), and an Echo worker placing a set said "We are the Unsent. We are
+      many." over the death. `Stage4WardTick` checks stage 5 again after its natives, `Ward` refuses him, `PlaceMotes`
+      clears what it placed, `SayLine` and `BarkTick` refuse, a Retribution volley stops between casts; the Echo and
+      raise workers drop what they place when `Doom*` moves `WorkGen` on.
+
+    **The burst before** (the late-night build, 22:08 test): twelve of the fight's motes gathered in his chest and
+    thrown 320 out under the white flash: the recording shows the hall lighting white, no explosion.
+    **The first burst** (the night build, seen at 21:36 as "purple / blue boxes") placed three copies of 2.1
+    explosions at his chest, retired since (`0xE9C–0xE9E`, never reuse): the vanilla mass illusion dark and white
+    bursts (`Magic\ExpIlusionMass*01.nif`) are ground effects whose vapour and ripple planes (`WispsGround`,
+    `Ripples`) hung flat in the air at 325 up, coloured by Glorious Gradients' blue and purple illusion palettes; and
+    Enderal's black-and-white burst (`Enderal\magic\ExplosionBlackAndWhite.nif`, the shadow wisp's) names two
+    palettes, `textures\Enderal\effects\gradients\GradIllusionBlackWhite.dds` and `...BlackAndWhiteThin.dds`, that
+    no archive or mod in the list ships (missing texture: purple), and carries strip particles. Enderal's MQ17 Black
+    Stone explosion misses a palette too (`GradIceExplosion`). Found with a resolver over Ultra's loose files and
+    archives (scratch, `CollisionMoppFix`'s `BsaIndex`) and a dump of each mesh's effect shaders. The same dump ruled
+    out Enderal's other bursts for the white: Flashpowder, Tharael's banishing and the vanilla light illusion carry
+    strip particles; Turn Undead's mass burst and Enderal's Rift explosion lay ground planes.
+
+    Log: `vanishes at 0 Health (N s)`, `unbound (the death)`, `his last words (sound …, instance N)`, the rise's lines,
+    `the death: out of bleedout after S s, his words and the rise R s after his Health ran out, N over his circle; B
+    bursts at his chest (C) T s after his last words began`, `defeated, N s after his Health ran out`, `his death's
+    flash out`, then `his body lies N over his circle, 2.5 s after the kill` (near 0 = he fell). Unverified in game.
   - **The player's healing heals him** (curator, same day: "if the player uses Light magic to heal, it also heals Zen
     by at a 50% reduced rate", then "on stage 3 and 4", "actually make it any source of healing"): `HealLinkTick`,
     every 0.5 s tick of stages 3 and 4 (not during a shift, not while he or the player is down, the player in his
     cell), gives him `HEAL_LINK` 0.5 of the Health the player got back since the last tick: spells, potions, food,
     abilities and natural regeneration alike. Measured as the drop in the player's missing Health (maximum − current),
     so Arcane Fever and Fortify Health, which move both together, count nothing. Half the **amount** (a 200-point
-    potion gives him 100 of his 4,600), capped at his full Health, past `HoldHealth` as an Echo's heal is (the healed
+    potion gives him 100 of his 2,710), capped at his full Health, past `HoldHealth` as an Echo's heal is (the healed
     Health is the new ceiling). A tick that both hurt and healed the player counts only the net. Log: `the player's
     healing heals him too: +N since the last line (this tick the player +G, he a -> b of full)`, written each 25 he
     gains or on a heal of 40+.
@@ -977,6 +1117,130 @@ bosses"; and the stages:
     `MoteTouched`, `BreakWard` and the hint ("Blades of light ward Zen himself.") follow it, his ward line once in
     stage 4. `ClearMotes` (his defeat, death, reset) takes the ward ability off him; his bleedout, so his defeat,
     can only come inside a window. The buff's text no longer names the Second.
+- **The 2026-12-07 evening round** (the curator's 18:26–18:36 test, Papyrus.0.log: "The AOE on stage 3 and 4 still
+  damage Zen, he needs to be immune to it", "the player healing giving health to Zen also doesn't work", "at the start
+  of stage 3 Zen just stands still for quite some time before moving"; then "change it to hits against Zen when he has
+  clones active heal him. the goal of stage 3 and 4 is to now kill the clones so you can deal damage properly clones
+  spawn every 15 seconds", "make the clones no longer heal Zen though"):
+  - **His storms spare him, by condition.** The log showed all four effects carrying `ZNC_ZenLight` (`is his own light
+    now: TRUE`) and the storm still struck him; two Echoes `fell to None` (a hazard kills with no killer). The
+    perk entry (Mod Incoming Spell Magnitude ×0 on that keyword) does nothing here; why is not known (both spells
+    are `NoAbsorbOrReflect`, the storm's comes from a hazard). It is left in place, inert. Instead this plugin
+    **masters `Ghostlight.esl`** (loads before it in Ultra and the co-op profile) and overrides Kittytail's
+    `_BL_OppressiveBarrierHazardDamage 0x81F` (the storm's hit), `_BL_NPC_OppressiveBarrierLeftHand 0x86B`
+    (Retribution), `_BL_NPC_PenanceRightHand 0x869` and `_BL_NPC_Discharge 0x86A` (Absolution), byte for byte as
+    installed but for one condition on every effect: `HasPerk ZNC_ZenSpellTemper 0xE18 == 0` on the target (only Zen
+    and his Echoes carry the perk). Effect conditions are checked as each effect lands. `zen.py
+    own_light_conditions` writes them from `reference/mods/DarkHierophantMagic` (asserts plain effect blocks). The
+    Fog Wood's Malphas and anyone else casting them are unchanged. `LightPower`'s ×2 still applies.
+  - **Workers.** The stand-still: from `stage 3 under way` (18:35:42) his tick was inside `SummonEchoes` until `2
+    Echoes stand` (18:35:56): each Echo's `Enable(True)` fade and 3D wait ran in his tick, so no rush, press or
+    swing for 13 s. The dead (`RaiseDead`, an `Enable(True)` fade each, three every 4 s in stage 4) and the storm
+    volley (2.5 s of waits) did the same. All three now run in their own call stacks, mod events to himself
+    (`EchoesAsync`/`OnZenEchoes`, `RaiseAsync`/`OnZenRaise`, `AoeAsync`/`OnZenAoe`; the Penny Ring's pattern), one
+    of each at a time (`WORKER_STALE` 30 s frees a lost one; `ResetClocks` frees them all on a load). `WorkGen`
+    (bumped by a shift, `ClearEchoes`, `ClearSummons`) makes a worker still inside a fade drop what it placed.
+  - **The heal link, measured in its own thread.** Nothing in the log: the first build counted only a tick's net
+    gain, so blows and storms on the player in the same 0.5 s hid any heal. `OnZenHealWatch` (a loop, `HEAL_SAMPLE`
+    0.1 s, restarted by `HealWatchKeep` when its beat is 2 s old) adds every rise of the player's Health beyond a
+    rise of its maximum (SKSE `GetActorValueMax`: Fortify Health counts nothing, Arcane Fever lowering the maximum
+    counts nothing); `HealLinkTick` passes `HEAL_LINK` 0.5 of it on each tick (half the HP, the curator's pick).
+    Log: `the heal watch starts (…)` and, every 2 s while there is any, `the player healed N; it healed him M (now
+    a of full)` (M is 0 while he is at full).
+  - **The Echo bond** (`EchoBond`, `BOND_HEAL` 2): in stages 3 and 4, while one of his Echoes stands, the Health he
+    lost since the last look comes back twice over, so a blow heals him by what it cost. Run on every `OnHit`, by
+    `HoldHealth` on a loss the hit event has not reached yet (burns, DoTs), and on a bleedout (which then neither
+    shifts nor defeats him). Hints: "While his Echoes stand, your blows heal Zen. Cut the Echoes down." (once a
+    stage) and "The Echoes are gone: your blows no longer heal Zen." Log every 3 s at most: `an Echo stands (n): B
+    blows healed him, L lost given back x2 (…)`. Stage 4 keeps the motes: Zen is only hurt with no Echo standing
+    and inside a mote window.
+  - **A new set 15 s after the last falls** (`ECHO_EVERY`; curator, asked whether a fixed clock or after the last:
+    "15 s after last dies"): the shift brings the stage's set (2 in stage 3, 3 in stage 4: `EchoCount`) at once;
+    once none stands (and no set is being placed) the tick starts a 15 s clock (`no Echo stands: a new set in 15
+    s`), then a full set comes. A load restarts a running wait whole. The last one's fall says "The Echoes are gone:
+    your blows no longer heal Zen. More come in 15 seconds." The first evening build topped up on a fixed 15 s
+    clock. **Slain Echoes heal nothing** now (`EchoSlain` only traces `an Echo fell to K; n stand`; `ECHO_HEAL` is
+    gone).
+- **The 2026-12-07 night round** (the curator's 19:06–19:24 test). The Echo sets, the bond, the heal link and
+  `FullHealth` (1885 → 2710) all ran. Complaint: "stage 3 he still just stands there static for a 10 seconds". The
+  log timed the 2 → 3 shift at 23 s from the fourth Second's fall to his first dash:
+  - the line, tendrils and vanish took 4 s;
+  - **9.7 s unseen**, while stage 2's dead (up to 9), 8 motes, 8 glows, the mote of night and its light were each
+    disabled and deleted inside the shift. The 1 → 2 shift, which clears none, was unseen for 3 s;
+  - he appeared **standing**: Nocturnal's Enter was refused. His feet stood 8 7 7 7 8 16 15 36 over his origin
+    (19:16), and 50 22 11… at 18:35; stage 2's and stage 4's rises start near −200. He waited out the 2 s rise
+    check;
+  - 2 s of StartStage and combat restart;
+  - 4 s before the tick's first dash.
+
+  **Stage 3's line never played in any test** (no `line 3 begins`): it was said while his AI was still held for
+  the hover. Fixes:
+  - The shift hands its clearing to a **cleanup worker** (`Doom*` → `CleanupAsync` → `OnZenCleanup`, mod event
+    `ZNC_ZenCleanup`; log `cleared N (why) in X s, in their own thread`). This covers the Echoes, stage 2's dead and
+    motes, and the tendrils after the rise. `WorkGen` is still bumped at once.
+  - ~~`LeaveHover` sends `IdleNocturnal_Exit` before `IdleForceDefaultState`, as SureAI's Father leaves his float~~
+    and ~~`RiseStart` judges the rise by the feet a quarter second in (under −60 = taken), resending the exit and the
+    rise~~: both removed the same night, they buried him (next bullet).
+
+  **The stage-3 rise and Nocturnal's graph** (2026-12-07 night, 20:19 test; curator: "after stage 2, Zen does not
+  rise from the ground and is not present on stage 3"). The log: the first rise `refused (feet 0)`, then after the exit
+  `taken` with the feet at a flat −202 for 5 s, and `stage 3 under way` with his head 94 under his origin: he fought
+  all of stage 3 from 2 m under the floor. Read in `mt_behavior` (the list's Pandora output, `scratchpad`
+  `nocturnal_graph.py`):
+  - `IdleNocturnalEnter` is a local wildcard of `MT_RootBehavior` into `FurnitureState`, nested state 60
+    (`IdleNocturnalState`), whose sub-machine `IdleNocturnalBehavior` **starts in `Nocturnal_Sleep`**: the Enter clip
+    user-controlled at its first frame, the body ~200 under the origin.
+  - `IdleNocturnal_Rise` leaves **Sleep only**, into `Nocturnal_Enter` (the 5 s clip), then `IdleA` (the hover loop).
+    **No transition leads back to Sleep.**
+  - `IdleNocturnal_Exit` (a local wildcard) goes to `Nocturnal_Exit`, **a state with no transitions out**.
+  - `IdleForceDefaultState` is a global wildcard of the root back to `MT_State`. Self-transitions are off.
+
+  The flat −202 is Sleep held (the Exit clip would have moved). The rise record of the day: every rise from a graph
+  that had fought on its feet took (stage 2 three times, stage 4 once, 18:30-20:16); every rise a few seconds out of
+  the hover failed (18:35: the body went back up toward the hover; 19:16: stood; 20:19: buried). So:
+  - **Out of the hover the shift rebuilds him** (`Rebuild3D`): disable, move 400 under his circle, enable, wait for
+    the 3D, alpha 0, his AI, ghost and restraint set again, his swing events registered, then onto his circle and
+    0.4 s for the new graph. A fresh graph is what the Fog Wood's Lightborn rise from, and disable + enable is the
+    console fix that freed MQ16's Yuslan. His `OnUnload` (`ResetFight`!) and `OnLoad` skip while `InRebuild()` (30 s
+    this launch; a save keeps the flag, a new launch clears it), his tick registers again if a tick found no 3D, and
+    the stage's line is said after the rebuild (a disable cuts a line). Log `a fresh graph (why): 3D back after …`.
+  - **`RiseStart` checks the body**, every 0.1 s: under −120 within 1 s (the Enter taken), then 25 over its lowest
+    within 0.6 s (the Rise taken), the Rise resent up to twice. Seen (alpha 1) only once climbing. 0 rising, 1 sunk
+    but still, 2 never sunk. Not rising: a fresh graph and one more try; still sunk after that, a fresh graph again
+    and he stands at once. **Never left in Sleep.** Log `the rise taken: <samples>` / `sunk but still …` /
+    `refused, never sunk …`, `; on a fresh graph …`.
+  - `LeaveHover` sends only `IdleForceDefaultState` (never `IdleNocturnal_Exit`).
+
+  Unverified in game.
+
+  **The 21:00:55 crash and `Retire`** (2026-12-07 night; curator: "I just crashed in the fight"). Stage 2, the fourth
+  Second of the Unsent up, Hall of the First. `crash-2026-12-07-21-00-55.log`: `EXCEPTION_ACCESS_VIOLATION` at
+  `SkyrimSE.exe+06ADD27` (ID 37929 +0x17, `mov r9, [rbx+0x38]`, rbx 0), no mod DLL on the stack, the pathing tasklet
+  thread running a `CombatPathingRequestGeneric<FindCover>` for a ranged combatant (`CombatProjectileAimController`)
+  on the hall's navmesh, a raised Lost One (`FF001242`) on the stack. Disassembled (`scratchpad` `mote/disasm.py`):
+  ID 44397 takes the aim controller's `CombatController` and gets its actor from `cachedAttacker` (+0xD0) when
+  `handleCount` (+0xC8) is set, else from `attackerHandle` (+0x28) (CommonLib's AE layout), and calls ID 37929
+  (the actor's aim heading: its `AimHeadingCurrent` graph variable) **without a null check**. The combatant's own
+  handle resolved to nothing: **its actor had been deleted while its cover search was still queued.** The only deleter
+  there: `FreeSlot`, which deleted a fallen one's body the moment its slot was reused ("raised 1" at 21:00:52, 3 s
+  before). Ranged undead are new in his waves that day (`roster.ZEN_UNDEAD`), and only ranged fighters search for cover.
+  The shift cleanup, `ClearSummons`/`ClearEchoes` and a slain Echo (`ZNC_ZenEchoScript.Vanish`) also deleted fighting
+  actors on the spot. Now:
+  - **`Retire(ref, dust)`**: out of combat (`StopCombat`), disabled (in dust if it stands) at once, **deleted
+    `DELETE_GRACE` (20 s) later** by `PurgeRetired`, every tick (after his death the tick runs on until the list is
+    empty). A disabled reference keeps its handle, so a late search finds its actor. The list (128) is filled and
+    compacted with no native call in between (several threads retire). Every actor deletion in `ZNC_ZenScript` goes
+    through it (`FreeSlot`, the cleanup worker, `ClearSummons`, `ClearEchoes`, an Echo with no 3D, `DropRef`).
+  - **A slain Echo** stops combat, fades out and waits 20 s in its own death-event thread before `Delete()`.
+  - Not changed: the outdoor rite's Second (`ZNC_RitesQuestScript.SendAway`) already stops combat 2 s before.
+
+  The Fog Wood learned the first half on 2026-11-07 (`Doom`: disable now, delete a tick later, for a freed 3D root);
+  its one-tick gap is shorter than this crash's 3 s. Unverified in game.
+  - The stage's line is said first (from stage 2: right after `Unbind`, once his AI is on).
+  - In stages 3–4 he dashes as the stage starts (`NextRush = 0`, `RushTick`).
+  - `stage N under way` gives `the shift took S s (vanished at +a, rose at +b)`.
+
+  Unverified in game.
 - **Reward:** his sword in his inventory (the Patreon 1H `JS_RelentlessSwordZen`, named **Relentless** since 2026-12-05:
   reforgeable to a greatsword at a forge, Smites 30% stronger, see [RelentlessSwordPatreon](RelentlessSwordPatreon.md))
   and his outfit `0xE20`, the
@@ -1050,17 +1314,37 @@ DynDOLOD.esp, Occlusion.esp and Vyn Full Extend (they load after this plugin).
 
 ## Open
 
-- **Zen (2026-12-07 build, unverified):** the mote of night's "Touch" prompt under the crosshair, the ward's 10 s
-  window and the swords' return, the mote jumping bowls every 10 s; no damage on Zen or an Echo from his storms
-  (read the `is his own light now: True` lines) and the storm's `Health damage 80`; Echo dashes (`ZNC Echo: …
-  dashes`) and their lower Health; his last words heard (`the last words as a sound`, or a voiced line with no
-  sound); `rearmed`, `shook off` and `SpeedMult` lines after a disarm, paralysis or slow; after stage 2 whether he
-  moves at once (`stage 3 under way`) and whether any `rest pose` line appears; the rift back refusing while he
-  lives. Doubled Health: is the fight now too long. The heal link: drink a potion in stage 3 and read `the player's
-  healing heals him too`. Half the amount is the curator's choice (2026-12-07: "Half the HP"), over half the
-  player's share of their own bar. Stage 4's motes and his own ward (hint, swords on him, 10 s windows, the mote
-  moving; read `stage 4: the motes placed and the ward of blades on him`), and the mages and archers in his waves
-  (do the archers keep shooting, do the mages cast from range).
+- **Selna's Vizor (2026-12-07 night, unverified):** the Unsent's Lost One Lords are our copy `0xE8E` without the
+  Vizor. Check on a new tier-IV camp, a tier-IV rite's raised dead and Zen's waves that no Lord drops it.
+- **Zen's death (2026-12-07 night, unverified):** after his last words he vanishes, rises from the floor up under
+  Malphas' arm, bursts in black and white, and his body falls. Check that he really leaves his bleedout (`out of
+  bleedout after S s (still False)`), that he floats and the rise plays, that the three bursts and the flash show,
+  and that his body lies near 0 over his circle. Risks: a ragdoll that stays in the air (the kill came out of a
+  keyframed float), and a rise refused out of bleedout.
+- **The 21:00:55 crash (2026-12-07 night, unverified):** every actor the Zen fight removes is now disabled at once
+  and deleted 20 s later (`Retire`). No crash like it should come back; if one does, read its stack for
+  `CombatPathing`/ID 37929 and the Papyrus log for which removal came before it.
+- **Zen's stage-3 rise (2026-12-07 night, after the 20:19 test, unverified):** check the log for `a fresh graph (out
+  of the hover)` with the 3D back within a second, then `the rise taken:` with samples going down past −120 and back
+  up, and `stage 3 under way` with his head well over his origin. Risks: a frame of him on his circle at the enable
+  (enabled 400 under it to avoid that), and his `OnLoad` running only after the shift has ended (it then takes the
+  stage-3 load path: health, music, clocks; harmless, but traced as `the Set of the First (load)`).
+- **Zen (2026-12-07 night build, unverified):** the stage-3 shift shorter. Check that the log shows `line 3
+  begins`, `the rise taken` (or the retry) for stage 3, `cleared N (the shift to stage 3)`, and `the shift took` well
+  under the 19:16 test's 18 s. A `dash` should come within a second or two of `stage 3 under way`. The 19:16 test
+  verified the evening build's Echo sets (19:16:20, 19:17:00, 19:18:06; one of the second set had no 3D, `1 Echoes
+  stand`), the bond, the heal link and `FullHealth`.
+- **Zen (2026-12-07 builds):** the 18:26 test showed the mote of night working (touched, 10 s windows, the mote
+  moving) and Echo dashes; it failed on the storms, the heal link and the stage-3 start (the evening round). **Evening
+  build, unverified:** no damage on Zen or an Echo from Retribution's storms, Penance or Absolution (no Echo `fell
+  to None`); in the first seconds of stage 3 he rushes and swings at once (`stage 3 under way`, then `dash` lines
+  before `2 Echoes stand`); the heal link (drink a potion or cast a heal in stage 3 below full Health: `the player
+  healed N; it healed him M`); the Echo bond (blows heal him while an Echo stands, the two hints, `blows healed
+  him`); a new set of Echoes 15 s after the last falls (`no Echo stands: a new set in 15 s`); a
+  downed Zen while an Echo stands (`downed while an Echo stands`: does he get up). Still from the earlier build:
+  his last words heard, `rearmed`/`shook off`/`SpeedMult` lines, the `rest pose` watchdog, the rift back refusing
+  while he lives, whether the doubled Health makes the fight too long, stage 4's motes and his own ward, the mages
+  and archers in his waves.
 - **The hall's exit (2026-12-06), in game:** it fades in in front of Zen's circle as he dies (the burst, the
   notification), its gold light with it; walking in lands the player inside the real Sun Temple in front of the
   Malphas statue, facing it (no priest standing in the way); on a save made in the hall after he died it is there once the hall loads (`CheckExit`), and the
@@ -1105,7 +1389,8 @@ DynDOLOD.esp, Occlusion.esp and Vyn Full Extend (they load after this plugin).
     `HoldHealth` from taking the heal back, and the healed Health is the new ceiling (`LastHp`). Kills by anyone
     else, Zen's own volleys included, heal nothing. Echoes placed by an older build have no binding (`no Zen bound`).
     Stage 4 places three Echoes and brings them back 25 s after all three fall, so killing every one is +75%.
-    Log: `the player slew an Echo: +N Health (a -> b of full)`.
+    Log: `the player slew an Echo: +N Health (a -> b of full)`. **Removed 2026-12-07 evening** ("make the clones no
+    longer heal Zen though"): the Echo bond took its place (Zen: The 2026-12-07 evening round).
 - **Zen (19:18 build, unverified):**
   - **His last words.** In the 19:01 test the defeat ran (`music 5` at 19:01:18, `defeated` at :26), but the curator
     heard no final line. That build said it in bleedout, still in combat, under the finale.

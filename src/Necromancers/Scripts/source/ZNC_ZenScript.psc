@@ -57,11 +57,29 @@ Float Property MOTE_BLACK_SCALE = 1.5 AutoReadOnly    ; the white motes' own mes
 Int Property ID_INK = 0x0F4575 AutoReadOnly           ; ShadowmereTransFXS: inky smoke over him
 Int Property ID_DARK_BURST = 0x0EBB73 AutoReadOnly    ; FXDragonPriestSmallExplosion (no damage, no screen effect)
 Int Property ID_TENDRILS = 0x0EBEB5 AutoReadOnly      ; FXNecroTendrilRing
+Int Property ID_CROSS_BURST = 0x84A AutoReadOnly      ; Ghostlight's _BL_ExpFlare: Arcane Cross's explosion (his death)
+Float Property DEATH_GATHER = 1.5 AutoReadOnly         ; in the air, the black gathers on him this long before the burst
+Int Property BLAST_DARK = 8 AutoReadOnly               ; his death's explosion: the dragon priest's black smoke bursts on
+Float Property BLAST_DARK_REACH = 110.0 AutoReadOnly   ; a sphere round his chest, Arcane Cross's at its centre
+Float Property BURST_WORDS_MAX = 8.0 AutoReadOnly      ; the burst waits for his last word, never longer than this
+Int Property RAISE_COUNT = 3 AutoReadOnly              ; the dead he raises in stages 2 and 4: three at a time,
+Float Property RAISE_EVERY2 = 10.0 AutoReadOnly        ; every 10 s in stage 2
+Float Property RAISE_EVERY4 = 4.0 AutoReadOnly         ; and every 4 s in stage 4 (one every 10 s for one build on
+                                                       ; 2026-12-07 night; curator: "too little now", reverted)
 Float Property VANISH_FADE = 1.2 AutoReadOnly
 Float Property UNSEEN = 1.0 AutoReadOnly
 Float Property TENDRIL_RING = 150.0 AutoReadOnly      ; five rings: his centre and four round it, inside ARENA
 Float Property RISE_MAX = 5.0 AutoReadOnly            ; Nocturnal's Enter clip; stages 3 and 4 stand once out of the floor
 Float Property RISE_MIN = 1.8 AutoReadOnly
+Float Property RISE_SUNK = -120.0 AutoReadOnly         ; feet this far under his origin: in Nocturnal's Sleep (sunk)
+Float Property RISE_CLIMB = 25.0 AutoReadOnly          ; feet this far over their lowest: the Rise clip is playing
+Float Property RISE_SINK_WAIT = 1.0 AutoReadOnly
+Float Property RISE_CLIMB_WAIT = 0.6 AutoReadOnly
+Int Property RISE_RESENDS = 2 AutoReadOnly
+Float Property REBUILD_BELOW = -400.0 AutoReadOnly     ; enabled under the floor, then set on his circle
+Float Property REBUILD_SETTLE = 0.4 AutoReadOnly
+Float Property REBUILD_WINDOW = 30.0 AutoReadOnly      ; his OnUnload/OnLoad skipped this long after a rebuild starts
+Float Property DELETE_GRACE = 20.0 AutoReadOnly        ; an actor out of the fight is deleted this long after (Retire)
 Float Property FLOAT_AFTER = 1.5 AutoReadOnly         ; stage 2: out of the floor first, then up to the float point
 Float Property ECHO_WAIT = 4.0 AutoReadOnly
 ; the scripted lines' gates = zen.py TOPICS order + 1
@@ -167,9 +185,8 @@ Float Property POSE_TOLERANCE = 0.04 AutoReadOnly
 Float Property POSE_STILL = 0.3 AutoReadOnly          ; units a node may move between ticks and still count as frozen
 Float Property POSE_KICK = 1.0 AutoReadOnly
 ; his last words: in bleedout the dialogue line begins and ends at once, unvoiced (the 2026-12-05 20:16 log: line 5
-; begins and ends in one second, every other line after its length); then the same take plays as a sound on him
+; begins and ends in one second, every other line after its length); so the take plays as a sound on him (LastWords)
 Int Property ID_FINAL_SOUND = 0xE9B AutoReadOnly      ; SOUN ZNC_ZenFinalSound (07-install-zen-voice.py writes its .wav)
-Float Property FINAL_EARLY_END = 1.0 AutoReadOnly
 Float Property BOLT_MIN = 300.0 AutoReadOnly
 Float Property BOLT_MAX = 2000.0 AutoReadOnly
 Float Property BARK_EVERY = 10.0 AutoReadOnly
@@ -179,10 +196,12 @@ Float Property BARK_EVERY = 10.0 AutoReadOnly
 Float Property COMBAT_BARK_MIN = 15.0 AutoReadOnly
 Float Property COMBAT_BARK_MAX = 25.0 AutoReadOnly
 Float Property COMBAT_BARK_AFTER_LINE = 6.0 AutoReadOnly
-Float Property FINAL_BEGIN_WAIT = 2.5 AutoReadOnly    ; the last words must have begun by then, or Say goes again
-Float Property FINAL_LINE_MAX = 14.0 AutoReadOnly     ; Final_1 runs 7.2 s; never wait longer than this for its end
-Float Property FINAL_LINE_LEN = 7.6 AutoReadOnly      ; and never less: its End fragment came at once (20:16 test)
-Float Property ECHO_HEAL = 0.25 AutoReadOnly          ; an Echo the player slays heals him this much of his Health
+Float Property FINAL_LINE_LEN = 7.6 AutoReadOnly      ; Final_1 runs 7.2 s: his death's burst waits for its last word
+Float Property ECHO_EVERY = 15.0 AutoReadOnly         ; stages 3-4: a full set of Echoes this long after the last falls
+Float Property BOND_HEAL = 2.0 AutoReadOnly          ; EchoBond: lost Health given back this many times over
+Float Property WORKER_STALE = 30.0 AutoReadOnly      ; a worker thread still flagged after this is taken for lost
+Float Property HEAL_SAMPLE = 0.1 AutoReadOnly        ; the heal watch's look at the player's Health
+Float Property ZEN_MAX = 2710.0 AutoReadOnly           ; his full Health in every stage (FullHealth): twice the 1355 he had
 Float Property HEAL_LINK = 0.5 AutoReadOnly           ; stages 3-4: the player's healing heals him by this share (HealLinkTick)
 Float Property FINALE_RING = 8.0 AutoReadOnly         ; the finale's hit plays out before his music comes off
 Int Property MODE_FRONT = 0 AutoReadOnly
@@ -200,7 +219,7 @@ Float LastTick
 Float NextRush
 Float NextSummon
 Float NextAoe
-Float NextEcho
+Float NextEcho                  ; stages 3-4: a new set of Echoes then (0: some stand, or none has fallen yet)
 Float NextBolt
 Float NextBark
 Float NextCombatBark
@@ -237,27 +256,56 @@ Bool LightOn                    ; LightPower raised the storm
 Int PoseTicks                   ; PoseTick: ticks held still in the rest pose
 Int PoseKicks
 Float[] PoseLast
-Bool HealLinkOn                 ; HealLinkTick: LastMissing holds a sample of this stage
-Float LastMissing               ; the player's missing Health (maximum - current) at the last tick
+Float HealPending               ; the heal watch: Health the player got back, not yet passed on (HealLinkTick)
 Float HealLinkSum               ; healing passed on since the last trace
+Float HealSeenSum               ; the player's healing seen since the last trace
+Int HealWatchGen                ; the heal watch loop that is current (an older one ends)
+Float HealWatchBeat             ; its last look (real time)
+Float NextHealTrace
+Bool EchoesRunning              ; the worker threads (mod events to himself), each its own call stack
+Bool RaiseRunning
+Bool AoeRunning
+Float EchoesSince
+Float RaiseSince
+Float AoeSince
+Bool EchoesBark
+Int RaiseCap
+Int WorkGen                     ; a shift or a clear bumps it: a worker still placing then drops what it placed
+Int BondHits                    ; blows EchoBond turned to healing since the last trace
+Float BondSum
+Float NextBondTrace
+Bool BondHinted                 ; the Echo bond's hint shown this stage
 Int BlackAt = -1
 ObjectReference BlackMote
 ObjectReference BlackLight
 ObjectReference[] MoteRefs      ; never "Motes": Papyrus names are case-blind, MOTES is a property
+ObjectReference BurstMark       ; the marker his death's explosion was placed at (DeathBlast)
+Float[] BurstV                  ; BurstDir's answer
 ObjectReference[] MoteGlows
 Actor Second
 String LastMove
 Float LastMoveAt
 Actor[] Summons
 Actor[] Echoes
+ObjectReference[] Doomed        ; refs the cleanup worker disables and deletes (CleanupAsync)
+Int DoomedN
+Float RiseFeet                  ; RiseStart's measure: his feet's lowest over his origin in the rise
+String RiseCurve                ; RiseStart's samples, every 0.1 s
+Float RiseSpent                 ; RiseStart's seconds
+Bool Rebuilding                 ; Rebuild3D: his 3D and graph rebuilt, OnUnload/OnLoad skipped (InRebuild)
+Float RebuildAt
+ObjectReference[] Retired       ; Retire: actors out of the fight, disabled, to be deleted DELETE_GRACE after RetiredAt
+Float[] RetiredAt
+Int RetiredN
 Float[] Spot
 
 ; ---- events
 
 Event OnLoad()
-	If IsDead() || Stage >= 5
+	If IsDead() || Stage >= 5 || InRebuild()
 		Return
 	EndIf
+	Rebuilding = False                            ; a save made inside a rebuild
 	GlobalVariable beaten = Game.GetFormFromFile(ID_DEFEATED, PLUGIN) as GlobalVariable
 	If beaten && beaten.GetValue() >= 1.0
 		Return
@@ -269,6 +317,11 @@ Event OnLoad()
 	DropOrdinance()
 	NoGlow()
 	ResetClocks(Utility.GetCurrentRealTime())
+	If Stage >= 1 && Stage <= 4                   ; a save from before FullHealth, mid-fight
+		FullHealth("load")
+		StageMax = GetActorValueMax("Health")
+		LastHp = GetActorValue("Health")
+	EndIf
 	LightKeyword()                                ; PO3's keyword and SKSE's magnitude are not saved
 	LightPower(Stage >= 3 && Stage <= 4)
 	If Stage >= 1 && Stage <= 4
@@ -312,7 +365,7 @@ Event OnMagicEffectApply(ObjectReference akCaster, MagicEffect akEffect)
 EndEvent
 
 Event OnUnload()
-	If Stage >= 1 && Stage <= 4 && !IsDead()
+	If Stage >= 1 && Stage <= 4 && !IsDead() && !InRebuild()
 		ResetFight()
 	EndIf
 EndEvent
@@ -330,7 +383,11 @@ Event OnTranslationComplete()
 EndEvent
 
 Event OnUpdate()
+	PurgeRetired(Utility.GetCurrentRealTime())
 	If IsDead() || Stage >= 5
+		If RetiredN > 0                           ; after his death the tick runs on only to delete the last of them
+			RegisterForSingleUpdate(TICK * 4.0)
+		EndIf
 		Return
 	EndIf
 	Float now = Utility.GetCurrentRealTime()
@@ -344,12 +401,21 @@ Event OnUpdate()
 	ElseIf !Busy
 		FightTick(now)
 	EndIf
-	If Is3DLoaded() && Stage < 5 && !IsDead()
+	If (Is3DLoaded() || InRebuild()) && Stage < 5 && !IsDead()
 		RegisterForSingleUpdate(TICK)
 	EndIf
 EndEvent
 
+Event OnHit(ObjectReference akAggressor, Form akSource, Projectile akProjectile, Bool abPowerAttack, Bool abSneakAttack, Bool abBashAttack, Bool abHitBlocked)
+	EchoBond("hit")                               ; while one of his Echoes stands, the blow heals him
+EndEvent
+
 Event OnEnterBleedout()
+	If (Stage == 3 || Stage == 4) && !Busy && LivingEchoes() > 0
+		EchoBond("bleedout")                      ; a blow that downed him while an Echo stands heals him instead
+		Debug.Trace("ZNC Zen: downed while an Echo stands: healed instead (" + (GetActorValue("Health") as Int) + " Health)")
+		Return
+	EndIf
 	If Stage >= 4
 		Defeat()
 	ElseIf Stage == 1 || Stage == 3
@@ -421,6 +487,7 @@ EndFunction
 Function StartStage(Int aiStage)
 	Stage = aiStage
 	ZenWardSet = False
+	FullHealth("stage " + aiStage)
 	Music(aiStage, False)
 	Float now = Utility.GetCurrentRealTime()
 	SetActorValue("AttackDamageMult", DAMAGE_MULT)
@@ -453,7 +520,7 @@ Function StartStage(Int aiStage)
 		Blade(True)
 		LightKeyword()
 		LightPower(True)
-		NextEcho = now + 25.0                     ; his first Echoes come once he fights again (Shift: StageEchoes)
+		NextEcho = 0.0                            ; his first Echoes come as he fights again (Shift)
 		NextAoe = now + 5.0
 	Else
 		SetActorValue("AbsorbChance", 50.0)
@@ -466,10 +533,12 @@ Function StartStage(Int aiStage)
 		LightPower(True)
 		NextSummon = now + 3.0
 		NextAoe = now + 6.0
-		NextEcho = now + 25.0
+		NextEcho = 0.0
 		NextBolt = now + 3.0
 	EndIf
 	NextRush = now + 2.0
+	HealPending = 0.0
+	BondHinted = False
 	KeepStyle()
 	LastHp = GetActorValue("Health")              ; a shift's full heal is the stage's new ceiling
 	Float pct = GetActorValuePercentage("Health")
@@ -477,6 +546,21 @@ Function StartStage(Int aiStage)
 		pct = 0.05
 	EndIf
 	StageMax = LastHp / pct
+EndFunction
+
+Function FullHealth(String asWhy)
+	{Curator 2026-12-07: "double Zens current health", then "I did also ask you to double Zen's health ... but it didn't
+	 seem changed". His record's HealthOffset (3600) never reaches the game: the 18:26 test measured his full Health at
+	 1855 with a base of 1000, so that doubling (base 500 -> 1000, offset 1800 -> 3600) took him from about 1355 to
+	 1855 only. Now his maximum is measured (SKSE GetActorValueMax) and set to ZEN_MAX through his base value (saved
+	 with him), whatever the engine adds or leaves out; each change traced with its parts.}
+	Float most = GetActorValueMax("Health")
+	If most > ZEN_MAX - 1.0 && most < ZEN_MAX + 1.0
+		Return
+	EndIf
+	Float base = GetBaseActorValue("Health")
+	SetActorValue("Health", base + ZEN_MAX - most)
+	Debug.Trace("ZNC Zen: his full Health " + (most as Int) + " -> " + (GetActorValueMax("Health") as Int) + " (" + asWhy + "; base " + (base as Int) + " -> " + (GetBaseActorValue("Health") as Int) + ", now " + (GetActorValue("Health") as Int) + ", level " + GetLevel() + ")")
 EndFunction
 
 Function HoldHealth(String asWhere)
@@ -497,6 +581,8 @@ Function HoldHealth(String asWhere)
 			EndIf
 			Debug.Trace("ZNC Zen: +" + ((hp - LastHp) as Int) + " Health taken back (" + (LastHp as Int) + " -> " + (hp as Int) + ", " + seen + ")")
 		EndIf
+	ElseIf hp < LastHp - 0.5 && (Stage == 3 || Stage == 4) && LivingEchoes() > 0
+		EchoBond(asWhere)                         ; a loss the hit event has not reached yet: the bond's, not kept
 	Else
 		LastHp = hp
 	EndIf
@@ -537,27 +623,30 @@ Function FightTick(Float afNow)
 	If Stage == 4
 		Stage4WardTick(afNow)
 		If afNow >= NextSummon
-			RaiseDead(3, TOTAL_CAP)
-			NextSummon = Utility.GetCurrentRealTime() + 4.0
+			RaiseAsync(RAISE_COUNT, TOTAL_CAP)
+			NextSummon = Utility.GetCurrentRealTime() + RAISE_EVERY4
 		EndIf
 		BoltTick(Utility.GetCurrentRealTime())
 	EndIf
 	If Stage >= 3
 		If Utility.GetCurrentRealTime() >= NextAoe
-			AoeVolley(2)
+			AoeAsync()
 			If Stage == 3
 				NextAoe = Utility.GetCurrentRealTime() + 8.0
 			Else
 				NextAoe = Utility.GetCurrentRealTime() + 9.0
 			EndIf
 		EndIf
-		If Utility.GetCurrentRealTime() >= NextEcho && LivingEchoes() == 0
-			If Stage == 3
-				SummonEchoes(2, True)
-			Else
-				SummonEchoes(3, True)
-			EndIf
-			NextEcho = Utility.GetCurrentRealTime() + 25.0
+		; curator 2026-12-07: "clones spawn every 15 seconds", then "15 s after last dies": a full set (2, 3 in stage 4)
+		; ECHO_EVERY s after the last one falls; while any stands, or a set is being placed, no clock runs
+		If LivingEchoes() > 0 || EchoesRunning
+			NextEcho = 0.0
+		ElseIf NextEcho <= 0.0
+			NextEcho = Utility.GetCurrentRealTime() + ECHO_EVERY
+			Debug.Trace("ZNC Zen: no Echo stands: a new set in " + ECHO_EVERY + " s")
+		ElseIf Utility.GetCurrentRealTime() >= NextEcho
+			NextEcho = 0.0
+			EchoesAsync(EchoCount(), True)
 		EndIf
 	EndIf
 	If !IsDead() && !Busy
@@ -621,8 +710,8 @@ Function Stage2Tick(Float afNow)
 		CallSecond()
 	EndIf
 	If Utility.GetCurrentRealTime() >= NextSummon
-		RaiseDead(3, STAGE2_DEAD)
-		NextSummon = Utility.GetCurrentRealTime() + 10.0
+		RaiseAsync(RAISE_COUNT, STAGE2_DEAD)
+		NextSummon = Utility.GetCurrentRealTime() + RAISE_EVERY2
 	EndIf
 EndFunction
 
@@ -642,17 +731,26 @@ Function Shift()
 	Busy = True
 	Int from = Stage
 	Int next = Stage + 1
+	Float t0 = Utility.GetCurrentRealTime()
 	Debug.Trace("ZNC Zen: stage " + from + " -> " + next + " at " + ((GetActorValuePercentage("Health") * 100.0) as Int) + "% Health")
 	SetGhost(True)
-	ClearEchoes()
+	If !AiHeld
+		SayLine(next)                             ; first: the line runs over the tendrils and the vanish (it came 3-4 s in)
+	EndIf
+	; his Echoes, and from stage 2 the dead and the motes, go to the cleanup worker: cleared one by one here they held
+	; him unseen 9.7 s in the 19:16 test (curator 2026-12-07: "stage 3 he still just stands there static")
+	DoomEchoes()                                  ; a worker still placing Echoes or dead drops them (WorkGen)
+	If from == 2
+		DoomSummons()
+		DoomMotes()
+	EndIf
+	CleanupAsync("the shift to stage " + next)
 	ObjectReference hub = GetLinkedRef(Hub())
 	ObjectReference[] dark = BlackMagic(hub)
-	SayLine(next)
 	Vanish()
+	Float tVanish = Utility.GetCurrentRealTime()
 	Unbind("the shift")                           ; unseen: his graph must take the sheathe and Nocturnal's idles
 	If from == 2
-		ClearSummons()
-		ClearMotes()
 		LeaveHover()
 	Else
 		SettleRagdoll()
@@ -661,21 +759,23 @@ Function Shift()
 	Hierophant(False)
 	Blade(False)
 	Shield(False)
+	If from == 2
+		; out of the hover his graph never rose again (18:35, 19:16, 20:19 tests; at 20:19 it was left in Nocturnal's
+		; sunk Sleep pose and he fought stage 3 from 2 m under the floor: curator "after stage 2, Zen does not rise from
+		; the ground and is not present on stage 3"): a fresh one (Rebuild3D), then his line (a disable cuts a line)
+		Rebuild3D(hub, "out of the hover")
+		SayLine(next)                             ; his AI is on now: held for the hover, he never said line 3 (18:35, 19:16)
+	EndIf
 	If hub
 		MoveTo(hub, 0.0, 0.0, 0.0, False)
-	EndIf
-	If from == 2
-		; out of Nocturnal's hover: the default state again once the MoveTo has rebuilt his graph, as SureAI's Father
-		; fight ends its float (IdleForceDefaultState, the motion type, a wait, IdleForceDefaultState); he stood in his
-		; rest pose after this shift (curator 2026-12-06: "stuck A posing")
-		Utility.Wait(0.5)
-		Debug.SendAnimationEvent(self, "IdleForceDefaultState")
 	EndIf
 	SetAngle(0.0, 0.0, FacePlayer())
 	RestoreActorValue("Health", 100000.0)
 	Utility.Wait(UNSEEN)
+	Float tRise = Utility.GetCurrentRealTime()
 	RiseFromGround(next)
-	ClearDark(dark)
+	DoomDark(dark)
+	CleanupAsync("the tendrils")
 	If next == 2
 		StartStage(2)
 		PlaceMotes()
@@ -691,41 +791,72 @@ Function Shift()
 	PoseTicks = 0
 	PoseKicks = 0
 	Busy = False
-	Debug.Trace("ZNC Zen: stage " + next + " under way: " + PoseText())
+	Rebuilding = False
+	Debug.Trace("ZNC Zen: stage " + next + " under way: " + PoseText() + "; the shift took " + ((Utility.GetCurrentRealTime() - t0) as Int) + " s (vanished at +" + ((tVanish - t0) as Int) + ", rose at +" + ((tRise - t0) as Int) + ")")
 	If next >= 3
-		; his Echoes once he fights again: placing them waits for each one's 3D (ArmEcho), and inside the shift that
-		; held him out of combat, standing still, for seconds (curator 2026-12-06: "not moving after stage 2")
-		SummonEchoes(next - 1, False)
+		; his Echoes once he fights again, in their own thread: placing them waits on fades and each one's 3D
+		; (ArmEcho), 13 s in the 18:35 test, and inside the shift (2026-12-06) or his tick (2026-12-07) that held him
+		; still ("at the start of stage 3 Zen just stands still for quite some time before moving")
+		EchoesRunning = False                     ; an old worker (WorkGen moved on) drops what it places and leaves the flag
+		EchoesAsync(next - 1, False)
 	EndIf
 	If next == 4
 		Stage4WardTick(Utility.GetCurrentRealTime())  ; the motes and his own ward of blades
+	EndIf
+	If next >= 3
+		; at his foe as the stage starts: the 19:16 test stood 4 s more before the first dash (2026-12-07 night)
+		NextRush = 0.0
+		RushTick(Utility.GetCurrentRealTime())
 	EndIf
 EndFunction
 
 Function Vanish()
 	{Gone in inky smoke (ShadowmereTransFXS) and a dark burst (the dragon priest's small one: no damage, no screen effect).}
+	VanishStart()
+	Utility.Wait(VANISH_FADE)
+	Debug.Trace("ZNC Zen: vanishes (in combat " + GetCombatState() + ")")
+EndFunction
+
+Function VanishStart()
+	{Vanish without the wait for its fade: his death starts it first thing.}
 	EffectShader ink = Game.GetFormFromFile(ID_INK, "Skyrim.esm") as EffectShader
 	If ink
 		ink.Play(self, VANISH_FADE + 0.5)
 	EndIf
 	DarkBurst(self)
 	SetAlpha(0.0, True)
-	Utility.Wait(VANISH_FADE)
-	Debug.Trace("ZNC Zen: vanishes (in combat " + GetCombatState() + ")")
 EndFunction
 
 Function RiseFromGround(Int aiNext)
 	{Up out of the floor at his circle's centre in Nocturnal's rise (the idles SureAI's Father fight levitates the
-	 Father with: IdleNocturnalEnter starts the body ~150 under his origin, IdleNocturnal_Rise lifts it), seen from the
-	 clip's first frame: the floor hides the body until it comes up through it (the Fog Wood Lightborn's emergence).
-	 Stages 3 and 4 then stand in a dark burst once his feet are out (RISE_MIN-RISE_MAX); stage 2 floats on up (Rise).}
+	 Father with: IdleNocturnalEnter starts the body ~200 under his origin, IdleNocturnal_Rise lifts it), seen from the
+	 climb's start: the floor hides the body until it comes up through it (the Fog Wood Lightborn's emergence).
+	 Stages 3 and 4 then stand in a dark burst once his feet are out (RISE_MIN-RISE_MAX); stage 2 floats on up (Rise).
+	 Checked (2026-12-07 night): RiseStart waits for the body to sink and then climb. A rise that does not come is tried
+	 once more on a fresh graph (Rebuild3D); if that one stays in the sunk pose too, a fresh graph again and he stands at
+	 once. Never left sunk: the 20:19 test fought all of stage 3 from 2 m under the floor.}
 	EffectShader ink = Game.GetFormFromFile(ID_INK, "Skyrim.esm") as EffectShader
+	ObjectReference hub = GetLinkedRef(Hub())
 	Bool drawn = IsWeaponDrawn()
 	If drawn
 		Sheathe()                                 ; a drawn weapon's graph never sees the idles (the 17:48 test)
 	EndIf
-	Debug.SendAnimationEvent(self, "IdleNocturnalEnter")
-	Debug.SendAnimationEvent(self, "IdleNocturnal_Rise")
+	Int r = RiseStart()
+	String tried = RiseText(r) + ":" + RiseCurve
+	If r != 0
+		Rebuild3D(hub, "the rise " + RiseText(r))
+		SetAngle(0.0, 0.0, FacePlayer())
+		r = RiseStart()
+		tried += "; on a fresh graph " + RiseText(r) + ":" + RiseCurve
+		If r == 1
+			Rebuild3D(hub, "left in Nocturnal's sunk Sleep")   ; standing on a fresh graph, never under the floor
+			SetAngle(0.0, 0.0, FacePlayer())
+			tried += "; a fresh graph again, he stands at once"
+		ElseIf r == 2
+			tried += "; he stands at once"
+		EndIf
+	EndIf
+	Bool rising = r == 0
 	LastLevitate = Utility.GetCurrentRealTime()
 	LowFootTicks = 0
 	SetAlpha(1.0, False)
@@ -734,9 +865,9 @@ Function RiseFromGround(Int aiNext)
 	EndIf
 	DarkBurst(self)
 	String curve = ""
-	Float feet = 0.0
-	Float t = 0.0
-	Bool standing = False
+	Float feet = LowestFootZ() - GetPositionZ()
+	Float t = RiseSpent
+	Bool standing = !rising && aiNext != 2
 	Float until = RISE_MAX
 	If aiNext == 2
 		until = FLOAT_AFTER
@@ -754,7 +885,117 @@ Function RiseFromGround(Int aiNext)
 		Debug.SendAnimationEvent(self, "IdleForceDefaultState")
 		Utility.Wait(0.3)
 	EndIf
-	Debug.Trace("ZNC Zen: rises out of the ground for stage " + aiNext + " (feet over his origin every 0.25 s:" + curve + "; weapon drawn before the idles " + drawn + ", now " + IsWeaponDrawn() + ", AI held " + AiHeld + ", in combat " + GetCombatState() + ")")
+	Debug.Trace("ZNC Zen: rises out of the ground for stage " + aiNext + " (the rise " + tried + "; then every 0.25 s:" + curve + "; weapon drawn before the idles " + drawn + ", now " + IsWeaponDrawn() + ", AI held " + AiHeld + ", in combat " + GetCombatState() + ")")
+EndFunction
+
+Int Function RiseStart()
+	{Nocturnal's Enter and Rise (SureAI's Father), checked every 0.1 s. mt_behavior (read 2026-12-07): IdleNocturnalEnter
+	 takes the root (MT_RootBehavior) into FurnitureState's Nocturnal sub-machine, which starts in Sleep (the Enter
+	 clip held at its first frame, ~200 under his origin); IdleNocturnal_Rise leaves Sleep only (into the Enter clip, then
+	 the IdleA hover loop); nothing leads back to Sleep, and IdleNocturnal_Exit goes to a state with no way out. So: under
+	 the floor within RISE_SINK_WAIT (the Enter taken), then climbing within RISE_CLIMB_WAIT (the Rise taken), the Rise
+	 sent again up to RISE_RESENDS times. Seen (alpha 1) once climbing, still under the floor. Returns 0 rising, 1 sunk
+	 but still (the Rise not taken), 2 never sunk (the Enter not taken).}
+	Float t0 = Utility.GetCurrentRealTime()
+	Debug.SendAnimationEvent(self, "IdleNocturnalEnter")
+	Debug.SendAnimationEvent(self, "IdleNocturnal_Rise")
+	RiseCurve = ""
+	Float low = 10000.0
+	Float feet = 0.0
+	Float w = 0.0
+	While w < RISE_SINK_WAIT && low > RISE_SUNK
+		Utility.Wait(0.1)
+		w += 0.1
+		feet = LowestFootZ() - GetPositionZ()
+		RiseCurve += " " + (feet as Int)
+		If feet < low
+			low = feet
+		EndIf
+	EndWhile
+	Int result = 2
+	If low <= RISE_SUNK
+		result = 1
+		Int sends = 0
+		While result == 1 && sends <= RISE_RESENDS
+			w = 0.0
+			While w < RISE_CLIMB_WAIT && result == 1
+				Utility.Wait(0.1)
+				w += 0.1
+				feet = LowestFootZ() - GetPositionZ()
+				RiseCurve += " " + (feet as Int)
+				If feet < low
+					low = feet
+				ElseIf feet > low + RISE_CLIMB
+					result = 0
+				EndIf
+			EndWhile
+			If result == 1 && sends < RISE_RESENDS
+				Debug.SendAnimationEvent(self, "IdleNocturnal_Rise")
+				RiseCurve += " (Rise again)"
+			EndIf
+			sends += 1
+		EndWhile
+	EndIf
+	RiseFeet = low
+	RiseSpent = Utility.GetCurrentRealTime() - t0
+	If result == 0
+		SetAlpha(1.0, False)                      ; the body still under the floor: seen from the climb's start
+	EndIf
+	Return result
+EndFunction
+
+String Function RiseText(Int aiResult)
+	If aiResult == 0
+		Return "taken"
+	ElseIf aiResult == 1
+		Return "sunk but still, the Rise not taken (feet " + (RiseFeet as Int) + ")"
+	EndIf
+	Return "refused, never sunk (feet " + (RiseFeet as Int) + ")"
+EndFunction
+
+Function Rebuild3D(ObjectReference akHub, String asWhy)
+	{A fresh animation graph, unseen. Every rise from a graph that had fought on its feet took (stages 2 and 4, five
+	 times on 2026-12-07); every rise from a graph a few seconds out of the stage-2 hover failed (18:35, 19:16, 20:19),
+	 and the Nocturnal sub-machine has no way back to its Sleep start state (RiseStart). The Fog Wood's Lightborn rise
+	 so from a freshly enabled actor. So his 3D, and with it his graph, is rebuilt (disable + enable, the console fix
+	 that freed MQ16's Yuslan) under the floor, where a frame of him standing cannot be seen, and he is set on his circle
+	 again. His OnUnload (ResetFight) and OnLoad are skipped (InRebuild), his tick and swing events set again here.}
+	Rebuilding = True
+	RebuildAt = Utility.GetCurrentRealTime()
+	Bool ghost = IsGhost()
+	StopTranslation()
+	Disable(False)
+	If akHub
+		MoveTo(akHub, 0.0, 0.0, REBUILD_BELOW, False)
+	EndIf
+	Enable(False)
+	Float w = 0.0
+	While !Is3DLoaded() && w < 3.0
+		Utility.Wait(0.1)
+		w += 0.1
+	EndWhile
+	SetAlpha(0.0, False)
+	EnableAI(True)
+	SetGhost(ghost)
+	SetRestrained(True)
+	SetDontMove(False)
+	RegisterForAnimationEvent(self, "weaponSwing")
+	RegisterForAnimationEvent(self, "weaponLeftSwing")
+	NoGlow()
+	If akHub
+		MoveTo(akHub, 0.0, 0.0, 0.0, False)
+	EndIf
+	Utility.Wait(REBUILD_SETTLE)                  ; the new graph's first updates before its first event
+	If Stage < 5
+		RegisterForSingleUpdate(TICK)             ; a tick that found no 3D while he was disabled did not register again
+	EndIf
+	Debug.Trace("ZNC Zen: a fresh graph (" + asWhy + "): 3D back after " + w + " s, in all " + (Utility.GetCurrentRealTime() - RebuildAt) + " s; feet " + ((LowestFootZ() - GetPositionZ()) as Int) + " over his origin, weapon drawn " + IsWeaponDrawn() + ", in combat " + GetCombatState())
+EndFunction
+
+Bool Function InRebuild()
+	{Inside Rebuild3D's window this launch (real time restarts at 0 on a new launch, a save keeps the flag).}
+	Float now = Utility.GetCurrentRealTime()
+	Return Rebuilding && now >= RebuildAt && now - RebuildAt < REBUILD_WINDOW
 EndFunction
 
 ObjectReference[] Function BlackMagic(ObjectReference akHub)
@@ -866,64 +1107,31 @@ Function Defeat()
 	Busy = True
 	Stage = 5
 	Hovering = False
-	ClearSummons()
-	ClearEchoes()
-	ClearMotes()
-	HoldAI(False, "defeat")
-	SetRestrained(False)
-	SetAlpha(1.0, False)
-	NoGlow()
-	DressFirst("defeat")                          ; his loot, whatever a save had him in
-	; his last words (curator 2026-12-05, after the 19:01 test: none heard; the 18:34 build said them in combat, under
-	; the finale): as SureAI's Konstantin (_00E_MQ08_KonstantinSCN) before his: aggression 0, a ghost, held in
-	; bleedout, out of combat; the boss music off so the words are heard; the finale's hit as he dies
-	SetActorValue("Aggression", 0.0)
+	; curator 2026-12-07 night: "as soon as Zens health reaches 0 he teleports to the spot to rise up and explode, during
+	; this he says his death dialog", "immediately teleports with the black smoke effect already used"; after the 22:08
+	; test: "his death animation still plays after dialog I want it at the same time as the nocturnal rise and he still
+	; needs to explode". So: the shifts' smoke at once; everything the fight left goes to the cleanup worker (cleared
+	; here one by one, with the tendrils' ground probes, they held him 9 s in that test, his words already over); his
+	; words start with Nocturnal's rise (DeathRise) and the explosion comes on his last word (DeathBlast).
+	Float fell = Utility.GetCurrentRealTime()
+	VanishStart()
 	SetGhost(True)
-	SetNoBleedoutRecovery(True)
-	StopCombat()
-	StopCombatAlarm()
+	GlobalVariable ready = Game.GetFormFromFile(ID_BARK_READY, PLUGIN) as GlobalVariable
+	If ready
+		ready.SetValue(0.0)                       ; no combat line from here on (BarkTick, SayLine refuse stage 5 too)
+	EndIf
+	DoomMotes()                                   ; the ward of blades off him: in the 22:08 test it was back on him
+	DoomEchoes()                                  ; in the air (a tick still placing it); WorkGen: a worker drops what
+	DoomSummons()                                 ; it places
+	CleanupAsync("his death")
 	Music(0, False)
-	LightPower(False)
-	Utility.Wait(1.0)
-	Float began = FinalLine()
-	If began < 0.0
-		Debug.Trace("ZNC Zen: the last words did not begin (bleeding out " + IsBleedingOut() + ", in combat " + GetCombatState() + "); once more")
-		StopCombat()
-		began = FinalLine()
+	ObjectReference hub = GetLinkedRef(Hub())
+	Float left = VANISH_FADE - (Utility.GetCurrentRealTime() - fell)
+	If left > 0.0
+		Utility.Wait(left)
 	EndIf
-	; in bleedout the line begins and ends at once with no voice (the 20:16 log); an End within FINAL_EARLY_END of the
-	; Begin, or no Begin at all, plays the same take as a sound on him, its text as a notification
-	Float waited = 0.0
-	Float endedAt = -1.0
-	If began >= 0.0
-		While waited < FINAL_EARLY_END && EndedGate != LINE_FINAL
-			Utility.Wait(0.25)
-			waited += 0.25
-		EndWhile
-		If EndedGate == LINE_FINAL
-			endedAt = waited
-		EndIf
-	EndIf
-	Bool asSound = began < 0.0 || endedAt >= 0.0
-	If asSound
-		Sound words = Game.GetFormFromFile(ID_FINAL_SOUND, PLUGIN) as Sound
-		Int played = 0
-		If words
-			played = words.Play(self)
-		EndIf
-		Debug.Notification("When the Keepers smile at you... remember me. I was the First. You will not be the last.")
-		Debug.Trace("ZNC Zen: the last words as a sound (dialogue began " + began + " s, its End after " + endedAt + " s; sound " + words + ", instance " + played + "; bleeding out " + IsBleedingOut() + ")")
-	EndIf
-	; the whole recording before he falls
-	While (waited < FINAL_LINE_LEN || (!asSound && EndedGate != LINE_FINAL)) && waited < FINAL_LINE_MAX
-		If endedAt < 0.0 && EndedGate == LINE_FINAL
-			endedAt = waited
-		EndIf
-		Utility.Wait(0.25)
-		waited += 0.25
-	EndWhile
-	Debug.Trace("ZNC Zen: the last words began after " + began + " s; their End came after " + endedAt + " s; as a sound " + asSound + "; he fell after " + waited + " s")
-	Utility.Wait(0.5)
+	Debug.Trace("ZNC Zen: vanishes at 0 Health (" + ((Utility.GetCurrentRealTime() - fell) as Int) + " s)")
+	DeathRise(hub, fell)                          ; on his circle, up in the air with his last words, the explosion
 	Music(MUSIC_FINALE, False)                    ; the track's last hit, once, as he dies
 	SetGhost(False)
 	GlobalVariable beaten = Game.GetFormFromFile(ID_DEFEATED, PLUGIN) as GlobalVariable
@@ -931,9 +1139,171 @@ Function Defeat()
 		beaten.SetValue(1.0)
 	EndIf
 	GetActorBase().SetEssential(False)
+	StopTranslation()                             ; out of the float: gravity back the moment he dies, so he drops
+	Hovering = False
+	SetDontMove(False)
+	SetRestrained(False)
+	SetMotionType(1)                              ; Motion_Dynamic (SureAI's Father fight; 7 is refused)
 	Kill(Game.GetPlayer())
-	Debug.Trace("ZNC Zen: defeated")
+	Debug.Trace("ZNC Zen: defeated, " + ((Utility.GetCurrentRealTime() - fell) as Int) + " s after his Health ran out")
+	If RetiredN > 0
+		RegisterForSingleUpdate(TICK * 4.0)       ; the bodies still waiting to be deleted (Retire)
+	EndIf
+	Utility.Wait(2.5)
+	If hub
+		Debug.Trace("ZNC Zen: his body lies " + ((GetPositionZ() - hub.GetPositionZ()) as Int) + " over his circle, 2.5 s after the kill (dead " + IsDead() + ")")
+	EndIf
 EndFunction
+
+Function DeathRise(ObjectReference akHub, Float afFell)
+	{Curator 2026-12-07 night: "have him disappear like at the end of stage 1, then rise up in the air and explode in
+	 white and black light, then dropping to the floor". Defeat has begun the vanish; here, unseen, out of his
+	 bleedout and set on his circle; his last words begin as he comes up out of the floor in Nocturnal's rise (after the
+	 22:08 test: "at the same time as the nocturnal rise"), on up under Malphas' arm (stage 2's Rise); the ink gathers
+	 on him there, and on his last word he explodes (DeathBlast). Defeat then kills him with gravity back, so his body
+	 drops to the floor.}
+	SetNoBleedoutRecovery(False)
+	RestoreActorValue("Health", 100000.0)         ; a ghost: nothing harms him again
+	Unbind("the death")
+	Float w = 0.0
+	While IsBleedingOut() && w < 1.5
+		Utility.Wait(0.2)
+		w += 0.2
+	EndWhile
+	If IsBleedingOut()
+		Debug.SendAnimationEvent(self, "bleedOutStop")
+		Utility.Wait(0.5)
+	EndIf
+	Sheathe()                                     ; Nocturnal's idles want a sheathed graph
+	If akHub
+		MoveTo(akHub, 0.0, 0.0, 0.0, False)
+	EndIf
+	Utility.Wait(0.5)
+	Debug.SendAnimationEvent(self, "IdleForceDefaultState")
+	SetAngle(0.0, 0.0, FacePlayer())
+	Utility.Wait(UNSEEN)
+	Float wordsAt = LastWords()                   ; with the rise
+	Float risen = wordsAt - afFell
+	RiseFromGround(2)                             ; out of the floor, seen from the clip's first frame
+	Rise()                                        ; on up to where Malphas' statue points (no bob after stage 2)
+	Float gather = Utility.GetCurrentRealTime()
+	EffectShader ink = Game.GetFormFromFile(ID_INK, "Skyrim.esm") as EffectShader
+	If ink
+		ink.Play(self, DEATH_GATHER + BURST_WORDS_MAX)
+	EndIf
+	DarkBurst(self)
+	Float chest = NetImmerse.GetNodeWorldPositionZ(self, "NPC Spine2 [Spn2]", False) - GetPositionZ()
+	If chest < 40.0 || chest > 220.0
+		chest = 110.0
+	EndIf
+	Form marker = Game.GetFormFromFile(0x000034, "Skyrim.esm")                                       ; XMarkerHeading
+	ObjectReference at = PlaceAtMe(marker, 1, False, False)
+	If at
+		at.MoveTo(self, 0.0, 0.0, chest, False)
+	EndIf
+	; what the fight leaves on him, while the words run on (each call waits on the game: never before the rise)
+	SetActorValue("Aggression", 0.0)
+	StopCombatAlarm()
+	LightPower(False)
+	NoGlow()
+	DressFirst("defeat")                          ; his loot, whatever a save had him in
+	; the explosion on his last word: the ink's gather at least, never more than BURST_WORDS_MAX past it
+	Float now = Utility.GetCurrentRealTime()
+	Float until = gather + DEATH_GATHER
+	Float wordsEnd = wordsAt + FINAL_LINE_LEN
+	If wordsEnd > until
+		until = wordsEnd
+	EndIf
+	If until > gather + DEATH_GATHER + BURST_WORDS_MAX
+		until = gather + DEATH_GATHER + BURST_WORDS_MAX
+	EndIf
+	If until > now
+		Utility.Wait(until - now)
+	EndIf
+	If ink
+		ink.Stop(self)                            ; the black gathered on him goes up with the explosion
+	EndIf
+	Int bursts = 0
+	If at
+		bursts = DeathBlast(at)
+	EndIf
+	Debug.Trace("ZNC Zen: the death: out of bleedout after " + w + " s, his words and the rise " + risen + " s after his Health ran out, " + ((GetPositionZ() - akHub.GetPositionZ()) as Int) + " over his circle; " + bursts + " bursts (Arcane Cross's from his chest at " + (chest as Int) + ", smoke round it) " + (Utility.GetCurrentRealTime() - wordsAt) + " s after his last words began")
+EndFunction
+
+Float Function LastWords()
+	{His last words, as the recording itself played on him (the dialogue line came unvoiced in bleedout: the 20:16 and
+	 21:36 tests), its text as a notification. Returns when they began.}
+	Sound words = Game.GetFormFromFile(ID_FINAL_SOUND, PLUGIN) as Sound
+	Int played = 0
+	If words
+		played = words.Play(self)
+	EndIf
+	Debug.Notification("When the Keepers smile at you... remember me. I was the First. You will not be the last.")
+	Debug.Trace("ZNC Zen: his last words (sound " + words + ", instance " + played + ")")
+	Return Utility.GetCurrentRealTime()
+EndFunction
+
+Function BurstDir(Int i, Int aiCount)
+	{BurstV = point i of aiCount spread over a sphere (a golden-angle spiral).}
+	If !BurstV
+		BurstV = new Float[3]
+	EndIf
+	Float z = 1.0 - 2.0 * (i + 0.5) / aiCount
+	Float r = Math.Sqrt(1.0 - z * z)
+	Float a = i * 137.508
+	BurstV[0] = r * Math.Sin(a)
+	BurstV[1] = r * Math.Cos(a)
+	BurstV[2] = z
+EndFunction
+
+Int Function DeathBlast(ObjectReference akAt)
+	{His explosion (curator 2026-12-07 night: "explode in white and black light"; after the 23:04 test: "use the spell
+	 effect for Arcane Cross"; after the next: "it needs to burst from Zen in the air not on the floor below him"):
+	 Arcane Cross's explosion (Ghostlight's _BL_ExpFlare, Grand Cross 0x86C's impact) bursting from his chest where he
+	 floats, and the dragon priest's black smoke bursts on a sphere round it. OnZenBurst deletes the marker in its own
+	 thread. Before: the same flare on the floor under him (one build); a white flash (LIGH 0xE9F) with Enderal's
+	 Shatter Soul burst redrawn in white (EXPL 0xEB0), seen as the room lighting up white (23:04); the fight's motes
+	 thrown out (22:08), the same; three explosion copies drawn as purple and blue boxes (21:36).}
+	Form cross = Game.GetFormFromFile(ID_CROSS_BURST, HIEROPHANT)
+	Form dark = Game.GetFormFromFile(ID_DARK_BURST, "Skyrim.esm")
+	Int n = 0
+	If cross
+		akAt.PlaceAtMe(cross)                     ; at his chest: before the smoke loop moves the marker
+		n += 1
+	Else
+		Debug.Trace("ZNC Zen: no Arcane Cross explosion (" + HIEROPHANT + " not loaded?)")
+	EndIf
+	Float ax = akAt.GetPositionX()
+	Float ay = akAt.GetPositionY()
+	Float az = akAt.GetPositionZ()
+	Int i = 0
+	While i < BLAST_DARK && dark
+		BurstDir(i, BLAST_DARK)
+		Float dx = BurstV[0] * BLAST_DARK_REACH   ; read before any native call
+		Float dy = BurstV[1] * BLAST_DARK_REACH
+		Float dz = BurstV[2] * BLAST_DARK_REACH
+		akAt.SetPosition(ax + dx, ay + dy, az + dz)
+		akAt.PlaceAtMe(dark)
+		n += 1
+		i += 1
+	EndWhile
+	BurstMark = akAt
+	RegisterForModEvent("ZNC_ZenBurst", "OnZenBurst")
+	SendModEvent("ZNC_ZenBurst")
+	Return n
+EndFunction
+
+Event OnZenBurst(String asEventName, String asStrArg, Float afNumArg, Form akSender)
+	{The explosion's marker deleted once its bursts are under way (explosions end by themselves; a marker, no actor:
+	 no Retire).}
+	ObjectReference mark = BurstMark
+	BurstMark = None
+	Utility.Wait(5.0)
+	If mark
+		mark.Delete()
+	EndIf
+	Debug.Trace("ZNC Zen: his death's explosion marker deleted")
+EndEvent
 
 Function ResetFight()
 	{The player left mid-fight: everything as it was, and he waits again (no intro the second time).}
@@ -1106,7 +1476,7 @@ Function LeaveHover()
 	 SureAI's Father fight ends its float; 7 is refused as invalid), free to move.}
 	Hovering = False
 	StopTranslation()
-	Debug.SendAnimationEvent(self, "IdleForceDefaultState")
+	Debug.SendAnimationEvent(self, "IdleForceDefaultState")  ; never IdleNocturnal_Exit: a state with no way out (RiseStart)
 	SetMotionType(1)
 	SetDontMove(False)
 EndFunction
@@ -1143,6 +1513,9 @@ Function PlaceMotes()
 	 candle pedestals along the carpet; by the nave columns until the 17:48 test). A Second of the Unsent stands
 	 warded but for a window after the player touches the mote of night (MoteTouched); it moves to another bowl
 	 (MoveBlack). Faded in without waiting: Enable(True) holds the script for each fade (21 s for the sixteen).}
+	If Stage >= 5
+		Return
+	EndIf
 	ObjectReference hub = GetLinkedRef(Hub())
 	Form white = Game.GetFormFromFile(ID_MOTE_WHITE, PLUGIN)
 	Form glow = Game.GetFormFromFile(ID_MOTE_WHITE_LIGHT, PLUGIN)
@@ -1162,6 +1535,10 @@ Function PlaceMotes()
 		i += 1
 	EndWhile
 	BlackAt = -1
+	If Stage >= 5
+		ClearMotes()                              ; his death came while they were placed
+		Return
+	EndIf
 	MoveBlack()
 EndFunction
 
@@ -1291,6 +1668,9 @@ EndFunction
 Function Ward(Actor akSecond)
 	{Curator 2026-12-05: a Second "is immune to all damage" (a ghost) with Dark Hierophant's swords round it until the
 	 player touches the mote of night.}
+	If akSecond == self && Stage >= 5
+		Return                                    ; his death has begun
+	EndIf
 	akSecond.SetGhost(True)
 	Spell ward = Game.GetFormFromFile(ID_WARD_SPEL, PLUGIN) as Spell
 	If ward
@@ -1396,8 +1776,11 @@ Function Stage4WardTick(Float afNow)
 	 him: the eight motes over the fire bowls, his ward of blades (a ghost: nothing harms him) until the player touches
 	 the mote of night; WARD_WINDOW s to strike, then the blades return and the mote moves, and every MOTE_MOVE_EVERY s
 	 while the ward stands. Placed once per stage 4 (ZenWardSet), so a save from before this build gets them too.}
-	If Busy || IsDead() || IsBleedingOut()
+	If Busy || Stage >= 5 || IsDead() || IsBleedingOut()
 		Return
+	EndIf
+	If Busy || Stage >= 5                         ; again: the calls above wait on the game, and his death came in the
+		Return                                    ; 22:08 test while one of them waited (the ward went back on him)
 	EndIf
 	If !ZenWardSet
 		ZenWardSet = True
@@ -1408,7 +1791,7 @@ Function Stage4WardTick(Float afNow)
 		Debug.Trace("ZNC Zen: stage 4: the motes placed and the ward of blades on him; the mote of night over bowl " + BlackAt)
 		Return
 	EndIf
-	If !SecondWarded && WardBackAt > 0.0 && afNow >= WardBackAt
+	If !SecondWarded && WardBackAt > 0.0 && afNow >= WardBackAt && Stage < 5
 		WardBackAt = 0.0
 		Ward(self)
 		Spell gone = Game.GetFormFromFile(ID_NIGHT_SPEL, PLUGIN) as Spell
@@ -1424,10 +1807,85 @@ Function Stage4WardTick(Float afNow)
 EndFunction
 
 Function DropRef(ObjectReference akRef)
-	If akRef
+	If akRef as Actor
+		Retire(akRef, False)
+	ElseIf akRef
 		akRef.Disable()
 		akRef.Delete()
 	EndIf
+EndFunction
+
+Function Retire(ObjectReference akRef, Bool abDust)
+	{An actor out of the fight: out of combat and disabled now (in dust if it stands), deleted DELETE_GRACE later
+	 (PurgeRetired, every tick). Never deleted at once (crash 2026-12-07 21:00:55, stage 2, Hall of the First: a ranged
+	 Lost One's combat "find cover" search ran on the pathing thread after its actor was gone; its combat controller
+	 looked up its own attacker handle, got nothing and read through it, SkyrimSE.exe+06ADD27, ID 37929 from ID 44397,
+	 no null check. FreeSlot deleted a fallen one's body the moment its slot was reused, 3 s before.) A disabled
+	 reference keeps its handle, so such a search finds its actor. The list is filled before the first native call:
+	 Retire runs on several threads (the tick, the raise and cleanup workers).}
+	If !akRef
+		Return
+	EndIf
+	Float now = Utility.GetCurrentRealTime()
+	If !Retired
+		Retired = new ObjectReference[128]
+		RetiredAt = new Float[128]
+		RetiredN = 0
+	EndIf
+	Bool listed = RetiredN < Retired.Length
+	If listed
+		Retired[RetiredN] = akRef
+		RetiredAt[RetiredN] = now
+		RetiredN += 1
+	EndIf
+	Actor a = akRef as Actor
+	If a && !a.IsDead()
+		If abDust && !a.IsDisabled()
+			DustAt(a)
+		EndIf
+		a.StopCombat()
+	EndIf
+	akRef.Disable()
+	If !listed
+		Debug.Trace("ZNC Zen: the retired list is full (" + RetiredN + "): " + akRef + " stays disabled, never deleted")
+	EndIf
+EndFunction
+
+Function PurgeRetired(Float afNow)
+	{Deletes the retired actors whose grace is over (or from an earlier launch: real time starts at 0 again). The list
+	 is compacted before the first native call, then the picked ones are deleted.}
+	If !Retired || RetiredN <= 0
+		Return
+	EndIf
+	ObjectReference[] due = new ObjectReference[128]
+	Int dueN = 0
+	Int keep = 0
+	Int i = 0
+	Int n = RetiredN
+	While i < n
+		ObjectReference r = Retired[i]
+		Float at = RetiredAt[i]
+		If r && (afNow - at >= DELETE_GRACE || afNow < at)
+			due[dueN] = r
+			dueN += 1
+		ElseIf r
+			Retired[keep] = r
+			RetiredAt[keep] = at
+			keep += 1
+		EndIf
+		i += 1
+	EndWhile
+	i = keep
+	While i < n
+		Retired[i] = None
+		i += 1
+	EndWhile
+	RetiredN = keep
+	i = 0
+	While i < dueN
+		due[i].Delete()
+		i += 1
+	EndWhile
 EndFunction
 
 ; ---- music
@@ -1659,7 +2117,8 @@ Function RaiseDead(Int aiCount, Int aiCap)
 	EndIf
 	Int made = 0
 	Int c = 0
-	While c < aiCount && LivingSummons() < aiCap && Living() < TOTAL_CAP
+	Int gen = WorkGen
+	While c < aiCount && LivingSummons() < aiCap && Living() < TOTAL_CAP && gen == WorkGen && !Busy
 		Int slot = FreeSlot(Summons)
 		If slot < 0
 			c = aiCount
@@ -1671,10 +2130,15 @@ Function RaiseDead(Int aiCount, Int aiCap)
 				m.MoveTo(hub, Spot[0], Spot[1], FloorOffset(hub, Spot[0], Spot[1]) + 20.0, False)
 				m.SetDisplayName("Risen Predecessor", True)
 				m.Enable(True)
-				Rise_FX(m)
-				m.StartCombat(target)
-				Summons[slot] = m
-				made += 1
+				If gen != WorkGen || IsDead()
+					DropRef(m)                        ; a shift or his death came during the fade
+					c = aiCount
+				Else
+					Rise_FX(m)
+					m.StartCombat(target)
+					Summons[slot] = m
+					made += 1
+				EndIf
 			EndIf
 			c += 1
 		EndIf
@@ -1712,16 +2176,25 @@ Function SummonEchoes(Int aiCount, Bool abBark)
 		Return
 	EndIf
 	Int c = 0
+	Int gen = WorkGen
 	While c < aiCount && Living() < TOTAL_CAP
 		Int slot = FreeSlot(Echoes)
 		If slot >= 0
-			Echoes[slot] = PlaceEcho(eb, hub, target)
+			Actor placed = PlaceEcho(eb, hub, target)
+			If gen != WorkGen || IsDead()
+				DropRef(placed)                       ; a shift or his death came during the fade
+				Return
+			EndIf
+			Echoes[slot] = placed
 		EndIf
 		c += 1
 	EndWhile
 	Int i = 0
 	While i < Echoes.Length
 		Actor e2 = Echoes[i]
+		If gen != WorkGen || IsDead()
+			Return
+		EndIf
 		If e2 && !e2.IsDead()
 			If !ArmEcho(e2, blade, target)
 				Actor again = PlaceEcho(eb, hub, target)
@@ -1766,8 +2239,7 @@ Bool Function ArmEcho(Actor akEcho, Weapon akBlade, Actor akTarget)
 	EndWhile
 	If !akEcho.Is3DLoaded()
 		Debug.Trace("ZNC Zen: an Echo has no 3D after " + waited + " s (disabled " + akEcho.IsDisabled() + ", dead " + akEcho.IsDead() + ", " + (GetDistance(akEcho) as Int) + " from him, cell " + akEcho.GetParentCell() + ")")
-		akEcho.Disable()
-		akEcho.Delete()
+		Retire(akEcho, False)
 		Return False
 	EndIf
 	If akBlade && akEcho.GetEquippedWeapon() != akBlade
@@ -1786,7 +2258,7 @@ Function AoeVolley(Int aiCount)
 	Actor target = GetCombatTarget()
 	Spell sp = Game.GetFormFromFile(ID_RETRIBUTION, HIEROPHANT) as Spell
 	Form empty = Game.GetFormFromFile(0x0B79FF, "Skyrim.esm")               ; FXEmptyActivator
-	If !target || target.IsDead() || !sp || !empty
+	If !target || target.IsDead() || !sp || !empty || Busy
 		Return
 	EndIf
 	LightKeyword()                                ; his storms never hurt him or his Echoes
@@ -1796,7 +2268,7 @@ Function AoeVolley(Int aiCount)
 	Float ty = target.GetPositionY()
 	Float tz = target.GetPositionZ()
 	Int i = 0
-	While i < aiCount && i < 3
+	While i < aiCount && i < 3 && Stage < 5
 		Float ox = 0.0
 		Float oy = 0.0
 		If i > 0
@@ -2443,10 +2915,14 @@ Keyword Function Hub()
 EndFunction
 
 Function SayLine(Int aiGate)
-	{A scripted line: the gate global opens its INFO (GetIsID Zen + the gate), Say picks it (the Lightborn's SayLine).}
+	{A scripted line: the gate global opens its INFO (GetIsID Zen + the gate), Say picks it (the Lightborn's SayLine).
+	 Never once his death has begun: in the 22:08 test an Echo worker's "We are the Unsent. We are many." ran over it.}
+	If Stage >= 5
+		Return
+	EndIf
 	GlobalVariable gate = Game.GetFormFromFile(ID_SAYGATE, PLUGIN) as GlobalVariable
 	Topic t = Game.GetFormFromFile(ID_TOPIC0 + aiGate - 1, PLUGIN) as Topic
-	If !gate || !t || IsDead()
+	If !gate || !t || IsDead() || Stage >= 5
 		Return
 	EndIf
 	gate.SetValue(aiGate)
@@ -2505,65 +2981,96 @@ Int Function RemoveOld(Int aiId)
 EndFunction
 
 Function EchoSlain(Actor akEcho, Actor akKiller)
-	{Curator 2026-12-05: an Echo the player kills heals him by a quarter of his Health. The Echo's death events call this
-	 (ZNC_ZenEchoScript, bound in PlaceEcho). HoldHealth is held off while it lands; the healed Health is his new ceiling.}
-	If akKiller != Game.GetPlayer()
-		Debug.Trace("ZNC Zen: an Echo fell to " + akKiller + ", not the player: no heal")
-		Return
+	{An Echo's death (ZNC_ZenEchoScript, bound in PlaceEcho). It healed him by a quarter of his Health until the
+	 curator's 2026-12-07 rework ("make the clones no longer heal Zen though"): cutting them down is now what lets the
+	 player's blows hurt him (EchoBond).}
+	Int left = 0
+	Int i = 0
+	While i < Echoes.Length
+		If Echoes[i] && Echoes[i] != akEcho && !Echoes[i].IsDead() && !Echoes[i].IsDisabled()
+			left += 1
+		EndIf
+		i += 1
+	EndWhile
+	Debug.Trace("ZNC Zen: an Echo fell to " + akKiller + "; " + left + " stand")
+	If left == 0 && Stage >= 3 && Stage <= 4 && !IsDead()
+		Debug.Notification("The Echoes are gone: your blows no longer heal Zen. More come in " + (ECHO_EVERY as Int) + " seconds.")
 	EndIf
-	If Stage < 3 || Stage > 4 || Busy || IsDead() || IsBleedingOut()
-		Debug.Trace("ZNC Zen: the player slew an Echo; no heal now (stage " + Stage + ", busy " + Busy + ", bleeding out " + IsBleedingOut() + ")")
+EndFunction
+
+Function EchoBond(String asWhere)
+	{Curator 2026-12-07: "hits against Zen when he has clones active heal him. the goal of stage 3 and 4 is to now kill
+	 the clones so you can deal damage properly". While one of his Echoes stands (stages 3-4), the Health he lost since
+	 the last look comes back BOND_HEAL times over: each blow heals him by what it cost him. Called on every hit, by
+	 HoldHealth on a loss the hit event has not reached yet (and burns), and on a bleedout.}
+	If Stage < 3 || Stage > 4 || Busy || IsDead() || LivingEchoes() == 0
 		Return
 	EndIf
 	Float hp = GetActorValue("Health")
+	If LastHp <= 0.0
+		LastHp = hp
+		Return
+	EndIf
+	Float lost = LastHp - hp
+	If lost < 0.5
+		Return
+	EndIf
 	Float pct = GetActorValuePercentage("Health")
 	Float full = StageMax
-	If pct > 0.01
+	If pct > 0.01 && hp > 0.0
 		full = hp / pct
 	EndIf
-	Float heal = full * ECHO_HEAL
+	Float heal = lost * BOND_HEAL
 	If hp + heal > full
 		heal = full - hp
 	EndIf
-	If heal <= 0.0
-		Debug.Trace("ZNC Zen: the player slew an Echo; he is at full Health")
-		Return
-	EndIf
 	HealGrace = Utility.GetCurrentRealTime() + 1.0
-	RestoreActorValue("Health", heal)
+	If heal > 0.0
+		RestoreActorValue("Health", heal)
+	EndIf
 	LastHp = GetActorValue("Health")
 	HealGrace = 0.0
-	Debug.Trace("ZNC Zen: the player slew an Echo: +" + (heal as Int) + " Health (" + (hp as Int) + " -> " + (LastHp as Int) + " of " + (full as Int) + ")")
+	BondHits += 1
+	BondSum += lost
+	If !BondHinted
+		BondHinted = True
+		Debug.Notification("While his Echoes stand, your blows heal Zen. Cut the Echoes down.")
+	EndIf
+	Float now = Utility.GetCurrentRealTime()
+	If now >= NextBondTrace
+		Debug.Trace("ZNC Zen: an Echo stands (" + LivingEchoes() + "): " + BondHits + " blows healed him, " + (BondSum as Int) + " lost given back x" + BOND_HEAL + " (last by " + asWhere + ", " + (hp as Int) + " -> " + (LastHp as Int) + " of " + (full as Int) + ")")
+		BondHits = 0
+		BondSum = 0.0
+		NextBondTrace = now + 3.0
+	EndIf
+EndFunction
+
+Int Function EchoCount()
+	{The Echoes a stage keeps (Shift places them, FightTick tops them up every ECHO_EVERY s).}
+	If Stage == 4
+		Return 3
+	EndIf
+	Return 2
 EndFunction
 
 Function HealLinkTick()
 	{Curator 2026-12-07: "if the player uses Light magic to heal, it also heals Zen by at a 50% reduced rate", "on stage
-	 3 and 4", "actually make it any source of healing". Each tick of stages 3-4, the Health the player got back since
-	 the last tick (spells, potions, food, abilities, regeneration) heals him by HEAL_LINK of it. Counted as the drop in
-	 the player's missing Health: Arcane Fever and Fortify Health move maximum and current together and count nothing.
-	 Held off HoldHealth as an Echo's heal is; the healed Health is his new ceiling.}
+	 3 and 4", "actually make it any source of healing", "Half the HP". The heal watch (its own thread) sums the Health
+	 the player gets back; each tick passes HEAL_LINK of it on to him. The first build counted only a net gain per 0.5 s
+	 tick, which the blows and storms landing on the player in the same tick hid (18:35 test: nothing). Held off
+	 HoldHealth as the bond's heal is; the healed Health is his new ceiling. Every pass is traced.}
 	Actor player = Game.GetPlayer()
-	If Stage < 3 || Stage > 4 || Busy || IsDead() || IsBleedingOut() || player.IsDead() || player.GetParentCell() != GetParentCell()
-		HealLinkOn = False
+	If Stage < 3 || Stage > 4 || IsDead() || player.IsDead()
+		HealPending = 0.0
 		Return
 	EndIf
-	Float php = player.GetActorValue("Health")
-	Float ppct = player.GetActorValuePercentage("Health")
-	If ppct <= 0.0
-		HealLinkOn = False
+	HealWatchKeep()
+	Float gain = HealPending
+	HealPending = 0.0
+	If Busy || IsBleedingOut() || player.GetParentCell() != GetParentCell() || gain < 0.5
 		Return
 	EndIf
-	Float missing = php / ppct - php
-	If missing < 0.0
-		missing = 0.0
-	EndIf
-	Float gain = LastMissing - missing
-	Bool counted = HealLinkOn && gain > 0.05
-	HealLinkOn = True
-	LastMissing = missing
-	If !counted
-		Return
-	EndIf
+	HealSeenSum += gain
 	Float hp = GetActorValue("Health")
 	Float pct = GetActorValuePercentage("Health")
 	Float full = StageMax
@@ -2574,35 +3081,117 @@ Function HealLinkTick()
 	If hp + heal > full
 		heal = full - hp
 	EndIf
-	If heal <= 0.0
-		Return
+	If heal > 0.0
+		HealGrace = Utility.GetCurrentRealTime() + 1.0
+		RestoreActorValue("Health", heal)
+		LastHp = GetActorValue("Health")
+		HealGrace = 0.0
+		HealLinkSum += heal
 	EndIf
-	HealGrace = Utility.GetCurrentRealTime() + 1.0
-	RestoreActorValue("Health", heal)
-	LastHp = GetActorValue("Health")
-	HealGrace = 0.0
-	HealLinkSum += heal
-	If HealLinkSum >= 25.0 || gain >= 40.0
-		Debug.Trace("ZNC Zen: the player's healing heals him too: +" + (HealLinkSum as Int) + " since the last line (this tick the player +" + (gain as Int) + ", he " + (hp as Int) + " -> " + (LastHp as Int) + " of " + (full as Int) + ")")
+	Float now = Utility.GetCurrentRealTime()
+	If now >= NextHealTrace
+		Debug.Trace("ZNC Zen: the player healed " + (HealSeenSum as Int) + "; it healed him " + (HealLinkSum as Int) + " (now " + (GetActorValue("Health") as Int) + " of " + (full as Int) + ")")
+		HealSeenSum = 0.0
 		HealLinkSum = 0.0
+		NextHealTrace = now + 2.0
 	EndIf
 EndFunction
 
-Float Function FinalLine()
-	{Says his last words; the seconds it took them to begin, -1 if they did not within FINAL_BEGIN_WAIT.}
-	BegunGate = 0
-	EndedGate = 0
-	SayLine(LINE_FINAL)
-	Float w = 0.5                                 ; SayLine waits half a second
-	While BegunGate != LINE_FINAL && w < FINAL_BEGIN_WAIT
-		Utility.Wait(0.25)
-		w += 0.25
-	EndWhile
-	If BegunGate == LINE_FINAL
-		Return w
+Function HealWatchKeep()
+	{The heal watch runs while stages 3-4 last; a lost one (a load ends every thread) is started again.}
+	Float now = Utility.GetCurrentRealTime()
+	If now - HealWatchBeat < 2.0 && now >= HealWatchBeat
+		Return
 	EndIf
-	Return -1.0
+	HealWatchBeat = now
+	RegisterForModEvent("ZNC_ZenHealWatch", "OnZenHealWatch")
+	SendModEvent("ZNC_ZenHealWatch")
 EndFunction
+
+Event OnZenHealWatch(String asEventName, String asStrArg, Float afNumArg, Form akSender)
+	{Every HEAL_SAMPLE s the player's Health: a rise beyond any rise of the maximum (Fortify Health) is healing (spells,
+	 potions, food, regeneration); a fall of the maximum (Arcane Fever) counts nothing.}
+	HealWatchGen += 1
+	Int gen = HealWatchGen
+	Actor player = Game.GetPlayer()
+	Float cur = player.GetActorValue("Health")
+	Float most = player.GetActorValueMax("Health")
+	Debug.Trace("ZNC Zen: the heal watch starts (stage " + Stage + ", the player " + (cur as Int) + " of " + (most as Int) + ")")
+	While gen == HealWatchGen && Stage >= 3 && Stage <= 4 && !IsDead()
+		Utility.Wait(HEAL_SAMPLE)
+		HealWatchBeat = Utility.GetCurrentRealTime()
+		Float c2 = player.GetActorValue("Health")
+		Float m2 = player.GetActorValueMax("Health")
+		Float raised = m2 - most
+		If raised < 0.0
+			raised = 0.0
+		EndIf
+		Float gain = c2 - cur - raised
+		If gain > 0.0 && !player.IsDead()
+			HealPending += gain
+		EndIf
+		cur = c2
+		most = m2
+	EndWhile
+EndEvent
+
+; ---- his workers: the Echoes, the dead and the storms are placed in their own threads (mod events to himself). Each
+; waits on fades (Enable(True)) and 3D, and inside his tick those waits held him still: the 18:35 test's Echoes took 13 s
+; (18:35:43-56) at the start of stage 3, with no rush, press or swing (curator 2026-12-07: "at the start of stage 3 Zen
+; just stands still for quite some time before moving"). One of each at a time; ResetClocks frees a lost one.
+
+Function EchoesAsync(Int aiCount, Bool abBark)
+	Float now = Utility.GetCurrentRealTime()
+	If aiCount <= 0 || (EchoesRunning && now - EchoesSince < WORKER_STALE && now >= EchoesSince)
+		Return
+	EndIf
+	EchoesRunning = True
+	EchoesSince = now
+	EchoesBark = abBark
+	RegisterForModEvent("ZNC_ZenEchoes", "OnZenEchoes")
+	SendModEvent("ZNC_ZenEchoes", "", aiCount as Float)
+EndFunction
+
+Event OnZenEchoes(String asEventName, String asStrArg, Float afNumArg, Form akSender)
+	Int gen = WorkGen
+	SummonEchoes(afNumArg as Int, EchoesBark)
+	If gen == WorkGen
+		EchoesRunning = False
+	EndIf
+EndEvent
+
+Function RaiseAsync(Int aiCount, Int aiCap)
+	Float now = Utility.GetCurrentRealTime()
+	If RaiseRunning && now - RaiseSince < WORKER_STALE && now >= RaiseSince
+		Return
+	EndIf
+	RaiseRunning = True
+	RaiseSince = now
+	RaiseCap = aiCap
+	RegisterForModEvent("ZNC_ZenRaise", "OnZenRaise")
+	SendModEvent("ZNC_ZenRaise", "", aiCount as Float)
+EndFunction
+
+Event OnZenRaise(String asEventName, String asStrArg, Float afNumArg, Form akSender)
+	RaiseDead(afNumArg as Int, RaiseCap)
+	RaiseRunning = False
+EndEvent
+
+Function AoeAsync()
+	Float now = Utility.GetCurrentRealTime()
+	If AoeRunning && now - AoeSince < WORKER_STALE && now >= AoeSince
+		Return
+	EndIf
+	AoeRunning = True
+	AoeSince = now
+	RegisterForModEvent("ZNC_ZenAoe", "OnZenAoe")
+	SendModEvent("ZNC_ZenAoe", "", 2.0)
+EndFunction
+
+Event OnZenAoe(String asEventName, String asStrArg, Float afNumArg, Form akSender)
+	AoeVolley(afNumArg as Int)
+	AoeRunning = False
+EndEvent
 
 Function LineBegan(Int aiGate)
 	{A scripted line began: its INFO's fragment (ZNC_ZenLineInfo) calls this with the line's gate (LINE_*).}
@@ -2633,7 +3222,7 @@ Function CombatBark(Int aiLine)
 EndFunction
 
 Function BarkTick(Float afNow)
-	If afNow < NextCombatBark || IsDead()
+	If afNow < NextCombatBark || Stage >= 5 || IsDead()
 		Return
 	EndIf
 	GlobalVariable ready = Game.GetFormFromFile(ID_BARK_READY, PLUGIN) as GlobalVariable
@@ -2707,7 +3296,9 @@ Function ResetClocks(Float afNow)
 	NextRush = afNow + 2.0
 	NextSummon = afNow + 3.0
 	NextAoe = afNow + 5.0
-	NextEcho = afNow + 10.0
+	If NextEcho > 0.0
+		NextEcho = afNow + ECHO_EVERY             ; none stands: a whole wait again after a load
+	EndIf
 	NextBolt = afNow + 2.0
 	NextSecond = afNow + 3.0
 	NextBark = afNow
@@ -2716,6 +3307,13 @@ Function ResetClocks(Float afNow)
 	LastSwing = afNow
 	LastTick = afNow
 	NextMoteMove = afNow + MOTE_MOVE_EVERY
+	EchoesRunning = False                         ; a load ends every worker thread
+	RaiseRunning = False
+	AoeRunning = False
+	HealWatchBeat = 0.0
+	HealWatchGen += 1
+	HealPending = 0.0
+	NextHealTrace = afNow
 	If WardBackAt > 0.0
 		WardBackAt = afNow + WARD_WINDOW          ; a save made inside a window: a whole window again
 	EndIf
@@ -2749,8 +3347,8 @@ Int Function FreeSlot(Actor[] akList)
 		If a == None
 			Return i
 		ElseIf a.IsDead()
-			a.Delete()                                     ; a fallen one's body goes when its slot is needed again
-			akList[i] = None
+			akList[i] = None                               ; a fallen one's body goes when its slot is needed again,
+			Retire(a, False)                               ; deleted only DELETE_GRACE later (the 21:00:55 crash)
 			Return i
 		EndIf
 		i += 1
@@ -2792,41 +3390,165 @@ Int Function LivingEchoes()
 EndFunction
 
 Function ClearSummons()
+	WorkGen += 1
 	If Summons
 		Int i = 0
 		While i < Summons.Length
 			If Summons[i]
-				If !Summons[i].IsDead()
-					DustAt(Summons[i])
-				EndIf
-				Summons[i].Disable()                     ; the fallen too: twenty bodies a stage would pile up
-				Summons[i].Delete()
+				Actor fallen = Summons[i]
 				Summons[i] = None
+				Retire(fallen, True)                     ; the fallen too: twenty bodies a stage would pile up
 			EndIf
 			i += 1
 		EndWhile
 	EndIf
 	If Second
-		If !Second.IsDead()
-			DustAt(Second)
-			Second.Disable()
-			Second.Delete()
-		EndIf
+		Actor s2 = Second
 		Second = None
+		If !s2.IsDead()
+			Retire(s2, True)
+		EndIf
 	EndIf
 EndFunction
 
+Function Doom(ObjectReference akRef)
+	{To the cleanup worker (CleanupAsync); a full list (never in practice) drops it here.}
+	If !akRef
+		Return
+	EndIf
+	If !Doomed
+		Doomed = new ObjectReference[64]
+		DoomedN = 0
+	EndIf
+	If DoomedN < Doomed.Length
+		Doomed[DoomedN] = akRef
+		DoomedN += 1
+	Else
+		DropRef(akRef)
+	EndIf
+EndFunction
+
+Function DoomEchoes()
+	WorkGen += 1
+	If !Echoes
+		Return
+	EndIf
+	Int i = 0
+	While i < Echoes.Length
+		Doom(Echoes[i])
+		Echoes[i] = None
+		i += 1
+	EndWhile
+EndFunction
+
+Function DoomSummons()
+	{ClearSummons for the shift: the dead he raised and a living Second to the worker.}
+	WorkGen += 1
+	If Summons
+		Int i = 0
+		While i < Summons.Length
+			Doom(Summons[i])
+			Summons[i] = None
+			i += 1
+		EndWhile
+	EndIf
+	If Second && !Second.IsDead()
+		Doom(Second)
+	EndIf
+	Second = None
+EndFunction
+
+Function DoomMotes()
+	{ClearMotes for the shift: the motes, their glows, the mote of night and its light to the worker.}
+	Int i = 0
+	If MoteRefs
+		While i < MoteRefs.Length
+			Doom(MoteRefs[i])
+			MoteRefs[i] = None
+			i += 1
+		EndWhile
+	EndIf
+	i = 0
+	If MoteGlows
+		While i < MoteGlows.Length
+			Doom(MoteGlows[i])
+			MoteGlows[i] = None
+			i += 1
+		EndWhile
+	EndIf
+	Doom(BlackMote)
+	BlackMote = None
+	Doom(BlackLight)
+	BlackLight = None
+	BlackAt = -1
+	SecondWarded = False
+	WardBackAt = 0.0
+	ZenWardSet = False
+	Spell night = Game.GetFormFromFile(ID_NIGHT_SPEL, PLUGIN) as Spell
+	If night
+		Game.GetPlayer().RemoveSpell(night)
+	EndIf
+	Spell ownWard = Game.GetFormFromFile(ID_WARD_SPEL, PLUGIN) as Spell
+	If ownWard && HasSpell(ownWard)
+		RemoveSpell(ownWard)
+	EndIf
+EndFunction
+
+Function DoomDark(ObjectReference[] akDark)
+	Int i = 0
+	While i < akDark.Length
+		Doom(akDark[i])
+		i += 1
+	EndWhile
+EndFunction
+
+Function CleanupAsync(String asWhy)
+	If DoomedN <= 0
+		Return
+	EndIf
+	RegisterForModEvent("ZNC_ZenCleanup", "OnZenCleanup")
+	SendModEvent("ZNC_ZenCleanup", asWhy)
+EndFunction
+
+Event OnZenCleanup(String asEventName, String asStrArg, Float afNumArg, Form akSender)
+	{Disables and deletes what Doom listed, in its own thread (each call waits on the game; 2026-12-07 night): actors in
+	 dust, the rest faded.}
+	ObjectReference[] mine = Doomed
+	Int n = DoomedN
+	Doomed = new ObjectReference[64]
+	DoomedN = 0
+	If !mine || n <= 0
+		Return
+	EndIf
+	Float t0 = Utility.GetCurrentRealTime()
+	Int i = 0
+	While i < n
+		ObjectReference r = mine[i]
+		If r
+			Actor a = r as Actor
+			If a
+				Retire(a, True)                   ; in dust, deleted only DELETE_GRACE later (the 21:00:55 crash)
+			Else
+				r.DisableNoWait(True)
+				r.Delete()
+			EndIf
+		EndIf
+		i += 1
+	EndWhile
+	Debug.Trace("ZNC Zen: cleared " + n + " (" + asStrArg + ") in " + (Utility.GetCurrentRealTime() - t0) + " s, in their own thread")
+EndEvent
+
 Function ClearEchoes()
+	WorkGen += 1
 	If !Echoes
 		Return
 	EndIf
 	Int i = 0
 	While i < Echoes.Length
 		If Echoes[i]
-			DustAt(Echoes[i])
-			Echoes[i].Disable()
-			Echoes[i].Delete()
+			Actor e = Echoes[i]
 			Echoes[i] = None
+			Retire(e, True)
 		EndIf
 		i += 1
 	EndWhile

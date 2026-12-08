@@ -26,6 +26,7 @@ import build_ritual                       # noqa: E402
 import roster                             # noqa: E402
 import zen                                # noqa: E402
 import build_lore                         # noqa: E402
+import undead_copies                      # noqa: E402
 
 ALL = sys.argv[1]
 PLUGINS_TXT = 'E:/Zenderal/profiles/Ultra/plugins.txt'
@@ -88,8 +89,8 @@ def main():
         assert edid in by_edid, ('unknown NPC EditorID', edid)
         return by_edid[edid]
 
-    def winner_text(edid):
-        fk = edid_fk(edid)
+    def winner_text(edid, fk=None):
+        fk = fk or edid_fk(edid)
         fid, plugin = fk.split(':', 1)
         tail = f' - {fid}_{plugin}.yaml'
         hit = None
@@ -130,7 +131,11 @@ def main():
             assert not (race and race.group(1).endswith(':mihailancientskeletons.esp')), (e, 'Mihail skeleton')
             assert src != 'mihailancientskeletonsesp', (e, 'won by Mihail')
             undead[e] = edid_fk(e)
-            print(f'  undead T{tier} {e:36} {edid_fk(e):28} wins: {src}')
+            if e in roster.UNDEAD_COPIES:                  # a unique in its loot (Selna's Vizor): our own copy
+                local, copy_edid, strip = roster.UNDEAD_COPIES[e]
+                tpl = re.search(r'^Template: (\S+)', t, re.M).group(1)
+                undead[e] = undead_copies.write_copy(t, winner_text(e, tpl)[1], local, copy_edid, strip)
+            print(f'  undead T{tier} {e:36} {undead[e]:28} wins: {src}')
     # the ritual circles (build_ritual.py) and Zen, First of the Unsent (zen.py)
     by_tier = {t: [undead[e] for e in roster.UNDEAD[t]] for t in roster.UNDEAD}
     build_ritual.build(by_tier, counts)

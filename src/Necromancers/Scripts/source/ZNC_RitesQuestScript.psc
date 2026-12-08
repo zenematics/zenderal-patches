@@ -473,32 +473,26 @@ Function ZenDead()
 		SetStage(30)
 		SetObjectiveCompleted(30)
 	EndIf
-	OpenExit(True)
+	ShutExit()
+	Debug.Notification("Zen is dead. The rift on the west stairs will take you back.")
+	Debug.Trace("ZNC rites: Zen is dead; the rift back opens")
 EndFunction
 
-; the hall's exit (08-build-hall.py): placed disabled, its gold light follows it (enable parent)
-Function OpenExit(Bool abShow)
+; The hall's exit before his circle (08-build-hall.py's HALL_EXIT, placed disabled, its gold light following it) is
+; retired: it opened as he died and took the player out as they walked to his body (curator 2026-12-07 night: "you
+; need to be able to loot the body and leave at your own pace via the portal we had before, it should only be active
+; as a portal after you kill Zen"). The rift back, where they came in, is the way out (ZNC_RiftScript asks ZenBeaten).
+Function ShutExit()
 	ObjectReference way = Game.GetFormFromFile(HALL_EXIT, HALL_PLUGIN) as ObjectReference
-	If !way
-		Debug.Trace("ZNC rites: no hall exit (" + HALL_PLUGIN + " missing or older than the exit)", 1)
-		Return
+	If way && !way.IsDisabled()
+		way.Disable()
+		Debug.Trace("ZNC rites: the retired hall exit shut (" + way + ")")
 	EndIf
-	If !way.IsDisabled()
-		Return
-	EndIf
-	way.EnableNoWait(True)
-	If abShow
-		Place(ID_DARK_BURST, way)
-		Debug.Notification("Zen is dead. Before his circle, a way back to the Sun Temple has opened.")
-	EndIf
-	Debug.Trace("ZNC rites: the hall's exit is open (" + way + ", shown " + abShow + ")")
 EndFunction
 
-; ZNC_RiftScript (the hall's rift back, once a load): Zen beaten in a save from before the exit
+; ZNC_RiftScript (the hall's rift back, once a load): a save where the exit opened (the 2026-12-06 build)
 Function CheckExit()
-	If ZenBeaten()
-		OpenExit(False)
-	EndIf
+	ShutExit()
 EndFunction
 
 Bool Function ZenBeaten()

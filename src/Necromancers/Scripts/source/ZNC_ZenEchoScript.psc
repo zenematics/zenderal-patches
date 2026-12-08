@@ -16,6 +16,7 @@ Float Property STRIKE_LEAD = 240.0 AutoReadOnly
 Float Property DASH_EVERY_MIN = 4.0 AutoReadOnly
 Float Property DASH_EVERY_MAX = 6.0 AutoReadOnly
 Float Property TICK = 0.5 AutoReadOnly
+Float Property DELETE_GRACE = 20.0 AutoReadOnly
 
 Bool Gone
 Bool Told
@@ -163,6 +164,10 @@ Function Vanish(String asWhy)
 	If burst && Is3DLoaded()
 		PlaceAtMe(burst)
 	EndIf
+	StopCombat()
 	Disable(True)
+	; deleted only DELETE_GRACE later (2026-12-07 21:00:55 crash: a combat pathing search ran on after its actor was
+	; deleted and read through the empty handle); this is the Echo's own death event thread, so it can wait
+	Utility.Wait(DELETE_GRACE)
 	Delete()
 EndFunction

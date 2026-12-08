@@ -1,11 +1,11 @@
 Scriptname ZNC_RiftScript extends ObjectReference
 {Zenderal - Necromancers: the rift to Zen's hall (tools/build_ritual.py, tools/08-build-hall.py). Outdoors it is the
- way in (ZNC_Rites opens it where the last Second of the Unsent fell); inside the hall it is the way back out, and
- the hall's EXIT (HALL_EXIT, enabled as Zen dies) leads to the real Sun Temple; the way back stays shut while Zen
- lives (2026-12-06). The portal mesh has no collision, so
+ way in (ZNC_Rites opens it where the last Second of the Unsent fell); inside the hall it is the way back out, shut
+ while Zen lives (2026-12-06). The hall's EXIT before his circle (HALL_EXIT, 2026-12-06) is retired: it took the player
+ out as they walked to his body; one a save opened shuts itself and sends nobody. The portal mesh has no collision, so
  the crosshair can never target it: the player walks INTO it instead. While loaded, it checks every TICK s; it arms
- once the player has been farther than ARM away (so arriving beside it never sends them straight back; nobody arrives
- at the exit: EXIT_ARM) and sends them on within STEP.}
+ once the player has been farther than ARM away (so arriving beside it never sends them straight back) and sends them
+ on within STEP.}
 
 String Property PLUGIN = "Zenderal - Necromancers.esp" AutoReadOnly
 String Property HALL_PLUGIN = "Zenderal - Necromancers Hall.esp" AutoReadOnly
@@ -15,7 +15,6 @@ Int Property HALL_EXIT = 0x8F7 AutoReadOnly      ; 08-build-hall.py's exit (asse
 Float Property TICK = 0.5 AutoReadOnly
 Float Property STEP = 90.0 AutoReadOnly          ; the portal's mouth, measured from its origin at the ground
 Float Property ARM = 220.0 AutoReadOnly
-Float Property EXIT_ARM = 140.0 AutoReadOnly
 
 Bool Armed
 Bool Going
@@ -38,24 +37,25 @@ Event OnUpdate()
 		Return
 	EndIf
 	Bool isExit = IsExit()
+	If isExit
+		Disable()                       ; retired (ZNC_RitesQuestScript.ShutExit)
+		Debug.Trace("ZNC Rift: the retired hall exit shuts itself")
+		Return
+	EndIf
 	If !Checked
 		Checked = True
 		Cell here = GetParentCell()
 		If !isExit && here && here.IsInterior()
 			ZNC_RitesQuestScript rites = Game.GetFormFromFile(ID_QUEST, PLUGIN) as ZNC_RitesQuestScript
 			If rites
-				rites.CheckExit()       ; Zen beaten in a save from before the exit: open it now
+				rites.CheckExit()       ; a save where the retired exit opened: shut it
 			EndIf
 		EndIf
 	EndIf
 	Actor player = Game.GetPlayer()
 	Float d = player.GetDistance(self)
 	If !Armed
-		If isExit
-			Armed = d > EXIT_ARM
-		Else
-			Armed = d > ARM
-		EndIf
+		Armed = d > ARM
 	ElseIf d < STEP && !Going
 		Going = True
 		Send()
@@ -77,8 +77,7 @@ Function Send()
 		Return
 	EndIf
 	If IsExit()
-		rites.ToTemple()
-		Return
+		Return                          ; retired: never a way out again
 	EndIf
 	Cell here = GetParentCell()
 	If here && here.IsInterior()
