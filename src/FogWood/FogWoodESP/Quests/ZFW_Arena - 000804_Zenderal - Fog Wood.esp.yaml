@@ -735,13 +735,13 @@ Objectives:
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Wave <Global=ZFW_CurrentWave>: <Global=ZFW_WaveSize> Fleshless Lost Ones'
+    Value: 'Wave <Global=ZFW_CurrentWave>: <Global=ZFW_WaveSize> The Undead Host'
   Targets: []
 - Index: 11
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Wave <Global=ZFW_CurrentWave>: <Global=ZFW_WaveSize> Lost Ones'
+    Value: 'Wave <Global=ZFW_CurrentWave>: <Global=ZFW_WaveSize> Beasts of the Heartland'
   Targets: []
 - Index: 12
   Flags: []
@@ -759,7 +759,7 @@ Objectives:
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Wave <Global=ZFW_CurrentWave>: <Global=ZFW_WaveSize> Arps'
+    Value: 'Wave <Global=ZFW_CurrentWave>: <Global=ZFW_WaveSize> Arps of the Marsh'
   Targets: []
 - Index: 15
   Flags: []
@@ -777,7 +777,7 @@ Objectives:
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Wave <Global=ZFW_CurrentWave>: <Global=ZFW_WaveSize> Fleshless Host'
+    Value: 'Wave <Global=ZFW_CurrentWave>: <Global=ZFW_WaveSize> The Undead Host'
   Targets: []
 - Index: 18
   Flags: []
@@ -789,7 +789,7 @@ Objectives:
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Wave <Global=ZFW_CurrentWave>: <Global=ZFW_WaveSize> Pus Beetles'
+    Value: 'Wave <Global=ZFW_CurrentWave>: <Global=ZFW_WaveSize> Sands of the Powder Desert'
   Targets: []
 - Index: 20
   Flags: []
@@ -801,13 +801,13 @@ Objectives:
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Wave <Global=ZFW_CurrentWave>: <Global=ZFW_WaveSize> Spiders'
+    Value: 'Wave <Global=ZFW_CurrentWave>: <Global=ZFW_WaveSize> Wardens of the Starling Vault'
   Targets: []
 - Index: 22
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Wave <Global=ZFW_CurrentWave>: <Global=ZFW_WaveSize> Hunting Cats'
+    Value: 'Wave <Global=ZFW_CurrentWave>: <Global=ZFW_WaveSize> Vatyr Beastmasters'
   Targets: []
 - Index: 23
   Flags: []
@@ -819,19 +819,19 @@ Objectives:
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Wave <Global=ZFW_CurrentWave>: <Global=ZFW_WaveSize> Cave Trolls'
+    Value: 'Wave <Global=ZFW_CurrentWave>: <Global=ZFW_WaveSize> Entropists and their Oorbayas'
   Targets: []
 - Index: 25
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Wave <Global=ZFW_CurrentWave>: <Global=ZFW_WaveSize> Bears'
+    Value: 'Wave <Global=ZFW_CurrentWave>: <Global=ZFW_WaveSize> Beasts of the Frostcliffs'
   Targets: []
 - Index: 26
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Wave <Global=ZFW_CurrentWave>: <Global=ZFW_WaveSize> Spirits'
+    Value: 'Wave <Global=ZFW_CurrentWave>: <Global=ZFW_WaveSize> The Restless Dead'
   Targets: []
 - Index: 27
   Flags: []
@@ -855,7 +855,7 @@ Objectives:
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Wave <Global=ZFW_CurrentWave>: <Global=ZFW_WaveSize> Ice Bears'
+    Value: 'Wave <Global=ZFW_CurrentWave>: <Global=ZFW_WaveSize> The Fog''s Legion'
   Targets: []
 - Index: 31
   Flags: []
@@ -885,19 +885,19 @@ Objectives:
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Wave <Global=ZFW_CurrentWave>: <Global=ZFW_WaveSize> Restless Spirits'
+    Value: 'Wave <Global=ZFW_CurrentWave>: <Global=ZFW_WaveSize> The Unsent''s Host'
   Targets: []
 - Index: 50
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Wave <Global=ZFW_CurrentWave>: <Alias=ZFW_Spawn01> leads <Global=ZFW_WaveSize> Fleshless Lost Ones'
+    Value: 'Wave <Global=ZFW_CurrentWave>: <Alias=ZFW_Spawn01> leads <Global=ZFW_WaveSize> The Undead Host'
   Targets: []
 - Index: 51
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Wave <Global=ZFW_CurrentWave>: <Alias=ZFW_Spawn01> leads <Global=ZFW_WaveSize> Lost Ones'
+    Value: 'Wave <Global=ZFW_CurrentWave>: <Alias=ZFW_Spawn01> leads <Global=ZFW_WaveSize> Beasts of the Heartland'
   Targets: []
 - Index: 52
   Flags: []
@@ -915,7 +915,7 @@ Objectives:
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Wave <Global=ZFW_CurrentWave>: <Alias=ZFW_Spawn01> leads <Global=ZFW_WaveSize> Arps'
+    Value: 'Wave <Global=ZFW_CurrentWave>: <Alias=ZFW_Spawn01> leads <Global=ZFW_WaveSize> Arps of the Marsh'
   Targets: []
 - Index: 55
   Flags: []
@@ -933,7 +933,7 @@ Objectives:
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Wave <Global=ZFW_CurrentWave>: <Alias=ZFW_Spawn01> leads <Global=ZFW_WaveSize> Fleshless Host'
+    Value: 'Wave <Global=ZFW_CurrentWave>: <Alias=ZFW_Spawn01> leads <Global=ZFW_WaveSize> The Undead Host'
   Targets: []
 - Index: 58
   Flags: []
@@ -945,7 +945,7 @@ Objectives:
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Wave <Global=ZFW_CurrentWave>: <Alias=ZFW_Spawn01> leads <Global=ZFW_WaveSize> Pus Beetles'
+    Value: 'Wave <Global=ZFW_CurrentWave>: <Alias=ZFW_Spawn01> leads <Global=ZFW_WaveSize> Sands of the Powder Desert'
   Targets: []
 - Index: 60
   Flags: []
@@ -957,13 +957,13 @@ Objectives:
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Wave <Global=ZFW_CurrentWave>: <Alias=ZFW_Spawn01> leads <Global=ZFW_WaveSize> Spiders'
+    Value: 'Wave <Global=ZFW_CurrentWave>: <Alias=ZFW_Spawn01> leads <Global=ZFW_WaveSize> Wardens of the Starling Vault'
   Targets: []
 - Index: 62
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Wave <Global=ZFW_CurrentWave>: <Alias=ZFW_Spawn01> leads <Global=ZFW_WaveSize> Hunting Cats'
+    Value: 'Wave <Global=ZFW_CurrentWave>: <Alias=ZFW_Spawn01> leads <Global=ZFW_WaveSize> Vatyr Beastmasters'
   Targets: []
 - Index: 63
   Flags: []
@@ -975,19 +975,19 @@ Objectives:
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Wave <Global=ZFW_CurrentWave>: <Alias=ZFW_Spawn01> leads <Global=ZFW_WaveSize> Cave Trolls'
+    Value: 'Wave <Global=ZFW_CurrentWave>: <Alias=ZFW_Spawn01> leads <Global=ZFW_WaveSize> Entropists and their Oorbayas'
   Targets: []
 - Index: 65
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Wave <Global=ZFW_CurrentWave>: <Alias=ZFW_Spawn01> leads <Global=ZFW_WaveSize> Bears'
+    Value: 'Wave <Global=ZFW_CurrentWave>: <Alias=ZFW_Spawn01> leads <Global=ZFW_WaveSize> Beasts of the Frostcliffs'
   Targets: []
 - Index: 66
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Wave <Global=ZFW_CurrentWave>: <Alias=ZFW_Spawn01> leads <Global=ZFW_WaveSize> Spirits'
+    Value: 'Wave <Global=ZFW_CurrentWave>: <Alias=ZFW_Spawn01> leads <Global=ZFW_WaveSize> The Restless Dead'
   Targets: []
 - Index: 67
   Flags: []
@@ -1011,7 +1011,7 @@ Objectives:
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Wave <Global=ZFW_CurrentWave>: <Alias=ZFW_Spawn01> leads <Global=ZFW_WaveSize> Ice Bears'
+    Value: 'Wave <Global=ZFW_CurrentWave>: <Alias=ZFW_Spawn01> leads <Global=ZFW_WaveSize> The Fog''s Legion'
   Targets: []
 - Index: 71
   Flags: []
@@ -1041,7 +1041,7 @@ Objectives:
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Wave <Global=ZFW_CurrentWave>: <Alias=ZFW_Spawn01> leads <Global=ZFW_WaveSize> Restless Spirits'
+    Value: 'Wave <Global=ZFW_CurrentWave>: <Alias=ZFW_Spawn01> leads <Global=ZFW_WaveSize> The Unsent''s Host'
   Targets: []
 - Index: 90
   Flags: []

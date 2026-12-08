@@ -1,5 +1,5 @@
 """Generate the Fog Wood arena records into src/FogWood/FogWoodESP/: the quest, the Fogbound Stone, the arena
-faction, the wave THEMES (one creature kind per wave) grouped into tiers, the two werewolf bases, the potions,
+faction, the wave THEMES (mixed packs of one region's creatures since 2026-12-08; one kind per wave before) grouped into tiers, the two werewolf bases, the potions,
 the pack-size globals, the wave globals and the message boxes.
 
 The space itself (worldspace, navmesh, markers, the exit stone's placed ref) comes from tools/01; the scripts in
@@ -8,7 +8,9 @@ core), 0x4000-0x40FF (themes: 5 records each), 0x4100-0x4101 (werewolves). The c
 
 A theme (curator, 2026-11-05: "waves should all be part of the same faction - skeleton wave, goblin wave etc",
 "Liches when the waves are Lost One / undead, Arp shamans with goblins, werewolves with wolves") is a FormList of
-five entries the script reads by index: [0] regulars (one kind), [1] elites, [2] bosses, [3] a MESG whose name is
+five entries the script reads by index: [0] regulars (one kind until 2026-12-08, since then a region's mix: curator,
+"more varied with different enemies grouped into themes"; an entry that is itself a FormList - the UNSENT_* lists - is one
+weighted entry the script picks inside), [1] elites, [2] bosses, [3] a MESG whose name is
 shown ("Wave 4: 22 Fleshless Lost Ones"), [4] a GlobalVariable scaling the pack size (trolls, bears, giants come
 in smaller packs). Tier FormLists hold the themes a wave number may draw from; a theme may sit in several tiers.
 
@@ -127,7 +129,12 @@ ID_PACKS = {1.0: (0x813, 'ZFW_PackFull'), 0.5: (0x814, 'ZFW_PackHalf'), 0.35: (0
 # 0x80D ZFW_HealthPotions (was ZFW_Potions), 0x817 ZFW_ManaPotions
 ID_THEMES_ALL, ID_WAVE_SIZE = 0x818, 0x819   # every theme in order (objective index = theme index); the wave's pack size
 ID_ELITE_CAPS = {2: (0x83D, 'ZFW_EliteCapTwo')}   # a theme list's optional [5]: a GlobalFloat capping its elites (2026-12-07, curator:
-ELITE_CAP = {'Spirits': 2, 'RestlessSpirits': 2}  # Crystal Ghosts "maybe 1 or 2 as elites never an entire horde"; the Ice Storm monks too)
+ELITE_CAP = {'Haunted': 2, 'Frostcliff': 2}      # Crystal Ghosts "maybe 1 or 2 as elites never an entire horde"; the Ice Storm monks and the Frost Crawler too)
+# 2026-12-08 (curator: mixed themes; "make sure they don't attack each other, make them not damage each other only the player
+# and player summons / companions"): three FormLists the script fills at run start with the Unsent's NPC records from
+# Zenderal - Necromancers.esp (empty here: no master; ZFW_ArenaQuest.FillUnsent / PickBase), and the hidden perk every spawn
+# gets in Prepare: weapon and spell damage x0 against a target in the arena faction (IgnoreFriendlyHits only stopped the fight).
+ID_UNSENT_REGULARS, ID_UNSENT_ELITES, ID_UNSENT_LORDS, ID_HORDE_PERK = 0x83E, 0x83F, 0x840, 0x841
 # Quest objectives = the wave banner (curator, 2026-11-06: "large in the centre screen like the quest text"): the
 # script shows objective OBJ_WAVE0 + theme index (or OBJ_BOSS0 + index on a boss wave) with text replacement
 # <Global=ZFW_CurrentWave>, <Global=ZFW_WaveSize> and <Alias=ZFW_Spawn01> (the boss fills alias 1).
@@ -168,6 +175,7 @@ STONE_MODEL = r'Clutter\PowerShrines\PowerShrine01\ShadowStone.nif'   # Skyrim -
 WEREWOLF = '%06X:%s' % (ID_WEREWOLF, PLUGIN)
 WEREWOLF_ALPHA = '%06X:%s' % (ID_WEREWOLF_ALPHA, PLUGIN)
 WEREWOLF_YOUNG = '%06X:%s' % (ID_WEREWOLF_YOUNG, PLUGIN)
+UNSENT_REGULARS, UNSENT_ELITES, UNSENT_LORDS = ['%06X:%s' % (i, PLUGIN) for i in (ID_UNSENT_REGULARS, ID_UNSENT_ELITES, ID_UNSENT_LORDS)]
 LORD30, LORD38, LORD55 = '1278CD' + SK, '13CA4B' + SK, '036531' + SK     # Lord of the Lost Ones (the lich)
 ARP_SHAMAN = '0B5266' + SK            # _18E_ArpSchamane_Aggressive
 GROTESQUE20, GROTESQUE50 = '150387' + SK, '02320C' + SK
@@ -176,16 +184,20 @@ STAMINA_POTION = '11A52F' + SK      # 02E_Ausdauertrank, Fortify Stamina Potion 
 
 # (edid, shown name, tiers, pack scale, regulars, elites, bosses)
 THEMES = [
-    ('Skeletons', 'Fleshless Lost Ones', [1, 2], 1.0,
-     # only bases whose WINNING record keeps the vanilla SkeletonRace (Lost Ones Revised re-races the rest onto
-     # Mihail's, which crashed Enemy Density's hordes twice: EnemyDensity.md)
-     ['0672C8' + SK, '02F48E' + FS, '0FE46B' + SK, '048388' + SK, '02F4C7' + FS],
-     ['107183' + SK],                                   # Conjured Guardian L25 (vanilla race)
-     ['107183' + SK]),
-    ('LostOnes', 'Lost Ones', [1], 1.0,
-     ['046EDC' + SK, '046EEC' + SK, '0849A3' + SK, '09286C' + SK, '092873' + SK],
-     [LORD30],
-     [GROTESQUE20, LORD38]),
+    # 2026-12-08 (curator: waves "more varied with different enemies grouped into themes ... Undead can be a mix of skeletons,
+    # lost ones and Unsent (at higher waves)"): the undead host in three tiers (UndeadHost1/2/3). Fleshless = only bases whose
+    # WINNING record keeps the vanilla SkeletonRace (Lost Ones Revised re-races the rest onto Mihail's, which crashed Enemy
+    # Density's hordes twice: EnemyDensity.md); the Unsent arrive through the UNSENT_* lists in UndeadHost3 and the Legion.
+    ('UndeadHost1', 'The Undead Host', [1, 2], 1.0,
+     ['0672C8' + SK, '02F48E' + FS, '0FE46B' + SK, '048388' + SK, '046EDC' + SK, '046EEC' + SK, '09286C' + SK, '092873' + SK],   # fleshless + Lost Ones
+     ['107183' + SK, LORD30],
+     [LORD38, GROTESQUE20]),
+    # the curator's woodland (2026-12-08: "Wood Elementals, Bears, other woodland nature enemies"); the Forest Elemental
+    # 11AAC6 is Morala's (AbSpriggan: no frost); bears and trolls were their own 0.5 / 0.35 waves until then
+    ('Woodland', 'Beasts of the Heartland', [2, 3], 0.7,
+     ['11AAC6' + SK, '04D9C6' + SK, '0E142A' + SK, '07B30B' + SK, '0FE4B3' + SK, '016C6B' + SK, '07BCCB' + SK, '08F719' + SK, '13BFB8' + SK],   # Forest Elemental L26, bears, wolves, moss crawlers, hunting cats
+     ['1356A3' + SK, '13F526' + SK, '0FE48B' + SK],    # Cave Troll L33, Powerful Brown Bear, Shadow Stalker L22
+     ['13E0F9' + SK]),                                  # Lion
     ('Goblins', 'Goblins', [1], 1.0,
      ['000810' + GB, '000811' + GB, '000812' + GB, '000833' + GB, '000835' + GB, '00083A' + GB],
      [ARP_SHAMAN],
@@ -196,9 +208,9 @@ THEMES = [
      ['07B30B' + SK, '0FE4B3' + SK, WEREWOLF_YOUNG, WEREWOLF_YOUNG],
      [WEREWOLF],
      [WEREWOLF_ALPHA]),
-    ('Arps', 'Arps', [2], 1.0,
-     ['0B5270' + SK, '0B5272' + SK, '0B5274' + SK, '0EB408' + SK],
-     [ARP_SHAMAN],
+    ('ArpMarsh', 'Arps of the Marsh', [2, 3], 1.0,
+     ['0B5270' + SK, '0B5272' + SK, '0B5274' + SK, '0EB408' + SK, '016C6B' + SK, '07BCCB' + SK, '01CB69' + SK],   # Arps with the marsh's moss crawlers
+     [ARP_SHAMAN, '046EE4' + SK, '1356C6' + SK],       # shaman, Moss Crawler Mothers L9 / L35
      ['0ADFA2' + SK]),                                  # Tomb Guardian (L35 Arp)
     ('GoblinWarband', 'Goblin Warband', [2], 1.0,
      ['00083B' + GB, '00083A' + GB, '000812' + GB, '000835' + GB, '000847' + GB, '000847' + GB],   # berserkers, skirmishers, archers, durzogs
@@ -208,50 +220,53 @@ THEMES = [
      ['0C675A' + SK, '0C6762' + SK, '0C6760' + SK, '1105CE' + SK, '1105CC' + SK, '11C3F4' + SK],
      [LORD30],
      [LORD38, GROTESQUE20]),
-    ('FleshlessHost', 'Fleshless Host', [2, 3], 1.0,
-     ['02F4CB' + FS, '02F4C8' + FS, '02F4CC' + FS, '02F4C6' + FS, '090BBE' + SK, '02F4C9' + FS, '090BBF' + SK, '02F4C7' + FS],
-     ['107183' + SK],
-     [LORD30]),
+    ('UndeadHost2', 'The Undead Host', [2, 3], 1.0,
+     ['02F4CB' + FS, '02F4C8' + FS, '02F4CC' + FS, '090BBE' + SK, '0C675A' + SK, '0C6762' + SK, '0C6760' + SK, '1105CE' + SK],   # fleshless warband + Lost One warband
+     [LORD30, LORD38],
+     [LORD38, GROTESQUE20]),
     ('Vatyrs', 'Vatyrs', [2], 1.0,
      ['0BF5D1' + SK, '0BF5D0' + SK, '0BF5CF' + SK, '102A1A' + SK, '110623' + SK, '110626' + SK],
      ['102A1B' + SK],                                   # Vatyr Leader L24
      ['12EBEA' + SK]),                                  # Vatyr Leader L35
-    ('PusBeetles', 'Pus Beetles', [2], 0.7,
-     ['0FEC83' + SK],
-     ['1337A8' + SK],
-     ['1337A8' + SK]),
+    ('PowderDesert', 'Sands of the Powder Desert', [3, 4], 1.0,
+     ['090BB9' + SK, '04BB66' + SK, '090BBB' + SK, '090BBD' + SK, '090A0F' + SK, '06A2DF' + SK, '093C96' + SK, '0FEC83' + SK],   # withered Lost Ones + their mage, desert spiders, a pus beetle
+     [LORD38, '1337A8' + SK],
+     ['06A2E0' + SK]),                                  # Desert Spider Queen
     ('WitheredLostOnes', 'Withered Lost Ones', [3, 5], 1.0,
      ['090BB9' + SK, '04BB66' + SK, '090BBA' + SK, '090BBB' + SK, '090BBC' + SK, '090BBD' + SK, '04BB61' + SK, '090A0F' + SK],
      [LORD38],
      [GROTESQUE50]),
-    ('Spiders', 'Spiders', [3], 1.0,
-     ['06A2DF' + SK, '093C96' + SK],
-     ['150248' + SK],                                   # Frost Crawler
-     ['06A2E0' + SK]),                                  # Desert Spider Queen
-    ('HuntingCats', 'Hunting Cats', [3], 0.7,
-     ['08F719' + SK, '13BFB8' + SK, '0FE48B' + SK, '08F71C' + SK],
-     ['13E0F9' + SK],                                   # Lion
-     ['13E0F9' + SK]),
+    ('StarlingVault', 'Wardens of the Starling Vault', [4, 5], 0.7,
+     ['12D9FF' + SK, '0365F6' + SK, '13CDD5' + SK, '023325' + SK],   # Starling spiders L20 / L35 (shock), sentinels L30 / L45
+     ['13E148' + SK],                                   # Starling Centurion L35
+     ['036613' + SK]),                                  # Starling Centurion L50
+    ('Beastmasters', 'Vatyr Beastmasters', [2, 3], 1.0,
+     ['0BF5D1' + SK, '0BF5D0' + SK, '0BF5CF' + SK, '07B30B' + SK, '0FE4B3' + SK, '08F719' + SK],   # Vatyrs with their wolves and a hunting cat
+     ['102A1B' + SK, '0FE48B' + SK],                    # Vatyr Leader L24, Shadow Stalker
+     ['12EBEA' + SK]),                                  # Vatyr Leader L35
     ('SnowWolves', 'Snow Wolves and Werewolves', [3, 4, 5], 1.0,
      ['0D942E' + SK, '15017E' + SK, '0D9751' + SK, WEREWOLF, WEREWOLF, WEREWOLF],
      [WEREWOLF_ALPHA],
      [WEREWOLF_ALPHA]),
-    ('CaveTrolls', 'Cave Trolls', [3], 0.35,
-     ['0316A2' + SK, '0E73E8' + SK, '12EBDC' + SK],
-     ['1356A3' + SK],
-     ['1356A3' + SK]),
-    ('Bears', 'Bears', [3], 0.5,
-     ['04D9C6' + SK, '11C3BC' + SK],
-     ['0D9404' + SK],                                   # Ice Bear L29
-     ['13F526' + SK]),                                  # Powerful Brown Bear
+    # EGO's Oorbaya summoners (13B954 / 047DDC; the base-record 047D94 casts Ice Spike and stays out), the creeps they call,
+    # bandit thralls to stand in front; the summoned Oorbayas are the casters' commanded actors, outside the arena faction
+    ('Entropists', 'Entropists and their Oorbayas', [4], 0.7,
+     ['13B954' + SK, '047DDC' + SK, '14932F' + SK, '046EA6' + SK, '02F48D' + FS, '02F547' + FS, '02F554' + FS],   # summoners L30, Oorbaya creeps L40, thralls L20
+     ['1357B7' + SK, '13C1A2' + SK],                    # L30 / L33 Wild Mages
+     ['047D92' + SK]),                                  # the L30 Wild Mage who summons Oorbayas
+    # AbBearSnow / AbTrollFrost are frost RESISTANCE abilities: none of these deals frost damage (the Frost Crawler's bite
+    # is a frost slow, so it is an elite under the cap)
+    ('Frostcliff', 'Beasts of the Frostcliffs', [4, 5], 0.5,
+     ['0D942E' + SK, '15017E' + SK, '0D9404' + SK, '150126' + SK, '11A49C' + SK, '022BD3' + SK, '0B580E' + SK],   # snow wolves, ice bears, ice trolls, an old mammoth
+     ['150248' + SK, '152B49' + SK],                    # Frost Crawler (capped at 2), Glacier Hound
+     ['047D95' + SK, '150159' + SK]),                   # Ice Troll L50, Old Mammoth L55
     # 2026-12-07 (curator: "we should never have every enemy doing frost damage as it completely just removes the players
-    # stamina, remove Crystal Spectres from the waves, you have maybe 1 or 2 as elites"): the three regulars were all frost
-    # (Ancestral Spirit = WispRace with NPCWispVolley's Ice Volley + frost slow; Crystal Ghost L20/L30 = IceWraithRace) and
-    # the elites/boss the L40 Crystal Ghost. Now two Guardian Ghosts (melee, SkeletonRace) to one Ancestral Spirit, the L40
-    # Crystal Ghost only as an elite and at most two of them (ELITE_CAP), the revenant Ghostly Monk as the boss.
-    ('Spirits', 'Spirits', [4], 1.0,
-     ['107183' + SK, '107183' + SK, '0B631B' + SK],     # Guardian Ghost L25 x2, Ancestral Spirit L25
-     ['150190' + SK],                                   # Crystal Ghost L40, capped at 2
+    # stamina, remove Crystal Spectres from the waves, you have maybe 1 or 2 as elites"): the Crystal Ghost L40 (IceWraithRace)
+    # only as an elite, at most two (ELITE_CAP). 2026-12-08: the Spirits and Restless Spirits waves merged into one haunted mix
+    # of ghosts and Lost Ones; two of eight regulars cast frost (the Ancestral Spirit's Ice Volley, one Apothecarius's Ice Spike).
+    ('Haunted', 'The Restless Dead', [3, 4], 1.0,
+     ['107183' + SK, '107183' + SK, '0B631B' + SK, '106869' + SK, '106866' + SK, '0C675A' + SK, '0C6762' + SK, '046EEC' + SK],   # Guardian Ghosts, Ancestral Spirit, Apothecarii, Lost Ones
+     ['150190' + SK, '141FEE' + SK],                    # Crystal Ghost L40, Monk (ghost) L40 (Frostwind): both under the cap
      ['141FF0' + SK]),                                  # Ghostly Monk L40 (revenant)
     ('VatyrWarband', 'Vatyr Warband', [4], 1.0,
      ['12E284' + SK, '12E287' + SK, '12EBD5' + SK],
@@ -266,10 +281,10 @@ THEMES = [
      ['022B83' + SK, '022B84' + SK, '022B85' + SK],
      ['022B8B' + SK],
      ['022B8B' + SK]),
-    ('IceBears', 'Ice Bears', [5], 0.5,
-     ['0D9404' + SK, '150126' + SK],
-     ['150126' + SK],
-     ['152B49' + SK]),                                  # Glacier Hound
+    ('FogLegion', "The Fog's Legion", [5], 0.7,
+     ['022B83' + SK, '022B84' + SK, GROTESQUE20, LORD30, '1105CE' + SK, '12E284' + SK, UNSENT_REGULARS],   # elder Vatyrs, a grotesque, a lord, Lost One / Vatyr warband, the Unsent
+     [LORD38, '022B8B' + SK, UNSENT_ELITES],
+     [UNSENT_LORDS, LORD55]),
     ('Grotesques', 'Grotesque Lost Ones', [5], 0.35,
      [GROTESQUE20],
      [GROTESQUE50],
@@ -294,12 +309,13 @@ THEMES = [
       '048387' + SK, '02F4D4' + FS, '02F4FC' + FS],                                                 # L12 / L26 Wild Mages
      ['1357B7' + SK, '13C1A2' + SK],                   # L30 / L33 Wild Mages
      ['047D92' + SK]),                                 # L30 Wild Mage who summons Oorbayas
-    # casters behind melee, like the mages (curator 2026-11-06: the spectral wave was all mages too): 3 Conjured
-    # Guardians (melee ghost skeletons, vanilla race) to 2 Spectral Apothecarii in the pool
-    ('RestlessSpirits', 'Restless Spirits', [3, 4], 0.7,
-     ['107183' + SK, '107183' + SK, '107183' + SK, '106869' + SK, '106866' + SK],   # Conjured Guardian L25 x3, Apothecarius L23 x2
-     ['141FEE' + SK],                                  # Monk (ghost) L40: Ice Storm, so capped at 2 (ELITE_CAP, 2026-12-07)
-     ['141FF0' + SK]),
+    # the Unsent (Zenderal - Necromancers.esp, 2026-12-08): tier III necromancers, death knights, soulbinders and tier II squires /
+    # acolytes among the withered dead (the nested list three times in eight: ~3 in 8 spawns), tier IV as elites, a Second of
+    # the Unsent as the boss; the lists are empty in the plugin and filled at run start, so without that plugin the Enderal dead remain
+    ('UndeadHost3', "The Unsent's Host", [4, 5], 1.0,
+     ['090BB9' + SK, '090BBB' + SK, '090BBD' + SK, '04BB61' + SK, LORD30, UNSENT_REGULARS, UNSENT_REGULARS, UNSENT_REGULARS],
+     [LORD38, UNSENT_ELITES],
+     [UNSENT_LORDS, LORD55]),
 ]
 # Enderal's Health / Mana Potions Cheap, Standard, Quality, Exclusive (02E-05E_Genesungstrank / _Manatrank): the
 # script indexes them by wave (one tier every 4 waves). 01E_Lebenstrank is the Rancid one: never again.
@@ -364,6 +380,25 @@ def formlist(local, edid, items):
 def quoted(text):
     """A single-quoted YAML scalar: a plain one breaks on ': ' inside the text."""
     return "'" + text.replace("'", "''") + "'"
+
+
+def horde_perk():
+    """Hidden perk every spawn gets in ZFW_ArenaQuest.Prepare (2026-12-08, curator: mixed waves must "not damage each other,
+    only the player and player summons / companions"): Mod Attack Damage x0 and Mod Spell Magnitude x0 when the TARGET (tab 2
+    of both entry points: Perk Owner, Weapon / Spell, Target - Enderal's own Vandal perk 069D4D conditions the target on tab 2)
+    is in the arena faction. The faction (Ally to itself) and IgnoreFriendlyHits keep a stray hit from starting a fight; this
+    makes the hit do nothing. Shape: tools/07 temper_perk. Companions and summons are never in the faction."""
+    def cond(data, value):
+        return ['    - MutagenObjectType: ConditionFloat', '      Data:'] + ['        ' + d for d in data] + ['      ComparisonValue: %d' % value]
+    lines = ['FormKey: ' + fk(ID_HORDE_PERK), 'EditorID: ZFW_HordePerk', 'SkyrimMajorRecordFlags:', '- NotPlayable',
+             'Name:', '  TargetLanguage: English', '  Value: Fog Wood Horde',
+             'Description:', '  TargetLanguage: English', '  Value: The creatures of the fog cannot hurt each other.',
+             'NumRanks: 1', 'Hidden: True', 'Effects:']
+    for ep in ('ModAttackDamage', 'ModSpellMagnitude'):
+        lines += ['- MutagenObjectType: PerkEntryPointModifyValue', '  Conditions:', '  - RunOnTabIndex: 2', '    Conditions:']
+        lines += cond(['MutagenObjectType: GetInFactionConditionData', 'Faction: ' + fk(ID_FACTION)], 1)
+        lines += ['  EntryPoint: ' + ep, '  PerkConditionTabCount: 3', '  Modification: Multiply', '  Value: 0.0']
+    return lines
 
 
 def message(local, edid, text, buttons, name=None):
@@ -756,6 +791,9 @@ def main():
         assert tiers[t], 'tier %d has no theme' % t
         write(os.path.join(OUT, 'FormLists', 'ZFW_Tier%d - %06X_%s.yaml' % (t, local, PLUGIN)),
               formlist(local, 'ZFW_Tier%d' % t, tiers[t]))
+    for local, edid in ((ID_UNSENT_REGULARS, 'ZFW_UnsentRegulars'), (ID_UNSENT_ELITES, 'ZFW_UnsentElites'), (ID_UNSENT_LORDS, 'ZFW_UnsentLords')):
+        write(os.path.join(OUT, 'FormLists', '%s - %06X_%s.yaml' % (edid, local, PLUGIN)), formlist(local, edid, []))   # filled at run start: ZFW_ArenaQuest.FillUnsent
+    write(os.path.join(OUT, 'Perks', 'ZFW_HordePerk - %06X_%s.yaml' % (ID_HORDE_PERK, PLUGIN)), horde_perk())
     write(os.path.join(OUT, 'FormLists', 'ZFW_CachePotions - %06X_%s.yaml' % (ID_CACHE_POTIONS, PLUGIN)),
           formlist(ID_CACHE_POTIONS, 'ZFW_CachePotions', CACHE_POTIONS))
     write(os.path.join(OUT, 'Containers', 'ZFW_Chest - %06X_%s.yaml' % (ID_CHEST, PLUGIN)), chest_yaml())

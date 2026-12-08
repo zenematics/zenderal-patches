@@ -186,11 +186,13 @@ A `PATCH`x`PATCH` (6x6) cell arena, cells -3..2 on both axes (24,576 units squar
 - **Waves are themed hordes** (curator, 2026-11-05: "20+ skeletons", "waves should all be part of the same faction -
   skeleton wave, goblin wave etc"): each wave draws ONE theme from the tier for its number (`ZFW_Tier1-5
   0x807-0x80B` = waves 1-3 / 4-6 / 7-9 / 10-12 / 13+; a theme may sit in several tiers; the theme just fought is
-  re-rolled once). A theme `ZFW_Theme_<X> 0x4000+5n` is a FormList the script reads by index: [0] regulars (one kind),
+  re-rolled once). A theme `ZFW_Theme_<X> 0x4000+5n` is a FormList the script reads by index: [0] regulars (one kind until
+  2026-12-08, a region's mix since: see *Mixed themes* below; an entry that is itself a FormList is one weighted entry the
+  script picks inside, `PickBase`),
   [1] elites, [2] bosses, [3] a MESG whose `Name` is shown ("Wave 4: 22 Fleshless Lost Ones, 2 elite."), [4] a
   GlobalVariable scaling the pack (`ZFW_PackFull/Most/Half/Third 0x813/0x816/0x814/0x815` = 1 / 0.7 / 0.5 / 0.35:
   trolls, bears, giants, Lost One lords come in smaller packs), [5] (optional, 2026-12-07) a GlobalVariable capping
-  that theme's elites (`ZFW_EliteCapTwo 0x83D` = 2: the Spirits' Crystal Ghosts, the Restless Spirits' Ice Storm monks). Pack size `20 + 2*(wave-1)`, cap `MAX_SPAWNS` 30 (the
+  that theme's elites (`ZFW_EliteCapTwo 0x83D` = 2: The Restless Dead's Crystal Ghosts and Ice Storm monks, the Frostcliffs' Frost Crawlers). Pack size `20 + 2*(wave-1)`, cap `MAX_SPAWNS` 30 (the
   arrays hold 40; this many live actors with the list's physics, dismemberment and equipment-display plugins is
   untested), times the theme's scale, never under 6, spread over the 12 markers (shuffled; the second and third on a
   marker are offset up to 120 units). The 26 themes are the `THEMES` table in `tools/02` (below).
@@ -698,7 +700,9 @@ an open design question, not a bug of this build.
 | `0x839` | CLFM `ZFW_DakeyrasHair` (the preset's near-black hair) |
 | `0x83A`-`0x83B` | ARMA + ARMO `ZFW_DakeyrasCuirass`: the Tracker cuirass on the mask-hidden mesh copies (`tools/05`) |
 | `0x83C` | PACK `ZFW_DakeyrasSit`: `_DefaultSitLinkedRef` without the interrupts that stand him up |
-| `0x83D` | GLOB `ZFW_EliteCapTwo` = 2 (2026-12-07): a theme list's optional [5], caps that theme's elites (the Spirits' Crystal Ghosts, the Restless Spirits' Ice Storm monks); `0x83E`-`0x84F` free |
+| `0x83D` | GLOB `ZFW_EliteCapTwo` = 2 (2026-12-07): a theme list's optional [5], caps that theme's elites (The Restless Dead's Crystal Ghosts and Ice Storm monks, the Frostcliffs' Frost Crawlers) |
+| `0x83E`-`0x840` | FLSTs `ZFW_UnsentRegulars` / `_Elites` / `_Lords` (2026-12-08): empty in the plugin; `ZFW_ArenaQuest.FillUnsent` reverts them at run start and adds the Unsent's NPC records by FormID from `Zenderal - Necromancers.esp` when it is loaded (no master). Nested in the Unsent's Host and the Fog's Legion pools as one weighted entry each |
+| `0x841` | PERK `ZFW_HordePerk` (2026-12-08, hidden): Mod Attack Damage x0 + Mod Spell Magnitude x0 when the target (tab 2) is in `ZFW_ArenaFaction`; every spawn gets it in `Prepare`. `0x842`-`0x84F` free |
 | `0x850`-`0x88F` | the 64 cells |
 | `0x8B0`-`0x8EF` | their 64 landscapes |
 | `0x910`-`0x933` | the 36 navmeshes |
@@ -744,36 +748,58 @@ an open design question, not a bug of this build.
 A regeneration with the same `SEED` and parameters gives the same IDs. **Changing the patch size, the tree
 rules or the seed renumbers the refs**: fine while nothing ships, never after.
 
-## The themes (`THEMES` in `tools/02`, 2026-11-06)
+## The themes (`THEMES` in `tools/02`, 2026-11-06; twelve of them mixed on 2026-12-08)
+
+**Mixed themes (2026-12-08, curator: "make the Waves more varied with different enemies grouped into themes, for example
+instead of 30 bears it's Wood Elementals, Bears, other woodland nature enemies; Undead can be a mix of skeletons, lost
+ones and Unsent (at higher waves)" and "make sure they don't attack each other, make them not damage each other, only
+the player and player summons / companions").** Twelve table slots were rewritten in place (the theme FormList IDs
+`0x4000 + 5n` keep their slot): Fleshless Lost Ones, Lost Ones, Arps, Fleshless Host, Pus Beetles, Spiders, Hunting Cats,
+Cave Trolls, Bears, Spirits, Ice Bears and Restless Spirits became the rows marked **mixed** below; the single-kind
+bears, trolls, spiders, beetles and cats live on inside the mixes. The Unsent (`src/Necromancers`, their 54 NPC records
+carry only Enderal's `_00E_EPOnDeath`) cannot sit in a FormList without a master, so three empty lists (`0x83E`-`0x840`)
+are filled at run start by file name (`FillUnsent`: tier III necromancers / soulbinders / death knights / champions and
+tier II squires / acolytes as regulars, tier IV as elites, the two Seconds of the Unsent as lords; `FormList.Revert()`
+first, since runtime entries live in the save) and sit inside the pools as ONE weighted entry each; `PickBase` picks
+inside a nested list and re-rolls an empty one, so a profile without the Necromancers plugin gets Enderal's dead.
+Their Kata summons and the Entropists' Oorbayas are the casters' commanded actors, outside the arena faction (the corpse
+sweep does not know them; conjurations time out). **Not attacking each other was already the case**: `Prepare` strips
+every spawn's factions for `ZFW_ArenaFaction` (Ally to itself, Enemy to the player's), `IgnoreFriendlyHits`, Aggression 1,
+Assistance 0 - but a friendly hit still did its damage (a Lord's frost storm, an elemental's spray), so every spawn now
+also gets PERK `ZFW_HordePerk 0x841`: attack damage and spell magnitude x0 when the target is in the arena faction (tab
+2 of both entry points, as Enderal's Vandal perk `069D4D` conditions its target). Companions and summons are never in
+the faction. Frost audited per base (own + race `ActorEffect`, EGO's winning copies): `AbBearSnow` / `AbTrollFrost` are
+resistances; the Restless Dead's frost casters are two of eight regulars, the Frostcliffs' Frost Crawler an elite under
+the cap. Tiers now hold 4 / 10 / 10 / 9 / 9 themes. Unverified in game.
 
 | Tier (waves) | Theme | Regulars | Elites | Boss | Pack |
 |---|---|---|---|---|---|
-| 1 (1-3), 2 | Fleshless Lost Ones | vanilla-race skeletons L5-25 | Conjured Guardian | Conjured Guardian | 1 |
-| 1 | Lost Ones | `_08E`/`_14E`/`_16E` Lost Ones + mage | Lord of the Lost Ones L35 | Grotesque L20 / Lord L38 | 1 |
+| 1 (1-3), 2 | **mixed** The Undead Host (1) | 4 vanilla-race skeletons + 4 `_08E`-`_16E` Lost Ones | Conjured Guardian, Lord L35 | Lord L38 / Grotesque L20 | 1 |
+| 2, 3 | **mixed** Beasts of the Heartland | Forest Elemental `11AAC6` (Morala's, AbSpriggan), Brown / Young Brown Bear, 2 wolves, 2 moss crawlers, 2 hunting cats | Cave Troll L33, Powerful Brown Bear, Shadow Stalker | Lion | 0.7 |
 | 1 | Goblins | `ZEN_Goblin/Scout/Archer`, Mihail's goblin/archer/skirmisher | Arp Shaman | Goblin Chieftain | 1 |
 | 1 | Wolves and Werewolves | `_10E`/`_18E_Wolf` : 2 Young Werewolves (50/50, curator 2026-11-06) | Werewolf | Werewolf Alpha | 1 |
-| 2 (4-6) | Arps | `_17E_Arp01/02/03` + archer | Arp Shaman | Tomb Guardian (L35 Arp) | 1 |
+| 2 (4-6), 3 | **mixed** Arps of the Marsh | `_17E_Arp01/02/03` + archer, 2 moss crawlers + a young one | Arp Shaman, Moss Crawler Mothers L9 / L35 | Tomb Guardian (L35 Arp) | 1 |
 | 2 | Goblin Warband | berserkers, skirmishers, archers, 2x durzogs | Arp Shaman, Goblin Warlord | Goblin Chieftain | 1 |
 | 2 | Lost One Warband | `_20E`-`_26E` Lost Ones + archers | Lord L35 | Lord L38 / Grotesque L20 | 1 |
-| 2, 3 | Fleshless Host | `_25E_Skelett*` (FS), `_25E_Skelett03/02`, archer | Conjured Guardian | Lord L35 | 1 |
+| 2, 3 | **mixed** The Undead Host (2) | 3 `_25E_Skelett*` (FS) + `090BBE`, 4 `_20E`-`_26E` Lost One warband | Lord L35, Lord L38 | Lord L38 / Grotesque L20 | 1 |
 | 2 | Vatyrs | `_15E_VatyrVar01-03`, `_20E_Vatyr/02/03` | Vatyr Leader L24 | Vatyr Leader L35 | 1 |
-| 2 | Pus Beetles | `_20E_Pusbug` | `_31E_Pusbug` | `_31E_Pusbug` | 0.7 |
+| 3, 4 | **mixed** Sands of the Powder Desert | 4 Withered Lost Ones + their mage, Desert / Sand Spider, Pus Beetle | Lord L38, `_31E_Pusbug` | Desert Spider Queen | 1 |
 | 3 (7-9), 5 | Withered Lost Ones | `_30E_LostOneDesert01-06` + mage | Lord L38 | Grotesque L50 | 1 |
-| 3 | Spiders | Desert Spider, Sand Spider | Frost Crawler | Desert Spider Queen | 1 |
-| 3 | Hunting Cats | panthers, Shadow Deerstalker, Lioness | Lion | Lion | 0.7 |
+| 4, 5 | **mixed** Wardens of the Starling Vault | Starling Spiders L20 / L35 (shock), Starling Sentinels L30 / L45 | Starling Centurion L35 | Starling Centurion L50 | 0.7 |
+| 2, 3 | **mixed** Vatyr Beastmasters | `_15E_VatyrVar01-03`, 2 wolves, a hunting cat | Vatyr Leader L24, Shadow Stalker | Vatyr Leader L35 | 1 |
 | 3, 4, 5 | Snow Wolves and Werewolves | Young Snow Wolf, Snow Wolf, Elemental Wolf : 3 Werewolves (50/50) | Werewolf Alpha | Werewolf Alpha | 1 |
-| 3 | Cave Trolls | L5/15/25 | L33 | L33 | 0.35 |
-| 3 | Bears | Young Brown Bear, Brown Bear | Ice Bear L29 | Powerful Brown Bear | 0.5 |
-| 4 (10-12) | Spirits | 2 Conjured Guardians (melee) : 1 Ancestral Spirit (frost volley) (Ancestral Spirit + Crystal Specters L20/30 until 2026-12-07) | Crystal Specter L40, **at most 2** | Monk ghost 02 L40 (was the Crystal Specter) | 1 |
+| 4 | **mixed** Entropists and their Oorbayas | 2 EGO Oorbaya summoners L30 (the base-record `047D94` casts Ice Spike: out), Oorbaya Creep L40 + undead creep, 3 L20 bandit thralls | L30 / L33 Wild Mages | the Oorbaya-summoning Wild Mage | 0.7 |
+| 4, 5 | **mixed** Beasts of the Frostcliffs | 2 snow wolves, Ice Bear L29 / L45, Ice Troll L26 / L50, Old Mammoth L25 (frost resistances, no frost damage) | Frost Crawler (frost slow, **at most 2**), Glacier Hound | Ice Troll L50 / Old Mammoth L55 | 0.5 |
+| 3, 4 (10-12) | **mixed** The Restless Dead | 2 Conjured Guardians, Ancestral Spirit (frost volley), 2 Spectral Apothecarii (one casts Ice Spike), 3 Lost Ones (Spirits + Restless Spirits merged; Ancestral Spirit + Crystal Specters L20/30 until 2026-12-07) | Crystal Specter L40, Monk ghost L40 (Frostwind), **at most 2** | Monk ghost 02 L40 | 1 |
 | 4 | Vatyr Warband | `_30E_Vatyr01-03` | Vatyr Leader L35 | Vatyr Leader L55 | 1 |
 | 4, 5 | Lords of the Lost Ones and their Dead | 1 Lord L35 : 3 Withered Lost Ones (melee) | Lord L38 | Lord L55 | 0.5 |
 | 5 (13+) | Elder Vatyrs | `_45E_Vatyr01-03` | Vatyr Leader L55 | Vatyr Leader L55 | 1 |
-| 5 | Ice Bears | Ice Bear L29/45 | Ice Bear L45 | Glacier Hound | 0.5 |
+| 5 | **mixed** The Fog's Legion | 2 Elder Vatyrs, Grotesque L20, Lord L35, a Lost One and a Vatyr warband fighter, the Unsent regulars (nested list, 1 in 7) | Lord L38, Vatyr Leader L55, the Unsent elites | a Second of the Unsent / Lord L55 | 0.7 |
 | 5 | Grotesque Lost Ones | Grotesque L20 | Grotesque L50 | Grotesque L50 | 0.35 |
 | 1, 2 | Bandits (humans, 2026-11-06) | 6 L10 bandits + 3 archers | L17 / L20 bandits | L20 bandit | 1 |
 | 3 | Marauders | 5 L20 bandits + 2 archers | Mercenaries L25 | Mercenary (High Elf) | 1 |
 | 2, 3 | Wild Mages and Thralls | 4 L20 bandit melee : 3 L12/L26 Wild Mages (a whole wave of casters was too much, curator 2026-11-06) | L30 / L33 Wild Mages | the Oorbaya-summoning Wild Mage | 0.7 |
-| 3, 4 | Restless Spirits | 3 Conjured Guardians (melee) : 2 Spectral Apothecarii (shock casters) | Monk ghost L40 (Ice Storm), **at most 2** since 2026-12-07 | Monk ghost | 0.7 |
+| 4, 5 | **mixed** The Unsent's Host | 4 Withered Lost Ones, Lord L35, the Unsent regulars x3 (nested list: ~3 in 8 spawns; tier III necromancers / soulbinders / death knights / champions, tier II squires / acolytes) | Lord L38, the Unsent elites (tier IV) | a Second of the Unsent / Lord L55 | 1 |
 
 Humans: Enderal's generic bandits, Wild Mages and mercenaries (the `_RangeNNNN`/`_Aggressive` suffix is only the
 base's aggro variant); their gear goes with `RemoveAllItems` like every other corpse. Never the `NoRespawn` (Unique)

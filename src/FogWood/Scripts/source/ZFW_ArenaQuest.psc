@@ -261,6 +261,19 @@ String Property PLUGIN_FILE = "Zenderal - Fog Wood.esp" AutoReadOnly
 String Property DEV_PLUGIN_FILE = "Zenderal - Fog Wood Dev.esp" AutoReadOnly
 {The curator's personal plugin (src/FogWoodDev; never shipped: Wabbajack Ignore). While it is loaded with its GLOB
  ZFW_DevMode (0x800) at 1, DevMode() is true: the console does not end a run and god mode is not refused anywhere.}
+String Property UNSENT_FILE = "Zenderal - Necromancers.esp" AutoReadOnly
+{The Unsent (src/Necromancers) join the undead waves without a master (2026-12-08, curator: "Undead can be a mix of
+ skeletons, lost ones and Unsent (at higher waves)"): FillUnsent, at run start, reverts the three UNSENT_* FormLists (empty
+ in our plugin) and adds their NPC records by FormID from this file when it is loaded. A theme pool holds such a list as
+ ONE entry (PickBase picks inside it, an empty list is re-rolled), so the table's ratio holds and a missing plugin leaves
+ Enderal's dead.}
+Int Property ID_UNSENT_REGULARS = 0x83E AutoReadOnly
+Int Property ID_UNSENT_ELITES = 0x83F AutoReadOnly
+Int Property ID_UNSENT_LORDS = 0x840 AutoReadOnly
+Int Property ID_HORDE_PERK = 0x841 AutoReadOnly
+{ZFW_HordePerk (tools/02; 2026-12-08, curator: mixed waves must "not damage each other, only the player and player
+ summons / companions"): every spawn's weapon and spell damage x0 against a target in the arena faction. The faction
+ (Ally to itself) and IgnoreFriendlyHits already keep a stray hit from starting a fight; this makes the hit do nothing.}
 Int Property ROGUE_ID = 0x81F AutoReadOnly
 {The Rogue (curator, 2026-11-15): a man in the Set of the Tracker sitting on the fence base by the Castle Bleakstar
  road sign in Dark Valley takes the player in; the Vyn stone is retired. His forms are read from our own plugin by
@@ -1073,6 +1086,7 @@ Function StartRun()
 	BlessingsGiven = 0
 	CurrentWave.SetValue(0)
 	ArenaFaction.SetAlly(ArenaFaction, True, True)    ; the record says so too; members of one faction are not allies by default
+	FillUnsent()
 	FriendlyFire(True)
 	EndNote = ""
 	Manifesting = False
@@ -1502,7 +1516,7 @@ Function SpawnWave(Int aiWave)
 		ElseIf elite
 			pool = elites
 		EndIf
-		ActorBase base = pool.GetAt(Utility.RandomInt(0, pool.GetSize() - 1)) as ActorBase
+		ActorBase base = PickBase(pool)             ; a nested FormList in the pool (the Unsent) is one entry, picked inside
 		; placed DISABLED: a live spawn runs its own AI with its own factions at once, and two species next
 		; to each other were already fighting before Prepare reached them (a fight survives the faction change)
 		Actor a = marker.PlaceAtMe(base, 1, False, True) as Actor
@@ -1721,6 +1735,10 @@ Function Prepare(Actor akActor, Bool abElite, Bool abBoss)
 	akActor.RemoveFromAllFactions()
 	akActor.AddToFaction(ArenaFaction)           ; the faction is Ally to ITSELF: members of one faction are not allies by default
 	akActor.IgnoreFriendlyHits()
+	Perk horde = Game.GetFormFromFile(ID_HORDE_PERK, PLUGIN_FILE) as Perk
+	If horde != None
+		akActor.AddPerk(horde)                   ; its own hits on the arena faction do nothing (mixed waves, 2026-12-08)
+	EndIf
 	akActor.SetActorValue("Aggression", 1.0)     ; enemies only (the player, through the faction); 2 attacks neutrals too
 	akActor.SetActorValue("Confidence", 4.0)
 	akActor.SetActorValue("Assistance", 0.0)     ; never join another spawn's fight: a stray hit stays a stray hit
@@ -3223,7 +3241,73 @@ ActorBase Function MemoryBase()
 	If regulars == None || regulars.GetSize() == 0
 		Return None
 	EndIf
-	Return regulars.GetAt(Utility.RandomInt(0, regulars.GetSize() - 1)) as ActorBase
+	Return PickBase(regulars)
+EndFunction
+
+ActorBase Function PickBase(FormList akPool)
+	{A random base from a theme pool. An entry that is itself a FormList (the UNSENT_* lists) counts as one weighted entry and
+	 is picked inside; an empty one is re-rolled, so without Zenderal - Necromancers.esp the pool is its Enderal entries.}
+	If akPool == None || akPool.GetSize() == 0
+		Return None
+	EndIf
+	Int tries = 0
+	While tries < 8
+		Form f = akPool.GetAt(Utility.RandomInt(0, akPool.GetSize() - 1))
+		FormList sub = f as FormList
+		If sub != None
+			If sub.GetSize() > 0
+				f = sub.GetAt(Utility.RandomInt(0, sub.GetSize() - 1))
+			Else
+				f = None
+			EndIf
+		EndIf
+		ActorBase b = f as ActorBase
+		If b != None
+			Return b
+		EndIf
+		tries += 1
+	EndWhile
+	Return None
+EndFunction
+
+Function FillUnsent()
+	{The UNSENT_* lists: back to the plugin's (empty), then the Unsent by FormID from UNSENT_FILE when it is loaded (a
+	 FormList's runtime entries live in the save, so an older run's entries are dropped first). Regulars: tier III (level 30)
+	 necromancers 0x90C-F, soulbinders 0x910-3, death knights 0x924-7, champions 0x92C-F and tier II (18) squires 0x91C-F,
+	 acolytes 0x904-7; elites: tier IV (44) soulbinders 0x914-7, death knights 0x928-B, champions 0x930-3; lords: the two
+	 Seconds of the Unsent 0x934-5 (plain copies: the rites' essential Second is a quest alias on its own ref).}
+	FormList regs = Game.GetFormFromFile(ID_UNSENT_REGULARS, PLUGIN_FILE) as FormList
+	FormList elites = Game.GetFormFromFile(ID_UNSENT_ELITES, PLUGIN_FILE) as FormList
+	FormList lords = Game.GetFormFromFile(ID_UNSENT_LORDS, PLUGIN_FILE) as FormList
+	If regs == None || elites == None || lords == None
+		Debug.Trace("ZFW: the Unsent lists are missing from " + PLUGIN_FILE)
+		Return
+	EndIf
+	regs.Revert()
+	elites.Revert()
+	lords.Revert()
+	If !Game.IsPluginInstalled(UNSENT_FILE)
+		Debug.Trace("ZFW: " + UNSENT_FILE + " is not loaded: the undead waves bring no Unsent")
+		Return
+	EndIf
+	Int n = AddUnsent(regs, 0x90C, 4) + AddUnsent(regs, 0x910, 4) + AddUnsent(regs, 0x924, 4) + AddUnsent(regs, 0x92C, 4) + AddUnsent(regs, 0x91C, 4) + AddUnsent(regs, 0x904, 4)
+	Int e = AddUnsent(elites, 0x914, 4) + AddUnsent(elites, 0x928, 4) + AddUnsent(elites, 0x930, 4)
+	Int l = AddUnsent(lords, 0x934, 2)
+	Debug.Trace("ZFW: the Unsent join the undead waves: " + n + " regulars, " + e + " elites, " + l + " lords from " + UNSENT_FILE)
+EndFunction
+
+Int Function AddUnsent(FormList akList, Int aiFirst, Int aiCount)
+	Int i = 0
+	Int added = 0
+	While i < aiCount
+		ActorBase b = Game.GetFormFromFile(aiFirst + i, UNSENT_FILE) as ActorBase
+		If b != None
+			akList.AddForm(b)
+			added += 1
+		EndIf
+		i += 1
+	EndWhile
+	Return added
 EndFunction
 
 Function PlayerCastSpell(Form akSpell)
