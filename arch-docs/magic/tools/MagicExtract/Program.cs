@@ -46,7 +46,8 @@ public static class Program
         var included = lo.Included.ToList();
         int needsBees = included.Count(e => e.NeedsBees);
         Console.WriteLine($"load order: {lo.Entries.Count} entries, {included.Count} included, " +
-                          $"{lo.Entries.Count(e => !e.Included)} excluded, {needsBees} require BEES");
+                          $"{lo.Entries.Count(e => !e.Included)} excluded, {needsBees} require BEES " +
+                          $"(runtime {lo.SkseRuntime ?? "unknown"}{(lo.NativeHedr171 ? ", HEDR 1.71 native" : "")})");
 
         // ---- canary 2: BEES ----------------------------------------------------------
         var beesErrors = RecordReader.BeesCanary(lo, warnings, out var beesCount, out var beesTime);

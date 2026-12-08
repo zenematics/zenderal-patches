@@ -36,7 +36,8 @@ python arch-docs/magic/tools/verify_against_yaml.py
 | Failure | Meaning / fix |
 |---|---|
 | `FATAL: canary AVIF …` | String delocalization broke — a nameless dataset was refused. Check `Stock game/Data/Strings/` exists; see README fallbacks |
-| `FATAL: … would NOT load without BEES` | 1.71 plugins present but *Backported Extended ESL Support* missing/disabled in the modlist — fix the modlist, not the tool |
+| `FATAL: … would NOT load without BEES` | Only fires on a **1.5.x runtime** (detected from `skse64_1_*.dll` beside the game's Data folder; the list is on 1.7.104, which loads 1.71 natively). On 1.5.x, 1.71 plugins are present but *Backported Extended ESL Support* is missing/disabled — fix the modlist, not the tool |
+| `MO2 profile not found` | `modlistProfile` in `tools.json` names a profile that no longer exists — use the one in `ModOrganizer.ini`'s `selected_profile` (currently `Ultra`) |
 | `COST MODEL DISABLED` | Formula validation fell below 97% on base Enderal — a Mutagen or data regression; `computedAutoCost` ships null |
 | `FIXTURE FAIL` | A golden fixture regressed — usually a modlist change altered a fixture record; verify in xEdit (`-EnderalSE`), then update `golden.json` **only if the new value is genuinely correct** |
 | `raw GRUP cross-check … mismatch` | Mutagen and the raw scanner disagree on record counts — investigate before trusting anything |
