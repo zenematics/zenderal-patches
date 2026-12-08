@@ -1,0 +1,27 @@
+FormKey: 00431D:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_LastRiteBleed
+Name:
+  TargetLanguage: English
+  Value: 'Last Rite'
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- NoDeathDispel
+Keywords:
+- 0042E3:Zenderal - Fog Wood.esp
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: Touch
+HitShader: 144758:Skyrim.esm
+SkillUsageMultiplier: 1
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: 'The last rite opens you: you bleed <mag> points of Health a second for <dur> seconds.'

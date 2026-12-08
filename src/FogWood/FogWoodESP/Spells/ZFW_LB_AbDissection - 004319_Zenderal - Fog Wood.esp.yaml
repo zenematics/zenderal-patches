@@ -1,0 +1,17 @@
+FormKey: 004319:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_AbDissection
+Name:
+  TargetLanguage: English
+  Value: 'Saldrin''s Dissection'
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'Saldrin takes your wards apart: your resistances are a quarter of themselves while one of his doubles stands.'
+BaseCost: 0
+Type: Ability
+ChargeTime: 0.5
+Effects:
+- BaseEffect: 004318:Zenderal - Fog Wood.esp
+  Data:
+    Magnitude: 1.0

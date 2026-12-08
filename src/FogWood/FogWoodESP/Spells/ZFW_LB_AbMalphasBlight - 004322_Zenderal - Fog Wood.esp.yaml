@@ -1,0 +1,20 @@
+FormKey: 004322:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_AbMalphasBlight
+Name:
+  TargetLanguage: English
+  Value: 'Malphas'' Blight'
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'The guardian turns the light from you: every heal restores 40% of what it would and your Health regenerates 60% slower while he stands.'
+BaseCost: 0
+Type: Ability
+ChargeTime: 0.5
+Effects:
+- BaseEffect: 004320:Zenderal - Fog Wood.esp
+  Data:
+    Magnitude: 1.0
+- BaseEffect: 004321:Zenderal - Fog Wood.esp
+  Data:
+    Magnitude: 60.0

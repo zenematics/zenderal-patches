@@ -142,7 +142,8 @@ OBJ_CLEARED, OBJ_START, OBJ_WAVE0, OBJ_BOSS0 = 1, 2, 10, 50
 # Fogbound Caches (curator, 2026-11-06: random chests through the wood with potions): CONT ZFW_Chest, a copy of
 # Skyrim's ChestSmall02EMPTY 0EF052 (Chest01.nif) named Fogbound Cache, placed and stocked by the script at run
 # start and after every boss wave; the resistance potions are every tier Enderal ships (Protection from Fire
-# Cheap/Exclusive, Frost Cheap, Shock Cheap/Enhanced, Magic: only the Rancid one exists).
+# Cheap/Exclusive, Frost Cheap, Shock Cheap/Enhanced, Magic: only the Rancid one exists), and since 2026-12-08 night the Cure
+# Disease Potion (curator: 'put cure disease potions in the loot pool for the supply crates'): one pick in seven of the 1-2 rolled.
 ID_CHEST, ID_CACHE_POTIONS = 0x81A, 0x81B
 ID_QUEST_VERSION, ID_PERSIST = 0x81C, 0x81D   # the one-time quest restart (see ZFW_StoneScript) and what survives it
 CHEST_SRC = os.path.join(ROOT, 'reference', 'base-2.1.4.4', 'Skyrim', 'Containers', 'ChestSmall02EMPTY - 0EF052_Skyrim.esm.yaml')
@@ -179,7 +180,8 @@ UNSENT_REGULARS, UNSENT_ELITES, UNSENT_LORDS = ['%06X:%s' % (i, PLUGIN) for i in
 LORD30, LORD38, LORD55 = '1278CD' + SK, '13CA4B' + SK, '036531' + SK     # Lord of the Lost Ones (the lich)
 ARP_SHAMAN = '0B5266' + SK            # _18E_ArpSchamane_Aggressive
 GROTESQUE20, GROTESQUE50 = '150387' + SK, '02320C' + SK
-CACHE_POTIONS = ['08A51F' + SK, '13E807' + SK, '0D9199' + SK, '0907BB' + SK, '0907B9' + SK, '014E2C' + SK]
+CACHE_POTIONS = ['08A51F' + SK, '13E807' + SK, '0D9199' + SK, '0907BB' + SK, '0907B9' + SK, '014E2C' + SK,
+                 '0672D6' + SK]       # + Cure Disease Potion (_00E_Krankheiltsheiltrank, EGO's record) since 2026-12-08 night
 STAMINA_POTION = '11A52F' + SK      # 02E_Ausdauertrank, Fortify Stamina Potion (Enhanced)
 
 # (edid, shown name, tiers, pack scale, regulars, elites, bosses)

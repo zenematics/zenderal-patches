@@ -1,0 +1,18 @@
+FormKey: 00431A:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_NoStagger
+SkyrimMajorRecordFlags:
+- NotPlayable
+Name:
+  TargetLanguage: English
+  Value: 'Lightborn Footing'
+Description:
+  TargetLanguage: English
+  Value: 'A dead god keeps its feet: no blow breaks its poise.'
+NumRanks: 1
+Hidden: True
+Effects:
+- MutagenObjectType: PerkEntryPointModifyValue
+  EntryPoint: ModIncomingStagger
+  PerkConditionTabCount: 2
+  Modification: Multiply
+  Value: 0.0

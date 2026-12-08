@@ -1,0 +1,21 @@
+FormKey: 004321:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_BlightRegen
+Name:
+  TargetLanguage: English
+  Value: 'Malphas'' Blight'
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- Recover
+- NoDuration
+- Detrimental
+- HideInUI
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: HealRateMult
+SkillUsageMultiplier: 1
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: 'Your Health regenerates <mag>% slower while Malphas stands.'

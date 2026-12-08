@@ -1,0 +1,25 @@
+FormKey: 00431B:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_NoStaggerEffect
+Name:
+  TargetLanguage: English
+  Value: 'Lightborn Footing'
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- Recover
+- NoMagnitude
+- NoArea
+- NoDuration
+- HideInUI
+- Painless
+Keywords:
+- 000B4C:Zenderal - Prophecy.esp
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+SkillUsageMultiplier: 1
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: 'A dead god keeps its feet: no spell staggers it.'

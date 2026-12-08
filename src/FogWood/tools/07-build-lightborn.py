@@ -34,6 +34,48 @@ Writes, all in the 0x4200 block (FogWood.md has the table):
     ManualCostCalc with no BaseCost: free, while her other three cost 409-604 Magicka, which is the spam. Its ground
     fire (_SS_FireHazardMegaExp: 30 s, radius 24, HazardWallofFireSpell at EGO's 17 per 0.3 s) is cast by the hazard's
     NonActorMagicCaster (GetCasterAsActor is null) and left as it is.
+  * Saldrin's buff (2026-12-08 night, curator: 'Saldrin needs a buff, give him an aura that strips the players
+    resistances by 75% while his clones are active spawn new clones every 10 seconds ... if all clones are removed
+    your resistances return'): ZFW_LightbornScript summons one more double every DOUBLE_EVERY 10 s while fewer than
+    DOUBLE_MAX 6 stand (CompactMinions first), and while any stands the player carries SPEL ZFW_LB_AbDissection (a
+    constant ability, by file) whose Script-archetype MGEF ZFW_LB_DissectionEffect runs ZFW_LB_DissectionEffect.psc:
+    every second each resistance above zero (magic, fire, frost, shock, poison) is damaged to a quarter of what it
+    would be and restored on finish; the purple enchant sheen EnchPurpleFXShader 05D607 is the tell. Dissect takes it
+    off the moment no double stands and at Finish; the effect leaves by itself on a tick outside the run or the wood.
+  * Stagger immunity (2026-12-08 night, curator: 'make all the Ligthborn stagger immune'): hidden PERK ZFW_LB_NoStagger (Mod
+    Incoming Stagger x0: Chocolate Poise Reforged multiplies every hit's poise damage by the target's entry point 33, so no
+    hit, bash, power attack or FHR parry breaks a god's poise) on all seven NPC records, and constant ability
+    ZFW_LB_AbNoStagger whose effect carries Prophecy's ZP_StaggerLockout keyword 000B4C, which Prophecy's ten Stagger effects
+    and EGO's power-attack XionStagger refuse (Enemy Threat's 5 s lockout rule, made permanent). FOG WOOD MASTERS
+    Zenderal - Prophecy.esp FOR IT (RecordData.yaml; Prophecy loads at 448, Fog Wood at 502). Saldrin's doubles keep
+    staggering (not Lightborn; the player's targets). Not covered: a Stagger-archetype effect of a mod that ignores the
+    keyword (none known in the list's player kit).
+  * Erodan (2026-12-08 night, curator: 'his attacks are not impactful enough', 'I just watched a user spam light attacks with
+    1h sword to beat him', 'give Erodan 100% more attack speed', 'make his attack absorb health on his attacks, also add a
+    drastic bleed'): WeaponSpeedMult LB_WEAPON_SPEED x ERODAN_SPEED_MULT 2.0 = 2.8 (ZFW_ArenaQuest.SpawnLightborn); Last
+    Rite's enchantment is our own ENCH ZFW_LB_LastRite (vanilla EnchWeaponFireDamage03 until then): fire LASTRITE_FIRE
+    (EnchFireDamageFFContact), Absorb Health LASTRITE_ABSORB (EnchAbsorbHealthFFContact: he heals what it takes) and MGEF
+    ZFW_LB_LastRiteBleed (Health over time, LASTRITE_BLEED a second for LASTRITE_BLEED_SECONDS s, refreshed by every hit,
+    Enderal's bloody body shader 144758), which carries ZFW_LB_Mechanic so the whole item escapes the spell temper
+    (MagicItem::HasKeyword reads the effects' keywords: EGO's own perks condition on MGEF-only damage keywords), so those
+    numbers land, the fire x1.3 under Enemy Threat's boss bonus. The blast's self-stagger (Enderal's Psionic Push stagger on
+    himself) stays: his own rite, not the player's, and the opening after a blast is by design.
+  * No blessings (2026-12-08 night, curator: 'remove the buffs the lightborn give you after killing them'): the seven
+    ZFW_LB_Bless* spells and FLST ZFW_LB_Blessings are still written, never granted; ZFW_ArenaQuest.RemoveBlessings strips an
+    older save's at the run's start and end and on a load outside a run.
+  * Malphas' Blight (2026-12-08 night, curator: 'When fighting Malphas have all player healing reduced by 60%'): constant
+    ability ZFW_LB_AbMalphasBlight on the player from his Begin to his Finish (ZFW_LightbornScript.Blight): MGEF
+    ZFW_LB_BlightEffect (Script archetype running ZFW_LB_BlightEffect.psc, which only takes the spell off outside the run;
+    PerkToApply = hidden PERK ZFW_LB_BlightPerk: Mod Incoming Spell Magnitude x BLIGHT_HEAL_MULT on a spell, potion or
+    enchantment with MagicRestoreHealth 01CEB0 (EGO's Light Magic heals, Apocalypse's, Triumvirate's, FS's Elixirs),
+    MagicAlchFortifyHealth 065A31 (Enderal's Life Potions: AlchFortifyHealth 03EAF3, a timed +Health, the caches' potions) or
+    MagicAlchRestoreHealth 042503 (Genesungstrank, Medicine, food, Goodberry; Ambrosia carries it too, so its fever relief is
+    cut as well - sparing it would need EGO's XionAmbrosia keyword, an EGO master) on an effect; heals that are pure script
+    (Magic Patches' Healing Aura percentages) and keyword-less mod heals are not reached) + MGEF ZFW_LB_BlightRegen
+    (HealRateMult -BLIGHT_REGEN). No shader: the banner and the active effect are the tell.
+  * Pairs (2026-12-08 night, curator: 'after killing all the lightborn, have them spawn in pairs every 5 waves', '2
+    different lightborn not 2 of the same'): records unchanged but the banner lightborn_pair; ZFW_ArenaQuest.LightbornWave /
+    LightbornPairWave and SpawnLightborn(kind, abSecond) bring kinds 2p and 2p + 1 modulo 7 on wave 40 + 5p.
   * LIGH ZFW_LanternPost: Riften's lamp post mesh as a flickering light (no shadow), three placed per wave on free
     cache markers, taken away when the next wave is called.
   * 7 NPCs ZFW_LB_<name>: faces from Enderal's own NPCs through a Traits template (their facegen ships in Enderal's
@@ -152,6 +194,27 @@ LB_WAVE_FILES = [LB_WAVE_FILE, LB_WAVE_FILE2, LB_WAVE_FILE3]
 ID_LB_THEME_TRACK0, ID_LB_THEME_MUSIC0 = 0x4306, 0x430C   # MUST ZFW_LB_Track_<god> (..0x430B) + MUSC ZFW_LB_Music_<god> (..0x4311) for kinds 1-6: a theme
 ID_LB_MUSIC_LIST = 0x4312                             # per god (2026-12-07 night); FLST ZFW_LB_MusicTypes = the 7 types in kind order (Tyr = ZFW_LB_Music);
 #                                                     # next free 0x4315 (0x4313 = ID_LB_WAVE_TRACK3, 0x4314 = ID_COMET_SPEL)
+ID_JUDGE_WARD_SPEL, ID_JUDGE_WARD_MGEF, ID_REFLECT_PERK = 0x4315, 0x4316, 0x4317   # Irlanda's Ward of Judgement (2026-12-08 evening, curator:
+#                                                     # "reflect all damage mechanic when her ward is up, the ward lasts 10 seconds and then goes
+#                                                     # on cooldown for 20 seconds"): SPEL ZFW_LB_AbJudgementWard (ability, the vanilla ward art
+#                                                     # 018124 as its HitEffectArt, no WardPower: the look only) + MGEF ZFW_LB_JudgementWardFX,
+#                                                     # and the hidden PERK ZFW_LB_ReflectAll the Rage DLL (1.20.0 `reflect`) reads: a weapon hit
+#                                                     # or a hostile magic Health loss on an actor holding it is dealt to its attacker instead.
+#                                                     # ZFW_LightbornScript (IrlandaTick) adds both for JUDGE_WARD_SECONDS, then waits
+#                                                     # JUDGE_WARD_COOLDOWN. Next free 0x4323 (0x4318-0x4319 = Saldrin's Dissection, 0x431A-0x4322 =
+#                                                     # stagger immunity, Last Rite, Malphas' Blight).
+ID_DISSECT_MGEF, ID_DISSECT_SPEL = 0x4318, 0x4319   # Saldrin's Dissection (2026-12-08 night, curator: 'give him an aura that strips the players
+#                                                     # resistances by 75% while his clones are active ... if all clones are removed your resistances
+#                                                     # return'): MGEF ZFW_LB_DissectionEffect (Script archetype running ZFW_LB_DissectionEffect.psc, the
+#                                                     # purple enchant sheen 05D607 as its shader) on constant ability SPEL ZFW_LB_AbDissection, which
+#                                                     # ZFW_LightbornScript.Dissect puts on the player while a double stands and takes off when none does
+ID_NOSTAGGER_PERK, ID_NOSTAGGER_MGEF, ID_NOSTAGGER_SPEL = 0x431A, 0x431B, 0x431C   # stagger immunity (2026-12-08 night): PERK ZFW_LB_NoStagger
+#                                                     # (Mod Incoming Stagger x0 = no Chocolate Poise break) + ability ZFW_LB_AbNoStagger carrying
+#                                                     # Prophecy's ZP_StaggerLockout keyword (Prophecy's and EGO's Stagger effects refuse it); the seven
+ID_BLEED_MGEF, ID_LASTRITE_ENCH = 0x431D, 0x431E     # Erodan's Last Rite (2026-12-08 night): MGEF ZFW_LB_LastRiteBleed + ENCH ZFW_LB_LastRite (fire, absorb, bleed)
+ID_BLIGHT_PERK, ID_BLIGHT_MGEF, ID_BLIGHT_REGEN_MGEF, ID_BLIGHT_SPEL = 0x431F, 0x4320, 0x4321, 0x4322   # Malphas' Blight (2026-12-08 night): PERK
+#                                                     # ZFW_LB_BlightPerk (Mod Incoming Spell Magnitude x0.4 on restore-health effects) through MGEF
+#                                                     # ZFW_LB_BlightEffect's PerkToApply + MGEF ZFW_LB_BlightRegen (HealRateMult -60), ability ZFW_LB_AbMalphasBlight
 ID_COMET_SPEL = 0x4314                                # SPEL ZFW_LB_RuptureComet (2026-12-08): Supernova's Rupture Comet 000810 at COMET_MAGNITUDE,
 #                                                     # Esara's fourth spell (LIGHTBORN[1]), the pack's record unlearned on a loaded save
 # Which wav is whose (the curator's Motion Array licence; tools/09 encodes them, file names from theme_file()). Picked 2026-12-07 by
@@ -229,6 +292,8 @@ ABILITY_BANNERS = [
     ('esara_rewind_done', 'Esara: The hour returns to me.'),
     ('esara_mark', 'Esara marks where you stand. Move!'),
     ('morala_growths', 'Morala plants four Spore Growths. Tear them all out within ten seconds!'),
+    ('irlanda_ward', "Irlanda's Ward of Judgement rises: every wound you deal her for ten seconds falls on you instead."),
+    ('irlanda_ward_down', "Irlanda's ward falls. Strike!"),
     ('irlanda_heal', 'Irlanda: Your healing is a sin. I take it back.'),
     ('irlanda_sorcery', 'Irlanda: Sorcery! Be judged.'),
     ('irlanda_flee', 'Irlanda: You flee? Be bound.'),
@@ -243,6 +308,10 @@ ABILITY_BANNERS = [
     ('morala_withered', "The last growth withers. Morala's harvest fails."),
     ('morala_feeds', 'The growths feed Morala. She mends a quarter of her wounds.'),
     ('morala_elementals', 'Morala calls wood elementals from the grove.'),
+    ('saldrin_dissect', "Saldrin's doubles take your wards apart: your resistances fall to a quarter while any stands."),
+    ('saldrin_mend', 'The last double falls. Your resistances return.'),
+    ('malphas_blight', "Malphas' light turns on you: your wounds close at two fifths their pace while he stands."),
+    ('lightborn_pair', 'The fog takes two shapes at once.'),
 ]
 
 MENU_OBJECT = '0435A5' + SK                  # MenuDisplayObject every ability uses
@@ -250,6 +319,11 @@ EQUIP_TYPE_BOTH = '013F44' + SK
 DREAD = '[FB] Dread Sovereign Armor.esp'
 FLINTLOCK_PACK, FLINTLOCK = 'AdventurerFlintlockPack.esp', 'Zenderal - Flintlock Overhaul.esp'
 PROPHECY, EGO_ESP, TRIUMVIRATE = 'Zenderal - Prophecy.esp', 'Enderal SE - Gameplay Overhaul.esp', 'Triumvirate - Mage Archetypes.esp'
+LOCKOUT_KW = '000B4C:' + PROPHECY             # ZP_StaggerLockout: Prophecy's 10 Stagger effects and EGO's XionStagger (Enemy Threat's override) refuse
+                                              # a target with an active effect carrying it; on ZFW_LB_NoStaggerEffect for good (2026-12-08 night). A MASTER since.
+BLOODY_SHADER = '144758' + SK                 # _00E_BloodyFXShader: Enderal's blood-splatter body shader (the bleed's and the Blight's tell)
+LASTRITE_FIRE, LASTRITE_ABSORB, LASTRITE_BLEED, LASTRITE_BLEED_SECONDS = 10, 20, 15, 8   # Last Rite per hit: fire, Health absorbed, bleed a second x seconds
+BLIGHT_HEAL_MULT, BLIGHT_REGEN = 0.4, 60      # Malphas' Blight: incoming heals x0.4 ('reduced by 60%'), HealRateMult -60
 SKY = 'Skyrim.esm'
 FSF = 'Enderal - Forgotten Stories.esm'   # the FB_* fallback spells are FS-defined records (_54E_SpellChainLightning_NPC 00DB7E...), not Skyrim.esm's
 SUPERNOVA = 'Supernova.esl'                 # Constellation Magic (Kittytail), Esara's pack; a MASTER since 2026-12-08 (ZFW_LB_RuptureComet)
@@ -405,7 +479,7 @@ OWN_WEAPONS = [
     ('_05E_45_Unique_KileanBow - 03C5B3', 'Thread of Ages', 28, '045C39', 3000, "Esara's bow. Its string was cut from an hour nobody lived."),
     ('_45E_Unique_SelnasCrusher - 022F0F', 'Scales of Irlanda', 32, '0AA15B', 3000, 'The mace the judge brought to every verdict.'),
     ('_00E_FS_NQR05_ZarAhSabre - 02E190', 'Golden River', 30, '045F6F', 3000, "Saldrin's blade, bent like the two rivers of Qyra."),
-    ('_04E_30_CommanderGreatsword - 090A15', 'Last Rite', 34, '045C2C', 3000, "Erodan's greatsword. The one rite he kept."),
+    ('_04E_30_CommanderGreatsword - 090A15', 'Last Rite', 34, 'own:%X' % ID_LASTRITE_ENCH, 3000, "Erodan's greatsword. The one rite he kept."),   # our ENCH since 2026-12-08 night (was EnchWeaponFireDamage03 045C2C)
     ('_05E_45_Unique_AlRashimsHeritage - 15037B', "Guardian's Oath", 32, '05B46E', 3000, 'The sword Malphas swore the Order on.'),
 ]
 # blessing effect records: tag -> (EditorID, name, ActorValue, flags)
@@ -483,7 +557,7 @@ assert scaled("'#001D2023'", 0.5) == "'#000E1011'", scaled("'#001D2023'", 0.5)
 def clean_outputs():
     """Our files only (02 wipes the rest of these folders and keeps ours)."""
     for sub in ('Weathers', 'Lights', 'EffectShaders', 'MagicEffects', 'Spells', 'Npcs', 'CombatStyles', 'Weapons', 'Activators',
-                'FormLists', 'Globals', 'MusicTypes', 'Races'):
+                'FormLists', 'Globals', 'MusicTypes', 'Races', 'Perks', 'ObjectEffects'):
         for f in glob.glob(os.path.join(OUT, sub, 'ZFW_LB_*')) + glob.glob(os.path.join(OUT, sub, 'ZFW_Dark*')) + glob.glob(os.path.join(OUT, sub, 'ZFW_Lantern*')):
             os.remove(f)
     for d in glob.glob(os.path.join(OUT, 'DialogTopics', 'ZFW_LB_*')):
@@ -767,8 +841,12 @@ def weapon(local, src, name, damage, ench_local, charge, desc):
     s = re.sub(r'^EnchantmentAmount: .*\n', '', s, flags=re.M)
     s = re.sub(r'^Description:\n(?:  .*\n)+', '', s, count=1, flags=re.M)
     assert (chr(10) + '  Values:') not in s, src + ': a localized block left'
+    if ench_local.startswith('own:'):
+        ench_key = fk(int(ench_local[4:], 16))              # one of ours (Last Rite's ZFW_LB_LastRite, 2026-12-08 night)
+    else:
+        ench_key = ego_key('ObjectEffects', ench_local)
     s = s.replace('\nModel:\n', '\nObjectEffect: %s\nEnchantmentAmount: %d\nDescription:\n  TargetLanguage: English\n  Value: %s\nModel:\n'
-                  % (ego_key('ObjectEffects', ench_local), charge, quoted(desc)), 1)
+                  % (ench_key, charge, quoted(desc)), 1)
     assert 'ObjectEffect:' in s
     kept = []
     for line in s.rstrip('\n').split('\n'):
@@ -792,10 +870,12 @@ def npc(local, edid, lb, kind, double=False):
               '  HealthOffset: %d' % health, '  TemplateFlags:', '  - Traits',
               'Template: ' + lb['face'], 'Race: ' + (lb['race_copy'] if not double else '013744' + SK), 'AttackRace: 013744' + SK]
     if not double:
-        lines += ['ActorEffect:', '- ' + fk(ID_AB_LIGHTBORN), '- ' + fk(ID_GLOW_SPEL0 + kind)]   # + the god's own constant light
+        lines += ['ActorEffect:', '- ' + fk(ID_AB_LIGHTBORN), '- ' + fk(ID_GLOW_SPEL0 + kind), '- ' + fk(ID_NOSTAGGER_SPEL)]   # + the god's own constant light + the stagger lockout keyword (2026-12-08 night)
     else:
         lines += ['ActorEffect:', '- 0D2056' + SK]                     # GhostAbilityNew: the doubles are see-through
     lines += ['Perks:', '- Perk: ' + fk(ID_TEMPER_PERK), '  Rank: 1']   # the spell temper: x SPELL_TEMPER on every spell at the player
+    if not double:
+        lines += ['- Perk: ' + fk(ID_NOSTAGGER_PERK), '  Rank: 1']   # stagger immunity: no poise damage (2026-12-08 night); the doubles stagger
     if not double:
         lines += ['Keywords:', '- ' + BOSS_KYWD]                      # the boss tag; the double has none: no boss bar, no boss perk - another tell
     if lb.get('items'):
@@ -920,6 +1000,7 @@ def patch_quest(dark_list):
     # itself 'is not the right type' for a Sound property, Papyrus log 2026-11-20, and Play() aborted on None)
     props += obj('ManifestShader', fk(ID_AURA_SHADER)) + obj('ManifestSound', '02095F' + SK) + obj('ManifestBurst', '0225AF' + SK)
     props += obj('ChronalDrag', fk(ID_SLOW_SPEL)) + obj('BindingChains', fk(ID_CHAINS_SPEL)) + obj('PillarWard', fk(ID_WARD_SPEL))
+    props += obj('JudgementWard', fk(ID_JUDGE_WARD_SPEL)) + obj('ReflectPerk', fk(ID_REFLECT_PERK))   # Irlanda's ward (2026-12-08 evening)
     props += obj('PillarBase', fk(ID_PILLAR)) + obj('StandardBase', fk(ID_STANDARD)) + obj('StandardCloth', '0EAC23' + SK) + obj('GrowthBase', fk(ID_GROWTH)) + obj('GrowthLight', fk(ID_GROWTH_LIGHT)) + obj('MarkLight', fk(ID_MARK_LIGHT))
     props += obj('SaldrinDouble', fk(ID_DOUBLE)) + obj('SpectralWarrior', '107183' + SK) + obj('SpectralArcher', '04807E' + SK) + obj('SpectralChampion', '0B631B' + SK) + obj('WoodElemental', '11AAC6' + SK)   # _26E_ForestElemental, Morala's grove (2026-11-29 evening)
     props += obj('WoodStone', fk(STONE_REF))   # the exit stone's beacon stands on it (2026-11-29 evening)
@@ -1086,10 +1167,104 @@ def main():
     write(os.path.join(OUT, 'Spells', 'ZFW_LB_ChronalDrag - %06X_%s.yaml' % (ID_SLOW_SPEL, PLUGIN)),
           spell(ID_SLOW_SPEL, 'ZFW_LB_ChronalDrag', 'Chronal Drag', 'Esara slows your hour: %d%% slower for %d seconds.' % (DRAG_SLOW, DRAG_SECONDS),
                 [(fk(ID_SLOW_MGEF), DRAG_SLOW, DRAG_SECONDS)], ability=False))
+    # Irlanda's Ward of Judgement (2026-12-08 evening): the look of a vanilla ward (WardConcSelf50's HitEffectArt 018124) on a
+    # constant ability the script adds for 10 s; the reflect itself is the Rage DLL's, keyed on the hidden perk below.
+    write(os.path.join(OUT, 'MagicEffects', 'ZFW_LB_JudgementWardFX - %06X_%s.yaml' % (ID_JUDGE_WARD_MGEF, PLUGIN)),
+          mgef(ID_JUDGE_WARD_MGEF, 'ZFW_LB_JudgementWardFX', 'Ward of Judgement', None, desc='Irlanda\'s ward: every wound dealt to her falls on the one who dealt it.',
+               flags=('Recover', 'NoDuration', 'FXPersist'), archetype=['Archetype:', '  MutagenObjectType: MagicEffectArchetype'],
+               extra=['HitEffectArt: 018124' + SK]))
+    write(os.path.join(OUT, 'Spells', 'ZFW_LB_AbJudgementWard - %06X_%s.yaml' % (ID_JUDGE_WARD_SPEL, PLUGIN)),
+          spell(ID_JUDGE_WARD_SPEL, 'ZFW_LB_AbJudgementWard', 'Ward of Judgement', 'Irlanda\'s ward: every wound dealt to her falls on the one who dealt it.',
+                [(fk(ID_JUDGE_WARD_MGEF), 1, 0)]))
+    write(os.path.join(OUT, 'Perks', 'ZFW_LB_ReflectAll - %06X_%s.yaml' % (ID_REFLECT_PERK, PLUGIN)),
+          ['FormKey: ' + fk(ID_REFLECT_PERK), 'EditorID: ZFW_LB_ReflectAll', 'SkyrimMajorRecordFlags:', '- NotPlayable',
+           'Name:', '  TargetLanguage: English', '  Value: ' + quoted('Ward of Judgement'),
+           'Description:', '  TargetLanguage: English',
+           '  Value: ' + quoted('Marker read by ZenProphecyRage.dll: every weapon hit and hostile magic Health loss on the holder is dealt to its attacker instead.'),
+           'NumRanks: 1', 'Hidden: True', 'Effects: []'])
     write(os.path.join(OUT, 'Spells', 'ZFW_LB_BindingChains - %06X_%s.yaml' % (ID_CHAINS_SPEL, PLUGIN)),
           spell(ID_CHAINS_SPEL, 'ZFW_LB_BindingChains', 'Binding Chains', 'Irlanda binds you: %d%% slower for %d seconds.' % (CHAINS_SLOW, CHAINS_SECONDS),
                 [(fk(ID_SLOW_MGEF), CHAINS_SLOW, CHAINS_SECONDS)], ability=False))
-    # blessings
+    # Saldrin's Dissection (2026-12-08 night): a constant ability on the PLAYER while one of his doubles stands; its Script-archetype
+    # effect runs ZFW_LB_DissectionEffect (each positive resistance damaged to a quarter every second, restored on finish), the purple
+    # enchant sheen is the tell. ZFW_LightbornScript.Dissect adds and removes it; a tick outside the run or the wood takes it off.
+    dissect = mgef(ID_DISSECT_MGEF, 'ZFW_LB_DissectionEffect', "Saldrin's Dissection", None,
+                   desc='Saldrin takes your wards apart: your resistances are a quarter of themselves while one of his doubles stands.',
+                   flags=('NoDuration', 'FXPersist'), archetype=['Archetype:', '  MutagenObjectType: MagicEffectArchetype', '  Type: Script'],
+                   extra=['HitShader: 05D607' + SK])
+    dissect[2:2] = ['VirtualMachineAdapter:', '  Scripts:', '  - Name: ZFW_LB_DissectionEffect']   # no properties (Spriggit writes none)
+    write(os.path.join(OUT, 'MagicEffects', 'ZFW_LB_DissectionEffect - %06X_%s.yaml' % (ID_DISSECT_MGEF, PLUGIN)), dissect)
+    write(os.path.join(OUT, 'Spells', 'ZFW_LB_AbDissection - %06X_%s.yaml' % (ID_DISSECT_SPEL, PLUGIN)),
+          spell(ID_DISSECT_SPEL, 'ZFW_LB_AbDissection', "Saldrin's Dissection",
+                'Saldrin takes your wards apart: your resistances are a quarter of themselves while one of his doubles stands.',
+                [(fk(ID_DISSECT_MGEF), 1, 0)]))
+    # stagger immunity (2026-12-08 night, curator: 'make all the Ligthborn stagger immune'): the perk zeroes every hit's poise damage
+    # (Chocolate Poise Reforged reads the target's Mod Incoming Stagger), the ability's effect carries Prophecy's ZP_StaggerLockout
+    # keyword, which its Stagger effects and EGO's XionStagger refuse (Enemy Threat's 5 s rule, permanent here). Masters Prophecy.
+    write(os.path.join(OUT, 'Perks', 'ZFW_LB_NoStagger - %06X_%s.yaml' % (ID_NOSTAGGER_PERK, PLUGIN)),
+          ['FormKey: ' + fk(ID_NOSTAGGER_PERK), 'EditorID: ZFW_LB_NoStagger', 'SkyrimMajorRecordFlags:', '- NotPlayable',
+           'Name:', '  TargetLanguage: English', '  Value: ' + quoted('Lightborn Footing'),
+           'Description:', '  TargetLanguage: English',
+           '  Value: ' + quoted('A dead god keeps its feet: no blow breaks its poise.'),
+           'NumRanks: 1', 'Hidden: True', 'Effects:', '- MutagenObjectType: PerkEntryPointModifyValue',
+           '  EntryPoint: ModIncomingStagger', '  PerkConditionTabCount: 2', '  Modification: Multiply', '  Value: 0.0'])
+    write(os.path.join(OUT, 'MagicEffects', 'ZFW_LB_NoStaggerEffect - %06X_%s.yaml' % (ID_NOSTAGGER_MGEF, PLUGIN)),
+          mgef(ID_NOSTAGGER_MGEF, 'ZFW_LB_NoStaggerEffect', 'Lightborn Footing', None, desc='A dead god keeps its feet: no spell staggers it.',
+               flags=('Recover', 'NoMagnitude', 'NoArea', 'NoDuration', 'HideInUI', 'Painless'),
+               archetype=['Keywords:', '- ' + LOCKOUT_KW, 'Archetype:', '  MutagenObjectType: MagicEffectArchetype', '  Type: Script']))
+    write(os.path.join(OUT, 'Spells', 'ZFW_LB_AbNoStagger - %06X_%s.yaml' % (ID_NOSTAGGER_SPEL, PLUGIN)),
+          spell(ID_NOSTAGGER_SPEL, 'ZFW_LB_AbNoStagger', 'Lightborn Footing', 'A dead god keeps its feet: no spell staggers it.',
+                [(fk(ID_NOSTAGGER_MGEF), 1, 0)]))
+    # Erodan's Last Rite (2026-12-08 night): our enchantment on his greatsword - vanilla fire and Absorb Health effects plus this bleed,
+    # whose ZFW_LB_Mechanic keyword takes the whole item out of the spell temper (the numbers are what lands).
+    write(os.path.join(OUT, 'MagicEffects', 'ZFW_LB_LastRiteBleed - %06X_%s.yaml' % (ID_BLEED_MGEF, PLUGIN)),
+          mgef(ID_BLEED_MGEF, 'ZFW_LB_LastRiteBleed', 'Last Rite', None,
+               desc='The last rite opens you: you bleed <mag> points of Health a second for <dur> seconds.',
+               flags=('Hostile', 'Detrimental', 'NoArea', 'FXPersist', 'NoDeathDispel'),
+               archetype=['Keywords:', '- ' + fk(ID_MECHANIC_KYWD), 'Archetype:', '  MutagenObjectType: MagicEffectArchetype', '  ActorValue: Health'],
+               extra=['CastType: FireAndForget', 'TargetType: Touch', 'HitShader: ' + BLOODY_SHADER]))
+    write(os.path.join(OUT, 'ObjectEffects', 'ZFW_LB_LastRite - %06X_%s.yaml' % (ID_LASTRITE_ENCH, PLUGIN)),
+          ['FormKey: ' + fk(ID_LASTRITE_ENCH), 'EditorID: ZFW_LB_LastRite', 'Name:', '  TargetLanguage: English', '  Value: ' + quoted('Last Rite'),
+           'EnchantmentCost: 1', 'Flags:', '- NoAutoCalc', 'CastType: FireAndForget', 'EnchantmentAmount: 3000', 'TargetType: Touch',
+           'EnchantType: Enchantment', 'Effects:',
+           '- BaseEffect: 04605A' + SK, '  Data:', '    Magnitude: %d' % LASTRITE_FIRE,                  # EnchFireDamageFFContact
+           '- BaseEffect: 0AA155' + SK, '  Data:', '    Magnitude: %d' % LASTRITE_ABSORB,                # EnchAbsorbHealthFFContact
+           '- BaseEffect: ' + fk(ID_BLEED_MGEF), '  Data:', '    Magnitude: %d' % LASTRITE_BLEED, '    Duration: %d' % LASTRITE_BLEED_SECONDS])
+    # Malphas' Blight (2026-12-08 night): the perk the player carries while he stands, through the effect's PerkToApply (a perk
+    # applied by an effect sits exactly while the effect does: Enderal's _00E_Frozen_ME, Lock-On Ranged Damage), plus HealRateMult -60.
+    def blight_cond(kw, or_flag):
+        out = ['    - MutagenObjectType: ConditionFloat']
+        if or_flag:
+            out += ['      Flags:', '      - OR']
+        return out + ['      Data:', '        MutagenObjectType: EPMagic_SpellHasKeywordConditionData', '        Keyword: ' + kw, '      ComparisonValue: 1']
+    write(os.path.join(OUT, 'Perks', 'ZFW_LB_BlightPerk - %06X_%s.yaml' % (ID_BLIGHT_PERK, PLUGIN)),
+          ['FormKey: ' + fk(ID_BLIGHT_PERK), 'EditorID: ZFW_LB_BlightPerk', 'SkyrimMajorRecordFlags:', '- NotPlayable',
+           'Name:', '  TargetLanguage: English', '  Value: ' + quoted("Malphas' Blight"),
+           'Description:', '  TargetLanguage: English',
+           '  Value: ' + quoted('The guardian turns the light from you: every heal you receive restores %d%% of what it would.' % int(round(BLIGHT_HEAL_MULT * 100))),
+           'NumRanks: 1', 'Hidden: True', 'Effects:', '- MutagenObjectType: PerkEntryPointModifyValue', '  Conditions:',
+           '  - RunOnTabIndex: 1', '    Conditions:']
+          + blight_cond('01CEB0' + SK, True) + blight_cond('065A31' + SK, True) + blight_cond('042503' + SK, False)
+          # MagicRestoreHealth (spell heals) OR MagicAlchFortifyHealth (Enderal's Life Potions: AlchFortifyHealth 03EAF3, a timed +Health)
+          # OR MagicAlchRestoreHealth (Genesungstrank / Medicine / food / Goodberry; Ambrosia carries it too, so its fever relief is cut as well)
+          + ['  EntryPoint: ModIncomingSpellMagnitude', '  PerkConditionTabCount: 2', '  Modification: Multiply', '  Value: ' + repr(float(BLIGHT_HEAL_MULT))])
+    blight = mgef(ID_BLIGHT_MGEF, 'ZFW_LB_BlightEffect', "Malphas' Blight", None,
+                  desc='The guardian turns the light from you: your wounds close at two fifths their pace while he stands.',
+                  flags=('NoMagnitude', 'NoArea', 'NoDuration', 'Painless'),
+                  archetype=['Archetype:', '  MutagenObjectType: MagicEffectArchetype', '  Type: Script'],
+                  extra=['PerkToApply: ' + fk(ID_BLIGHT_PERK)])   # no shader: a blood membrane for a whole fight reads as bleeding; the banner + the active effect tell
+    blight[2:2] = ['VirtualMachineAdapter:', '  Scripts:', '  - Name: ZFW_LB_BlightEffect']
+    write(os.path.join(OUT, 'MagicEffects', 'ZFW_LB_BlightEffect - %06X_%s.yaml' % (ID_BLIGHT_MGEF, PLUGIN)), blight)
+    write(os.path.join(OUT, 'MagicEffects', 'ZFW_LB_BlightRegen - %06X_%s.yaml' % (ID_BLIGHT_REGEN_MGEF, PLUGIN)),
+          mgef(ID_BLIGHT_REGEN_MGEF, 'ZFW_LB_BlightRegen', "Malphas' Blight", 'HealRateMult',
+               desc='Your Health regenerates <mag>% slower while Malphas stands.', flags=('Recover', 'NoDuration', 'Detrimental', 'HideInUI')))
+    write(os.path.join(OUT, 'Spells', 'ZFW_LB_AbMalphasBlight - %06X_%s.yaml' % (ID_BLIGHT_SPEL, PLUGIN)),
+          spell(ID_BLIGHT_SPEL, 'ZFW_LB_AbMalphasBlight', "Malphas' Blight",
+                'The guardian turns the light from you: every heal restores %d%% of what it would and your Health regenerates %d%% slower while he stands.'
+                % (int(round(BLIGHT_HEAL_MULT * 100)), BLIGHT_REGEN),
+                [(fk(ID_BLIGHT_MGEF), 1, 0), (fk(ID_BLIGHT_REGEN_MGEF), BLIGHT_REGEN, 0)]))
+    # blessings: never granted since 2026-12-08 night (curator: 'remove the buffs the lightborn give you after killing them'); the
+    # records stay so ZFW_ArenaQuest.RemoveBlessings can take an older save's off the player
     bless = []
     for kind, lb in enumerate(LIGHTBORN):
         name, desc, effects = lb['bless']

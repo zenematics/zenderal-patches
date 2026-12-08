@@ -1,0 +1,17 @@
+FormKey: 004315:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_AbJudgementWard
+Name:
+  TargetLanguage: English
+  Value: 'Ward of Judgement'
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'Irlanda''s ward: every wound dealt to her falls on the one who dealt it.'
+BaseCost: 0
+Type: Ability
+ChargeTime: 0.5
+Effects:
+- BaseEffect: 004316:Zenderal - Fog Wood.esp
+  Data:
+    Magnitude: 1.0

@@ -115,6 +115,29 @@ Float Property GROVE_EVERY = 25.0 AutoReadOnly
 Int Property GROVE_COUNT = 2 AutoReadOnly
 Int Property GROVE_MAX = 4 AutoReadOnly
 Float Property GROVE_HEALTH = 1.5 AutoReadOnly
+{Irlanda's Ward of Judgement (2026-12-08 evening, curator: "reflect all damage mechanic when her ward is up, the ward
+ lasts 10 seconds and then goes on cooldown for 20 seconds"): JUDGE_WARD_FIRST s after the landing and every
+ JUDGE_WARD_COOLDOWN s after it falls, she wears Arena.JudgementWard (the vanilla ward look) and Arena.ReflectPerk for
+ JUDGE_WARD_SECONDS; the Rage DLL deals every weapon hit and hostile magic Health loss on a perk holder to the attacker
+ instead (she takes nothing). Both come off at Finish.}
+Float Property JUDGE_WARD_FIRST = 8.0 AutoReadOnly
+Float Property JUDGE_WARD_SECONDS = 10.0 AutoReadOnly
+Float Property JUDGE_WARD_COOLDOWN = 20.0 AutoReadOnly
+Float Property DOUBLE_EVERY = 10.0 AutoReadOnly
+{Saldrin's buff (2026-12-08 night, curator: "Saldrin needs a buff, give him an aura that strips the players resistances by 75%
+ while his clones are active spawn new clones every 10 seconds ... if all clones are removed your resistances return"): two
+ doubles at the landing and two more at 50% as before, and one more every DOUBLE_EVERY s while fewer than DOUBLE_MAX stand
+ (CompactMinions drops the dead from the books first, so the 16 slots last the fight; the periodic one comes without the
+ banner). While any double stands the player carries DISSECTION_SPELL (ZFW_LB_AbDissection, by file; Dissect): its
+ ZFW_LB_DissectionEffect damages every resistance above zero to a quarter each second and restores it on finish. Dissect
+ takes it off the moment none stands and at Finish; the effect leaves by itself on a tick outside the run or the wood.}
+Int Property DOUBLE_MAX = 6 AutoReadOnly
+Int Property DISSECTION_SPELL = 0x4319 AutoReadOnly
+Int Property BLIGHT_SPELL = 0x4322 AutoReadOnly
+{Malphas' Blight (2026-12-08 night, curator: "When fighting Malphas have all player healing reduced by 60%"): ZFW_LB_AbMalphasBlight,
+ by file, on the player from his Begin to his Finish (Blight): hidden perk ZFW_LB_BlightPerk through its effect's PerkToApply
+ (Mod Incoming Spell Magnitude x0.4 on every incoming restore-health spell, potion or enchantment: MagicRestoreHealth /
+ MagicAlchRestoreHealth on an effect) and HealRateMult -60; ZFW_LB_BlightEffect takes it off by itself outside the run.}
 
 Bool Active = False
 ObjectReference[] Nodes
@@ -135,10 +158,16 @@ Float NextStep = 0.0
 Float NextBlast = 0.0
 Float NextBless = 0.0
 Float NextCue = 0.0
+Float NextDouble = 0.0
+Bool Dissecting = False
+Bool Blighting = False
 Float NextBend = 0.0
 Float NextRush = 0.0
 Bool Rushing = False
 Bool WardOn = False
+Bool JudgeWardOn = False
+Float JudgeWardUntil = 0.0
+Float NextJudgeWard = 0.0
 Spell Drain
 Spell Bolt
 Float NextBolt = 0.0
@@ -191,8 +220,11 @@ Function Begin(ZFW_ArenaQuest akArena, Int aiKind)
 		If Drain == None
 			Drain = Game.GetFormFromFile(0x869, "Aero.esl") as Spell                           ; Noxious Stings
 		EndIf
+	ElseIf Kind == 3
+		NextJudgeWard = now + JUDGE_WARD_FIRST
 	ElseIf Kind == 4
 		Doubles(2)
+		NextDouble = now + DOUBLE_EVERY
 	ElseIf Kind == 6
 		Int p = 0
 		While p < 3
@@ -202,6 +234,7 @@ Function Begin(ZFW_ArenaQuest akArena, Int aiKind)
 		AddSpell(Arena.PillarWard, False)
 		WardOn = True
 		Arena.AbilityBanner("malphas_pillars")
+		Blight(True)
 	EndIf
 	RegisterForSingleUpdate(TICK)
 EndFunction
@@ -226,6 +259,8 @@ Event OnUpdate()
 		EonTick(now, pct)
 	ElseIf Kind == 2
 		MoralaTick(now, pct)
+	ElseIf Kind == 3
+		IrlandaTick(now)
 	ElseIf Kind == 4
 		QyraTick(now, pct)
 	ElseIf Kind == 5
@@ -378,6 +413,49 @@ Function Finish()
 	If WardOn
 		RemoveSpell(Arena.PillarWard)
 		WardOn = False
+	EndIf
+	If JudgeWardOn
+		JudgeWard(False)
+	EndIf
+	If Dissecting
+		Dissect(False)
+	EndIf
+	If Blighting
+		Blight(False)
+	EndIf
+EndFunction
+
+; ---- Irlanda
+
+Function IrlandaTick(Float afNow)
+	{The Ward of Judgement's clock: up for JUDGE_WARD_SECONDS, then JUDGE_WARD_COOLDOWN off (the tick is TICK s, so each
+	 edge lands within that of its time).}
+	If JudgeWardOn
+		If afNow >= JudgeWardUntil
+			JudgeWard(False)
+			NextJudgeWard = afNow + JUDGE_WARD_COOLDOWN
+		EndIf
+	ElseIf afNow >= NextJudgeWard && !Rushing && !IsBleedingOut()
+		JudgeWard(True)
+		JudgeWardUntil = afNow + JUDGE_WARD_SECONDS
+	EndIf
+EndFunction
+
+Function JudgeWard(Bool abUp)
+	If abUp
+		AddPerk(Arena.ReflectPerk)
+		AddSpell(Arena.JudgementWard, False)
+		JudgeWardOn = True
+		Arena.AbilityBanner("irlanda_ward")
+		Debug.Trace("ZFW: Irlanda's Ward of Judgement up for " + JUDGE_WARD_SECONDS + " s (reflect perk " + HasPerk(Arena.ReflectPerk) + ")")
+	Else
+		RemovePerk(Arena.ReflectPerk)
+		RemoveSpell(Arena.JudgementWard)
+		JudgeWardOn = False
+		If Active && !IsDead()
+			Arena.AbilityBanner("irlanda_ward_down")
+		EndIf
+		Debug.Trace("ZFW: Irlanda's Ward of Judgement down; next in " + JUDGE_WARD_COOLDOWN + " s")
 	EndIf
 EndFunction
 
@@ -1036,6 +1114,18 @@ Function QyraTick(Float afNow, Float afPct)
 		Arena.ManifestSound.Play(self)                    ; the real Saldrin chimes; the doubles never do
 		NextCue = afNow + 8.0
 	EndIf
+	If afNow >= NextDouble
+		NextDouble = afNow + DOUBLE_EVERY
+		CompactMinions()
+		Int standing = LivingDoubles()
+		If standing < DOUBLE_MAX && !IsBleedingOut()
+			Doubles(1, False)
+			Debug.Trace("ZFW: Saldrin splits again (" + LivingDoubles() + " doubles stand; next in " + DOUBLE_EVERY + " s)")
+		Else
+			Debug.Trace("ZFW: Saldrin holds at " + standing + " doubles")
+		EndIf
+	EndIf
+	Dissect(LivingDoubles() > 0)
 	If Calls == 0 && afPct < 0.7
 		Calls = 1
 		Memories(3)
@@ -1048,7 +1138,7 @@ Function QyraTick(Float afNow, Float afPct)
 	EndIf
 EndFunction
 
-Function Doubles(Int aiCount)
+Function Doubles(Int aiCount, Bool abBanner = True)
 	Int before = MinionCount
 	Summon(Arena.SaldrinDouble, aiCount, 9, 1.0, 100.0, False)
 	Int i = before
@@ -1063,7 +1153,10 @@ Function Doubles(Int aiCount)
 		EndIf
 		i += 1
 	EndWhile
-	Arena.AbilityBanner("saldrin_doubles")
+	If abBanner
+		Arena.AbilityBanner("saldrin_doubles")
+	EndIf
+	Dissect(LivingDoubles() > 0)
 EndFunction
 
 Function Memories(Int aiCount)
@@ -1074,6 +1167,89 @@ Function Memories(Int aiCount)
 	EndIf
 	Summon(b, aiCount, 8, 0.4, 100.0, True)
 	Arena.AbilityBanner("saldrin_memories")
+EndFunction
+
+Int Function LivingDoubles()
+	{How many of Saldrin's doubles (tag 9) still stand; the memories (tag 8) are not clones.}
+	Int n = 0
+	Int i = 0
+	While i < MinionCount
+		Actor m = Minions[i]
+		If m != None && MinionTag[i] == 9 && !m.IsDead()
+			n += 1
+		EndIf
+		i += 1
+	EndWhile
+	Return n
+EndFunction
+
+Function CompactMinions()
+	{Dead minions leave the books (their bodies stay for the arena's corpse sweep, never deleted here), so Summon has room: Saldrin's
+	 doubles come every DOUBLE_EVERY s for the whole fight.}
+	Int w = 0
+	Int i = 0
+	While i < MinionCount
+		Actor m = Minions[i]
+		If m != None && !m.IsDead()
+			Minions[w] = m
+			MinionTag[w] = MinionTag[i]
+			w += 1
+		EndIf
+		i += 1
+	EndWhile
+	i = w
+	While i < MinionCount
+		Minions[i] = None
+		i += 1
+	EndWhile
+	MinionCount = w
+EndFunction
+
+Function Dissect(Bool abOn)
+	{Saldrin's aura on the player: ZFW_LB_AbDissection while a double stands, off the moment none does (curator: "if all clones
+	 are removed your resistances return"). The effect's own script does the damaging and the restoring.}
+	If abOn == Dissecting
+		Return
+	EndIf
+	Spell sp = Game.GetFormFromFile(DISSECTION_SPELL, Arena.PLUGIN_FILE) as Spell
+	If sp == None
+		Debug.Trace("ZFW: no Dissection spell 0x" + DISSECTION_SPELL + " in " + Arena.PLUGIN_FILE)
+		Return
+	EndIf
+	If abOn
+		Arena.PlayerRef.AddSpell(sp, False)
+		Arena.AbilityBanner("saldrin_dissect")
+		Debug.Trace("ZFW: Saldrin's Dissection on: the player's resistances fall to a quarter while a double stands")
+	Else
+		Arena.PlayerRef.RemoveSpell(sp)
+		If Active && !IsDead()
+			Arena.AbilityBanner("saldrin_mend")
+		EndIf
+		Debug.Trace("ZFW: Saldrin's Dissection off: no double stands")
+	EndIf
+	Dissecting = abOn
+EndFunction
+
+Function Blight(Bool abOn)
+	{Malphas' Blight on the player: BLIGHT_SPELL from his Begin to his Finish (curator: "When fighting Malphas have all player
+	 healing reduced by 60%"). The spell's own effect script leaves by itself outside the run.}
+	If abOn == Blighting
+		Return
+	EndIf
+	Spell sp = Game.GetFormFromFile(BLIGHT_SPELL, Arena.PLUGIN_FILE) as Spell
+	If sp == None
+		Debug.Trace("ZFW: no Blight spell 0x" + BLIGHT_SPELL + " in " + Arena.PLUGIN_FILE)
+		Return
+	EndIf
+	If abOn
+		Arena.PlayerRef.AddSpell(sp, False)
+		Arena.AbilityBanner("malphas_blight")
+		Debug.Trace("ZFW: Malphas' Blight on: the player's healing at 40% while he stands")
+	Else
+		Arena.PlayerRef.RemoveSpell(sp)
+		Debug.Trace("ZFW: Malphas' Blight off")
+	EndIf
+	Blighting = abOn
 EndFunction
 
 ; ---- Erodan: the shadow step, the unstable blast

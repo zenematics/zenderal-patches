@@ -75,7 +75,8 @@ FormList Property Darkness Auto
 FormList Property Lightborn Auto
 {ZFW_LB_Lightborn: the seven bases in wave order (Tyr, Esara, Morala, Irlanda, Saldrin, Erodan, Malphas).}
 FormList Property Blessings Auto
-{ZFW_LB_Blessings: the ability each one leaves the player who kills it, same order; all removed when the run ends.}
+{ZFW_LB_Blessings, same order as the kinds. Granted on a god's death until 2026-12-08 night (curator: "remove the buffs the
+ lightborn give you after killing them"); kept only so RemoveBlessings can take an older save's off the player.}
 MusicType Property LightbornMusic Auto
 {ZFW_LB_Music (tools/07, 2026-11-21): the Lightborn waves' music, on the music stack from the first sign of the god to
  its death or the run's end (BossMusic) - the way SureAI's MQ08 / MQ11a / MQ13c / MQ16 fights Add() _00E_Music_Combat_Epic.
@@ -95,6 +96,10 @@ Explosion Property ManifestBurst Auto
 Spell Property ChronalDrag Auto
 Spell Property BindingChains Auto
 Spell Property PillarWard Auto
+Spell Property JudgementWard Auto
+{ZFW_LB_AbJudgementWard: the ward look on Irlanda while her reflect is up (2026-12-08 evening).}
+Perk Property ReflectPerk Auto
+{ZFW_LB_ReflectAll: the Rage DLL deals every weapon hit and hostile magic Health loss on its holder to the attacker instead.}
 Spell Property GhostAbility Auto
 Spell Property StaggerSpell Auto
 Activator Property PillarBase Auto
@@ -119,7 +124,8 @@ ActorBase Property WoodElemental Auto
 Explosion Property FutureStrike Auto
 Explosion Property UnstableBlast Auto
 MagicEffect Property RemembranceEffect Auto
-{Esara's blessing: while the player has it, every kill restores LB_HEALTH_ON_KILL of their Health (ProcessDeaths).}
+{Esara's blessing's marker: while the player had it, every kill restored LB_HEALTH_ON_KILL of their Health (ProcessDeaths). No
+ blessing is granted since 2026-12-08 night; the check stays, harmless.}
 
 Int Property BOSS_EVERY = 5 AutoReadOnly
 Int Property MAX_SPAWNS = 30 AutoReadOnly
@@ -383,6 +389,10 @@ Int Property OBJ_ABILITY0 = 100 AutoReadOnly
  shows it through ShowAbility). Curator, 2026-11-29: "when a Spore spawns have the large text appear to notify the player,
  like the wave text, do the same for other Lightborn abilities".}
 Float Property LB_HEALTH_ON_KILL = 0.15 AutoReadOnly
+Float Property ERODAN_SPEED_MULT = 2.0 AutoReadOnly
+{Erodan's WeaponSpeedMult is LB_WEAPON_SPEED x this (2026-12-08 night, curator: "give Erodan 100% more attack speed"; "I just
+ watched a user spam light attacks with 1h sword to beat him"): 2.8, set in SpawnLightborn with the rest. Saldrin's doubles
+ keep LB_WEAPON_SPEED.}
 Float Property LB_DAMAGE_MULT = 0.77 AutoReadOnly
 {AttackDamageMult on every Lightborn: 1.0 / 1.3 since 2026-11-28, when the seven became ActorTypeBoss (curator: 'tag the
  Lightborn as Bosses') and Enemy Threat's ZET_BossPerk began multiplying what they deal by 1.3 (tools/07 BOSS_DEALT;
@@ -483,12 +493,14 @@ ObjectReference[] LanternPosts                  ; since 2026-11-28: every post o
 ObjectReference[] LanternPartRefs               ; their hanging lanterns + flames, 2 per slot
 Int LanternCount = 0
 Int[] LanternMarkers                            ; their cache-marker indices (never a cache there, never twice running)
-Actor LightbornRef                              ; the Lightborn of the current wave, if any
+Actor LightbornRef                              ; the Lightborn of the current wave, if any (the first of a pair)
 Int LightbornKind = -1
 Bool WoundedSaid = False
+Actor LightbornRef2                             ; the second god of a pair wave (LightbornPairWave, 2026-12-08 night), else None
+Int LightbornKind2 = -1
+Bool WoundedSaid2 = False
 Int DarkTier = -1                               ; the weather tier in force (-1 = none: Vyn's own)
 Float[] SinAt                                   ; Irlanda: when each sin was last answered
-Int BlessingsGiven = 0
 
 Event OnInit()
 	Spawned = new Actor[40]
@@ -923,6 +935,7 @@ Function OnGameLoaded()
 	Else
 		BossMusic(False)
 		RunMusic(False)
+		RemoveBlessings()                   ; an older save's blessing goes (2026-12-08 night)
 		RegisterForSingleUpdate(IDLE_TICK)
 	EndIf
 EndFunction
@@ -1087,7 +1100,9 @@ Function StartRun()
 	DarkTier = -1
 	LightbornRef = None
 	LightbornKind = -1
-	BlessingsGiven = 0
+	LightbornRef2 = None
+	LightbornKind2 = -1
+	RemoveBlessings()                       ; 2026-12-08 night: no run starts with a blessing from an older save
 	CurrentWave.SetValue(0)
 	ArenaFaction.SetAlly(ArenaFaction, True, True)    ; the record says so too; members of one faction are not allies by default
 	FillUnsent()
@@ -1349,6 +1364,9 @@ Int Function ProcessDeaths()
 					If a == LightbornRef && !WoundedSaid && a.GetActorValuePercentage("Health") < 0.5
 						WoundedSaid = True
 						SayLine(a, 2, TopicWounded)
+					ElseIf a == LightbornRef2 && !WoundedSaid2 && a.GetActorValuePercentage("Health") < 0.5
+						WoundedSaid2 = True
+						SayLine(a, 2, TopicWounded)
 					EndIf
 					TickRef = a
 					TickStep = "watch"
@@ -1457,7 +1475,12 @@ Function SpawnWave(Int aiWave)
 	TickStep = "SpawnWave"
 	Int lb = LightbornWave(aiWave)
 	If lb >= 0
+		Int lb2 = LightbornPairWave(aiWave)
 		SpawnLightborn(lb)
+		If lb2 >= 0 && Running && Wave == aiWave
+			AbilityBanner("lightborn_pair")
+			SpawnLightborn(lb2, True)       ; the second god of the pair rises once the first has landed (2026-12-08 night)
+		EndIf
 		Placing = False
 		Return
 	EndIf
@@ -1830,14 +1853,13 @@ Function GatherLastFew(Int aiAlive, Bool abStalled)
 EndFunction
 
 Function WaveCleared()
-	{The wave is over: the trace, a Lightborn's blessing and cleanup, the banner, caches on a boss wave, the corpse wipe
+	{The wave is over: the trace, a Lightborn's cleanup (no blessing since 2026-12-08 night), the banner, caches on a boss wave, the corpse wipe
 	 and the next wave's timers. From the tick (ProcessDeaths counts nobody) and from the stone's call when nothing stands
 	 after its audit (ForceNextWave, 2026-12-07).}
 	WaveActive = False
 	Debug.Trace("ZFW: wave " + Wave + " cleared, " + CorpseCount + " corpses listed")
 	If LightbornKind >= 0
-		GrantBlessing(LightbornKind)
-		LightbornCleanup()
+		LightbornCleanup()                  ; no blessing since 2026-12-08 night (curator: "remove the buffs the lightborn give you after killing them")
 	EndIf
 	ShowBanner(OBJ_CLEARED)
 	If Wave % BOSS_EVERY == 0
@@ -1963,9 +1985,14 @@ Function GatherAll(ObjectReference akStone)
 		i += 1
 	EndWhile
 	Int minions = 0
+	Int minions2 = 0
 	If LightbornRef != None
 		minions = (LightbornRef as ZFW_LightbornScript).LivingMinions()
 	EndIf
+	If LightbornRef2 != None
+		minions2 = (LightbornRef2 as ZFW_LightbornScript).LivingMinions()
+	EndIf
+	minions += minions2                         ; a pair's (2026-12-08 night): both gods' minions share the ring
 	Debug.Trace("ZFW: wave " + Wave + ": the stone gathers " + n + " spawns and " + minions + " Lightborn minions to it")
 	TraceSpawns("gathered")
 	Int k = 0
@@ -1978,8 +2005,12 @@ Function GatherAll(ObjectReference akStone)
 		EndIf
 		i += 1
 	EndWhile
-	If minions > 0
+	If minions - minions2 > 0
 		(LightbornRef as ZFW_LightbornScript).GatherMinions(akStone, k, n + minions)
+		k += minions - minions2
+	EndIf
+	If minions2 > 0
+		(LightbornRef2 as ZFW_LightbornScript).GatherMinions(akStone, k, n + minions)
 	EndIf
 	LastGatherAt = Utility.GetCurrentRealTime()
 	Utility.Wait(GATHER_SETTLE)
@@ -2439,15 +2470,36 @@ EndFunction
 ; ======================= The second layer (2026-11-20): darkness, lanterns, the Lightborn =======================
 
 Int Function LightbornWave(Int aiWave)
-	{The kind of Lightborn a wave brings (0-6, every LIGHTBORN_EVERY-th wave up to the seventh), -1 for a horde wave.}
+	{The kind of Lightborn a wave brings: every LIGHTBORN_EVERY-th wave, the seven in order (0-6), then PAIRS (2026-12-08
+	 night, curator: "after killing all the lightborn, have them spawn in pairs every 5 waves", "2 different lightborn not
+	 2 of the same"): this is the first of the pair, LightbornPairWave the second; pair p = aiWave / 5 - 8 brings kinds
+	 2p and 2p + 1 modulo 7 (wave 40 Tyr + Esara, 45 Morala + Irlanda, 50 Saldrin + Erodan, 55 Malphas + Tyr, 60 Esara +
+	 Morala...: every god returns in turn, never beside itself). -1 for a horde wave. No theme boss wave past 35.}
 	If Lightborn == None || (aiWave % LIGHTBORN_EVERY) != 0
 		Return -1
 	EndIf
+	Int n = Lightborn.GetSize()
 	Int lb = aiWave / LIGHTBORN_EVERY - 1
-	If lb >= Lightborn.GetSize()
+	If lb < n
+		Return lb
+	EndIf
+	If n < 2
 		Return -1
 	EndIf
-	Return lb
+	Return (2 * (lb - n)) % n
+EndFunction
+
+Int Function LightbornPairWave(Int aiWave)
+	{The second god of a pair wave (see LightbornWave), -1 before the seventh and on horde waves.}
+	If Lightborn == None || (aiWave % LIGHTBORN_EVERY) != 0
+		Return -1
+	EndIf
+	Int n = Lightborn.GetSize()
+	Int lb = aiWave / LIGHTBORN_EVERY - 1
+	If lb < n || n < 2
+		Return -1
+	EndIf
+	Return (2 * (lb - n) + 1) % n
 EndFunction
 
 Function ApplyDarkness(Int aiWave)
@@ -2718,8 +2770,12 @@ Function ClearLanterns()
 	EndIf
 EndFunction
 
-Function SpawnLightborn(Int aiKind)
+Function SpawnLightborn(Int aiKind, Bool abSecond = False)
 	{Every LIGHTBORN_EVERY-th wave up to the seventh: the fog takes a dead god's shape - one actor in slot 1, no horde.
+	 Past the seventh (2026-12-08 night, curator: "after killing all the lightborn, have them spawn in pairs every 5 waves",
+	 "2 different lightborn not 2 of the same") SpawnWave calls this twice, the second time with abSecond: that god takes
+	 Spawned[1], LightbornRef2 / LightbornKind2, no alias and no theme of its own (the first's plays on), and emerges after
+	 the first has landed (the emergence is one blocking sequence; two at once would need a worker thread).
 	 The emergence (curator, 2026-11-20: "emerge from the darkness with flourishes of light and heavy fog", levitating):
 	 the banner names the god; the fog closes (ManifestBegin: the ZFW_LB_Manifest weather, a rumble, four mist swirls,
 	 the god's own light and Kittytail's Absolution beam over a clear vertex in front of the player, ManifestSpot); a
@@ -2744,18 +2800,26 @@ Function SpawnLightborn(Int aiKind)
 	EndIf                                       ; the Traits template hands the original on at load, so the placed actor is moved onto the copy
 	Prepare(a, False, False)
 	a.SetActorValue("AttackDamageMult", LB_DAMAGE_MULT)
-	a.SetActorValue("WeaponSpeedMult", LB_WEAPON_SPEED)
-	a.SetActorValue("LeftWeaponSpeedMult", LB_WEAPON_SPEED)
+	Float swing = LB_WEAPON_SPEED
+	If aiKind == 5
+		swing = LB_WEAPON_SPEED * ERODAN_SPEED_MULT     ; Erodan swings twice as fast (2026-12-08 night)
+	EndIf
+	a.SetActorValue("WeaponSpeedMult", swing)
+	a.SetActorValue("LeftWeaponSpeedMult", swing)
 	LightbornGear(aiKind, a)
-	ReferenceAlias slot = GetAlias(1) as ReferenceAlias
-	If slot != None
-		slot.ForceRefTo(a)
+	If !abSecond
+		ReferenceAlias slot = GetAlias(1) as ReferenceAlias
+		If slot != None
+			slot.ForceRefTo(a)
+		EndIf
 	EndIf
 	ShowBanner(OBJ_LB0 + aiKind)
 	Manifesting = True                          ; Tick() leaves the waves alone until the landing (or MANIFEST_TIMEOUT)
 	ManifestStarted = Utility.GetCurrentRealTime()
 	Debug.Trace("ZFW: wave " + Wave + ": Lightborn " + aiKind + " (" + a.GetDisplayName() + ") manifests " + (spot.GetDistance(PlayerRef) as Int) + " units from the player")
-	BossMusic(True, aiKind)                     ; the god's own theme cuts in as the fog closes, 9 s before it lands
+	If !abSecond
+		BossMusic(True, aiKind)                 ; the god's own theme cuts in as the fog closes, 9 s before it lands (a pair keeps the first's)
+	EndIf
 	ManifestBegin(aiKind, spot)
 	Utility.Wait(1.5)
 	If ManifestAborted(a)
@@ -2847,16 +2911,26 @@ Function SpawnLightborn(Int aiKind)
 		Return
 	EndIf
 	a.StartCombat(PlayerRef)
-	Spawned[0] = a
-	SpawnedElite[0] = False
-	SpawnedBoss[0] = True
-	LastX[0] = a.GetPositionX()
-	LastY[0] = a.GetPositionY()
-	StillFor[0] = 0
-	FarFor[0] = 0
-	LightbornRef = a
-	LightbornKind = aiKind
-	WoundedSaid = False
+	Int slotIndex = 0
+	If abSecond
+		slotIndex = 1
+	EndIf
+	Spawned[slotIndex] = a
+	SpawnedElite[slotIndex] = False
+	SpawnedBoss[slotIndex] = True
+	LastX[slotIndex] = a.GetPositionX()
+	LastY[slotIndex] = a.GetPositionY()
+	StillFor[slotIndex] = 0
+	FarFor[slotIndex] = 0
+	If abSecond
+		LightbornRef2 = a
+		LightbornKind2 = aiKind
+		WoundedSaid2 = False
+	Else
+		LightbornRef = a
+		LightbornKind = aiKind
+		WoundedSaid = False
+	EndIf
 	(a as ZFW_LightbornScript).Begin(self, aiKind)
 	If aiKind == 3
 		RegisterForAnimationEvent(PlayerRef, "TKDodgeForward")
@@ -2869,7 +2943,11 @@ Function SpawnLightborn(Int aiKind)
 	LastGatherAt = 0.0
 	StallTraces = 0
 	GatherAsked = False
-	WaveSize.SetValue(1)
+	If abSecond
+		WaveSize.SetValue(2)
+	Else
+		WaveSize.SetValue(1)
+	EndIf
 	Manifesting = False
 	Debug.Trace("ZFW: wave " + Wave + ": " + a.GetDisplayName() + " has landed and fights; graph hands right " + a.GetAnimationVariableInt("iRightHandType") + " / left " + a.GetAnimationVariableInt("iLeftHandType") + " (0 = fists), weapon " + a.GetEquippedWeapon(False) + ", drawn " + a.IsWeaponDrawn())
 	Utility.Wait(1.0)
@@ -3121,20 +3199,10 @@ Function SayLine(Actor akActor, Int aiGate, Topic akTopic)
 	SayGate.SetValue(0)
 EndFunction
 
-Function GrantBlessing(Int aiKind)
-	Spell bless = Blessings.GetAt(aiKind) as Spell
-	If bless == None
-		Return
-	EndIf
-	If !PlayerRef.HasSpell(bless)
-		PlayerRef.AddSpell(bless, False)
-		BlessingsGiven += 1
-	EndIf
-	Debug.Notification("The fog yields a blessing: " + bless.GetName() + ".")
-	Debug.Trace("ZFW: blessing " + aiKind + " (" + bless.GetName() + ") granted; " + BlessingsGiven + " held")
-EndFunction
-
 Function RemoveBlessings()
+	{Every ZFW_LB_Bless* off the player. Nothing grants them since 2026-12-08 night (curator: "remove the buffs the lightborn
+	 give you after killing them"); the records stay so a save that holds one from an older build loses it here: at the
+	 run's start and end and on every load outside a run.}
 	If Blessings == None
 		Return
 	EndIf
@@ -3146,7 +3214,6 @@ Function RemoveBlessings()
 		EndIf
 		i += 1
 	EndWhile
-	BlessingsGiven = 0
 EndFunction
 
 Function BossMusic(Bool abOn, Int aiKind = -1)
@@ -3215,7 +3282,10 @@ Function LightbornCleanup()
 	If LightbornRef != None
 		(LightbornRef as ZFW_LightbornScript).Finish()
 	EndIf
-	If LightbornKind == 3
+	If LightbornRef2 != None
+		(LightbornRef2 as ZFW_LightbornScript).Finish()
+	EndIf
+	If LightbornKind == 3 || LightbornKind2 == 3
 		UnregisterForAnimationEvent(PlayerRef, "TKDodgeForward")
 		UnregisterForAnimationEvent(PlayerRef, "TKDodgeBack")
 		UnregisterForAnimationEvent(PlayerRef, "TKDodgeLeft")
@@ -3223,6 +3293,8 @@ Function LightbornCleanup()
 	EndIf
 	LightbornRef = None
 	LightbornKind = -1
+	LightbornRef2 = None
+	LightbornKind2 = -1
 EndFunction
 
 Function PrepareMinion(Actor akActor, Float afHealth, Bool abGhost)
@@ -3316,7 +3388,7 @@ EndFunction
 
 Function PlayerCastSpell(Form akSpell)
 	{The player alias reports every cast: Light Magic (Restoration) is the sin of healing, any other school sorcery.}
-	If LightbornKind != 3
+	If IrlandaRef() == None
 		Return
 	EndIf
 	Spell cast = akSpell as Spell
@@ -3348,7 +3420,8 @@ EndEvent
 Function PlayerSinned(Int aiSin)
 	{Irlanda's judgement: 0 healing (he takes the heal back), 1 sorcery (a judgement beam), 2 dodging (binding
 	 chains); each once per SIN_COOLDOWN.}
-	If LightbornKind != 3 || LightbornRef == None || LightbornRef.IsDead() || !Running
+	Actor irl = IrlandaRef()
+	If irl == None || !Running
 		Return
 	EndIf
 	If !SinAt
@@ -3366,7 +3439,7 @@ Function PlayerSinned(Int aiSin)
 	If aiSin == 0
 		PlayerRef.PlaceAtMe(ManifestBurst)
 		PlayerRef.DamageActorValue("Health", 0.08 * PlayerRef.GetBaseActorValue("Health"))
-		LightbornRef.RestoreActorValue("Health", 0.08 * LightbornRef.GetBaseActorValue("Health"))
+		irl.RestoreActorValue("Health", 0.08 * irl.GetBaseActorValue("Health"))
 		AbilityBanner("irlanda_heal")
 	ElseIf aiSin == 1
 		Spell beam = Game.GetFormFromFile(0xA3C, "Zenderal - Prophecy.esp") as Spell   ; Hallowed Flare
@@ -3374,13 +3447,24 @@ Function PlayerSinned(Int aiSin)
 			beam = Game.GetFormFromFile(0xDB6A, "Skyrim.esm") as Spell                ; Blazing Spark (Rank VI)
 		EndIf
 		If beam != None
-			beam.Cast(LightbornRef, PlayerRef)
+			beam.Cast(irl, PlayerRef)
 		EndIf
 		AbilityBanner("irlanda_sorcery")
 	Else
-		BindingChains.Cast(LightbornRef, PlayerRef)
+		BindingChains.Cast(irl, PlayerRef)
 		AbilityBanner("irlanda_flee")
 	EndIf
+EndFunction
+
+Actor Function IrlandaRef()
+	{The living Irlanda of this wave, alone or in a pair (2026-12-08 night), else None.}
+	If LightbornKind == 3 && LightbornRef != None && !LightbornRef.IsDead()
+		Return LightbornRef
+	EndIf
+	If LightbornKind2 == 3 && LightbornRef2 != None && !LightbornRef2.IsDead()
+		Return LightbornRef2
+	EndIf
+	Return None
 EndFunction
 
 Function Wear(Actor akActor, String asFile, Int aiId)
@@ -3627,34 +3711,46 @@ Function AbilityBanner(String asKey)
 		ShowAbility(109)
 	ElseIf asKey == "morala_growths"
 		ShowAbility(110)
-	ElseIf asKey == "irlanda_heal"
+	ElseIf asKey == "irlanda_ward"
 		ShowAbility(111)
-	ElseIf asKey == "irlanda_sorcery"
+	ElseIf asKey == "irlanda_ward_down"
 		ShowAbility(112)
-	ElseIf asKey == "irlanda_flee"
+	ElseIf asKey == "irlanda_heal"
 		ShowAbility(113)
-	ElseIf asKey == "saldrin_doubles"
+	ElseIf asKey == "irlanda_sorcery"
 		ShowAbility(114)
-	ElseIf asKey == "saldrin_memories"
+	ElseIf asKey == "irlanda_flee"
 		ShowAbility(115)
-	ElseIf asKey == "erodan_behind"
+	ElseIf asKey == "saldrin_doubles"
 		ShowAbility(116)
-	ElseIf asKey == "erodan_spent"
+	ElseIf asKey == "saldrin_memories"
 		ShowAbility(117)
-	ElseIf asKey == "malphas_pillars"
+	ElseIf asKey == "erodan_behind"
 		ShowAbility(118)
-	ElseIf asKey == "malphas_open"
+	ElseIf asKey == "erodan_spent"
 		ShowAbility(119)
-	ElseIf asKey == "malphas_bless_far"
+	ElseIf asKey == "malphas_pillars"
 		ShowAbility(120)
-	ElseIf asKey == "malphas_bless"
+	ElseIf asKey == "malphas_open"
 		ShowAbility(121)
-	ElseIf asKey == "morala_withered"
+	ElseIf asKey == "malphas_bless_far"
 		ShowAbility(122)
-	ElseIf asKey == "morala_feeds"
+	ElseIf asKey == "malphas_bless"
 		ShowAbility(123)
-	ElseIf asKey == "morala_elementals"
+	ElseIf asKey == "morala_withered"
 		ShowAbility(124)
+	ElseIf asKey == "morala_feeds"
+		ShowAbility(125)
+	ElseIf asKey == "morala_elementals"
+		ShowAbility(126)
+	ElseIf asKey == "saldrin_dissect"
+		ShowAbility(127)
+	ElseIf asKey == "saldrin_mend"
+		ShowAbility(128)
+	ElseIf asKey == "malphas_blight"
+		ShowAbility(129)
+	ElseIf asKey == "lightborn_pair"
+		ShowAbility(130)
 	Else
 		Debug.Trace("ZFW: no banner for " + asKey)
 	EndIf

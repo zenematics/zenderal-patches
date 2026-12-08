@@ -235,6 +235,12 @@ VirtualMachineAdapter:
       Name: PillarWard
       Object: 00420A:Zenderal - Fog Wood.esp
     - MutagenObjectType: ScriptObjectProperty
+      Name: JudgementWard
+      Object: 004315:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ReflectPerk
+      Object: 004317:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
       Name: PillarBase
       Object: 004248:Zenderal - Fog Wood.esp
     - MutagenObjectType: ScriptObjectProperty
@@ -1158,85 +1164,121 @@ Objectives:
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Irlanda: Your healing is a sin. I take it back.'
+    Value: 'Irlanda''s Ward of Judgement rises: every wound you deal her for ten seconds falls on you instead.'
   Targets: []
 - Index: 112
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Irlanda: Sorcery! Be judged.'
+    Value: 'Irlanda''s ward falls. Strike!'
   Targets: []
 - Index: 113
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Irlanda: You flee? Be bound.'
+    Value: 'Irlanda: Your healing is a sin. I take it back.'
   Targets: []
 - Index: 114
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Saldrin splits. Only the true one chimes.'
+    Value: 'Irlanda: Sorcery! Be judged.'
   Targets: []
 - Index: 115
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Saldrin turns your memories against you.'
+    Value: 'Irlanda: You flee? Be bound.'
   Targets: []
 - Index: 116
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Erodan: Behind you.'
+    Value: 'Saldrin splits. Only the true one chimes.'
   Targets: []
 - Index: 117
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Erodan''s power slips. He is spent for a moment.'
+    Value: 'Saldrin turns your memories against you.'
   Targets: []
 - Index: 118
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Malphas raises blessed pillars. Break them to reach him.'
+    Value: 'Erodan: Behind you.'
   Targets: []
 - Index: 119
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'The last pillar falls silent. Malphas is open to your blade.'
+    Value: 'Erodan''s power slips. He is spent for a moment.'
   Targets: []
 - Index: 120
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Malphas blesses a pillar. You kept your distance: he mends the more.'
+    Value: 'Malphas raises blessed pillars. Break them to reach him.'
   Targets: []
 - Index: 121
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Malphas blesses a pillar and mends.'
+    Value: 'The last pillar falls silent. Malphas is open to your blade.'
   Targets: []
 - Index: 122
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'The last growth withers. Morala''s harvest fails.'
+    Value: 'Malphas blesses a pillar. You kept your distance: he mends the more.'
   Targets: []
 - Index: 123
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'The growths feed Morala. She mends a quarter of her wounds.'
+    Value: 'Malphas blesses a pillar and mends.'
   Targets: []
 - Index: 124
   Flags: []
   DisplayText:
     TargetLanguage: English
+    Value: 'The last growth withers. Morala''s harvest fails.'
+  Targets: []
+- Index: 125
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'The growths feed Morala. She mends a quarter of her wounds.'
+  Targets: []
+- Index: 126
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
     Value: 'Morala calls wood elementals from the grove.'
+  Targets: []
+- Index: 127
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Saldrin''s doubles take your wards apart: your resistances fall to a quarter while any stands.'
+  Targets: []
+- Index: 128
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'The last double falls. Your resistances return.'
+  Targets: []
+- Index: 129
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Malphas'' light turns on you: your wounds close at two fifths their pace while he stands.'
+  Targets: []
+- Index: 130
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'The fog takes two shapes at once.'
   Targets: []
 Aliases:
 - ID: 0

@@ -1,0 +1,20 @@
+FormKey: 004316:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_JudgementWardFX
+Name:
+  TargetLanguage: English
+  Value: 'Ward of Judgement'
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- Recover
+- NoDuration
+- FXPersist
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+HitEffectArt: 018124:Skyrim.esm
+SkillUsageMultiplier: 1
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: 'Irlanda''s ward: every wound dealt to her falls on the one who dealt it.'

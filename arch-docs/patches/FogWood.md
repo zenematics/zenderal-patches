@@ -297,7 +297,9 @@ A `PATCH`x`PATCH` (6x6) cell arena, cells -3..2 on both axes (24,576 units squar
   tree's vertex (only its triangles are cut), so a chest stood inside a trunk (curator, 2026-11-06).
   Stock by wave tier: 1-2 health potions, 60% a mana potion, 40% a stamina potion, 40% an Ambrosia, 1-2 from
   `ZFW_CachePotions 0x81B` = every Protection potion Enderal ships (Fire Cheap/Exclusive, Frost Cheap, Shock
-  Cheap/Enhanced, Magic: only the Rancid `01E_Magieschutz 014E2C` exists). Deleted at the run's end, **after the
+  Cheap/Enhanced, Magic: only the Rancid `01E_Magieschutz 014E2C` exists) **and, since 2026-12-08 night, the Cure Disease
+  Potion `_00E_Krankheiltsheiltrank 0672D6` (curator: "put cure disease potions in the loot pool for the supply crates"; one
+  pick in seven)**. Deleted at the run's end, **after the
   stock is taken back out and whatever else is in them (the player's deposits) goes to the player**
   (`ClearChests` / `RemoveStock`; a tester lost items left in the wood, 2026-11-07).
 - **Spawn aliases:** `ZFW_Spawn01-40` (alias IDs 1-40, Optional), filled with `ForceRefTo` as each spawn is placed and
@@ -741,7 +743,9 @@ an open design question, not a bug of this build.
 | `0x430C`–`0x4311` | MUSC `ZFW_LB_Music_<god>` for kinds 1–6, `ZFW_LB_Music`'s shape on each god's track |
 | `0x4312` | FLST `ZFW_LB_MusicTypes`: the seven types in kind order (Tyr = `0x42F2`), read by FormID in `ZFW_ArenaQuest.LightbornTheme` |
 | `0x4313` | The run's third track (2026-12-07 night, "on rotation with the others"): MUST `ZFW_LB_WaveTrack3` on `ZFW_LB_WaveMusic3.xwm` (AuraSound's "Hide and Seek"); the run's type cycles the three in order |
-| `0x4314` | SPEL `ZFW_LB_RuptureComet` (2026-12-08): Supernova's Rupture Comet `000810` copied verbatim at Magnitude 120 (the pack's 240), Esara's fourth spell in place of the pack's record, which `LightbornUnlearn` takes off a save-loaded Esara. The one record of ours referencing a pack: **Fog Wood masters `Supernova.esl`** since (`RecordData.yaml`, between High Poly Head and Beards of Power in load order). Next free `0x4315` |
+| `0x4314` | SPEL `ZFW_LB_RuptureComet` (2026-12-08): Supernova's Rupture Comet `000810` copied verbatim at Magnitude 120 (the pack's 240), Esara's fourth spell in place of the pack's record, which `LightbornUnlearn` takes off a save-loaded Esara. The one record of ours referencing a pack: **Fog Wood masters `Supernova.esl`** since (`RecordData.yaml`, between High Poly Head and Beards of Power in load order) |
+| `0x4318`-`0x4319` | Saldrin's Dissection (2026-12-08 night): MGEF `ZFW_LB_DissectionEffect` (Script archetype running `ZFW_LB_DissectionEffect.psc`, `EnchPurpleFXShader 05D607` as its shader) on the constant ability SPEL `ZFW_LB_AbDissection`, on the player while one of Saldrin's doubles stands (`ZFW_LightbornScript.Dissect`). `0x4315`-`0x4317` are Irlanda's Ward of Judgement (its own section below).  |
+| `0x431A`-`0x4322` | **The 2026-12-08 night batch.** `0x431A` PERK `ZFW_LB_NoStagger` (Mod Incoming Stagger x0: no Chocolate Poise break) + `0x431B` MGEF `ZFW_LB_NoStaggerEffect` carrying Prophecy's `ZP_StaggerLockout 000B4C` on `0x431C` ability `ZFW_LB_AbNoStagger`: every Lightborn stagger immune (**masters `Zenderal - Prophecy.esp`**). `0x431D` MGEF `ZFW_LB_LastRiteBleed` + `0x431E` ENCH `ZFW_LB_LastRite` (fire 10, Absorb Health 20, bleed 15/s x 8 s) on Erodan's greatsword. `0x431F` PERK `ZFW_LB_BlightPerk` (Mod Incoming Spell Magnitude x0.4 on effects with MagicRestoreHealth / MagicAlchFortifyHealth / MagicAlchRestoreHealth), `0x4320` MGEF `ZFW_LB_BlightEffect` (Script archetype running `ZFW_LB_BlightEffect.psc`, PerkToApply = the perk, no shader), `0x4321` MGEF `ZFW_LB_BlightRegen` (HealRateMult -60), `0x4322` ability `ZFW_LB_AbMalphasBlight`: Malphas' Blight on the player while he stands. Next free `0x4323` |
 | `0x42E4`-`0x42F1` | The constant glow (2026-11-20): MGEF `ZFW_LB_Glow<name>` x7 (`0x42E4`-`0x42EA`, Light archetype on that god's `ZFW_LB_ManifestLight`), SPEL `ZFW_LB_AbGlow<name>` x7 (`0x42EB`-`0x42F1`, abilities on the 7 NPC records) |
 | `0x42F2` | Boss music (2026-11-21): MUSC `ZFW_LB_Music`, the shape of `_00E_Music_Combat_Epic_NoCond 046F7B` (abrupt in, loops, ducks 30 dB, fades out 6 s, priority 23) on `_00E_Battle_Epic_Prophet_NoCond 046F7A` ("Prophet (Epic Battle Theme)" without the generic track's IsInCombat condition); quest property `LightbornMusic`. Since 2026-12-07 on `ZFW_LB_BossTrack 0x4304` |
 | `0x42F3` | The run's fight music (2026-11-21): MUSC `ZFW_LB_MusicWave`, the shape of FS's arena type `_00E_FS_NQR01_ArenaBattleMusic 043BC7` (abrupt in, loops, priority 25, no fade) on `_00E_Battle_Regular_Bloodthirst 043343`, whose own IsInCombat condition keeps it to the fights; quest property `WaveMusic`. Since 2026-12-07 on `ZFW_LB_WaveTrack 0x4303`, no condition. Next free: `0x42F4` |
@@ -945,8 +949,15 @@ and stays. Not changed: the script damage in shares of base Health (marked strik
 soldiers, whose Enderal records carry `ActorTypeBoss`, so Enemy Threat gives the level-25 spectres its boss package,
 and Saldrin's Nature's Fury, which disarms the player. Unverified in game.
 
-After wave 35 the theme bosses return. The Lightborn's death grants the blessing (Tick's cleared branch) and places
-the boss-wave caches as before. Their records:
+After wave 35 (2026-12-08 night, curator: "after killing all the lightborn, have them spawn in pairs every 5 waves", "2
+different lightborn not 2 of the same") every fifth wave brings a PAIR: `LightbornWave` / `LightbornPairWave` give pair p =
+wave / 5 - 8 the kinds 2p and 2p + 1 modulo 7 (40 Tyr + Esara, 45 Morala + Irlanda, 50 Saldrin + Erodan, 55 Malphas + Tyr,
+60 Esara + Morala...), so every god returns in turn and never beside itself; `SpawnLightborn(kind, abSecond)` runs twice,
+the second god emerging once the first has landed (the emergence is one blocking sequence), into `Spawned[1]` /
+`LightbornRef2`, without the alias or a theme of its own (the first's plays on), banner `lightborn_pair`; `GatherAll`,
+`LightbornCleanup`, the wounded line and Irlanda's sins (`IrlandaRef`) know both. No theme boss wave past 35 any more. A
+Lightborn's death grants nothing since the same night (blessings below) and places the boss-wave caches as before.
+Unverified. Their records:
 
 | Kind / wave | Face + voice (Traits template) | Armour (Dread Sovereign, by FormID) | Weapon | Style | Magic |
 |---|---|---|---|---|---|
@@ -1041,16 +1052,53 @@ power attack two, zero = burst + `NodeBroken`):
   once per 8 s until 2026-12-08); healing and sorcery each once per `SIN_COOLDOWN` 8 s.
 - Saldrin: two doubles at the start (`ZFW_LB_SaldrinDouble`, a fifth of his Health, the ghost shader, his gear by the
   same table, AttackDamageMult 0.4) and two more at 50%; at 70% and 30% three "memories" = regulars of the theme
-  fought last (`MemoryBase`) at 40% Health in the ghost shader; the real Saldrin chimes every 8 s (the cue).
+  fought last (`MemoryBase`) at 40% Health in the ghost shader; the real Saldrin chimes every 8 s (the cue). **Since
+  2026-12-08 night (curator: "Saldrin needs a buff, give him an aura that strips the players resistances by 75% while his
+  clones are active spawn new clones every 10 seconds"): one more double every `DOUBLE_EVERY` 10 s while fewer than
+  `DOUBLE_MAX` 6 stand (`CompactMinions` drops dead minions from the books first, so the 16 slots last the fight; the
+  periodic one comes without the banner), and while any double stands the player carries `ZFW_LB_AbDissection 0x4319`
+  (`Dissect`): its `ZFW_LB_DissectionEffect` script damages each resistance above zero (magic, fire, frost, shock, poison)
+  down to a quarter every second and restores exactly that on finish, a buff gained or lost mid-fight followed on the next
+  tick; the purple enchant sheen `EnchPurpleFXShader 05D607` is the tell, banners `saldrin_dissect` / `saldrin_mend`. The
+  spell comes off the moment no double stands ("if all clones are removed your resistances return"), at `Finish`, and by
+  the effect's own tick when the arena is not running or the player is out of the wood (a save loaded elsewhere). Armor
+  rating is not touched. The cap of 6 is ours (the request named none): a constant.** Unverified.
 - Erodan: every 10 s a shadow step to 150 units behind the player; an unstable blast (`FireBallExp01Big` at his
   feet, 3% of his own Health, 15% of the player's within 350) every `6 + 10 * health%` seconds, after which he is
-  staggered and at SpeedMult 40 for 3 s (the opening).
+  staggered and at SpeedMult 40 for 3 s (the opening). **2026-12-08 night (curator: "he does teleport behind the player but
+  his attacks are not impactful enough", "I just watched a user spam light attacks with 1h sword to beat him", "give Erodan
+  100% more attack speed", "make his attack absorb health on his attacks, also add a drastic bleed"): WeaponSpeedMult
+  `LB_WEAPON_SPEED` x `ERODAN_SPEED_MULT` 2.0 = 2.8 (`SpawnLightborn`), and Last Rite carries our own enchantment
+  `ZFW_LB_LastRite 0x431E` (was vanilla `EnchWeaponFireDamage03`): fire 10 (`EnchFireDamageFFContact`), Absorb Health 20
+  (`EnchAbsorbHealthFFContact`: he heals what it takes) and `ZFW_LB_LastRiteBleed 0x431D` 15 Health a second for 8 s
+  (Enderal's bloody shader `144758`), refreshed by every hit, not stacked; the bleed effect's `ZFW_LB_Mechanic` keyword takes
+  the whole item out of the spell temper (`MagicItem::HasKeyword` reads the effects' keywords: EGO's own perks condition on
+  MGEF-only damage keywords), so those are the numbers that land, the fire x1.3 under Enemy Threat's boss bonus. With the
+  stagger immunity below, a 1H light-attack spam no longer locks him. His self-stagger after a blast (Enderal's Psionic Push
+  stagger) stays: his own rite, the opening by design. Unverified.**
 - Malphas: three blessed pillars (`AncientTempleSmallPillar`, scale 2.2, 8 hits) 320 units out and
   `ZFW_LB_AbPillarWard` (+600 armor, +60 magic resistance) while one stands; every 25 s with a pillar left he blesses
-  one (light burst) and mends 12%, 22% if the player is more than 600 units away.
+  one (light burst) and mends 12%, 22% if the player is more than 600 units away. **Malphas' Blight (2026-12-08 night,
+  curator: "When fighting Malphas have all player healing reduced by 60%"): from his `Begin` to his `Finish` the player
+  carries `ZFW_LB_AbMalphasBlight 0x4322` (`Blight`): its effect `0x4320` applies hidden perk `ZFW_LB_BlightPerk 0x431F`
+  through `PerkToApply` (Mod Incoming Spell Magnitude x0.4 on any spell, potion or enchantment with `MagicRestoreHealth
+  01CEB0`, `MagicAlchFortifyHealth 065A31` or `MagicAlchRestoreHealth 042503` on an effect - `EPMagic_SpellHasKeyword` reads
+  the effects' keywords. 01CEB0: EGO's Light Magic heals (`RestoreHealthFFSelf`), Apocalypse's, Triumvirate's, FS's Elixirs,
+  EGO's Heal Aura regen; 065A31: **Enderal's Life Potions** (`AlchFortifyHealth 03EAF3`, a timed +Health, the caches' potions -
+  it carries neither of the other two); 042503: `Genesungstrank` / `Medicine` / food / Goodberry **and Ambrosia**
+  (`_00E_AlchReduceArcaneFever` carries it: its fever relief is cut too; sparing it would need EGO's `XionAmbrosia 002C9C`
+  as an AND-not condition, i.e. EGO as a master - not done). Not reached: heals that are pure script (Magic Patches' Healing
+  Aura percentages, Prophecy's Druidcraft unless its copy kept the keyword), set bonuses and the keyword-less mod heals
+  (Ordinator's, Triumvirate's Cleric aura / Spirit of the Sun / Fylgja totems, Apocalypse's Oblivion Unbound, Zen Traits'
+  beacon)) and `ZFW_LB_BlightRegen 0x4321` HealRateMult -60; `ZFW_LB_BlightEffect.psc` only takes the spell off itself
+  outside the run; no shader (a blood membrane for a whole fight reads as bleeding), banner `malphas_blight` + the active
+  effect are the tell. Unverified.**
 `Finish` (death, the run's end, the stone's next wave) kills and deletes minions, deletes nodes, drops the ward.
 
-**Blessings** (`ZFW_LB_Bless<name>`, abilities on the player, all removed in `EndRun`): Tyr's Resolve (armor 300,
+**Blessings - removed 2026-12-08 night** (curator: "remove the buffs the lightborn give you after killing them"): `WaveCleared`
+no longer calls the deleted `GrantBlessing`; `RemoveBlessings` runs at `StartRun`, `EndRun` and on a load outside a run, so an
+older save's blessing goes; the seven spells and `ZFW_LB_Blessings` stay in the plugin for that, and the Remembrance check in
+`ProcessDeaths` is harmless. What they were (`ZFW_LB_Bless<name>`, abilities on the player, all removed in `EndRun`): Tyr's Resolve (armor 300,
 Health 150); Esara's Remembrance (every kill restores 15% Health: `ProcessDeaths` on the marker effect); Morala's Word
 (Mana regen +150%, Mana 100); Irlanda's Scales (fire/frost/shock 50, magic 25); Saldrin's Insight (Stamina 100, Stamina
 regen +100%, speed +10%); Erodan's Fire (weapon speed +15%, melee damage 15, absorb 15%); Malphas' Guard
@@ -1163,7 +1211,19 @@ again). A moved ragdoll never got its `GetUpBegin`. Two fixes:
    `GetActorKnockState(self) == 0` (0 = on its feet) - the belt to those braces, should a knockdown ever land.
 
 Unverified in game. To check: the `rises out of the ground` line and the head coming up through the grass inside the
-beam; Seismic Stomp or an explosion on a Lightborn staggers at most, never ragdolls; `ZFW: <god> rushes` never while down.
+beam; Seismic Stomp or an explosion on a Lightborn neither staggers (since 2026-12-08 night, below) nor ragdolls; `ZFW: <god>
+rushes` never while down.
+
+**Stagger immunity (2026-12-08 night, curator: "make all the Ligthborn stagger immune").** Two records on all seven NPC records
+(`npc()`; Saldrin's doubles keep staggering: not Lightborn, the player's targets): hidden perk `ZFW_LB_NoStagger 0x431A`, Mod
+Incoming Stagger x0 - Chocolate Poise Reforged sets every hit's vanilla stagger to 0 and multiplies its poise damage by the
+target's entry point 33, so no hit, bash, power attack or FHR parry breaks a god's poise (Enemy Threat's x1/3 and lockout x0
+multiply into it) - and constant ability `ZFW_LB_AbNoStagger 0x431C` whose effect `0x431B` carries Prophecy's `ZP_StaggerLockout
+000B4C`: Prophecy's ten Stagger-archetype effects and EGO's power-attack `XionStagger` (Enemy Threat's override) refuse a target
+with an active effect carrying it (`HasMagicEffectKeyword == 0`, the 5 s lockout rule made permanent). **Fog Wood masters
+`Zenderal - Prophecy.esp` for the keyword** (RecordData.yaml; Prophecy loads at 448, Fog Wood at 502 in Ultra and co-op). Not
+covered: a Stagger-archetype effect from a mod that does not check the keyword (none known in the list's player kit; the rush
+shock and Esara's rewind break are on the player; Erodan's blast staggers himself by design). Unverified.
 
 **Second look (2026-11-29, the curator's 3:06 recording of 16:37, Tyr's whole fight; "there's still issues with Tyr's
 entrance / spawn and how he acts").** The rise was there and nobody saw it: the log read the lowest foot at -152 half a
@@ -1673,3 +1733,18 @@ else can cast it. Unverified.
 **Cheap repro for the curator** (dev mode on, in the wood, no Lightborn needed): `help Chaos 4` or `help Railbolt 4`,
 `player.addspell <id>`, cast it at a goblin a few times. A Chaos Furnace crash with no Lightborn around pins it on the
 spell's hazard explosion itself (then tell Kittytail; she allows patches); a Railbolt crash means the shock meshes too.
+
+### Irlanda's Ward of Judgement (2026-12-08 evening)
+
+Curator: "Irlanda make it so she has a reflect all damage mechanic when her ward is up, the ward last 10 seconds and
+then goes on cooldown for 20 seconds". Records (`tools/07`, next free `0x4318`): SPEL `ZFW_LB_AbJudgementWard 0x4315`
+(ability) + MGEF `ZFW_LB_JudgementWardFX 0x4316` (the vanilla ward's `HitEffectArt 018124`, FXPersist, no WardPower: the
+look only) and the hidden PERK `ZFW_LB_ReflectAll 0x4317`, a marker read by the Rage DLL (1.20.0, JSON `reflect.perk`):
+a weapon hit on a perk holder (hit processing, ID 38586) is dealt to its attacker with `DamageActorValue` and zeroed on the
+holder; a hostile magic Health loss (`ValueModifierEffect::ModifyActorValue`, the poison-rule hook) is dealt to its
+caster and skipped. So she takes nothing while it is up. `ZFW_LightbornScript.IrlandaTick` (Kind 3 had no tick before):
+JUDGE_WARD_FIRST 8 s after the landing, up for JUDGE_WARD_SECONDS 10, then JUDGE_WARD_COOLDOWN 20, never raised in a rush or
+in bleedout; banners `irlanda_ward` / `irlanda_ward_down`; perk and spell off at Finish. Quest properties `JudgementWard`
+and `ReflectPerk`. The sins (ZFW_ArenaQuest) are untouched. 02 -> 07 rerun (only the quest's YAML changed), both scripts
+recompiled (pex checked for the new strings), plugin + pex + DLL + JSON deployed into Patch Collection 20:09.
+Unverified in game.

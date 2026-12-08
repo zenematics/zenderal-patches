@@ -1,0 +1,23 @@
+FormKey: 004318:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_DissectionEffect
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZFW_LB_DissectionEffect
+Name:
+  TargetLanguage: English
+  Value: 'Saldrin''s Dissection'
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- NoDuration
+- FXPersist
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+HitShader: 05D607:Skyrim.esm
+SkillUsageMultiplier: 1
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: 'Saldrin takes your wards apart: your resistances are a quarter of themselves while one of his doubles stands.'

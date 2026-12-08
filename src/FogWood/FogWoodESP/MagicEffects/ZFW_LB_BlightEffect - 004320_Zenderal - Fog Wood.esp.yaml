@@ -1,0 +1,25 @@
+FormKey: 004320:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_BlightEffect
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZFW_LB_BlightEffect
+Name:
+  TargetLanguage: English
+  Value: 'Malphas'' Blight'
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- NoMagnitude
+- NoArea
+- NoDuration
+- Painless
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+PerkToApply: 00431F:Zenderal - Fog Wood.esp
+SkillUsageMultiplier: 1
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: 'The guardian turns the light from you: your wounds close at two fifths their pace while he stands.'

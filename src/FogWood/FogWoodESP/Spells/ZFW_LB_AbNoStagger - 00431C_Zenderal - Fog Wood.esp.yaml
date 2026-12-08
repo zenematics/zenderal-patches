@@ -1,0 +1,17 @@
+FormKey: 00431C:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_AbNoStagger
+Name:
+  TargetLanguage: English
+  Value: 'Lightborn Footing'
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'A dead god keeps its feet: no spell staggers it.'
+BaseCost: 0
+Type: Ability
+ChargeTime: 0.5
+Effects:
+- BaseEffect: 00431B:Zenderal - Fog Wood.esp
+  Data:
+    Magnitude: 1.0

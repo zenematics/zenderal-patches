@@ -1,0 +1,13 @@
+FormKey: 004317:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_ReflectAll
+SkyrimMajorRecordFlags:
+- NotPlayable
+Name:
+  TargetLanguage: English
+  Value: 'Ward of Judgement'
+Description:
+  TargetLanguage: English
+  Value: 'Marker read by ZenProphecyRage.dll: every weapon hit and hostile magic Health loss on the holder is dealt to its attacker instead.'
+NumRanks: 1
+Hidden: True
+Effects: []
