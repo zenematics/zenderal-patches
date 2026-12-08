@@ -25,6 +25,15 @@ Writes, all in the 0x4200 block (FogWood.md has the table):
     so are Kittytail's, Triumvirate's and Prophecy's records: the player's own copies of these spells keep their
     numbers. Script damage (Esara's marked strike, Erodan's blast, Irlanda's sin) is a share of the player's base
     Health and is not touched here.
+  * Esara's Rupture Comet (2026-12-08, curator: 'reduce the amount of damage Esara's fire spell does, considering she
+    spams it in a large area'): SPEL ZFW_LB_RuptureComet = Supernova's _SS_BigExpSpell 000810 copied verbatim at
+    COMET_MAGNITUDE 120 (was 240; 30 at the player under the temper and the boss bonus), her fourth spell in place of
+    the pack's, which LightbornUnlearn takes off a save-loaded Esara. The one record of ours that references a pack:
+    Fog Wood masters Supernova.esl since (RecordData.yaml). The explosion (_SS_NukeBigExp) covers 2100 units - Area 80
+    on the effect, vanilla Fireball's 15 is 320 - so nothing in the arena stands outside it, and the record is
+    ManualCostCalc with no BaseCost: free, while her other three cost 409-604 Magicka, which is the spam. Its ground
+    fire (_SS_FireHazardMegaExp: 30 s, radius 24, HazardWallofFireSpell at EGO's 17 per 0.3 s) is cast by the hazard's
+    NonActorMagicCaster (GetCasterAsActor is null) and left as it is.
   * LIGH ZFW_LanternPost: Riften's lamp post mesh as a flickering light (no shadow), three placed per wave on free
     cache markers, taken away when the next wave is called.
   * 7 NPCs ZFW_LB_<name>: faces from Enderal's own NPCs through a Traits template (their facegen ships in Enderal's
@@ -142,7 +151,9 @@ ID_LB_WAVE_TRACKS = [ID_LB_WAVE_TRACK, ID_LB_WAVE_TRACK2, ID_LB_WAVE_TRACK3]   #
 LB_WAVE_FILES = [LB_WAVE_FILE, LB_WAVE_FILE2, LB_WAVE_FILE3]
 ID_LB_THEME_TRACK0, ID_LB_THEME_MUSIC0 = 0x4306, 0x430C   # MUST ZFW_LB_Track_<god> (..0x430B) + MUSC ZFW_LB_Music_<god> (..0x4311) for kinds 1-6: a theme
 ID_LB_MUSIC_LIST = 0x4312                             # per god (2026-12-07 night); FLST ZFW_LB_MusicTypes = the 7 types in kind order (Tyr = ZFW_LB_Music);
-#                                                     # next free 0x4314 (0x4313 = ID_LB_WAVE_TRACK3)
+#                                                     # next free 0x4315 (0x4313 = ID_LB_WAVE_TRACK3, 0x4314 = ID_COMET_SPEL)
+ID_COMET_SPEL = 0x4314                                # SPEL ZFW_LB_RuptureComet (2026-12-08): Supernova's Rupture Comet 000810 at COMET_MAGNITUDE,
+#                                                     # Esara's fourth spell (LIGHTBORN[1]), the pack's record unlearned on a loaded save
 # Which wav is whose (the curator's Motion Array licence; tools/09 encodes them, file names from theme_file()). Picked 2026-12-07 by
 # character and by measure (tempo comb on the spectral flux, loudest-quarter RMS): Tyr keeps Tension Bow, the one the curator chose when
 # the gods shared a theme and the first god met (~160 BPM); Esara, the archer who leaps away, Unbroken Bow (~140); Morala's grove the
@@ -241,6 +252,9 @@ FLINTLOCK_PACK, FLINTLOCK = 'AdventurerFlintlockPack.esp', 'Zenderal - Flintlock
 PROPHECY, EGO_ESP, TRIUMVIRATE = 'Zenderal - Prophecy.esp', 'Enderal SE - Gameplay Overhaul.esp', 'Triumvirate - Mage Archetypes.esp'
 SKY = 'Skyrim.esm'
 FSF = 'Enderal - Forgotten Stories.esm'   # the FB_* fallback spells are FS-defined records (_54E_SpellChainLightning_NPC 00DB7E...), not Skyrim.esm's
+SUPERNOVA = 'Supernova.esl'                 # Constellation Magic (Kittytail), Esara's pack; a MASTER since 2026-12-08 (ZFW_LB_RuptureComet)
+SNV_REF = os.path.join(ROOT, 'reference', 'mods', 'ConstellationMagic')   # its serialization (spriggit-decompile-reference)
+COMET_MAGNITUDE = 120                       # ZFW_LB_RuptureComet's fire (the pack's 240); x SPELL_TEMPER x BOSS_DEALT = 30 at the player
 
 # Dread Sovereign pieces (tools.json-free: read from the installed plugin's FormIDs, listed 2026-11-20 by esp_scan)
 TYRANT = {'default': {'body': 0x801, 'arm': 0x80B, 'armor': 0x80D, 'boots': 0x80E, 'bracers': 0x80F, 'belt': 0x811, 'mask': 0x812,
@@ -290,7 +304,8 @@ LIGHTBORN = [
          armour=('sovereign', 'default', ('body', 'armor', 'boots', 'helmet', 'gloves', 'arm', 'shoulders', 'bracers', 'elbows', 'legs', 'hip', 'cloth')),
          weapon=('own', 0), shield=None,
          spells=[('Supernova.esl', 0x814, FB_SPARK), ('Supernova.esl', 0x815, FB_CHAIN), ('Supernova.esl', 0x817, FB_SPARK),
-                 ('Supernova.esl', 0x810, FB_FIREBALL)],
+                 (PLUGIN, ID_COMET_SPEL, FB_FIREBALL)],   # ZFW_LB_RuptureComet: the pack's Rupture Comet 0x810 at COMET_MAGNITUDE (2026-12-08)
+         unlearn=[(SUPERNOVA, 0x810)],   # the full-strength comet, taken off a save-loaded Esara (LightbornUnlearn)
          bless=('Esara\'s Remembrance', 'The goddess of memories gives your hours back: every kill in the Fog Wood restores 15% of your Health.',
                 [('Remembrance', 1)]),
          lines=["You are early. Or late... from the halls of memory it is hard to tell. I am Esara. I kept every hour the gods ever lived. Here the fog keeps mine.",
@@ -557,6 +572,19 @@ def mgef(local, edid, name, av, desc='', timed=None, flags=('Recover', 'NoDurati
     lines += ['SkillUsageMultiplier: 1', 'DualCastScale: 1', 'CastingSoundLevel: Silent', 'Sounds: []', 'Description:',
               '  TargetLanguage: English', '  Value: ' + quoted(desc)]
     return lines
+
+
+def comet_spell():
+    """Esara's Rupture Comet (2026-12-08): Supernova's _SS_BigExpSpell 000810 copied verbatim from its serialization, only the
+    FormKey, EditorID and the fire effect's Magnitude (240 -> COMET_MAGNITUDE) changed; effects, flags, cast and target types
+    stay the pack's, so the look (projectile, explosion, ground fire) is Kittytail's. Needs Supernova.esl as a master."""
+    src = read(os.path.join(SNV_REF, 'Spells', '_SS_BigExpSpell - 000810_%s.yaml' % SUPERNOVA))
+    assert src.count('FormKey: 000810:' + SUPERNOVA) == 1 and src.count('EditorID: _SS_BigExpSpell') == 1, 'Rupture Comet source'
+    assert src.count('BaseEffect: 000801:' + SUPERNOVA) == 1 and src.count('    Magnitude: 240\n') == 1, 'Rupture Comet magnitude'
+    out = src.replace('FormKey: 000810:' + SUPERNOVA, 'FormKey: ' + fk(ID_COMET_SPEL))
+    out = out.replace('EditorID: _SS_BigExpSpell', 'EditorID: ZFW_LB_RuptureComet')
+    out = out.replace('    Magnitude: 240\n', '    Magnitude: %d\n' % COMET_MAGNITUDE)
+    return out.rstrip('\n').split('\n')
 
 
 def temper_perk():
@@ -1045,6 +1073,7 @@ def main():
           ['FormKey: ' + fk(ID_MECHANIC_KYWD), 'EditorID: ZFW_LB_Mechanic', "Color: '#00000000'"])
     write(os.path.join(OUT, 'Perks', 'ZFW_LB_SpellTemper - %06X_%s.yaml' % (ID_TEMPER_PERK, PLUGIN)), temper_perk())
     ab = {tag: fk(ID_MGEF0 + n) for n, tag in enumerate(EFFECT_ORDER)}
+    write(os.path.join(OUT, 'Spells', 'ZFW_LB_RuptureComet - %06X_%s.yaml' % (ID_COMET_SPEL, PLUGIN)), comet_spell())
     # the Lightborn's own ability: the gold aura + resistances; the pillar ward; Esara's drag; Irlanda's chains
     write(os.path.join(OUT, 'Spells', 'ZFW_LB_AbLightborn - %06X_%s.yaml' % (ID_AB_LIGHTBORN, PLUGIN)),
           spell(ID_AB_LIGHTBORN, 'ZFW_LB_AbLightborn', 'Lightborn',
