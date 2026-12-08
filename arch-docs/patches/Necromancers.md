@@ -63,17 +63,18 @@
   `0x840–0x84A`, first-person statics `0x850–0x85A`; faction `0x860`, weapon lists and outfits `0x861–0x870`, belt
   texture sets `0x8F0–0x8F3`, NPCs `0x900–0x935` (block to `0x9BF`); the lore's documents `0x9C0–0x9C7` and chests
   `0x9D0–0x9D7` (block `0x9C0–0x9FF`), its quest `0xEC0`, topics `0xEC1–0xEC9` and lines `0xED0–0xEF3` (block
-  `0xEC0–0xEFF`)); placed refs `0xA00–0xD66` (190 actors, 681 props in 31 camps,
-  36 Vyn cells). Ritual circles: records `0xE00–0xE0D` and `0xE80–0xE8D` (decals, lights, the rites quest and its
+  `0xEC0–0xEFF`)); placed refs `0xA00–0xDFF`, `0xF1F–0xFFF` and `0x8B0–0x8C7` (192 actors, 853 props + 31 floating dead in 31 camps,
+  41 Vyn cells; the five camps re-sited onto even ground on 2026-12-08 took `0xF1F–0xF7F`, `0xFC1–0xFFF` and
+  `0x8B0–0x8C7`, 197 refs retired: never reuse). Ritual circles: records `0xE00–0xE0D` and `0xE80–0xE8D` (decals, lights, the rites quest and its
   globals, the rift), the 31 floating skeletons at the old pentagram refs `0xD67–0xD85`, and the relaid camps' new
-  props spill into `0xF80–0xF82`, the 31 violet sigils (`0xE8B`, 2026-12-05) into `0xF83–0xFA1` and their glowing decals (`0xE0A–0xE0D`) into `0xFA2–0xFC0` (`03` takes free IDs from `0xA00–0xDFF`, then `0xF80–0xFFF`). Zen: records
+  props spill into `0xF80–0xF82`, the 31 violet sigils (`0xE8B`, 2026-12-05) into `0xF83–0xFA1` and their glowing decals (`0xE0A–0xE0D`) into `0xFA2–0xFC0` (`03` takes free IDs from `0xA00–0xDFF`, then `0xF80–0xFFF`, `0xF1F–0xF7F`, `0x8B0–0x8EF`). Zen: records
   `0xE10–0xE7F` (`0xE10–0xE23`, topics `0xE28–0xE34`, lines `0xE40–0xE55` (room to `0xE6F`), music types
   `0xE70–0xE74` + tracks `0xE75–0xE79`; the rest reserved), the motes `0xE90–0xE97`, the mote of night's
   activator `ZNC_MoteOfNightTouch 0xE98`, keyword `ZNC_ZenLight 0xE99`, his last words as a sound
   (`ZNC_ZenFinalSD 0xE9A` + `ZNC_ZenFinalSound 0xE9B`, 2026-12-07; next free `0xE9C`), the Set of the First
   `0xEA0–0xEAF` (room to `0xEBF`); his outdoor arena's
   refs `0xF00–0xF1E` are retired (never reuse: a save keeps a placed ref). Overrides: only the Vyn WRLD header and
-  the camps' 36 cell headers, each copied verbatim from its winner. **The hall** is a second plugin,
+  the camps' 41 cell headers, each copied verbatim from its winner. **The hall** is a second plugin,
   `Zenderal - Necromancers Hall.esp` (ESL, HEDR 1.7, masters Skyrim/Update/FS and this plugin): entry marker `0x80B`,
   cell `0x80C`, navmesh `0x80D`, rift `0x80E` + light `0x80F`, the exit `0x8F7` + its light `0x8F8` (base
   `ZNC_HallExitLight 0xACD`; from the ledger, 2026-12-06), hub `0x828`, decal TXST `0x829` + decal `0x82A`,
@@ -265,16 +266,70 @@ plugin up to `PG_1.esp`:
 - **Refs** go into the cell their position is in; each touched cell's header (and its group files) and the WRLD
   header are forwarded from the last overrider, exactly as Goblins / Enemy Density do.
 
-Camps on 2026-11-29 (nearest map marker, then the cell's region; `tools/camps.json` lists each with its marker
-distance, 1,800–13,600 units):
+Camps on 2026-12-08 (nearest map marker; `tools/camps.json` lists each with its marker distance; five re-sited that
+day, see *Even ground* below):
 
-- **I (8):** Borek's Farm (2), Myrad Tower (Farmers Coast); Cliff Camp, Dragon Aerie, Lighthouse of the Western
-  Cliff (Western Cliff); Sawmill, Thur (Heartland).
-- **II (10):** Collapsed Path, Firerock (2), Lighthouse of Firerock (Goldenforst); Honeybrewery at the Upper Farm,
-  Shipwreck, Vatyr Encampment (2) (Farmers Coast / Heartland); Icecrack, Smuggler's Harbor (Frostcliff).
-- **III (9):** Bone Farm, Crossroads, End of The Journey, Fortress Rockwatch, Lone Tower, Stonepath (Frostcliff
-  Mountains); Old Uskasarak (Frostcliff); Moonglow Meadow, Old Darkesh (Silvergrove).
-- **IV (4):** Excavation Site (2), Old Iniath, Shipwreck (Frostcliff Mountains).
+- **I (8):** Borek's Farm (2), Dragon Aerie (2), Lighthouse of the Western Cliff, Myrad Tower, Farmers Coast, Sawmill, Thur.
+- **II (10):** Castle Firerock, Firerock (2), Icecrack, Lighthouse of Firerock, Shipwreck, Smuggler's Harbor, Tower Encampment, Vatyr Encampment (2).
+- **III (9):** Bone Farm, Crossroads, Deep Diggers' Gouge, End of The Journey, Fortress Rockwatch, Moonglow Meadow, Old Darkesh, Old Uskasarak, Stonepath.
+- **IV (4):** Excavation Site (2), Old Iniath, Shipwreck.
+
+### Even ground (2026-12-08, `vyn_terrain.py`, `02 --revise`)
+
+evLRise (Discord, 2026-12-07 22:24): *"No ground at ritual circle. The ground is missing at the ritual circle next to
+the Vatyr encampment between the dark valley and farmers coast. NPCs are swimming in water"*, with a screenshot of the
+violet circle and its candles on a lake. That camp (tier II, cell [-6, 10], centre (-22997, 42389, 106)) stood on a
+**swim navmesh**: the planner laid every prop on the walkable navmesh and compared its height only with the cell's
+water level (the default marker reads as 0), and the lake's navmesh lies at 106 over LAND at -519. The curator: move it
+to solid ground, and *"make sure all ritual sites are on even enough ground and space"*.
+
+What `02` does since (constants at the top of the file, helpers in `main`):
+
+- **Judged as built.** Each camp is copied, its circle relaid (`relay_ritual`, the candles and bones as 03 builds them)
+  and its props settled onto Enderal's LAND (`as_built`): `vyn_terrain.Terrain().z` is the bilinear LAND height from
+  `reference/base` (orientation verified against navmesh vertices; 2.0 = 2.1 in the camp cells, no mod LAND there).
+  The navmesh is not the ground: it floats on lakes, cuts under bumps and sits high on statics.
+- **Faults that re-site a camp** (`site_fault`): over water (LAND under the water level + `WATER_UNDER` with the navmesh
+  more than `STATIC_GAP` 40 above it); a tree trunk within `TRUNK_CLEAR` 120 of the centre; a circle that does not fit;
+  uneven ground, read as the ring's props (within `CIRCLE_R` 230) spanning more than `RING_SPREAD` 80 units of height,
+  the camp more than `CAMP_SPREAD` 160, or a terrain camp's props/members off the LAND past `UNEVEN_TOL` 40 (the circle
+  area, a quarter of the points, or any point past 100). A camp whose centre stands on a static (`STATIC_GAP`) is read
+  by its spreads only. Candidates: the fresh pool of the camp's tier nearest first, then the neighbouring tiers' bands
+  (the lineup keeps its tier), then at 3/4 of `SITE_SPACING`; a candidate must be even (`CAND_SPREAD` 48 / 120), every
+  prop within `GROUND_TOL` 24 of the LAND, none in a trunk / fence-wall-road piece / rock, its circle fitting; the camps
+  that must move (water, trunk, circle) pick before the uneven ones.
+- **Settled** (`settle`): every other camp's props are set down on the LAND's plane under their footprint (flat kinds
+  re-tilted, their yaw recovered from the stored rotation), props in a trunk, a fence/wall/road piece, a protruding rock
+  or on rough ground are dropped, buried members lifted. This run: 147 props set down, 15 dropped (6 in trunks, 7 rough
+  ground, a fence piece, a rock), 6 members lifted.
+- **Saves.** A ref moved more than `REID_TOL` 24 gets a new FormID and its old one is retired (`retired_refs` in
+  camps.json; 03 adds them to its used set and never hands them out: a save keeps a placed ref where an earlier build
+  had it, see CLAUDE.md). This run retired 197 refs (the five camps' plus 24 settled props) and placed 0 new
+  ones: `REF_BLOCKS` now `0xA00–0xDFF`, `0xF80–0xFFF`, `0xF1F–0xF7F`, `0x8B0–0x8EF` (the last is the top of the gap
+  between the gear records, to `0x870`, and the belt texture sets / NPCs from `0x8F0`; never give a record an ID there).
+- **`--revise` keeps the live plan.** A fresh plan no longer reproduces the shipped one: the committed code rerun on the
+  2026-11-29 dump gives 30 camps with 21 of 31 centres matching (the committed plan came from other inputs), so a fresh
+  run would re-ID every camp. `02 <all> <cache> --revise` loads camps.json as the plan, skips placement and `plan_zen`
+  (zen.json, the retired outdoor arena, stays as committed; a fresh run had overwritten it, restored from HEAD), skips
+  `assign_chests` (a moved camp's chest takes its predecessor's document, the others keep theirs), and only re-sites and
+  settles. **Always revise the live plan; never run 02 fresh on it.**
+- `03`: the retired set; a cell whose last overrider only places refs and has no cell header (`mihailRavensInEnderalesp`
+  at `001FC2`) is skipped when the header is forwarded.
+
+The five camps re-sited (their old refs retired):
+
+| camp (tier) | fault | was | now |
+|---|---|---|---|
+| Vatyr Encampment (II) | over water: LAND -519 under a swim navmesh at 106 | cell [-6, 10], (-22997, 42389, 106) | Vatyr Encampment, cell [-7, 9], (-28437, 36949, 191), a tier-I band spot, local level 10 |
+| Cliff Camp (I) | a tree trunk at the centre | cell [-10, -12], (-38496, -46411, 3003) | Dragon Aerie, cell [-15, -14], (-60565, -56448, 2844) |
+| Lone Tower (III) | a tree trunk at the centre | cell [-38, 26], (-154624, 108608, 121) | Deep Diggers' Gouge, cell [-24, 19], (-98052, 78626, 29212) |
+| Honeybrewery at the Upper Farm (II) | uneven: the ring's ground spans 98 units of height | cell [3, 9], (15723, 40299, 5977) | Tower Encampment, cell [-18, 6], (-69717, 27691, 2691) |
+| Collapsed Path (II) | uneven: the ring's ground spans 85 units, the camp's 175 | cell [10, 5], (43343, 21749, 5117) | Castle Firerock, cell [8, 18], (33724, 76344, 194), a tier-III band spot, local level 30.0 |
+
+The other 26 stand: 7 on statics (East Wind Tower, Icecrack, Myrad Tower, Bone Farm, Old Miskahmur, Crossroads, Old
+Uskasarak: the navmesh is the walkable surface there, spreads within the thresholds), the rest on LAND within 40 units
+after settling. Built (`03`): 31 camps, 192 actors, 853 props + 31 floating dead in 41 cells; deployed to Patch
+Collection and the standalone mod 2026-12-08 00:06. Unverified in game.
 
 ## The ritual circles (2026-12-04, `tools/build_ritual.py`, `05-build-ritual-assets.py`)
 

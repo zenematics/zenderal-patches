@@ -47,7 +47,7 @@ Regions:
 Temporary:
 - MutagenObjectType: PlacedNpc
   FormKey: 000CDE:Zenderal - Necromancers.esp
-  Base: 0C6760:Skyrim.esm
+  Base: 09286C:Skyrim.esm
   Placement:
     Position: 21759.0, -36882.7, 114.9
     Rotation: 0, 0, 0.3266

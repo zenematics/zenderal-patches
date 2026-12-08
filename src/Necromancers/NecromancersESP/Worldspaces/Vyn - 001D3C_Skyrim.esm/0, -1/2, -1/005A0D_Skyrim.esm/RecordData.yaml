@@ -29,15 +29,15 @@ Temporary:
     Rotation: 0, 0, 3.2536
 - MutagenObjectType: PlacedNpc
   FormKey: 000D30:Zenderal - Necromancers.esp
-  Base: 000926:Zenderal - Necromancers.esp
+  Base: 000927:Zenderal - Necromancers.esp
   Placement:
     Position: 94284.5, -19508.9, 5217.5
     Rotation: 0, 0, 2.3064
 - MutagenObjectType: PlacedNpc
   FormKey: 000D31:Zenderal - Necromancers.esp
-  Base: 000927:Zenderal - Necromancers.esp
+  Base: 000924:Zenderal - Necromancers.esp
   Placement:
-    Position: 94230.8, -19748.6, 5200.5
+    Position: 94230.8, -19748.6, 5219.0
     Rotation: 0, 0, 1.347
 - MutagenObjectType: PlacedNpc
   FormKey: 000D32:Zenderal - Necromancers.esp
@@ -47,13 +47,13 @@ Temporary:
     Rotation: 0, 0, 6.23
 - MutagenObjectType: PlacedNpc
   FormKey: 000D33:Zenderal - Necromancers.esp
-  Base: 090BBE:Skyrim.esm
+  Base: 11C3F4:Skyrim.esm
   Placement:
     Position: 94625.2, -19872.7, 5179.9
     Rotation: 0, 0, 5.6282
 - MutagenObjectType: PlacedNpc
   FormKey: 000D34:Zenderal - Necromancers.esp
-  Base: 11C3F4:Skyrim.esm
+  Base: 090BBF:Skyrim.esm
   Placement:
     Position: 94683.5, -19561.1, 5198.0
     Rotation: 0, 0, 4.1333
@@ -121,31 +121,31 @@ Temporary:
   FormKey: 000D3D:Zenderal - Necromancers.esp
   Base: 0368B8:Skyrim.esm
   Placement:
-    Position: 94439.2, -19532.3, 5193.7
+    Position: 94439.2, -19532.3, 5204.8
     Rotation: 0.0, 0.0, 2.8587
 - MutagenObjectType: PlacedObject
   FormKey: 000DFB:Zenderal - Necromancers.esp
   Base: 0368B8:Skyrim.esm
   Placement:
-    Position: 94354.9, -19589.6, 5195.9
+    Position: 94354.9, -19589.6, 5206.9
     Rotation: 0.0, 0.0, 2.8587
 - MutagenObjectType: PlacedObject
   FormKey: 000DFC:Zenderal - Necromancers.esp
   Base: 0368B8:Skyrim.esm
   Placement:
-    Position: 94320.4, -19685.5, 5190.3
+    Position: 94320.4, -19685.5, 5209.0
     Rotation: 0.0, 0.0, 2.8587
 - MutagenObjectType: PlacedObject
   FormKey: 000DFD:Zenderal - Necromancers.esp
   Base: 0368B8:Skyrim.esm
   Placement:
-    Position: 94348.8, -19783.5, 5178.8
+    Position: 94348.8, -19783.5, 5198.3
     Rotation: 0.0, 0.0, 2.8587
 - MutagenObjectType: PlacedObject
   FormKey: 000DFE:Zenderal - Necromancers.esp
   Base: 0368B8:Skyrim.esm
   Placement:
-    Position: 94429.4, -19846.0, 5170.9
+    Position: 94429.4, -19846.0, 5185.7
     Rotation: 0.0, 0.0, 2.8587
 - MutagenObjectType: PlacedObject
   FormKey: 000D3E:Zenderal - Necromancers.esp
@@ -163,13 +163,13 @@ Temporary:
   FormKey: 000D40:Zenderal - Necromancers.esp
   Base: 0C49ED:Skyrim.esm
   Placement:
-    Position: 94292.4, -19621.3, 5198.6
-    Rotation: 0.0, 0.0, 0.7631
+    Position: 94292.4, -19621.3, 5210.7
+    Rotation: 0.0432, -0.0451, 0.7641
 - MutagenObjectType: PlacedObject
   FormKey: 000D41:Zenderal - Necromancers.esp
   Base: 14DA95:Skyrim.esm
   Placement:
-    Position: 94407.2, -19421.8, 5193.2
+    Position: 94407.2, -19421.8, 5206.6
     Rotation: 0.0, 0.0, 2.8588
 - MutagenObjectType: PlacedObject
   FormKey: 000D42:Zenderal - Necromancers.esp
@@ -200,8 +200,8 @@ Temporary:
   FormKey: 000D46:Zenderal - Necromancers.esp
   Base: 0B8371:Skyrim.esm
   Placement:
-    Position: 94773.3, -20179.7, 5159.9
-    Rotation: -0.0095, 0.0591, 5.3656
+    Position: 94773.3, -20179.7, 5146.8
+    Rotation: -0.039, 0.0488, 5.3663
 - MutagenObjectType: PlacedObject
   FormKey: 000D47:Zenderal - Necromancers.esp
   Base: 0B8371:Skyrim.esm
@@ -218,14 +218,14 @@ Temporary:
   FormKey: 000D49:Zenderal - Necromancers.esp
   Base: 0185B6:Skyrim.esm
   Placement:
-    Position: 94793.4, -20069.8, 5166.3
-    Rotation: -0.015, -0.058, 1.8111
+    Position: 94793.4, -20069.8, 5153.6
+    Rotation: 0.0149, -0.0606, 1.812
 - MutagenObjectType: PlacedObject
   FormKey: 000D4A:Zenderal - Necromancers.esp
   Base: 0009D5:Zenderal - Necromancers.esp
   Placement:
-    Position: 94334.2, -19994.9, 5162.0
-    Rotation: 0.0563, -0.0728, 1.7361
+    Position: 94334.2, -19994.9, 5174.9
+    Rotation: 0.0447, -0.0711, 1.7356
 - MutagenObjectType: PlacedObject
   FormKey: 000D84:Zenderal - Necromancers.esp
   Base: 000E03:Zenderal - Necromancers.esp

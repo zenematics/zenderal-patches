@@ -43,7 +43,10 @@ ZEN_FIRST_REF = 0xF00                            # Zen's arena: 0xF00-0xF7F
 ZEN_OUTDOORS = False
 # new camp refs: the free IDs of 0xA00-0xDFF, then 0xF80-0xFFF (2026-12-04: the ritual circles' ten candles and the
 # decal outgrew the first block)
-REF_BLOCKS = (range(0xA00, 0xE00), range(0xF80, 0x1000))
+REF_BLOCKS = (range(0xA00, 0xE00), range(0xF80, 0x1000), range(0xF1F, 0xF80), range(0x8B0, 0x8F0))
+#   then 0xF1F-0xF7F and 0x8B0-0x8EF (2026-12-08: the five camps re-sited onto even ground, 189 refs; Zen's retired
+#   outdoor arena was 0xF00-0xF1E; 0x8B0-0x8EF is the top of the gap between the gear records (to 0x870) and the belt
+#   texture sets / NPCs (from 0x8F0): never give a record an ID there)
 RECORDS = os.path.join(HERE, 'records.json')
 LOAD_BEFORE = 'PG_1.esp'
 FIRST_REF = 0xA00
@@ -111,11 +114,13 @@ def main():
     kept = [r for s in plan for r in s['refs'] + s['prop_refs'] + [s.get('ritual_ref', '')] if r]
     assert len(kept) == len(set(kept)), 'duplicate ref FormIDs in plan'
     used = {int(r, 16) for r in kept}
+    retired = {int(r, 16) for s in plan for r in s.get('retired_refs', [])}   # a re-sited / re-laid camp's old refs:
+    used |= retired                                                          # never reused (saves keep them where they were)
     free = (i for blk in REF_BLOCKS for i in blk if i not in used)
 
     def new_ref():
         i = next(free)
-        assert i < build_ritual.ID_LINK or i >= 0xF80, f'camp refs ran into the records: {i:X}'
+        assert i < build_ritual.ID_LINK or i >= 0xF1F or 0x8B0 <= i < 0x8F0, f'camp refs ran into the records: {i:X}'
         return f'{i:06X}'
     items = collections.defaultdict(list)        # (gx, gy) -> ref blocks
     for s in sorted(plan, key=lambda s: (s['cell'][0], s['cell'][1], s['center'][0], s['center'][1])):
@@ -165,8 +170,8 @@ def main():
     for (gx, gy), blocks in sorted(items.items()):
         cell_fk = cell_fk_of(src, gx, gy)
         found = [(p, B.cell_dir(r, gx, gy, cell_fk), r) for p, r in src]
-        found = [(p, d, r) for p, d, r in found if d]
-        assert found, cell_fk
+        found = [(p, d, r) for p, d, r in found if d and os.path.isfile(os.path.join(d, 'RecordData.yaml'))]
+        assert found, cell_fk                   # (a plugin that only places refs in the cell has no header to forward)
         plugin, cdir, root = found[-1]
         winners[plugin] += 1
         text = B.read(os.path.join(cdir, 'RecordData.yaml'))
@@ -184,9 +189,11 @@ def main():
     assert len({r for s in plan for r in s['refs'] + s['prop_refs'] + [s['ritual_ref']]}) == n_m + n_p + len(plan), \
         'duplicate ref FormIDs'
     last = max(int(r, 16) for s in plan for r in s['refs'] + s['prop_refs'] + [s['ritual_ref']] if int(r, 16) < 0xE00)
-    spill = sorted(int(r, 16) for s in plan for r in s['refs'] + s['prop_refs'] + [s['ritual_ref']] if int(r, 16) >= 0xF80)
+    spill = sorted(int(r, 16) for s in plan for r in s['refs'] + s['prop_refs'] + [s['ritual_ref']] if int(r, 16) >= 0xF1F)
+    gap = sorted(int(r, 16) for s in plan for r in s['refs'] + s['prop_refs'] + [s['ritual_ref']] if 0x8B0 <= int(r, 16) < 0x8F0)
     print(f'{len(plan)} camps: {n_m} actors, {n_p} props + {len(plan)} floating dead in {len(items)} cells, last ref {last:X}'
-          + (f' (+{len(spill)} from F80: {spill[0]:X}-{spill[-1]:X})' if spill else '') + '; '
+          + (f' (+{len(spill)} from F1F: {spill[0]:X}-{spill[-1]:X})' if spill else '')
+          + (f' (+{len(gap)} in 8B0-8EF: {gap[0]:X}-{gap[-1]:X})' if gap else '') + f'; {len(retired)} retired; '
           f'Zen arena: {n_zen} refs; '
           f'cell headers from: ' + ', '.join(f'{p} {c}' for p, c in winners.most_common()))
 

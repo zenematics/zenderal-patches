@@ -17,9 +17,30 @@ its sources replaced: Enderal 2.1's masters (reference/base-2.1.4.4) and every e
   * no site within PACK_CLEAR of a Zenderal - Goblins pack or an Enemy Density group, CLEAR_NPC of any creature;
   * the camp's props need a flat patch: every prop spot is on a navmesh triangle within PROP_FLAT of level.
 
-Usage:  python -I 02-plan-camps.py <all dir> [<cache.pickle>]
+Usage:  python 02-plan-camps.py <all dir> [<cache.pickle>] [--revise]      (numpy: no -I)
+
+2026-12-08, even ground (evLRise: a rite's circle and candles on a lake by the Vatyr Encampment, the Unsent swimming;
+the curator: every rite on even enough ground and space): every camp is judged AS BUILT - its circle relaid
+(relay_ritual) and its props settled onto Enderal's LAND (vyn_terrain; the navmesh the camps were laid on floats on
+lakes and cuts under bumps) - and re-sited on the nearest even open candidate when it stands over water (LAND under the
+water level and the navmesh STATIC_GAP above it), has a tree trunk within TRUNK_CLEAR of its centre, its circle does
+not fit, or its ground is uneven: the ring's props spanning more than RING_SPREAD of height, the whole camp more than
+CAMP_SPREAD, or (a terrain camp) its props/members off the LAND past UNEVEN_TOL by the rules in site_fault. A
+candidate must do better (CAND_SPREAD, every prop within GROUND_TOL of the LAND, none in a trunk / fence / road piece
+/ rock, the circle fitting), from its own tier's band first, then the neighbouring bands, then at 3/4 of SITE_SPACING;
+camps that must move (water, trunk, circle) pick first. Every other camp is settled in place: props set down on the
+LAND's plane (flat ones re-tilted), props in objects or on rough ground dropped, buried members lifted; a ref moved
+more than REID_TOL gets a new FormID and its old one retires (camps.json `retired_refs`, read by 03: a save keeps a
+placed ref where an earlier build had it, so a retired ID is never reused).
+
+`--revise` keeps the LIVE plan (camps.json) as it stands and only re-sites and settles: a fresh plan no longer
+reproduces the shipped one (a rerun of the committed code on the same dump gives 30 camps, 21 of 31 centres: the
+plan was built from other inputs), so revising is the only save-safe way to change it. Survivors keep every ref, a
+moved camp's chest keeps its predecessor's document (no assign_chests), zen.json (the retired outdoor arena) is left
+alone. Without --revise the plan is made afresh (new camps; only matching centres keep refs).
 """
 import collections
+import copy
 import importlib.util
 import json
 import math
@@ -41,9 +62,11 @@ _spec.loader.exec_module(G)                      # reads sys.argv[1] (<all dir>)
 import build_lore                                # noqa: E402
 import build_ritual                              # noqa: E402
 import roster                                    # noqa: E402
+import vyn_terrain                               # noqa: E402
 
 CACHE = sys.argv[2] if len(sys.argv) > 2 else None
 OUT = os.path.join(HERE, 'camps.json')
+REVISE = len(sys.argv) > 3 and sys.argv[3] == '--revise'   # keep the live plan, re-site only the camps off even ground
 ZEN_OUT = os.path.join(HERE, 'zen.json')
 OWN = 'Zenderal - Necromancers.esp'
 LOAD_BEFORE = 'PG_1.esp'                         # this plugin sorts right before PG Patcher's / DynDOLOD's plugins
@@ -61,6 +84,30 @@ CLEAR_NPC = 1500                 # any existing creature: a camp is its own enco
 SITE_SPACING = 9000
 LEVEL_RADIUS = 9000
 LEVEL_MIN_SAMPLES = 4
+# 2026-12-07 (curator, after a rite laid on a lake's swimming navmesh: "this ritual site needs completely moving to
+# somewhere on solid ground", "make sure all ritual sites are on even enough ground and space"): Enderal's LAND under
+# every prop and member (vyn_terrain), not only the navmesh, which floats on water and cuts under bumps. A camp whose
+# centre stands on a static (a mountain mesh, a ruin: the navmesh far above the LAND all over) keeps the navmesh's word.
+GROUND_TOL = 24                  # a prop or member this far off the LAND under it floats or sinks: uneven ground
+UNEVEN_TOL = 40                  # an EXISTING camp is re-sited only past this (its circle, a quarter of its points, or any
+#                                  point past 2.5x); smaller errors are settled in place (saves keep most of its refs)
+CIRCLE_R = 230                   # the ritual circle, its candles and bones: the ground that must be even
+RING_SPREAD = 80                 # the ring's props may stand on ground spanning this much height (static or LAND;
+#                                  ~10 degrees across the ring; the LAND under a settled camp is bumpier than its navmesh)
+CAMP_SPREAD = 160                # the whole camp's
+CAND_SPREAD = (48, 120)          # a NEW site must do better: clearly even ground
+STATIC_GAP = 40                  # the navmesh this far above the LAND at the centre = a static surface, no LAND test
+WATER_UNDER = 20                 # LAND under the centre below the cell's water (Vyn's seas are 0) + this: a lake's navmesh
+TRUNK_CLEAR = (120, 45)          # no tree trunk this close to the centre / to a prop (shrubs, ferns, bushes don't count)
+BLOCKER_CLEAR = 45               # no fence, wall, road piece, ruin, pillar... and no protruding rock this close to a prop
+RELAY_TOL = 10                   # a terrain camp's prop more than this off the LAND is set down on it
+REID_TOL = 24                    # a ref moved further than this since the last build gets a new FormID (a save keeps a
+#                                  placed ref where it was: CLAUDE.md); its old one retires (camps.json retired_refs, 03)
+SMALL_TREE = re.compile(r'Shrub|Fern|Bush|Thicket|Clover|Lupin|Rhodo|Calluna|Vurt|Flower|Grass|Mushroom|Ivy|Vine|Reed|'
+                        r'Sapling|Stump|Field|Cluster|Heath|Moss|Weed|Lily|Cattail|Seaweed|Kelp|Log', re.I)
+BLOCKER = re.compile(r'Fence|Wall|Road|Ruin|Pillar|Post|Gate|Bridge|Dock|Pier|Platform|Tower|House|Hut|Tent|Cart|Wagon|'
+                     r'Scaffold|Stair|Arch|Column|Statue|Well|Shrine|Altar|Pole|Barrel|Crate', re.I)
+ROCK = re.compile(r'^(Rock|Boulder)', re.I)
 # Zen, First of the Unsent's arena (zen.py, curator 2026-12-04): the clearest open ground among the tier-4 sites
 ZEN_SPACING = 6000               # from every camp
 ZEN_RINGS = (0, 100, 200, 300, 400, 500, 600)   # samples out to the arena's edge (ZNC_ZenScript ARENA 600)
@@ -292,6 +339,173 @@ def main():
     def yaw_to(qx, qy, px, py):
         """Bethesda yaw (clockwise from +Y) that turns an object at q to face p."""
         return math.atan2(px - qx, py - qy) % (2 * math.pi)
+
+    # --- the LAND under a camp (2026-12-07, GROUND_TOL and friends above) ---------------------------------------
+    T = vyn_terrain.Terrain()
+    tree_edid = {}
+    for _, root in sources():
+        p = os.path.join(root, 'Trees')
+        if os.path.isdir(p):
+            for f in os.listdir(p):
+                m = G.NAME.match(f)
+                if m:
+                    tree_edid[f'{m.group(2)}:{m.group(3)}'] = m.group(1)
+    objs = [r for r in live if r['kind'] == 'PlacedObject']
+    trunks = G.Grid([r['pos'] for r in objs if r.get('base') in tree_edid and not SMALL_TREE.search(tree_edid[r['base']])])
+    blockers = G.Grid([r['pos'] for r in objs if BLOCKER.search(base_edid.get(r.get('base'), ''))])
+    rocks = G.Grid([r['pos'] for r in objs if ROCK.match(base_edid.get(r.get('base'), ''))])
+    print(f'{sum(len(v) for v in trunks.b.values())} tree trunks, {sum(len(v) for v in blockers.b.values())} fences/walls/'
+          f'road pieces..., {sum(len(v) for v in rocks.b.values())} rocks')
+    FOOT = {k: foot for k, _, _, _, _, _, foot, _, _ in roster.PROPS}
+    DZ = {k: dz for k, _, _, _, dz, _, _, _, _ in roster.PROPS}
+    LAID = ('decal', 'glyph', 'sigil', 'circle')            # build_ritual lays these on the LAND's plane itself
+
+    def land_gap(x, y, z):
+        tz = T.z(x, y)
+        return None if tz is None else z - tz
+
+    def on_static(c):
+        g = land_gap(*c)
+        return g is None or g > STATIC_GAP
+
+    def rock_at(px, py, pz):
+        """A rock whose origin is this close and not buried under the prop."""
+        k = int(math.ceil(BLOCKER_CLEAR / 4096))
+        cx, cy = int(px // 4096), int(py // 4096)
+        for i in range(cx - k, cx + k + 1):
+            for j in range(cy - k, cy + k + 1):
+                for r in rocks.b.get((i, j), ()):
+                    if (r[0] - px) ** 2 + (r[1] - py) ** 2 < BLOCKER_CLEAR ** 2 and r[2] > pz - 15:
+                        return True
+        return False
+
+    def ground_props(props):
+        return [(k, p) for k, p in enumerate(props) if not p[0].endswith('light') and p[0] not in LAID]
+
+    def space_faults(props):
+        """Props standing in a tree trunk, a fence/wall/road piece or a protruding rock: (index, what)."""
+        out = []
+        for k, p in ground_props(props):
+            if trunks.near(p[2], p[3], TRUNK_CLEAR[1]):
+                out.append((k, 'a tree trunk'))
+            elif blockers.near(p[2], p[3], BLOCKER_CLEAR):
+                out.append((k, 'a fence/wall/road piece'))
+            elif rock_at(p[2], p[3], p[4]):
+                out.append((k, 'a rock'))
+        return out
+
+    def site_fault(c, props, members, tol=GROUND_TOL, final=False, spread=(RING_SPREAD, CAMP_SPREAD)):
+        """Why this camp is not on even, open ground (None when it is): over water, props/members off the LAND
+        (unless the centre stands on a static), a trunk at the centre. A candidate (tol GROUND_TOL) fails on any
+        point off; an existing camp (UNEVEN_TOL) only when the circle's ground is off, a quarter of its points are,
+        or any point is far off: the rest is settled in place."""
+        x, y, z = c
+        tz = T.z(x, y)
+        if tz is not None and tz < max(water_z(G.cell_of(x, y)), 0.0) + WATER_UNDER and z - tz > STATIC_GAP:
+            return f'over water (LAND {tz:.0f} under a navmesh at {z:.0f})'
+        pts = [(p[2], p[3], p[4], p[0]) for _, p in ground_props(props)] + [(m[0], m[1], m[2], 'member') for m in members]
+        ringz = [pz for px, py, pz, k in pts if math.dist((px, py), (x, y)) <= CIRCLE_R]
+        allz = [pz for px, py, pz, k in pts]
+        if ringz and max(ringz) - min(ringz) > spread[0]:
+            return f'uneven: the ring stands on ground spanning {max(ringz) - min(ringz):.0f} units of height'
+        if allz and max(allz) - min(allz) > spread[1]:
+            return f'uneven: the camp stands on ground spanning {max(allz) - min(allz):.0f} units of height'
+        if not on_static(c):
+            gaps = [(k, land_gap(px, py, pz), math.dist((px, py), (x, y))) for px, py, pz, k in pts]
+
+            def is_off(k, g):                       # a settled camp's member only counts when buried (actors drop)
+                return g is None or (-g if final and k == 'member' else abs(g)) > tol
+            off = [(k, round(g)) for k, g, d in gaps if is_off(k, g)]
+            if off and (tol == GROUND_TOL or any(g is None or abs(g) > 2.5 * tol for k, g, d in gaps)
+                        or any(is_off(k, g) and d <= CIRCLE_R for k, g, d in gaps)
+                        or len(off) > len(pts) / 4):
+                return f'uneven: {len(off)} of {len(pts)} off the LAND, worst {max(off, key=lambda o: abs(o[1]))}'
+        if trunks.near(x, y, TRUNK_CLEAR[0]):
+            return 'a tree trunk at the centre'
+        return None
+
+    def land_fit(wx, wy, foot):
+        """(z, unit normal, residual) of the LAND's plane through a prop's footprint (place_props' samples), or None."""
+        pts = [(wx, wy)] + ([(wx + foot * math.cos(k * math.pi / 3), wy + foot * math.sin(k * math.pi / 3)) for k in range(6)]
+                            if foot else [])
+        got = [(px, py, T.z(px, py)) for px, py in pts]
+        if any(g[2] is None for g in got):
+            return None
+        if len(got) < 3:
+            return got[0][2], np.array([0.0, 0.0, 1.0]), 0.0
+        P = np.array(got)
+        A = np.c_[P[:, 0] - wx, P[:, 1] - wy, np.ones(len(P))]
+        (gx, gy, z0), *_ = np.linalg.lstsq(A, P[:, 2], rcond=None)
+        nrm = np.array([-gx, -gy, 1.0])
+        nrm /= np.linalg.norm(nrm)
+        return z0, nrm, float(np.abs(A @ np.array([gx, gy, z0]) - P[:, 2]).max())
+
+    def settle(s, old_pos, log):
+        """A terrain camp's props set down on the LAND (the navmesh plane they were laid on cuts under bumps): z
+        from the LAND's plane under the footprint, flat props re-tilted onto it (their yaw recovered from the stored
+        rotation); a prop on rough ground (the plane's tilt/residual rules), in a trunk, a fence/road piece or a rock
+        is dropped. Then every ref that moved > REID_TOL since the last build (old_pos) retires and gets a new ID."""
+        static = on_static(s['center'])
+        drop = {k: why for k, why in space_faults(s['props'])}
+        for k, p in ground_props(s['props']):
+            if k in drop or static:
+                continue
+            fit = land_fit(p[2], p[3], FOOT.get(p[0], 0))
+            if fit is None:
+                continue
+            z0, nrm, resid = fit
+            flat = p[0] in roster.TILT and FOOT.get(p[0], 0) > 0
+            if flat and (nrm[2] < math.cos(math.radians(roster.MAX_TILT)) or resid > roster.TILT_RESIDUAL):
+                drop[k] = 'rough ground'
+                continue
+            z = z0 + DZ.get(p[0], 0)
+            if abs(z - p[4]) <= RELAY_TOL:
+                continue
+            if flat:
+                R = ref_matrix((p[5], p[6], p[7]))
+                Rz = tilt_to(R[:, 2]).T @ R                  # the stored rotation minus its tilt = the plain yaw
+                yaw = math.atan2(Rz[0, 1], Rz[0, 0])
+                rx, ry, yaw = euler(tilt_to(nrm) @ ref_matrix((0.0, 0.0, yaw)))
+                p[5], p[6], p[7] = round(rx, 4), round(ry, 4), round(yaw % (2 * math.pi), 4)
+            log['set down'] += 1
+            p[4] = round(z, 1)
+        if drop:
+            for k in sorted(drop, reverse=True):
+                log['dropped ' + drop[k]] += 1
+                if s['props'][k][0] == 'fire':             # its light goes with it
+                    kl = next((j for j, q in enumerate(s['props']) if q[0] == 'firelight'), None)
+                    if kl is not None and kl != k:
+                        for j in sorted((k, kl), reverse=True):
+                            if s.get('prop_refs') and s['prop_refs'][j]:
+                                s.setdefault('retired_refs', []).append(s['prop_refs'][j])
+                            del s['props'][j]
+                            if s.get('prop_refs'):
+                                del s['prop_refs'][j]
+                        continue
+                if s.get('prop_refs') and s['prop_refs'][k]:
+                    s.setdefault('retired_refs', []).append(s['prop_refs'][k])
+                del s['props'][k]
+                if s.get('prop_refs'):
+                    del s['prop_refs'][k]
+        for m in s['members'] if not static else ():
+            g = land_gap(m[0], m[1], m[2])
+            if g is not None and g < -RELAY_TOL:
+                m[2] = round(m[2] - g + 1.0, 1)
+                log['member set down'] += 1
+        for k, r in enumerate(s.get('prop_refs', [])):
+            p = s['props'][k]
+            if r and r in old_pos and math.dist(old_pos[r], (p[2], p[3], p[4])) > REID_TOL:
+                s.setdefault('retired_refs', []).append(r)
+                s['prop_refs'][k] = ''
+                log['new FormID'] += 1
+        for k, r in enumerate(s.get('refs', [])):
+            m = s['members'][k]
+            if r and r in old_pos and math.dist(old_pos[r], (m[0], m[1], m[2])) > REID_TOL:
+                s.setdefault('retired_refs', []).append(r)
+                s['refs'][k] = ''
+                log['new FormID'] += 1
+        if s.get('retired_refs'):
+            s['retired_refs'] = sorted(set(s['retired_refs']))
 
     def place_props(c, theta, tier, ring):
         """The layout turned to heading theta, the ritual ring at scale `ring` (None: no ring, the candles in close
@@ -539,7 +753,13 @@ def main():
         levels[int(lv // 5 * 5)] += 1
         pool[roster.tier_for(lv)].append((cen, lv, nlv))
     rings = collections.Counter()
-    for tier in roster.PLACE_ORDER:
+    if REVISE:                                           # the live plan as it stands; the fresh pool only serves new spots
+        sites = json.load(open(OUT, encoding='utf-8'))
+        for s_ in sites:
+            site_grid.b[(int(s_['center'][0] // 4096), int(s_['center'][1] // 4096))].append(s_['center'])
+            got[s_['tier']] += 1
+        print(f'revising the live plan: {len(sites)} camps read from {OUT}')
+    for tier in (() if REVISE else roster.PLACE_ORDER):
       for cen, lv, nlv in pool[tier]:
         if got[tier] >= roster.CAMP_TARGET[tier]:
             break
@@ -564,7 +784,120 @@ def main():
         site_grid.b[(int(x // 4096), int(y // 4096))].append(cen)
         got[tier] += 1
         rings[ring] += 1
-    plan_zen(pool[4], site_grid, ground, spot_ok, cell_ok, by_grid, markers, yaw_to)
+    if not REVISE:                                       # (zen.json: the retired outdoor arena; left alone in a revision)
+        plan_zen(pool[4], site_grid, ground, spot_ok, cell_ok, by_grid, markers, yaw_to)
+    # --- re-site every camp that is not on even, open LAND (2026-12-07): the nearest candidate of its tier that is,
+    # laid out with its own rng so no other camp changes; its old refs retire in the survivors block below -----------
+    def as_built(s):
+        """A copy of the camp as 03 will build it: the circle relaid (relay_ritual lays the candles and bones on the
+        navmesh each run) and the props settled onto the LAND; (copy, why the circle does not fit or None, the prop
+        count before settling: fewer after = settle dropped one)."""
+        trial = copy.deepcopy(s)
+        try:
+            relay_ritual(trial)
+        except AssertionError as e:
+            return trial, f'circle: {e.args[0]}', len(trial['props'])
+        n = len(trial['props'])
+        settle(trial, {}, collections.Counter())
+        return trial, None, n
+
+    print('ground under each camp as built (gap = height over the LAND; STATIC = the centre stands on a mesh):')
+    faults = {}
+    for i, s in enumerate(sites):
+        trial, circle_bad, n_relaid = as_built(s)
+        fault = circle_bad or site_fault(trial['center'], trial['props'], trial['members'], UNEVEN_TOL, final=True)
+        faults[id(s)] = fault
+        x, y, z = trial['center']
+        pts = [(p[2], p[3], p[4], p[0]) for _, p in ground_props(trial['props'])] + [(m[0], m[1], m[2], 'member') for m in trial['members']]
+        gaps = [(k, land_gap(px, py, pz), math.dist((px, py), (x, y))) for px, py, pz, k in pts]
+        gg = [g for k, g, d in gaps if g is not None]
+        ringz = [pz for px, py, pz, k in pts if math.dist((px, py), (x, y)) <= CIRCLE_R]
+        allz = [pz for px, py, pz, k in pts]
+        cg = land_gap(x, y, z)
+        print(f'  {i:2} {s["near"][:24]:24} T{s["tier"]} cell {str(s["cell"]):10} centre gap {"-" if cg is None else round(cg):>5}'
+              f' {"STATIC" if on_static(trial["center"]) else "      "} off>24 {sum(1 for g in gg if abs(g) > 24):2}/{len(gg):2}'
+              f' worst {round(max(gg, key=abs)) if gg else "-":>5} under {sum(1 for g in gg if g < -24):2}'
+              f' z-spread ring {round(max(ringz) - min(ringz)) if ringz else "-":>4} camp {round(max(allz) - min(allz)):>4}'
+              f' props {len(trial["props"]):2}/{n_relaid:2} trunk@centre {bool(trunks.near(x, y, TRUNK_CLEAR[0]))}'
+              + (f'  -> {fault}' if fault else ''))
+    moved = []
+    severity = ('over water', 'a tree trunk', 'circle', 'uneven')     # the camps that must move pick their spot first
+    todo = sorted((s for s in sites if faults[id(s)]),
+                  key=lambda s: next((i for i, k in enumerate(severity) if faults[id(s)].startswith(k)), 9))
+    for s in todo:
+        fault = faults[id(s)]
+        print(f'  re-siting the {s["near"]} camp (tier {s["tier"]}, cell {s["cell"]}): {fault}')
+        sites.remove(s)
+        others = G.Grid([t_['center'] for t_ in sites])
+        rng2 = random.Random(SEED * 7 + round(abs(s['center'][0]) + abs(s['center'][1])))
+        new, why2 = None, collections.Counter()
+        bands = [s['tier']] + [t2 for t2 in (s['tier'] - 1, s['tier'] + 1) if 1 <= t2 <= 4]
+        attempts = [(t2, sp) for sp in (SITE_SPACING, int(SITE_SPACING * 0.75)) for t2 in bands]
+
+        def candidates():                               # own band at the usual spacing first, nearest first
+            for t2, sp in attempts:
+                for cen_, lv_, nlv_ in sorted(pool[t2], key=lambda t_: math.dist(t_[0][:2], s['center'][:2])):
+                    yield t2, sp, cen_, lv_, nlv_
+        for t2, spacing, cen, lv, nlv in candidates():
+            x, y, z = cen
+            g = G.cell_of(x, y)
+            if others.near(x, y, spacing) or math.dist((x, y), s['center'][:2]) < 1000:
+                why2['spacing'] += 1
+                continue
+            gap = land_gap(x, y, z)
+            if gap is None or abs(gap) > GROUND_TOL or trunks.near(x, y, TRUNK_CLEAR[0]):
+                why2['centre off the LAND / trunk'] += 1
+                continue
+            lineup = roster.camp_lineup(rng2, s['tier'])
+            placed = lay_out(cen, rng2, s['tier'], lineup)
+            if not placed:
+                why2['layout'] += 1
+                continue
+            props, members, ring = placed
+            cells_used = {G.cell_of(p[2], p[3]) for p in props} | {G.cell_of(m[0], m[1]) for m in members}
+            if not all(cl in by_grid and cell_ok(cl) for cl in cells_used):
+                why2['cell'] += 1
+                continue
+            f2 = site_fault(cen, props, members)
+            if f2:
+                why2['uneven' if f2.startswith('uneven') else f2] += 1
+                continue
+            sp = space_faults(props)
+            if sp:
+                why2['props in ' + sp[0][1]] += 1
+                continue
+            near = min(markers, key=lambda m: math.dist(m['pos'][:2], (x, y)))
+            new = dict(tier=s['tier'], level=lv, level_samples=nlv, center=[round(v, 1) for v in cen], cell=list(g),
+                       cell_fk=by_grid[g]['fk'], near=near['marker_name'],
+                       near_dist=round(math.dist(near['pos'][:2], (x, y))),
+                       roles=lineup, members=members, props=props, moved_from=s['center'],
+                       pool_tier=t2, spacing=spacing)
+            trial, circle_bad, n_relaid = as_built(new)    # as 03 builds it: the circle relaid, then settled
+            if circle_bad:
+                why2['circle'] += 1
+                new = None
+                continue
+            f3 = site_fault(trial['center'], trial['props'], trial['members'], final=True, spread=CAND_SPREAD)
+            if f3:
+                why2['as built: ' + ('uneven' if f3.startswith('uneven') else f3)] += 1
+                new = None
+                continue
+            if len(trial['props']) < n_relaid:               # settle would drop a prop: not open enough
+                why2['as built: a prop dropped'] += 1
+                new = None
+                continue
+            rings[ring] += 1
+            break
+        print('    candidates refused: ' + ', '.join(f'{k} {v}' for k, v in why2.most_common()))
+        assert new, ('no even open ground for the camp', s['near'], fault)
+        sites.append(new)
+        moved.append((s, new))
+        if REVISE:                                       # the chest keeps its predecessor's document
+            new['props'][[p[0] for p in new['props']].index('chest')][1] = s['props'][[p[0] for p in s['props']].index('chest')][1]
+        print(f'    -> {new["near"]} ({new["near_dist"]} from the marker, cell {new["cell"]}, '
+              f'{math.dist(new["center"][:2], s["center"][:2]):.0f} units from the old site, local level {lv}'
+              + (f', a tier-{new["pool_tier"]} band spot' if new['pool_tier'] != s['tier'] else '')
+              + (f', {new["spacing"]} from the others' if new['spacing'] != SITE_SPACING else '') + ')')
     bad = []
     for s in sites:
         try:
@@ -572,16 +905,33 @@ def main():
         except AssertionError as e:
             bad.append(e.args[0])
     assert not bad, 'ritual circles that do not fit:\n' + '\n'.join(map(str, bad))
-    build_lore.assign_chests(sites)                    # each camp's chest holds one of the Unsent's documents
+    if not REVISE:                                       # (a revision keeps every chest's document: saves keep the stock)
+        build_lore.assign_chests(sites)                # each camp's chest holds one of the Unsent's documents
     # carry the ref FormIDs 03 gave each surviving camp (saves keep their refs)
     # (by prop kind, in order: the first build's ring became the decal; a slot with no earlier ref gets '' and 03 a new
     # FormID; the circle's ref is the floating skeleton's, ritual_ref)
+    old_pos = {}                                       # ref -> where the last build placed it (settle's new-ID rule)
     if os.path.isfile(OUT):
         old = {tuple(s['center']): s for s in json.load(open(OUT, encoding='utf-8'))}
+        for o in old.values():
+            for p_, r in zip(o['props'], o.get('prop_refs', [])):
+                if r:
+                    old_pos[r] = (p_[2], p_[3], p_[4])
+            for m, r in zip(o['members'], o.get('refs', [])):
+                if r:
+                    old_pos[r] = (m[0], m[1], m[2])
         for s in sites:
             o = old.get(tuple(s['center']))
+            if o is None and s.get('moved_from'):          # re-sited this run: its old refs retire, it takes none
+                o_old = old.get(tuple(s['moved_from']))
+                if o_old:
+                    s['retired_refs'] = sorted(set(o_old.get('retired_refs', [])) | {
+                        r for r in o_old.get('refs', []) + o_old.get('prop_refs', []) + [o_old.get('ritual_ref', '')] if r})
+                continue
             if not o:
                 continue
+            if o.get('retired_refs'):
+                s['retired_refs'] = list(o['retired_refs'])
             if len(o.get('refs', [])) == len(s['members']):
                 s['refs'] = o['refs']
             pool = collections.defaultdict(list)
@@ -590,6 +940,15 @@ def main():
             s['prop_refs'] = [pool[p_[0]].pop(0) if pool[p_[0]] else '' for p_ in s['props']]
             if o.get('ritual_ref'):
                 s['ritual_ref'] = o['ritual_ref']
+    log = collections.Counter()
+    for s in sites:
+        settle(s, old_pos, log)
+    for s in sites:
+        f = site_fault(s['center'], s['props'], s['members'], final=True)
+        assert f is None, ('a camp still off even open ground', s['near'], f)
+        assert not space_faults(s['props']), ('a prop still in an object', s['near'], space_faults(s['props']))
+    print(f'{len(moved)} camps re-sited; props ' + ', '.join(f'{k} {v}' for k, v in sorted(log.items())) +
+          f'; {sum(len(s.get("retired_refs", [])) for s in sites)} refs retired in all')
     with open(OUT, 'w', encoding='utf-8', newline='\n') as fh:
         json.dump(sites, fh, indent=1)
         fh.write('\n')

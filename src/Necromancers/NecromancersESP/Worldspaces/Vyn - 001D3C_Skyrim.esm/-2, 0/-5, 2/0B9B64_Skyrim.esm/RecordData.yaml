@@ -35,7 +35,7 @@ Temporary:
     Rotation: 0, 0, 6.1496
 - MutagenObjectType: PlacedNpc
   FormKey: 000A23:Zenderal - Necromancers.esp
-  Base: 04807D:Skyrim.esm
+  Base: 000E8E:Zenderal - Necromancers.esp
   Placement:
     Position: -155473.0, 97739.1, 159.4
     Rotation: 0, 0, 5.6516
@@ -104,7 +104,7 @@ Temporary:
   Base: 035F47:Skyrim.esm
   Scale: 0.78
   Placement:
-    Position: -155263.8, 97806.3, 155.1
+    Position: -155263.8, 97806.3, 174.7
     Rotation: 0.0, 0.0, 1.8921
 - MutagenObjectType: PlacedObject
   FormKey: 000A32:Zenderal - Necromancers.esp
