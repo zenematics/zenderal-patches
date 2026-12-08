@@ -376,6 +376,9 @@ Float Property LB_DAMAGE_MULT = 0.77 AutoReadOnly
  about 200 before armor at Adept, a light hit about 120.}
 Float Property SIN_COOLDOWN = 8.0 AutoReadOnly
 {Irlanda answers each kind of sin (healing, sorcery, dodging) at most once per this many seconds.}
+Float Property CHAINS_COOLDOWN = 20.0 AutoReadOnly
+{The dodging sin's own cooldown (2026-12-08; was SIN_COOLDOWN's 8 s): Binding Chains (-90% SpeedMult, 2 s since the same day, was 3)
+ at most once per this many seconds - the curator asked for the Lightborn to slow the player less often.}
 
 ObjectReference StoneRef                        ; the retired Vyn stone of saves from before the Rogue (RetireStone)
 ObjectReference RogueRef
@@ -3264,7 +3267,11 @@ Function PlayerSinned(Int aiSin)
 		SinAt = new Float[3]
 	EndIf
 	Float now = Utility.GetCurrentRealTime()
-	If now - SinAt[aiSin] < SIN_COOLDOWN
+	Float cooldown = SIN_COOLDOWN
+	If aiSin == 2
+		cooldown = CHAINS_COOLDOWN
+	EndIf
+	If now - SinAt[aiSin] < cooldown
 		Return
 	EndIf
 	SinAt[aiSin] = now

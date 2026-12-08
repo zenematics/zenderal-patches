@@ -170,7 +170,14 @@ BOSS_KYWD = '090CA9' + SK                    # ActorTypeBoss: the list's boss ta
                                              # lockout; its enrage skips the arena faction). TrueHUD's boss bars come from our TrueHUD_ZenderalFogWood.ini
 BOSS_DEALT = 1.3                             # ZET_BossPerk's ModAttackDamage / ModSpellMagnitude: our own multipliers divide by it (SPELL_TEMPER here,
                                              # LB_DAMAGE_MULT in ZFW_ArenaQuest) so the totals stay the ones the curator approved
-TIMEBEND_SLOW, TIMEBEND_HANDS, TIMEBEND_SECONDS = 50, 0.5, 4   # the player's SpeedMult -50, weapon speed -0.5 (base 1), for 4 s
+TIMEBEND_SLOW, TIMEBEND_HANDS, TIMEBEND_SECONDS = 50, 0.5, 3   # the player's SpeedMult -50, weapon speed -0.5 (base 1), for 3 s (4 until 2026-12-08)
+# The slows, cut on 2026-12-08 (curator: 'reduce how often the Lightborn slow you down, Esara especially ... she plays from range
+# and dashes away, the slow makes it almost impossible to get to her in time to deal damage'): Esara's Chronal Drag -30% for 3 s
+# (was -40% for 5 s), cast every DRAG_EVERY 45 s by ZFW_LightbornScript (was 15 s) and never within 8 s of one of her leaps;
+# Irlanda's Binding Chains -90% for 2 s (was 3 s, its text said 2.5), once per CHAINS_COOLDOWN 20 s (ZFW_ArenaQuest; was 8 s);
+# Tyr's time bend 3 s every 40 s (was 4 s every 20 s). The magnitudes are the records', the cadence the scripts'.
+DRAG_SLOW, DRAG_SECONDS = 30, 3
+CHAINS_SLOW, CHAINS_SECONDS = 90, 2
 # every Lightborn style, relentless (curator 2026-11-28: 'hyper aggressive when using melee, attacking constantly and fast'):
 AGGRESSIVE = {'OffensiveMult': 1.0, 'DefensiveMult': 0.15, 'GroupOffensiveMult': 1.0, 'AvoidThreatChance': 0.0,
               'SpecialAttackMult': 1.0, 'CircleMult': 0.0, 'FallbackMult': 0.0, 'FlankDistance': 0.1, 'StalkTime': 0.0,
@@ -1047,9 +1054,11 @@ def main():
           spell(ID_WARD_SPEL, 'ZFW_LB_AbPillarWard', 'Blessing of the Pillars', 'While a blessed pillar stands, Malphas is almost beyond harm.',
                 [(ab['Armor'], 600, 0), (ab['ResistMagic'], 60, 0)]))
     write(os.path.join(OUT, 'Spells', 'ZFW_LB_ChronalDrag - %06X_%s.yaml' % (ID_SLOW_SPEL, PLUGIN)),
-          spell(ID_SLOW_SPEL, 'ZFW_LB_ChronalDrag', 'Chronal Drag', 'Esara slows your hour: 40% slower for 5 seconds.', [(fk(ID_SLOW_MGEF), 40, 5)], ability=False))
+          spell(ID_SLOW_SPEL, 'ZFW_LB_ChronalDrag', 'Chronal Drag', 'Esara slows your hour: %d%% slower for %d seconds.' % (DRAG_SLOW, DRAG_SECONDS),
+                [(fk(ID_SLOW_MGEF), DRAG_SLOW, DRAG_SECONDS)], ability=False))
     write(os.path.join(OUT, 'Spells', 'ZFW_LB_BindingChains - %06X_%s.yaml' % (ID_CHAINS_SPEL, PLUGIN)),
-          spell(ID_CHAINS_SPEL, 'ZFW_LB_BindingChains', 'Binding Chains', 'Irlanda binds you: 90% slower for 2.5 seconds.', [(fk(ID_SLOW_MGEF), 90, 3)], ability=False))
+          spell(ID_CHAINS_SPEL, 'ZFW_LB_BindingChains', 'Binding Chains', 'Irlanda binds you: %d%% slower for %d seconds.' % (CHAINS_SLOW, CHAINS_SECONDS),
+                [(fk(ID_SLOW_MGEF), CHAINS_SLOW, CHAINS_SECONDS)], ability=False))
     # blessings
     bless = []
     for kind, lb in enumerate(LIGHTBORN):

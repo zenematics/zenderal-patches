@@ -88,6 +88,8 @@ skill appends them to `-i` after the three trees). Record each one here as you d
 | Zen Traits (`ZenTraits_ArcaneFeverScript`, `ArcaneFever`: the list's fever API, used by Prophecy's `ZP_LegionEffect`) | `<modlistRoot>/mods/Zenderal - Patch Collection/Source/Scripts`. Put it **last**: it also holds Zen Traits' copies of two `_00E_` fever scripts |
 | B612 (`b612_TraitsMenu`: Prophecy's v1 card menu, `ZP_ProphecyMenu`) | `<modlistRoot>/mods/B612 - my little asteroid of useful UI components/Source/Scripts` |
 | Dismembering Framework (`DismemberingFramework.IsDismembered`, used by Enhanced Blood Textures' `zbloodnpc` in BloodSpurtFreezeFix; its generator adds it itself) | `<modlistRoot>/mods/Dismembering Framework/source/scripts` |
+| RaceMenu (`CharGen.LoadCharacterPresetEx`, `NiOverride`: the Fog Wood's Dakeyras face, `ZFW_ArenaQuest`) | `papyrus-source/racemenu` (gitignored, unpacked from RaceMenu's BSA; the mod folder ships no loose source) |
+| Immersive Equipment Displays (`IED`: Dakeyras's pistol display, `ZFW_ArenaQuest`) | `<modlistRoot>/mods/Immersive Equipment Displays/Scripts/Source` |
 | _(more)_ | Add SkyUI/MCM, PapyrusUtil, etc. here when a patch's script needs them. |
 
 ## Creation Kit against Enderal

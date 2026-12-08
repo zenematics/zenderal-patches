@@ -23,10 +23,20 @@ Int Property ID_TIMEBEND = 0x42F6 AutoReadOnly
  for BEND_SECONDS; the world and Tyr run on. The first build (same day) slowed the world with sgtm and sped Tyr up to
  match, and the curator saw Tyr slowed too: his AI, casts and projectiles ran at the bent pace. The engine's own
  SlowTime archetype serves the player as caster only.}
-Float Property BEND_SECONDS = 4.0 AutoReadOnly
-Float Property BEND_EVERY = 20.0 AutoReadOnly
-Float Property BEND_FIRST = 12.0 AutoReadOnly
+Float Property BEND_SECONDS = 3.0 AutoReadOnly
+{Must equal tools/07's TIMEBEND_SECONDS (the SPEL's duration): the out-sound plays when this wait ends. 3 s every BEND_EVERY 40 s
+ since 2026-12-08 (was 4 s every 20 s): the curator asked for the Lightborn to slow the player less often.}
+Float Property BEND_EVERY = 40.0 AutoReadOnly
+Float Property BEND_FIRST = 20.0 AutoReadOnly
 Float Property BEND_RANGE = 700.0 AutoReadOnly
+Float Property DRAG_FIRST = 25.0 AutoReadOnly
+{Esara's Chronal Drag (SPEL ZFW_LB_ChronalDrag, tools/07: -30% SpeedMult for 3 s since 2026-12-08, was -40% for 5 s): the first
+ this long after her landing, then one every DRAG_EVERY s (was 12 s, then every 15 s), and never while she leaps or within
+ DRAG_AFTER_LEAP s of a leap - curator, 2026-12-08: 'Esara especially is very frustrating to fight ... she plays from range and
+ dashes away. the slow makes it almost impossible to get to her in time to deal damage.' A leap and a drag together left
+ the player 700 away at -40%.}
+Float Property DRAG_EVERY = 45.0 AutoReadOnly
+Float Property DRAG_AFTER_LEAP = 8.0 AutoReadOnly
 {A bend only while the player is this close: it is for the hammer, not the spells.}
 Int Property ID_RUSH = 0x42F8 AutoReadOnly
 {The rush's shock: SPEL ZFW_LB_RushShock (tools/07), a Stagger on the one a melee god lands beside (ZFW_LB_Mechanic: whole
@@ -112,6 +122,7 @@ Int NodeCount = 0
 Int MinionCount = 0
 Int Calls = 0
 Float NextDrag = 0.0
+Float LastLeap = 0.0
 Float NextStrike = 0.0
 Float[] HealthLog
 Int LogIndex = 0
@@ -156,7 +167,8 @@ Function Begin(ZFW_ArenaQuest akArena, Int aiKind)
 		i += 1
 	EndWhile
 	LogIndex = 0
-	NextDrag = now + 12.0
+	NextDrag = now + DRAG_FIRST
+	LastLeap = now - DRAG_AFTER_LEAP
 	NextStrike = now + 9.0
 	NextDrain = now + 10.0
 	NextStep = now + 8.0
@@ -721,6 +733,7 @@ Function Flee(Actor akTarget)
 	SetAlpha(1.0, True)
 	SetRestrained(False)
 	RushLand()
+	LastLeap = Utility.GetCurrentRealTime()
 	Debug.Trace("ZFW: " + GetDisplayName() + " leaps " + (dist as Int) + " units away from " + akTarget.GetDisplayName() + " to " + (ex as Int) + ", " + (ey as Int) + ", " + (ez as Int))
 	Rushing = False
 EndFunction
@@ -851,10 +864,11 @@ EndFunction
 Function EonTick(Float afNow, Float afPct)
 	HealthLog[LogIndex] = GetActorValue("Health")
 	LogIndex = (LogIndex + 1) % LOG_SIZE
-	If afNow >= NextDrag
+	If afNow >= NextDrag && !Rushing && afNow - LastLeap >= DRAG_AFTER_LEAP
 		Arena.ChronalDrag.Cast(self, Arena.PlayerRef)
 		Arena.AbilityBanner("esara_drag")
-		NextDrag = afNow + 15.0
+		NextDrag = afNow + DRAG_EVERY
+		Debug.Trace("ZFW: Esara drags the player's hour (player " + (Arena.PlayerRef.GetDistance(self) as Int) + " away; next in " + DRAG_EVERY + " s)")
 	EndIf
 	If (Calls == 0 && afPct < 0.6) || (Calls == 1 && afPct < 0.3)
 		Calls += 1

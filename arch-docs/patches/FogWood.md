@@ -790,8 +790,10 @@ python -I src/FogWood/tools/01-build-wood.py
 python -I src/FogWood/tools/02-build-arena.py
 ```
 
-Then compile `Scripts/source/` with the `papyrus-compile` recipe (Papyrus Extender's source and Prophecy's
-`src/Prophecy/Scripts/source` (`ZP_Aim`, since the lantern posts) must be on the import path;
+Then compile `Scripts/source/` with the `papyrus-compile` recipe (Papyrus Extender's source, Prophecy's
+`src/Prophecy/Scripts/source` (`ZP_Aim`, since the lantern posts), RaceMenu's `papyrus-source/racemenu` (`CharGen`,
+`NiOverride`: Dakeyras's face) and IED's `mods/Immersive Equipment Displays/Scripts/Source` (his pistol display) must be
+on the import path;
 `IgnoreFriendlyHits` is on `ObjectReference` in Enderal's and SKSE's source). `tools/02` reads the Snow Wolf's record
 from `reference/base-2.1.4.4/Skyrim/Npcs/` and the creature overriders from `reference/mods/`, so both must be
 serialized. Deploy: the `.esp` and the four `.pex` into **`mods/Zenderal - Patch Collection`** (the plugin loads after
@@ -960,10 +962,11 @@ power attack two, zero = burst + `NodeBroken`):
   wall (3 Conjured Guardians `107183`), archer volley (3 ghost archers `04807E`), cavalry charge (2 Ancestral
   Spirits `0B631B` at SpeedMult 160); soldiers under a standing standard regain 6% a tick; the standard breaking
   kills its call. **Time Bend** (curator, 2026-11-28: "Tyr should slow time and melee as well as spells", then "his
-  time stop shouldn't affect his speed, only ours"): 12 s into the fight and every 20 s after, while the player is
+  time stop shouldn't affect his speed, only ours"): 20 s into the fight and every 40 s after (12 s and every 20 s until
+  2026-12-08, when every Lightborn slow was cut: see Esara below), while the player is
   within 700 units, `TimeBend` casts SPEL `ZFW_LB_TimeBend 0x42F6` on the player: `ZFW_LB_Slow` -50 SpeedMult and
   the new `ZFW_LB_SlowHands 0x42F4` / `ZFW_LB_SlowLeftHand 0x42F5` -0.5 WeaponSpeedMult / LeftWeaponSpeedMult
-  (Mutagen names the latter `LeftWeaponSpeedMultiply`) for 4 s, all three carrying `ZFW_LB_Mechanic` so the spell
+  (Mutagen names the latter `LeftWeaponSpeedMultiply`) for 3 s (4 until 2026-12-08), all three carrying `ZFW_LB_Mechanic` so the spell
   temper leaves them whole; the world and Tyr run on. Cued by the Slow Time shout's in/out sounds on the player
   and the gold shader on Tyr. **Both sounds were silent until 2026-12-06:** the script cast the two SNDRs
   (`VOCShoutFXSlowTimeIn 0ADE24`, `VOCShoutFXSlowTimeOutSD 03F594`) to `Sound`, which only a SOUN is, so both
@@ -975,7 +978,14 @@ power attack two, zero = burst + `NodeBroken`):
   his death or the run's end cuts a bend short. The first build (same morning) slowed the world through ConsoleUtil's
   `sgtm 0.5` and doubled Tyr's SpeedMult / WeaponSpeedMult to match: the curator saw Tyr slowed too (his AI, casts and
   projectiles ran at the bent pace). The engine's own SlowTime archetype serves the player as caster only. Unverified.
-- Esara: Chronal Drag on the player every 15 s (`ZFW_LB_Slow` -40% SpeedMult, 5 s); at 60% and 30% a rewind (shader
+- Esara: Chronal Drag on the player every 45 s, the first 25 s after her landing, never while she leaps or within 8 s of a
+  leap (`DRAG_FIRST` / `DRAG_EVERY` / `DRAG_AFTER_LEAP`, `LastLeap` set by `Flee`; `ZFW_LB_Slow` -30% SpeedMult, 3 s).
+  **Until 2026-12-08 every 15 s from 12 s in, at any distance, -40% for 5 s** (a third of the fight slowed): the curator,
+  "reduce how often the Lightborn slow you down. Esara especially is very frustrating to fight with this as she plays
+  from range and dashes away. the slow makes it almost impossible to get to her in time to deal damage" - a leap and a
+  drag together left the player 700 away at -40%. The same pass cut Tyr's time bend to 3 s every 40 s and Irlanda's
+  chains to 2 s once per 20 s; the magnitudes and durations are the SPELs' (tools/07 `DRAG_*`, `CHAINS_*`,
+  `TIMEBEND_SECONDS`), the cadence the scripts' constants. Unverified. At 60% and 30% a rewind (shader
   tell, 3 s; three player hits break it and stagger her, else she returns to the Health she had 12 s before, a 6-sample
   log); every 14 s a marked strike: `ZFW_LB_MarkLight` at the player's feet, 2.5 s, then `ExplosionShockMass01ShockDamage`
   and 30% of the player's Health if still within 220.
@@ -999,7 +1009,8 @@ power attack two, zero = burst + `NodeBroken`):
 - Irlanda: the player alias reports casts (`OnSpellCast`) and potions (`OnObjectEquipped`), the quest registers
   the four `TKDodge*` animation events while he is up; `PlayerSinned`: healing (Restoration = Light Magic, or a
   potion) costs the player 8% Health and heals her 8%; sorcery draws Hallowed Flare (Prophecy `0xA3C`, Blazing
-  Spark VI fallback) at the player; dodging casts Binding Chains (-90% SpeedMult, 3 s); each once per 8 s.
+  Spark VI fallback) at the player; dodging casts Binding Chains (-90% SpeedMult, 2 s, once per `CHAINS_COOLDOWN` 20 s; 3 s
+  once per 8 s until 2026-12-08); healing and sorcery each once per `SIN_COOLDOWN` 8 s.
 - Saldrin: two doubles at the start (`ZFW_LB_SaldrinDouble`, a fifth of his Health, the ghost shader, his gear by the
   same table, AttackDamageMult 0.4) and two more at 50%; at 70% and 30% three "memories" = regulars of the theme
   fought last (`MemoryBase`) at 40% Health in the ghost shader; the real Saldrin chimes every 8 s (the cue).

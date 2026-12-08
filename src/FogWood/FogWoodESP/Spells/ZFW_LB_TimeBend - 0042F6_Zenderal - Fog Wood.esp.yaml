@@ -7,7 +7,7 @@ MenuDisplayObject: 0435A5:Skyrim.esm
 EquipmentType: 013F44:Skyrim.esm
 Description:
   TargetLanguage: English
-  Value: 'Tyr bends your hour: half speed, half the swing, for 4 seconds.'
+  Value: 'Tyr bends your hour: half speed, half the swing, for 3 seconds.'
 BaseCost: 0
 Flags:
 - IgnoreResistance
@@ -21,12 +21,12 @@ Effects:
 - BaseEffect: 004262:Zenderal - Fog Wood.esp
   Data:
     Magnitude: 50.0
-    Duration: 4
+    Duration: 3
 - BaseEffect: 0042F4:Zenderal - Fog Wood.esp
   Data:
     Magnitude: 0.5
-    Duration: 4
+    Duration: 3
 - BaseEffect: 0042F5:Zenderal - Fog Wood.esp
   Data:
     Magnitude: 0.5
-    Duration: 4
+    Duration: 3
