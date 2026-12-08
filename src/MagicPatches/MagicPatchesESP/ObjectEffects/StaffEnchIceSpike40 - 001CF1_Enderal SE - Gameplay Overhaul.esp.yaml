@@ -1,0 +1,19 @@
+FormKey: 001CF1:Enderal SE - Gameplay Overhaul.esp
+EditorID: StaffEnchIceSpike40
+Name:
+  TargetLanguage: English
+  Value: Ice Spike
+EnchantmentCost: 64
+CastType: FireAndForget
+EnchantmentAmount: 64
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.5
+Effects:
+- BaseEffect: 000801:Zenderal - Magic Patches.esp
+  Data:
+    Magnitude: 31
+- BaseEffect: 0B729F:Skyrim.esm
+  Data:
+    Magnitude: 50
+    Duration: 3

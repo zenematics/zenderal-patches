@@ -1,0 +1,85 @@
+FormKey: 0101A2:Enderal - Forgotten Stories.esm
+EditorID: BarrierFrostConcAimed0
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: Frost Barrier
+  - Language: Japanese
+    String: Frost Barrier
+  - Language: Spanish
+    String: Frost Barrier
+  - Language: Polish
+    String: Bariera Mrozu
+  - Language: Italian
+    String: Frost Barrier
+  - Language: Korean
+    String: 서리 방벽
+  - Language: French
+    String: Frost Barrier
+  - Language: Chinese
+    String: Frost Barrier
+  - Language: German
+    String: Frost Barrier
+  - Language: Russian
+    String: Frost Barrier
+MenuDisplayObject: 0435A5:Skyrim.esm
+Keywords:
+- 01CEAE:Skyrim.esm
+- 015C2E:Skyrim.esm
+Flags:
+- Hostile
+- Detrimental
+- SnapToNavmesh
+- NoArea
+- FXPersist
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 14
+MagicSkill: Destruction
+ResistValue: ResistFrost
+CastingLight: 032DAA:Skyrim.esm
+TaperWeight: 1
+HitShader: 01F03A:Skyrim.esm
+SecondActorValueWeight: 0.25
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+  Type: DualValueModifier
+Projectile: 04BB46:Skyrim.esm
+CastType: Concentration
+TargetType: Aimed
+SecondActorValue: Stamina
+CastingArt: 020BF5:Skyrim.esm
+ImpactData: 08F3F6:Skyrim.esm
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Sounds:
+- Sound: 03E5E3:Skyrim.esm
+- Type: Release
+  Sound: 03F2EB:Skyrim.esm
+- Type: ConcentrationCastLoop
+  Sound: 03E5E3:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: A blast of cold that does <mag> points of damage per second to Health and Stamina and that places a frost barrier at the floor which does <20> frost damage per second on target.
+  - Language: Japanese
+    String: A blast of cold that does <mag> points of damage per second to Health and Stamina and that places a frost barrier at the floor which does <20> frost damage per second on target.
+  - Language: Spanish
+    String: A blast of cold that does <mag> points of damage per second to Health and Stamina and that places a frost barrier at the floor which does <20> frost damage per second on target.
+  - Language: Polish
+    String: Wybuch zimna zadaje <mag> pkt. obrażeń na sekundę do Zdrowia i Kondycji. Tworzy na podłożu barierę mrozu, która zadaje celom <20> pkt. obrażeń od mrozu na sekundę.
+  - Language: Italian
+    String: A blast of cold that does <mag> points of damage per second to Health and Stamina and that places a frost barrier at the floor which does <20> frost damage per second on target.
+  - Language: Korean
+    String: 체력과 지구력에 초당 <mag>의 피해를 입히는 차가운 돌풍을 뿌리고, 타겟에게 매초 <20> 냉기 피해를 주는 얼음방벽을 바닥에 설치.
+  - Language: French
+    String: A blast of cold that does <mag> points of damage per second to Health and Stamina and that places a frost barrier at the floor which does <20> frost damage per second on target.
+  - Language: Chinese
+    String: A blast of cold that does <mag> points of damage per second to Health and Stamina and that places a frost barrier at the floor which does <20> frost damage per second on target.
+  - Language: German
+    String: A blast of cold that does <mag> points of damage per second to Health and Stamina and that places a frost barrier at the floor which does <20> frost damage per second on target.
+  - Language: Russian
+    String: A blast of cold that does <mag> points of damage per second to Health and Stamina and that places a frost barrier at the floor which does <20> frost damage per second on target.

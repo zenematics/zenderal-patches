@@ -1,0 +1,39 @@
+FormKey: 001F4D:Enderal SE - Gameplay Overhaul.esp
+EditorID: crWispMelee
+Name:
+  TargetLanguage: English
+  Value: Frost Damage
+MenuDisplayObject: 0435A5:Skyrim.esm
+Keywords:
+- 01CEAE:Skyrim.esm
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- HideInUI
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1.2
+MagicSkill: Destruction
+ResistValue: ResistFrost
+TaperWeight: 0.2
+HitShader: 01F03A:Skyrim.esm
+EnchantShader: 04FA1D:Skyrim.esm
+SpellmakingCastingTime: 0.5
+TaperCurve: 2
+TaperDuration: 1
+SecondActorValueWeight: 0.5
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+  Type: DualValueModifier
+CastType: FireAndForget
+TargetType: Touch
+SecondActorValue: Stamina
+ImpactData: 032DA7:Skyrim.esm
+DualCastScale: 1
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''

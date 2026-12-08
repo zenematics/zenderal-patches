@@ -4,7 +4,7 @@
 
 - **Source:** `src/MagicPatches/`
 - **Ships:** `Zenderal - Magic Patches.esp`
-- **FormID block:** _(none used)_
+- **FormID block:** `0x800`–`0x807` (the frost copies of `tools/16`, 2026-12-08)
 
 > **2026-10-18:** `TVR_Warlock_D000_Spell_EldritchBlast 19B465` is also overridden by
 > [`ReversalShadow`](ReversalShadow.md), which loads later and forwards this plugin's copy plus a Witch Bolt
@@ -245,3 +245,54 @@ Kata's other pack (`KataPUMBSpellPack.esp`) has its own Ritual of the Damned (+1
 is untouched.
 
 Deployed to Patch Collection together with the section above. **Unverified in game.**
+
+## Enemy frost drains a quarter of the Stamina (2026-12-08)
+
+Curator: "in general turn down the amount of stamina enemies drain from you with frost by 75%" - "its so aggressive at
+the moment, 1 frost spell just renders you useless".
+
+Every frost damage effect in the list is a `DualValueModifier` on Health with Stamina as its second actor value;
+`SecondActorValueWeight` says how much Stamina goes per point of Health (1 on most, 2 on the wisps' bite, the Ice
+Elemental's fist and the trap Ice Storm, 1.3 on MQ07a's battlemage). The survey (`arch-docs/magic/data`, dataset of
+2026-12-08) found 95 winning frost effects with a Stamina second value behind 166 spells; which spells enemies actually
+get was read from the NPC records and leveled spell lists of Skyrim.esm, FS, EGO, Kata and Apocalypse
+(`reference/`). That split the work three ways, all in `tools/16-enemy-frost-stamina.py`:
+
+- **13 enemy-side effects, weight ×0.25** (the winner's record, nothing else changed): Skyrim's `FrostDamageConcAimed
+  013CAA` / `FrostDamageFFAimed 01CEA2` / `FrostDamageFFAimedArea 01CEA3` (every `NPCFrostbite*`, `NPCIceSpike*`,
+  `NPCIceStorm*` and FS `_xxE_Spell*_NPC` spell, the wisps' breath and storm), `WispFrostConcShortRange 0F117F`,
+  `WispIceVolleyEffect 0EFC60`, `crAtronachFrostDamageFFContact 078C11` (the Ice Elemental's fist), the trap
+  `TrapFrostDamageConcAimed 101930` / `TrapFrostDamageFFAimedArea 10192E`, MQ07a's `_00E_MQ07a_MageFrostME 10A6F4` /
+  `_00E_MQ07a_MageFrostStorm 10A6F8`; FS's `BarrierFrostConcAimed0 0101A2` (the NPC Wall of Frost); EGO's
+  `crFrostDamageConcAimedElemental 001DCE` (the Ice Elemental's cloak) and `crWispMelee 001F4D`.
+- **The player keeps full drain on the three shared effects.** `013CAA`/`01CEA2`/`01CEA3` are also the player's
+  `_01E_Frostbite`, `_01E_Eispfeil` and the Chaos Rune talent's (`_00E_A2_ChaosruneExplosionSP 0EEE75`), plus the Ice
+  Spike scroll `01E_RolleEispfeil 01D18D` and the frost staff enchantments (`StaffEnchFrostbite 029B5B`,
+  `StaffEnchIceSpike 04DED7`, `StaffEnchIceSpike40 001CF1:EGO`, `StaffEnchIceStorm 029B5A`, `StaffEnchIceStorm2
+  001F47:EGO`). Each effect gets a verbatim full-weight copy (`ZMP_*_Player`, **`0x800`–`0x802`**, this plugin's first
+  new records) and those nine records (EGO's winners, the Chaos Rune Skyrim's) are re-pointed at it. A frost staff in an
+  enemy's hand keeps the full drain.
+- **Five player-rank spells NPCs also cast are gated by caster.** `_10E_Eispfeil`, `_32E_Frostbite`, `_34E_Frostwind`,
+  `_38E_Eispfeil` and `_28E_SpellWallOfFrost` sit on eight NPC records (MQ07a's battlemage, MQ12b's harbor arcanist,
+  MQ16's Echo boss, Bentelor, Sabat Dunkelhand, Kata's summonable lich) and EGO's `XionElementalSpell_30` /
+  `_50none` lists (every level-30 elemental mage gets the Wall of Frost). The same record serves both sides, so each
+  override carries its damage effect twice: the original with `GetIsID Player 000007 == 1` run on **Target** (in a
+  spell's effect conditions Target is the caster - the Prophecy gun hit spell's gates proved it) and a `HideInUI` copy at
+  ×0.25 (`ZMP_*_NPC`, **`0x803`–`0x807`**) with `== 0`. A follower or summon casting the player's own rank would get the
+  reduced drain; none in the list does.
+
+Left alone, deliberately: Apocalypse's `_NPC` frost spells (no NPC record or leveled list in the load order hands them
+out - Apocalypse's distribution is dead in Enderal, as `porting-from-skyrim.md` warns); Kata's frost spells (no NPC
+carries one); the frost **hazards** (`HazardFrostDamageFFContact 03E07B` serves the player's Wall of Frost and Diamond
+Wall as much as an enemy's); **weapon enchantments** (`EnchFrostDamageFFContact 04605B` at weight 2 is every frost
+weapon's, the player's included - a follow-up if enemy frost blades turn out to be the complaint); the trap Ice Spike
+`TrapFrostDamageFFAimed 10192F` (shared with the Owl Bow's ice rain); the dragon frost breath `0549B4` (no NPC in the
+scanned plugins carries it; Prophecy's Centurion does); and every player-only effect (Frostbite/Ice Spike/Frostwind
+ranks II+, runes, cloaks, the Theriantrophist claws, the Druid affinity).
+
+The generator reads the winners from `reference/` and writes only files no other step writes (`MagicEffects/`,
+`Spells/`, `Scrolls/`, `ObjectEffects/`), so it is independent of the other steps' order; it asserts exactly one
+weight line per record (the reference YAML is CRLF: `$` alone never matches, `?$` does), that every effect its
+spells name exists, and refuses to overwrite a file it did not write. Round-tripped through Spriggit (conditions, flags
+and weights read back as written). Deployed to Patch Collection. **Unverified in game** - the check is an Ice Elemental
+or a Frostbite mage against a full Stamina bar, and the player's own Frostbite still emptying an enemy's.
