@@ -1,5 +1,15 @@
 # MCODirectionalPowerAttacks
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `.esp`
+- **Block:** none
+
+Side/back/sprint power attacks reach FHR's MCO animations; fists sprint-attack too (FHR Brawler): `0F0A3E`/`0EC3CC` accept item type 0, **owns** Attack_MCO's `AttackRightH2H 0870D6` (+ not sprinting) and `H2HRightHandPowerAttack 0E3F3D` (fists power attack again: Attack_MCO sent `attackPowerStartInPlace`, which its graph refuses for fists; 2026-11-03, unverified). Rebuilt copy ships as its own MO2 mod, sorted above Patch Collection (older copy). Unarmed part unverified in game
+
 > Moved out of `CLAUDE.md` on 2026-10-13. Text is verbatim; `[verified]` marks and dates are as originally recorded.
 
 - **Source:** `src/MCODirectionalPowerAttacks/`

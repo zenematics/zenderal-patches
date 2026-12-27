@@ -1,5 +1,15 @@
 # MagicPatches
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Magic Patches.esp`
+- **Block:** `0x800–0x807`
+
+ALL magic balance: Apocalypse + Triumvirate cost ladders/fever, weapon-enchant ×2, Gargoyles in Enderal's two summons 160/240 → 100/150 (`tools/12`, 2026-11-08; masters GargoylesInEnderal); Kata's Fire/Frost/Shock Shield ranks no longer stack (`tools/13`, 2026-11-19: only Fire I had its Association keyword; masters KataPUMB_SpellPackage; unverified in game); Healing Aura `0008A2`/`0008A5` heals 1%/1.5% a second by script (`ZMP_HealingAuraScript`: food's HealRateMult multiplied EGO's HealRate +100 to ~100%/s) and Stable Spellwork's perk `0083E8` no longer lengthens potions/food (vendor-keyword conditions) (`tools/14`, 2026-12-06; Magic Patches now ships a script; unverified in game); Kata's Ritual of the Damned `007179` text fixed to its real effect (+2 summons, not -80% Entropy cost; `tools/15`); **enemy frost drains a quarter of the Stamina** (`tools/16`, 2026-12-08, curator: "1 frost spell just renders you useless": 13 enemy-side frost effects' Stamina weight ×0.25 (`NPCFrostbite`/`NPCIceSpike`/`NPCIceStorm`, FS's `_NPC` spells, wisps, Ice Elemental, traps, MQ07a's mage); the player's `_01E_Frostbite`/`_01E_Eispfeil`/Chaos Rune + Ice Spike scroll + 5 frost staff enchantments re-pointed at full-weight copies `0x800–0x802`; five player-rank spells NPCs also cast (`_10E`/`_38E_Eispfeil`, `_32E_Frostbite`, `_34E_Frostwind`, `_28E_SpellWallOfFrost` - EGO's level-30 mage lists) gated by caster (`GetIsID Player` on Target) with HideInUI ×0.25 copies `0x803–0x807`; hazards, weapon enchants, undistributed Apocalypse `_NPC` and Kata left; unverified in game); **owns** the four `_00E_SpellBooksLoot*` + `02E_Scrolls 0905A5` LVLIs. Generated — see doc for regeneration order
+
 > Moved out of `CLAUDE.md` on 2026-10-13. Text is verbatim; `[verified]` marks and dates are as originally recorded.
 
 - **Source:** `src/MagicPatches/`

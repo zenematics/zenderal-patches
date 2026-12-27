@@ -1,5 +1,15 @@
 # DarkValleySunFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Dark Valley Sun Fix.esp`
+- **Block:** none
+
+Enderal's sunless weathers sunless again (players' white-out of ENB sun rays looking up: Dark Valley, Ark in the rain): TWoE gave a sun and glare to every weather Enderal ships with a black day sun or no glare; **owns** the 32 it picks by that rule (fog/rain/storm/snow and their quest variants, incl. Dark Valley's `048085`/`048087`/`10A23E`/`10A242` and Ark's rain `021311`/`0C8220`, since 2026-11-05): TWoE's records with Enderal's SunColor/SunGlareColor/SunGlare. Masters TWoE (the Hotfix copy wins). Generated. Unverified in game
+
 - **Source:** `src/DarkValleySunFix/` (generated: `tools/01-build-dark-valley-sun-fix.py`)
 - **Ships:** `Zenderal - Dark Valley Sun Fix.esp` (ESL, HEDR 1.7)
 - **FormID block:** none (overrides only)

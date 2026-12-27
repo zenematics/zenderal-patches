@@ -1,5 +1,15 @@
 # ConvexPlanesFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** 29 generated meshes (not committed)
+- **Block:** none
+
+Ark bank vault crash (`EXCEPTION_STACK_OVERFLOW` at `SkyrimSE.exe+07E98BB`, ID 43870 = unguarded quicksort of raycast hits that never stops on a NaN distance). Source: convex hulls with all-zero plane normals in JS Common Cages SE (Bank of Ark's vault cage `0084AB`), JS Dwemer Artifacts, JS Embalming Tools, a few flora/clutter meshes. Planes rebuilt from each hull's vertices (asserted supporting planes, other blocks byte-identical). MO2 mod directly **above PG Patcher Output**; rerun `tools/01` after PG Patcher or any mesh mod change. Unverified in game
+
 - **Source:** `src/ConvexPlanesFix/` (generated: `tools/01-rebuild-convex-planes.py`)
 - **Ships:** *(no plugin — 29 generated meshes, MO2 mod `Zenderal - Convex Planes Fix`)*
 - **FormID block:** _(none)_

@@ -1,5 +1,15 @@
 # FirstPersonFistCombo
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** Pandora patch `zfistcombo`
+- **Block:** none
+
+Curator's report (2026-11-10): first-person left click threw one punch, never a combo. Attack_MCO's `AttackRightH2H 0870D6` sends `attackStart`, whose 1P `AttackRight_State` ↔ `AttackLeft_State` chain waits for `weaponSwing`: SIGMA's/JellyFish's right hooks never send it, every left hook sends `weaponLeftSwing`. Appends fists-only `attackStart` transitions (priority 1) on `#4328`/`#3425`: click from `preHitFrame`, next punch at `AttackWinStart(Left)` (after every set's Precision hit window) until `attackStop`; plus the fist power attack from a left hook. `tools/01-verify.py` vs the template: chains for SIGMA, JellyFish, CFPAO, and Boxing through FirstPersonUnarmedStances' marked jab copies (its window lay past the clip end). **Rerun Pandora with `zfistcombo` ticked.** Verified in game 2026-11-10, Boxing included
+
 - **Source:** `src/FirstPersonFistCombo/Pandora_Engine/mod/zfistcombo/` (`info.xml`, `patches/firstperson~1hm_behavior.xml`);
   `tools/01-verify.py` (checks the patch against Pandora's template and simulates every fist set).
 - **Ships:** *(no plugin)* Pandora-native patch `zfistcombo`, MO2 mod `Zenderal - First Person Fist Combo` (manifest

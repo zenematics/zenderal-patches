@@ -1,5 +1,14 @@
 # PrecisionLiftFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Block:** none
+
+**Retired** — record of failed routes; source removed
+
 > **Still retired. Its successor, [`PrecisionFork`](PrecisionFork.md), was reinstated 2026-10-16**
 > because turning the impulse off turned out not to stop the float. Original retirement note:
 >

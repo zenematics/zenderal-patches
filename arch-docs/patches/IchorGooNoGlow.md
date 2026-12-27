@@ -1,5 +1,15 @@
 # IchorGooNoGlow
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** generated meshes (not committed)
+- **Block:** none
+
+Curator's taste: JS Ichor puddles without their particle haze + ENB light. Sort above JS in MO2
+
 - **Source:** `src/IchorGooNoGlow/`
 - **Ships:** *(no plugin — generated meshes, MO2 mod `Zenderal - Ichor Goo No Glow`)*
 - **FormID block:** _(none)_

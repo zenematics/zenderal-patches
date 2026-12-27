@@ -1,5 +1,15 @@
 # BloodyCritSound
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Bloody Crit Sound.esp` + 1 loose `.wav` (not committed)
+- **Block:** none
+
+Curator's taste: crit sound `UISneakAttack 0C06CE` repointed to its own Motion Array bloody-cut `.wav`, so Impactful Crits no longer matters. **Owns** `0C06CE` (Rumble - UI's record + new path); load after `Rumble - UI.esp`. Unverified in game
+
 - **Source:** `src/BloodyCritSound/`
 - **Ships:** `Zenderal - Bloody Crit Sound.esp` (ESL, HEDR 1.7, masters `Skyrim.esm` only) + 1 loose
   `.wav`, MO2 mod `Zenderal - Bloody Crit Sound`. The `.wav` is not committed.

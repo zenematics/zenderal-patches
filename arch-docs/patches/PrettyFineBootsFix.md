@@ -1,5 +1,15 @@
 # PrettyFineBootsFix → `Zenderal - Pretty Fine Boots Fix.esp`
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Pretty Fine Boots Fix.esp`
+- **Block:** none
+
+Men in Pretty's Fine Clothes 02 had bare shins (curator 2026-11-21): Pretty Enderal Clothing's boots addon `FineBoots02AA 0CEE81` claims Feet + Calves for knee-high boots, but Pretty ships the men's only under `black\`, so the male path fell through to Tempered Skins for Males' low shoes. Pretty's record with the male model on `black\BootsM_1.nif`. Masters Pretty Enderal Clothing; in Patch Collection, ticked in Ultra + co-op right after it (2026-11-21). Generated. Unverified in game
+
 - **Status:** built 2026-11-21, Spriggit round trip identical. **Unverified in game.**
 - **Shape:** patch, ESL, HEDR 1.7, no new records. One ARMA override.
 - **Masters:** Skyrim.esm, Update.esm, Enderal - Forgotten Stories.esm, `Pretty Enderal Clothing.esp` (so it always loads

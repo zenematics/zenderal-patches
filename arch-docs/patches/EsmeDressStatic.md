@@ -1,5 +1,15 @@
 # EsmeDressStatic
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** generated meshes, MO2 mod `Zenderal - Esme Dress Static` (not committed)
+- **Block:** none
+
+Esme's dress and hood no longer explode: Pretty Enderal Clothing gives the female Hunter's cuirass/hood Fuse00's Adventurer FSMP meshes, whose cloth flung the skirt, sleeves and chest straps (players' "seizure", stretched chest). Copies with FSMP's `HDT Skinned Mesh Physics Object` marker renamed (same length): Pretty's look, no simulation. Only Esme wears them. Wabbajack `NoMatchInclude`. Rerun `tools/01` after a Pretty update. Generated. Unverified in game
+
 - **Source:** `src/EsmeDressStatic/` (generated: `tools/01-build-esme-dress-static.py`)
 - **Ships:** MO2 mod `Zenderal - Esme Dress Static`, two generated meshes, not committed (they are Pretty's and
   Fuse00's work, built from the user's own install). No plugin. **Must outrank Pretty Enderal Clothing in MO2**: since

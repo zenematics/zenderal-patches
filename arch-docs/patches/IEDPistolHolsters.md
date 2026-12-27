@@ -1,5 +1,15 @@
 # IEDPistolHolsters
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** IED ExtraGearNodes file + generated IED export (not committed)
+- **Block:** none
+
+Pistols and staves placed apart in IED: SDS hangs every sheathed staff-type WEAP on `WeaponStaff`/`WeaponStaffLeft`, so the two always moved together. New holster nodes `ZenPistolRight`/`Left` (beside XPMSE's bolt nodes) + a placement override on both staff nodes, *Hand has keyword `Pistol_Animation_By_Loop 0x801`* → holster, + staff-slot display override on the same keyword. Config lives in the co-save: run `tools/01` on a fresh IED export, then File → Import (no Merge); saved as the list default 2026-10-29. Verified in game
+
 - **Source:** `src/IEDPistolHolsters/`
 - **Ships:** *(no plugin)* IED ExtraGearNodes file `SKSE/Plugins/IED/SkeletonExtensions/ExtraGearNodes/00300_ZenderalPistolHolsters.json`
   (committed), plus a generated IED export `SKSE/Plugins/IED/Exports/Zenderal - Pistol Holsters.json` (the curator's

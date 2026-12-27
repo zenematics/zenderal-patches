@@ -1,5 +1,15 @@
 # IronGolemClean
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** generated cleaned `mihailirongolem.esp` (not committed)
+- **Block:** none
+
+Mihail's Iron Golem (a Skyrim mod) redefines Enderal refs `021EDB`/`091872` as a worldspace/cell (type collision, CTD risk); Steel Warden Replacer - EGO masters it, so a same-name copy minus its 9 Skyrim cell/worldspace records sits above the original in MO2
+
 - **Source:** `src/IronGolemClean/tools/01-build-cleaned-golem.py` (generator only; its output is third-party
   content and is never committed)
 - **Ships:** nothing. It builds a cleaned `mihailirongolem.esp` into the MO2 mod

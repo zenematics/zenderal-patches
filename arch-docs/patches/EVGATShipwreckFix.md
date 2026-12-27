@@ -1,5 +1,15 @@
 # EVGATShipwreckFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - EVGAT Shipwreck Fix.esp` (in Patch Collection)
+- **Block:** none
+
+EVG Animated Traversal's climb set by the Galleon Wreck (`000998`-`00099B:EVGAT_Enderal.esp`) climbed SureAI's wreck `020F4B`, which Ships of the First Vassals sinks to z -30000: its Up prompt hung in the air (evLRise 2026-12-01). All four disabled xEdit-style; headers from the Jespar Lean Fix (WRLD/persistent cell) and EVGAT (cell `0052A8`). **Load directly after `Zenderal - Jespar Lean Fix.esp`** (ticked there in Ultra + co-op). Generated. Unverified in game
+
 - **Source:** `src/EVGATShipwreckFix/` (generated: `tools/01-build-evgat-shipwreck-fix.py`)
 - **Ships:** `Zenderal - EVGAT Shipwreck Fix.esp` (ESL, HEDR 1.7), copy in Patch Collection. **Load directly after
   `Zenderal - Jespar Lean Fix.esp`**; ticked there in Ultra + co-op (2026-12-06).

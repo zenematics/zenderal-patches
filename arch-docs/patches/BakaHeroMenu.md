@@ -1,5 +1,14 @@
 # BakaHeroMenu
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Block:** none
+
+**Retired 2026-10-14** — source recoverable from commit `fa07b81`; its CommonLibSSE-NG clone moved to the repo-root `lib/`
+
 > **RETIRED 2026-10-14.** Removed from the list by the curator, so `src/BakaHeroMenu/` and its
 > manifest entry were removed. The source is recoverable from commit `fa07b81` (GPL-3.0: if it is
 > ever shipped again, the modified source must be published with it). The CommonLibSSE-NG clone it

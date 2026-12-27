@@ -1,5 +1,14 @@
 # ControllerTweaks
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Block:** none
+
+**Retired 2026-10-20** — no longer needed; source recoverable from commit `70c5322c`
+
 > **RETIRED 2026-10-20.** No longer needed, so `src/ControllerTweaks/` and its manifest entry were
 > removed. The source is recoverable from commit `70c5322c`. Its `controlmap.txt` edits (Quick Stats
 > and Auto-Move pad combos unbound) live on in the modlist's `Zenderal - Input Defaults` and

@@ -1,5 +1,15 @@
 # StancesNoIcon
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Stances No Icon.esp`
+- **Block:** none
+
+Curator's taste: no stance icon over the player's head — the 4 Stances `*_icon_mgef` (`06AD25`–`06AD27`, `07F13A`) minus `HitEffectArt`; switching, movesets and the coloured stance glow untouched. Generated. Unverified in game
+
 - **Source:** `src/StancesNoIcon/`
 - **Ships:** `Zenderal - Stances No Icon.esp` (ESL, HEDR 1.7, overrides only)
 - **FormID block:** none

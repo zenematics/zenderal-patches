@@ -1,5 +1,15 @@
 # JesparMerge
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Jespar Merge.esp` (own MO2 mod, `NoMatchInclude`)
+- **Block:** none
+
+Hands of the Prophet (Enderal Nexus 1175) installed **Jespar only** (its FOMOD's Jespar + Vanilla body + EGO files, MO2 mod *Hands of the Prophet - Jespar Only*, above Better Steel / Malphas' Blessing / NPC Overhaul, which ship his face meshes too). **Owns** `_00E_MC_Jespar 018A9A`: Hands of the Prophet's record (= EGO 1.93.1's + its face) with Jespar Has Better Steel's `JesparDagger` x2; Better Steel had won on a non-EGO Malphas record, undoing EGO's perks/stats. Load after both. Generated. Unverified in game
+
 - **Source:** `src/JesparMerge/` (generated: `tools/01-build-jespar-merge.py`)
 - **Ships:** `Zenderal - Jespar Merge.esp` (ESL, HEDR 1.7), its own MO2 mod `Zenderal - Jespar Merge` (Wabbajack
   `NoMatchInclude`). Masters Skyrim, Update, FS, EGO, `Jespar Has Better Steel - Malphas' Blessing.esp` and

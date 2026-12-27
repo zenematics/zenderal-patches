@@ -1,5 +1,15 @@
 # Levelsystem21Cleanup
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - 2.1 Levelsystem Cleanup.esp`
+- **Block:** none
+
+Drops refs to 2.1-deleted quest Levelsystem `010AA2` from 92 winning 2.0-era records (EGO, Pretty Unique Sets, Kata Hidden Powers, Castle Bleakstar, house mods…) exactly as base 2.1 did — DynDOLOD's `Unresolved FormID [00010AA2]`. Also fills 2.1's `MyradTripPrice` on Myrad quest `0D9B17`, which EGO's record leaves unfilled (`MISSING_21_PROPERTIES`). **Load LAST; regenerate when any of its 11 masters changes.** Generated
+
 - **Source:** `src/Levelsystem21Cleanup/` (generated: `tools/00-find-winners.py`, then `tools/01-build-levelsystem-cleanup.py`)
 - **Ships:** `Zenderal - 2.1 Levelsystem Cleanup.esp` (ESL, HEDR 1.7), loaded **last**
 - **FormID block:** none (overrides only)

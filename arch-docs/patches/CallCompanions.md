@@ -1,5 +1,15 @@
 # CallCompanions
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Call Companions.esp` + 2 scripts
+- **Block:** `0x800–0x803`
+
+Lesser power *Call Companions*: every player teammate (Enderal's companions are `SetPlayerTeammate` actors, `_00E_Func_SetNPCAsCompanion`; hirelings; Prophecy's Legion) and every commanded actor (summons) moved behind the player. PO3 `GetPlayerFollowers`/`GetCommandedActors`; seen teammates kept in FormList `803` so ones in unloaded cells come too. Skips waiting, in-scene, mounted, dead, Prophecy's owl. No Nexus mod fit (Skyrim mark-and-recall only). Verified in game
+
 - **Source:** `src/CallCompanions/` (hand-written records + two scripts)
 - **Ships:** `Zenderal - Call Companions.esp` (ESL, HEDR 1.7; masters Skyrim, Update, FS) + `ZEN_CC_CallEffect.pex`, `ZEN_CC_Init.pex`
 - **Requires:** powerofthree's Papyrus Extender (`GetPlayerFollowers`, `GetCommandedActors`), already in the list. Prophecy is optional.

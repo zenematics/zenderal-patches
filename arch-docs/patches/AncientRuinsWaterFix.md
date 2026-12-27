@@ -1,5 +1,15 @@
 # AncientRuinsWaterFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Ancient Ruins Water Fix.esp`
+- **Block:** none (`0x800` retired)
+
+Myths and Legends VI's Ancient Ruins (the Forgotten One's lair): its courtyard pond drew as a flat sheet with hard straight edges, its sea-floor sponges rendered black and its mist drew as white walls. **Owns** cell `001460`'s header (verbatim) and disables the courtyard's 8 mist effects, 9 sponges `0F8F8C` and 6 shore-foam strips (xEdit-style); the pond `022487` and its lily pads are back as the mod has them (build 6). **Particle Patch** doubles the two mist meshes' brightness for ENB's [PARTICLE] lighting, which Bottled Shaders likely does not apply; fixed in this cell only. Three earlier builds failed (water flag, shrink, DefaultWater); note Water for Enderal CS repoints every `Water1024` to dark interior water `0CC7B4`. Live copy in Patch Collection. Generated. Verified in game (build 6)
+
 - **Source:** `src/AncientRuinsWaterFix/` (generated: `tools/01-build-ancient-ruins-water-fix.py`)
 - **Ships:** `Zenderal - Ancient Ruins Water Fix.esp` (ESL, HEDR 1.7). The live copy is in `Zenderal - Patch
   Collection`, loaded right after the Dark Valley Sun Fix.

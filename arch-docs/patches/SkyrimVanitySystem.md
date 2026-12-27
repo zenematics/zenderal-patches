@@ -1,5 +1,15 @@
 # SkyrimVanitySystem
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** rebuilt `SkyrimVanitySystem.dll` + its `en.json`, written into the MO2 mod `Skyrim Vanity System`
+- **Block:** none
+
+Skyrim Vanity 1.4.10 (GPL) rebuilt for 1.7.104 (`patches/0001`, 2026-10-21) and, since 2026-12-06, with **Hide unwearable** (`0002`, on by default, `catalogHideUnwearable`): armor no playable race can wear (the engine's `TESObjectARMA::IsValidRace`; 47 in base Enderal: creature skins, child clothes, Draugr helmets) and outfits holding any are left out of the catalog; the curator reported crashes selecting such "vanilla Skyrim" entries (no crash log read). Reinstalling the mod reverts it. Unverified in game
+
 - **Source:** `src/SkyrimVanitySystem/`: the rebuild's patches against PenguinToast/SkyrimVanitySystem `9f9514f`
   (tag v1.4.10, GPL-3.0, `LICENSE` copied here), its CMake files (`zen/`), `build.cmd` and the built DLL
   (`compiled/`). Working clone = the gitignored `lib/rebuilds/SkyrimVanitySystem` (steps at the top of `build.cmd`).

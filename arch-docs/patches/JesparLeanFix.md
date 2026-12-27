@@ -1,5 +1,15 @@
 # JesparLeanFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Jespar Lean Fix.esp` (in Patch Collection)
+- **Block:** none
+
+The Word of the Dead (MQ07A) last scene: Jespar leaned inside the dead pine `020915`, whose Happy Little Trees mesh reaches 77 units toward his lean marker at his feet, 43-54 above (vanilla 36-44; Puffer 2026-11-21). Marker `10A759` (persistent) moved 45 -> 62 units out along the same line; headers forwarded from the EPPI lever fix. **Load directly after `Zenderal - EPPI Shortcut Lever Fix.esp`** (ticked there in Ultra + co-op). Generated. Unverified in game
+
 - **Source:** `src/JesparLeanFix/` (generated: `tools/01-build-jespar-lean-fix.py`)
 - **Ships:** `Zenderal - Jespar Lean Fix.esp` (ESL), copy in Patch Collection. **Load directly after
   `Zenderal - EPPI Shortcut Lever Fix.esp`**, before DynDOLOD.esp.

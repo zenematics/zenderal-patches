@@ -1,5 +1,15 @@
 # PerpetuumTheaterEVGATFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Perpetuum Theater EVGAT Fix.esp`
+- **Block:** none
+
+Disables EVGAT_Enderal's plank/post `0009CC`/`0009CD` (floating over the rebuilt theater corner) and collision planes `0009CA`/`0009CB` (invisible walls in its courtyard), which the theater's own EVGAT patch skips. Generated. Unverified in game
+
 - **Source:** `src/PerpetuumTheaterEVGATFix/` (generated: `tools/01-build-perpetuum-theater-evgat-fix.py`)
 - **Ships:** `Zenderal - Perpetuum Theater EVGAT Fix.esp` (ESL, HEDR 1.7)
 - **FormID block:** none (overrides only)

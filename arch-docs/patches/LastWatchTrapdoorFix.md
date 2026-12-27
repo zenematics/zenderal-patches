@@ -1,5 +1,15 @@
 # LastWatchTrapdoorFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Last Watch Trapdoor Fix.esp`
+- **Block:** none
+
+Ark's Last Watch tower top can be climbed down again: Last Watch lowered trapdoor `1043D6`, ladder exit `1042FD` and clutter under EPPI Improved Locations' plank floor `035BE3`; placements back to EPPI/base. Load after Water for Enderal CS. Generated. Unverified in game
+
 - **Source:** `src/LastWatchTrapdoorFix/` (generated: `tools/01-build-last-watch-trapdoor-fix.py`)
 - **Ships:** `Zenderal - Last Watch Trapdoor Fix.esp` (ESL, HEDR 1.7)
 - **FormID block:** none (overrides only)

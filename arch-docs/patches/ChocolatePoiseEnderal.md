@@ -1,5 +1,15 @@
 # ChocolatePoiseEnderal
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `.esp` + `ZenCPRFactionFix.dll`
+- **Block:** `0x800–0x808`
+
+Vanilla-EditorID reference items for CPR + NSF crash fix
+
 > Moved out of `CLAUDE.md` on 2026-10-13. Text is verbatim; `[verified]` marks and dates are as originally recorded.
 
 - **Source:** `src/ChocolatePoiseEnderal/`

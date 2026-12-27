@@ -1,5 +1,15 @@
 # QuickLootQuestContainers → `QuickLootIE.json` in `Zenderal - Settings`
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `QuickLootIE.json` in Zenderal - Settings (generated)
+- **Block:** none
+
+QuickLoot IE loots a container without its `OnActivate`, so quest containers that `BlockActivation()` and advance on activation never fire: Cuthbert's Legacy stalled at FS_NQ07 310 (mound `024A7D`, 3 player reports 2026-11-24/25). Its `containerBlacklist` + the mound and the main quest's MQ06 chest ref `03BE55` (27 → 28, 30 → 31); the only 2 such containers in Enderal's scripts (scan 2026-11-28). Settings outranks QuickLoot IE; rerun `tools/01` after a QuickLoot IE update. Unverified in game
+
 - **Status:** built 2026-11-28. **Unverified in game.**
 - **Shape:** config only, no plugin. `tools/01-build-blacklist.py` writes `SKSE/Plugins/QuickLootIE.json` into the
   `Zenderal - Settings` MO2 mod, which outranks `QuickLoot IE` (modlist line 78 vs 180). It ships with Settings.

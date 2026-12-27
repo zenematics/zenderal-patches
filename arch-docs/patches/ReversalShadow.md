@@ -1,5 +1,15 @@
 # ReversalShadow
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Reversal Shadow.esp` + generated meshes/texture
+- **Block:** `0x800–0x808`
+
+Black-and-silver Priest's pistol (laser shot sound) whose shot also casts Triumvirate's Witch Bolt; Eldritch Blast +20 on a Witch-Bolted target; one placed on the Old Crosswatch shelf (cell `001F20`), the only copy: not craftable since 2026-11-03 (recipe `0x804` retired; temper kept). **Owns** `ZP_FlintlockWeapons 000802`, Eldritch Blast `19B465`/`419B32` and cell `001F20`'s header — rerun its `tools/02` after the Flintlock list or Magic Patches changes. Generated. Unverified in game
+
 - **Source:** `src/ReversalShadow/`
 - **Ships:** `Zenderal - Reversal Shadow.esp` + 2 generated meshes + 1 generated texture (not committed)
 - **FormID block:** `0x800–0x808`

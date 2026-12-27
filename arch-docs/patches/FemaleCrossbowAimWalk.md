@@ -1,5 +1,15 @@
 # FemaleCrossbowAimWalk
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** OAR submod + 6 vanilla clips (not committed)
+- **Block:** none
+
+Female characters aiming a musket/crossbow turned the gun left on W+A: Smooth Combat's female DAR `602901` crossbow walks turn the body (COM) with the direction (+37° forward-left; vanilla holds −27.7° in all), and the aim rides on it. Priority 602950, 602901's own gate (female + crossbow): all six of its walks/runs → the vanilla-path winners = what males play. v1 gated on aiming: W+A fixed in game, but the aim walk activates before the gate is true and a legacy DAR clip only swaps at its loop, and the female forward run starts the run→aim blend 25° left, so no gate. Rerun after a Smooth Combat or crossbow walk/run mod change. v2 unverified in game
+
 - **Source:** `src/FemaleCrossbowAimWalk/tools/01-build-female-crossbow-aim-walk.py`
 - **Ships:** *(no plugin — one OAR submod with three vanilla clips, MO2 mod `Zenderal - Female Crossbow Aim Walk`; clips not committed)*
 - **FormID block:** _(none)_

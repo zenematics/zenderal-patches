@@ -1,5 +1,15 @@
 # SPRPBRTweaks
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** 8 generated PGPatcher JSONs (not committed)
+- **Block:** none
+
+SPR PBR's Duenenhaim (desert town) PBR parallax 1 → 0.3, and **off** for `loamwall01/02`: SRP's speckled height maps at PBR displacement made fur-like streaks on the Old Ishmorlep tower `0607D1` (Markarth dwarf tower mesh, ~14% of two shapes' area UV-stretched > 3×; 0.3 still streaked). Same-path JSON overrides; standalone MO2 mod that must **outrank** SPR PBR (below it in the left pane; it never did until 2026-11-06), PGPatcher rerun 2026-11-09 (applied). Generated. Unverified in game
+
 - **Source:** `src/SPRPBRTweaks/` (generated: `tools/01-build-spr-pbr-tweaks.py`)
 - **Ships:** *(no plugin — 8 generated PGPatcher JSONs, MO2 mod `Zenderal - SPR PBR Tweaks`, not committed)*
 - **FormID block:** _(none)_

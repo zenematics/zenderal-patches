@@ -1,5 +1,15 @@
 # LockOnRangedDamage → `Zenderal - Lock-On Ranged Damage.esp`
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Lock-On Ranged Damage.esp`
+- **Block:** `0x800`
+
+Curator's request (2026-11-16): bows, crossbows, muskets and pistols do 60% damage while locked on with TDM (its predictive aim); manual aim full. TDM's lock-on effect `TDM_TargetLock 000804` (on the player only while locked) verbatim + `PerkToApply` = hidden perk `800`: ×0.6 `ModAttackDamage` + crit damage on `WeapTypeBow`, ×0.6 `ModSpellMagnitude` on `ZP_FlintlockShot`. Read at impact (bows) / cast (pistols). Masters TDM + Flintlock Overhaul. Ships in Patch Collection since 2.6 (2026-11-16). Generated. Unverified in game
+
 - **Status:** built 2026-11-16, Spriggit round trip identical. **Unverified in game.**
 - **Shape:** patch, ESL, HEDR 1.7. One new PERK (`0x800`) + one MGEF override (TDM's `000804`).
 - **Masters:** Skyrim.esm, Update.esm, Enderal - Forgotten Stories.esm, `TrueDirectionalMovement.esp`,

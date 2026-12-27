@@ -1,5 +1,15 @@
 # GamepadCombos
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `ZenGamepadCombos.dll`
+- **Block:** none
+
+1.5.97 ignores gamepad combo modifiers (CCS: LB sheathed, D-pad Down opened the map); re-picks each press's event from the held buttons using controlmap.txt + ControlMap_Custom.txt. Unverified in game
+
 - **Source:** `src/GamepadCombos/`
 - **Ships:** *(no plugin — `SKSE/Plugins/ZenGamepadCombos.dll` + `ZenGamepadCombos.ini`)*
 - **FormID block:** _(none)_

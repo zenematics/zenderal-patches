@@ -1,5 +1,15 @@
 # PrecisionFork
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** rebuilt `Precision.dll`
+- **Block:** none
+
+Floating Ice/crystal elementals fixed (PLANCK rigidBodyT hooks); impulse-off alone does NOT fix it; `0001` hooks re-found for 1.7.104 on 2026-10-27 (they had been inactive since the update: why the float came back; verified in game the same day); the winning copy is Patch Collection's; `0002` (keep knockdown ragdolls dynamic) was tried for the mid-air freeze and rolled back; **`0003` (2026-11-10): unarmed hand/forearm capsules get a second capsule hanging straight down from the fist, hitting only actors ≤ 0.8 × the attacker's height, so punches reach rats and wolves** (every fist capsule in the list — FHR Brawler, SIGMA 1P, Precision's toml — sits at arm height); tested by the curator 2026-11-12, `bLog` off; **`0004` (2026-11-12): the same capsules under weapon blades, 2–4 per blade (35%→tip, ≤ 35 units apart, ≥ 0.75 × attacker height long; not bashes, staves = pistols, crossbows = muskets)**, because a two-hander still missed rats and spiders (player report; Precision's spine pitch only tilts the swing); the reach node is a fixed `std::array<…, 4>` (physics thread reads it); `[WeaponReach] bLog` off since 2026-11-16 (was on for the test); unverified in game; GPL; rebuild 0001 → 0003 → 0004 per Precision update
+
 > **REINSTATED 2026-10-16 — turning hit impulse off is NOT enough.** From 2026-10-13 the list ran the
 > official Precision with `bApplyImpulseOnHit = 0` (in `Zenderal - Settings/MCM/Settings/Precision.ini`)
 > instead of this fork. On 2026-10-16 Ice Elementals **and crystal elementals** rose off the ground on

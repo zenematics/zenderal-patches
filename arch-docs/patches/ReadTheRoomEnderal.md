@@ -1,5 +1,15 @@
 # ReadTheRoomEnderal
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Read the Room Enderal.esp`
+- **Block:** none
+
+Read the Room's safe areas are Skyrim `LocType*` keywords (only Ark has one in Enderal), so helmets never came off in town. **Owns** its `SafeKeywords 00080A`: + Enderal's town keywords `02EAA6`/`01E9FC` (59 locations). MCM Equip must be *leaving a safe area* (Enderal has no hostile keywords). Unverified in game
+
 - **Source:** `src/ReadTheRoomEnderal/`
 - **Ships:** `Zenderal - Read the Room Enderal.esp` (ESL, HEDR 1.7, one override)
 - **FormID block:** none

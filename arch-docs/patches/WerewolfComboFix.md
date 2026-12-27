@@ -1,5 +1,15 @@
 # WerewolfComboFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** Pandora patch `zwwcombo` (in Patch Collection)
+- **Block:** none
+
+Werewolf form (FS Theriantrophist): no left-right-left claw combo (evLRise 2026-11-29). Precision Creatures' Nemesis patch made `IdleOrMoving`'s chain-after-`AttackStop` transitions `(IsAttacking) && (Tits)`; `Tits` is no variable, so they never fire. Vanilla's two appended back (template `#0895`). Power-attack spam is vanilla graph + OCPA, not fixed. **Rerun Pandora** (`zwwcombo` added to ActiveMods.json), move werewolf files out of overwrite. Unverified in game
+
 - **Source:** `src/WerewolfComboFix/Pandora_Engine/mod/zwwcombo/` (hand-written Pandora patch)
 - **Ships:** Pandora patch `zwwcombo` inside Patch Collection (`Pandora_Engine/mod/zwwcombo`); added to Pandora's
   `ActiveMods.json` (backup `E:/Zenderal-backups/2026-11-29-werewolf-combo/`). **Rerun Pandora**, then move the werewolf

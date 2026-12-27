@@ -1,5 +1,15 @@
 # MeditationWaterFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Meditation Water Fix.esp`
+- **Block:** none
+
+Meditation worldspace (Akropolis `0A7FB9`) without water: its 18 cells had `HasWater` at height 0 just under the platforms, and Unified Water drew it as floating grey/purple sheets that popped with the camera. **Owns** the 18 cell headers (`ClassMenue 0A7FBC` forwarded from AmnesiaShrine) + Water for Enderal CS's WRLD (verbatim, mastered); load after both. Rerun `tools/01` when a plugin edits those cells. **v2 (2026-11-09): the water stays** (v1 removed it and bared the land); only each cell's default-height marker `3.4028235E+38` becomes an explicit 0, which Unified Water caches (it read the marker literally: empty cache, popping sheets). Generated. Verified in game
+
 - **Source:** `src/MeditationWaterFix/` (generated: `tools/01-build-meditation-water-fix.py`)
 - **Ships:** `Zenderal - Meditation Water Fix.esp` (ESL, HEDR 1.7). Masters Skyrim, Update, FS and
   `Water for Enderal CS.esp`. The live copy is in `Zenderal - Patch Collection`. **Must load after

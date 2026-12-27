@@ -1,5 +1,15 @@
 # TerrainParallaxShadowDistance
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** 3 generated Bottled Shaders files (not committed)
+- **Block:** none
+
+Bottled Shaders cut terrain parallax self-shadows off at a hard 1024 units (`ParallaxCheapDistance`, a `static const`: a line across the ground that moves with you); v1.1 doubles all three limits (shadows 2048, depth fade 2048–4096, `doTerrainPom` cut-off 4096) in copies of its 3 files. Must outrank Bottled Shaders (below it in MO2's left pane); rerun `tools/01` after a Bottled Shaders update. Generated. Verified in game
+
 - **Source:** `src/TerrainParallaxShadowDistance/` (generated: `tools/01-build-parallax-distance.py`)
 - **Ships:** *(no plugin: one generated shader include, MO2 mod `Zenderal - Terrain Parallax Shadow Distance`, not committed)*
 - **FormID block:** none

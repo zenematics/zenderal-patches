@@ -1,5 +1,14 @@
 # LearningBooks
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Block:** none
+
+**Retired 2026-10-14** with Leveling Redone — books spend points again (EGO's records); source recoverable from commit `9afae18`
+
 > **RETIRED 2026-10-14.** It only made sense while `EGO SE - Leveling Redone` provided the list's way
 > to *spend* learning/crafting points (and Baka Hero Menu a second one). Both were removed from the list the
 > same day, which left the books' own spend behaviour as the only spend path — so the books must stay

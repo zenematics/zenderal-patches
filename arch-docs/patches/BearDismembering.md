@@ -1,5 +1,15 @@
 # BearDismembering
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Bear Dismembering.esp` + DF JSON + generated limb/blood meshes (not committed)
+- **Block:** `0x800–0x813`
+
+Bears had no DF data. Head + 4 legs cut (fur shells included, cut closed with a generated gore cap) from the 3 winning Bears of the North bodies into DF's wolf limb nifs (hull re-fitted); wolf stump blood copied with its attach node renamed to the bear bone; explicit `BipedSlot` (bear body is slot 30, the default would hide the whole bear); no stump caps; no `ANY`, so FS's panda is skipped. Load after `DF - Official Creature Pack.esp`. Rerun 01→02 after BotN, XPMSE or DF's pack changes. Generated. Unverified in game
+
 - **Source:** `src/BearDismembering/` (generated: `tools/01-build-bear-limbs.py` → `tools/bear-limbs.json` →
   `tools/02-build-bear-data.py` → `BearDismemberingESP/` + `SKSE/DismemberingFramework/`)
 - **Ships:** MO2 mod `Zenderal - Bear Dismembering`, built locally and not in `build/manifest.json` (the meshes are

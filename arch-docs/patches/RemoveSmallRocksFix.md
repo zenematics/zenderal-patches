@@ -1,5 +1,15 @@
 # RemoveSmallRocksFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** 3 generated meshes, MO2 mod `Zenderal - Remove Small Rocks Fix` (not committed)
+- **Block:** none
+
+Small ground rocks drew solid black after Bottled Shaders 2.0: Remove Small Rocks hides them only by a fully transparent 4x4 texture, and BS 2.0's grass path skips the alpha test. Copies of the 3 rock-grass meshes with every triangle degenerate. Must outrank Remove Small Rocks; Wabbajack NoMatchInclude. Generated. Unverified in game
+
 **Ships:** MO2 mod `Zenderal - Remove Small Rocks Fix`: 3 generated meshes (not committed), built by
 `src/RemoveSmallRocksFix/tools/01-build-meshes.py`. Wabbajack `NoMatchInclude`.
 

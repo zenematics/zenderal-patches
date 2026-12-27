@@ -1,5 +1,15 @@
 # HUDBannerFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** generated `Interface/hudmenu.swf` (not committed)
+- **Block:** none
+
+A sliver of the shout/talent banner stayed on screen (right of centre) when a menu opened right after it, until relaunch (player report 2026-11-11; Prophecy's shout talents play it often). Vel'dun's `QuestNotification` draws the banner as tweened masks and never checks the end state. Adds a 0.5 s watchdog: 2 s after a banner should have hidden, the shout text is emptied and the strip hidden; nothing else changed (FFDec AS2 recompile of that one class, other 108 scripts asserted identical in P-code). FFDec path = `tools.json` `ffdec`. MO2 mod must outrank Zenderal - Aspect Layout; Wabbajack NoMatchInclude. Rerun `tools/01` after a Vel'dun update. Generated. Not enabled yet; unverified in game
+
 - **Source:** `src/HUDBannerFix/tools/01-build-hud-banner-fix.py` (generator; nothing else committed)
 - **Ships:** MO2 mod `Zenderal - HUD Banner Fix`: `Interface/hudmenu.swf`, Vel'dun UI's HUD with one class patched.
   Generated from the user's own install, not committed (Vel'dun's work). **Must outrank `Zenderal - Aspect Layout`**

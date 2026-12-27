@@ -1,5 +1,15 @@
 # DBVOPlayerLipSync
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `ZenDBVOLipSync.dll` + CCC `SD_user.ini`
+- **Block:** none
+
+Player mouth plays each DBVO line's real `.lip` (file = XXH64 of the prompt); CCC's letter-guessed fallback off (`[Performance]`, not `[Direction]`). **1.1.0 (2026-12-07): the player's face is reset to neutral when the dialogue menu closes and again 1 s later** (expression override cleared + `BSFaceGenAnimationData::Reset`, as Papyrus `ResetExpression`; stuck expressions after dialogue, curator), `[Expression]` log lines, `ResetExpressionAfterDialogue` in the ini; live copy in Patch Collection. Unverified in game
+
 - **Source:** `src/DBVOPlayerLipSync/` (C++ in `src/`, build with `build.cmd`; `tools/lipdump.py`)
 - **Ships:** **no plugin** — `SKSE/Plugins/ZenDBVOLipSync.dll` + `ZenDBVOLipSync.ini`, and CCC's
   `SKSE/Plugins/SD_user.ini`. MO2 mod `Zenderal - DBVO Player Lip Sync`

@@ -1,5 +1,15 @@
 # NoScreenFlashes
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - No Screen Flashes.esp`
+- **Block:** none
+
+Curator's taste: drops full-screen blur/white-flash ISMs from enemy abilities (Wood Elemental call `0E41F1`) and the poison blur (`PoisonHitImod`/`PoisonEndImod`) from all 27 winning poison effects (generated, `tools/01`). The standalone mod must be enabled and sort ABOVE `Zenderal - Patch Collection`, which ships an older copy
+
 - **Source:** `src/NoScreenFlashes/`: one hand-copied explosion override (verbatim from
   `reference/base/Skyrim/` with one line removed), plus the generated `MagicEffects/`
   (`tools/01-build-poison-blur.py`; never hand-edit them)

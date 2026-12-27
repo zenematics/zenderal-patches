@@ -1,5 +1,15 @@
 # SkySyncLightningFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `ZenSkySyncLightning.dll`
+- **Block:** none
+
+Bottled Shaders' Sky Sync works in storms: each lightning strike tilted the sun's directional light toward the zenith for the 0.5 s flash, and the sun shadows followed it up and down, so every strike swept the daylight (Sky Sync's own settings can't reach it; it had been disabled at boot since 2026-10-23). Detours-chained after Sky Sync's `Sky::Update` hook, it holds the light on its last flash-free rotation while `sky->flash` > 0; the flash's colour stays. Verified in game (forced storm, 2 strikes: light and shadows stayed flat)
+
 - **Source:** `src/SkySyncLightningFix/` (CommonLibSSE-NG, AE through Address Library, Microsoft Detours; `build.cmd`)
 - **Ships:** `ZenSkySyncLightning.dll` (MO2 mod `Zenderal - Sky Sync Lightning Fix`)
 - **Pillar:** modern visuals

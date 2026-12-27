@@ -1,5 +1,15 @@
 # NoLightningFlash
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - No Lightning Flash.esp`
+- **Block:** none
+
+Curator's taste: lightning off (thunder fade-in/out 0 + black `LightningColor`) on the 13 weathers True Storms gives lightning; a strike re-aims and tints the sun light, so the sun 'jumped' (intro beach). **Disabled 2026-10-20: True Storms removed instead.** The real cause is True Storms' thunder sounds (each clap fires a strike); colour/fades can't stop it
+
 - **Source:** `src/NoLightningFlash/` (generated: `tools/01-build-no-lightning-flash.py`)
 - **Ships:** `Zenderal - No Lightning Flash.esp` (ESL, HEDR 1.7)
 - **FormID block:** none (overrides only)

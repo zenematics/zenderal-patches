@@ -1,5 +1,15 @@
 # ElixirRatTailFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Elixir Rat Tail Fix.esp` (in Patch Collection)
+- **Block:** none
+
+The Elixir (`FS_NQ05 01C82F`) counts `SkeeverTail 03AD6F`, which Enderal Food & Harvest renames Rat Tail while naming other items Raw: Rat Meat; the quest asked for rat meat (3 reports). **Owns** the quest and Mirell's recipe `01C84E`: FS's records with their three English strings saying rat tail; not localized. Ticked in Ultra + co-op. Generated. Unverified in game
+
 - **Source:** `src/ElixirRatTailFix/` (generated: `tools/01-build-elixir-rat-tail-fix.py`)
 - **Ships:** `Zenderal - Elixir Rat Tail Fix.esp` (ESL, HEDR 1.7, not localized), copy in Patch Collection; ticked in
   Ultra + co-op after the EVGAT Shipwreck Fix (2026-12-06; position free: nothing else overrides its records).

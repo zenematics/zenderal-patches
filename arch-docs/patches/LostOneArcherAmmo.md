@@ -1,5 +1,15 @@
 # LostOneArcherAmmo
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Lost One Archer Ammo.esp`
+- **Block:** none
+
+Lost One archers fired one arrow, then backed off and stared: EGO gives their bows `NPCsUseAmmo`, and Lost Ones Revised - EGO Patch adds a lone Old Iron Arrow (`0028B0` ×1) they could equip. Its 8 records minus that entry; **owns** them, load right after Lost Ones Revised - EGO Patch; rerun `tools/01` after it updates. Also **owns** archer combat style `csDraugrMissile 038A23` (58 undead archers): `CantWait` added, `Dueling` off, no fallback/avoid-threat (`tools/02`, rerun after EGO updates). And **owns** 11 skeleton archer NPCs won by Lost Ones Revised's copy of `mihailancientskeletons.esp` (1 arrow → 15; 4 bowless ghost archers get EGO's bow + 18 arrows; `tools/03`). And **owns** melee style `csDraugrMelee 000D0D`: `Dueling` off, so Ancient Skeletons' new sword-and-shield skeletons attack instead of blocking (`tools/04`, unverified in game). Generated. Parts 1–3 verified in game
+
 - **Source:** `src/LostOneArcherAmmo/`
 - **Ships:** `Zenderal - Lost One Archer Ammo.esp` (ESL, HEDR 1.7, overrides only)
 - **FormID block:** none

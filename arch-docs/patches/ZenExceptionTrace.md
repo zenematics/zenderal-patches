@@ -1,5 +1,15 @@
 # ZenExceptionTrace
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `_ZenExceptionTrace.dll`
+- **Block:** none
+
+**Testing tool, not part of the list.** Logs first-chance exceptions with a chosen plugin on the stack (module + RVA, C++ type/what(), stack): for SKSE's silent "fatal error occurred while loading plugin". Found Shatterveil's missing-ID null read
+
 - **Source:** `src/ZenExceptionTrace/` (CommonLibSSE-NG, AE / Address Library; `build.cmd`)
 - **Ships:** nothing — **testing tool, not part of the list**. Output `_ZenExceptionTrace.dll` (the `_` makes SKSE load it
   before most plugins)

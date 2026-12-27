@@ -1,5 +1,15 @@
 # ZenKeyTrace
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `ZenKeyTrace.dll`
+- **Block:** none
+
+Stance hotkeys on AE: re-implements dTry's Key Utils key trace (`dtryKeyUtil/config/custom/*.ini`, add spell on press / remove on release). PaulMix's extend 3.3 (the only `DtryKeyUtil.dll` SKSE 2.3 loads) has no config reader, and dTry's AE 1.1 is refused (old Address Library). Runs alongside PaulMix's, which keeps the direction trace. Unverified in game
+
 - **Source:** `src/ZenKeyTrace/` (CommonLibSSE-NG, `build.cmd`)
 - **Ships:** `SKSE/Plugins/ZenKeyTrace.dll` (AE, Address Library; no plugin)
 - **FormID block:** none

@@ -1,5 +1,15 @@
 # GrassLightingFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** generated meshes (not committed)
+- **Block:** none
+
+Enderal 2.1.4's own shadow-glow fix (Emissive Multiple 1.0 → 0 on black-emissive grass/flora, = Fixed Mesh Lighting merged) applied to the winning loose grass meshes of Enderal Grass Redone and its requirements (297 meshes). Byte-identical to SureAI's edit on Enderal's meshes. Sort directly above EGR; re-run after any grass mod change. Unverified in game
+
 - **Source:** `src/GrassLightingFix/` (generator only — run `tools/01-zero-grass-emissive.py`)
 - **Ships:** *(no plugin — generated meshes, MO2 mod `Zenderal - Grass Lighting Fix`, ranked directly above
   `Enderal Grass Redone (EGR Default)`)*

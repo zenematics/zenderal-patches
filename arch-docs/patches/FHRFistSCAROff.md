@@ -1,5 +1,15 @@
 # FHRFistSCAROff
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** OAR `user.json` in Patch Collection (generated)
+- **Block:** none
+
+Unarmed NPCs raised their fists and never attacked (curator 2026-12-04): SCAR replaces the AI's attack start whenever the active clip carries `SCAR_ActionData`, and FHR's `Brawler - NPC Addon/SCAR Data` offers only a power attack on `attackPowerStartInPlace` (refused for fists, `iRightHandType > 0`) and a punch within 35.89 + reach. Its config with `disabled: true`, so the game's own fist attacks run. Rerun `tools/01` after an FHR update. Unverified in game
+
 - **Source:** `src/FHRFistSCAROff/tools/01-build-fist-scar-off.py` (generator; output not committed)
 - **Ships:** one OAR `user.json` in `Zenderal - Patch Collection`, at
   `meshes/actors/character/animations/OpenAnimationReplacer/Brawler - NPC Addon/SCAR Data/`. Patch Collection

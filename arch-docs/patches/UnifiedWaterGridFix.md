@@ -1,5 +1,15 @@
 # UnifiedWaterGridFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `ZenUnifiedWaterGrid.dll`
+- **Block:** none
+
+Unified Water's chunk lookup assumes LOD grids start at multiples of the chunk size (Tamriel); Vyn's starts at −69, −55 (`vyn.lod`), so each chunk got another chunk's tiles: water popped with the camera and strips at LOD borders. Detours-chained after Unified Water's `BGSTerrainBlock::Attach` hook, rebuilds misaligned chunks' tiles from Unified Water's own cache on the real cells (registered like Bottled Shaders' own code). **1.4.0 builds the tiles without the Depth flag `0x4`**: with it, whole tiles read zero thickness and showed only the seabed (cause in Bottled Shaders unknown). **1.5.0 hides a coarse chunk's tiles in quarters a finer chunk covers** (Unified Water moves the water off the terrain node, so the game no longer does; they fought the real water near the player); tiles never cross a quarter; also hooks `BGSTerrainBlock::Detach`. **1.5.1** (2026-11-09) ports Bottled Shaders 1.0.27's tile-registration race fix; live copy in Patch Collection. **Under 1.0.27 the Detours commit FAILED (log), so 1.5.1 never ran; 1.5.2 (2026-11-10) falls back to redirecting Unified Water's entry jump through an SKSE trampoline — check `ZenUnifiedWaterGrid.log` says `ok` after every Bottled update.** Needs Vyn Full Extend. Verified in game (1.5.1/1.5.2 unverified)
+
 - **Source:** `src/UnifiedWaterGridFix/` (CommonLibSSE-NG, AE through Address Library, Microsoft Detours; `build.cmd`)
 - **Ships:** `ZenUnifiedWaterGrid.dll` (MO2 mod `Zenderal - Unified Water Grid Fix`)
 - **Pillar:** modern visuals

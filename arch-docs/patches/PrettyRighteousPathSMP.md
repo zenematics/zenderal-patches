@@ -1,5 +1,15 @@
 # PrettyRighteousPathSMP
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** 8 generated meshes (not committed) + `ZenRighteousPathFlaps.xml`
+- **Block:** none
+
+Curator's taste: Pretty Righteous Path cuirass's front/rear flaps (red set `armor\ebony\`, and the Righteous Keeper's black set `armor\ebony\alt\` from Semi-Unique's BSA) (`SkirtB`, already on XPMSE `SkirtF/BBone02/03`) simulated by FSMP, hinged at each child bone's own origin, colliding with the greaves. **Must outrank both Pretty Righteous Path and ERA Part 1** (all three ship `armor\ebony\` cuirasses; ERA's has no flaps). Generated. Unverified in game
+
 - **Source:** `src/PrettyRighteousPathSMP/` (generated: `tools/01-build-smp-meshes.py`; physics `assets/ZenRighteousPathFlaps.xml`)
 - **Ships:** *(no plugin — 8 generated meshes + 1 SMP XML, MO2 mod `Zenderal - Pretty Righteous Path SMP`)*
 - **FormID block:** _(none)_

@@ -1,5 +1,15 @@
 # KittytailsPacksClean: Kittytails' spell packs, made safe for Enderal
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** generated cleaned `Aero.esl`, `KittySpellPack01.esl`, `Supernova.esl` (not committed)
+- **Block:** none
+
+Kittytails' spell packs, installed (not copied) for Prophecy's Druid (Abyssal Wind), Sorcerer (Obscure, Elemental Mastery, Constellation) and Rage (A Dark Warrior's Tale - a full .esp: its quests, dialogue, worldspace, cells and NAVI `012FB4` dropped). Same-name copies, cut at the binary level (Aero's test cell stops Mutagen), each in its own MO2 mod ABOVE its original: Skyrim cells/worldspace and an NPC whose IDs are placed refs in Enderal (Aero `016DF2`; Obscure 7 cells, `00003C` = MQP01Home, NPC `09D257`) and Constellation's `fWeatherTransAccel` 4→16. Install the originals WITHOUT `*_DISTR.ini` and plugin `.ini` (particle limit 22000→9750). Rerun `tools/01` + re-serialize into `reference/mods/` after a pack update. Unverified in game **+ Ghostlight.esl (Dark Hierophant Magic, 2026-11-20: CELL = an override of Dawnguard's DLC1FalmerTemple01, dropped; installed plugin + BSA only, for the Fog Wood's Malphas)**
+
 **Ships:** generated same-name copies of three plugins, each in its own MO2 mod *<pack> - Enderal cleaned plugin
 (Zenderal)*. Not committed; built from the user's install by
 `src/KittytailsPacksClean/tools/01-build-cleaned-packs.py`.

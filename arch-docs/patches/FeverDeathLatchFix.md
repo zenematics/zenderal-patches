@@ -1,5 +1,15 @@
 # FeverDeathLatchFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** recompiled `_00E_EPUpdateFunctions`
+- **Block:** none
+
+Clears the stuck `isdead` latch that blocks level-ups; forked from SureAI's source. Since 2026-11-10 `receiveEP` pays nothing to a player outside `EPFaction 039DCE`, decided before its lock: `_00E_EPOnDeath` pays a killer of None, which every death Skyrim Together syncs is, so a co-op host in the Fog Wood got 225 EP a kill and 100+ calls spun on the lock (Papyrus starved; stack dumps). Unverified
+
 > Moved out of `CLAUDE.md` on 2026-10-13. Text is verbatim; `[verified]` marks and dates are as originally recorded.
 
 - **Source:** `src/FeverDeathLatchFix/`

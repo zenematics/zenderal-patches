@@ -1,5 +1,15 @@
 # PrettyArmoryEGO
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Pretty Armory EGO Patch.esp`
+- **Block:** none
+
+153 Pretty×EGO merges (incl. Pretty Unique Sets since 2026-10-30; kept over the Nexus PEA - EGO Patch, see doc). Generated (`tools/01`→`04`); 02 keeps the *visual* winner (last non-donor, non-face plugin: Audio Overhaul now loads after Pretty). `tools/03` forwards each NPC's face from its face mod (Tealor `01ADF1` from Malphas' Blessing, which it masters since 2026-10-28). **Pretty 2.1 (2026-11-11, loose files; Fixes/Backpacks/Clothing Hotfix gone, Rune plugin new; since 2026-11-12 ONE MO2 mod `Pretty Enderal Armory` below ERA Part 1, with `Pretty Righteous Path Armory` kept separate ABOVE ERA): 01 stops at the patch's own load position (never master a later plugin); the Nexus copy is `tools/05` (`01 --standalone`: Pretty × EGO only, no list-only masters)**
+
 > Moved out of `CLAUDE.md` on 2026-10-13. Text is verbatim; `[verified]` marks and dates are as originally recorded.
 
 - **Source:** `src/PrettyArmoryEGO/`

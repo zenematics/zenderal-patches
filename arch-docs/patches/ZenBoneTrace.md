@@ -1,5 +1,15 @@
 # ZenBoneTrace
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `ZenBoneTrace.dll`
+- **Block:** none
+
+**Testing tool, not part of the list.** After each player spell-fire (a pistol shot), logs every frame for 3.2 s the 3P skeleton's arm/hand/`Shield`/`AnimObjectR` positions, the arms' local rotations, the graph events and (1.1.0) the two-staff blend's graph variables; `compare.py` diffs the log against a clip. 1.4.0 adds a hardware write watch (DR0/DR1 on every thread) on the 1P `Weapon`/`Shield` flags, which logs the writer's Address Library ID and stack: it found the float-track hide. Built 2026-11-01 for the pistol reload's right arm, 1.1.0 for dual wielding. **Disable after use**
+
 - **Source:** `src/ZenBoneTrace/` (SKSE plugin, CommonLibSSE-NG, Address Library; `build.cmd`; `compare.py`)
 - **Ships:** nothing. **Testing tool, not part of the list**: MO2 mod `Zenderal - Bone Trace (testing)`
   (`SKSE/Plugins/ZenBoneTrace.dll`); disable it when the investigation is done.

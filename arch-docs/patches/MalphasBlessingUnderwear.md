@@ -1,5 +1,15 @@
 # MalphasBlessingUnderwear
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** generated meshes, MO2 mod `Zenderal - Malphas' Blessing Underwear` (not committed)
+- **Block:** none
+
+Zenderal is SFW: Malphas' Blessing's female skins (all but Dijaam's, 50 NPCs incl. Calia/Lishari) use a nude UNP body, so SureAI's `UnequipAll()` scenes (MQ11a camp, MQ10b corpse) showed them naked (report 2026-11-29). CBBE's own Bra/Panty fitted onto MB's surface (ray projection + cover pass, MB weights) and spliced into MB's unchanged mesh. Above MB - Fixes in Ultra + co-op; Wabbajack NoMatchInclude. Rerun `tools/01` after an MB/CBBE update. **Build 1 (2026-11-29 to 12-07) crashed the game whenever an MB woman's bare body loaded** (Bra/Panty shader type overwritten with 25, player crash 2026-12-07); build 2 deployed 12-07. Unverified in game
+
 - **Source:** `src/MalphasBlessingUnderwear/` (generated: `tools/01-build-underwear.py`)
 - **Ships:** MO2 mod `Zenderal - Malphas' Blessing Underwear`, two generated meshes
   (`meshes/MB/0bodies/F/FemaleBody_0.nif` / `_1.nif`), not committed: they are Malphas' Blessing's body with CBBE's

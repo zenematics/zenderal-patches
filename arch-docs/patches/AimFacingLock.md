@@ -1,5 +1,15 @@
 # AimFacingLock → `ZenAimFacingLock.dll`
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `ZenAimFacingLock.dll`
+- **Block:** none
+
+While aiming a bow/crossbow/musket in third person the body faces the camera every frame (W+A swung the weapon off the crosshair; not TDM). Logs heading drift. **Not in the list any more** (no copy in `mods/`, 2026-11-01): its log showed ≤3° of heading drift, and the female-only turn was in the animation ([`FemaleCrossbowAimWalk`](FemaleCrossbowAimWalk.md))
+
 **Ships:** one SKSE DLL + `SKSE/Plugins/ZenAimFacingLock.ini`. No plugin. MO2 mod `Zenderal - Aim Facing Lock`.
 
 ## Problem (2026-10-21)

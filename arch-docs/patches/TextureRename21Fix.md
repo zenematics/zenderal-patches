@@ -1,5 +1,15 @@
 # TextureRename21Fix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** generated textures (not committed)
+- **Block:** none
+
+Enderal 2.1 renamed 4 TXST normal paths to `_n` (Sand01/02, MossRock, CrystallPlant01); copies a 2.0 retexture's old-name normal to the new name when it outranks the new name's winner (SRP sand + moss rock over ETATU). Sort above all texture mods; re-run after texture mod changes. Unverified in game
+
 - **Source:** `src/TextureRename21Fix/` (generator only — run `tools/01-forward-renamed-textures.py`)
 - **Ships:** *(no plugin — generated textures, MO2 mod `Zenderal - 2.1 Texture Rename Fix`, ranked above every texture mod)*
 - **FormID block:** _(none)_

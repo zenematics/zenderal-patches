@@ -1,5 +1,15 @@
 # RageEffectsRecolor: Rage's effects in red and orange
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** generated meshes + textures (not committed)
+- **Block:** none
+
+Curator's taste: Prophecy's Rage actions (A Dark Warrior's Tale meshes) red/orange instead of pink/purple. Their palette paths repointed `gradients` → `gradientz` (same length) and those 23 palettes recoloured from the winning copies (Glorious Gradients), so vanilla spells keep theirs. 2026-11-10: `KEEP_NAMES` exempts Bloodletter's four `SlashGeometry` pieces (smoke-through-palette, the texture rule had cut the slash itself); a palette-wide exemption was tried and rejected (strips = 3 s red streaks, Shadow Carve's `Claw01` sheets = red bands on the ground). Soulrender's X is not shipped. Live copy in **Patch Collection** (copy meshes + textures there after a rerun). Rerun `tools/01` after Glorious Gradients or the pack changes. Unverified in game
+
 **Ships:** generated meshes and textures, not committed. MO2 mod *Zenderal - Rage Effects Recolor*, built from the
 user's install by `src/RageEffectsRecolor/tools/01-build-rage-recolor.py`. Curator's taste (2026-10-27).
 

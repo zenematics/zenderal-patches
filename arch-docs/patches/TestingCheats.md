@@ -1,5 +1,15 @@
 # TestingCheats
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Testing Cheats.esp` + 2 scripts
+- **Block:** `0x800–0x804`
+
+**Testing tool, not part of the list.** Lesser power with B612 sliders: real Enderal level-ups via `_00E_EPUpdateFunctions.receiveEP` (setting `PlayerExp` alone never levels), raw EP, Prophecy points. Requires B612. Unverified in game
+
 - **Source:** `src/TestingCheats/` (hand-written records + two scripts)
 - **Ships:** `Zenderal - Testing Cheats.esp` (ESL, HEDR 1.7; masters Skyrim, Update, FS) + `ZEN_TC_MenuEffect.pex`, `ZEN_TC_Init.pex`
 - **Requires:** B612 (its QuantitySlider). Prophecy is optional.

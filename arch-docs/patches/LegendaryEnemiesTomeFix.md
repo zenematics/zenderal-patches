@@ -1,5 +1,15 @@
 # LegendaryEnemiesTomeFix → `Zenderal - Legendary Enemies Tome Fix.esp`
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Legendary Enemies Tome Fix.esp`
+- **Block:** none
+
+Legendary enemies dropped base Enderal tomes EGO retired (Panic Rank II `137454` from an Old Tunnel minotaur; player report 2026-11-17): Enderal Legendary Enemies Enhanced's reward lists `LEE_RewardSpellTome_L01`–`L40` (`000F52`–`000F56`) verbatim minus their 52 retired tomes ("no longer used" on the winning book or spell). Load after `EnderalLegendaryEnemiesEnhanced.esp` (after Magic Patches, so it can't own them). In Patch Collection, ticked in Ultra + co-op directly after LEE (2026-11-20). Generated. Unverified in game
+
 - **Status:** built 2026-11-19, Spriggit round trip identical. **Unverified in game.**
 - **Shape:** patch, ESL, HEDR 1.7, no new records. Five LVLI overrides.
 - **Masters:** Skyrim.esm, Update.esm, Enderal - Forgotten Stories.esm, `EnderalLegendaryEnemiesEnhanced.esp`.

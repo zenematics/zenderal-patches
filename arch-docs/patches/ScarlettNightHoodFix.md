@@ -1,5 +1,15 @@
 # ScarlettNightHoodFix → `Zenderal - Scarlett Night Hood Fix.esp`
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Scarlett Night Hood Fix.esp`
+- **Block:** none
+
+The Eye of the Scarlett Night `0E1F17` showed as Skyrim's Ancient Shrouded Cowl (evLRise 2026-11-29): Beard Mask Fix (a Skyrim plugin) overrides that vanilla FormID with Skyrim's whole cowl (Fortify Marksman `0BE00D`, no set script). **Owns** `0E1F17`: Enderal 2.1's record + BMF's slot 44 flag `0x4000`; Unresolved References Cleanup's copy dropped. Does not master BMF: **place after `BeardMaskFix.esp`**. In Patch Collection; not ticked yet. Generated. Unverified in game
+
 - **Status:** built 2026-11-29, Spriggit round trip identical. **Unverified in game.**
 - **Shape:** patch, ESL, HEDR 1.7, no new records. One ARMO override.
 - **Masters:** Skyrim.esm, Update.esm, Enderal - Forgotten Stories.esm. It does **not** master `BeardMaskFix.esp`

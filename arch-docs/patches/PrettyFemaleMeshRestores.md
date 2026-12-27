@@ -1,5 +1,15 @@
 # PrettyFemaleMeshRestores
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** extracted meshes (not committed)
+- **Block:** none
+
+**Retired 2026-11-11** (unticked): Pretty 2.1 is loose and outranks CBBE by itself; this mod's 2.0 copies would override 2.1
+
 > Moved out of `CLAUDE.md` on 2026-10-13. Text is verbatim; `[verified]` marks and dates are as originally recorded.
 
 - **Source:** `src/PrettyFemaleMeshRestores/`

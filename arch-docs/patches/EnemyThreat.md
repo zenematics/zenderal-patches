@@ -1,5 +1,15 @@
 # EnemyThreat
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Enemy Threat.esp` + 2 scripts + SPID ini
+- **Block:** `0x800–0x80E`
+
+Curator's request (2026-11-13): mid/endgame difficulty against Prophecy's power. SPID: every NPC gets a perk that, once the player has earned Prophecy points (`ZP_ProphecyPointsEarned`), makes hostile/in-combat non-teammates deal up to +25% and take up to −30% damage (30 points, steps of 3); every `ActorTypeBoss` NPC (91, all on their own record) takes half damage, deals +30%, has 3× poise (CPR reads the target's `ModIncomingStagger`), and after each stagger gets 5 s of Prophecy's keyword `ZP_StaggerLockout 0xB4C` (poise ×0; Prophecy's 10 stagger effects and EGO's power-attack `XionStagger 001D16`, which this **owns**, refuse it); at half health once: enrage, a harmless roar that staggers the player and followers, 2 adds of its kind (77 bosses; not scripted kills, never in the Fog Wood arena). **Masters EGO + Prophecy, load after both.** Ticked in Ultra + co-op. The phase fired 2-3 times per boss (a flurry of hits all passed `OnHit`'s guard, natives between check and set); `busy` is set first since 2026-12-07. Generated (`tools/01`, `02-verify`). Unverified in game
+
 - **Source:** `src/EnemyThreat/` (generated: `tools/01-build-enemy-threat.py`, reader `tools/_npcs.py`, check
   `tools/02-verify.py`; scripts `Scripts/source/ZET_BossEffect.psc`, `ZET_StaggerWatchEffect.psc`; SPID config
   `spid/Zenderal - Enemy Threat_DISTR.ini`; the boss → add table it picked: `tools/boss-adds.json`)

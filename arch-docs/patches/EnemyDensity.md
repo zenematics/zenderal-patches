@@ -1,5 +1,15 @@
 # EnemyDensity
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Enemy Density.esp`
+- **Block:** `0x800–0xD9B`
+
+Curator's taste: 922 extra enemies in 187 groups, built only from creatures Enderal places in each region (or Goblins' goblins): Fogville goblin packs + Arp camps, Whisperwood hordes of weak undead (**never Mihail skeletons**: two IED weapon-attach crashes in the hordes; `02` refuses them), Powder Desert, Crystal Forest, Frostcliff, Thalgard, Goldenforst, Western Cliff. No site within 3000 of quest-named refs, trigger boxes or any persistent placed NPC. Tables = `REGIONS` in `tools/01`. Forwards Goblins' WRLD/cell headers: **load right after Goblins Dismembering; rerun tools 01+02 whenever Goblins' 02+03 are rerun.** Generated. Unverified in game
+
 - **Source:** `src/EnemyDensity/` (generated: `tools/01-plan-groups.py` → `tools/02-build-groups.py`)
 - **Ships:** `Zenderal - Enemy Density.esp` (ESL, HEDR 1.7), placed refs only. MO2 mod `Zenderal - Enemy Density`.
 - **Masters:** `Skyrim.esm`, `Update.esm`, `Enderal - Forgotten Stories.esm`, `Zenderal - Goblins.esp` (its goblins).

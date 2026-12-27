@@ -1,5 +1,15 @@
 # BlackLightWakeUpFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** recompiled `_00E_MQ12c_Functions`
+- **Block:** none
+
+Black Light III: the post-dream black screen only lifts once the player lies in bed `0A6F3A` (scene `1345A9` phase 0); a watchdog puts them in it after 15 s, then fades in and frees them after 15 s more. Forked from SureAI's source; live copy in Patch Collection. Unverified in game
+
 **Ships:** recompiled `Scripts/_00E_MQ12c_Functions.pex` (+ source), script-only. The live copy is
 in `Zenderal - Patch Collection`. **Status:** built and deployed 2026-11-03; compiles, same 66
 properties as base Enderal's `.pex`. **Unverified in game.**

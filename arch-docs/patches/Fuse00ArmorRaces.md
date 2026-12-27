@@ -1,5 +1,15 @@
 # Fuse00ArmorRaces
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Fuse00 Armor Races.esp`
+- **Block:** none
+
+Adventurer armor visible on Half Arazealean/Qyranian (`033899`/`033898`, not vanilla `013746`/`013748`); Helga deliberately not covered (no Helga master). Generated. **Redundant on Enderal 2.1** (playable races moved to `013746`/`013748`)
+
 - **Source:** `src/Fuse00ArmorRaces/` (generated — run `tools/01-build-race-overrides.py`, never hand-edit `ArmorAddons/`)
 - **Ships:** `Zenderal - Fuse00 Armor Races.esp`
 - **FormID block:** none (overrides only)

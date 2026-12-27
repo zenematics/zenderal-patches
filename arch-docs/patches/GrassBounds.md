@@ -1,5 +1,15 @@
 # GrassBounds
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Grass Bounds.esp`
+- **Block:** none
+
+Object bounds for 38 of the 41 bound-less base GRAS (nearly all of Enderal's own grass): TexGen skips bound-less grass for grass LOD; NGIO sizes its raycast from them. SureAI's record + OBND measured from the winning mesh (truncated like the CK; reproduces 23/30 of SureAI's bounds, the rest are stale). Only Skyrim.esm has GRAS. Grass LOD setup (NGIO 2.0.2, `Grass Cache` profile, presets) in its doc. **Rerun `tools/01`, then the NGIO cache, after any grass mesh change.** Generated. Unverified in game
+
 - **Source:** `src/GrassBounds/` (generator `tools/01-build-grass-bounds.py`)
 - **Ships:** `Zenderal - Grass Bounds.esp` (ESL, HEDR 1.7, 38 GRAS overrides, masters only `Skyrim.esm`)
 - **FormID block:** none (overrides only)

@@ -1,5 +1,15 @@
 # EventualityWeaponFix → recompiled `_00E_FS_NQ01_Functions`
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** recompiled `_00E_FS_NQ01_Functions`
+- **Block:** none
+
+A Drop in an Ocean, second eventuality: the player copy the archer kills got a copy of the player's equipped weapons and dropped them; only the copy was deleted, so the player could pick up a duplicate (reports 2026-11-28). Dropped (FF) refs of those forms are blocked from activation after the kill and deleted with the copy (PO3). Forked from SureAI's source; live copy in Patch Collection. Unverified in game
+
 - **Status:** built 2026-11-28. **Unverified in game.**
 - **Shape:** script only, no plugin. A fork of SureAI's `_00E_FS_NQ01_Functions` (ScriptsEnderal.zip 2.1.4.4).
   Properties are the same 141 as base Enderal's; the fix adds non-property variables only.
