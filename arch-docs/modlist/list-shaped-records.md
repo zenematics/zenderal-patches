@@ -82,4 +82,4 @@ Two more things to get right when fixing a genuine one, both easy to get backwar
 
 **One owner per record.** Whichever Zenderal plugin overrides a contested record owns it alone; a
 second one of ours touching it re-creates the exact bug (`Kata Fixes` is 303, `Magic Patches` 304,
-so Magic Patches would win and wipe Kata's staves). See the ownership split in `CLAUDE.md`'s allocations table and [`../patches/`](../patches/).
+so Magic Patches would win and wipe Kata's staves). See [`../patches/ownership.md`](../patches/ownership.md).

@@ -1,5 +1,15 @@
 # LostOneSalletFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** generated mesh (not committed)
+- **Block:** none
+
+Plated Lost One's sallet + strap hidden: Lost Ones Revised never shipped their `Plated Lost One` textures (purple). Sort above Lost Ones Revised. Unverified in game
+
 - **Source:** `src/LostOneSalletFix/`
 - **Ships:** *(no plugin — one generated mesh, MO2 mod `Zenderal - Lost One Sallet Fix`)*
 - **FormID block:** _(none)_

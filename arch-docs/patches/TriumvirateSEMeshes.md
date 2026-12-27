@@ -1,5 +1,15 @@
 # TriumvirateSEMeshes
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** converted mesh (not committed)
+- **Block:** none
+
+**Retired 2026-10-28, not the cause** (mod moved to `E:/Zenderal-backups`): Triumvirate's Horned Lord body LE → SE through PyNifly. The invisible form was the player's own skin (`SkinNaked`), fixed in Prophecy's `ZP_ForceOfNatureEffect.FormSkin`
+
 > **Not the cause (2026-10-28).** `ZenPlayer3DTrace` showed the player wore their own `SkinNaked` instead of the
 > race's skin; the fix is in Prophecy's `ZP_ForceOfNatureEffect` (`FormSkin`). This conversion was built before that
 > was known and costs the body's glow; retire it once the skin fix is verified in game.

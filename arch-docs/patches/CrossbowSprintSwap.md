@@ -1,5 +1,15 @@
 # CrossbowSprintSwap
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** OAR `user.json` + two copied clips
+- **Block:** none
+
+Curator's taste: crossbows/muskets get only Tactical Crossbow Movement's sprint, plus Zodd's standing idle
+
 - **Source:** `src/CrossbowSprintSwap/tools/01-build-crossbow-sprint-swap.py`
 - **Ships:** *(no plugin — seven OAR `user.json` files + Tactical's sprint clip and Zodd's standing idle, copied, MO2 mod `Zenderal - Crossbow Sprint Swap`; clip not committed)*
 - **FormID block:** _(none)_

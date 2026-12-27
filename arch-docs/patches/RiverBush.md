@@ -1,5 +1,15 @@
 # RiverBush
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - RiverBush.esp`
+- **Block:** `0x800–0x81F`
+
+32 CK-placed bushes in Riverville; re-apply HEDR 1.70/ESL after any CK edit
+
 > Moved out of `CLAUDE.md` on 2026-10-13. Text is verbatim; `[verified]` marks and dates are as originally recorded.
 
 - **Source:** `src/RiverBush/`

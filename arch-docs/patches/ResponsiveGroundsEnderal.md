@@ -1,5 +1,15 @@
 # ResponsiveGroundsEnderal
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** MO2 mod `Zenderal - Responsive Grounds Enderal` (`SKSE/Plugins/ResponsiveGrounds.json`)
+- **Block:** none
+
+Responsive Grounds (Nexus 197435, footstep particles) picks the ground by the landscape texture's **file name** with Skyrim rules: right for Goldenforst (`fallforest` leaves), the pine forests and snow, blind to Enderal's own desert sand, beaches, dry ground, paths and desert rock. Its per-texture settings file adds those (dust/pebbles/green leaves), puts rock paths on road values and the iced rock path on snow; per file, not per record (`fieldgrass02` = 42 records). Its DLL (CommonLibVR 10.1.0) reads 1.7.104's Address Library and the 1.7.99 layout. Sort directly above Responsive Grounds; a menu change rewrites the whole file. Wabbajack Include rule. Generated. Unverified in game
+
 - **Source:** `src/ResponsiveGroundsEnderal/tools/01-build-config.py` → `src/ResponsiveGroundsEnderal/SKSE/Plugins/ResponsiveGrounds.json`
 - **Ships:** MO2 mod `Zenderal - Responsive Grounds Enderal` (that JSON only); `build/manifest.json` release of the
   same name. Wabbajack `Include` rule.

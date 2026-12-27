@@ -1,5 +1,15 @@
 # ZarAhTextureFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** copied textures (not committed)
+- **Block:** none
+
+Zar'Ah's hair and scars back: Malphas' Blessing's facegen asks for `textures\MB\F\mbZar'ah\`, the mod ships `mbZarah\` (bald head, dark-blue face plate). Sort above Malphas' Blessing. Generated. Unverified in game
+
 - **Source:** `src/ZarAhTextureFix/` (generated: `tools/01-copy-zarah-textures.py`)
 - **Ships:** *(no plugin — six copied textures, MO2 mod `Zenderal - ZarAh Texture Fix`)*
 - **FormID block:** _(none)_

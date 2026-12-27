@@ -1,5 +1,15 @@
 # PullThroughShadowsFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** recompiled `TVR_Pull_Script`
+- **Block:** none
+
+Triumvirate's Pull Through Shadows slid the target with `TranslateTo`, which actors fight: failed pulls, slow stretched pulls, pulls seconds late (evLRise 2026-11-29). Now `MoveTo` in front of the caster; logs `[ZP Pull]`. Its condition `GetDistance(None)` is unchecked. Live copy in Patch Collection. Unverified in game
+
 - **Source:** `src/PullThroughShadowsFix/Scripts/source/TVR_Pull_Script.psc`
 - **Ships:** one recompiled script (no plugin); live copy in Patch Collection (`Scripts/` + `Scripts/Source/`)
 - **FormID block:** none

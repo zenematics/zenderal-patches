@@ -1,5 +1,15 @@
 # PerkOverhaul
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Perk Overhaul.esp` + `.pex`
+- **Block:** `0x800–0x8FF`
+
+Class perk rework on top of EGO, one class at a time. Blade Master `069D52`: crit +25 (EGO +10), sword/dagger crits heal 10 via PE `OnCriticalHit`. 13 Trickster archery MESGs name muskets (text only; generated `tools/01`). Replica `069CD6`: +30% per bow/musket hit to drop one ammo on the target (PE `OnWeaponHit`). Vagrant light armor (2026-11-13, `tools/02`): Wind Walker/Perfect Fit/Snakeblood/High Dexterity get As a Leaf / 10% cheaper spells / Into the Maelstrom / Wardancer (global `0x804`, ability `0x805`–`0x806`); live copy in Patch Collection. Infiltrator Pickpocket `069D39` (2026-11-20, `tools/03`): Ordinator's Thief's Eye + Crime Wave via start-game quest `0x807` (HasPerk check, PERK not overridden), jewel/gem FLSTs `0x808`–`0x80D` from EGO's loot lists; MESG `069D85`. Ten more Ordinator thief add-ons (`tools/04`, `0x80E`–`0x81B`, quest `ZEN_PO_Thief 0x81A`): **owns** Swindler, Silent Feet, Pickpocket, Warrior of the Shadows, Knife Thrust, Expert Locksmith, Master Thief PERKs + 10 Infiltrator/Trickster MESGs; run tools 01 → 02 → 03 → 04. **Owns** each reworked PERK and its Hero Menu MESG (change both). Needs powerofthree's Papyrus Extender; load after EGO. Unverified in game
+
 - **Source:** `src/PerkOverhaul/`
 - **Ships:** `Zenderal - Perk Overhaul.esp` (ESL; masters `Skyrim.esm`, `Update.esm`, FS, `Enderal SE - Gameplay Overhaul.esp`) + `ZEN_PO_BladeMasterCritHealSC.pex`
 - **Requires:** powerofthree's Papyrus Extender (`PO3_Events_AME.RegisterForCriticalHit`)

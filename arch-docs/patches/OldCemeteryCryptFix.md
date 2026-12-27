@@ -1,5 +1,15 @@
 # OldCemeteryCryptFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Old Cemetery Crypt Fix.esp`
+- **Block:** none
+
+Old Cemetery house `016A98` back on `SStyrrsHouse 037F05`: ETATU CM Fixes re-bases it onto `SStyrrsHouse ark`, a mesh no ETATU archive ships, so only the crypt door stood. Masters ETATU CM Fixes. Generated. Verified in game. **Since 2026-12-07 also disables all six decals on the prologue ship deck** (paper `0DB527`/`0DB528`, straw `0DB529`-`0DB52C`; worldspace `MQP02Ship 07731A`, persistent cell `07738B`): both kinds flickered (not frame gen), cause open, curator asked for them to go; the `0C6653` override from rounds 1-3 is dropped; unverified
+
 - **Source:** `src/OldCemeteryCryptFix/` (generated: `tools/01-build-old-cemetery-crypt-fix.py`)
 - **Ships:** `Zenderal - Old Cemetery Crypt Fix.esp` (ESL, HEDR 1.7)
 - **FormID block:** none (one override)

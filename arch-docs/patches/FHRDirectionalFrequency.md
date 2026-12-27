@@ -1,5 +1,15 @@
 # FHRDirectionalFrequency
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - FHR Directional Frequency.esp` + 169 generated OAR `user.json` (not committed)
+- **Block:** `0x800`
+
+Curator's taste: enemies use FHR's side attacks and charge its arrows more often. OAR overrides of the 30 NPC Addon movesets' side submods (10% → 25% per side; with the arrow 30 → 50 light / 50 → 60 power); **owns** arrow effects `801`/`802`/`804`/`805:Reforged Directional Combat.esp` (charge roll light 10 → 30, heavy 15 → 40). Back attacks/arrows untouched. **Opt-out (2026-12-04):** every NPC Addon side and back submod (120 + 49 user.json) refuses a member of `ZEN_FHRNoDirectionalFaction 0x800` (the Pathless Hand's ring fighters join it; FHR's own cooldown spell only holds after a side attack); generator writes into Patch Collection, deploy the `.esp` with it. Ships inside Patch Collection since 1.9 (2026-11-09). Generated; rerun after an FHR update. Unverified in game
+
 - **Source:** `src/FHRDirectionalFrequency/` (generated: `tools/01-build-fhr-directional-frequency.py`)
 - **Ships:** inside `Zenderal - Patch Collection` since 1.9 (2026-11-09; was its own MO2 mod
   `Zenderal - FHR Directional Frequency`, which had no Wabbajack rule; no other mod ships these paths, so no winner

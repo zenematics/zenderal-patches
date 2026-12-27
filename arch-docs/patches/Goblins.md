@@ -1,5 +1,15 @@
 # Goblins
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Goblins.esp` + respawn `.pex` + generated meshes (not committed); `Zenderal - Goblins Dismembering.esp` + DF JSON + generated limb/cap meshes
+- **Block:** `0x800–0xB29`; Dismembering `0x800–0x836`
+
+Curator's taste: goblins as their own creature (`ZEN_GoblinRace`, copy of FalmerRace; **requires** the Goblins mod, never edited) and Arps look like Arps again (vanilla Falmer bodies from `Skyrim - Meshes0.bsa`, mod sorts ABOVE Goblins). 78 packs / 492 weak goblins (78% Mihail's) + 50 durzogs, none near the MQ01 opening (Finn, Carbos, Jespar's camp), all on iron weapons (health, armor and resists cut 35% on 2026-10-21); Mihail's goblins dismember too (humanoid limbs) (ours mixed with Mihail's, copied in from the disabled `mihailgoblins.esp`) placed on navmesh across Vyn, never in the Crystal Forest; back 3 days after death (`ZEN_GoblinRespawn`, global `0x820`). Forwards the WRLD + 80 cell headers from their last overriders: **load right after the last Vyn cell editor (Golden Mare Mill SE, 2026-10-21); rerun tools 02+03 when one changes**. Dismembering plugin loads right after it. Generated. Unverified in game
+
 - **Source:** `src/Goblins/` (generated: `tools/01` → `01b` → `02` → `03`; dismembering `04` → `05` → `04b` → `06`)
 - **Ships:** two MO2 mods, built locally and not in `build/manifest.json` (their meshes are other authors'
   work, generated from the user's install):

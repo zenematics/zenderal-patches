@@ -1,5 +1,15 @@
 # MalphasFixesMerge
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Malphas Fixes Merge.esp` (own MO2 mod, `NoMatchInclude`)
+- **Block:** none
+
+The Purge Calia `14BE90` had a black face: Malphas' Blessing ships her face file but keeps Enderal's Purge head parts (player report 2026-11-12; not the Jespar install). Third-party *Malphas' Blessing - Fixes* 1.5 (Nexus 822, plain-plugin version) installed directly above Malphas' Blessing; it masters only MB, so on the 7 NPCs EGO / MB - EGO / MB - Unique Aeterna also edit (Daddy, Phasmalist warrior, Yuslan, Tharaêl ×2, Eshra, Lex) this plugin = the current winner + only the fields the Fixes plugin changes from its base. Load right after the Fixes plugin. Generated. Unverified in game
+
 - **Source:** `src/MalphasFixesMerge/` (generated: `tools/01-build-malphas-fixes-merge.py`; never hand-edit `Npcs/`)
 - **Ships:** `Zenderal - Malphas Fixes Merge.esp` (ESL, HEDR 1.7) in its own MO2 mod, `Zenderal - Malphas Fixes Merge`
   (Wabbajack `NoMatchInclude`). It goes with the third-party **Malphas' Blessing - Fixes** 1.5 (NAUT1CAY, Enderal

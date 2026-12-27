@@ -1,5 +1,15 @@
 # QyraIslandEditorIdFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Qyra Island EditorID Fix.esp`
+- **Block:** none
+
+2.1 renamed WRLD `00A6A0` to `FSNQ01QyraIsland`; Ships of the First Vassals (2.0) reverts it, which stops DynDOLOD. Ships' header with 2.1's EditorID. Load after Ships. Generated
+
 - **Source:** `src/QyraIslandEditorIdFix/` (generated: `tools/01-build-qyra-island-fix.py`)
 - **Ships:** `Zenderal - Qyra Island EditorID Fix.esp` (ESL, HEDR 1.7)
 - **FormID block:** none (overrides only)

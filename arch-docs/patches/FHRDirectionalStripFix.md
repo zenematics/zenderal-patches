@@ -1,5 +1,15 @@
 # FHRDirectionalStripFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - FHR Directional Strip Fix.esp`
+- **Block:** none
+
+Side attacks strip FHR's empowered-attack arrows: **owns** Reforged Directional Combat's dispel perk `00082C` (each dispel needs a strippable matching arrow on the target; heavies also take the side light marker + power attacking, because the player's 1P power-attack clip generators carry `FLAG_DONT_CONVERT_ANNOTATIONS_TO_TRIGGERS` and never fire clip tags) and EGO's `XionPowerStagger 001DBD` (KataPUMB Hidden Powers' winning copy, split into four entries that yield the one combat-hit-spell slot exactly when a heavy strip applies). HEDR 1.71. Load after Reforged Directional Combat + Hidden Powers. Generated. Unverified in game
+
 - **Source:** `src/FHRDirectionalStripFix/` (generated: `tools/01-build-fhr-directional-strip-fix.py`)
 - **Ships:** `Zenderal - FHR Directional Strip Fix.esp` (ESL, **HEDR 1.71**: it references Reforged Directional
   Combat's sub-`0x800` IDs `497`/`498`), MO2 mod `Zenderal - FHR Directional Strip Fix`

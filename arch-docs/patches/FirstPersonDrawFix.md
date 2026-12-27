@@ -1,5 +1,15 @@
 # FirstPersonDrawFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** Pandora patch `zfpd`
+- **Block:** none
+
+The 1P dagger/axe/mace draws (`Dag/Axe/Mac_Equip`, `_Dual_Equip`, weapequip `#0078`–`#0092`) loop; re-equipping while drawn never re-fires `weaponDraw`, so the game refused every attack until a camera switch (dual daggers, traced 2026-11-12). Set to `MODE_SINGLE_PLAY`. Same fix as the lost 2026-10-07 Nemesis `zfpd`. **Rerun Pandora with `zfpd` ticked**, then output checked: all six `MODE_SINGLE_PLAY`. Verified in game 2026-11-12
+
 - **Source:** `src/FirstPersonDrawFix/Pandora_Engine/mod/zfpd/` (`info.xml`, `patches/firstperson~weapequip.xml`)
 - **Ships:** *(no plugin)* Pandora-native patch `zfpd`, MO2 mod `Zenderal - First Person Draw Fix` (manifest release
   of the same name). **Needs a Pandora run with `zfpd` ticked.**

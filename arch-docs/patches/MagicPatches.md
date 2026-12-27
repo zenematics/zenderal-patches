@@ -1,5 +1,15 @@
 # MagicPatches
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Magic Patches.esp`
+- **Block:** none
+
+ALL magic balance: Apocalypse + Triumvirate cost ladders/fever, weapon-enchant ×2, Gargoyles in Enderal's two summons 160/240 → 100/150 (`tools/12`, 2026-11-08; masters GargoylesInEnderal); Kata's Fire/Frost/Shock Shield ranks no longer stack (`tools/13`, 2026-11-19: only Fire I had its Association keyword; masters KataPUMB_SpellPackage; unverified in game); Healing Aura `0008A2`/`0008A5` heals 1%/1.5% a second by script (`ZMP_HealingAuraScript`: food's HealRateMult multiplied EGO's HealRate +100 to ~100%/s) and Stable Spellwork's perk `0083E8` no longer lengthens potions/food (vendor-keyword conditions) (`tools/14`, 2026-12-06; Magic Patches now ships a script; unverified in game); Kata's Ritual of the Damned `007179` text fixed to its real effect (+2 summons, not -80% Entropy cost; `tools/15`); **owns** the four `_00E_SpellBooksLoot*` + `02E_Scrolls 0905A5` LVLIs. Generated — see doc for regeneration order
+
 > Moved out of `CLAUDE.md` on 2026-10-13. Text is verbatim; `[verified]` marks and dates are as originally recorded.
 
 - **Source:** `src/MagicPatches/`

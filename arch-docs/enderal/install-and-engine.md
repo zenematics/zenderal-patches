@@ -4,6 +4,10 @@ Facts read off the installed game. See also [`plugin-architecture.md`](plugin-ar
 
 > Moved out of `CLAUDE.md` on 2026-10-13. Text is verbatim; `[verified]` marks and dates are as originally recorded.
 
+> **Outdated since 2026-10-19:** the list now runs Enderal **2.1.4.4** on SSE **1.7.104** (SKSE 2.3.1). The version
+> numbers and the "1.5.97 DLLs only" rule below describe the old 2.0 install; see
+> [`../workspace/enderal-update-migration.md`](../workspace/enderal-update-migration.md).
+
 ## Enderal ground truth
 
 Everything in this section was read off the installed game, not recalled. Re-verify with the same

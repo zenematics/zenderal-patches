@@ -1,5 +1,15 @@
 # AirborneGetUpFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `ZenAirborneGetUpFix.dll`
+- **Block:** none
+
+Enemies hit while flying as a ragdoll (Seismic Stomp + its SlowTime) froze mid-air: the engine sends `GetUpBegin` ~55 ms after the hit and the body turns animation-driven with no controller. Holds `GetUpBegin` until the pelvis has settled (1 s within 4 units, 8 s timeout, wall clock: `Actor::Update`'s float arg is 0). Refuses `stagger*`/`recoil*`/`bleedOutStart` while an actor (alive or dead, 1.1.1) is ragdolled or knocked down (a stagger pulls the graph out of ragdoll and pins the body). Verified in game (1.1.1, incl. dead skeletons). **1.2.0** (2026-11-01) also releases once the body has landed (24 units below its peak, then still for 0.4 s): the 1 s check held sliding bodies ~4 s on the ground, where Precision's swings pass over them (post-Seismic Stomp "no damage"). The loaded copy is Patch Collection's. **1.3.0**: the engine's hit processing (ID 38586) drops every hit on an actor in knock state `kQueued`, which the first hit on a flying ragdoll starts mid-air; the melee call (ID 38627 +0x4A8) now shows an alive ragdolled `kQueued` target as `kExplode` for that call (1.3.1 chains: another plugin already hooks that call). 1.2.0/1.3.1 unverified in game
+
 - **Source:** `src/AirborneGetUpFix/` (SKSE plugin, CommonLibSSE-NG, Address Library; `build.cmd`)
 - **Ships:** `SKSE/Plugins/ZenAirborneGetUpFix.dll`, deployed as the MO2 mod `Zenderal - Airborne Get-Up Fix`
 - **Log:** `Documents/My Games/Skyrim Special Edition/SKSE/ZenAirborneGetUpFix.log` (this machine: under `OneDrive/Documents`)

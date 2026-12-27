@@ -1,5 +1,15 @@
 # MQ17GeneratorGunFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** recompiled `_00E_MQ17_BossFight_GeneratorSC`
+- **Block:** none
+
+Final boss: the generators only counted hits on their invisible hit boxes (`03C5E3`/`03C5E4`), so musket and pistol shots did nothing (bash worked; player report 2026-11-11). The generator's own empty `OnHit` now passes the player's hits to SureAI's `CheckForDamage` under the box's rules, with a 0.3 s same-source guard; both paths log `[ZP MQ17 generator]`. Forked from SureAI's source; live copy in Patch Collection. Unverified in game
+
 - **Source:** `src/MQ17GeneratorGunFix/Scripts/source/_00E_MQ17_BossFight_GeneratorSC.psc` (SureAI's 2.1.4.4 source,
   added lines marked `; ZP`)
 - **Ships:** recompiled `_00E_MQ17_BossFight_GeneratorSC.pex`, script only. The live copy is in

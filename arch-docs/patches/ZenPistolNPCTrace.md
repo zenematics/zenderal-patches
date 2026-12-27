@@ -1,5 +1,15 @@
 # ZenPistolNPCTrace
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `ZenPistolNPCTrace.dll`
+- **Block:** none
+
+**Testing tool, not part of the list.** For every NPC holding a flintlock pistol: graph events in (accepted or not) and out, casting variables, each hand's MagicCaster state, item charge and the magic graph's active nodes, wall-clock stamped to line up with the Papyrus log. Built 2026-11-11 for the enemy pistol reload's refused casts: found them reaching the graph before its `BeginCast` (fixed in MusketHandling 1.4.0); removed from MO2 `overwrite` after use (copy `compiled/` back there to reuse, delete after)
+
 - **Source:** `src/ZenPistolNPCTrace/` (CommonLibSSE-NG, `build.cmd`; `compiled/ZenPistolNPCTrace.dll`)
 - **Ships:** nothing. **Testing tool, not part of the list.** Was deployed 2026-11-11 to MO2's `overwrite/SKSE/Plugins/`
   (no profile change needed) and deleted there after the fix was confirmed; copy `compiled/ZenPistolNPCTrace.dll` back

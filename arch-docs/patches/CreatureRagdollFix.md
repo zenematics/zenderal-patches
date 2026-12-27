@@ -1,5 +1,15 @@
 # CreatureRagdollFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** Pandora patch `zragfix`
+- **Block:** none
+
+Human `0_master` only: MichelKI's Death and Ragdoll Behavior Fix `#0260` contact edit his page asks for by hand. Plus the draugr get-up pose matchers start on `GetUpBegin` (they started on `Ragdoll`, which they never receive: skeletons got up in an A-pose). The first creature version (contact event + `TurnOnMatchingRagdoll` too) was **reverted** — their `CollisionListener` only runs in the death state, so the human logic doesn't transfer, and the edits broke get-up. The mid-air freeze is fixed by [`AirborneGetUpFix`](AirborneGetUpFix.md). **Rerun Pandora with `zragfix` ticked.**
+
 - **Source:** `src/CreatureRagdollFix/data/Pandora_Engine/mod/zragfix/` (Pandora-native patch, hand-written)
 - **Ships:** MO2 mod `Zenderal - Creature Ragdoll Fix`. Needs a **Pandora run** with `zragfix` ticked.
 - **Requires:** Pandora. The `0_master.xml` part completes MichelKI's *Death and Ragdoll Behavior Fix* (Nexus 171129,

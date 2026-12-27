@@ -1,5 +1,15 @@
 # TriumvirateTomeFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** rebuilt Triumvirate `.esp` (hotfix, MO2 mod `Zenderal - Triumvirate Tome Fix`)
+- **Block:** none
+
+No merchant sold an Adept/Expert/Master Triumvirate tome (player report 2026-11-20, Undercity Shrouded Mage): the conversion dropped the skill `Global:` but kept `ChanceNone: 1`, which **Spriggit writes as a fraction = 100% nothing**, on 45 tier lists. Fixed in the conversion's `tools/17` (enderal-mods clone in `lib/rebuilds`, uncommitted, PR pending); Prophecy's 6 copies fixed too (deployed esp rebuilt from its own serialization). Ticked in Ultra + co-op directly above `Triumvirate - Enderal Patch` (2026-11-20); Include rule added. Retire on the conversion's 1.0.2. Unverified in game
+
 - **Source:** the Triumvirate Enderal Conversion itself, `src/Triumvirate/tools/17-tier-gating.ps1` in
   [`whisperdealer/enderal-mods`](https://github.com/whisperdealer/enderal-mods) (local clone in the gitignored
   `lib/rebuilds/enderal-mods`; the change is uncommitted there, and this account has read access only, so it reaches upstream by PR).

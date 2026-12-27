@@ -1,5 +1,15 @@
 # ShatterveilAE
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** patched `Shatterveil.dll` + generated `versionsvl-1-7-104-0.bin` (not committed)
+- **Block:** none
+
+Shatterveil 1.3.1 (closed, 1.5.97-only) on 1.7.104: its NG called minor 7 "SE" (`failed to open address library file`). Byte patch: runtime switch 6→7, versionlib path → `versionsvl`, plus the format-5 library re-encoded as format 2; its old NG logger's missing 1.7 ID `380738` ("My Games" folder name) replaced by an inline string. MO2 mod directly above Shatterveil. Rerun `tools/01` after a Shatterveil update; ask the author before shipping. Unverified in game
+
 - **Source:** `src/ShatterveilAE/tools/01-patch-dll.py` (a byte patch + a converter; no source of Shatterveil exists)
 - **Ships:** MO2 mod *Shatterveil - 1.7.104 Patch (Zenderal)*, directly **above** *Shatterveil* in the left pane:
   `SKSE/Plugins/Shatterveil.dll` (patched copy) + `SKSE/Plugins/versionsvl-1-7-104-0.bin` (generated, not committed)

@@ -1,5 +1,15 @@
 # KnightOfThePath
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Knight of the Path.esp` + 25 meshes copied from ERA (not committed)
+- **Block:** `0x800–0x813`
+
+Curator's taste: ERA Part 1's Righteous Path remaster (which overwrote Pretty's at `armor\ebony\` + `weapons\ebony\ebonyshield.nif`) as its own 5-piece set: Forged Righteous Path stats, crafted at the forge with EGO's Forged recipes until **2026-12-06: forge recipes removed** (`FORGE_RECIPES`, IDs `0x808–0x80B`/`0x812` retired; tempers kept; the shield's only source is the Faith set's boss, the Archivist, since 2026-12-07). New records only. **ERA must sort below Pretty Righteous Path** (else it takes the Righteous Path's paths again) and stay enabled (textures). Generated. Verified in game (crafting + look). **Since 2026-12-06 also the Faith set's heavy pieces** (ProphecySets copies its 4 addons/armors: rerun ProphecySets `tools/01` → `02` after changing them)
+
 - **Source:** `src/KnightOfThePath/` (generated: `tools/01-build-knight-of-the-path.py`)
 - **Ships:** `Zenderal - Knight of the Path.esp` + 25 meshes copied from ERA (not committed), MO2 mod `Zenderal - Knight of the Path`
 - **FormID block:** `0x800–0x813` (forge recipes `0x808–0x80B`, `0x812` retired 2026-12-06: never reuse)

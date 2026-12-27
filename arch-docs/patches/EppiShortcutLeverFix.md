@@ -1,5 +1,15 @@
 # EppiShortcutLeverFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - EPPI Shortcut Lever Fix.esp`
+- **Block:** none
+
+EPPI Obstacles and Shortcuts' portcullis `0093E9` (Vyn cell −27, 3) opened from outside: its pull bar `0093EC` sat 131 units behind the bars, inside `iActivatePickLength` 150. **Owns** that persistent pull bar, moved 64 units further in (X −109691.97 → −109756.21); WRLD from Water for Enderal CS, persistent-cell header from Last Watch Trapdoor Fix. Load after both, before DynDOLOD.esp. Generated. Unverified in game
+
 - **Source:** `src/EppiShortcutLeverFix/` (generated: `tools/01-build-eppi-shortcut-lever-fix.py`)
 - **Ships:** `Zenderal - EPPI Shortcut Lever Fix.esp` (ESL, HEDR 1.7). Masters Skyrim, Update, FS,
   `EPPIareadividerandconnectors.esp` and `Water for Enderal CS.esp`. The live copy is in `Zenderal - Patch Collection`.

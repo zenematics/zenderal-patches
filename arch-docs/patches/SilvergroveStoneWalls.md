@@ -1,5 +1,15 @@
 # SilvergroveStoneWalls
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** generated meshes + textures (not committed)
+- **Block:** none
+
+Curator's taste: desert-town stone walls (`_00E_Tropical_ClayHouseWall01–03`, only users of `silvergrove\brickwall01`) and the well's stones (`08A241`, world-axis projection; wood shape untouched) get Skyrim 202X's farmhouse cobbles, colour-matched to SureAI's palette (numpy CIELAB: Pillow's LAB a*/b* are signed bytes → magenta); per-face box projection at 160 units/repeat with vertex splits (one projection for all stretched the flanks), tangents recomputed (mapping learned from the original: stored tangent = dP/dv). **Sort ABOVE PG Patcher Output**; the 4 meshes are in PGPatcher's blocklist. Generated. Unverified in game
+
 - **Source:** `src/SilvergroveStoneWalls/` (generated: `tools/01-build-silvergrove-stone-walls.py`)
 - **Ships:** *(no plugin — 3 generated meshes + 3 textures, MO2 mod `Zenderal - Silvergrove Stone Walls`, not committed)*
 - **FormID block:** _(none)_

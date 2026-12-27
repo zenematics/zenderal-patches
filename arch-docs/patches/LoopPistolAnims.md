@@ -1,5 +1,15 @@
 # LoopPistolAnims
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** OAR mod with Loop's clips (not committed)
+- **Block:** none
+
+Loop's pistol anims re-ranked above Goetia Enchanted Staves (unconditional 68000) and Smooth Moveset; matches the 8 pistols by form; ships rotated pistol meshes the Flintlock Overhaul's FirstPersonModel statics point at — the static is the equipped model in 3rd person too (right hand: mirrored clips, `tools/mirror_hkx.py`, which moves scale tracks to the partner bone since 2026-11-02: before, Loop's 0.852 right-hand scale sat on the right-hand gun)
+
 - **Source:** `src/LoopPistolAnims/`
 - **Ships:** *(no plugin — OAR mod, MO2 mod `Zenderal - Loop Pistol Animations`)*
 - **FormID block:** _(none)_

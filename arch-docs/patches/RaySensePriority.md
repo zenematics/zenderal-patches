@@ -1,5 +1,15 @@
 # RaySensePriority
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** OAR `user.json` only
+- **Block:** none
+
+Curator's taste: RaySense Cover (2140000000+) and both wall-lean mods (2130000000+) above every competing OAR set; Sonder's shipped at 7005000 and could never win. Generated. Unverified in game
+
 - **Source:** `src/RaySensePriority/`
 - **Ships:** **no plugin** (50 OAR `user.json` files)
 - **FormID block:** none

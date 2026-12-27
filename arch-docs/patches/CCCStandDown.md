@@ -1,5 +1,15 @@
 # CCCStandDown
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `ZenCCCStandDown.dll`
+- **Block:** none
+
+CCC stays out of memory scenes (player shrunk/child race/faded: MQP01 Daddy, MQP03 vision) and, since 1.1.0, the whole prologue before character creation (MQP01, MQP02 < stage 17: Sirius) by holding SmoothCam's camera, which CCC then declines to take; 1.2.0 also culls the player's body meshes in first person until the race menu closes (placeholder male body; toggling IC's `bEnableBody` live left the body running ahead of the camera, never do that; 1.2.2: CommonLib's `TESQuest::IsRunning()` is true for never-started quests, so running = `IsEnabled() && !IsStopping()`). Live copy in Patch Collection. Verified in game (1.2.2, 2026-11-12). **1.3.0 (2026-12-07):** the prologue was forced into third person on the ship before the race menu (placeholder male seen; the POV key "deletes the head"; Skycap + curator) and the race menu hands back a third-person camera: before chargen (no menu open) and once at its end, a third-person camera goes back to first person, every engine camera change logged (`Prologue: engine camera state`); Immersive Equipping Animations' `EnableAnimation 806`/`F_EnableAnimation D71` held at 0 before chargen (its dressing animation forced third person once), 1 after; the main cause was IC itself (ZenICSheatheFix 1.11.0). **1.4.0:** the race menu opened in the cabin corner (wake-up marker `0775F8`, clips without root motion), so the player is set down on SureAI's `PlayerMoveToMarker 0775F2` at MQP02 stage 7 while the wake-up holds the screen black (`ChargenSpot=1`; doing it on the race menu never ran: PlayerCharacter::Update is paused there); **1.4.1**: 1.4.0's `SetPosition` left the character controller in the corner (race menu closed at (300, -271), back near it), so a real `MoveTo` onto the marker, re-done up to 3 times if the player drifts > 30 units before stage 15; unverified; OPEN: from Sirius's pre-fight line to the charge camera inside the player's back = engine first person with IC in Animation state mode 3 drawing the body around it, fixed by ZenICSheatheFix 1.12.0. Unverified in game
+
 - **Source:** `src/CCCStandDown/` (C++ in `src/`, build with `build.cmd`; `SmoothCamAPI.h` is
   SmoothCam's public modder header, copied as its comment asks)
 - **Ships:** *(no plugin — `SKSE/Plugins/ZenCCCStandDown.dll` + `ZenCCCStandDown.ini`)*; the live copy

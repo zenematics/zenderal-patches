@@ -1,5 +1,15 @@
 # ThirdPersonSpellAim → Hit Where You Aim + SmoothCam settings
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** third-party Hit Where You Aim + `Zenderal - Settings`' `SmoothCam.json`
+- **Block:** none
+
+Third-person spells missed the crosshair, most up close (Consecrate Dead's 10-unit beam passed over corpses): the engine fires from the left hand's `LMag` node parallel to the camera's forward, which starts ~130 units away (traced). SmoothCam can't fix it (its projectile fix is arrows only; its 3D magic crosshair only moves the crosshair). HWYA re-aims each projectile at the crosshair point; it needs SmoothCam's `use3DBowAimCrosshair`/`use3DMagicCrosshair` **false**, so a SmoothCam preset load must not turn them back on. Verified in game
+
 **Ships:** nothing of ours. The fix is the third-party mod
 [Hit Where You Aim](https://www.nexusmods.com/skyrimspecialedition/mods/193960) (Tossapon, 1.1.2,
 GPL-3, [source](https://github.com/tossaponk/HitWhereYouAim)), MO2 mod

@@ -1,5 +1,15 @@
 # AltStartTomeFix → `Zenderal - Alt Start Tome Fix.esp`
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Alt Start Tome Fix.esp`
+- **Block:** none
+
+Juno's Alt Start - Jespars Camp chest `000800` gave base Enderal's Psionic Push (Rank I) tome `01E8DF:FS`, whose spell `06FF25` EGO retired ("no longer used in the Gameplay Overhaul"; player report 2026-11-16). Chest verbatim with EGO's Rank I tome `01E8E2:FS`. Load after Alt Start. Ships in Patch Collection since 2.6 (2026-11-16). Generated. Unverified in game
+
 - **Status:** built 2026-11-16, Spriggit round trip identical. **Unverified in game.**
 - **Shape:** patch, ESL, HEDR 1.7, no new records. One CONT override.
 - **Masters:** Skyrim.esm, Update.esm, Enderal - Forgotten Stories.esm, `Alt Start - Jespars Camp.esp`.

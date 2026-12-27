@@ -180,6 +180,11 @@ ref is deleted, so an `FF` ID seen late in a log may be a different ref than the
 
 ## The form-version ceiling (HEDR 1.71) and BEES
 
+> **Since the 1.7.104 update (2026-10-19)** the ceiling below applies only to old 1.5.97 installs, and BEES is disabled in
+> the list. We still author at 1.7, except a patch that touches a sub-`0x800` form of a 1.71 light plugin: that one must
+> be 1.71, because a 1.7 plugin reads every sub-`0x800` ID as Skyrim.esm (TexGen: *"does not support form IDs <
+> 0x800"*; FHR Parry Poise silently hit an AVIF).
+
 > ### THE FORM-VERSION CEILING: Enderal will not load a plugin whose `HEDR` version is 1.71
 >
 > **[verified in-game 2026-08-02. Read this before porting any Skyrim mod.]**

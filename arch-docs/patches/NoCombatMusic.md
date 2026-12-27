@@ -1,5 +1,15 @@
 # NoCombatMusic
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - No Combat Music.esp`
+- **Block:** none
+
+Curator's taste: battles keep the area's music. 2.1 plays generic battle music via DOBJ `BTMS` = `_00E_Music_Combat_Regular 0773F1` (2.0's `_00E_CombatSoundtrackScript` is gone from 2.1's BSAs). **Owns** `0773F1`: silent track `0963BB`, priority 65 → 100 (below every exploration type), no abrupt/duck. Quest-scripted `_NoCond`/special music untouched; generic boss music goes too. Generated. **Standalone opt-in MO2 mod, unticked by default** (Wabbajack `Include` + `AlwaysEnabled`); pulled out of Patch Collection 2026-11-03, keep it out of the next Patch Collection upload. Unverified in game
+
 - **Source:** `src/NoCombatMusic/`
 - **Ships:** `Zenderal - No Combat Music.esp` (ESL, HEDR 1.7, one override, masters only `Skyrim.esm`)
 - **FormID block:** none

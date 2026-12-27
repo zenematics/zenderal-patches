@@ -1,5 +1,15 @@
 # Prophecy v2 (Sanctum)
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** same `Zenderal - Prophecy.esp` (second archive) + sanctum
+- **Block:** `0xC00–0xD37` (+ v1's)
+
+**A/B test vs v1.** Prophecy power teleports into a walk-in sanctum built from Enderal's meditation (Akropolis) pieces; the four trees hang as constellations of Enderal stars/lines/nodes. Generated from the v1 build. Unverified in game
+
 - **Source:** `src/ProphecyV2/` — **generated** by `tools/01-build-v2.py` from the v1 build (`src/Prophecy/`, run its
   `tools/01-build-trees.py` first). Never hand-edit `ProphecyESP/`.
 - **Ships:** `Zenderal - Prophecy.esp` (same plugin as v1 — two archives of one ModKey) + 33 scripts + v1's assets.

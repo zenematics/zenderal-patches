@@ -1,5 +1,15 @@
 # CrossbowDrawFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `ZenCrossbowDrawFix.dll`
+- **Block:** none
+
+Resets the `kBowAttached` a cut-short crossbow draw leaves (no sprint/sheathe until a shot)
+
 - **Source:** `src/CrossbowDrawFix/`
 - **Ships:** *(no plugin — `SKSE/Plugins/ZenCrossbowDrawFix.dll` + `ZenCrossbowDrawFix.ini`)*
 - **FormID block:** _(none)_

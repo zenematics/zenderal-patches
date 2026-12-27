@@ -1,5 +1,15 @@
 # VeiledWomanStatues
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Veiled Woman Statues.esp` + MO2 mod `Zenderal - Veiled Woman Statue` (Enderal's mesh, not committed)
+- **Block:** none
+
+Lore fix: Mandragorasprouts' Statues for Enderal replaced six Veiled Woman statues (Statue of Meridia `10A17A`) with Nocturnal/Kynareth (Old Sherath) and her mesh with its own sculpt. **Owns** 4 interior cell headers (`028E8B`, `0A5894`, `028441`, `043DEF`; winners verbatim) + SureAI's 7 objects (enabled again) + the mod's 6 replacements (disabled). Masters the statue mod, Castle Bleakstar, EVGAT_Enderal; mesh mod outranks the statue mod. Rerun `tools/01` when a cell winner changes. Generated. Unverified in game
+
 - **Source:** `src/VeiledWomanStatues/` (generated: `tools/01-build-veiled-woman-statues.py`, `tools/02-restore-meridia-mesh.py`)
 - **Ships:** `Zenderal - Veiled Woman Statues.esp` (ESL, HEDR 1.7, inside `Zenderal - Patch Collection`) + the MO2
   mod `Zenderal - Veiled Woman Statue` (Enderal's own statue mesh, not committed)

@@ -1,5 +1,15 @@
 # RemoteCastAimFix → `ZenRemoteCastAim.dll`
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `ZenRemoteCastAim.dll`
+- **Block:** none
+
+Smite/Wrath of the Heavens sky beams strike around the target again: Hit Where You Aim re-aimed every player-shooter projectile at the crosshair, incl. `RemoteCast`s blaming the player from a marker. 1.1.0 chains onto HWYA's `ProjectileInitHook` (call ID 44222 +0x78A, at kPostLoad): HWYA writes back the pre-init angle of every player-shooter projectile, undoing the init's aim at the RemoteCast target. Spell projectiles starting > 64 units from every player magic node/head get only the game's ID 44184. 1.0.0 hooked the launch-angle call and logged nothing. Unverified in game
+
 **Ships:** one SKSE plugin, MO2 mod `Zenderal - Remote Cast Aim Fix`. No plugin file, no edits to Hit Where You
 Aim. Source `src/RemoteCastAimFix/`, built with its `build.cmd` (shares the CommonLibSSE-NG clone in `lib/`).
 

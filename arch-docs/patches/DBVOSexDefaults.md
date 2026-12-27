@@ -1,5 +1,15 @@
 # DBVOSexDefaults
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `ZenDBVOSexDefaults.dll` + male/female JSON
+- **Block:** none
+
+New game starts with the player voice silent (1.2.0, `silent.json` = male at volume 0); chargen switches to male ("Gary") or female ("Mer"); calls DBVO.dll `+0x2AC20`, pinned to 2.0.2.2 (TimeDateStamp `0x6AB06DCE`). The writable `default_options.json` lives in `Zenderal - Settings`: keep it = male.json before compiling. 1.1.0 unverified in game. **1.3.0 (2026-12-07):** a save made on the ship before character creation carries DBVO's silent profile in its co-save; the voice is now switched on whenever the race menu closes during MQP02 stage 7-16 (1.2.0 skipped it once `default_options.json` held a voice); **1.4.0**: also on loading a save made on the ship after character creation (MQP02 stage 17 to 115), which keeps the muted settings; unverified
+
 - **Source:** `src/DBVOSexDefaults/` (C++ in `src/`, build with `build.cmd`)
 - **Ships:** **no plugin**: `SKSE/Plugins/ZenDBVOSexDefaults.dll` + `SKSE/Plugins/ZenDBVOSexDefaults/male.json` /
   `female.json`. The list also carries a `SKSE/Plugins/DBVO2/default_options.json` in `Zenderal - Settings`

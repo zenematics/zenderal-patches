@@ -1,5 +1,15 @@
 # CompassNavigationOverhaulFork
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** rebuilt `CompassNavigationOverhaul.dll`
+- **Block:** none
+
+The Enderal patch's DLL rebuilt for 1.7.104 (2026-10-20) from upstream CNO `4055b00`: null-safe lookups for the 5 vanilla/Dawnguard factions Enderal lacks, NG 11 port, CoMAP pattern-scan guard. A `patches/` diff against upstream (clone in gitignored `lib/rebuilds/CNO`). Copied **into** the third-party mod `Compass Navigation Overhaul - Enderal Patch`, so reinstalling that mod reverts it. Unverified in game
+
 - **Source:** `src/CompassNavigationOverhaulFork/patches/0001-zenderal-enderal-null-factions-ng11-port.patch`, applied to
   alexsylex/CompassNavigationOverhaul `4055b00` (GitHub, MIT, `LICENSE` copied here). The patch also carries the build
   files (`zen/CMakeLists.txt`, `zen/vcpkg.json`, `zen/vcpkg-configuration.json`, `zen-build.cmd`). The working clone is

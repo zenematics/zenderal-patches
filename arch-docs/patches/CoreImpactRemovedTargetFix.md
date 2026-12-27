@@ -1,5 +1,15 @@
 # CoreImpactRemovedTargetFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** patched `CoreImpactFramework.dll` (not committed)
+- **Block:** none
+
+Pistol-hit crash at `SkyrimSE.exe+06AEF73` (`Actor::IsBlocking`, ID 37952, on null), a player 2026-11-08: CIF 2.0.7's `SetDeferredHit` (`DeferredHit.hpp`, GPL-3.0) gets a null victim from `GetValidReference` when the hit actor has already been torn down (FormID 0 / deleted), then calls `victim->IsBlocking()` anyway; still in 2.0.9. 16 bytes at `+0x29A1C` send the rejected target to the function's own exit `+0x29DF9` (= upstream's missing `if (!victim) return;`). MO2 mod *Core Impact Framework - Removed Target Fix (Zenderal)* must outrank CIF, with a Wabbajack Include rule; rerun `tools/01` after a CIF update (md5-pinned), retire once upstream checks. Not ticked in Ultra yet; unverified in game
+
 - **Source:** `src/CoreImpactRemovedTargetFix/tools/01-patch-dll.py`. It is a byte patch that asserts every original
   byte. CIF is GPL-3.0 (source: `github.com/Seb263/SkyrimSE_CoreImpactFramework`), so this script is the published
   change.

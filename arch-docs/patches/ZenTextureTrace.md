@@ -1,5 +1,15 @@
 # ZenTextureTrace → `ZenTextureTrace.dll`
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `ZenTextureTrace.dll`
+- **Block:** none
+
+**Testing tool, not part of the list** (Wabbajack-ignored). Once a second logs placed objects within 6000 units whose diffuse/normal texture is not loaded on the GPU for 3 s+ (STUCK, with model/texture/plugin) and when it loads (RECOVERED). Built 2026-10-30 for intermittently untextured objects (files fine; suspect Theo's Render Pipeline 0.5.6 + NR). **Disable after use**
+
 **Testing tool, not part of the list.** MO2 mod `Zenderal - Texture Trace (testing)`, on the compiler's Ignore list.
 Source `src/ZenTextureTrace/`, built with its `build.cmd` (shares the CommonLibSSE-NG clone in `lib/`).
 

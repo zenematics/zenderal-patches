@@ -1,5 +1,15 @@
 # EVGModestyOff
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** MO2 mod `Zenderal - EVG Modesty Off` (4 OAR `user.json`, generated, not committed)
+- **Block:** none
+
+Curator's choice: EVG Conditional Idles' Modesty walks off for player and NPCs. They play for anyone wearing nothing with `ArmorCuirass`/`ClothingBody`, and many Enderal robes carry neither (Yuslan walked covering himself; player report 2026-11-13). Each `user.json` = the compatibility patch's winning `config.json` with `disabled: true`. Must outrank both EVG mods; Wabbajack NoMatchInclude. Rerun `tools/01` after an EVG update. Unverified in game
+
 - **Source:** `src/EVGModestyOff/tools/01-build-modesty-off.py` (generator; output not committed)
 - **Ships:** MO2 mod `Zenderal - EVG Modesty Off`, which holds four OAR `user.json` files and nothing else.
   Wabbajack `NoMatchInclude`. It must outrank `EVG Conditional Idles` and its compatibility patch, so in MO2's left

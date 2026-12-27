@@ -1,5 +1,15 @@
 # UnifiedWaterEnderal
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** generated `Zenderal - Vyn Full Extend.esp` (not committed)
+- **Block:** `0x800–0x8562`
+
+Bottled Shaders' Unified Water drops a distant chunk's whole LOD water and redraws only cells with CELL+LAND inside the WRLD bounds; 12,246 of Vyn's sea cells had neither (strips everywhere). Enderal's "Full Extend": flat LAND at Vyn's default −2048 for them (11,825 new CELLs, 421 base cells copied byte for byte) + Occlusion.esp's WRLD with `NAM0` widened to −96, −64. **Full plugin, not ESL. Load LAST, after Occlusion.esp; rerun tools 00→01 after a DynDOLOD run or any Vyn cell change.** Generated (binary). Verified in game together with `UnifiedWaterGridFix`
+
 - **Source:** `src/UnifiedWaterEnderal/` (generated: `tools/00-scan-vyn-water.py` → `tools/01-build-vyn-full-extend.py`)
 - **Ships:** `Zenderal - Vyn Full Extend.esp` (generated binary, not committed; MO2 mod `Zenderal - Vyn Full Extend`)
 - **FormID block:** `0x800–0x8562` (new CELL + LAND pairs; `0x6607` on added 2026-10-31; IDs of cells outside the

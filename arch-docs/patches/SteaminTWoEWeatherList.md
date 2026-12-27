@@ -1,5 +1,15 @@
 # SteaminTWoEWeatherList
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** generated `Root/enbseries/_weatherlist.ini` (not committed)
+- **Block:** none
+
+Steamin ENB under Bottled Shaders' **Effects 11** (reads `_weatherlist.ini` like ENB): adds the 19 in-play weathers Steamin never mapped — TWoE's FS auroras/desert/rain-fog/Thalgard…, Diverse Weathers' 5 new ones, Foggy Nights' fog. Runtime FormIDs are **load-order dependent** (FS = `07`: Skyrim.ccc's CC files load before it); `--check` verifies vs `skse64.log`. Rerun after load-order changes; sort above Steamin ENB. Unverified in game
+
 - **Source:** `src/SteaminTWoEWeatherList/tools/01-build-weatherlist.py`
 - **Ships:** a generated `Root/enbseries/_weatherlist.ini` (Steamin ENB's list + 19 IDs), MO2 mod
   `Zenderal - Steamin TWoE Weather List`. Not committed: it is Steamin's file with additions.

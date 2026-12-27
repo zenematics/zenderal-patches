@@ -1,5 +1,15 @@
 # FHRFirstPerson
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** generated OAR mod `Zenderal - FHR First Person` (1,503 clips, not committed)
+- **Block:** none
+
+FHR 2.4's mechanics live only in its 3rd-person clips (PIE annotations), and MCO Directional Power Attacks' `attackPowerStartInPlace` collapsed every 1st-person power attack to the standing one. Twins of all 1st-person OAR submods (SIGMA, SigmaJelly, JellyFish) per direction at priority +1,000,000,000: side/back/forward power attacks play the submod's own directional clip; FHR's directional tags at FHR's own timings, injected into the binary by `tools/hkx_annotate.py`. **Parry (v3):** back + light plays one of Enhanced 1stperson Parry Animation's parry moves (its loose clips, otherwise outranked by SIGMA) with FHR's window; the next attack while parried (`82A`/`811`) is the riposte carrying `$BackLight` + `$ParryKnockdown`. ~~Two PIE tags at the same time arrive as ONE event~~ — corrected 2026-11-10: the lost tags were strings at odd offsets (see the HKX string trap); the deployed clips still lose all 378 `$ParryKnockdown` and 168 `$FHFX`: **rerun `tools/01` and redeploy into Patch Collection**. Intro clips never touched (2H would play twice). Direction = moving that way with DMK = that direction or 0 (DMK is not sticky; Keytrace effects never appear, traced). **OAR keeps the playing replacement when a clip echoes unless that submod has `replaceOnEcho`** (the parry loop): set on all our submods + 96 `user.json` overrides of the twinned SIGMA/JellyFish submods. Side strip + short parry knockdown open (FHR's one-hit-spell contention suspected). Position in MO2 irrelevant; **rerun `tools/01` after any 1st-person anim, FHR or OAR config change.** Generated. Directional power attacks verified in game 2026-10-31; parry window verified in log (v3); v4 unverified
+
 - **Source:** `src/FHRFirstPerson/tools/` (`01-build-fhr-first-person.py`, `hkx_annotate.py`)
 - **Ships:** *(no plugin — generated OAR mod, MO2 mod `Zenderal - FHR First Person`, 1,503 clips / 35 MB, not committed)*
 - **FormID block:** _(none)_

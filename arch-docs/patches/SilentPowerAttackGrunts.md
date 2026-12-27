@@ -1,5 +1,15 @@
 # SilentPowerAttackGrunts
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** 8 loose `.fuz` (not committed)
+- **Block:** none
+
+Curator's taste: female player power-attack yells silenced; other grunts kept
+
 - **Source:** `src/SilentPowerAttackGrunts/`
 - **Ships:** *(no plugin — 8 loose `.fuz`, MO2 mod `Zenderal - Silent Power Attack Grunts`)*
 - **FormID block:** _(none)_

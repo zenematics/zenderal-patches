@@ -1,5 +1,15 @@
 # FogWoodDev
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Fog Wood Dev.esp` (MO2 mod `Zenderal - Fog Wood Dev (testing)`, Wabbajack Ignore)
+- **Block:** `0x800`
+
+**The curator's personal plugin, never shipped** (2026-11-20): one GLOB `ZFW_DevMode` = 1. While it is loaded, the Fog Wood script's `DevMode()` lets the console stay open during a run and god mode pass (`Immortal()` = god mode and no dev mode, at the dialogue global, the stone, `RogueTake`, the tick). `tools/01-deploy.py --enable` builds, deploys, adds the Ignore rule and ticks it in Ultra. Unverified in game
+
 - **Source:** `src/FogWoodDev/` (one hand-written GLOB; `tools/01-deploy.py` builds and deploys)
 - **Ships:** nothing. **The curator's personal plugin, never in the list:** `Zenderal - Fog Wood Dev.esp` (ESL, HEDR 1.7,
   masters Skyrim/Update/FS) in MO2 mod `Zenderal - Fog Wood Dev (testing)`, with a Wabbajack **Ignore** rule (the tool

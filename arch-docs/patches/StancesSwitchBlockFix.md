@@ -1,5 +1,15 @@
 # StancesSwitchBlockFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** recompiled `stances_script`
+- **Block:** none
+
+A stance key (F1–F4) sent `blockStart` + `blockStop` at once to refresh the idle; the stop is lost, so the player was left in a block no key held (ZenBlockReleaseFix logged one per key, 2026-11-12) and first-person dual daggers locked up. No block flick while both hands hold one-handed weapons. Forked from the Stances author's source; live copy in Patch Collection. Unverified in game
+
 - **Source:** `src/StancesSwitchBlockFix/Scripts/source/stances_script.psc` (the Stances mod's own shipped source,
   changes marked `; ZSB`)
 - **Ships:** *(no plugin)* recompiled `Scripts/stances_script.pex` (+ source). **Live copy in

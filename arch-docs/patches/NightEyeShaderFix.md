@@ -1,5 +1,15 @@
 # NightEyeShaderFix → `Zenderal - Night Eye Shader Fix.esp`
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Night Eye Shader Fix.esp`
+- **Block:** none
+
+Night Eye showed as active but brightened nothing (evLRise 2026-12-07): Bottled Shaders 2.0.9's Night Eye feature switches on only for MGEFs on a list hardcoded in its DLL (`06B10C:Skyrim.esm` + two non-Enderal ones; log `Resolved 1 listed Night Eye magic effects`), and the list's Night Eye is EGO's spell `000875` on EGO's own copy `000876`. **Owns** SPEL `000875` (effect → `06B10C`) and MGEF `06B10C` (= EGO's `000876`). Masters EGO. In Patch Collection; ticked in Ultra + co-op after the LEE tome fix. Generated. Unverified in game
+
 - **Status:** built and deployed into `Zenderal - Patch Collection` 2026-12-07, ticked in Ultra and
   `Ultra - Co-op (testing)` directly after `Zenderal - Legendary Enemies Tome Fix.esp` (any spot after EGO works). **Unverified in game.**
 - **Shape:** patch, ESL, HEDR 1.7, no new records. Two overrides: SPEL `000875:EGO`, MGEF `06B10C:Skyrim.esm`.

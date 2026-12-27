@@ -1,5 +1,15 @@
 # KataAffinities21
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - KataPUMB Affinities 2.1.esp` + `_00E_AffinityControl.pex`
+- **Block:** none
+
+KataPUMB's 24 affinities on Enderal 2.1: ported into 2.1's `_00E_AffinityControl` (`_GetScriptVersion` stays 1); **owns** `AffinityControl 01597B` (FS + 72 Kata properties). Needs the cleaned Kata copy `tools/02` generates (no `010AA2`, no skill-menu `.pex`); `tools/04` checks the Levelsystem popup's triggers. Generated. Unverified in game
+
 - **Source:** `src/KataAffinities21/` (generated: `tools/01-port-affinitycontrol.py`,
   `tools/02-build-cleaned-kata.py`, `tools/03-build-quest-override.py`)
 - **Ships:** `Zenderal - KataPUMB Affinities 2.1.esp` (ESL, HEDR 1.7) + `Scripts/_00E_AffinityControl.pex` (+ source)

@@ -1,5 +1,15 @@
 # OxygenMeterLoadFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** patched `oxygenMeter2.dll` (not committed)
+- **Block:** none
+
+Loading-screen crash at `oxygenMeter2.dll+0016FC3` (5 on the curator's PC): Nexus 195918's 1.7.104 rebuild (GPL-3.0) reads the PlayerCharacter singleton (ID 403521) unchecked in its breath-meter value function, and it is null during some loading screens. A 21-byte stub in int3 padding (`+0x955DB`) adds the null check and takes the function's own no-value exit `+0x1717E`. MO2 mod *Oxygen Meter 2 - Load Screen Fix (Zenderal)* directly above *Oxygen Meter 2 SKSE 1.7.104.0*, with a Wabbajack Include rule; rerun `tools/01` after an Oxygen Meter update (md5-pinned). Unverified in game
+
 - **Source:** `src/OxygenMeterLoadFix/tools/01-patch-dll.py`. It is a byte patch with every original byte asserted.
   The DLL is GPL-3.0, so this script is the published change.
 - **Ships:** MO2 mod *Oxygen Meter 2 - Load Screen Fix (Zenderal)*, which must **outrank** *Oxygen Meter 2 SKSE

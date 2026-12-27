@@ -1,5 +1,15 @@
 # HighPolyPlayerHead
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `ZenHighPolyPlayerHead.dll`
+- **Block:** none
+
+High Poly Head as the default head **for the player only**: each frame, a vanilla face part on the player (explicit or race default) becomes its HPH `00KLH_*` twin (player's NPC record + 3D); NPCs and every record untouched. Twin texture sets set to Enderal's in memory (FemaleHeadNord). Needs HPH. Verified in game (new game, 1.0.1). **1.1.1 (2026-10-27) acts only inside the race menu**: race/sex change (or menu open on a new game) = HPH twin + all sliders 0 (picking a race applies a preset, whose sliders only suit vanilla); picking a preset reverts to vanilla; 1.0 swapped on menu close over the presets (beta reports). Unverified in game
+
 - **Source:** `src/HighPolyPlayerHead/` (CommonLibSSE-NG SKSE plugin; `build.cmd`)
 - **Ships:** `SKSE/Plugins/ZenHighPolyPlayerHead.dll` + `ZenHighPolyPlayerHead.ini`, MO2 mod
   `Zenderal - High Poly Player Head`

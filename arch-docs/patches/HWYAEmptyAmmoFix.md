@@ -1,5 +1,15 @@
 # HWYAEmptyAmmoFix → `ZenHWYAEmptyAmmo.dll`
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `ZenHWYAEmptyAmmo.dll`
+- **Block:** none
+
+Firing the last bullet/arrow no longer crashes: HWYA's aim-pitch hook reads the equipped ammo unchecked during draw–follow-through, and the last shot unequips it (`HitWhereYouAim.dll+0x2551C`). Chains onto HWYA's hook at the aim-pitch call (ID 37356 +0xC3A, at kPostLoad); empty-ammo frames get only the game's ID 39880. Verified in game
+
 **Ships:** one SKSE plugin, MO2 mod `Zenderal - HWYA Empty Ammo Fix`. No plugin file, no edits to Hit Where You
 Aim. Source `src/HWYAEmptyAmmoFix/`, built with its `build.cmd` (shares the CommonLibSSE-NG clone in `lib/`).
 

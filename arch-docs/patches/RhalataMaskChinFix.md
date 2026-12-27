@@ -1,5 +1,15 @@
 # RhalataMaskChinFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** generated meshes, MO2 mod `Zenderal - Rhalata Mask Chin Fix` (not committed)
+- **Block:** none
+
+The First Seer's chin clipped through his mask (Puffer 2026-11-20): Pretty Enderal Armory's face-only Rhalata Voice mask (`02E533`, all 4 meshes) sits closer than FS's hood; his facegen chin is 0.22 outside it. Copies with the mask bulged out locally (≤ 0.53 units) wherever any wearer's face skin (25 male + female facegens, MO2's winning copies) comes within 0.175 of it; only moved vertices' position floats rewritten. Outranks Pretty in Ultra + co-op; Wabbajack NoMatchInclude. Rerun `tools/01` after a Pretty or wearer facegen update. Generated. Unverified in game
+
 - **Source:** `src/RhalataMaskChinFix/` (generated: `tools/01-build-rhalata-mask-chin-fix.py`)
 - **Ships:** MO2 mod `Zenderal - Rhalata Mask Chin Fix`, four generated meshes, not committed (they are Pretty's
   work, built from the user's own install). No plugin, so no manifest entry. **Must outrank Pretty Enderal Armory in

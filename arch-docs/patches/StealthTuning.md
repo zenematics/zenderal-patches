@@ -1,5 +1,15 @@
 # StealthTuning
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Stealth Tuning.esp`
+- **Block:** none
+
+Early sneaking was near impossible under EGO (player starts at Sneak 5, base value −19 → −13, searches drain 4× for up to 120 s). Keeps EGO's armor-noise/distance model; 7 GMSTs: base −16, light weight 1.0 → 0.6 indoors and out (Sneak skill/gear can't offset light up close: a fully stacked tester was seen until level 8), search drain 6, waits 60/30 s, EGO's sleep bonus. **Replaces `Enderal SE - Stealth Overhaul.esp` (disable it)**; settings are matched by EditorID, so a mod's *new* GMST of the same name still overrides. Masters EGO. Live copy in Patch Collection. Generated (`tools/00` scan → `01`). Unverified in game
+
 - **Source:** `src/StealthTuning/`
 - **Ships:** `Zenderal - Stealth Tuning.esp` (ESL; masters `Skyrim.esm`, `Update.esm`, FS, `Enderal SE - Gameplay Overhaul.esp`)
 - **FormID block:** none (7 GMST overrides)

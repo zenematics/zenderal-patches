@@ -1,5 +1,15 @@
 # NpcBubbleWards → `Zenderal - NPC Bubble Wards.esp`
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - NPC Bubble Wards.esp`
+- **Block:** none
+
+Curator's request (2026-11-19, tester report): NPCs cast Levin's Enderal Spell Ward Rework's fire-and-forget bubble, like the player (the rework, `WardsShellVariantEnderal.esp`, changes only the player's six ranks). **Owns** the 9 NPC ward SPELs: EGO's `NPCWard1`–`4` (`013018`/`072319`/`0211F0`/`07231B`), base `_01E`/`_10E_SpellSpellWard_NPC` (`048013`/`047FF5`), FS `_30E`–`_50E` (`00F4F9`/`FA`/`FD`): winners verbatim with the shell effects (`000800`/`000805` + `000803`), charge 0.3, duration/cost from the nearest player rank. **The combat AI picks its ward caster by WardPower + self + not hostile, never casting type** (SkyrimSE.exe 1.7.104: table `0x20B98D0`, lookup `0x832D20`). Masters EGO + the rework. Own MO2 mod, not ticked yet. Generated (`tools/00` scan → `01`). Unverified in game
+
 - **Status:** built 2026-11-19; the binary reads back as intended (9 fire-and-forget spells with the shell
   effects). xEdit not run. **Unverified in game.**
 - **Shape:** patch, ESL, HEDR 1.7, no new records. Nine SPEL overrides.

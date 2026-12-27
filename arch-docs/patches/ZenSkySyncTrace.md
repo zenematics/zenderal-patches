@@ -1,5 +1,15 @@
 # ZenSkySyncTrace
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `ZenSkySyncTrace.dll`
+- **Block:** none
+
+**Testing tool, not part of the list** (Wabbajack-ignored). Logs, read-only and every frame around lightning strikes, the sun, its directional light and the sun shadow light. Found that a strike tilts the light (not the sun) to ~85° for the 0.5 s flash, the cause `SkySyncLightningFix` fixes; **disable after use** (MO2 must be closed to change the profile)
+
 - **Source:** `src/ZenSkySyncTrace/` (CommonLibSSE-NG, AE through Address Library; `build.cmd`)
 - **Ships:** nothing. **Testing tool, not part of the list.** MO2 mod `Zenderal - Sky Sync Trace (testing)`, listed in
   `Zenderal.compiler_settings`' Ignore list so Wabbajack never compiles it in.

@@ -1,5 +1,15 @@
 # ZenWaterTrace
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `ZenWaterTrace.dll`
+- **Block:** none
+
+**Testing tool, not part of the list** (Wabbajack-ignored). Logs, read-only, every 500 ms (and in full on F11) which Unified Water LOD tiles are hidden or culled with a chunk node whose bound/multibound is out of view: Vyn's sea pops in and out with the camera although the cache is complete. Found the misaligned grid that `UnifiedWaterGridFix` fixes; **disabled 2026-10-28**
+
 - **Source:** `src/ZenWaterTrace/` (CommonLibSSE-NG, AE through Address Library; `build.cmd`)
 - **Ships:** nothing. **Testing tool, not part of the list.** MO2 mod `Zenderal - Water Trace (testing)`, listed in
   `Zenderal.compiler_settings`' Ignore list so Wabbajack never compiles it in.

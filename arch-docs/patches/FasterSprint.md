@@ -1,5 +1,15 @@
 # FasterSprint
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Faster Sprint.esp`
+- **Block:** none
+
+Sprint +92%, drain −50%; must load after EGO **and** `Dynamic Sprint.esp`; armed sprint needs SSMT_Fix `WieldingMovementTypeFixes=true`
+
 > Moved out of `CLAUDE.md` on 2026-10-13. Text is verbatim; `[verified]` marks and dates are as originally recorded.
 
 - **Source:** `src/FasterSprint/`

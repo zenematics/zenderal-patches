@@ -1,5 +1,15 @@
 # QuieterFires
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Quieter Fires.esp` (in Patch Collection)
+- **Block:** none
+
+18 world fire loops (campfires, embers, sconces, wall torches) +8 dB attenuation over RAO / Enderal's own campfire at 0 (2026-11-21: the Marketplace fire drowned the Pathless Hand's lines); torch in hand untouched. Generated (`tools/00` scan → `01`). Unverified in game
+
 - **Source:** `src/QuieterFires/`
 - **Ships:** `Zenderal - Quieter Fires.esp` (in `Zenderal - Patch Collection`, like Quieter Waterfalls)
 - **FormID block:** none (overrides only)

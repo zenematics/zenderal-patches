@@ -1,5 +1,15 @@
 # TreeLOD21Match
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** 5 re-matched + 85 built 3D tree LOD models (two MO2 mods, not committed)
+- **Block:** none
+
+`tools/02` (*Zenderal - Tree LOD 3D*) builds every remaining billboard tree's 3D LOD Arboreal's way: the full tree's **static** shapes (Enderal's skinned `BSTreeNode` trees carry static copies) under a `BSFadeNode`, no collision/animation/skin; 85 models, all 83 Vyn billboard types; its `BRIGHTEN` list doubles the leaf vertex colours (cap 1.0) of the near-black Meadow Ash, King's tree and rhododendron wide-bush LOD (the maroon ones; baked ~0.5–0.7 shading on dark leaves), as same-named copies outranking Arboreal. Run 01 → 02 → DynDOLOD. `tools/01`: Enderal 2.1 re-saved tree meshes, so their CRC32 changed and Arboreal Revived's 3D LOD stopped matching (106 tree types billboard-only). Copies a model under the 2.1 CRC32 **only if** 2.0 and 2.1 have identical vertex positions + triangles (checked against the 2.0 archives backup): Nehrimese aspens ×3, Enderalean `gkbcyrodil1/2` (9 TREE records); iced aspens changed shape, skipped. Also records why distant pines read black (source leaf textures ~20/255 × billboard vertex colour 0.5). Tick the mods, rerun DynDOLOD. Generated. Verified in game (Vyn LOD4 28,628 3D / 4 billboards)
+
 - **Source:** `src/TreeLOD21Match/` (generator `tools/01-match-tree-lod-crc.py`)
 - **Ships:** MO2 mod *Zenderal - Tree LOD 2.1 Match*: 5 generated 3D tree LOD models (copies of Enderal Arboreal
   Revived's, renamed; `tools/01`), and MO2 mod *Zenderal - Tree LOD 3D*: 85 3D tree LOD models built from the full

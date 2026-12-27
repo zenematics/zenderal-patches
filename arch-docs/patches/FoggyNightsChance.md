@@ -1,5 +1,15 @@
 # FoggyNightsChance
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** recompiled `FogNightScript.pex`
+- **Block:** none
+
+Curator's taste: Foggy Nights' fog on ~30% of nights. The mod forces `NightThickFog 000800` from a script (20:00 `SetActive` override, 07:00 release), no region lists; the fork rolls once per night (kept across loads) and tells night from morning by the hour. Sort ABOVE Foggy Nights for Enderal. Unverified in game
+
 - **Source:** `src/FoggyNightsChance/`
 - **Ships:** *(no plugin — one recompiled script)* `Scripts/FogNightScript.pex`
 - **MO2 mod:** `Zenderal - Foggy Nights Chance`, sorted **above** `Foggy Nights for Enderal` in `modlist.txt`

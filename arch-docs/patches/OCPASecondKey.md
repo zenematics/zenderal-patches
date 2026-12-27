@@ -1,5 +1,15 @@
 # OCPASecondKey
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `ZenOCPASecondKey.dll` + ini
+- **Block:** none
+
+A second One Click Power Attack key (default RT 281) next to OCPA's own (Mouse 4): on its press, OCPA's rules read from `OCPA.ini` and OCPA's actions (`ActionRightPowerAttack 0x13383` via ID 41557; attack-then-power-attack when jumping/blocking). OCPA untouched (its source is unlicensed). Unverified in game
+
 - **Source:** `src/OCPASecondKey/` (`src/main.cpp`, `build.cmd`; compiled DLL committed in `compiled/`)
 - **Ships:** `ZenOCPASecondKey.dll` + `ZenOCPASecondKey.ini`, MO2 mod `Zenderal - OCPA Second Key`
 - **FormID block:** _(none — no plugin)_

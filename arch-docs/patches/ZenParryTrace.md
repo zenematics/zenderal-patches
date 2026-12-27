@@ -1,5 +1,15 @@
 # ZenParryTrace
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `ZenParryTrace.dll`
+- **Block:** none
+
+**Testing tool, not part of the list.** Logs FHR's parry chain for the player: PIE/attack events per graph (1P/3P), FHR parry effects on/off, FHR effect applications and hits to/from the player; 1.3.0 also Reforged Directional Combat's arrows on every actor and the player's competing `ApplyCombatHitSpell` entries. Built 2026-10-31 for the first-person parry. **Disable after use**
+
 - **Source:** `src/ZenParryTrace/` (SKSE plugin, CommonLibSSE-NG, Address Library; `build.cmd`)
 - **Ships:** nothing. **Testing tool, not part of the list.** Deployed as the MO2 mod `Zenderal - Parry Trace (testing)`
   (`SKSE/Plugins/ZenParryTrace.dll`); disable it when the investigation is done.

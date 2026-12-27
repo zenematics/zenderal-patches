@@ -1,0 +1,97 @@
+# Record ownership and load/rerun rules
+
+**Whichever Zenderal plugin overrides a contested record owns it alone.** A second plugin of ours touching the same
+record silently wipes the first one's entries. Before overriding anything, look here, then grep `src/` and
+`arch-docs/patches/` for the FormID: this table lists the records declared as owned, not every record our patches
+override.
+
+When a patch takes ownership of a record, add it here and in the patch's own *Current summary*.
+
+## Owned records
+
+| Record | Owner |
+|---|---|
+| **Vendors, loot, recipes** | |
+| Vendor chests `102AD5`, `118050`, `05BCD6` (keep each `*_CustomMerchandise` hook) | [KataFixes](KataFixes.md) |
+| Sura's chest `05BCD7` | [SuraClaymoreFix](SuraClaymoreFix.md) |
+| The four `_00E_SpellBooksLoot*` lists, `02E_Scrolls 0905A5` | [MagicPatches](MagicPatches.md) |
+| The 16 `TVR_Tomes_Litem_*` lists holding granted spells' tomes | [Prophecy](Prophecy.md) |
+| The 14 `0?E_Beute*`/`Kampfitems` chest-loot lists, Loop's 8 gun recipes, the pack's 5 pistol recipes, blueprint list `137A06` | [FlintlockOverhaul](FlintlockOverhaul.md) |
+| The Elixir quest `01C82F:FS`, Mirell's recipe `01C84E` | [ElixirRatTailFix](ElixirRatTailFix.md) |
+| Fuse00's 4 Adventurer ARMO + 4 recipes, Grievous Rose's recipe `000813`, Soldier Cuirass `000810:Pretty Pyrean Armory.esp` | [ArmorBalance](ArmorBalance.md) |
+| **Races, NPCs, combat styles** | |
+| Playable races `013746`/`013748` and old `033899`/`033898`; the ARMAs that lost 2.1's races (4 EGO-won, 16 mod-defined) | [EGO21Compat](EGO21Compat.md) |
+| Qyranian racial ability `01EC66` | [HalfStarlingDS](HalfStarlingDS.md) |
+| Jespar `018A9A` | [JesparMerge](JesparMerge.md) |
+| Princess Aïsolôn `1003C5` | [StingAndRise](StingAndRise.md) |
+| The 14 set bosses' NPC records (DeathItem only) | [ProphecySets](ProphecySets.md) |
+| Lost Ones Revised - EGO Patch's 8 records, 11 skeleton archers, `csDraugrMissile 038A23`, `csDraugrMelee 000D0D` | [LostOneArcherAmmo](LostOneArcherAmmo.md) |
+| Wolf mount race `0450F7` | [WolfMountTurning](WolfMountTurning.md) |
+| Force of Nature's race `000837:Triumvirate` | [Prophecy](Prophecy.md) |
+| Dismembering Framework's 5 draugr + 18 wolf body-cap ARMAs | [LostOnesDismembering](LostOnesDismembering.md) |
+| Tunic addon `138036` | [MaleTunicFix](MaleTunicFix.md) |
+| The Eye of the Scarlett Night `0E1F17` | [ScarlettNightHoodFix](ScarlettNightHoodFix.md) |
+| **Perks, spells, effects** | |
+| Each reworked class PERK and its Hero Menu MESG (change both) | [PerkOverhaul](PerkOverhaul.md) |
+| `Traits_AbilityList 000002:Biggie Traits.esp` | [TraitsRework](TraitsRework.md) |
+| `AffinityControl 01597B` | [KataAffinities21](KataAffinities21.md) |
+| Triumvirate's Nightblade proc `335B4F` + its 6 effects, buff `335B49`, Draining Shroud `31C5BE`/`31C5C0`, Shadow Dance's dash MGEFs, totem MGEFs `3BE79E`/`3C89CF`/`35E36C` | [Prophecy](Prophecy.md) |
+| Eldritch Blast `19B465`/`419B32`, `ZP_FlintlockWeapons 000802` | [ReversalShadow](ReversalShadow.md) |
+| The 9 NPC ward spells (`013018`, `072319`, `0211F0`, `07231B`, `048013`, `047FF5`, `00F4F9`, `00F4FA`, `00F4FD`) | [NpcBubbleWards](NpcBubbleWards.md) |
+| Night Eye `000875`, `06B10C` | [NightEyeShaderFix](NightEyeShaderFix.md) |
+| EGO's `XionPowerStagger 001DBD`, Reforged Directional Combat's dispel perk `00082C` | [FHRDirectionalStripFix](FHRDirectionalStripFix.md) |
+| Reforged Directional Combat's arrow effects `801`/`802`/`804`/`805` | [FHRDirectionalFrequency](FHRDirectionalFrequency.md) |
+| EGO's `XionStagger 001D16` | [EnemyThreat](EnemyThreat.md) |
+| EGO's chaurus spit `06F6FE` | [PusBeetleFixes](PusBeetleFixes.md) |
+| Attack_MCO's `0870D6`, `0E3F3D` | [MCODirectionalPowerAttacks](MCODirectionalPowerAttacks.md) |
+| Kittytail's Penance/Retribution spells `0x81F`, `0x86B`, `0x869`, `0x86A` in `Ghostlight.esl` | [Necromancers](Necromancers.md) |
+| **World, weather, sound, settings** | |
+| 32 TWoE weathers Enderal ships without a sun | [DarkValleySunFix](DarkValleySunFix.md) |
+| Meditation worldspace's 18 cell headers | [MeditationWaterFix](MeditationWaterFix.md) |
+| Cell headers `001460` / `001F20` / `14B5A2` | [AncientRuinsWaterFix](AncientRuinsWaterFix.md) / [ReversalShadow](ReversalShadow.md) / [ClockworkThunder](ClockworkThunder.md) |
+| Interior cell headers `028E8B`, `0A5894`, `028441`, `043DEF` | [VeiledWomanStatues](VeiledWomanStatues.md) |
+| EPPI pull bar `0093EC` | [EppiShortcutLeverFix](EppiShortcutLeverFix.md) |
+| Myrad topic `12E0EC` and its flight responses | [MyradFlightPrice](MyradFlightPrice.md) |
+| Battle music `0773F1` | [NoCombatMusic](NoCombatMusic.md) |
+| Crit sound `0C06CE` / level-up sound `057B44` | [BloodyCritSound](BloodyCritSound.md) / [LevelUpSound](LevelUpSound.md) |
+| Read the Room's `SafeKeywords 00080A` | [ReadTheRoomEnderal](ReadTheRoomEnderal.md) |
+| Immersive Interactions' `AR_hugspouse 04252B` | [CompanionHugFix](CompanionHugFix.md) |
+
+## Forms other plugins or DLLs read by ID: never move
+
+| Form | Read by |
+|---|---|
+| Prophecy's `ZP_SetCount_* 0xB7B–0xB85` | Rage and Darkness DLLs, the turret script, ProphecySets |
+| Prophecy's `0xB21` | the Flintlock reload script (hardcoded) |
+| Prophecy's `ZP_SmiteEmpowered 0xB87` | Relentless Sword |
+| Fog Wood's and Pathless Hand's INFO IDs | voice file names carry them |
+
+Retired FormIDs are never reused; each patch doc lists its own.
+
+## Load-order anchors
+
+- **Vyn worldspace and cell headers form a chain.** Each forwards the previous winner, so inserting or moving one means
+  regenerating the ones after it: Last Watch Trapdoor Fix → EPPI Shortcut Lever Fix → Jespar Lean Fix → EVGAT Shipwreck
+  Fix (each directly after the one before). Goblins loads right after the last third-party Vyn cell editor, then Goblins
+  Dismembering, then Enemy Density. Necromancers loads right before `PG_1.esp`, and Necromancers Hall right after it.
+- **Zenderal - Vyn Full Extend.esp** loads after `Occlusion.esp`; rerun it after every DynDOLOD run.
+- **2.1 Levelsystem Cleanup** and **Unresolved References Cleanup** belong at the end of the load order.
+- **EGO 2.1 Compatibility** loads after DS Unique Races. Clockwork Thunder, Argent Verdict and Enemy Threat load after
+  Prophecy.
+
+## If you change A, rerun B
+
+| Changed | Rerun |
+|---|---|
+| Prophecy `tools/01` | ProphecyV3 `tools/01-build-layout.py` (its JSON holds every talent description); deploy it with the esp |
+| Knight of the Path | ProphecySets `tools/01`, then `02` |
+| Goblins `02` + `03` | EnemyDensity `01` + `02` |
+| Flintlock Overhaul's weapon list, or Magic Patches | ReversalShadow `02` |
+| Flintlock Overhaul `06` (musket ADS) | its `09` → `10` → `11` → `12`, MusketHandling `01` (barrel lines), ClockworkThunder `05` |
+| PistolRamrodReload `01` / `04` | its `07` and `08` |
+| Glow Be Gone Redone, or any new carrier shader | StingAndRise `03` (exclusion list) |
+| Any winning mesh | PG Patcher, then CollisionMoppFix `01` and ConvexPlanesFix `01` |
+| Any grass mesh | GrassLightingFix, GrassBounds `01`, then the NGIO cache |
+| A Vyn cell editor | Goblins `02` + `03`, EnemyDensity, Necromancers `02 --revise` → `03`, UnifiedWaterEnderal |
+| A master of the two cleanup plugins | Levelsystem21Cleanup, UnresolvedRefsCleanup (`00a` → `00b` → `01`) |
+| Any first-person animation, FHR or OAR config | FHRFirstPerson `01` |

@@ -1,5 +1,15 @@
 # Prophecy v3 (Constellation)
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** same `Zenderal - Prophecy.esp` (third archive) + `ZenProphecyUI.dll`
+- **Block:** none (v1's)
+
+**A/B test vs v1/v2.** The Prophecy power opens an SKSE Menu Framework window that draws each tree as a website-style constellation (generated symmetrical layout, `tools/01-build-layout.py` → `ZenProphecyUI.json`, **which carries every talent's description: rerun it after EVERY Prophecy `tools/01` run and deploy it with the esp** - Patch Collection 2.5 shipped the 2026-11-13 copy with the 2026-11-15 Nightblade esp, so the menu still told players the dash spends Darkness and costs 4); learning goes back to v1's `ZP_ProphecyMenu.TryLearn` via mod event `ZP_ProphecyLearn` (the script switches on `SKSE.GetPluginVersion("ZenProphecyUI")`). Unverified in game
+
 - **Source:** `src/ProphecyV3/` (DLL in `dll/`, layout generator in `tools/`, generated data in `data/`)
 - **Ships:** MO2 mod `Zenderal - Prophecy v3 (Constellation)`: v1's `Zenderal - Prophecy.esp`, scripts and assets,
   plus `SKSE/Plugins/ZenProphecyUI.dll` and `ZenProphecyUI.json`

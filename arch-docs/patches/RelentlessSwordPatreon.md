@@ -1,5 +1,15 @@
 # RelentlessSwordPatreon
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Relentless Sword.esp`
+- **Block:** `0x800–0x835`
+
+johnskyrim's Patreon "Zen" build; filename and `0x800–0x827` kept from the retired six-blade release so saves keep their swords. 1H Relentless Zen (2026-10-31): silver, the list's strongest 1H sword (45 / crit 34; `tools/00` checks it), and consecrates corpses it hits (contact copy of Prophecy's Consecrate Dead `0x832`–`0x833`; **masters Prophecy**; skeletons too since 2026-12-07: the copy still had the `MagicNoReanimate` refusal Prophecy dropped on 11-08). **Named "Relentless" since 2026-12-05** (Zen's boss sword), both forms: a forge reforges it 1H ↔ 2H for nothing else (`0x834`/`0x835`); the 2H `00082B` is its match, the list's strongest greatsword (44 / crit 23; `tools/00` checks both kinds), silver, same enchantment; both carry Prophecy's `ZP_SmiteEmpowered 0xB87`, so Smite places its ×1.3 copy (pillar 52, beams 13). **Zen is the only source** (curator, same day): the blueprint `826` (temple ref `827`, trader list `148ABE` override) and all 8 blueprint recipes are deleted, retired IDs; the other six blades stay in the plugin for saves that hold one, unobtainable. Unverified in game
+
 > Moved out of `CLAUDE.md` on 2026-10-13. Text is verbatim; `[verified]` marks and dates are as originally recorded.
 
 - **Source:** `src/RelentlessSwordPatreon/`

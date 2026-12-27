@@ -1,5 +1,15 @@
 # Undercity Water Fix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Undercity Water Fix.esp`
+- **Block:** none
+
+Grey sheets in the Ark Undercity pits (player video 2026-11-15) = Enderal's own `MurkyWater 062A72` (via `Water1024Murky 062A60`, nothing in the list overrides it), guessed to be Bottled Shaders' reflection: base record with reflectivity 0.55 → 0.1, also for ~20 other murky interiors. Own MO2 mod, needs ticking + Wabbajack Include. Generated. Verified in game 2026-11-15 (Meddok's Fishery)
+
 **Ships:** `Zenderal - Undercity Water Fix.esp` (ESL, HEDR 1.7, masters only Skyrim.esm / Update.esm / FS), MO2 mod
 `Zenderal - Undercity Water Fix`. **Status: verified in game 2026-11-15** (curator: the water at `coc UndercityBarracks3MeddoksFishery` is fixed).
 

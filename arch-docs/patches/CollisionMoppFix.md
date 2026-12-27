@@ -1,5 +1,15 @@
 # CollisionMoppFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** 138 generated meshes (not committed)
+- **Block:** none
+
+SkyParkour's ledge checks crashed the game (`EXCEPTION_BREAKPOINT` at `SkyrimSE.exe+0CC4904`, ID 67551 = Havok's MOPP VM, whose `int3` traps unknown opcodes) on 6 of Enderal's own meshes whose collision MOPP is cut short or jumps into the middle of an instruction: the Ark hanging street lamp `streetlamhanging01` (2 player crashes), scroll rack (2 paths), `ruins_24c`, `breadpile02`, `cart`, the Sun Temple beacon. One byte per mesh → `00` (return), leaf set unchanged (asserted); opcode table read from the VM. **Second fault (2026-11-09):** 11 well-formed MOPPs whose last leaf hands out a key past their compressed mesh's index list (engine decode read from ID 80699; nothing checks it): `EXCEPTION_ACCESS_VIOLATION` at `SkyrimSE.exe+10E675B` (ID 80713), first seen as Hit Where You Aim's crosshair ray through a desert Mangrove Fan Palm (key index 198 = the log's R14); 3 palms, 3 broken beacon pillars, Silvergrove door stairs, an Esrathir pillar, a creel, the Bank of Ark stair, an Ayleid ceiling. Each bad leaf → `00`, leaf set = old minus the bad keys (asserted). **Third fault (2026-11-13):** a leaf whose keys all name a triangle ≤ 1 vertex quantum wide (`THIN_QUANTA`); a camera sweep over SureAI's rug `rug_01.nif` (key `000C0061`, 0.001 wide) added an unfilled contact and the hit sort hit `07E98BB` (ConvexPlanesFix's stack overflow), twice in the Golden Mare Mill; 214 keys in 129 meshes closed. The player's two Hollow Hand `07E98BB` crashes were the door stairs' second-fault key `00040015` (fixed 11-09). **PG Patcher feed (2026-11-16):** a mesh whose PG copy is clean only because PG built it on ours is shipped as is ("fed"); dropping it let a PG rerun rebuild the Ark lamp broken (a player's ray-cast crash at `0B91E6F`, ID 62402, the ray MOPP walker: same opcodes). MO2 mod directly **above PG Patcher Output**; rerun `tools/01` after PG Patcher or any mesh mod change. Unverified in game
+
 - **Source:** `src/CollisionMoppFix/` (generated: `tools/01-fix-broken-mopp.py`)
 - **Ships:** *(no plugin — 146 generated meshes since 2026-11-13, MO2 mod `Zenderal - Collision MOPP Fix`)*
 - **FormID block:** _(none)_

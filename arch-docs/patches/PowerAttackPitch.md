@@ -1,5 +1,15 @@
 # PowerAttackPitch
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** Pandora patch `zpapitch`
+- **Block:** none
+
+Locked-on (TDM) power attacks swung over short enemies: TDM pitches the player torso → target torso (`uReticleAnchor` Body, the default: TDM needs no change) and Precision's `colis` bends Spine/Spine1/Spine2 by it (`Collision_PitchMult`), but ramps the bend in only on light-attack/block/bash starts. 23 modifiers run Precision's own ramp from every `attackPowerStart*` to `attackStop` (appended to RootModifierList `#2517`). Generated from Precision's installed Nemesis files; rerun after a Precision update. **Rerun Pandora with `zpapitch` ticked.** Unverified in game
+
 - **Source:** `src/PowerAttackPitch/Pandora_Engine/mod/zpapitch/` (`info.xml`, `patches/0_master.xml`, **generated**);
   `tools/01-build-patch.py` (reads Precision's installed Nemesis files, asserts the mechanism, writes the patch,
   self-checks it).
