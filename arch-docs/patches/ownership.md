@@ -14,7 +14,8 @@ When a patch takes ownership of a record, add it here and in the patch's own *Cu
 | **Vendors, loot, recipes** | |
 | Vendor chests `102AD5`, `118050`, `05BCD6` (keep each `*_CustomMerchandise` hook) | [KataFixes](KataFixes.md) |
 | Sura's chest `05BCD7` | [SuraClaymoreFix](SuraClaymoreFix.md) |
-| The four `_00E_SpellBooksLoot*` lists, `02E_Scrolls 0905A5`, trader lists `_00ETraderSpellBooksLevelB/C/D`, EGO's `_00E_FS_Forbidden_TraderSpellBooks_A-D`, Emberlord's 3 sell-all lists, `ZP_Apoc_Tomes_R050/R075/R100`, `ZP_Apoc_Scrolls`, Sunwright's two tome lists | [MagicPatches](MagicPatches.md) |
+| The four `_00E_SpellBooksLoot*` lists, `02E_Scrolls 0905A5`, trader lists `_00ETraderSpellBooksLevelB/C/D`, EGO's `_00E_FS_Forbidden_TraderSpellBooks_A-D`, Emberlord's 3 sell-all lists, `ZP_Apoc_Tomes_R050/R075/R100`, `ZP_Apoc_Scrolls` | [MagicPatches](MagicPatches.md) |
+| Sunwright's tome lists `000A06`, `000A07` | [MasterTomesPatch](MasterTomesPatch.md) |
 | Magic merchants' hooks `0302D4`, `0302D5`, `0302E3`, `0302ED`, `0302F0`, `0302F1`, `0302F4`, `0302F7`, `0302FE` and chests `01E893`, `024A7C`, `1C1E79`; Psionics stash `4C0D60:Triumvirate` | [MagicPatches](MagicPatches.md) |
 | Legendary Enemies' `LEE_RewardSpellTome_L01`–`L40` (`000F52`–`000F56`) | [LegendaryEnemiesTomeFix](LegendaryEnemiesTomeFix.md) |
 | The 16 `TVR_Tomes_Litem_*` lists holding granted spells' tomes | [Prophecy](Prophecy.md) |
@@ -78,8 +79,9 @@ Retired FormIDs are never reused; each patch doc lists its own.
   Dismembering, then Enemy Density. Necromancers loads right before `PG_1.esp`, and Necromancers Hall right after it.
 - **Zenderal - Vyn Full Extend.esp** loads after `Occlusion.esp`; rerun it after every DynDOLOD run.
 - **2.1 Levelsystem Cleanup** and **Unresolved References Cleanup** belong at the end of the load order.
-- **Magic Patches** loads after The Sunfire's Light and Triumvirate, and before Reversal Shadow, Prophecy and Unresolved
-  References Cleanup. **Legendary Enemies Tome Fix** loads directly after Legendary Enemies Enhanced.
+- **Magic Patches** loads after Apocalypse and Triumvirate, and before Reversal Shadow, Prophecy and Unresolved
+  References Cleanup. **Legendary Enemies Tome Fix** loads directly after Legendary Enemies Enhanced, and
+  **Master Tomes Patch** directly after Master Tomes - Sunfire's Light.
 - **EGO 2.1 Compatibility** loads after DS Unique Races. Clockwork Thunder, Argent Verdict and Enemy Threat load after
   Prophecy.
 
@@ -87,7 +89,8 @@ Retired FormIDs are never reused; each patch doc lists its own.
 
 | Changed | Rerun |
 |---|---|
-| Magic Patches | KataFixes `01`, LegendaryEnemiesTomeFix `01` (after its `24`), ReversalShadow `02`, UnresolvedRefsCleanup |
+| Apocalypse or Triumvirate (new version) | the Magic Patches chain, ApocalypseNaviFix `01` |
+| Magic Patches | MasterTomesPatch `01`, KataFixes `01`, LegendaryEnemiesTomeFix `01` (after its `24`), ReversalShadow `02`, UnresolvedRefsCleanup |
 | Prophecy `tools/01` | ProphecyV3 `tools/01-build-layout.py` (its JSON holds every talent description); deploy it with the esp |
 | Knight of the Path | ProphecySets `tools/01`, then `02` |
 | Goblins `02` + `03` | EnemyDensity `01` + `02` |

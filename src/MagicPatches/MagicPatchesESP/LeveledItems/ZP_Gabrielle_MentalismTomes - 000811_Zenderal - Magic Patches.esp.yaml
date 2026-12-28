@@ -1,0 +1,306 @@
+FormKey: 000811:Zenderal - Magic Patches.esp
+EditorID: ZP_Gabrielle_MentalismTomes
+Flags:
+- CalculateFromAllLevelsLessThanOrEqualPlayer
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 04DF91:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00570D:KataPUMB_SpellPackage.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 005713:KataPUMB_SpellPackage.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 005714:KataPUMB_SpellPackage.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 085662:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 085661:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0061A6:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00570E:KataPUMB_SpellPackage.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 005715:KataPUMB_SpellPackage.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0061AA:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 005716:KataPUMB_SpellPackage.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 085663:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0061AC:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 044E6B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0F768F:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0061B0:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 01FEBC:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00570F:KataPUMB_SpellPackage.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 005718:KataPUMB_SpellPackage.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 001E42:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0061B3:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13572B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 002233:KataPUMB_SpellPackage.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 001E3D:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 01EFCD:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00571A:KataPUMB_SpellPackage.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 01EFD6:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E17A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 008401:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1377A2:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0F7694:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 001CE2:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0061BA:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0F769B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0F7698:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0061C1:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 01FEBD:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 005711:KataPUMB_SpellPackage.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 005717:KataPUMB_SpellPackage.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 001EAE:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1377A5:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0061C2:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13572A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00571B:KataPUMB_SpellPackage.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 01EFD7:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E17B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E17C:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 008402:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00C098:KataPUMB_SpellPackage.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 008404:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 0061CB:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 41EC7F:Triumvirate - Mage Archetypes.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 0F7696:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 0061D0:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 03C52F:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 005712:KataPUMB_SpellPackage.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 005719:KataPUMB_SpellPackage.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 002230:KataPUMB_SpellPackage.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 03C52E:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 419B1F:Triumvirate - Mage Archetypes.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 1377A7:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 0061D1:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 135729:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 414A0E:Triumvirate - Mage Archetypes.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 00571C:KataPUMB_SpellPackage.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 046232:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 008403:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 03C52C:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 089705:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 20
+    Reference: 01EC52:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 20
+    Reference: 001DF9:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 20
+    Reference: 00080F:EGO - KataPUMB Spell Package.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0F7692:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0F7691:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0F7690:Skyrim.esm
+    Count: 1

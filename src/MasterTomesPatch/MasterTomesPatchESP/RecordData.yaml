@@ -1,0 +1,28 @@
+SpriggitSource:
+  PackageName: Spriggit.Yaml.Skyrim
+  Version: 0.40
+ModKey: Zenderal - Master Tomes Patch.esp
+GameRelease: EnderalSE
+ModHeader:
+  Flags:
+  - Small
+  Stats:
+    Version: 1.7
+  Author: Zenderal
+  Description: Fits Master Tomes - Sunfire's Light to the Zenderal list. Magister Sunwright's two tome lists without the spells EGO retired, plus Apocalypse's, Kata's and Triumvirate's Light Magic; every Master tome stays behind his quest. Load after Master Tomes - Sunfire's Light.esp.
+  MasterReferences:
+  - Master: Skyrim.esm
+    FileSize: 0
+  - Master: Update.esm
+    FileSize: 0
+  - Master: Enderal - Forgotten Stories.esm
+    FileSize: 0
+  - Master: KataPUMBSpellPack.esp
+    FileSize: 0
+  - Master: Triumvirate - Mage Archetypes.esp
+    FileSize: 0
+  - Master: Apocalypse - Magic of Skyrim.esp
+    FileSize: 0
+  - Master: Master Tomes - Sunfire's Light.esp
+    FileSize: 0
+  INTV: 1

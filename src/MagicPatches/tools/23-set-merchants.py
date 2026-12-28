@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 """Every spell sold only by chance gets a merchant who always stocks it (curator, 2026-12-05).
 
-After tools/15-22 gave each school's Master tomes one merchant, 73 spells could still only be bought by chance: low
+After Master Tomes Patch tools/01 and tools/19-22 gave each school's Master tomes one merchant, 73 spells could still only be bought by chance: low
 ranks of lines that never reach Master (left off the school merchants on purpose), Entropy lines below Master, the
 Mysticals and the Triumvirate bundles' Expert/Master tomes. The curator's placement: Novice/Apprentice in Riverville,
 Adept/Expert in Ark, and Psionics with the Shrouded Mage of the Drunken Bee ("Psionics is illegal"). Their old random
 sources (the shared trader lists) are left as they are: these merchants always have them, others may.
 
 New lists (UseAll + CalculateFromAllLevelsLessThanOrEqualPlayer; Level 1, Mysticals 20 as on Torius' list):
-  ZP_Tarhutie_Tomes 000804      on her hook Tarhutie_CustomMerchandise 0302F7 (Riverville; Light Magic, Elementalism)
-  ZP_Kurro_Tomes 000805         on his hook Kurro_CustomMerchandise 0302F4 (Riverville general store; Mentalism utility)
-  ZP_DrunkenBeeMage_Tomes 000806 in the Drunken Bee Shrouded Mage's chest 1C1E79 (Riverville; Psionics, Entropy)
-  ZP_Ora_Tomes 000807           on her hook OraSteinschlag_CustomMerchandise 0302E3 (Ark marketplace; Light Magic)
-  ZP_UndercityMage_Tomes 000808 on the Undercity Shrouded Mage's hook 0302F0 (Ark; Entropy, the forbidden Mysticals),
+  ZP_Tarhutie_Tomes 000814      on her hook Tarhutie_CustomMerchandise 0302F7 (Riverville; Light Magic, Elementalism)
+  ZP_Kurro_Tomes 000815         on his hook Kurro_CustomMerchandise 0302F4 (Riverville general store; Mentalism utility)
+  ZP_DrunkenBeeMage_Tomes 000816 in the Drunken Bee Shrouded Mage's chest 1C1E79 (Riverville; Psionics, Entropy)
+  ZP_Ora_Tomes 000817           on her hook OraSteinschlag_CustomMerchandise 0302E3 (Ark marketplace; Light Magic)
+  ZP_UndercityMage_Tomes 000818 on the Undercity Shrouded Mage's hook 0302F0 (Ark; Entropy, the forbidden Mysticals),
                                 which tools/24 writes: it appends this list there
-  ZP_Gabor_Tomes 000809         on his hook GaborGaboff_CustomMerchandise 0302D4 (Ark; the Light Magic Mysticals)
+  ZP_Gabor_Tomes 000819         on his hook GaborGaboff_CustomMerchandise 0302D4 (Ark; the Light Magic Mysticals)
 Overrides (this plugin owns them): 0302F4 and 0302E3 = Apocalypse's records (the winners) + the list; 0302D4 = Forgotten
 Stories' empty record + the list; chest 1C1E79 = Apocalypse's record + the list.
 
@@ -43,7 +43,7 @@ NL = '\n'
 
 # merchant: (list FormKey hex, EditorID, tomes (FormKey, spell, tier))
 MERCHANTS = {
-    'Tarhutie': ('000804', 'ZP_Tarhutie_Tomes', [
+    'Tarhutie': ('000814', 'ZP_Tarhutie_Tomes', [
     ('04DC92:Skyrim.esm', 'Circle of Protection (Rank I)', 'Novice'),
     ('135730:Skyrim.esm', 'Circle of Protection (Rank II)', 'Apprentice'),
     ('112679:Skyrim.esm', 'Life Absorption (Rank I)', 'Novice'),
@@ -59,7 +59,7 @@ MERCHANTS = {
     ('02A426:Skyrim.esm', 'Ice Breath (Rank I)', 'Novice'),
     ('12E135:Skyrim.esm', 'Ice Breath (Rank II)', 'Apprentice'),
     ]),
-    'Kurro': ('000805', 'ZP_Kurro_Tomes', [
+    'Kurro': ('000815', 'ZP_Kurro_Tomes', [
     ('000863:Enderal SE - Gameplay Overhaul.esp', 'Magelight (Rank I)', 'Novice'),
     ('000864:Enderal SE - Gameplay Overhaul.esp', 'Magelight (Rank II)', 'Novice'),
     ('00086C:Enderal SE - Gameplay Overhaul.esp', 'Magelight (Rank III)', 'Apprentice'),
@@ -73,7 +73,7 @@ MERCHANTS = {
     ('01EFD3:Enderal - Forgotten Stories.esm', 'Spectral Chest (Rank I)', 'Apprentice'),
     ('0F7695:Skyrim.esm', 'Water Breathing (Rank I)', 'Apprentice'),
     ]),
-    'Drunken Bee mage': ('000806', 'ZP_DrunkenBeeMage_Tomes', [
+    'Drunken Bee mage': ('000816', 'ZP_DrunkenBeeMage_Tomes', [
     ('137794:Skyrim.esm', 'Silence (Rank I)', 'Apprentice'),
     ('000877:Enderal SE - Gameplay Overhaul.esp', 'Night Eye', 'Apprentice'),
     ('118052:Skyrim.esm', 'Clairvoyance', 'Novice'),
@@ -86,7 +86,7 @@ MERCHANTS = {
     ('137449:Skyrim.esm', 'Summon Ancestor', 'Apprentice'),
     ('0E426B:Skyrim.esm', 'Summon Ghostly Wolf', 'Apprentice'),
     ]),
-    'Ora': ('000807', 'ZP_Ora_Tomes', [
+    'Ora': ('000817', 'ZP_Ora_Tomes', [
     ('0008A6:Enderal SE - Gameplay Overhaul.esp', 'Healing Aura (Rank I)', 'Adept'),
     ('0008A7:Enderal SE - Gameplay Overhaul.esp', 'Healing Aura (Rank II)', 'Expert'),
     ('001D0C:Enderal SE - Gameplay Overhaul.esp', 'Holy Sun Beam (Rank II)', 'Adept'),
@@ -94,7 +94,7 @@ MERCHANTS = {
     ('0008AD:Enderal SE - Gameplay Overhaul.esp', 'Resistance against Poison (Rank II)', 'Adept'),
     ('00ACAC:KataPUMBSpellPack.esp', 'Holy Veil', 'Expert'),
     ]),
-    'Undercity mage': ('000808', 'ZP_UndercityMage_Tomes', [
+    'Undercity mage': ('000818', 'ZP_UndercityMage_Tomes', [
     ('0083FF:Enderal SE - Gameplay Overhaul.esp', 'Banish (Rank II)', 'Adept'),
     ('008400:Enderal SE - Gameplay Overhaul.esp', 'Banish (Rank III)', 'Expert'),
     ('1379DE:Skyrim.esm', 'Death Breath (Rank III)', 'Adept'),
@@ -116,7 +116,7 @@ MERCHANTS = {
     ('001DFC:Enderal SE - Gameplay Overhaul.esp', 'Mindstorm (Mystical)', 'Mystical'),
     ('01EC51:Enderal - Forgotten Stories.esm', 'Purge (Mystical)', 'Mystical'),
     ]),
-    'Gabor': ('000809', 'ZP_Gabor_Tomes', [
+    'Gabor': ('000819', 'ZP_Gabor_Tomes', [
     ('001F84:Enderal SE - Gameplay Overhaul.esp', 'Lightblade (Mystical)', 'Mystical'),
     ('01EFE2:Enderal - Forgotten Stories.esm', 'Panacea (Mystical)', 'Mystical'),
     ]),

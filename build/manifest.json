@@ -36,6 +36,18 @@
       ]
     },
     {
+      "$comment": "Fits the Master Tomes quest mods to the list (so far Sunfire's Light 1.0.1: Sunwright's tome lists). Apart from Magic Patches because the quest mods load near the end of the list. Load directly after them. See arch-docs/patches/MasterTomesPatch.md.",
+      "name": "Zenderal - Master Tomes Patch",
+      "archiveName": "Zenderal - Master Tomes Patch",
+      "fomod": false,
+      "plugins": [
+        {
+          "yamlSource": "src/MasterTomesPatch/MasterTomesPatchESP",
+          "dest": "Zenderal - Master Tomes Patch.esp"
+        }
+      ]
+    },
+    {
       "$comment": "Kata-related fixes. (1) The magic-vendor chest merge - the three contested chests (Funkentanz 102AD5, Torius 118050, Tarhutie 05BCD6) overridden with EGO's record plus every loser's re-appended stock - 54 entries: Kata's 15 staves per chest, xxOpenSpells' 4 books, the Emberlord patch's 5 entries. Regenerate with src/KataFixes/tools/01-merge-vendor-chests.py; audit for new ones with 00-audit-vendor-conflicts.py. Does NOT master Leveling Redone (removed from the list 2026-10-14). (2) The recompiled Kata_Enderal_SpellPackageAddToLLists.pex (absorbed from the retired 'Zenderal - No Kata Debug Prompt' release): kills the debug prompt AND stops injecting the 29 spell lines duplicated between the two Kata packs; the mod folder MUST sort so it wins the loose-script file conflict with 'KataPUMB Magic Package'.",
       "name": "Zenderal - Kata Fixes",
       "archiveName": "Zenderal - Kata Fixes",

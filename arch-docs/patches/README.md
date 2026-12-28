@@ -12,7 +12,8 @@ summary* at the top of each doc is the short version, the rest is mechanism, his
 | Patch | What it does | Ships | Block |
 |---|---|---|---|
 | [`RelentlessSwordPatreon`](RelentlessSwordPatreon.md) | Relentless, Zen's silver boss sword (1H and 2H, reforgeable); consecrates corpses it hits, empowers Smite | `Zenderal - Relentless Sword.esp` | `0x800–0x835` |
-| [`MagicPatches`](MagicPatches.md) | All magic balance: costs and fever, schools, duplicates as ranks, which merchant sells what, weapon enchants, Healing Aura | `Zenderal - Magic Patches.esp` + 2 `.pex` + SPID ini | `0x800–0x80F` |
+| [`MagicPatches`](MagicPatches.md) | All magic balance: costs and fever, schools, duplicates as ranks, which merchant sells what, weapon enchants, Healing Aura | `Zenderal - Magic Patches.esp` + 3 `.pex` + SPID ini | `0x800–0x819` |
+| [`MasterTomesPatch`](MasterTomesPatch.md) | Fits the Master Tomes quest mods to the list (Sunfire's Light so far) | `Zenderal - Master Tomes Patch.esp` | none |
 | [`KataFixes`](KataFixes.md) | Merges the contested vendor chests; dedupes Kata spell packs | `Zenderal - Kata Fixes.esp` + `.pex` | none |
 | [`SkipPrologue`](SkipPrologue.md) | One `MQ01.SetStage(130)` lands the player at Jespar's camp | `Zenderal - Skip The Prologue.esp` | `0x800–0x802` |
 | [`FasterSprint`](FasterSprint.md) | Sprint +92%, drain -50% | `Zenderal - Faster Sprint.esp` | none |

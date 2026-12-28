@@ -11,8 +11,9 @@ Description:
 BaseCost: 37
 Flags:
 - ManualCostCalc
+ChargeTime: 0.5
 CastType: FireAndForget
-HalfCostPerk: 0C44CA:Skyrim.esm
+HalfCostPerk: 0C44C7:Skyrim.esm
 Effects:
 - BaseEffect: 0347A5:Apocalypse - Magic of Skyrim.esp
   Data:

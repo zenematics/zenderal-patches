@@ -8,7 +8,7 @@ is hers alone (tools/24); no quest lock, the Master tier opens at Level 15. Triu
 SisterEnvy_CustomMerchandise 0302ED stay with her (curator's Torius rule: she is the only merchant for six
 Triumvirate Shadow spells); tools/23 flattens them to their tomes so they are always in stock.
 
-  ZP_SisterEnvy_PsionicsTomes 000802 (new, UseAll + CalculateFromAllLevelsLessThanOrEqualPlayer): TOMES below.
+  ZP_SisterEnvy_PsionicsTomes 000812 (new, UseAll + CalculateFromAllLevelsLessThanOrEqualPlayer): TOMES below.
     Novice-Expert at Level 1, Master 15.
   _00E_Merchant_Rhalata_SisterEnvyContainer 01E893 (override, this plugin owns it): EGO's record (the winner) minus the
     seven tome lists she shared (trader A-C, EGO's Forbidden A-D, which the Shrouded Mages keep), plus 000802.
@@ -29,7 +29,7 @@ REF = os.path.join(ROOT, 'reference')
 ESP = os.path.join(ROOT, 'src', 'MagicPatches', 'MagicPatchesESP')
 LI = os.path.join(ESP, 'LeveledItems')
 ME = 'Zenderal - Magic Patches.esp'
-ENVY_LIST = f'000802:{ME}'
+ENVY_LIST = f'000812:{ME}'
 LEVEL = {'Novice': 1, 'Apprentice': 1, 'Adept': 1, 'Expert': 1, 'Master': 15}
 PSI_PERKS = {'0F2CA9': 'Novice', '0C44C3': 'Apprentice', '0C44C4': 'Adept', '0C44C5': 'Expert', '0C44C6': 'Master'}
 CHEST_DROP = {'118209:Skyrim.esm', '11820A:Skyrim.esm', '1376C8:Skyrim.esm', '01E90D:Enderal - Forgotten Stories.esm',
@@ -139,7 +139,7 @@ NL = '\n'
 lv = (f'FormKey: {ENVY_LIST}{NL}EditorID: ZP_SisterEnvy_PsionicsTomes{NL}Flags:{NL}'
       f'- CalculateFromAllLevelsLessThanOrEqualPlayer{NL}- UseAll{NL}Entries:{NL}'
       + ''.join(f'- Data:{NL}    Level: {LEVEL[tier]}{NL}    Reference: {fk}{NL}    Count: 1{NL}' for fk, _, tier in TOMES))
-with open(os.path.join(LI, f'ZP_SisterEnvy_PsionicsTomes - 000802_{ME}.yaml'), 'w', encoding='utf-8', newline='') as f:
+with open(os.path.join(LI, f'ZP_SisterEnvy_PsionicsTomes - 000812_{ME}.yaml'), 'w', encoding='utf-8', newline='') as f:
     f.write(lv)
 
 # Her chest: EGO's record (the load-order winner) minus the shared tome lists, plus hers.

@@ -11,6 +11,7 @@ Description:
 BaseCost: 12
 Flags:
 - ManualCostCalc
+ChargeTime: 0.5
 CastType: Concentration
 TargetType: Aimed
 HalfCostPerk: 0F2CA8:Skyrim.esm

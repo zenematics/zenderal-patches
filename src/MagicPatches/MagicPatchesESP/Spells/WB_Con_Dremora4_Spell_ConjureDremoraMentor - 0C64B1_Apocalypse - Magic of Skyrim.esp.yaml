@@ -17,7 +17,7 @@ ChargeTime: 3
 CastType: FireAndForget
 TargetType: TargetLocation
 Range: 16
-HalfCostPerk: 0C44BE:Skyrim.esm
+HalfCostPerk: 0C44BD:Skyrim.esm
 Effects:
 - BaseEffect: 08BCF4:Apocalypse - Magic of Skyrim.esp
   Data:

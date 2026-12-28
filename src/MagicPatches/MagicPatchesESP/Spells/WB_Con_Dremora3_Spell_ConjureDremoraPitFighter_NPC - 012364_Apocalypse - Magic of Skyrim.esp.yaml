@@ -12,6 +12,7 @@ BaseCost: 100
 Flags:
 - ManualCostCalc
 - NoAbsorbOrReflect
+ChargeTime: 0.5
 CastType: FireAndForget
 TargetType: TargetLocation
 Range: 24

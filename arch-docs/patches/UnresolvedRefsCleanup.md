@@ -163,3 +163,8 @@ applied to just these four records:
 Every other Apocalypse/Triumvirate record this plugin overrides is byte-identical between 1.x and 2.0, and 2.0
 introduces no new missing reference (its new `0493DF:Skyrim.esm` is Enderal 2.1's Mental Expert fever effect). The
 next full rerun should reproduce these four results.
+
+## Apocalypse 2.1.0 (2026-12-28)
+
+Without a full regeneration, 4 MGEFs were brought in line with their new winners: `0F217F` (2.1.0's MinimumSkillLevel 75,
+minus the missing `09E0C9`), and `085582`, `020FD4`, `085576`, now named Create Illusion like Magic Patches' copies.

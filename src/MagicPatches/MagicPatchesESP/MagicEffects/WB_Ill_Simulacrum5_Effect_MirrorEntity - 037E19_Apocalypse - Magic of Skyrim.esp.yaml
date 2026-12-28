@@ -83,7 +83,7 @@ Conditions:
     MutagenObjectType: GetDeadConditionData
 - MutagenObjectType: ConditionFloat
   Data:
-    MutagenObjectType: HasKeywordConditionData
+    MutagenObjectType: HasMagicEffectKeywordConditionData
     Keyword: DEAD08:Update.esm
 - MutagenObjectType: ConditionFloat
   Data:

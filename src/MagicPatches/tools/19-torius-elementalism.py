@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """Torius Flamedrink (Sun Temple) sells Elementalism, Sunwright's shape (curator, 2026-12-05).
 
-Like Magister Adrian Sunwright's Light Magic (tools/15): every Master Elementalism spell players can get, the lower ranks
+Like Magister Adrian Sunwright's Light Magic (Master Tomes Patch tools/01): every Master Elementalism spell players can get, the lower ranks
 of those lines, his other Elementalism tomes, and no Novice/Apprentice spell that is not a rank of a line. Master
 Elementalism is his alone (tools/24 takes it out of every other source); no quest lock, the Master tier opens at Level 15
 as on the trader lists. Curator's choices: Mystical tomes only if Elementalism (Blizzard, Cannonade, Thunderclap), and
 Triumvirate's tome bundles stay at Torius as they are (he is their only merchant; that keeps its Druid/Shaman Light
 Magic and Mentalism spells and the Cleric holy fire, Solar Ray and Holy Fire included).
 
-  ZP_Torius_ElementalismTomes 000800 (new, UseAll + CalculateFromAllLevelsLessThanOrEqualPlayer): TOMES below.
+  ZP_Torius_ElementalismTomes 000810 (new, UseAll + CalculateFromAllLevelsLessThanOrEqualPlayer): TOMES below.
     Novice-Expert at Level 1, Master 15 (the trader lists' A-C and D levels), Mystical 20 (EGO's Mystical list).
   TuriousFlammentrunk_CustomMerchandise 0302FE (override): Triumvirate's record with its bundles replaced by their tomes
-    (always in stock), + 000800.
+    (always in stock), + 000810.
 Kata Fixes' tools/01 takes the shared trader lists A-D, Mark/Return and EGO's Mystical list out of his chest 118050.
 
 TOMES was taken from the website importer's trace of the installed list plus this branch (2026-12-05): Torius' former
@@ -30,7 +30,7 @@ REF = os.path.join(ROOT, 'reference')
 ESP = os.path.join(ROOT, 'src', 'MagicPatches', 'MagicPatchesESP')
 LI = os.path.join(ESP, 'LeveledItems')
 ME = 'Zenderal - Magic Patches.esp'
-TORIUS_LIST = f'000800:{ME}'
+TORIUS_LIST = f'000810:{ME}'
 # Curator (2026-12-05): two Master tomes are not sold at all, only carried by one enemy each (tools/24 strips them from
 # every list): Chain Lightning III by Myths and Legends VI's Seeker DLC2EncSeeker01, Fireball III by EGO's dragon
 # _40E_Drache 127B47. They stay in TOMES (still asserted) but are left out of Torius' list.
@@ -186,7 +186,7 @@ NL = '\n'
 lv = (f'FormKey: {TORIUS_LIST}{NL}EditorID: ZP_Torius_ElementalismTomes{NL}Flags:{NL}'
       f'- CalculateFromAllLevelsLessThanOrEqualPlayer{NL}- UseAll{NL}Entries:{NL}'
       + ''.join(f'- Data:{NL}    Level: {LEVEL[tier]}{NL}    Reference: {fk}{NL}    Count: 1{NL}' for fk, _, tier in SOLD))
-with open(os.path.join(LI, f'ZP_Torius_ElementalismTomes - 000800_{ME}.yaml'), 'w', encoding='utf-8', newline='') as f:
+with open(os.path.join(LI, f'ZP_Torius_ElementalismTomes - 000810_{ME}.yaml'), 'w', encoding='utf-8', newline='') as f:
     f.write(lv)
 
 hook = glob.glob(os.path.join(REF, 'mods', 'TriumvirateEnderalPatch', 'LeveledItems',

@@ -13,9 +13,9 @@ Not in her list, on purpose (curator's enemy/quest-only rule, tools/24 keeps the
     _00E_NQ29_BossChest 14BECE, which Prophecy owns (and loads after this plugin): they stay that quest's reward.
   Summon Gargoyle Guardian - carried by Gargoyles in Enderal's boss (aaaDLC1EncGargoyleBoss1).
 
-  ZP_Aurora_EntropyTomes 000803 (new, UseAll + CalculateFromAllLevelsLessThanOrEqualPlayer): TOMES below.
+  ZP_Aurora_EntropyTomes 000813 (new, UseAll + CalculateFromAllLevelsLessThanOrEqualPlayer): TOMES below.
     Novice-Expert at Level 1, Master 15.
-  _00E_Merchant_FS_NQ07_Aurora 024A7C (override, this plugin owns it): EGO's record (the winner) + 000803.
+  _00E_Merchant_FS_NQ07_Aurora 024A7C (override, this plugin owns it): EGO's record (the winner) + 000813.
 Kata Fixes' script stops injecting Death Beam VI and Ritual of the Damned (Kata Magic Package). TOMES came from the
 website importer's trace (2026-12-05); each row's spell name, school (Conjuration half-cost perk = Entropy) and tier
 are asserted.
@@ -32,7 +32,7 @@ REF = os.path.join(ROOT, 'reference')
 ESP = os.path.join(ROOT, 'src', 'MagicPatches', 'MagicPatchesESP')
 LI = os.path.join(ESP, 'LeveledItems')
 ME = 'Zenderal - Magic Patches.esp'
-AURORA_LIST = f'000803:{ME}'
+AURORA_LIST = f'000813:{ME}'
 LEVEL = {'Novice': 1, 'Apprentice': 1, 'Adept': 1, 'Expert': 1, 'Master': 15}
 ENT_PERKS = {'0F2CA7': 'Novice', '0C44BB': 'Apprentice', '0C44BC': 'Adept', '0C44BD': 'Expert', '0C44BE': 'Master'}
 CHEST_DROP = set()
@@ -150,7 +150,7 @@ NL = '\n'
 lv = (f'FormKey: {AURORA_LIST}{NL}EditorID: ZP_Aurora_EntropyTomes{NL}Flags:{NL}'
       f'- CalculateFromAllLevelsLessThanOrEqualPlayer{NL}- UseAll{NL}Entries:{NL}'
       + ''.join(f'- Data:{NL}    Level: {LEVEL[tier]}{NL}    Reference: {fk}{NL}    Count: 1{NL}' for fk, _, tier in TOMES))
-with open(os.path.join(LI, f'ZP_Aurora_EntropyTomes - 000803_{ME}.yaml'), 'w', encoding='utf-8', newline='') as f:
+with open(os.path.join(LI, f'ZP_Aurora_EntropyTomes - 000813_{ME}.yaml'), 'w', encoding='utf-8', newline='') as f:
     f.write(lv)
 
 # Her chest: EGO's record (the load-order winner; no tome list in it but her hook) plus her list.

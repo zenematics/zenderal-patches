@@ -2,7 +2,7 @@
 """Master Light Magic tomes are Sunwright's alone, after his quest (curator, 2026-12-05).
 
 The Sunfire's Light locks Sunwright's Master list (_SFL_Sunwright_MasterTomes 000A07) behind a none-chance global
-until his quest is done; tools/15 puts every Master Light Magic spell the list makes obtainable into it. This step takes
+until his quest is done; Master Tomes Patch tools/01 puts every Master Light Magic spell the list makes obtainable into it. This step takes
 those tomes out of every other source, so the quest is the only way to them:
 
   - every leveled list this plugin writes (the trader lists _00ETraderSpellBooksLevelB-D, Emberlord's three, the four
@@ -19,8 +19,7 @@ container, Kata's cheat FormList, Prophecy's TVR_Tomes_Litem_All (in no merchant
 Apocalypse's FormLists, ritual lists and unplaced school chests. The website's importer (zen-site-v1) traces every
 source and shows these tomes as Sunwright-only.
 
-Mystic Wind is not in the set: Apocalypse makes it an Apprentice tome (WB R025, 37 Mana here), only its half-cost perk
-says Master.
+Mystic Wind is not in the set: it is an Apprentice spell (since Apocalypse 10.4.1 its half-cost perk says so too).
 """
 import glob
 import json
@@ -33,12 +32,12 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 REF = os.path.join(ROOT, 'reference', 'mods')
 ESP = os.path.join(ROOT, 'src', 'MagicPatches', 'MagicPatchesESP')
 LI = os.path.join(ESP, 'LeveledItems')
-SFL, KSP, APO = "The Sunfire's Light.esp", 'KataPUMBSpellPack.esp', 'Apocalypse - Magic of Skyrim.esp'
+SFL, KSP, APO = "Master Tomes - Sunfire's Light.esp", 'KataPUMBSpellPack.esp', 'Apocalypse - Magic of Skyrim.esp'
 TVR, FS = 'Triumvirate - Mage Archetypes.esp', 'Enderal - Forgotten Stories.esm'
 ME = 'Zenderal - Magic Patches.esp'
 # Each merchant's own list: its exclusive tomes stay there and only there.
-KEEPERS = {'Sunwright': f'000A07_{SFL}.yaml', 'Torius': f'000800_{ME}.yaml', 'Gabrielle': f'000801_{ME}.yaml',
-           'Sister Envy': f'000802_{ME}.yaml', 'Aurora': f'000803_{ME}.yaml'}
+KEEPERS = {'Sunwright': f'000A07_{SFL}.yaml', 'Torius': f'000810_{ME}.yaml', 'Gabrielle': f'000811_{ME}.yaml',
+           'Sister Envy': f'000812_{ME}.yaml', 'Aurora': f'000813_{ME}.yaml'}
 
 # Sunwright: tome -> spell, every Master Light Magic spell players can get (the website's Light Magic page, 2026-12-05)
 SUNWRIGHT = {
@@ -68,7 +67,7 @@ FOREIGN = [
     ('Apocalypse', '0302F0', FS, 1),
 ]
 # lists appended to a FOREIGN list once it is rebuilt: the Undercity Shrouded Mage's always-stocked tomes (tools/23)
-APPEND = {'0302F0': f'000808:{ME}'}
+APPEND = {'0302F0': f'000818:{ME}'}
 # containers of other plugins to override the same way: (reference tree, FormKey hex, plugin, tomes expected in it)
 FOREIGN_CONT = [
     # Triumvirate 2.0's Cleric Psionics stash in the Sun Temple's secret vault (FSSuntempleYeroCave): Exodus out, the
@@ -99,10 +98,11 @@ def save(path, t):
         f.write(t)
 
 
-# Sunwright's Master list (tools/15) must hold every one of his.
-sun = read(glob.glob(os.path.join(LI, f'* - {KEEPERS["Sunwright"]}'))[0])
+# Sunwright's Master list (Master Tomes Patch tools/01) must hold every one of his.
+sun = read(glob.glob(os.path.join(ROOT, 'src', 'MasterTomesPatch', 'MasterTomesPatchESP', 'LeveledItems',
+                                  f'* - {KEEPERS["Sunwright"]}'))[0])
 missing = [n for fk, n in SUNWRIGHT.items() if f'Reference: {fk}' not in sun]
-assert not missing, f'not in Sunwright\'s Master list, rerun tools/15: {missing}'
+assert not missing, f'not in Sunwright\'s Master list, rerun Master Tomes Patch tools/01: {missing}'
 # Torius (tools/19): his Master Elementalism tomes are ZP_Torius_ElementalismTomes' Level-15 entries.
 tor = read(glob.glob(os.path.join(LI, f'* - {KEEPERS["Torius"]}'))[0])
 TORIUS = {m.group(1): 'Master Elementalism' for m in re.finditer(r'Level: 15\r?\n    Reference: (.+?)\r?$', tor, re.M)}

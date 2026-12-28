@@ -13,6 +13,7 @@ Flags:
 - ManualCostCalc
 - IgnoreResistance
 - NoAbsorbOrReflect
+ChargeTime: 3
 CastType: Concentration
 HalfCostPerk: 0C44BE:Skyrim.esm
 Effects:

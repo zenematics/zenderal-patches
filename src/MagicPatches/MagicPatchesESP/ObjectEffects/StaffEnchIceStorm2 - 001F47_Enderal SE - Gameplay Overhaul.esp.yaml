@@ -1,0 +1,20 @@
+FormKey: 001F47:Enderal SE - Gameplay Overhaul.esp
+EditorID: StaffEnchIceStorm2
+Name:
+  TargetLanguage: English
+  Value: Ice Storm
+EnchantmentCost: 95
+CastType: FireAndForget
+EnchantmentAmount: 95
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.5
+Effects:
+- BaseEffect: 000802:Zenderal - Magic Patches.esp
+  Data:
+    Magnitude: 41
+    Area: 15
+- BaseEffect: 0B729F:Skyrim.esm
+  Data:
+    Magnitude: 50
+    Duration: 4

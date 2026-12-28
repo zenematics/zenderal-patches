@@ -9,7 +9,7 @@ Model:
 BookText:
   TargetLanguage: English
   Value: >-
-    <font face'$HandwrittenFont'><font size='40'><p align='center'>
+    <font face='$HandwrittenFont'><font size='40'><p align='center'>
 
     Blood For Blood
 Keywords:

@@ -8,7 +8,7 @@
 - **Ships:** rebuilt Apocalypse `.esp` (hotfix)
 - **Block:** none
 
-Drops the `012FB4` NAVI that deleted a Forgotten Temple floor tile; retire once `enderal-mods` drops it. **A same-name copy that outranks Apocalypse - Enderal Patch: rerun its tool after every Apocalypse update, or it masks the update** (2.0 was masked until 2026-12-04)
+Drops the `012FB4` NAVI that deleted a Forgotten Temple floor tile; retire once `enderal-mods` drops it. **A same-name copy that outranks Apocalypse - Enderal Patch: rerun its tool after every Apocalypse update, or it masks the update** (2.0 was masked until 2026-12-04, 2.1.0 on 2026-12-28; 2.1.0 still carries the NAVI)
 
 > Moved out of `CLAUDE.md` on 2026-10-13. Text is verbatim; `[verified]` marks and dates are as originally recorded.
 

@@ -8,10 +8,10 @@ hers alone (tools/24); no quest lock, the Master tier opens at Level 15 as on th
 Mentalism. Mark and Return stay in her chest (she is their only merchant), and so do the xxOpenSpells books (Ondusi's
 Key). Equilibrium I-III have no half-cost perk (no tier) and stay.
 
-  ZP_Gabrielle_MentalismTomes 000801 (new, UseAll + CalculateFromAllLevelsLessThanOrEqualPlayer): TOMES below.
+  ZP_Gabrielle_MentalismTomes 000811 (new, UseAll + CalculateFromAllLevelsLessThanOrEqualPlayer): TOMES below.
     Novice-Expert and untiered at Level 1, Master 15, Mystical 20.
   GabrielleFunkenfrst_CustomMerchandise 0302D5 (this plugin's since tools/16): its 17 Apocalypse Expert Elementalism and
-    Light Magic tomes out (they stay at Sunwright and in loot), 000801 in.
+    Light Magic tomes out (they stay at Sunwright and in loot), 000811 in.
 Kata Fixes' tools/01 takes the shared trader lists A-D, EGO's Mystical list and the Emberlord patch's five sell-all
 lists out of her chest 102AD5; Kata Fixes' script stops injecting Fire, Frost and Shock Shield V and Lightborn Recital
 III (;ZP-REMOVE), which reached merchants and loot only that way.
@@ -33,7 +33,7 @@ REF = os.path.join(ROOT, 'reference')
 ESP = os.path.join(ROOT, 'src', 'MagicPatches', 'MagicPatchesESP')
 LI = os.path.join(ESP, 'LeveledItems')
 ME = 'Zenderal - Magic Patches.esp'
-GABRIELLE_LIST = f'000801:{ME}'
+GABRIELLE_LIST = f'000811:{ME}'
 LEVEL = {'Novice': 1, 'Apprentice': 1, 'Adept': 1, 'Expert': 1, 'Master': 15, 'Mystical': 20, '': 1}
 MENT_PERKS = {'0F2CA6': 'Novice', '0C44B7': 'Apprentice', '0C44B8': 'Adept', '0C44B9': 'Expert', '0C44BA': 'Master'}
 
@@ -155,7 +155,7 @@ NL = '\n'
 lv = (f'FormKey: {GABRIELLE_LIST}{NL}EditorID: ZP_Gabrielle_MentalismTomes{NL}Flags:{NL}'
       f'- CalculateFromAllLevelsLessThanOrEqualPlayer{NL}- UseAll{NL}Entries:{NL}'
       + ''.join(f'- Data:{NL}    Level: {LEVEL[tier]}{NL}    Reference: {fk}{NL}    Count: 1{NL}' for fk, _, tier, _ in TOMES))
-with open(os.path.join(LI, f'ZP_Gabrielle_MentalismTomes - 000801_{ME}.yaml'), 'w', encoding='utf-8', newline='') as f:
+with open(os.path.join(LI, f'ZP_Gabrielle_MentalismTomes - 000811_{ME}.yaml'), 'w', encoding='utf-8', newline='') as f:
     f.write(lv)
 
 # Her hook (tools/16's output): every entry out, her list in. Asserted to be the 17 Apocalypse tomes and no Mentalism.
