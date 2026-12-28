@@ -16,7 +16,9 @@ plus the lower ranks Torius/Aurora stock and the quest merchant lacks. A Master-
 Rewards. Choices that handed out a retired tome give EGO's top rank of the same line: Fire -> Fireball III, Frost ->
 Frostwind III, Lightning -> Chain Lightning III. Each is one tome, once, so the two enemy-only spells stay unsold.
 EGO has no Master rank of Life Absorption: that choice of Sunwright's becomes Aegis (Rank IV). "Boon (Rank VI)" is
-named (Rank V), as EGO names the tome it gives.
+named (Rank V), as EGO names the tome it gives. Two of Isra's (curator, 2026-12-28): Deathstorm, whose base Enderal tome
+skips the perk check of EGO's Mystical one, becomes Chaos Nova III; Soil Elemental II, only Expert under EGO, becomes
+Summon Oorbâya II.
 
 The door. The Hollow Man's shop and the Pathless Hand build in the list both use the Undercity market's dead door 0CC545.
 Pathless Hand's next version moves The Honest Penny elsewhere (curator, 2026-12-28), so the door is Isra's: this cell
@@ -144,6 +146,10 @@ REWARDS = [  # tree, plugin, topic, choice text old -> new, tome old -> new, the
     ('WritingOnTheWall', TWW, '000DC9', 'Fire.', None, '13E3CD:Skyrim.esm', '13E3CE:Skyrim.esm', 'Fireball (Rank III)'),
     ('WritingOnTheWall', TWW, '000DCB', 'Frost.', None, '14485B:Skyrim.esm', '14485C:Skyrim.esm', 'Frostwind (Rank III)'),
     ('WritingOnTheWall', TWW, '000DCD', 'Lightning.', None, '134822:Skyrim.esm', '134821:Skyrim.esm', 'Chain Lightning (Rank III)'),
+    ('HollowMan', THM, '000B97', 'Deathstorm.', 'Chaos Nova (Rank III).', '1379E6:Skyrim.esm',
+     '02F2A5:Enderal - Forgotten Stories.esm', 'Chaos Nova (Rank III)'),
+    ('HollowMan', THM, '000B95', 'Summon Soil Elemental (Rank II).', 'Summon Oorbâya (Rank II).', '13793E:Skyrim.esm',
+     '13793F:Skyrim.esm', 'Summon Oorbâya (Rank II)'),
 ]
 for tree, plugin, topic, text, text2, old, new, spell in REWARDS:
     assert tome(new) == (spell, 'Master', False), tome(new)

@@ -15,7 +15,7 @@ When a patch takes ownership of a record, add it here and in the patch's own *Cu
 | Vendor chests `102AD5`, `118050`, `05BCD6` (keep each `*_CustomMerchandise` hook) | [KataFixes](KataFixes.md) |
 | Sura's chest `05BCD7` | [SuraClaymoreFix](SuraClaymoreFix.md) |
 | The four `_00E_SpellBooksLoot*` lists, `02E_Scrolls 0905A5`, trader lists `_00ETraderSpellBooksLevelB/C/D`, EGO's `_00E_FS_Forbidden_TraderSpellBooks_A-D`, Emberlord's 3 sell-all lists, `ZP_Apoc_Tomes_R050/R075/R100`, `ZP_Apoc_Scrolls` | [MagicPatches](MagicPatches.md) |
-| The quest merchants' lists: Sunwright `000A06`/`000A07`, Talia `000D64`/`000D65`, Isra `000B04`/`000B05`; five of their quests' reward topics | [MasterTomesPatch](MasterTomesPatch.md) |
+| The quest merchants' lists: Sunwright `000A06`/`000A07`, Talia `000D64`/`000D65`, Isra `000B04`/`000B05`; seven of their quests' reward topics | [MasterTomesPatch](MasterTomesPatch.md) |
 | Torius' `000810` and Aurora's `000813` lists: written by Magic Patches, overridden without their Master tier by | [MasterTomesPatch](MasterTomesPatch.md) |
 | Undercity market: the door `0CC545` and its stall's signs `0EEDA4`/`0EEDA5` | [MasterTomesPatch](MasterTomesPatch.md) |
 | Magic merchants' hooks `0302D4`, `0302D5`, `0302E3`, `0302ED`, `0302F0`, `0302F1`, `0302F4`, `0302F7`, `0302FE` and chests `01E893`, `024A7C`, `1C1E79`; Psionics stash `4C0D60:Triumvirate` | [MagicPatches](MagicPatches.md) |

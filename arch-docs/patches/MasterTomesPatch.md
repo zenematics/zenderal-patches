@@ -35,6 +35,12 @@ Four reward choices handed out a retired tome. Fire, Frost and Lightning (The Wr
 Frostwind III and Chain Lightning III. Life Absorption VI (Sunfire's Light) has no Master rank under EGO and became Aegis
 (Rank IV). The choice "Boon (Rank VI)" is now named (Rank V), which is what EGO calls the tome it gives.
 
+Two of Isra's choices were swapped for Master spells she sells (curator): Deathstorm → Chaos Nova III, because its base
+Enderal tome skips the perk check of EGO's Mystical tome, and Soil Elemental II → Summon Oorbâya II, because it is only
+Expert under EGO and sold elsewhere. Her spoken reply is the same for every choice.
+
+The five Entropy tomes SureAI placed by hand in the world stay, as exploration rewards (curator).
+
 ## The market door (2026-12-28)
 
 The Hollow Man and the [PathlessHand](PathlessHand.md) build in the list both make the Undercity market's dead door
