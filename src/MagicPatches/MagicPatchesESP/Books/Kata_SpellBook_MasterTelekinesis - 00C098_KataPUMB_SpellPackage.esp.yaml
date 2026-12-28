@@ -17,7 +17,7 @@ Flags:
 Teaches:
   MutagenObjectType: BookSpell
   Spell: 00C097:KataPUMB_SpellPackage.esp
-Value: 220
+Value: 300
 Weight: 1
 InventoryArt: 02FBB3:Skyrim.esm
 Description:

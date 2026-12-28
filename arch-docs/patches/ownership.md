@@ -18,6 +18,7 @@ When a patch takes ownership of a record, add it here and in the patch's own *Cu
 | The quest merchants' lists: Sunwright `000A06`/`000A07`, Talia `000D64`/`000D65`, Isra `000B04`/`000B05`; seven of their quests' reward topics | [MasterTomesPatch](MasterTomesPatch.md) |
 | Torius' `000810` and Aurora's `000813` lists: written by Magic Patches, overridden without their Master tier by | [MasterTomesPatch](MasterTomesPatch.md) |
 | Undercity market: the door `0CC545` and its stall's signs `0EEDA4`/`0EEDA5` | [MasterTomesPatch](MasterTomesPatch.md) |
+| Every Adept, Expert and Master spell tome in `src/MagicPatches/tools/tome-prices.json` (`BOOK`, 414 records): change prices there, not in another patch | [MagicPatches](MagicPatches.md) |
 | Magic merchants' hooks `0302D4`, `0302D5`, `0302E3`, `0302ED`, `0302F0`, `0302F1`, `0302F4`, `0302F7`, `0302FE` and chests `01E893`, `024A7C`, `1C1E79`; Psionics stash `4C0D60:Triumvirate` | [MagicPatches](MagicPatches.md) |
 | Legendary Enemies' `LEE_RewardSpellTome_L01`–`L40` (`000F52`–`000F56`) | [LegendaryEnemiesTomeFix](LegendaryEnemiesTomeFix.md) |
 | The 16 `TVR_Tomes_Litem_*` lists holding granted spells' tomes | [Prophecy](Prophecy.md) |

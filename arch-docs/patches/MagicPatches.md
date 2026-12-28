@@ -18,6 +18,7 @@ The one home for magic balance and compatibility in the list. History and reason
 | Costs | Apocalypse and Triumvirate (both 2.0) on EGO's cost ladder; summons repriced | `01`–`03`, `05`–`07`, `12`, `18` |
 | Fever | self-heals taxed; 2.0's duplicate Mental Expert variant dropped from 19 heals | `03`, `07`, `14` |
 | Schools | Warlock/Shadow destruction → Entropy; 11 Apocalypse spells and Kata's Spirits re-schooled | `09`–`11`, `18` |
+| Tome prices | Adept, Expert and Master tomes: base value 200 / 370 / 1,200 by tier, scaled by Magicka cost ([list](../magic/tome-prices.md)) | `27`–`29` |
 | Weapon enchants | damage/absorb ×2 | `08` |
 | Duplicates and ranks | Magic Key, Twister, Blink, Curse out of play; Nova V, Telekinesis I–III, Create Illusion I–V, Grave Curse IV, Spectral Chest IV | `16`, `17` |
 | Merchants | Master tomes: Light Magic = Sunwright (after his quest), Elementalism = Torius, or Talia with the [quest mods](MasterTomesPatch.md), Mentalism = Gabrielle, Psionics = Sister Envy, Entropy = Aurora, or Isra with the quest mods; every other sold spell has one merchant who always stocks it | Master Tomes Patch `01`, `19`–`24` |
@@ -25,7 +26,7 @@ The one home for magic balance and compatibility in the list. History and reason
 | Fixes | Kata shields don't stack; Eventuality Grimoire doesn't hit its caster; Healing Aura vs food; Stable Spellwork vs potions; Ritual of the Damned's text | `13`, `16`, `25`, `26` |
 
 **Regeneration order (the only current one; orders quoted in older sections are history):**
-02 → 03 → 11 → 14, 06 → 07 → 09 → 10, 04, 12, 13, Master Tomes Patch `01`, 16 → 17 → 18 → 19 → 20 → 21 → 22 → 23 → 24, 25, 26. Then Master Tomes
+02 → 03 → 11 → 14, 06 → 07 → 09 → 10, 04, 12, 13, Master Tomes Patch `01`, 16 → 17 → 18 → 19 → 20 → 21 → 22 → 23 → 24, 25, 26, 28 (27 → 28 → 29 when spell costs or stock changed). Then Master Tomes
 Patch `02`, Kata
 Fixes `tools/01`, Legendary Enemies Tome Fix `tools/01` (reads `tools/exclusive-tomes.json`, written by 24) and Reversal
 Shadow `tools/02`.
@@ -718,3 +719,32 @@ Deployed to Patch Collection together with the section above. **Unverified in ga
 - **Sunwright's lists** went to [MasterTomesPatch](MasterTomesPatch.md), with `tools/15` as its `tools/01`.
 - **Triumvirate's 45 tier lists** still have ChanceNone 100% in 2.0.1. Every merchant hook that used them is flattened
   here, so none is reachable and the Triumvirate Tome Fix hotfix can go.
+
+## Tome prices (2026-12-28)
+
+Curator: Zenderal pays far better than Enderal, so Master tomes should be expensive and Expert tomes should cost what
+Master tomes did. Approved values: Adept 200, Expert 370, Master 1,200.
+
+**Why these numbers.** Pathless Hand jobs pay about 110 at first and 280 at top rank with no daily limit; the bounty
+boards hold 8,080 in total; the Learning Books for a skill's last 25 points cost 14,000 at Rhetoric 50 (25 × 200 × 2.8).
+A Master tome cost about 1,050, or four top-rank jobs. It now averages 3,519 (12–13 jobs), so five of them cost about as
+much as those books.
+
+**Rule** (`tools/27`, which reads the live list and writes `tome-prices.json`): tier value × √(Magicka cost ÷ median of
+the tier and cast type), clamped to 80–130%, rounded to 25. `tools/28` writes the overrides (the winning record, only
+`Value` changed), `tools/29` the [readable list](../magic/tome-prices.md).
+
+| Tier | Tomes | Average value | At Rhetoric 50 |
+|---|---|---|---|
+| Adept | 137 | 143 → 201 | 562 |
+| Expert | 153 | 234 → 376 | 1,052 |
+| Master | 124 | 363 → 1,257 | 3,519 |
+
+- **Left alone:** Aero, Kitty's packs, Supernova and Shatterveil (own injector quests, priced by their authors);
+  Ghostlight (tomes are crafted); Kata's retired copies (only in form lists that EGO's Kata patch empties); Mystical
+  tomes (value 1,000, not taught by a normal tome).
+- **New master:** `xxOpenSpells.esp` (Ondusi's Key).
+- **Found by the scan:** SureAI's Death Storm `1379E6`, which EGO retired, is still in Legendary Enemies' level 40
+  reward list. It is priced, not removed.
+- **Checked:** all 414 tomes equal the live winner except for the value, no plugin after this one touches them, and the
+  rest of the plugin is unchanged. **Unverified in game.**
