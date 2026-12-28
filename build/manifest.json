@@ -36,7 +36,7 @@
       ]
     },
     {
-      "$comment": "Fits the three Master Tomes quest mods to the list: shops, rewards, Isra's own door in the Undercity market. Load after Zenderal - Pathless Hand.esp. See arch-docs/patches/MasterTomesPatch.md.",
+      "$comment": "Fits the three Master Tomes quest mods to the list: shops, rewards, Isra's door in the Undercity market. Load after Zenderal - Pathless Hand.esp. See arch-docs/patches/MasterTomesPatch.md.",
       "name": "Zenderal - Master Tomes Patch",
       "archiveName": "Zenderal - Master Tomes Patch",
       "fomod": false,

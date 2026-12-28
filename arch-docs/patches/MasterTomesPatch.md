@@ -6,12 +6,12 @@ Fits the three Master Tomes quest mods to the list: Sunfire's Light 1.0.1, The W
 Man 1.0.0.
 
 - **Ships:** `Zenderal - Master Tomes Patch.esp` (ESL)
-- **Block:** `0x800` Isra's door, `0x801` its sign; next free `0x802`
+- **Block:** none
 - **Load order:** the three quest mods directly after `Zenderal - Magic Patches.esp`; this patch directly after
   `Zenderal - Pathless Hand.esp`. Only for profiles that have all three quests.
 - **Generated:** `tools/01-sunwright-tomes.py` (after Magic Patches 02–14, before its 24), then `tools/02-quest-shops.py`
   (after Magic Patches 24).
-- **Status:** builds and round-trips; the door was checked in renders. Unverified in game.
+- **Status:** builds and round-trips. Unverified in game.
 
 | Merchant (quest) | Sells from the start | After the quest |
 |---|---|---|
@@ -35,15 +35,23 @@ Four reward choices handed out a retired tome. Fire, Frost and Lightning (The Wr
 Frostwind III and Chain Lightning III. Life Absorption VI (Sunfire's Light) has no Master rank under EGO and became Aegis
 (Rank IV). The choice "Boon (Rank VI)" is now named (Rank V), which is what EGO calls the tome it gives.
 
-## Isra's door (2026-12-28)
+## The market door (2026-12-28)
 
-The Hollow Man and [PathlessHand](PathlessHand.md) both made the Undercity market's dead door `0CC545` their way in, so
-the later plugin shut the player out of the other's interior. Pathless Hand keeps it: it is in saves and Brakk stands
-outside. The market's other dead door, `0CC546`, is boarded up behind the Ratbar. Isra gets a new door on the north side
-wall of the same stall, which Pathless Hand already opens up, and a "Closed!" sign on it hung on her quest's marker
-`000D40`, so it goes when the quest ends, as the originals did. Her shop's exit leads back to the new door.
+The Hollow Man and the [PathlessHand](PathlessHand.md) build in the list both make the Undercity market's dead door
+`0CC545` their way in. Pathless Hand's next version moves The Honest Penny elsewhere (curator), so the door is Isra's: this
+plugin repeats The Hollow Man's door and its two "Closed!" signs over Pathless Hand's, under Reverb and Ambiance
+Overhaul's cell header.
 
-This plugin's copy of the market cell carries Pathless Hand's header (Reverb and Ambiance Overhaul's acoustics).
+**Until that version is installed:**
+- The Honest Penny cannot be entered from the market.
+- Pathless Hand's script (`PH_HideoutQuest.UpdateGates`) still locks `0CC545` for anyone outside the guild. To test
+  Isra's shop, click the door in the console and type `unlock`.
+
+**The new version must** stop using `0CC545` in both its quests, and unlock it once: a save keeps the lock the old
+version put on it. Nothing in this repo's `src/PathlessHand` has moved the Penny yet.
+
+If a separate door is ever needed: the stall's north side wall fits one at `2350, 1569, -370.44`, rotation `2.841`
+(checked in renders).
 
 ## Why its own plugin
 

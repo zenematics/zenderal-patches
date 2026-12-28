@@ -41,9 +41,8 @@ Music: 074A75:Skyrim.esm
 ImageSpace: 0DEC0D:Skyrim.esm
 Persistent:
 - MutagenObjectType: PlacedObject
-  FormKey: 000800:Zenderal - Master Tomes Patch.esp
+  FormKey: 0CC545:Skyrim.esm
   MajorRecordFlagsRaw: 1024
-  EditorID: ZMT_IsraDoorREF
   SkyrimMajorRecordFlags:
   - 0x400
   Base: 04D6ED:Skyrim.esm
@@ -51,17 +50,26 @@ Persistent:
     Door: 000801:Master Tomes - The Hollow Man.esp
     Position: 8.232386, -494.78824, -60.81503
     Rotation: 0, 0, 0.07079834
+  Scale: 1.08
   Placement:
-    Position: 2350, 1569, -370.44235
-    Rotation: 0, 0, 2.841
+    Position: 2509.729, 1496.1332, -370.44235
+    Rotation: 0, 0, 4.285401
 Temporary:
 - MutagenObjectType: PlacedObject
-  FormKey: 000801:Zenderal - Master Tomes Patch.esp
-  EditorID: ZMT_IsraClosedSignREF
+  FormKey: 0EEDA4:Skyrim.esm
   Base: 06C75C:Skyrim.esm
   EnableParent:
     Reference: 000D40:Master Tomes - The Hollow Man.esp
     Unknown: 0x000000
   Placement:
-    Position: 2350, 1569, -248
-    Rotation: 0, 0, 2.841
+    Position: 2282.0422, 1309.4879, -245.34918
+    Rotation: 0.19999999, 0, 1.2
+- MutagenObjectType: PlacedObject
+  FormKey: 0EEDA5:Skyrim.esm
+  Base: 06C75C:Skyrim.esm
+  EnableParent:
+    Reference: 000D40:Master Tomes - The Hollow Man.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 2266.6, 1300.2904, -243.33362
+    Rotation: 0.24105614, 0.08702037, 4.33785

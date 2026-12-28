@@ -18,12 +18,12 @@ Frostwind III, Lightning -> Chain Lightning III. Each is one tome, once, so the 
 EGO has no Master rank of Life Absorption: that choice of Sunwright's becomes Aegis (Rank IV). "Boon (Rank VI)" is
 named (Rank V), as EGO names the tome it gives.
 
-The door. The Hollow Man and Zenderal - Pathless Hand both turned the Undercity market's dead door 0CC545 into their
-way in. Pathless Hand keeps it (it is in saves, and Brakk stands outside). Isra gets her own door on the stall's north
-side wall, with one of the stall's "Closed!" signs on it, hung on her quest's marker 000D40 like the originals. This
-cell override carries Pathless Hand's header and only our two refs: load after Pathless Hand.
+The door. The Hollow Man's shop and the Pathless Hand build in the list both use the Undercity market's dead door 0CC545.
+Pathless Hand's next version moves The Honest Penny elsewhere (curator, 2026-12-28), so the door is Isra's: this cell
+override repeats The Hollow Man's door and its two "Closed!" signs, which Pathless Hand switches off, under Reverb and
+Ambiance Overhaul's cell header (The Hollow Man carries base Enderal's). Load after Pathless Hand.
 
-Inputs: reference/mods/SunfiresLight, WritingOnTheWall, HollowMan, PathlessHandLive + the books and spells 01 uses.
+Inputs: reference/mods/SunfiresLight, WritingOnTheWall, HollowMan, ReverbAmbiance + the books and spells 01 uses.
 Run after Magic Patches 24 (it reads Magic Patches' lists). Deletes and writes everything here except 01's two lists.
 """
 import glob
@@ -37,7 +37,6 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 REF = os.path.join(ROOT, 'reference', 'mods')
 MP = os.path.join(ROOT, 'src', 'MagicPatches', 'MagicPatchesESP')
 ESP = os.path.join(ROOT, 'src', 'MasterTomesPatch', 'MasterTomesPatchESP')
-ME = 'Zenderal - Master Tomes Patch.esp'
 SFL, TWW, THM = ("Master Tomes - Sunfire's Light.esp", 'Master Tomes - The Writing on the Wall.esp',
                  'Master Tomes - The Hollow Man.esp')
 TIERS = {'0F2CA8': 'Novice', '0C44BF': 'Apprentice', '0C44C0': 'Adept', '0C44C1': 'Expert', '0C44C2': 'Master',
@@ -160,64 +159,27 @@ for tree, plugin, topic, text, text2, old, new, spell in REWARDS:
         save(os.path.join(base, 'Responses', os.path.basename(r)), t.replace(f'Object: {old}\n', f'Object: {new}\n'))
     print(f'{text} -> {spell}')
 
-# --- Isra's own door ----------------------------------------------------------------------------------------------
-MARKET, SHOP = '0813CC_Skyrim.esm', f'000800_{THM}'
-DOOR, SIGN, SHOP_DOOR = f'000800:{ME}', f'000801:{ME}', f'000801:{THM}'
-# on the inner face of the stall's north wall 0CC00D (measured on its mesh, enderal-mods tools/cell-render), 128 wide
-POS, ROT = '2350, 1569, -370.44235', '0, 0, 2.841'
-ARRIVE = '2369, 1508, -370.44235'          # 64 units out, facing the market side of the stall
-SIGN_POS = '2350, 1569, -248'
-ph = glob.glob(os.path.join(REF, 'PathlessHandLive', 'Cells', '*', '*', f'* - {MARKET}', 'RecordData.yaml'))[0]
-thm = {k: glob.glob(os.path.join(REF, 'HollowMan', 'Cells', '*', '*', f'* - {k}', 'RecordData.yaml'))[0] for k in (MARKET, SHOP)}
+# --- the market door --------------------------------------------------------------------------------------------
+MARKET = '0813CC_Skyrim.esm'
+rao = one(REF, 'ReverbAmbiance', 'Cells', '*', '*', f'* - {MARKET}', 'RecordData.yaml')
+stall = read(one(REF, 'HollowMan', 'Cells', '*', '*', f'* - {MARKET}', 'RecordData.yaml'))
+head = re.split(r'^(?:NavigationMeshes|Persistent|Temporary):', read(rao), flags=re.M)[0]
+for line in ('IsCompressed: True\n', 'MajorRecordFlagsRaw: 262144\n', 'SkyrimMajorRecordFlags:\n- Compressed\n', 'MajorFlags:\n- 0x40000\n'):
+    head = head.replace(line, '')
+assert 'AcousticSpace: 000801:Reverb and Ambiance Overhaul - Enderal.esp' in head
 
 
-def rel(p, tree):
-    return os.path.relpath(p, os.path.join(REF, tree))
+def block(fk):
+    return re.search(r'^- MutagenObjectType: PlacedObject\n  FormKey: ' + fk + r':Skyrim\.esm\n(?:  .*\n)+', stall, re.M).group(0)
 
 
-def header(t):
-    return re.split(r'^(?:NavigationMeshes|Persistent|Temporary):', t, flags=re.M)[0]
-
-
-stall = read(thm[MARKET])
-m = re.search(r'TeleportDestination:\n    Door: ' + re.escape(SHOP_DOOR) + r'\n(    Position: .+\n    Rotation: .+\n)', stall)
-assert m and f'FormKey: 000D40:{THM}' in stall
-head = header(read(ph)).replace('IsCompressed: True\n', '').replace('MajorRecordFlagsRaw: 262144\n', '')
-head = head.replace('SkyrimMajorRecordFlags:\n- Compressed\n', '')
-save(rel(ph, 'PathlessHandLive'), head + f'''Persistent:
-- MutagenObjectType: PlacedObject
-  FormKey: {DOOR}
-  MajorRecordFlagsRaw: 1024
-  EditorID: ZMT_IsraDoorREF
-  SkyrimMajorRecordFlags:
-  - 0x400
-  Base: 04D6ED:Skyrim.esm
-  TeleportDestination:
-    Door: {SHOP_DOOR}
-{m.group(1)}  Placement:
-    Position: {POS}
-    Rotation: {ROT}
-Temporary:
-- MutagenObjectType: PlacedObject
-  FormKey: {SIGN}
-  EditorID: ZMT_IsraClosedSignREF
-  Base: 06C75C:Skyrim.esm
-  EnableParent:
-    Reference: 000D40:{THM}
-    Unknown: 0x000000
-  Placement:
-    Position: {SIGN_POS}
-    Rotation: {ROT}
-''')
-shop = read(thm[SHOP])
-b = re.search(r'^- MutagenObjectType: PlacedObject\n  FormKey: ' + re.escape(SHOP_DOOR) + r'\n(?:  .*\n)+', shop, re.M).group(0)
-b2, n = re.subn(r'    Door: 0CC545:Skyrim\.esm\n    Position: .+\n    Rotation: .+\n',
-                f'    Door: {DOOR}\n    Position: {ARRIVE}\n    Rotation: {ROT}\n', b)
-assert n == 1
-save(rel(thm[SHOP], 'HollowMan'), header(shop) + 'Persistent:\n' + b2)
-for tree, p in (('PathlessHandLive', ph), ('HollowMan', thm[SHOP])):
-    sub = os.path.dirname(os.path.dirname(p))
-    for d in (sub, os.path.dirname(sub), os.path.dirname(os.path.dirname(sub))):
-        g = os.path.join(d, 'GroupRecordData.yaml')
-        save(rel(g, tree), read(g))
-print(f"Isra's door {DOOR} <-> {SHOP_DOOR}, sign {SIGN}")
+door = block('0CC545')
+assert f'Door: 000801:{THM}\n' in door
+signs = [block(s) for s in ('0EEDA4', '0EEDA5')]
+assert all(f'Reference: 000D40:{THM}\n' in s for s in signs)
+rel = os.path.relpath(rao, os.path.join(REF, 'ReverbAmbiance'))
+save(rel, head + 'Persistent:\n' + door + 'Temporary:\n' + ''.join(signs))
+sub = os.path.dirname(os.path.dirname(rel))
+for d in (sub, os.path.dirname(sub), os.path.dirname(os.path.dirname(sub))):
+    save(os.path.join(d, 'GroupRecordData.yaml'), read(os.path.join(REF, 'ReverbAmbiance', d, 'GroupRecordData.yaml')))
+print("market door 0CC545 -> Isra's shop, 2 signs")
