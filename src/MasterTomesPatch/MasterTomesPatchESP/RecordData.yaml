@@ -9,7 +9,7 @@ ModHeader:
   Stats:
     Version: 1.7
   Author: Zenderal
-  Description: Fits Master Tomes - Sunfire's Light to the Zenderal list. Magister Sunwright's two tome lists without the spells EGO retired, plus Apocalypse's, Kata's and Triumvirate's Light Magic; every Master tome stays behind his quest. Load after Master Tomes - Sunfire's Light.esp.
+  Description: Fits the Master Tomes quest mods (Sunfire's Light, The Writing on the Wall, The Hollow Man) to the Zenderal list. Their merchants sell every Master tome of their school after the quest, without the spells EGO retired; Torius and Aurora keep the lower tiers. Quest rewards give EGO's tomes. Isra's shop has its own door in the Undercity market, beside the Honest Penny's. Load after Zenderal - Pathless Hand.esp.
   MasterReferences:
   - Master: Skyrim.esm
     FileSize: 0
@@ -17,12 +17,22 @@ ModHeader:
     FileSize: 0
   - Master: Enderal - Forgotten Stories.esm
     FileSize: 0
+  - Master: KataPUMB_SpellPackage.esp
+    FileSize: 0
   - Master: KataPUMBSpellPack.esp
     FileSize: 0
   - Master: Triumvirate - Mage Archetypes.esp
     FileSize: 0
+  - Master: Reverb and Ambiance Overhaul - Enderal.esp
+    FileSize: 0
   - Master: Apocalypse - Magic of Skyrim.esp
     FileSize: 0
+  - Master: Zenderal - Magic Patches.esp
+    FileSize: 0
   - Master: Master Tomes - Sunfire's Light.esp
+    FileSize: 0
+  - Master: Master Tomes - The Writing on the Wall.esp
+    FileSize: 0
+  - Master: Master Tomes - The Hollow Man.esp
     FileSize: 0
   INTV: 1

@@ -1,0 +1,67 @@
+FormKey: 0813CC:Skyrim.esm
+EditorID: UndercityBarracks2
+Name:
+  TargetLanguage: English
+  Value: Undercity - Marketplace
+Flags:
+- IsInteriorCell
+- HasWater
+Lighting:
+  AmbientColor: '#001D1C22'
+  DirectionalColor: '#001A2222'
+  FogNearColor: '#001D2023'
+  FogFar: 6000
+  FogClipDistance: 6000
+  FogPower: 0.8
+  AmbientColors:
+    DirectionalXPlus: '#001F1C23'
+    DirectionalXMinus: '#001A1C20'
+    DirectionalYPlus: '#001D1D22'
+    DirectionalYMinus: '#001D1A22'
+    DirectionalZPlus: '#000D0D0F'
+    DirectionalZMinus: '#002C2A34'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#00121516'
+  FogMax: 0.9
+  Inherits:
+  - AmbientColor
+  - DirectionalColor
+  - FogColor
+  - FogNear
+  - FogFar
+  - ClipDistance
+  - FogPower
+  - FogMax
+  - LightFadeDistances
+WaterHeight: 0
+Location: 103392:Skyrim.esm
+AcousticSpace: 000801:Reverb and Ambiance Overhaul - Enderal.esp
+Music: 074A75:Skyrim.esm
+ImageSpace: 0DEC0D:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 000800:Zenderal - Master Tomes Patch.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: ZMT_IsraDoorREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 04D6ED:Skyrim.esm
+  TeleportDestination:
+    Door: 000801:Master Tomes - The Hollow Man.esp
+    Position: 8.232386, -494.78824, -60.81503
+    Rotation: 0, 0, 0.07079834
+  Placement:
+    Position: 2350, 1569, -370.44235
+    Rotation: 0, 0, 2.841
+Temporary:
+- MutagenObjectType: PlacedObject
+  FormKey: 000801:Zenderal - Master Tomes Patch.esp
+  EditorID: ZMT_IsraClosedSignREF
+  Base: 06C75C:Skyrim.esm
+  EnableParent:
+    Reference: 000D40:Master Tomes - The Hollow Man.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 2350, 1569, -248
+    Rotation: 0, 0, 2.841

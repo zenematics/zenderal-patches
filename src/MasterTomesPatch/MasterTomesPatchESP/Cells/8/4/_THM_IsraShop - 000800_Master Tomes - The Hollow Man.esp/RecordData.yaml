@@ -1,0 +1,49 @@
+FormKey: 000800:Master Tomes - The Hollow Man.esp
+EditorID: _THM_IsraShop
+Name:
+  TargetLanguage: English
+  Value: The Hollow Man
+Flags:
+- IsInteriorCell
+- PublicArea
+Lighting:
+  AmbientColor: '#000F1013'
+  DirectionalColor: '#000C0C0C'
+  FogNearColor: '#00121410'
+  FogFar: 4000
+  FogClipDistance: 4100
+  FogPower: 1
+  AmbientColors:
+    DirectionalXPlus: '#00101013'
+    DirectionalXMinus: '#000D1012'
+    DirectionalYPlus: '#000F1013'
+    DirectionalYMinus: '#000F0F13'
+    DirectionalZPlus: '#00070708'
+    DirectionalZMinus: '#0016181D'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#000B0F0F'
+  FogMax: 1
+WaterHeight: 0
+Location: 1032A3:Skyrim.esm
+AcousticSpace: 0C5B6B:Skyrim.esm
+Music: 0EEE2D:Skyrim.esm
+ImageSpace: 0CF93A:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 000801:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 0D18AB:Skyrim.esm
+  TeleportDestination:
+    Door: 000800:Zenderal - Master Tomes Patch.esp
+    Position: 2369, 1508, -370.44235
+    Rotation: 0, 0, 2.841
+  Scale: 1.01
+  NavigationDoorLink:
+    NavMesh: 000AFF:Master Tomes - The Hollow Man.esp
+    TeleportMarkerTriangle: 400
+  Placement:
+    Position: -22.942484, -528.01227, 32
+    Rotation: 0, 0, 1.5707964

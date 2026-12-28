@@ -20,12 +20,13 @@ The one home for magic balance and compatibility in the list. History and reason
 | Schools | Warlock/Shadow destruction → Entropy; 11 Apocalypse spells and Kata's Spirits re-schooled | `09`–`11`, `18` |
 | Weapon enchants | damage/absorb ×2 | `08` |
 | Duplicates and ranks | Magic Key, Twister, Blink, Curse out of play; Nova V, Telekinesis I–III, Create Illusion I–V, Grave Curse IV, Spectral Chest IV | `16`, `17` |
-| Merchants | Master tomes: Light Magic = Sunwright (after his quest), Elementalism = Torius, Mentalism = Gabrielle, Psionics = Sister Envy, Entropy = Aurora; every other sold spell has one merchant who always stocks it | Master Tomes Patch `01`, `19`–`24` |
+| Merchants | Master tomes: Light Magic = Sunwright (after his quest), Elementalism = Torius, or Talia with the [quest mods](MasterTomesPatch.md), Mentalism = Gabrielle, Psionics = Sister Envy, Entropy = Aurora, or Isra with the quest mods; every other sold spell has one merchant who always stocks it | Master Tomes Patch `01`, `19`–`24` |
 | Resistance | The player's fire/frost/shock/magic resistance wears down as spells land (`ZMP_ResistDepletion 000808`) | source not in the repo |
 | Fixes | Kata shields don't stack; Eventuality Grimoire doesn't hit its caster; Healing Aura vs food; Stable Spellwork vs potions; Ritual of the Damned's text | `13`, `16`, `25`, `26` |
 
 **Regeneration order (the only current one; orders quoted in older sections are history):**
-02 → 03 → 11 → 14, 06 → 07 → 09 → 10, 04, 12, 13, Master Tomes Patch `01`, 16 → 17 → 18 → 19 → 20 → 21 → 22 → 23 → 24, 25, 26. Then Kata
+02 → 03 → 11 → 14, 06 → 07 → 09 → 10, 04, 12, 13, Master Tomes Patch `01`, 16 → 17 → 18 → 19 → 20 → 21 → 22 → 23 → 24, 25, 26. Then Master Tomes
+Patch `02`, Kata
 Fixes `tools/01`, Legendary Enemies Tome Fix `tools/01` (reads `tools/exclusive-tomes.json`, written by 24) and Reversal
 Shadow `tools/02`.
 
@@ -35,8 +36,6 @@ winner, and it rebuilds the whole `ObjectEffects/` folder, which would delete th
 ### Open for 1.0
 
 - Push the source of the resistance depletion work (generator and `ZMP_ResistDepletionScript.psc`) to this repo.
-- The Writing on the Wall's Talia and The Hollow Man's Isra also sell Master Elementalism and Entropy, which are
-  Torius' and Aurora's alone here. To be settled in [MasterTomesPatch](MasterTomesPatch.md).
 - Test in game: merchant stock, Sunwright's quest lock, the renamed ranks, Eventuality Grimoire, Healing Aura and
   Stable Spellwork. The Kata Magic Package changes need a new game.
 

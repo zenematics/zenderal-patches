@@ -1,0 +1,50 @@
+FormKey: 000A5D:Master Tomes - Sunfire's Light.esp
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _SFL_TIF_SunfireReward
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MasterStockChanceNone
+      Object: 000A08:Master Tomes - Sunfire's Light.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MasterTomes
+      Object: 000A07:Master Tomes - Sunfire's Light.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MerchantChest
+      Object: 000A05:Master Tomes - Sunfire's Light.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Tome
+      Object: 00D23D:KataPUMBSpellPack.esp
+  ScriptFragments:
+    MutagenObjectType: ScriptFragments
+    FileName: _SFL_TIF_SunfireReward
+    OnEnd:
+      ExtraBindDataVersion: 1
+      ScriptName: _SFL_TIF_SunfireReward
+      FragmentName: Fragment_0
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: Then it is yours. Use it well. Come back when you want the others. And thank you.
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000A00:Master Tomes - Sunfire's Light.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetStageConditionData
+    Quest: 000A47:Master Tomes - Sunfire's Light.esp
+  ComparisonValue: 28

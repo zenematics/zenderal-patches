@@ -1,0 +1,118 @@
+FormKey: 000B05:Master Tomes - The Hollow Man.esp
+EditorID: _THM_Isra_MasterTomes
+Flags:
+- UseAll
+Global: 000B06:Master Tomes - The Hollow Man.esp
+Entries:
+- Data:
+    Level: 1
+    Reference: 13798B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137986:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 04325D:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137981:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1377B1:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1379E4:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 02F2A5:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 02F289:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13793F:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 03D5B7:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 089708:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 048910:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 03D5BB:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 03D5B8:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 03D5BA:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006182:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 003CB9:KataPUMB_SpellPackage.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 419B24:Triumvirate - Mage Archetypes.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006184:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 03D04D:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 419B57:Triumvirate - Mage Archetypes.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 03E611:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 03D5BC:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 08970D:Apocalypse - Magic of Skyrim.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00717E:KataPUMB_SpellPackage.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006187:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006189:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006188:KataPUMBSpellPack.esp
+    Count: 1
