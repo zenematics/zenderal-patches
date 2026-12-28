@@ -1,5 +1,15 @@
 # GroundCoverAlphaFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** generated meshes (not committed)
+- **Block:** none
+
+Tropical ground cover (`088CF2` + sibling, Starling city) drew as light-green squares: ETATU's 2x upscale left its `coverground01/02.dds` background at alpha 1–15 and the meshes alpha-test at threshold 0. Fixed Mesh Lighting's two meshes with threshold 128. Only visible case among 30,883 winning meshes. Sort above Fixed Mesh Lighting. Generated. No squares seen in game with it on (not A/B-checked)
+
 - **Source:** `src/GroundCoverAlphaFix/` (generated: `tools/01-raise-groundcover-alpha-threshold.py`)
 - **Ships:** *(no plugin — two generated meshes, MO2 mod `Zenderal - Ground Cover Alpha Fix`)*
 - **FormID block:** _(none)_

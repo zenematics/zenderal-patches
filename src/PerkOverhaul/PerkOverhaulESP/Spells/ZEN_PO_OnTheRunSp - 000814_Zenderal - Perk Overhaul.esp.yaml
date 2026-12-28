@@ -1,0 +1,23 @@
+FormKey: 000814:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_OnTheRunSp
+Name:
+  TargetLanguage: English
+  Value: On the Run
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- NoAbsorbOrReflect
+- NoDualCastModification
+CastType: FireAndForget
+TargetType: Self
+Effects:
+- BaseEffect: 000815:Zenderal - Perk Overhaul.esp
+  Data:
+    Magnitude: 25
+    Duration: 10
+- BaseEffect: 000817:Zenderal - Perk Overhaul.esp
+  Data:
+    Magnitude: 1
+    Duration: 10

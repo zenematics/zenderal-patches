@@ -1,0 +1,157 @@
+FormKey: 000811:Zenderal - Pathless Hand.esp
+EditorID: PH_Odo
+ObjectBounds:
+  First: -22, -14, 0
+  Second: 22, 14, 128
+Configuration:
+  Flags:
+  - Essential
+  - Unique
+  - AutoCalcStats
+  Level:
+    MutagenObjectType: NpcLevel
+    Level: 18
+  SpeedMultiplier: 100
+  DispositionBase: 35
+  TemplateFlags:
+  - Traits
+Factions:
+- Faction: 000800:Zenderal - Pathless Hand.esp
+  Rank: 2
+  Fluff: 0x000000
+- Faction: 103476:Skyrim.esm
+  Fluff: 0x000000
+- Faction: 000801:Zenderal - Pathless Hand.esp
+  Fluff: 0x000000
+CrimeFaction: 137A04:Skyrim.esm
+Voice: 023147:Skyrim.esm
+Template: 0DD714:Skyrim.esm
+Race: 013741:Skyrim.esm
+AIData:
+  Aggression: Unaggressive
+  Confidence: Cowardly
+  EnergyLevel: 50
+  Mood: Neutral
+  Assistance: HelpsAllies
+  AggroRadiusBehavior: False
+  Warn: 1300
+  WarnOrAttack: 800
+  Attack: 800
+Packages:
+- 0DD723:Skyrim.esm
+- 09361E:Skyrim.esm
+Class: 042DC6:Skyrim.esm
+Name:
+  TargetLanguage: English
+  Value: 'Odo Scales'
+PlayerSkills:
+  SkillValues:
+  - Key: OneHanded
+    Value: 28
+  - Key: TwoHanded
+    Value: 5
+  - Key: Archery
+    Value: 5
+  - Key: Block
+    Value: 5
+  - Key: Smithing
+    Value: 5
+  - Key: HeavyArmor
+    Value: 28
+  - Key: LightArmor
+    Value: 5
+  - Key: Pickpocket
+    Value: 5
+  - Key: Lockpicking
+    Value: 5
+  - Key: Sneak
+    Value: 5
+  - Key: Alchemy
+    Value: 5
+  - Key: Speech
+    Value: 5
+  - Key: Alteration
+    Value: 5
+  - Key: Conjuration
+    Value: 5
+  - Key: Destruction
+    Value: 39
+  - Key: Illusion
+    Value: 50
+  - Key: Restoration
+    Value: 16
+  - Key: Enchanting
+    Value: 5
+  SkillOffsets:
+  - Key: OneHanded
+    Value: 0
+  - Key: TwoHanded
+    Value: 0
+  - Key: Archery
+    Value: 0
+  - Key: Block
+    Value: 0
+  - Key: Smithing
+    Value: 0
+  - Key: HeavyArmor
+    Value: 0
+  - Key: LightArmor
+    Value: 0
+  - Key: Pickpocket
+    Value: 0
+  - Key: Lockpicking
+    Value: 0
+  - Key: Sneak
+    Value: 0
+  - Key: Alchemy
+    Value: 0
+  - Key: Speech
+    Value: 0
+  - Key: Alteration
+    Value: 0
+  - Key: Conjuration
+    Value: 0
+  - Key: Destruction
+    Value: 0
+  - Key: Illusion
+    Value: 0
+  - Key: Restoration
+    Value: 0
+  - Key: Enchanting
+    Value: 0
+  Health: 192
+  Magicka: 135
+  Stamina: 78
+  GearedUpWeapons: 1
+HeadParts:
+- 01750B:Skyrim.esm
+- 099D80:Skyrim.esm
+- 0C716E:Skyrim.esm
+- 0E7AEE:Skyrim.esm
+HairColor: 0A0430:Skyrim.esm
+CombatStyle: 03BE1B:Skyrim.esm
+NAM5: 255
+Height: 1
+Weight: 50
+SoundLevel: Normal
+DefaultOutfit: 000820:Zenderal - Pathless Hand.esp
+HeadTexture: 0D0731:Skyrim.esm
+TextureLighting: '#00A7867A'
+FaceMorph:
+  NoseLongVsShort: 1
+  NoseUpVsDown: -0.98
+  JawNarrowVsWide: 0.4
+  CheeksUpVsDown: 0.4
+  BrowsInVsOut: -0.34
+  BrowsForwardVsBack: -0.4
+  ChinNarrowVsWide: 0.4
+  ChinUpVsDown: -0.52
+FaceParts:
+  Nose: 20
+  Eyes: 3
+  Mouth: 5
+TintLayers:
+- Index: 2
+  Color: '#00A7867A'
+  InterpolationValue: 1
+  Preset: 77

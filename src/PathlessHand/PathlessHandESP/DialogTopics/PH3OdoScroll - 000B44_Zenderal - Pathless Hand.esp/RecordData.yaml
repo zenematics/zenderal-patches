@@ -1,0 +1,8 @@
+FormKey: 000B44:Zenderal - Pathless Hand.esp
+EditorID: PH3OdoScroll
+Name:
+  TargetLanguage: English
+  Value: 'I need a scroll to the Penny. (<Global=PH_ScrollPrice> gold)'
+Branch: 000B43:Zenderal - Pathless Hand.esp
+Quest: 0009A0:Zenderal - Pathless Hand.esp
+SubtypeName: CUST

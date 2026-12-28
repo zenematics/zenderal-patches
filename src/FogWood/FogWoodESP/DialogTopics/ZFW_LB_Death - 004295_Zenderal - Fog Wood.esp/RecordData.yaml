@@ -1,0 +1,9 @@
+FormKey: 004295:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_Death
+Name:
+  TargetLanguage: English
+  Value: ZFW_LB_Death
+Quest: 000804:Zenderal - Fog Wood.esp
+Category: Combat
+Subtype: Death
+SubtypeName: DETH

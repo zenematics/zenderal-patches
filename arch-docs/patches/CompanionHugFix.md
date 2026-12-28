@@ -1,5 +1,15 @@
 # CompanionHugFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Companion Hug Fix.esp`
+- **Block:** none
+
+Immersive Interactions' follower/spouse hug (`pa_HugA 0F4699`, 1 in 15 / 4 in 15 on activating a companion) plays Enderal's romance clip `paired_hugb` in Enderal (playable since EnderalPairedAnims): a kiss scene with any companion. **Owns** its global `AR_hugspouse 04252B` = 0 (MCM *Hug Spouses and Followers*, gates both paths); salutes stay. Masters ImmersiveInteractions.esp. Generated. Unverified in game
+
 - **Source:** `src/CompanionHugFix/` (generated: `tools/01-build-companion-hug-fix.py`)
 - **Ships:** `Zenderal - Companion Hug Fix.esp` (ESL, HEDR 1.7). Masters Skyrim, Update, FS and
   `ImmersiveInteractions.esp`. The live copy is in `Zenderal - Patch Collection`. Load after `ImmersiveInteractions.esp`.

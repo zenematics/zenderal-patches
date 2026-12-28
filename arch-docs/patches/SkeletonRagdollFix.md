@@ -1,5 +1,15 @@
 # SkeletonRagdollFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** generated loose `skeletons.hkx` (not committed)
+- **Block:** none
+
+Skeletons ragdolled as a rigid A-pose: Bethesda's skeleton rig locks all 14 limb hinges at ±1° with axes along the bones. Patched IN PLACE (an hkxconv XML round trip loses physics precision): draugr hinge axes/ranges for knees/ankles/elbows/wrists, forward-swing hinges for hips/shoulders/head/jaw, draugr neck limits; frames rebuilt so bind = 0°. Built from XPMSE's winning copy; mod must beat XPMSE; rerun `tools/01` when XPMSE changes. Generated. Verified in game
+
 - **Source:** `src/SkeletonRagdollFix/tools/01-build-rig.py` (generator; `tools/bsa.py` extracts BSA copies)
 - **Ships:** a generated loose `meshes/actors/draugr/character assets/skeletons.hkx` (not committed), deployed as the
   MO2 mod `Zenderal - Skeleton Ragdoll Fix`. It must win over XP32 Maximum Skeleton Special Extended, which ships its

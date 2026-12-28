@@ -1,0 +1,9 @@
+FormKey: 000E9A:Zenderal - Necromancers.esp
+EditorID: ZNC_ZenFinalSD
+Type: Standard
+Category: 0876BD:Skyrim.esm
+SoundFiles:
+- data\sound\fx\Zenderal\Necromancers\ZenFinal.wav
+OutputModel: 10F216:Skyrim.esm
+LoopAndRumble: {}
+Priority: 128

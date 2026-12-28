@@ -1,17 +1,16 @@
 Scriptname ZP_CalderaTiersScript extends ActiveMagicEffect
-{Caldera (Zenderal): the head's lava cracks show the charge. The hammer's mesh carries five copies of its head, each
-under a node ZP_CalderaTier0..4 (tools/01-build-mesh.py): tier t's glow map lights more of the cracks. Exactly one is
-at scale 1 (SKSE NetImmerse.SetNodeScale, both views; Argent Verdict's knuckle motes work the same way): Tier(Charges)
-of them, so the last tier lights only at a full charge. This ability (added while the hammer is equipped,
-ZP_CalderaEquipScript; and by the first charge, for a hammer already in hand) sets them on start and again every Poll
-seconds: a weapon's 3D is rebuilt with the file's scales (Tier0 lit) on every equip, load and race change. Show() and
-Tier() are Global, so the charge and eruption scripts set them at once.
-It also starts the eruption on the swing (curator 2026-11-16: "add a mana cost to the power attack trigger and make it
-so you don't need to hit to trigger it"): every weapon swing of the player's is reported here (SKSE's actor action 0,
-registered on this effect, again on every poll, so a hammer already in hand on an older save hears it too); a swing of
-the hammer's (the source is Hammer) while Charges is full and the player is power attacking (powerofthree's
-IsPowerAttacking) casts Eruption (ZP_CalderaEruptionSwing) on the player, hit or miss: the eruption script takes the
-charges and the Mana, and finds where. Whisper's Soul Cleave hears its swing the same way.}
+{Caldera (Zenderal): the head shows the charge. Its mesh carries five copies of the head under nodes ZP_CalderaTier0..4
+(tools/01-build-mesh.py), each lighting more lava cracks; exactly one is at scale 1 (SKSE NetImmerse.SetNodeScale, both
+views): Tier(Charges), so the last lights only at a full charge. The head's flames grow with it (curator 2026-11-19:
+"add a flame effect on the hammer like Sunrise as it get more and more charged"): the enchant art CalderaFlames.nif
+(81D on 804) keeps its local-space particle system under node ZP_CalderaFlames, set to FlameScale(tier).
+This ability (added while the hammer is equipped and by the first charge) sets them on start, when the hammer is
+drawn (SKSE actor action 8: the art is attached on the draw) and every Poll seconds: the 3D is rebuilt with the
+file's scales on every equip, draw, load and race change. Show() and Tier() are Global (the charge and eruption
+scripts call them).
+It also starts the eruption on the swing (actor action 0): a swing of Hammer's while Charges is full and the player
+is power attacking (PO3 IsPowerAttacking) casts Eruption (81B) on the player, hit or miss. Logs [ZP Caldera flames]
+once per draw. Detail: arch-docs/patches/Caldera.md; keep this docstring short (a .pex string over ~4 KB crashes).}
 
 GlobalVariable Property Charges Auto
 Weapon Property Hammer Auto                          ; Caldera 800
@@ -23,6 +22,7 @@ Int Property Hits = 8 AutoReadOnly                   ; 02-build-records.py HITS
 
 Event OnEffectStart(Actor akTarget, Actor akCaster)
 	RegisterForActorAction(0)                        ; weapon swings: the eruption
+	RegisterForActorAction(8)                        ; the draw's end: the flames
 	If Charges && akTarget
 		Show(akTarget, Tier(Charges.GetValueInt(), Hits, Tiers), Tiers)
 		RegisterForSingleUpdate(Poll)
@@ -33,6 +33,7 @@ Event OnUpdate()
 	Actor holder = GetTargetActor()
 	If Charges && holder
 		RegisterForActorAction(0)                    ; (a set: once is kept once) for an effect started by an older build
+		RegisterForActorAction(8)
 		Show(holder, Tier(Charges.GetValueInt(), Hits, Tiers), Tiers)
 		RegisterForSingleUpdate(Poll)
 	EndIf
@@ -40,17 +41,25 @@ EndEvent
 
 Event OnEffectFinish(Actor akTarget, Actor akCaster)
 	UnregisterForActorAction(0)
+	UnregisterForActorAction(8)
 EndEvent
 
-; a power attack with the hammer at a full charge: the eruption at the swing, hit or miss
 Event OnActorAction(Int actionType, Actor akActor, Form source, Int slot)
 	Actor thePlayer = PlayerRef
 	GlobalVariable count = Charges
-	Spell release = Eruption
-	If actionType != 0 || !thePlayer || akActor != thePlayer || !count || !release || !Hammer || source != Hammer
+	If !thePlayer || akActor != thePlayer || !count || !Hammer || source != Hammer
 		Return
 	EndIf
-	If count.GetValueInt() < Hits || !PO3_SKSEFunctions.IsPowerAttacking(thePlayer)
+	If actionType == 8
+		; drawn: the flame art was just attached at the file's size; set it now and log whether it can be found
+		Int tier = Tier(count.GetValueInt(), Hits, Tiers)
+		Show(thePlayer, tier, Tiers)
+		Debug.Trace("[ZP Caldera flames] drawn at tier " + tier + " (scale " + FlameScale(tier) + "): node in third person " + NetImmerse.HasNode(thePlayer, "ZP_CalderaFlames", False) + ", first person " + NetImmerse.HasNode(thePlayer, "ZP_CalderaFlames", True))
+		Return
+	EndIf
+	; a power attack with the hammer at a full charge: the eruption at the swing, hit or miss
+	Spell release = Eruption
+	If actionType != 0 || !release || count.GetValueInt() < Hits || !PO3_SKSEFunctions.IsPowerAttacking(thePlayer)
 		Return
 	EndIf
 	release.Cast(thePlayer, thePlayer)
@@ -67,7 +76,21 @@ Int Function Tier(Int aiCharges, Int aiFull, Int aiTiers) Global
 	Return aiCharges * (aiTiers - 1) / aiFull
 EndFunction
 
-; Tier aiTier at scale 1, the others at 0, in the third- and first-person 3D.
+; The flame node's scale at a tier: no flames as found (tools/01 FLAME_HIDDEN, checked by 02), then growing.
+Float Function FlameScale(Int aiTier) Global
+	If aiTier <= 0
+		Return 0.001
+	ElseIf aiTier == 1
+		Return 0.35
+	ElseIf aiTier == 2
+		Return 0.55
+	ElseIf aiTier == 3
+		Return 0.75
+	EndIf
+	Return 1.0
+EndFunction
+
+; Tier aiTier's head at scale 1, the others at 0, and the flames at that tier's size, in both views.
 Function Show(Actor akActor, Int aiTier, Int aiTiers) Global
 	Int i = 0
 	While i < aiTiers
@@ -80,4 +103,7 @@ Function Show(Actor akActor, Int aiTier, Int aiTiers) Global
 		NetImmerse.SetNodeScale(akActor, node, s, True)
 		i += 1
 	EndWhile
+	Float flames = FlameScale(aiTier)
+	NetImmerse.SetNodeScale(akActor, "ZP_CalderaFlames", flames, False)
+	NetImmerse.SetNodeScale(akActor, "ZP_CalderaFlames", flames, True)
 EndFunction

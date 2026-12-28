@@ -1,0 +1,23 @@
+FormKey: 0042F8:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_RushShock
+Name:
+  TargetLanguage: English
+  Value: 'Godspeed'
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'A Lightborn crosses the ground in a breath and lands beside you: you reel.'
+BaseCost: 0
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Spell
+ChargeTime: 0.5
+CastType: FireAndForget
+TargetType: TargetActor
+Range: 9999
+Effects:
+- BaseEffect: 0042F7:Zenderal - Fog Wood.esp
+  Data:
+    Magnitude: 0.5

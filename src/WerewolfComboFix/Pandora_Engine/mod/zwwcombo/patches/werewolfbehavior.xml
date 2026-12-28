@@ -1,0 +1,68 @@
+<patch>
+	<!-- Zenderal - Werewolf Combo Fix (arch-docs/patches/WerewolfComboFix.md). The werewolf's MovementBehavior00 state
+	     IdleOrMoving takes the next claw swing after an attack has sent AttackStop (the last 0.2-0.3 s of every claw clip)
+	     into LeftAttackStandingBlendReset (65) / RightAttackStandingBlendReset (66), while IsAttacking, inside
+	     InitiateStartLeft/Right .. InitiateEnd. Precision Creatures' Nemesis patch (colisc #0895/#0896) turned both into
+	     "(IsAttacking) && (Tits)" with no initiate interval; Tits is not a variable of the graph, so the condition never
+	     holds and those swings were dropped (player report 2026-11-29: no left-right-left combo). These are vanilla's two
+	     transitions again (template #0895), appended after Precision's dead pair: Precision's nodes are not edited. -->
+	<Append path="">
+		<hkobject name="#zwwcombo$0" class="hkbExpressionCondition" signature="0x1c3c1045">
+			<hkparam name="expression">IsAttacking</hkparam>
+		</hkobject>
+	</Append>
+	<Append path="#0895/transitions">
+		<hkobject>
+			<hkparam name="triggerInterval">
+				<hkobject>
+					<hkparam name="enterEventId">-1</hkparam>
+					<hkparam name="exitEventId">-1</hkparam>
+					<hkparam name="enterTime">0.000000</hkparam>
+					<hkparam name="exitTime">0.000000</hkparam>
+				</hkobject>
+			</hkparam>
+			<hkparam name="initiateInterval">
+				<hkobject>
+					<hkparam name="enterEventId">$eventID[InitiateStartLeft]$</hkparam>
+					<hkparam name="exitEventId">$eventID[InitiateEnd]$</hkparam>
+					<hkparam name="enterTime">0.000000</hkparam>
+					<hkparam name="exitTime">0.000000</hkparam>
+				</hkobject>
+			</hkparam>
+			<hkparam name="transition">#0897</hkparam>
+			<hkparam name="condition">#zwwcombo$0</hkparam>
+			<hkparam name="eventId">$eventID[AttackStartLeft]$</hkparam>
+			<hkparam name="toStateId">65</hkparam>
+			<hkparam name="fromNestedStateId">0</hkparam>
+			<hkparam name="toNestedStateId">0</hkparam>
+			<hkparam name="priority">0</hkparam>
+			<hkparam name="flags">FLAG_USE_INITIATE_INTERVAL</hkparam>
+		</hkobject>
+		<hkobject>
+			<hkparam name="triggerInterval">
+				<hkobject>
+					<hkparam name="enterEventId">-1</hkparam>
+					<hkparam name="exitEventId">-1</hkparam>
+					<hkparam name="enterTime">0.000000</hkparam>
+					<hkparam name="exitTime">0.000000</hkparam>
+				</hkobject>
+			</hkparam>
+			<hkparam name="initiateInterval">
+				<hkobject>
+					<hkparam name="enterEventId">$eventID[InitiateStartRight]$</hkparam>
+					<hkparam name="exitEventId">$eventID[InitiateEnd]$</hkparam>
+					<hkparam name="enterTime">0.000000</hkparam>
+					<hkparam name="exitTime">0.000000</hkparam>
+				</hkobject>
+			</hkparam>
+			<hkparam name="transition">#0897</hkparam>
+			<hkparam name="condition">#zwwcombo$0</hkparam>
+			<hkparam name="eventId">$eventID[AttackStartRight]$</hkparam>
+			<hkparam name="toStateId">66</hkparam>
+			<hkparam name="fromNestedStateId">0</hkparam>
+			<hkparam name="toNestedStateId">0</hkparam>
+			<hkparam name="priority">0</hkparam>
+			<hkparam name="flags">FLAG_USE_INITIATE_INTERVAL</hkparam>
+		</hkobject>
+	</Append>
+</patch>

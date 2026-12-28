@@ -1,0 +1,8 @@
+FormKey: 000B05:Zenderal - Pathless Hand.esp
+EditorID: PH3ChooseHeirloom
+Name:
+  TargetLanguage: English
+  Value: 'Something that needs stealing back.'
+Branch: 000B04:Zenderal - Pathless Hand.esp
+Quest: 0009A0:Zenderal - Pathless Hand.esp
+SubtypeName: CUST

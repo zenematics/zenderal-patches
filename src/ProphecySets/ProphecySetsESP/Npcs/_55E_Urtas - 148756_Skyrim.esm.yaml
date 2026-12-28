@@ -1,0 +1,207 @@
+FormKey: 148756:Skyrim.esm
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
+EditorID: _55E_Urtas
+SkyrimMajorRecordFlags:
+- Compressed
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _00E_CombatSoundtrackScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_Music_Combat_Regular
+      Object: 0773F1:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ActorTypeBoss
+      Object: 090CA9:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerLevel
+      Object: 012595:Skyrim.esm
+  - Name: _00E_EPOnDeath
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BlameSpellKeyword
+      Object: 05BD16:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: EPFaction
+      Object: 039DCE:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerRef
+      Object: 000014:Skyrim.esm
+    - MutagenObjectType: ScriptIntProperty
+      Name: RewardExp
+      Data: 430
+ObjectBounds:
+  First: -22, -14, 0
+  Second: 22, 14, 128
+Configuration:
+  MagickaOffset: 150
+  StaminaOffset: 300
+  Level:
+    MutagenObjectType: NpcLevel
+    Level: 55
+  SpeedMultiplier: 100
+  DispositionBase: 35
+  HealthOffset: 900
+Factions:
+- Faction: 014C6F:Skyrim.esm
+  Fluff: 0x000000
+DeathItem: 000BC8:Zenderal - Prophecy Armor Sets.esp
+Voice: 09843B:Skyrim.esm
+Race: 033898:Skyrim.esm
+ActorEffect:
+- 117FD4:Skyrim.esm
+AttackRace: 033898:Skyrim.esm
+Perks:
+- Perk: 001D7F:Enderal SE - Gameplay Overhaul.esp
+  Rank: 1
+  Fluff: 0x000000
+Items:
+- Item:
+    Item: 001F7A:Enderal SE - Gameplay Overhaul.esp
+    Count: 2
+- Item:
+    Item: 001FB5:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Item:
+    Item: 02E4FB:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 039935:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 085623:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 148755:Skyrim.esm
+    Count: 1
+AIData:
+  Aggression: Aggressive
+  Confidence: Foolhardy
+  EnergyLevel: 50
+  Mood: Angry
+  Assistance: HelpsAllies
+  AggroRadiusBehavior: True
+  Attack: 800
+Packages:
+- 01B217:Skyrim.esm
+Keywords:
+- 03C700:Skyrim.esm
+- 090CA9:Skyrim.esm
+Class: 01CE14:Skyrim.esm
+Name:
+  TargetLanguage: English
+  Value: Urtas
+PlayerSkills:
+  SkillValues:
+  - Key: OneHanded
+    Value: 25
+  - Key: TwoHanded
+    Value: 25
+  - Key: Archery
+    Value: 15
+  - Key: Block
+    Value: 20
+  - Key: Smithing
+    Value: 20
+  - Key: HeavyArmor
+    Value: 21
+  - Key: LightArmor
+    Value: 20
+  - Key: Pickpocket
+    Value: 15
+  - Key: Lockpicking
+    Value: 15
+  - Key: Sneak
+    Value: 15
+  - Key: Alchemy
+    Value: 15
+  - Key: Speech
+    Value: 20
+  - Key: Alteration
+    Value: 15
+  - Key: Conjuration
+    Value: 15
+  - Key: Destruction
+    Value: 23
+  - Key: Illusion
+    Value: 25
+  - Key: Restoration
+    Value: 18
+  - Key: Enchanting
+    Value: 15
+  SkillOffsets:
+  - Key: OneHanded
+    Value: 30
+  - Key: TwoHanded
+    Value: 20
+  - Key: Archery
+    Value: 20
+  - Key: Block
+    Value: 30
+  - Key: Smithing
+    Value: 0
+  - Key: HeavyArmor
+    Value: 20
+  - Key: LightArmor
+    Value: 12
+  - Key: Pickpocket
+    Value: 0
+  - Key: Lockpicking
+    Value: 0
+  - Key: Sneak
+    Value: 0
+  - Key: Alchemy
+    Value: 0
+  - Key: Speech
+    Value: 0
+  - Key: Alteration
+    Value: 0
+  - Key: Conjuration
+    Value: 100
+  - Key: Destruction
+    Value: 0
+  - Key: Illusion
+    Value: 0
+  - Key: Restoration
+    Value: 0
+  - Key: Enchanting
+    Value: 0
+  Health: 118
+  Magicka: 80
+  Stamina: 77
+  GearedUpWeapons: 1
+HeadParts:
+- 051416:Skyrim.esm
+- 0C710A:Skyrim.esm
+- 0CDCBE:Skyrim.esm
+HairColor: 0A042C:Skyrim.esm
+CombatStyle: 086F4F:Skyrim.esm
+NAM5: 255
+Height: 1
+Weight: 50
+SoundLevel: Normal
+DefaultOutfit: 148758:Skyrim.esm
+HeadTexture: 0D0727:Skyrim.esm
+TextureLighting: '#00473327'
+FaceMorph:
+  NoseLongVsShort: -0.36
+  JawForwardVsBack: -0.4
+  BrowsUpVsDown: -0.4
+  ChinUpVsDown: 0.4
+  ChinUnderbiteVsOverbite: -0.4
+FaceParts:
+  Nose: 12
+  Eyes: 12
+  Mouth: 13
+TintLayers:
+- Index: 1
+  Color: '#00473327'
+  InterpolationValue: 1
+  Preset: 77
+- Index: 28
+  Color: '#00000000'
+  InterpolationValue: 1
+  Preset: 264
+MajorFlags:
+- 0x40000

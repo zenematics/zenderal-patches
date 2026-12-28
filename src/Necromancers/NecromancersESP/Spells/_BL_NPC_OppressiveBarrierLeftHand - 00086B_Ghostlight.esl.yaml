@@ -1,0 +1,40 @@
+FormKey: 00086B:Ghostlight.esl
+EditorID: _BL_NPC_OppressiveBarrierLeftHand
+Name:
+  TargetLanguage: English
+  Value: Retribution
+MenuDisplayObject: 00083A:Ghostlight.esl
+EquipmentType: 013F43:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+BaseCost: 600
+Flags:
+- ManualCostCalc
+- AreaEffectIgnoresLOS
+- NoAbsorbOrReflect
+- NoDualCastModification
+ChargeTime: 3
+CastType: FireAndForget
+TargetType: Aimed
+HalfCostPerk: 0C44C1:Skyrim.esm
+Effects:
+- BaseEffect: 000805:Ghostlight.esl
+  Data:
+    Magnitude: 10
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      Perk: 000E18:Zenderal - Necromancers.esp
+    ComparisonValue: 0
+- BaseEffect: 000814:Ghostlight.esl
+  Data:
+    Magnitude: 1
+    Duration: 12
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      Perk: 000E18:Zenderal - Necromancers.esp
+    ComparisonValue: 0

@@ -1,0 +1,23 @@
+FormKey: 000B61:Zenderal - Pathless Hand.esp
+EditorID: PH4Rank2I
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Eight jobs, and no noose. From tonight, you''re a Shadow of the Hand. The fence pays you better, and the guard looks harder.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 0008A0:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1

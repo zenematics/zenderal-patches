@@ -1,0 +1,22 @@
+SpriggitSource:
+  PackageName: Spriggit.Yaml.Skyrim
+  Version: 0.40
+ModKey: Zenderal - Quieter Fires.esp
+GameRelease: EnderalSE
+ModHeader:
+  Flags:
+  - Small
+  Stats:
+    Version: 1.7
+  Author: Zenderal
+  Description: >-
+    Turns the world's fire sounds (campfires, fireplaces and embers, braziers, sconces, wall torches) down by 8 dB, on
+    top of Reverb and Ambiance Overhaul - Enderal. Must load after RAO (mastered).
+  MasterReferences:
+  - Master: Skyrim.esm
+    FileSize: 0
+  - Master: Enderal - Forgotten Stories.esm
+    FileSize: 0
+  - Master: Reverb and Ambiance Overhaul - Enderal.esp
+    FileSize: 0
+  INTV: 1

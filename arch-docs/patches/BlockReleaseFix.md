@@ -1,5 +1,15 @@
 # BlockReleaseFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `ZenBlockReleaseFix.dll`
+- **Block:** none
+
+Ends blocks DWP's dropped key-up left stuck on. 1.0.2 decodes gamepad DWP keys (LT = `ParryKey2 280`): 1.0.1 ended LT blocks every 500 ms. **1.1.0 (2026-11-13): a weapon equipped from the inventory with weapons out lost its first-person draw events inside the menu** (attacks refused until a camera switch; first-person dual daggers): once the menu closes, in first person, the equip event is sent again unless the game already did (`[MenuEquip]`). Also shipped inside Patch Collection (the only copy now); 1.1.0 unverified in game
+
 - **Source:** `src/BlockReleaseFix/`
 - **Ships:** *(no plugin — `SKSE/Plugins/ZenBlockReleaseFix.dll` + `ZenBlockReleaseFix.ini`)*
 - **FormID block:** _(none)_

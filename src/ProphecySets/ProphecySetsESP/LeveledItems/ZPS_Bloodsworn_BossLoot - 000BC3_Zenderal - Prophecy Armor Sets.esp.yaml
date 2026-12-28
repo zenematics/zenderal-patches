@@ -1,0 +1,25 @@
+FormKey: 000BC3:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_Bloodsworn_BossLoot
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 000891:Zenderal - Prophecy Armor Sets.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000898:Zenderal - Prophecy Armor Sets.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000892:Zenderal - Prophecy Armor Sets.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000893:Zenderal - Prophecy Armor Sets.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000890:Zenderal - Prophecy Armor Sets.esp
+    Count: 1

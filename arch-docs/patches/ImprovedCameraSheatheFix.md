@@ -1,5 +1,15 @@
 # ImprovedCameraSheatheFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `ZenICSheatheFix.dll` + ini
+- **Block:** none
+
+IC byte patches, gated per build: 1.1.2.4228's drawn-weapon camera drop NOPed; **2.0.0.2226 (1.2.0, 2026-11-08): `CAMERA::Manager::UpdateFOV` made hands-off in IC's ThirdPerson state** — it wrote the profile FOV over SmoothCam's offsets every frame (`[ImprovedCamera2] HandsOffFOVStates`, default ThirdPerson + Animation, more states without a rebuild; Debug=1 logs IC's own state); **1.5.0: IC acts only while the game's camera is really first person** — its camera states ask for "third-person body" through a Modifier byte (`manager+0x30`) and `SetMode` then takes the third-person camera and zooms it onto the head (mode 2: chairs, Immersive Interactions' *Force 3rd Person*, eating looked first person); `ThirdPersonBody=0` NOPs the Furniture/Animation entry zoom + force sites the head camera needs (chair verified in game; 1.5.2 dropped the `xor ebp,ebp` that also killed the scripted head camera after one frame). **1.5.4 `CameraFOV=0`: IC never writes `PlayerCamera::worldFOV`** — its first-person store wrote a lagging lerp every frame, hidden by the First Person FOV mod until the frame the camera left first person (chair / bite dropped 100 → 91; camera-FOV write watch); IC's FOV sliders are inert, the FOV mod owns first person, SmoothCam third. The base FOV outside first person was the **save game's** 90 (the engine saves `worldFOV`), so Settings' `FirstPersonFOV.ini` keeps the third-person override ON at 100. **1.5.5 `HoldSmoothCamInHeadCamera=1`**: SmoothCam's standing `fovOffset −15` applied to IC's head camera (a ThirdPersonState SmoothCam drives) read as a zoom from the eyes; the plugin holds SmoothCam's camera control (its API, as CCCStandDown does) exactly while IC's mode is 2 or its pending flag is up (1.5.6). **Verified in game 2026-11-08:** bench = vanilla furniture camera at FOV 100, bite = IC head camera at FOV 100 throughout. Shipped since the evening with `ThirdPersonBody=1` (curator's choice: IC's head camera on chairs and mounts too; 1.5.7 starts the SmoothCam hold on the actor's sit/sleep state — chair verified at FOV 100 from the first frame; a bite keeps SmoothCam's offset on its first frame only — 1.5.8's `PlayerCamera::Update` vtable hook is never called by the game, 1.5.9 is back on `PlayerCharacter::Update`). IC's transitions and Stabilization were tried for the chair jitter / eating height cut and reverted the same night: the curator rejects them as IC behaviour; final choice **vanilla chairs** (`ThirdPersonBody=0`), head camera for scripted animations only. 1.6.0 decides the SmoothCam hold in the late-frame `HUDMenu::AdvanceMovie` tick too (verified: no first-frame offset on a bite). The bite's remaining cut, measured with `[campos]`: one frame of the vanilla third-person camera (IC enters its ThirdPersonState a frame before it writes a position) + a ~10-unit forward jump (head camera = head anchor + (`Camera/Firstperson/forward` + 8) × body forward …, `Manager::BasePosition`); **1.7.0 `HoldCameraOnHeadCameraEntry=1`** holds the previous frame's camera root on that frame, and Zen.json's `Camera/Firstperson/forward = -10` (main + Combat) puts the head camera where the first-person camera was (`Body/Action/*` are body offsets, wrong lead). **Verified in game 2026-11-08 23:21 (5 bites):** held frame at the first-person transform, head camera then within 1.7 units of it. Left: the end of a bite cuts 4-11 units back (head leans forward; only an exit blend could hide it), and one bite fell to IC mode 3 (plain third person) for 0.6 s mid-animation (SetMode's zoom check; cause open). **1.8.0 (2026-11-09) `HeadCameraNearDistance=4`:** IC's `UpdateNearDistance` runs its first-person pitch rule in the head camera (near plane 15 looking level), which sliced the bread and the hand during a bite (recording); capped at 4 (IC's own minimum) while mode 2, plain first person untouched. Verified in game 2026-11-09. Found with a hardware write watch. **1.9.0 (2026-11-13) `[CreatureRace] ThirdPerson=1`: a player race without `ActorTypeNPC` (Prophecy's Centurion Armor ride) gets a vanilla third person** - forced third person each frame, IC's forced-third-person hook byte flipped for the ride, SmoothCam held (it anchors on `NPC Spine1`, which the Centurion skeleton lacks; the vanilla camera reads the skeleton's `Camera3rd`); first person back with the playable race. IC's first person had sat inside the mech (recording). Unverified. **1.10.0 (2026-12-05): Improved Camera 2.0.0.2326 supported as a third gated build** - IC was updated 2026-11-28 and 1.9.0 skipped every patch (third person at FOV 100 instead of SmoothCam's 85); sites re-found with the build's .pdb, one `Ic2Build` table per build, state enum has StatsMenu at 25 so `HandsOffFOVStates` runs to 35; **after any IC update read the log's first lines and port first**; **1.12.0 (2026-12-07): `ZeroFOVGuard` (a CCC handback left `worldFOV` 0 for a frame: zero frustum, white flash for seconds) and `HideBodyWhenNotInControl` (engine first person + IC mode 3 drew the body around the camera); 1.11.1 moved the debug trace onto PlayerCharacter::Update; unverified. **1.12.1**: the `Debug=1` write-watch byte dump crashed the game reading past a region (fixed: clamped to `VirtualQuery`); `[zoom]` trace for a 'third person further back' report (FOV is SmoothCam's 85: read `frustumW`, not `worldFOV`).** **1.11.0 (2026-12-07): IC's `FirstPersonState::OnUpdate` forced third person + head zoom whenever the player was AI/animation-driven (IC action state 1, `IsAnimationDriven`): Enderal's prologue wake-up and Rocio's scene went headless third person (write watch on `PlayerCamera::currentState`, `Debug=1`); fifth ThirdPersonBody site `+0x368A8` jne -> jmp, first person kept; unverified in game** (`tools/icdump.py`, `tools/verify-sites.py`, steps in the doc). Unverified in game. A *scripted* forced third person (Eating Animations, Immersive Interactions' *Force 3rd Person*) is IC's hook + pending-flag path and keeps IC's head camera by default (1.5.1: `TakeOverForcedThirdPerson=1`, `IgnorePendingThirdPerson=0`), since the 1P arms have no idle animations; 0/1 make those a real third person. Pairs with Settings' `FirstPersonFOV.ini` (3P override off), which counts only once First Person FOV and Tween Menu Fix sorts below Settings in MO2; sitting stays 1P while No Furniture Camera is ticked. Live copy in Patch Collection. Unverified in game
+
 > Moved out of `CLAUDE.md` on 2026-10-13. Text is verbatim; `[verified]` marks and dates are as originally recorded.
 
 - **Source:** `src/ImprovedCameraSheatheFix/`
@@ -607,3 +617,177 @@ future player race without `ActorTypeNPC` gets the same treatment; the log names
 The way out was the second half of the report: the Favorites menu's *Climb out* only selected the dismount spell as
 the breath to cast with Shout, and the power cannot be cast with fighting controls off. Now the menu entry ends the
 ride at once and the Sneak key climbs out too ([`Prophecy.md`](Prophecy.md), Centurion Armor).
+
+## 2026-12-05: Improved Camera 2.0.0.2326 is not recognised - every 2.0 patch is off
+
+**Report (curator):** third person looks like a higher FOV since installing the latest Improved Camera.
+
+**Finding:** the list's IC is now **2.0.0.2326** (`ImprovedCameraSE-2.0.0.2326-RelWithDebInfo.zip`, installed
+2026-11-28; DLL TimeDateStamp `6B0895BE`, md5 `f3c670c3...`; was 2.0.0.2226 `6ADFE470`). ZenICSheatheFix 1.9.0 logs
+`ImprovedCameraSE.dll bytes at RVA 78276 / 367DC match neither build 1.1.2.4228 nor 2.0.0.2226 - NOT patched`, and
+everything IC-2.0-related hangs off `g_ic2Module`, which is only set on a byte match: the FOV hands-off stub,
+`CameraFOV=0`, `ThirdPersonBody=0`, the SmoothCam hold, the entry-frame hold, the near-plane cap and the creature-race
+third person are ALL inactive. The other camera mods are unchanged (checked the same day): FOV mod 100/100 with the
+third-person override at 100 (Settings outranks it), SmoothCam offsets -15, CINEMACAM `CustomFov=0` and zooms off,
+Zen.json untouched (`fThirdPerson` 100).
+
+**Why that is a higher FOV:** 2326's `CAMERA::Manager::UpdateFOV` (now RVA ~34700; disassembled with its shipped pdb)
+is the same routine recompiled: IC state at `[rbx+1B8h]`, hands-off only for state 3 (Free) and states 30 / 34
+(`add eax,-30 ; test eax,0FFFFFFFBh` - the state enum has shifted, Cinematic is no longer 29: re-read the ToString
+table), everything else lerps to the profile FOV and stores it (`movss [rdi+rbp],xmm6` at 34B2E, a single store now).
+So in third person IC again writes its 100 over SmoothCam's 100 - 15 = 85 every frame: 15 degrees wider. Chairs,
+mounts and eating are back on IC's own behaviour too (head camera on chairs, SmoothCam's zoom and the near-plane
+slicing in the eating view).
+
+**To fix:** port the patch to 2326 as a third gated build (sites moved and some byte patterns changed: the cmp 3 / cmp
+1Dh pair and the SetMode Animation branch no longer match; the worldFOV store context matches once at 34B29, the
+pending-flag store twice at B5117 / B5157, the -0.275 zoom writes at 368BB / 3F8D7; manager offsets +1A0 / +1B8 / +23C /
++264 unchanged). The 2226 zip is no longer on disk, and the list ships `mods\ImprovedCameraSE` by Include rule, so a
+compile now would ship 2326 with the patch inactive. Fixed the same day by 1.10.0, below.
+
+## 2026-12-05: 1.10.0: 2.0.0.2326 supported as a third gated build
+
+The curator chose the port over a rollback. The 2.0 builds now share one table (`Ic2Build` in `src/main.cpp`: every
+RVA, context array, the state-name list and IC's own hands-off states), `Patch()` picks the build whose UpdateFOV gate
+bytes match, and every function reads its addresses through `g_b`. 2226 keeps working unchanged.
+
+| What | 2226 | 2326 |
+|---|---|---|
+| Build check (UpdateFOV state gate) | 367DC, 24 bytes | 347B0, 35 bytes |
+| Window replaced by the stub jump | 367DC, 18 bytes | 347B6, 23 bytes |
+| Lerp path / hands-off path | 367EE / 36ACB | 347CD / 34A96 |
+| IC's own hands-off states | 3 Free, 29 Cinematic | 3 Free, 30 Cinematic, 34 SexTFC |
+| Queued FOV in the hands-off path | `movaps xmm6,xmm1` 36ADD | `movaps xmm7,xmm1` 34AA8 |
+| Camera FOV stores (`CameraFOV=0`) | 368FB, 36B63 | 348B9 (`movss [rax],xmm7` after GetRuntimeData2), 34B2E |
+| SetMode Animation branch / force call / exit | 34B46 / 34B64 / 34CFB | 32A0A / 32A26 / 32AD5 |
+| ForceThirdPerson hook func / its `je` | B3EB0 / B3EDA | B5130 / B515A |
+| SetMode pending block / its `je` | 34A9F / 34AA6 | 32963 / 3296A |
+| FurnitureState::OnEnter zoom | 395FB | 379AB |
+| AnimationState::OnEnter force / cart zoom / from first person | 3CF71 / 3CFD3 / 3D077 | 3B9D1 / 3BA33 / 3BABC |
+| Getters: Manager / Plugin | 2E9C0 / 2570 | 1B210 / 17C0 |
+| SetMode entry | 34A30 | 328F0 |
+
+Differences that mattered: the 2326 gate clobbers `eax` inside the replaced window (`add eax,-30`), which neither path
+reads afterwards; the lerp path's store is a 4-byte `movss [rax],xmm7`; the from-first-person check in
+AnimationState::OnEnter is an inlined `cmp [rdi+28h],rax` (32-byte context). The camera-state enum has **Stats Menu at
+25**, every later id one higher, Unknown 35: `HandsOffFOVStates` now runs to 35 in the code default and both ini
+copies (an id the build lacks is ignored at info level). Manager fields, the Modifier, `BasePosition`'s +8 / +1 head
+constants and the zoom value are unchanged, so the SmoothCam hold, the entry-frame hold, the near-plane cap, the
+creature-race third person and Zen.json's `Camera/Firstperson/forward = -10` carry over as they are.
+
+What the unpatched 2326 did to third person, for the record: its lerp path writes the engine's FOV modifier global
+(`HOOK::VARIABLE::fWorldFOVModifier`, 34A8D) from the third-person state's FOV-control node every frame. That global is
+where SmoothCam's per-state offsets live, so they were erased each frame and third person sat at the base 100.
+
+Every 2326 context array was checked against the installed DLL (`tools/verify-sites.py`: all 13 match, each patch range
+inside its context) before the build. Built and deployed to Patch Collection 2026-12-05 21:05 (`compiled/` updated).
+**Unverified in game.** The log should open with `ImprovedCameraSE.dll is build 2.0.0.2326` and a `Patched` line per site.
+
+## 2026-12-06: the first-person arms are not drawn from IC's camera (found for MusketHandling 1.8.4)
+
+Not a change to this plugin, but a trap for anything that lines first-person geometry up with the view. The game
+draws the 1P arms and weapon with their own `NiCamera` (ID 107123), placed at the first-person camera node
+(`FirstPersonState::firstPersonCameraObj`, the 1P skeleton's `Camera1st`, read through ID 50786) with the world
+camera's rotation. IC moves only the world camera: the scene and the HUD dot. IC's hook in 107123
+(`NiCamera_Projection_FirstPerson`, +0x106) changes only the 1P FOV. IC's camera is the 3P head anchor, ~16 units
+beside `Camera1st` while strafing and ~1 unit standing. So anything lined up with the world camera's ray in first person is
+drawn up to 16 units off; line it up with `firstPersonCameraObj` instead.
+
+IC 2.0.0.2326's `CAMERA::Manager::ResolveWeaponPositions` (RVA 0x34330) does add (IC camera - vanilla camera) to the 1P
+`WEAPON` / magic nodes inside its `PlayerCamera::Update` hook when its conditions hold. MusketHandling 1.8.3 blamed it
+for the strafe offset, but in this setup it never moved the gun (the log right before drawing still read 16 units).
+Details: [`MusketHandling.md`](MusketHandling.md) section 5.
+
+### Porting to a new Improved Camera build
+
+IC ships its `.pdb`, so a port is mechanical:
+
+1. `dumpbin /disasm ImprovedCameraSE.dll > ic.txt` from a VS developer prompt, with the `.pdb` beside the DLL.
+2. `python tools/icdump.py ic.txt "?UpdateFOV@Manager@CAMERA@@" "?SetMode@Manager@CAMERA@@" "?func@ForceThirdPerson@MISC@HOOK@@"
+   "?OnEnter@FurnitureState@CAMERA@@" "?OnEnter@AnimationState@CAMERA@@"` prints each routine with its bytes; find the
+   same instructions as in the table above. Re-read `?ToString@CameraState@CAMERA@@` for the state enum.
+3. Add the arrays and an `Ic2Build` entry in `src/main.cpp`, add the build to `SITES` in `tools/verify-sites.py`, and
+   run it against the DLL until every site matches.
+4. Build, deploy into Patch Collection, read `ZenICSheatheFix.log`'s first lines after a launch.
+
+**After any Improved Camera update, read that log's first lines**: an unknown build turns every fix off, and since
+1.10.0 the warning says so.
+
+## 2026-12-07: 1.10.1, a debug watch on the camera state (prologue third person)
+
+On the ship before character creation, the engine camera goes to third person as the loading screen closes. It
+stays there through Enderal's wake-up (`TG05_Knockout` / `TG05_GetUp`), with no `ForceThirdPerson` call reaching
+IC's hook (ZenCCCStandDown 1.3.0 log, [`CCCStandDown.md`](CCCStandDown.md)).
+
+`Debug=1` now also arms DR2 on `PlayerCamera::currentState` (8 bytes). Every switch into the third-person state is
+logged as `[watch] camera -> THIRD PERSON, written just before <module+offset> | callers: ...`, with 16 stack
+frames. Hits are buffered (256) and flushed when the HUD next advances.
+
+Nothing else changed. With `Debug=0` the watch is off.
+
+## 2026-12-07: 1.11.0, the prologue's forced third person is IC's (fifth ThirdPersonBody site)
+
+The 1.10.1 watch caught it (11:23 run, with a raw stack scan). `TESCamera::SetState` (ID 33026) was reached from the
+engine's `ForceThirdPerson` (return `SkyrimSE.exe+0x8F8F83`; a plugin's `SetState` hook stub sat between), called
+from **`ImprovedCameraSE.dll+0x368B6`, `CAMERA::FirstPersonState::OnUpdate`**, called in turn from
+`Manager::UpdateCameraState` and then `Manager::Update`.
+
+`FirstPersonState::OnUpdate` reads IC's body snapshot (`g_bodySnapshot`, dword at `+0x310278` = the ActionState's
+`GetState()`). When it is 1 it calls `ForceThirdPerson` and zooms the third-person camera to the head (-0.275). This
+is IC's head camera; with `ThirdPersonBody=0` it ends as a plain third person with the head hidden (the curator's
+headless screenshot; Skycap's "zooms in and deletes the head").
+
+`BODY::Manager::UpdateActionState` sets state 1 (`AIActionState`, the first case of its jump table) when
+`Actor::IsAnimationDriven()` is true (`+0x29ABE`). That covers every AI/animation-driven player moment. In Enderal's
+prologue those are the ship wake-up (`TG05_Knockout` / `TG05_GetUp`) and Rocio's scene, so the switch came about a
+second after the ship's loading screen in every run. The vanilla game keeps those moments in first person.
+
+**Fix:** a fifth `ThirdPersonBody=0` site for build 2326. At `+0x368A8`, `jne +1F` becomes `jmp +1F`; the 36 bytes
+from `+0x368A5` are verified. IC now stays in first person while the player is animation-driven, everywhere in the
+game, not only in the prologue. The 2226 table is unchanged. Before character creation ZenCCCStandDown still hides
+the placeholder body in first person.
+
+Expected log line: `Patched ImprovedCameraSE.dll+368A8: FirstPersonState::OnUpdate no longer forces third person +
+zooms to the head while the player is AI/animation-driven`. **Unverified in game.**
+
+## 2026-12-07: 1.11.1 trace and 1.12.0 (white flash, body around the camera)
+
+**1.11.1:** the debug camera trace runs from `PlayerCharacter::Update`.
+- `HUDMenu::AdvanceMovie` was not called for 40 s in the ship scene (11:36:14 to 11:36:54), so the trace was blind.
+- The hardware watch re-arms every 5 s, because debug registers only reach threads that existed when it was armed.
+
+**1.12.0, the white flash** (curator: "massive bright flashes on certain interactions with Sirius", seen elsewhere too).
+- Cinematic Conversation Camera hands first person back at 12:06:07.876 and 12:08:04.13 (12:05 recording at 48.9 s
+  and 165.1 s).
+- On both frames `PlayerCamera::worldFOV` read 0.00, and the next frame was built with a zero-width frustum
+  (`frustumW=0.0000`).
+- The picture went white for 1 to 4 s, fading.
+- The watch never named the zero write. It skipped writes from IC's lerp store and from `FirstPersonFOV.dll`, so the
+  writer is one of those two.
+- `ZeroFOVGuard=1` puts any `worldFOV` below 1 back to the first-person FOV (or 90), from both `PlayerCharacter::Update`
+  and `HUDMenu::AdvanceMovie`, and logs `[FOVGuard]`. The HUD hook now always loads.
+- The watch now also logs skipped writers when they write below 1.
+
+**1.12.0, the body around the camera** (curator: "forces third person before the ship fight").
+- The engine camera was first person, while IC was in its Animation state at mode 3 (not in control, `tp=1`,
+  12:07:18.9 to 12:07:29.9).
+- The engine's first-person camera stands at the origin's eye height, and IC still draws the animated third-person
+  body around it.
+- `[ImprovedCamera2] HideBodyWhenNotInControl=1` culls the body's geometry while the engine camera is first person and
+  IC's mode is 3. That is the vanilla first-person view, with no body.
+- Only the meshes it culled are shown again. Log: `[NotInControl]`.
+
+Both are unverified in game.
+
+## 1.12.1 (2026-12-07): debug dump crash fixed, zoom traced
+
+**Crash 13:50:45** (`ZenICSheatheFix.dll+0x16DC6`, read at `0x7FFF415CFFE6`): the `Debug=1` write watch dumps the
+code bytes 48 either side of every executable non-module stack value (to name hook stubs) and read them
+unchecked; a stub at the end of its region put the dump into an unmapped page. The dump is now clamped to the
+`VirtualQuery` region. Only `Debug=1` builds ran it (Patch Collection's ini still has it on for the FOV watch).
+
+**Third person "further back than the SmoothCam preset"** (curator, same session): not the FOV. `worldFOV` reads
+100 in third person, but SmoothCam sets the render frustum itself: `frustumW` 2.4054 = 85° (100 = 3.1284), and every
+switch into third person shows one frame at 100 then SmoothCam's 85 (`fovOffset -15`). The distance is
+SmoothCam's preset `zoomOffset` on top of `ThirdPersonState`'s zoom offsets, which the trace did not record; 1.12.1
+logs `[zoom] target/current/saved/pitch` on change with the camera and IC state. Cause open.

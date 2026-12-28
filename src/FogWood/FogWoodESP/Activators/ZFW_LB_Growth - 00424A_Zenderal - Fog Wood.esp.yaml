@@ -1,0 +1,22 @@
+FormKey: 00424A:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_Growth
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZFW_LB_NodeScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Arena
+      Object: 000804:Zenderal - Fog Wood.esp
+ObjectBounds:
+  First: -149, -76, 7
+  Second: 94, 99, 93
+Name:
+  TargetLanguage: English
+  Value: 'Spore Growth'
+Model:
+  File: Zenderal\FogWood\SporeGrowth.nif
+  Data: 0x020000000000000000000000
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: 'Tear out'
+Flags: []

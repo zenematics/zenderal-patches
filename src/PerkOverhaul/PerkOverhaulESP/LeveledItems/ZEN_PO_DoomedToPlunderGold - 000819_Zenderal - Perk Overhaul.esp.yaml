@@ -1,0 +1,23 @@
+FormKey: 000819:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_DoomedToPlunderGold
+Entries:
+- Data:
+    Level: 1
+    Reference: 00000F:Skyrim.esm
+    Count: 100
+- Data:
+    Level: 1
+    Reference: 00000F:Skyrim.esm
+    Count: 150
+- Data:
+    Level: 1
+    Reference: 00000F:Skyrim.esm
+    Count: 200
+- Data:
+    Level: 1
+    Reference: 00000F:Skyrim.esm
+    Count: 250
+- Data:
+    Level: 1
+    Reference: 00000F:Skyrim.esm
+    Count: 300

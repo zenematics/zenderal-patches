@@ -13,7 +13,8 @@ ModHeader:
     Zenderal's rework of Enderal's perk tree, on top of EGO. Blade Dancer: Blade Master crit chance
     10 -> 25 and critical hits with swords/daggers restore 10 Health. Trickster: archery perk texts
     name muskets alongside bows (the perks already apply to them). Replica: bow/musket hits have a
-    further 30% chance to leave one ammo on the target. Must load after Enderal SE -
+    further 30% chance to leave one ammo on the target. Vagrant: four light armor perks get Ordinator ideas.
+    Infiltrator/Trickster: eleven thief ideas from Ordinator by Enai Siaion. Must load after Enderal SE -
     Gameplay Overhaul.esp. Requires powerofthree's Papyrus Extender.
   MasterReferences:
   - Master: Skyrim.esm

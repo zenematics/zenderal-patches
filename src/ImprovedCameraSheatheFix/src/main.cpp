@@ -136,13 +136,33 @@
 //   the plane at its value (default 4 = IC's own minimum) while IC's mode is 2, written after IC's update; IC's rule
 //   takes the plane back the frame the head camera ends. Plain first person keeps IC's rule.
 //
+// Improved Camera SE 2.0.0.2326 (TimeDateStamp 6B0895BE, built 2026-11-26; ported 2026-12-05, 1.10.0):
+//
+//   The same routines recompiled. Every site was re-found with the build's shipped .pdb (`dumpbin /disasm`) and is
+//   gated on its own bytes, as for 2226. The Manager's fields did not move (+18h lock, +30h, +38h, +40h -> +1C0h,
+//   +1B8h, +235h, +23Ch, +264h); the camera-state enum gained "Stats Menu" at 25, so every later id is one higher
+//   (Cinematic 30, SexTFC 34, Unknown 35) and the released lock value is 23h.
+//     UpdateFOV (346E0): `mov eax,[rbx+1B8h]` at 347B0, then 23 bytes of IC's own hands-off checks from 347B6
+//       (3 Free; `add eax,-30 ; test eax,0FFFFFFFBh` = 30 Cinematic, 34 SexTFC) - the window the stub jump takes.
+//       Lerp path 347CD, hands-off path 34A96, its queued FOV `movaps xmm7,xmm1` at 34AA8. The lerp path now
+//       stores through GetRuntimeData2 (`movss [rax],xmm7`, 348B9); the hands-off store kept its shape (34B2E).
+//       In first person and the third-person family the lerp path also writes the engine's FOV modifier global
+//       (HOOK::VARIABLE::fWorldFOVModifier, 34A8D) from the state's FOV-control node - where SmoothCam's per-state
+//       offsets live, which is why third person sat at the profile's 100 instead of 85 while this build was
+//       unrecognised (2026-11-28 to 12-05).
+//     SetMode (328F0): pending block 32963 (je 3296A); Animation branch 32A0A (force call 32A26, `mov eax,3`
+//       exit 32AD5). ForceThirdPerson hook func B5130 (je B515A). FurnitureState::OnEnter zoom 379AB;
+//       AnimationState::OnEnter 3B9D1 / 3BA33 / 3BABC. Getters: Manager 1B210, Plugin 17C0.
+//     BasePosition's head-anchor constants (+8 forward, +1 up) are unchanged, so Zen.json's
+//     Camera/Firstperson/forward = -10 still puts the head camera where the first-person camera is.
+//
 // Debug=1 logs camera / eye-bone / head heights for 90 frames after every weapon-state change, and
 // one line whenever the vanilla camera state / FOV changes - on 2.0 with Improved Camera's own
 // state and mode (manager+1B8h / +1C0h, read through REX::Singleton<CAMERA::Manager>::GetSingleton),
 // plus entry loggers, a byte read-back and a hardware write watch on manager+30h / +235h.
 
 SKSEPluginInfo(
-	.Version = REL::Version{ 1, 8, 0, 0 },
+	.Version = REL::Version{ 1, 12, 1, 0 },
 	.Name = "ZenICSheatheFix"sv,
 	.Author = "Zenderal"sv,
 	.StructCompatibility = SKSE::StructCompatibility::Independent,
@@ -331,7 +351,7 @@ namespace
 	constexpr std::array<std::uint8_t, 5> kSetModeEntry{ 0x48, 0x89, 0x5C, 0x24, 0x08 };     // mov [rsp+8],rbx
 
 	// CAMERA::Manager fields (read by the trace only)
-	constexpr std::ptrdiff_t kMgrLock = 0x18;        // uint32: internal camera lock (0 none, 9 ThirdPerson, 22h released)
+	constexpr std::ptrdiff_t kMgrLock = 0x18;        // uint32: internal camera lock (0 none, 9 ThirdPerson, released = 22h in 2226, 23h in 2326)
 	constexpr std::ptrdiff_t kMgrThirdPerson = 0x30; // bool: third-person body mode requested (SetMode's argument)
 	constexpr std::ptrdiff_t kMgrPending3P = 0x235;  // bool: set by the ForceThirdPerson hook, consumed by SetMode
 	constexpr std::ptrdiff_t kMgrTargetFOV = 0x1A0;  // float: the state's profile FOV, set by TransitionCameraState
@@ -348,13 +368,177 @@ namespace
 		"Werewolf", "Cinematic", "LichTransition", "Lich", "Sex", "SexTFC", "Unknown"
 	};
 
+	// ------------------------------------------------------------- Improved Camera SE 2.0.0.2326
+	// (addresses in the header comment; found 2026-12-05 with the build's own .pdb)
+	constexpr std::array<std::uint8_t, 35> kFovExpected2326{
+		0x8B, 0x83, 0xB8, 0x01, 0x00, 0x00,                    // 347B0 mov eax,[rbx+1B8h]
+		0x83, 0xF8, 0x03, 0x0F, 0x84, 0xD7, 0x02, 0x00, 0x00,  // 347B6 cmp eax,3 ; je 34A96            <- 23-byte window
+		0x83, 0xC0, 0xE2,                                      // 347BF add eax,-30
+		0xA9, 0xFB, 0xFF, 0xFF, 0xFF,                          // 347C2 test eax,0FFFFFFFBh             (30 or 34)
+		0x0F, 0x84, 0xC9, 0x02, 0x00, 0x00,                    // 347C7 je 34A96
+		0xF3, 0x0F, 0x10, 0x83, 0x64, 0x02                     // 347CD movss xmm0,[rbx+264h]           (lerp path)
+	};
+	constexpr std::array<std::uint8_t, 34> kFovPending2326{
+		0xF3, 0x0F, 0x10, 0x8B, 0x64, 0x02, 0x00, 0x00,  // 34A96 movss xmm1,[rbx+264h]
+		0x0F, 0x57, 0xC0,                                // xorps xmm0,xmm0
+		0x33, 0xF6,                                      // xor esi,esi
+		0x0F, 0x2F, 0xC8,                                // comiss xmm1,xmm0
+		0x76, 0x09,                                      // jbe 34AB1
+		0x0F, 0x28, 0xF9,                                // 34AA8 movaps xmm7,xmm1          <- nop
+		0x89, 0xB3, 0x64, 0x02, 0x00, 0x00,              // mov [rbx+264h],esi
+		0x40, 0x88, 0xB3, 0x36, 0x02, 0x00, 0x00         // mov byte ptr [rbx+236h],sil
+	};
+	constexpr std::array<std::uint8_t, 18> kFovStoreLerp2326{
+		0x48, 0x8B, 0xCD,                    // 348B1 mov rcx,rbp
+		0xE8, 0x57, 0x11, 0x00, 0x00,        // 348B4 call PlayerCamera::GetRuntimeData2   (first member = worldFOV)
+		0xF3, 0x0F, 0x11, 0x38,              // 348B9 movss dword ptr [rax],xmm7           <- nop
+		0x89, 0xB3, 0x40, 0x02, 0x00, 0x00   // 348BD mov dword ptr [rbx+240h],esi
+	};
+	constexpr std::array<std::uint8_t, 43> kAnimBranch2326{
+		0x83, 0x7B, 0x38, 0x0D,                          // 32A0A cmp dword ptr [rbx+38h],0Dh
+		0x0F, 0x85, 0x84, 0x00, 0x00, 0x00,              // jne 32A98
+		0x83, 0x7B, 0x18, 0x00, 0x75, 0x7E,              // cmp dword ptr [rbx+18h],0 ; jne 32A98
+		0x48, 0x8B, 0xCE, 0xE8, 0xDE, 0x13, 0x0F, 0x00,  // mov rcx,rsi ; call IsInFirstPerson
+		0x84, 0xC0, 0x75, 0x08,                          // test al,al ; jne 32A2E
+		0x48, 0x8B, 0xCE, 0xE8, 0x52, 0x12, 0x0F, 0x00,  // 32A26 mov rcx,rsi ; call ForceFirstPerson
+		0xC6, 0x83, 0x35, 0x02, 0x00, 0x00, 0x00         // 32A2E mov byte ptr [rbx+235h],0
+	};
+	constexpr std::array<std::uint8_t, 8> kAnimReturn3_2326{
+		0xE9, 0xAA, 0x00, 0x00, 0x00,  // jmp 32AD5  (mov eax,3 ; epilogue)   32AD5 - 32A2B = AAh
+		0x0F, 0x1F, 0x00               // nop dword ptr [rax]
+	};
+	constexpr std::array<std::uint8_t, 38> kForceThirdPersonHook2326{
+		0xE8, 0xC8, 0x60, 0xF6, 0xFF,              // B5143 call Singleton<CAMERA::Manager>::GetSingleton
+		0x48, 0x8B, 0xD8,                          // mov rbx,rax
+		0xE8, 0x70, 0xC6, 0xF4, 0xFF,              // call Singleton<DLLMAIN::Plugin>::GetSingleton
+		0x48, 0x8B, 0x88, 0xA8, 0x01, 0x00, 0x00,  // mov rcx,[rax+1A8h]
+		0x80, 0x39, 0x00, 0x74, 0x07,              // cmp byte ptr [rcx],0 ; B515A je B5163
+		0xC6, 0x83, 0x35, 0x02, 0x00, 0x00, 0x01,  // mov byte ptr [rbx+235h],1
+		0x48, 0x83, 0xC4, 0x20, 0x5B, 0xC3         // add rsp,20h ; pop rbx ; ret
+	};
+	constexpr std::array<std::uint8_t, 14> kAnimEnterBitmask2326{
+		0x0F, 0x2F, 0x46, 0x74,                          // 3B9C8 comiss xmm0,[rsi+74h]
+		0x72, 0x08,                                      // jb +8
+		0x48, 0x8B, 0xCF, 0xE8, 0x6A, 0x83, 0x0E, 0x00   // mov rcx,rdi ; 3B9D1 call ForceThirdPerson
+	};
+	constexpr std::array<std::uint8_t, 19> kAnimEnterCartRide2326{
+		0x83, 0xFB, 0x05, 0x75, 0x2A,               // 3BA2E cmp ebx,5 ; jne
+		0xC7, 0x46, 0x78, 0xCD, 0xCC, 0x8C, 0xBE,   // 3BA33 mov dword ptr [rsi+78h],-0.275
+		0xC7, 0x46, 0x74, 0xCD, 0xCC, 0x8C, 0xBE    // mov dword ptr [rsi+74h],-0.275
+	};
+	constexpr std::array<std::uint8_t, 32> kAnimEnterFromFirstPerson2326{
+		0x48, 0x39, 0x47, 0x28, 0x75, 0x16,              // 3BAB3 cmp [rdi+28h],rax ; jne 3BACF   (camera is first person)
+		0x48, 0x8B, 0xCF, 0xE8, 0x7F, 0x82, 0x0E, 0x00,  // mov rcx,rdi ; 3BABC call ForceThirdPerson
+		0xC7, 0x46, 0x78, 0xCD, 0xCC, 0x8C, 0xBE,        // mov dword ptr [rsi+78h],-0.275
+		0xC7, 0x46, 0x74, 0xCD, 0xCC, 0x8C, 0xBE,        // mov dword ptr [rsi+74h],-0.275
+		0xC6, 0x45, 0x08, 0x01                           // 3BACF mov byte ptr [rbp+8],1
+	};
+	// 1.11.0 (2026-12-07): FirstPersonState::OnUpdate forces third person and zooms to the head whenever IC's body
+	// action state is 1 (AIActionState: Actor::IsAnimationDriven, BODY::Manager::UpdateActionState +0x29AC7) - every
+	// AI/animation-driven player moment (Enderal's ship wake-up, Rocio's scene) left first person for the headless head
+	// camera (curator + Skycap; write watch: ForceThirdPerson from +0x368B6). The vanilla game keeps them first person.
+	// `jne +1F` (skip the block unless the state is 1) becomes `jmp +1F`.
+	constexpr std::array<std::uint8_t, 36> kFirstPersonAIForce2326{
+		0x83, 0xFF, 0x01, 0x75, 0x1F,               // cmp edi,1 ; jne 368C9
+		0x48, 0x85, 0xDB, 0x74, 0x1A,               // test rbx,rbx ; je 368C9
+		0x41, 0x88, 0x7E, 0x10,                     // mov [r14+10h],dil
+		0x48, 0x8B, 0xCE, 0xE8, 0x85, 0xD4, 0x0E, 0x00,  // mov rcx,rsi ; call ForceThirdPerson
+		0xC7, 0x43, 0x78, 0xCD, 0xCC, 0x8C, 0xBE,   // mov dword ptr [rbx+78h],-0.275
+		0xC7, 0x43, 0x74, 0xCD, 0xCC, 0x8C, 0xBE    // mov dword ptr [rbx+74h],-0.275
+	};
+	constexpr std::array<std::uint8_t, 1> kJmpShortAI{ 0xEB };
+	constexpr std::array<Site, 5> kThirdPersonBodySites2326{ {
+		{ 0x368A5, kFirstPersonAIForce2326, 0x368A8, kJmpShortAI, "FirstPersonState::OnUpdate no longer forces third person + zooms to the head while the player is AI/animation-driven" },
+		{ 0x379A7, kFurnitureEnter, 0x379AB, kNop14, "FurnitureState::OnEnter no longer zooms the third-person camera to the head" },
+		{ 0x3B9C8, kAnimEnterBitmask2326, 0x3B9D1, kNop5, "AnimationState::OnEnter no longer forces third person when coming from Free/Furniture/TweenMenu/ThirdPerson/Dialogue/MapMenu" },
+		{ 0x3BA2E, kAnimEnterCartRide2326, 0x3BA33, kNop14, "AnimationState::OnEnter no longer zooms for the cart ride" },
+		{ 0x3BAB3, kAnimEnterFromFirstPerson2326, 0x3BABC, kNop19, "AnimationState::OnEnter no longer forces third person + zooms when entered from first person" },
+	} };
+	constexpr std::array<Site, 2> kFovStores2226{ {
+		{ kFovStoreNormalRVA, kFovStoreCtx, kFovStoreNormalRVA + 5, kNop5, "UpdateFOV's lerp path no longer writes PlayerCamera::worldFOV" },
+		{ kFovStoreHandsOffRVA, kFovStoreCtx, kFovStoreHandsOffRVA + 5, kNop5, "UpdateFOV's hands-off path no longer writes PlayerCamera::worldFOV" },
+	} };
+	constexpr std::array<Site, 2> kFovStores2326{ {
+		{ 0x348B1, kFovStoreLerp2326, 0x348B9, kNop4, "UpdateFOV's lerp path no longer writes PlayerCamera::worldFOV" },
+		{ 0x34B29, kFovStoreCtx, 0x34B2E, kNop5, "UpdateFOV's hands-off path no longer writes PlayerCamera::worldFOV" },
+	} };
+	// CAMERA::CameraState::ToString's jump table, 2.0.0.2326 (RVA 2FE3C): "Stats Menu" is new at 25
+	constexpr std::array<const char*, 36> kStateNames2326{
+		"FirstPerson", "Vanity", "VATS", "Free", "IronSight", "Furniture", "Transition", "TweenMenu",
+		"Animated", "ThirdPerson", "Horse", "Bleedout", "Dragon", "Animation", "Crafting", "Dead",
+		"Dialogue", "DragonDismounting", "DragonMounting", "Gathering", "HorseDismounting", "HorseMounting",
+		"MapMenu", "RaceMenu", "Spectator", "StatsMenu", "VampirelordTransition", "Vampirelord", "WerewolfTransition",
+		"Werewolf", "Cinematic", "LichTransition", "Lich", "Sex", "SexTFC", "Unknown"
+	};
+	constexpr std::array<std::uint32_t, 2> kOwnHandsOff2226{ 3, 29 };      // Free, Cinematic
+	constexpr std::array<std::uint32_t, 3> kOwnHandsOff2326{ 3, 30, 34 };  // Free, Cinematic, SexTFC
+
+	// Everything that differs between the 2.0 builds this plugin knows. A build is recognised by `check` at `checkRVA`
+	// (UpdateFOV's state gate); each patch still verifies its own context bytes before writing.
+	struct Ic2Build
+	{
+		const char*                    name;
+		std::uintptr_t                 checkRVA;
+		std::span<const std::uint8_t>  check;
+		std::uintptr_t                 fovSiteRVA;        // first byte replaced by the jump to our stub
+		std::size_t                    fovSiteSize;
+		std::uintptr_t                 fovNormalRVA;      // IC's lerp-and-write path
+		std::uintptr_t                 fovHandsOffRVA;    // IC's own hands-off path
+		std::span<const std::uint32_t> fovOwnHandsOff;    // the states IC itself sends there (the stub replaces its checks)
+		std::uintptr_t                 fovPendingRVA;
+		std::span<const std::uint8_t>  fovPending;
+		std::uintptr_t                 fovPendingMovRVA;
+		std::span<const Site>          fovStores;
+		std::uintptr_t                 animBranchRVA;
+		std::span<const std::uint8_t>  animBranch;
+		std::uintptr_t                 animForceRVA;
+		std::span<const std::uint8_t>  animReturn3;
+		std::uintptr_t                 hookRVA;
+		std::span<const std::uint8_t>  hook;
+		std::uintptr_t                 hookJeRVA;
+		std::uintptr_t                 pendingBlockRVA;
+		std::span<const std::uint8_t>  pendingBlock;
+		std::uintptr_t                 pendingJeRVA;
+		std::span<const Site>          thirdPersonBodySites;
+		std::uintptr_t                 managerGetterRVA;
+		std::uintptr_t                 pluginGetterRVA;
+		std::uintptr_t                 funcEntryRVA;
+		std::uintptr_t                 setModeEntryRVA;
+		std::uintptr_t                 fovStoreSkipRVA;   // Debug watch: the RIP after IC's own lerp-path FOV store
+		std::span<const char* const>   stateNames;
+	};
+	constexpr Ic2Build kBuild2226{
+		"2.0.0.2226", kFovSiteRVA, kFovExpected,
+		kFovSiteRVA, kFovSiteSize, kFovNormalRVA, kFovHandsOffRVA, kOwnHandsOff2226,
+		kFovPendingRVA, kFovPending, kFovPendingMovRVA, kFovStores2226,
+		kAnimBranchRVA, kAnimBranch, kAnimForceRVA, kAnimReturn3,
+		kForceThirdPersonHookRVA, kForceThirdPersonHook, kForceThirdPersonJeRVA,
+		kPendingBlockRVA, kPendingBlock, kPendingJeRVA,
+		kThirdPersonBodySites,
+		kManagerGetterRVA, kPluginGetterRVA, kFuncEntryRVA, kSetModeEntryRVA, 0x36900, kStateNames
+	};
+	constexpr Ic2Build kBuild2326{
+		"2.0.0.2326", 0x347B0, kFovExpected2326,
+		0x347B6, 23, 0x347CD, 0x34A96, kOwnHandsOff2326,
+		0x34A96, kFovPending2326, 0x34AA8, kFovStores2326,
+		0x32A0A, kAnimBranch2326, 0x32A26, kAnimReturn3_2326,
+		0xB5143, kForceThirdPersonHook2326, 0xB515A,
+		0x32963, kPendingBlock, 0x3296A,
+		kThirdPersonBodySites2326,
+		0x1B210, 0x17C0, 0xB5130, 0x328F0, 0x348BD, kStateNames2326
+	};
+	constexpr std::array<const Ic2Build*, 2> kIc2Builds{ &kBuild2226, &kBuild2326 };
+	const Ic2Build* g_b{ nullptr };  // the recognised 2.0 build; set together with g_ic2Module
+
 	bool           g_debug{ false };
+	bool           g_fovGuard{ true };          // 1.12.0 ZeroFOVGuard
+	bool           g_hideNotInControl{ true };  // 1.12.0 HideBodyWhenNotInControl
 	bool           g_thirdPersonBody{ false };  // ThirdPersonBody=1: IC's head camera on furniture / mounts too
-	std::uintptr_t g_ic2Module{ 0 };  // ImprovedCameraSE.dll base once the 2.0.0.2226 bytes matched
+	std::uintptr_t g_ic2Module{ 0 };  // ImprovedCameraSE.dll base once a known 2.0 build matched (g_b names it)
 
 	const char* StateName(std::uint32_t a_state)
 	{
-		return a_state < kStateNames.size() ? kStateNames[a_state] : "?";
+		return g_b && a_state < g_b->stateNames.size() ? g_b->stateNames[a_state] : "?";
 	}
 
 	void AppendAbsJmp(std::vector<std::uint8_t>& a_code, std::uintptr_t a_target)
@@ -394,6 +578,9 @@ namespace
 		std::wstring mode{ modeBuf };
 		std::ranges::transform(mode, mode.begin(), ::towlower);
 		g_debug = ::GetPrivateProfileIntW(L"General", L"Debug", 0, kIniPath) != 0;
+		g_fovGuard = ::GetPrivateProfileIntW(L"General", L"ZeroFOVGuard", 1, kIniPath) != 0;
+		g_hideNotInControl = ::GetPrivateProfileIntW(L"ImprovedCamera2", L"HideBodyWhenNotInControl", 1, kIniPath) != 0;
+		SKSE::log::info("ZeroFOVGuard={} HideBodyWhenNotInControl={}", g_fovGuard, g_hideNotInControl);
 		SKSE::log::info("Mode={} Debug={}", mode == L"never" ? "never" : mode == L"off" ? "off" : "always", g_debug);
 
 		if (mode == L"off") {
@@ -406,8 +593,12 @@ namespace
 			return;
 		}
 
-		if (std::memcmp(reinterpret_cast<const void*>(module + kFovSiteRVA), kFovExpected.data(), kFovExpected.size()) == 0) {
-			SKSE::log::info("ImprovedCameraSE.dll is build 2.0.0.2226 - the 1.1.2 sheathe / head-bob patches do not apply");
+		for (const auto* build : kIc2Builds) {
+			if (std::memcmp(reinterpret_cast<const void*>(module + build->checkRVA), build->check.data(), build->check.size()) != 0) {
+				continue;
+			}
+			SKSE::log::info("ImprovedCameraSE.dll is build {} - the 1.1.2 sheathe / head-bob patches do not apply", build->name);
+			g_b = build;
 			g_ic2Module = module;
 			PatchThirdPersonFOV(module);
 			PatchAnimationForceFirstPerson(module);
@@ -418,7 +609,8 @@ namespace
 		}
 
 		if (std::memcmp(reinterpret_cast<const void*>(module + kCheckRVA), kExpected.data(), kExpected.size()) != 0) {
-			SKSE::log::warn("ImprovedCameraSE.dll bytes at RVA {:X} / {:X} match neither build 1.1.2.4228 nor 2.0.0.2226 - NOT patched", kCheckRVA, kFovSiteRVA);
+			SKSE::log::warn("ImprovedCameraSE.dll matches none of the known builds (1.1.2.4228 at RVA {:X}, 2.0.0.2226 at {:X}, 2.0.0.2326 at {:X}) - NOT patched; every Improved Camera fix is off until this plugin is ported to the new build",
+				kCheckRVA, kBuild2226.checkRVA, kBuild2326.checkRVA);
 			return;
 		}
 
@@ -474,13 +666,13 @@ namespace
 	}
 
 	// [ImprovedCamera2] HandsOffFOVStates: Improved Camera state ids (decimal or 0x hex, separated by
-	// commas / semicolons / spaces) whose FOV UpdateFOV must leave alone. 3 and 1Dh are always in.
+	// commas / semicolons / spaces) whose FOV UpdateFOV must leave alone. IC's own hands-off states are always in.
 	std::vector<std::uint32_t> ReadHandsOffStates()
 	{
-		std::vector<std::uint32_t> states{ 3, 0x1D };
+		std::vector<std::uint32_t> states(g_b->fovOwnHandsOff.begin(), g_b->fovOwnHandsOff.end());
 		wchar_t buf[512]{};
 		::GetPrivateProfileStringW(L"ImprovedCamera2", L"HandsOffFOVStates",
-			L"1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34", buf, 512, kIniPath);
+			L"1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35", buf, 512, kIniPath);
 		std::wstring_view text{ buf };
 		std::size_t pos = 0;
 		while (pos < text.size()) {
@@ -493,8 +685,8 @@ namespace
 			std::wstring tokStr{ tok };
 			wchar_t* parseEnd = nullptr;
 			const auto value = std::wcstoul(tokStr.c_str(), &parseEnd, 0);
-			if (parseEnd == tokStr.c_str() || *parseEnd != L'\0' || value >= kStateNames.size()) {
-				SKSE::log::warn("HandsOffFOVStates: '{}' is not an Improved Camera state id (0-34) - ignored", SKSE::stl::utf16_to_utf8(tokStr).value_or("?"));
+			if (parseEnd == tokStr.c_str() || *parseEnd != L'\0' || value >= g_b->stateNames.size()) {
+				SKSE::log::info("HandsOffFOVStates: '{}' is not a state id of Improved Camera {} (0-{}) - ignored", SKSE::stl::utf16_to_utf8(tokStr).value_or("?"), g_b->name, g_b->stateNames.size() - 1);
 				continue;
 			}
 			if (std::ranges::find(states, static_cast<std::uint32_t>(value)) == states.end()) {
@@ -507,13 +699,13 @@ namespace
 	void PatchThirdPersonFOV(std::uintptr_t a_module)
 	{
 		const auto states = ReadHandsOffStates();
-		if (states.size() == 2) {
+		if (states.size() == g_b->fovOwnHandsOff.size()) {
 			SKSE::log::info("HandsOffFOVStates is empty - Improved Camera's FOV left as it is");
 			return;
 		}
 
-		// stub:  cmp eax,<state> ; je hands_off   (x N)  ; jmp 367EE ; hands_off: jmp 36ACB
-		// eax = manager->cameraState; nothing after 367EE or at 36ACB consumes the flags.
+		// stub:  cmp eax,<state> ; je hands_off   (x N)  ; jmp <lerp path> ; hands_off: jmp <IC's hands-off path>
+		// eax = manager->cameraState (2326 clobbers it in the replaced window; neither path reads eax or the flags).
 		std::vector<std::uint8_t> stub;
 		for (const auto state : states) {
 			stub.push_back(0x3D);  // cmp eax,imm32
@@ -522,9 +714,9 @@ namespace
 			}
 			stub.insert(stub.end(), { 0x0F, 0x84, 0x00, 0x00, 0x00, 0x00 });  // je rel32 (filled below)
 		}
-		AppendAbsJmp(stub, a_module + kFovNormalRVA);
+		AppendAbsJmp(stub, a_module + g_b->fovNormalRVA);
 		const auto handsOff = stub.size();
-		AppendAbsJmp(stub, a_module + kFovHandsOffRVA);
+		AppendAbsJmp(stub, a_module + g_b->fovHandsOffRVA);
 		for (std::size_t i = 0; i < states.size(); ++i) {
 			const auto next = 11 * i + 11;  // first byte after this entry's je
 			const auto rel = static_cast<std::int32_t>(handsOff - next);
@@ -541,11 +733,11 @@ namespace
 		std::memcpy(mem, stub.data(), stub.size());
 		::FlushInstructionCache(::GetCurrentProcess(), mem, stub.size());
 
-		// 18 bytes at 367DC: 14-byte absolute jmp + 4 int3 padding (never reached)
+		// the build's check window (18 bytes in 2226, 23 in 2326): 14-byte absolute jmp + int3 padding (never reached)
 		std::vector<std::uint8_t> site;
 		AppendAbsJmp(site, reinterpret_cast<std::uintptr_t>(mem));
-		site.resize(kFovSiteSize, 0xCC);
-		if (!Write(a_module + kFovSiteRVA, site.data(), site.size())) {
+		site.resize(g_b->fovSiteSize, 0xCC);
+		if (!Write(a_module + g_b->fovSiteRVA, site.data(), site.size())) {
 			return;
 		}
 
@@ -556,23 +748,23 @@ namespace
 			}
 			names += std::format("{} ({})", StateName(state), state);
 		}
-		SKSE::log::info("Patched ImprovedCameraSE.dll+{:X}: UpdateFOV leaves the camera FOV alone in {}", kFovSiteRVA, names);
+		SKSE::log::info("Patched ImprovedCameraSE.dll+{:X}: UpdateFOV leaves the camera FOV alone in {}", g_b->fovSiteRVA, names);
 
-		if (std::memcmp(reinterpret_cast<const void*>(a_module + kFovPendingRVA), kFovPending.data(), kFovPending.size()) != 0) {
-			SKSE::log::warn("UpdateFOV hands-off bytes at RVA {:X} do not match build 2.0.0.2226 - pending FOV NOT patched", kFovPendingRVA);
-		} else if (Write(a_module + kFovPendingMovRVA, kNop3.data(), kNop3.size())) {
-			SKSE::log::info("Patched ImprovedCameraSE.dll+{:X}: the hands-off path no longer applies IC's queued FOV on a state change", kFovPendingMovRVA);
+		if (std::memcmp(reinterpret_cast<const void*>(a_module + g_b->fovPendingRVA), g_b->fovPending.data(), g_b->fovPending.size()) != 0) {
+			SKSE::log::warn("UpdateFOV hands-off bytes at RVA {:X} do not match build {} - pending FOV NOT patched", g_b->fovPendingRVA, g_b->name);
+		} else if (Write(a_module + g_b->fovPendingMovRVA, kNop3.data(), kNop3.size())) {
+			SKSE::log::info("Patched ImprovedCameraSE.dll+{:X}: the hands-off path no longer applies IC's queued FOV on a state change", g_b->fovPendingMovRVA);
 		}
 
 		if (::GetPrivateProfileIntW(L"ImprovedCamera2", L"CameraFOV", 0, kIniPath) != 0) {
 			SKSE::log::info("CameraFOV=1 - Improved Camera keeps writing the camera FOV in its first-person state");
 			return;
 		}
-		for (const auto rva : { kFovStoreNormalRVA, kFovStoreHandsOffRVA }) {
-			if (std::memcmp(reinterpret_cast<const void*>(a_module + rva), kFovStoreCtx.data(), kFovStoreCtx.size()) != 0) {
-				SKSE::log::warn("UpdateFOV store bytes at RVA {:X} do not match build 2.0.0.2226 - NOT patched", rva);
-			} else if (Write(a_module + rva + 5, kNop5.data(), kNop5.size())) {
-				SKSE::log::info("Patched ImprovedCameraSE.dll+{:X}: UpdateFOV no longer writes PlayerCamera::worldFOV here", rva + 5);
+		for (const auto& site : g_b->fovStores) {
+			if (std::memcmp(reinterpret_cast<const void*>(a_module + site.contextRVA), site.context.data(), site.context.size()) != 0) {
+				SKSE::log::warn("UpdateFOV store bytes at RVA {:X} do not match build {} - NOT patched", site.contextRVA, g_b->name);
+			} else if (Write(a_module + site.patchRVA, site.patch.data(), site.patch.size())) {
+				SKSE::log::info("Patched ImprovedCameraSE.dll+{:X}: {}", site.patchRVA, site.what);
 			}
 		}
 	}
@@ -586,12 +778,12 @@ namespace
 			SKSE::log::info("ForceFirstPersonAnimations=1 - Improved Camera keeps forcing first person in its Animation state");
 			return;
 		}
-		if (std::memcmp(reinterpret_cast<const void*>(a_module + kAnimBranchRVA), kAnimBranch.data(), kAnimBranch.size()) != 0) {
-			SKSE::log::warn("SetMode bytes at RVA {:X} do not match build 2.0.0.2226 - Animation-state first person NOT patched", kAnimBranchRVA);
+		if (std::memcmp(reinterpret_cast<const void*>(a_module + g_b->animBranchRVA), g_b->animBranch.data(), g_b->animBranch.size()) != 0) {
+			SKSE::log::warn("SetMode bytes at RVA {:X} do not match build {} - Animation-state first person NOT patched", g_b->animBranchRVA, g_b->name);
 			return;
 		}
-		if (Write(a_module + kAnimForceRVA, kAnimReturn3.data(), kAnimReturn3.size())) {
-			SKSE::log::info("Patched ImprovedCameraSE.dll+{:X}: SetMode steps aside instead of forcing first person in the Animation state (sit, sleep, scripted idles...)", kAnimForceRVA);
+		if (Write(a_module + g_b->animForceRVA, g_b->animReturn3.data(), g_b->animReturn3.size())) {
+			SKSE::log::info("Patched ImprovedCameraSE.dll+{:X}: SetMode steps aside instead of forcing first person in the Animation state (sit, sleep, scripted idles...)", g_b->animForceRVA);
 		}
 	}
 
@@ -603,12 +795,12 @@ namespace
 			SKSE::log::info("TakeOverForcedThirdPerson=1 - a scripted forced third person (eating, Immersive Interactions) becomes Improved Camera's first-person-look head camera");
 			return;
 		}
-		if (std::memcmp(reinterpret_cast<const void*>(a_module + kForceThirdPersonHookRVA), kForceThirdPersonHook.data(), kForceThirdPersonHook.size()) != 0) {
-			SKSE::log::warn("ForceThirdPerson hook bytes at RVA {:X} do not match build 2.0.0.2226 - NOT patched", kForceThirdPersonHookRVA);
+		if (std::memcmp(reinterpret_cast<const void*>(a_module + g_b->hookRVA), g_b->hook.data(), g_b->hook.size()) != 0) {
+			SKSE::log::warn("ForceThirdPerson hook bytes at RVA {:X} do not match build {} - NOT patched", g_b->hookRVA, g_b->name);
 			return;
 		}
-		if (Write(a_module + kForceThirdPersonJeRVA, &kJmpShort, 1)) {
-			SKSE::log::info("Patched ImprovedCameraSE.dll+{:X}: a forced third person (furniture, Game.ForceThirdPerson) stays a plain third person", kForceThirdPersonJeRVA);
+		if (Write(a_module + g_b->hookJeRVA, &kJmpShort, 1)) {
+			SKSE::log::info("Patched ImprovedCameraSE.dll+{:X}: a forced third person (furniture, Game.ForceThirdPerson) stays a plain third person", g_b->hookJeRVA);
 		}
 	}
 
@@ -619,12 +811,12 @@ namespace
 			SKSE::log::info("IgnorePendingThirdPerson=0 - SetMode enters its head-camera mode from a scripted forced third person");
 			return;
 		}
-		if (std::memcmp(reinterpret_cast<const void*>(a_module + kPendingBlockRVA), kPendingBlock.data(), kPendingBlock.size()) != 0) {
-			SKSE::log::warn("SetMode pending-flag bytes at RVA {:X} do not match build 2.0.0.2226 - NOT patched", kPendingBlockRVA);
+		if (std::memcmp(reinterpret_cast<const void*>(a_module + g_b->pendingBlockRVA), g_b->pendingBlock.data(), g_b->pendingBlock.size()) != 0) {
+			SKSE::log::warn("SetMode pending-flag bytes at RVA {:X} do not match build {} - NOT patched", g_b->pendingBlockRVA, g_b->name);
 			return;
 		}
-		if (Write(a_module + kPendingJeRVA, &kJmpShort, 1)) {
-			SKSE::log::info("Patched ImprovedCameraSE.dll+{:X}: SetMode ignores the pending-third-person flag", kPendingJeRVA);
+		if (Write(a_module + g_b->pendingJeRVA, &kJmpShort, 1)) {
+			SKSE::log::info("Patched ImprovedCameraSE.dll+{:X}: SetMode ignores the pending-third-person flag", g_b->pendingJeRVA);
 		}
 	}
 
@@ -637,9 +829,9 @@ namespace
 			SKSE::log::info("ThirdPersonBody=1 - Improved Camera keeps its head camera on furniture and mounts");
 			return;
 		}
-		for (const auto& site : kThirdPersonBodySites) {
+		for (const auto& site : g_b->thirdPersonBodySites) {
 			if (std::memcmp(reinterpret_cast<const void*>(a_module + site.contextRVA), site.context.data(), site.context.size()) != 0) {
-				SKSE::log::warn("bytes at RVA {:X} do not match build 2.0.0.2226 - NOT patched: {}", site.contextRVA, site.what);
+				SKSE::log::warn("bytes at RVA {:X} do not match build {} - NOT patched: {}", site.contextRVA, g_b->name, site.what);
 				continue;
 			}
 			if (Write(a_module + site.patchRVA, site.patch.data(), site.patch.size())) {
@@ -750,8 +942,8 @@ namespace
 			g_creatureRide = creature;
 			if (creature) {
 				g_creatureWasFirstPerson = camera->IsInFirstPerson();
-				if (g_ic2Module && *reinterpret_cast<std::uint8_t*>(g_ic2Module + kForceThirdPersonJeRVA) == 0x74) {
-					g_creatureJePatched = Write(g_ic2Module + kForceThirdPersonJeRVA, &kJmpShort, 1);
+				if (g_ic2Module && *reinterpret_cast<std::uint8_t*>(g_ic2Module + g_b->hookJeRVA) == 0x74) {
+					g_creatureJePatched = Write(g_ic2Module + g_b->hookJeRVA, &kJmpShort, 1);
 				}
 				if (g_scManager) {
 					g_scManager[kMgrPending3P] = 0;
@@ -761,7 +953,7 @@ namespace
 			} else {
 				if (g_creatureJePatched) {
 					const std::uint8_t je = 0x74;
-					Write(g_ic2Module + kForceThirdPersonJeRVA, &je, 1);
+					Write(g_ic2Module + g_b->hookJeRVA, &je, 1);
 					g_creatureJePatched = false;
 				}
 				if (g_creatureWasFirstPerson && !camera->IsInFirstPerson()) {
@@ -865,11 +1057,98 @@ namespace
 	// decision on the PlayerCamera vtable's Update slot, which the game never calls for the player camera (the hold
 	// never fired; SmoothCam's offset was back for whole bites and sits). The one-frame offset at a bite's first
 	// frame comes with this hook; the sit-state signal keeps chairs clean from the first frame.
+	void TraceCameraState();
+	void RearmWatchPeriodically();
+	std::uint8_t* Manager();
+
+	// 1.12.0: the white flash after a cinematic conversation (curator, 2026-12-07: "massive bright flashes on
+	// certain interactions with Sirius", seen elsewhere too). On the frame Cinematic Conversation Camera handed
+	// first person back, PlayerCamera::worldFOV read 0.00 and the next frame was built with a zero-width frustum
+	// (trace 12:06:07.876 / .885; video: white haze for 1-4 s from that frame, twice, both at a handback). A frame
+	// with a degenerate projection is the likely source of the white haze that fades over seconds. Any worldFOV below 1 is put back to
+	// the first-person FOV (or 90) the moment it is seen, early (PlayerCharacter::Update) and late in the frame
+	// (HUDMenu::AdvanceMovie), and logged. The writer is still to be named (the watch now logs it).
+	std::atomic<std::uint32_t> g_fovFixes{ 0 };
+
+	void GuardZeroFOV(const char* a_where)
+	{
+		auto* camera = RE::PlayerCamera::GetSingleton();
+		if (!g_fovGuard || !camera) {
+			return;
+		}
+		auto& rd = camera->GetRuntimeData2();
+		if (rd.worldFOV >= 1.0f) {
+			return;
+		}
+		const float was = rd.worldFOV;
+		const float want = rd.firstPersonFOV >= 1.0f ? rd.firstPersonFOV : 90.0f;
+		rd.worldFOV = want;
+		const auto n = ++g_fovFixes;
+		if (n <= 50 || n % 100 == 0) {
+			SKSE::log::info("[FOVGuard] worldFOV was {:.2f}, set to {:.2f} ({}, #{})", was, want, a_where, n);
+		}
+	}
+
+	// 1.12.0: the "third person" before the ship fight (curator, 2026-12-07). From Sirius's line to the charge the
+	// engine camera stayed first person (cam=0) while Improved Camera sat in its Animation state with mode 3 (not
+	// in control; trace 12:07:18.9-12:07:29.9). The engine's own first-person camera then stands at eye height over
+	// the player's origin, and IC keeps drawing the animated third-person body around it: the view clipped through
+	// the player's back and head. While that holds, the body's geometry is culled (vanilla first person shows no
+	// body either); only what this culled is shown again. HideBodyWhenNotInControl=1.
+	std::vector<RE::NiPointer<RE::BSGeometry>> g_ncCulled;
+
+	void HideBodyWhenNotInControl(RE::PlayerCharacter* a_player)
+	{
+		auto* camera = RE::PlayerCamera::GetSingleton();
+		auto* mgr = Manager();
+		const bool want = g_hideNotInControl && camera && mgr && camera->IsInFirstPerson() &&
+		                  *reinterpret_cast<std::uint32_t*>(mgr + kMgrMode) == 3;
+		if (!want) {
+			if (!g_ncCulled.empty()) {
+				for (auto& g : g_ncCulled) {
+					g->SetAppCulled(false);
+				}
+				SKSE::log::info("[NotInControl] body shown again ({} meshes)", g_ncCulled.size());
+				g_ncCulled.clear();
+			}
+			return;
+		}
+		auto* root = a_player->Get3D(false);
+		if (!root) {
+			return;
+		}
+		const bool first = g_ncCulled.empty();
+		RE::BSVisit::TraverseScenegraphGeometries(root, [](RE::BSGeometry* a_geo) {
+			if (!a_geo->GetAppCulled()) {
+				a_geo->SetAppCulled(true);
+				if (std::find_if(g_ncCulled.begin(), g_ncCulled.end(), [a_geo](const auto& p) { return p.get() == a_geo; }) == g_ncCulled.end()) {
+					g_ncCulled.emplace_back(a_geo);
+				}
+			}
+			return RE::BSVisit::BSVisitControl::kContinue;
+		});
+		if (first && !g_ncCulled.empty()) {
+			SKSE::log::info("[NotInControl] engine camera first person, Improved Camera not in control (mode 3, state {}): body hidden ({} meshes)",
+				*reinterpret_cast<std::uint32_t*>(mgr + kMgrState), g_ncCulled.size());
+		}
+	}
+
 	struct PlayerUpdate
 	{
 		static void thunk(RE::PlayerCharacter* a_player, float a_delta)
 		{
 			func(a_player, a_delta);
+			GuardZeroFOV("PlayerCharacter::Update");
+			if (g_ic2Module) {
+				HideBodyWhenNotInControl(a_player);
+			}
+			// 1.11.1: the debug trace also runs here. HUDMenu::AdvanceMovie stopped being called for 40 s in the
+			// ship scene before the fight (11:36:14-11:36:54 on 2026-12-07), so the camera trace and the watch
+			// flush were blind exactly while the camera went to third person.
+			if (g_debug) {
+				TraceCameraState();
+				RearmWatchPeriodically();
+			}
 			if (g_creatureEnabled) {
 				UpdateCreatureRide();
 			}
@@ -891,7 +1170,7 @@ namespace
 	std::uint8_t* Manager()
 	{
 		using Getter = std::uint8_t* (*)();
-		return g_ic2Module ? reinterpret_cast<Getter>(g_ic2Module + kManagerGetterRVA)() : nullptr;
+		return g_ic2Module ? reinterpret_cast<Getter>(g_ic2Module + g_b->managerGetterRVA)() : nullptr;
 	}
 
 	std::string Hex(std::uintptr_t a_addr, std::size_t a_len)
@@ -916,7 +1195,7 @@ namespace
 	{
 		static int s_count = 0;
 		if (auto* mgr = Manager()) {
-			SKSE::log::info("[IC hook] ForceThirdPerson #{}: {} | byte at +B3EDA = {:02X}", ++s_count, ManagerFlags(mgr), *reinterpret_cast<std::uint8_t*>(g_ic2Module + kForceThirdPersonJeRVA));
+			SKSE::log::info("[IC hook] ForceThirdPerson #{}: {} | byte at +{:X} = {:02X}", ++s_count, ManagerFlags(mgr), g_b->hookJeRVA, *reinterpret_cast<std::uint8_t*>(g_ic2Module + g_b->hookJeRVA));
 		}
 	}
 
@@ -1005,18 +1284,18 @@ namespace
 
 	void InstallEntryLoggers(std::uintptr_t a_module)
 	{
-		InstallEntryLogger(a_module, kFuncEntryRVA, kFuncEntry.data(), kFuncEntry.size(), LogForceThirdPersonHook, "IC ForceThirdPerson hook");
-		InstallEntryLogger(a_module, kSetModeEntryRVA, kSetModeEntry.data(), kSetModeEntry.size(), LogSetMode, "IC SetMode");
+		InstallEntryLogger(a_module, g_b->funcEntryRVA, kFuncEntry.data(), kFuncEntry.size(), LogForceThirdPersonHook, "IC ForceThirdPerson hook");
+		InstallEntryLogger(a_module, g_b->setModeEntryRVA, kSetModeEntry.data(), kSetModeEntry.size(), LogSetMode, "IC SetMode");
 	}
 
 	// Once, from the first traced frame (after every plugin installed its hooks): what the patched sites
 	// hold now, where the engine's ForceThirdPerson really jumps, and IC's General bytes.
 	void LogReadBack()
 	{
-		SKSE::log::info("[verify] +B3EDA {}| +34B64 {}| +367DC {}| +34AA6 {}",
-			Hex(g_ic2Module + kForceThirdPersonJeRVA, 2), Hex(g_ic2Module + kAnimForceRVA, 8),
-			Hex(g_ic2Module + kFovSiteRVA, 14), Hex(g_ic2Module + kPendingJeRVA, 2));
-		for (const auto& site : kThirdPersonBodySites) {
+		SKSE::log::info("[verify] {}: hook je +{:X} {}| anim +{:X} {}| fov +{:X} {}| pending je +{:X} {}", g_b->name,
+			g_b->hookJeRVA, Hex(g_ic2Module + g_b->hookJeRVA, 2), g_b->animForceRVA, Hex(g_ic2Module + g_b->animForceRVA, 8),
+			g_b->fovSiteRVA, Hex(g_ic2Module + g_b->fovSiteRVA, 14), g_b->pendingJeRVA, Hex(g_ic2Module + g_b->pendingJeRVA, 2));
+		for (const auto& site : g_b->thirdPersonBodySites) {
 			SKSE::log::info("[verify] +{:X} {}", site.patchRVA, Hex(g_ic2Module + site.patchRVA, site.patch.size()));
 		}
 		REL::Relocation<std::uintptr_t> ftp{ REL::RelocationID(49863, 50796) };
@@ -1025,10 +1304,10 @@ namespace
 		if (b[0] == 0x48 && b[1] == 0xB8) {
 			std::uint64_t target{};
 			std::memcpy(&target, b + 2, 8);
-			SKSE::log::info("[verify]   -> jumps to {:X} = ImprovedCameraSE.dll+{:X} (hook func is +B3EB0)", target, target - g_ic2Module);
+			SKSE::log::info("[verify]   -> jumps to {:X} = ImprovedCameraSE.dll+{:X} (hook func is +{:X})", target, target - g_ic2Module, g_b->funcEntryRVA);
 		}
 		using Getter = std::uint8_t* (*)();
-		if (auto* plugin = reinterpret_cast<Getter>(g_ic2Module + kPluginGetterRVA)()) {
+		if (auto* plugin = reinterpret_cast<Getter>(g_ic2Module + g_b->pluginGetterRVA)()) {
 			if (auto* general = *reinterpret_cast<std::uint8_t**>(plugin + 0x1A8)) {
 				SKSE::log::info("[verify] General bytes (bEnableBody, bEnableBodyConsole, bEnableFakeFirstPerson, bEnableHead, ...): {}", Hex(reinterpret_cast<std::uintptr_t>(general), 8));
 			}
@@ -1040,8 +1319,8 @@ namespace
 	// as a single-step trap and logged with the writer (RIP = the instruction after the store) and its stack.
 	// Same mechanism as ZenBoneTrace's node-flag watch.
 
-	constexpr int kWatchFrames = 10;
-	constexpr int kMaxWatchHits = 64;
+	constexpr int kWatchFrames = 16;
+	constexpr int kMaxWatchHits = 256;
 
 	// 1.5.3: the two slots are 4-byte floats now - DR0 = PlayerCamera::worldFOV, DR1 = manager+264h (IC's queued
 	// FOV). Writes that leave the value unchanged, IC's own first-person lerp store (+368FB) and the First Person
@@ -1056,9 +1335,14 @@ namespace
 		void*             rip{ nullptr };
 		USHORT            n{ 0 };
 		void*             frames[kWatchFrames]{};
+		std::uint64_t     rawStack[96]{};  // slot 2: raw qwords from RSP (the walk stops at a hook stub)
 	};
 
 	std::array<std::uint8_t*, 2>              g_watched{};
+	// 1.10.1 (2026-12-07): DR2 on PlayerCamera::currentState (8 bytes). Only a switch INTO the third-person state is
+	// recorded: the prologue's camera went to third person on the ship with no ForceThirdPerson call (Skycap).
+	std::uint8_t*                             g_watchedState{ nullptr };
+	void*                                     g_thirdPersonState{ nullptr };
 	std::array<std::atomic<std::uint32_t>, 2> g_lastValue{};
 	std::array<WatchHit, kMaxWatchHits>       g_hits{};
 	std::atomic<int>                          g_hitCount{ 0 };
@@ -1075,8 +1359,26 @@ namespace
 		}
 		auto*      ctx = a_info->ContextRecord;
 		const auto dr6 = ctx->Dr6;
-		if (!(dr6 & 0x3)) {
+		if (!(dr6 & 0x7)) {
 			return EXCEPTION_CONTINUE_SEARCH;
+		}
+		if ((dr6 & 0x4) && g_watchedState) {
+			void* now{};
+			std::memcpy(&now, g_watchedState, 8);
+			if (now && now == g_thirdPersonState) {
+				const int slot = g_hitCount.fetch_add(1);
+				if (slot < kMaxWatchHits) {
+					auto& h = g_hits[slot];
+					h.slot = 2;
+					h.before = 0;
+					h.after = 9;
+					h.tid = GetCurrentThreadId();
+					h.rip = reinterpret_cast<void*>(ctx->Rip);
+					h.n = RtlCaptureStackBackTrace(0, kWatchFrames, h.frames, nullptr);
+					std::memcpy(h.rawStack, reinterpret_cast<const void*>(ctx->Rsp), sizeof(h.rawStack));
+					h.ready.store(true, std::memory_order_release);
+				}
+			}
 		}
 		for (int i = 0; i < 2; ++i) {
 			if (!(dr6 & (1ull << i)) || !g_watched[i]) {
@@ -1090,8 +1392,9 @@ namespace
 			std::memcpy(&after, &afterBits, 4);
 			if (i == 0) {
 				const auto rip = ctx->Rip;
-				if (std::fabs(after - before) < 0.05f || rip == g_skipRip || (rip >= g_skipModBegin && rip < g_skipModEnd)) {
-					continue;
+				const bool skipped = rip == g_skipRip || (rip >= g_skipModBegin && rip < g_skipModEnd);
+				if (std::fabs(after - before) < 0.05f || (skipped && after >= 1.0f)) {
+					continue;  // 1.12.0: a skipped writer is still logged when it writes a FOV below 1 (the white flash)
 				}
 			}
 			const int slot = g_hitCount.fetch_add(1);
@@ -1151,9 +1454,14 @@ namespace
 					CONTEXT ctx{};
 					ctx.ContextFlags = CONTEXT_DEBUG_REGISTERS;
 					if (::GetThreadContext(th, &ctx)) {
-						ctx.Dr7 &= ~0x00FF000Full;  // L0-G1, RW0/LEN0, RW1/LEN1
+						ctx.Dr7 &= ~0x0FFF003Full;  // L0-G2, RW0/LEN0 .. RW2/LEN2
 						ctx.Dr0 = 0;
 						ctx.Dr1 = 0;
+						ctx.Dr2 = 0;
+						if (a_on && g_watchedState) {
+							ctx.Dr2 = reinterpret_cast<DWORD64>(g_watchedState);
+							ctx.Dr7 |= 0x10ull | (0x1ull << 24) | (0x2ull << 26);  // L2, write, 8 bytes
+						}
 						if (a_on && g_watched[0]) {
 							ctx.Dr0 = reinterpret_cast<DWORD64>(g_watched[0]);
 							ctx.Dr7 |= 0x1ull | (0x1ull << 16) | (0x3ull << 18);  // L0, write, 4 bytes
@@ -1172,6 +1480,22 @@ namespace
 		}).join();
 	}
 
+	// 1.11.1: debug registers are per thread and SetWatch only reaches the threads alive when it runs, so a
+	// camera write from a thread made later went unseen. Re-arm every 5 s while the watch is on (debug only).
+	void RearmWatchPeriodically()
+	{
+		static auto s_last = std::chrono::steady_clock::now();
+		if (!g_watchArmed) {
+			return;
+		}
+		const auto now = std::chrono::steady_clock::now();
+		if (now - s_last < std::chrono::seconds(5)) {
+			return;
+		}
+		s_last = now;
+		SetWatch(true);
+	}
+
 	void ArmWatch(std::uint8_t* a_mgr)
 	{
 		auto* camera = RE::PlayerCamera::GetSingleton();
@@ -1184,7 +1508,7 @@ namespace
 			std::memcpy(&bits, g_watched[i], 4);
 			g_lastValue[i] = bits;
 		}
-		g_skipRip = g_ic2Module + 0x36900;  // after `movss [rdi+rbp],xmm6` in UpdateFOV's normal path
+		g_skipRip = g_ic2Module + g_b->fovStoreSkipRVA;  // after IC's own FOV store in UpdateFOV's lerp path
 		if (auto fovMod = ::GetModuleHandleW(L"FirstPersonFOV.dll")) {
 			const auto base = reinterpret_cast<std::uintptr_t>(fovMod);
 			const auto* dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(base);
@@ -1192,6 +1516,8 @@ namespace
 			g_skipModBegin = base;
 			g_skipModEnd = base + nt->OptionalHeader.SizeOfImage;
 		}
+		g_watchedState = reinterpret_cast<std::uint8_t*>(std::addressof(camera->currentState));
+		g_thirdPersonState = camera->GetRuntimeData().cameraStates[RE::CameraState::kThirdPerson].get();
 		::AddVectoredExceptionHandler(1, WatchHandler);
 		SetWatch(true);
 		g_watchArmed = true;
@@ -1210,6 +1536,39 @@ namespace
 			std::string stack;
 			for (USHORT i = 1; i < h.n && i < 8; ++i) {
 				stack += Where(h.frames[i]) + " < ";
+			}
+			if (h.slot == 2) {
+				std::string full;
+				for (USHORT i = 1; i < h.n; ++i) {
+					full += Where(h.frames[i]) + " < ";
+				}
+				SKSE::log::info("[watch] camera -> THIRD PERSON, written just before {} (tid {}) | callers: {}", Where(h.rip), h.tid, full);
+				// Every stack qword that points into a module or into executable non-module memory, and the code
+				// bytes around each non-module one (a hook stub: its jmp targets name the plugin).
+				MEMORY_BASIC_INFORMATION mbi{};
+				for (int q = 0; q < 96; ++q) {
+					const auto v = h.rawStack[q];
+					if (v < 0x10000 || !::VirtualQuery(reinterpret_cast<const void*>(v), &mbi, sizeof(mbi)) || mbi.State != MEM_COMMIT ||
+						!(mbi.Protect & (PAGE_EXECUTE | PAGE_EXECUTE_READ | PAGE_EXECUTE_READWRITE | PAGE_EXECUTE_WRITECOPY))) {
+						continue;
+					}
+					const auto where = Where(reinterpret_cast<const void*>(v));
+					std::string bytes;
+					if (where.find('+') == std::string::npos) {
+						// 1.12.1: only bytes inside the queried region. The dump read 48 bytes either side unchecked and crashed
+						// the game on a stub at the end of its page (2026-12-07 13:50:45, read at ...FFE6 past the region).
+						const auto lo = reinterpret_cast<std::uintptr_t>(mbi.BaseAddress);
+						const auto hi = lo + mbi.RegionSize;
+						const auto from = (std::max)(static_cast<std::uintptr_t>(v) - 48, lo);
+						const auto to = (std::min)(static_cast<std::uintptr_t>(v) + 48, hi);
+						for (auto a = from; a < to; ++a) {
+							bytes += std::format("{:02X}{}", *reinterpret_cast<const std::uint8_t*>(a), a + 1 == v ? "|" : "");
+						}
+						bytes += std::format(" alloc base {:X} size {:X}", reinterpret_cast<std::uintptr_t>(mbi.AllocationBase), mbi.RegionSize);
+					}
+					SKSE::log::info("[watch]   rsp+{:03X}: {} {}", q * 8, where, bytes);
+				}
+				continue;
 			}
 			SKSE::log::info("[watch] {} {:.2f} -> {:.2f} written just before {} (tid {}) | callers: {}",
 				h.slot == 0 ? "worldFOV" : "manager+264", h.before, h.after, Where(h.rip), h.tid, stack);
@@ -1333,6 +1692,19 @@ namespace
 			s_last = std::move(line);
 		}
 
+		// 1.12.1: the third-person zoom (curator 2026-12-07: "third person camera seems further back than the
+		// SmoothCam preset normally is"). SmoothCam's distance follows ThirdPersonState's zoom offset plus its
+		// preset's zoomOffset; logged on change, with the IC state, to see what moves it.
+		if (auto* tps = static_cast<RE::ThirdPersonState*>(camera->cameraStates[RE::CameraState::kThirdPerson].get())) {
+			static std::string s_lastZoom;
+			auto zoom = std::format("target={:.2f} current={:.2f} saved={:.2f} pitch={:.1f}",
+				tps->targetZoomOffset, tps->currentZoomOffset, tps->savedZoomOffset, tps->pitchZoomOffset);
+			if (zoom != s_lastZoom) {
+				SKSE::log::info("[zoom] {} (cam={}{})", zoom, static_cast<std::uint32_t>(camera->currentState->id), TraceImprovedCamera().substr(0, 40));
+				s_lastZoom = std::move(zoom);
+			}
+		}
+
 		// Camera position around every camera-state change (4 frames), to measure the cut into IC's head camera:
 		// camera root relative to the player, in the player's frame (forward / right / up), plus the near plane.
 		static std::string s_lastKey;
@@ -1364,12 +1736,12 @@ namespace
 		static void thunk(RE::HUDMenu* a_this, float a_interval, std::uint32_t a_currentTime)
 		{
 			func(a_this, a_interval, a_currentTime);
+			GuardZeroFOV("HUDMenu::AdvanceMovie");
 			if (g_scHoldEnabled) {
 				DecideSmoothCamHold();
 			}
 			if (g_debug) {
-				Trace();
-				TraceCameraState();
+				Trace();  // TraceCameraState moved to PlayerCharacter::Update in 1.11.1 (one thread, never blind)
 			}
 		}
 		static inline REL::Relocation<decltype(thunk)> func;
@@ -1397,7 +1769,7 @@ namespace
 			if (!g_creatureEnabled) {
 				SKSE::log::info("[CreatureRace] ThirdPerson=0 - a creature race on the player (Centurion Armor) keeps whatever camera Improved Camera and SmoothCam give it");
 			}
-			if (g_ic2Module && (g_scHoldEnabled || g_holdEntryFrame || g_headCamNear > 0.0f || g_creatureEnabled)) {
+			if (g_ic2Module && (g_scHoldEnabled || g_holdEntryFrame || g_headCamNear > 0.0f || g_creatureEnabled || g_fovGuard || g_hideNotInControl)) {
 				REL::Relocation<std::uintptr_t> pcVtbl{ RE::VTABLE_PlayerCharacter[0] };
 				PlayerUpdate::func = pcVtbl.write_vfunc(0xAD, PlayerUpdate::thunk);
 				SKSE::log::info("PlayerCharacter::Update hooked:{}{}{}{}",
@@ -1415,7 +1787,7 @@ namespace
 			if (g_ic2Module && !g_holdEntryFrame) {
 				SKSE::log::info("HoldCameraOnHeadCameraEntry=0 - the head camera's first frame shows the vanilla third-person camera");
 			}
-			if (g_debug || (g_ic2Module && g_scHoldEnabled)) {
+			if (g_debug || g_fovGuard || (g_ic2Module && g_scHoldEnabled)) {
 				REL::Relocation<std::uintptr_t> vtbl{ RE::VTABLE_HUDMenu[0] };
 				HUDAdvanceMovie::func = vtbl.write_vfunc(0x05, HUDAdvanceMovie::thunk);
 				SKSE::log::info("HUDMenu::AdvanceMovie hooked: SmoothCam hold decided late in the frame{}", g_debug ? ", debug trace on" : "");
@@ -1430,7 +1802,7 @@ namespace
 SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse);
-	SKSE::log::info("ZenICSheatheFix 1.9.0 loading, runtime {}", REL::Module::get().version().string());
+	SKSE::log::info("ZenICSheatheFix 1.12.1 loading, runtime {}", REL::Module::get().version().string());
 	const auto* messaging = SKSE::GetMessagingInterface();
 	if (!SmoothCamAPI::RegisterInterfaceLoaderCallback(messaging, [](void* a_instance, SmoothCamAPI::InterfaceVersion a_version) {
 			g_scApi = reinterpret_cast<SmoothCamAPI::IVSmoothCam1*>(a_instance);  // every version derives from IVSmoothCam1

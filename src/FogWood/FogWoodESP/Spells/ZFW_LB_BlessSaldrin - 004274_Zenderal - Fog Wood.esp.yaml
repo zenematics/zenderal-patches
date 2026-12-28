@@ -1,0 +1,23 @@
+FormKey: 004274:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_BlessSaldrin
+Name:
+  TargetLanguage: English
+  Value: 'Saldrin''s Insight'
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'The god of progress quickens you: Stamina 100, Stamina regenerates 100% faster, you move 10% faster.'
+BaseCost: 0
+Type: Ability
+ChargeTime: 0.5
+Effects:
+- BaseEffect: 004253:Zenderal - Fog Wood.esp
+  Data:
+    Magnitude: 100.0
+- BaseEffect: 004255:Zenderal - Fog Wood.esp
+  Data:
+    Magnitude: 100.0
+- BaseEffect: 00425A:Zenderal - Fog Wood.esp
+  Data:
+    Magnitude: 10.0

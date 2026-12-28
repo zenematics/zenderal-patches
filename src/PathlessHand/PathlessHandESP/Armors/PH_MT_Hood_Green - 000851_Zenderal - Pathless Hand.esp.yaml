@@ -1,0 +1,34 @@
+FormKey: 000851:Zenderal - Pathless Hand.esp
+EditorID: PH_MT_Hood_Green
+MajorFlags:
+- NonPlayable
+Name:
+  TargetLanguage: English
+  Value: 'Pathless Hand Hood'
+WorldModel:
+  Male:
+    Model:
+      File: Fafny stash\Master Thief\GO_Hood.nif
+      Data: 0x020000000000000000000000
+      AlternateTextures:
+      - Name: Hoods
+        NewTexture: 00083B:Zenderal - Pathless Hand.esp
+  Female:
+    Model:
+      File: Fafny stash\Master Thief\GO_Hood.nif
+      Data: 0x020000000000000000000000
+      AlternateTextures:
+      - Name: Hoods
+        NewTexture: 00083B:Zenderal - Pathless Hand.esp
+BodyTemplate:
+  FirstPersonFlags:
+  - Hair
+  - Circlet
+  ArmorType: Clothing
+  ActsLike44: True
+Race: 000019:Skyrim.esm
+Armature:
+- 000852:Zenderal - Pathless Hand.esp
+Value: 105
+Weight: 0.5
+ArmorRating: 10

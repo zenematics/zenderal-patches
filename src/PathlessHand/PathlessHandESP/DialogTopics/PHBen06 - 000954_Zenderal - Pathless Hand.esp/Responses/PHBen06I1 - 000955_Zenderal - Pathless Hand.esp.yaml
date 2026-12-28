@@ -1,0 +1,23 @@
+FormKey: 000955:Zenderal - Pathless Hand.esp
+EditorID: PHBen06I1
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'A Sun Temple lock. Old one, with a blade behind the tumblers. I got the door open. The door got two fingers. We called it even.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 0008A2:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1

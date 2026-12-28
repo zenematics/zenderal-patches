@@ -1,5 +1,15 @@
 # FrostSpiderMotherFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Frost Spider Mother Fix.esp`
+- **Block:** none
+
+Frostkrabblermutter `0E430A` visible again: EGO moved it to `FrostbiteSpiderRaceLarge` but its giant cold skin's ARMA `02C17F` only rendered for Giant; adds Large as an additional race. Unverified in game
+
 - **Source:** `src/FrostSpiderMotherFix/`
 - **Ships:** `Zenderal - Frost Spider Mother Fix.esp` (ESL, masters `Skyrim.esm` only)
 - **FormID block:** _(none; one override)_

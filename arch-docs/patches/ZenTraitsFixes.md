@@ -1,5 +1,15 @@
 # ZenTraitsFixes
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** two recompiled scripts
+- **Block:** none
+
+Ambrosia reduces Arcane Fever again; health potions no longer add their fever twice (2026-11-05: Zen Traits' 2.0-era `_00e_arkanistenfieberblitzheilungscn` re-added it on 2.1, where effect `02F21D` already changes `LastFlattered`; live copy in Patch Collection; unverified in game)
+
 > Moved out of `CLAUDE.md` on 2026-10-13. Text is verbatim; `[verified]` marks and dates are as originally recorded.
 
 - **Source:** `src/ZenTraitsFixes/`

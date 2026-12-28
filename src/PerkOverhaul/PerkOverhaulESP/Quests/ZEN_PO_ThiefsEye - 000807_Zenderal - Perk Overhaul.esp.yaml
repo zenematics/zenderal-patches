@@ -1,0 +1,110 @@
+FormKey: 000807:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_ThiefsEye
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZEN_PO_ThiefsEyeSC
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerRef
+      Object: 000014:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PickpocketPerk
+      Object: 069D39:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TownKeywordA
+      Object: 02EAA6:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TownKeywordB
+      Object: 01E9FC:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ActorTypeNPC
+      Object: 013794:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MarkShader
+      Object: 074B0B:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Gold
+      Object: 00000F:Skyrim.esm
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: JewelTiers
+      Objects:
+      - Name: ''
+        Object: 000808:Zenderal - Perk Overhaul.esp
+      - Name: ''
+        Object: 000809:Zenderal - Perk Overhaul.esp
+      - Name: ''
+        Object: 00080A:Zenderal - Perk Overhaul.esp
+      - Name: ''
+        Object: 00080B:Zenderal - Perk Overhaul.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: GemsLow
+      Object: 00080C:Zenderal - Perk Overhaul.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: GemsHigh
+      Object: 00080D:Zenderal - Perk Overhaul.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MarkAlias
+      Object: 000807:Zenderal - Perk Overhaul.esp
+      Alias: 1
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PrevAlias
+      Object: 000807:Zenderal - Perk Overhaul.esp
+      Alias: 2
+  FileName: ''
+  Aliases:
+  - Property:
+      Name: ''
+      Object: 000807:Zenderal - Perk Overhaul.esp
+      Alias: 0
+    Scripts:
+    - Name: ZEN_PO_ThiefsEyePlayerSC
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Owner
+        Object: 000807:Zenderal - Perk Overhaul.esp
+  - Property:
+      Name: ''
+      Object: 000807:Zenderal - Perk Overhaul.esp
+      Alias: 1
+    Scripts:
+    - Name: ZEN_PO_ThiefsEyeMarkSC
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Owner
+        Object: 000807:Zenderal - Perk Overhaul.esp
+      - MutagenObjectType: ScriptIntProperty
+        Name: Slot
+        Data: 0
+  - Property:
+      Name: ''
+      Object: 000807:Zenderal - Perk Overhaul.esp
+      Alias: 2
+    Scripts:
+    - Name: ZEN_PO_ThiefsEyeMarkSC
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Owner
+        Object: 000807:Zenderal - Perk Overhaul.esp
+      - MutagenObjectType: ScriptIntProperty
+        Name: Slot
+        Data: 1
+Flags:
+- StartGameEnabled
+Priority: 20
+NextAliasID: 3
+Aliases:
+- ID: 0
+  Name: Player
+  Flags: []
+  ForcedReference: 000014:Skyrim.esm
+  VoiceTypes: Null
+- ID: 1
+  Name: Mark
+  Flags:
+  - Optional
+  VoiceTypes: Null
+- ID: 2
+  Name: PreviousMark
+  Flags:
+  - Optional
+  VoiceTypes: Null

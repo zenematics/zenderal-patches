@@ -1,0 +1,99 @@
+FormKey: 0008CC:Zenderal - Pathless Hand.esp
+EditorID: PH_MerchantTilda
+ObjectBounds:
+  First: -48, -23, 0
+  Second: 48, 26, 49
+Name:
+  TargetLanguage: English
+  Value: Truhe
+Model:
+  File: Clutter\Upperclass\UpperChest01.nif
+  Data: 0x020000000000000000000000
+Items:
+- Item:
+    Item: 00000F:Skyrim.esm
+    Count: 355
+- Item:
+    Item: 01ADF4:Skyrim.esm
+    Count: 8
+- Item:
+    Item: 034CDF:Skyrim.esm
+    Count: 12
+- Item:
+    Item: 04843C:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 04843D:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 064B31:Skyrim.esm
+    Count: 4
+- Item:
+    Item: 064B32:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 064B3A:Skyrim.esm
+    Count: 4
+- Item:
+    Item: 064B3E:Skyrim.esm
+    Count: 4
+- Item:
+    Item: 065C9A:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 0721E8:Skyrim.esm
+    Count: 8
+- Item:
+    Item: 0722C7:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 0869A8:Skyrim.esm
+    Count: 20
+- Item:
+    Item: 0981DE:Skyrim.esm
+    Count: 8
+- Item:
+    Item: 0B360E:Skyrim.esm
+    Count: 8
+- Item:
+    Item: 0E8947:Skyrim.esm
+    Count: 4
+- Item:
+    Item: 015A74:Skyrim.esm
+    Count: 4
+- Item:
+    Item: 03133B:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 03133C:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 0028C8:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 0028C5:Skyrim.esm
+    Count: 4
+- Item:
+    Item: 0028C6:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 0028DB:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 019E3B:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 090892:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 0028DE:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 085668:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 09B6CA:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 0672D6:Skyrim.esm
+    Count: 2

@@ -1,0 +1,23 @@
+FormKey: 00081D:Zenderal - Owl Bow.esp
+EditorID: ZP_OwlBowIceRainShard
+Name:
+  TargetLanguage: English
+  Value: Ice Rain
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+BaseCost: 0
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: Aimed
+Effects:
+- BaseEffect: 10192F:Skyrim.esm
+  Data:
+    Magnitude: 30
+- BaseEffect: 0B729F:Skyrim.esm
+  Data:
+    Magnitude: 30
+    Duration: 4

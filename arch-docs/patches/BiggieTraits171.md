@@ -1,5 +1,15 @@
 # BiggieTraits171
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** generated same-name `Biggie Traits.esp` (not committed)
+- **Block:** none
+
+Biggie Traits' 148 sub-`0x800` records at HEDR 1.70 stopped DynDOLOD (xEdit reads them as Skyrim.esm forms; in game they worked). Copy = original with only the HEDR float 1.70 → 1.71, in MO2 mod *Biggie Traits - HEDR 1.71 (Zenderal)* above the original. **Every plugin mastering Biggie must be 1.71** (Zen Traits is; Zenderal - Traits rebuilt at 1.71). Rerun `tools/01` after a Biggie update. Unverified in DynDOLOD/game
+
 - **Source:** `src/BiggieTraits171/tools/01-build-biggie-171.py` (generator only; its output is third-party content
   and is never committed)
 - **Ships:** nothing. It builds a same-name `Biggie Traits.esp` at HEDR 1.71 into the MO2 mod

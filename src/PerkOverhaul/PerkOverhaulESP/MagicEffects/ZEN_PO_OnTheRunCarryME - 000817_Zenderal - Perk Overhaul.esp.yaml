@@ -1,0 +1,22 @@
+FormKey: 000817:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_OnTheRunCarryME
+Name:
+  TargetLanguage: English
+  Value: On the Run
+Flags:
+- Recover
+- NoHitEvent
+- NoArea
+- HideInUI
+- NoHitEffect
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: ValueModifier
+  ActorValue: CarryWeight
+CastType: FireAndForget
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''

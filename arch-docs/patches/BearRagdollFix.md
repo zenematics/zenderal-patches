@@ -1,5 +1,15 @@
 # BearRagdollFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** generated loose bear `skeleton.hkx` (not committed)
+- **Block:** none
+
+Bears flopped and twisted when ragdolled: Bethesda's bear rig (XPMSE's copy wins) has its right hind knee `RLeg02` at −70° at bind against limits 0..65°, so the solver snapped it. Patched in place: frame B onto frame A (bind 0°) + the left knee's −60..0°, both copies, 68 bytes; every joint now inside its limits at bind. MO2 mod must beat XPMSE; rerun `tools/01` when XPMSE changes. Generated. Unverified in game
+
 - **Source:** `src/BearRagdollFix/tools/01-build-rig.py` (generator; reuses SkeletonRagdollFix's XML reader).
 - **Ships:** a generated loose `meshes/actors/bear/character assets/skeleton.hkx` (not committed), deployed as the MO2
   mod `Zenderal - Bear Ragdoll Fix`. It must win over XP32 Maximum Skeleton Special Extended, which ships its own loose

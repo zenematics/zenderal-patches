@@ -1,0 +1,23 @@
+FormKey: 000938:Zenderal - Pathless Hand.esp
+EditorID: PHTil03I1
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Never rob someone who''s just been robbed. They check their pockets for a week.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 0008A5:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1

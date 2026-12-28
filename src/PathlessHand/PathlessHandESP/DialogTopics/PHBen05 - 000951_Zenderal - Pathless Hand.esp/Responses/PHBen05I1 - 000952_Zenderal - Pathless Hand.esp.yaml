@@ -1,0 +1,39 @@
+FormKey: 000952:Zenderal - Pathless Hand.esp
+EditorID: PHBen05I1
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+LinkTo:
+- 000948:Zenderal - Pathless Hand.esp
+- 00094B:Zenderal - Pathless Hand.esp
+- 00094E:Zenderal - Pathless Hand.esp
+- 000957:Zenderal - Pathless Hand.esp
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'The Rhalâta run the Undercity. We pay the shadow tax like everyone else down here, and they leave us be.'
+  ScriptNotes: ''
+  Edits: ''
+- EmotionValue: 50
+  ResponseNumber: 2
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Don''t steal from them. Don''t cross them. Don''t even talk about them too loud. ...That was too loud.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 0008A2:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1

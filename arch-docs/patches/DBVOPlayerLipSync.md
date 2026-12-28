@@ -1,5 +1,15 @@
 # DBVOPlayerLipSync
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `ZenDBVOLipSync.dll` + CCC `SD_user.ini`
+- **Block:** none
+
+Player mouth plays each DBVO line's real `.lip` (file = XXH64 of the prompt); CCC's letter-guessed fallback off (`[Performance]`, not `[Direction]`). **1.1.0 (2026-12-07): the player's face is reset to neutral when the dialogue menu closes and again 1 s later** (expression override cleared + `BSFaceGenAnimationData::Reset`, as Papyrus `ResetExpression`; stuck expressions after dialogue, curator), `[Expression]` log lines, `ResetExpressionAfterDialogue` in the ini; live copy in Patch Collection. Unverified in game
+
 - **Source:** `src/DBVOPlayerLipSync/` (C++ in `src/`, build with `build.cmd`; `tools/lipdump.py`)
 - **Ships:** **no plugin** — `SKSE/Plugins/ZenDBVOLipSync.dll` + `ZenDBVOLipSync.ini`, and CCC's
   `SKSE/Plugins/SD_user.ini`. MO2 mod `Zenderal - DBVO Player Lip Sync`
@@ -57,6 +67,21 @@ after any change.
 - The log has no line at all when you speak → the player's sound handles never showed DBVO's voice.
   The start trigger needs another source.
 - `no ….fuz` → the prompt text differs from what DBVO hashed (DBVO also logs a `raw=` variant).
+
+## Face reset after dialogue (1.1.0, 2026-12-07)
+
+Curator's report: the player's facial expression often stayed stuck after a conversation. Nothing in the
+list takes a dialogue mood off the player again (the engine's dialogue emotion, CCC or an expression mod
+may leave it on). When `MenuTopicManager::menuOpen` goes from true to false, the same per-frame
+`PlayerCharacter::Update` tick now does what Papyrus `ResetExpression` does: under the face data's lock it
+clears the expression override, then calls `BSFaceGenAnimationData::Reset(0, expression, modifiers +
+phonemes, custom, eyes open)` (ID 26586). It does it once more 1 s later (`ResetAgainAfterSeconds`) in
+case a mod puts the mood back as the menu closes; opening another dialogue cancels the second reset.
+Every reset logs `[Expression] face reset (...): expression was N[, override on]` in `ZenDBVOLipSync.log`
+— N is the strongest mood index before the reset (7 = neutral), so the log shows whether a mood was stuck.
+
+ini: `ResetExpressionAfterDialogue=1` (0 turns it off), `ResetAgainAfterSeconds=1` (0 = only once).
+Live copy in Patch Collection. **Unverified in game.**
 
 ## The `.lip` format
 

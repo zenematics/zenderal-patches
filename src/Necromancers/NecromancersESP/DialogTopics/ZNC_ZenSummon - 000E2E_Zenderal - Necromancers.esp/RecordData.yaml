@@ -1,0 +1,9 @@
+FormKey: 000E2E:Zenderal - Necromancers.esp
+EditorID: ZNC_ZenSummon
+Name:
+  TargetLanguage: English
+  Value: ZNC_ZenSummon
+Quest: 000E1F:Zenderal - Necromancers.esp
+Category: Misc
+Subtype: Idle
+SubtypeName: IDLE

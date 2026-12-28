@@ -1,0 +1,22 @@
+FormKey: 0009C3:Zenderal - Necromancers.esp
+EditorID: ZNC_LoreTranscriptFord
+ObjectBounds:
+  First: -8, -11, 0
+  Second: 8, 11, 0
+Name:
+  TargetLanguage: English
+  Value: 'Transcript of a Questioning'
+Model:
+  File: Clutter\Books\NoteTornPaper.nif
+  Data: 0x020000000000000000000000
+BookText:
+  TargetLanguage: English
+  Value: "<font face='$HandwrittenFont'>Transcript, third night at the ford.\nThe speaker raised from the eastern barrow.\n\nQ: Who were you?\nA: I carried the standard. Sixth of the column. My hands still ache.\n\nQ: Whose standard?\nA: Hers. She dreamt before any of us. She told us where the road went before we saw it.\n\nQ: Where did it go?\nA: Up. Always up. The towns burned behind us, and they cheered her anyway.\n\nQ: How did it end?\nA: The sky went red. She climbed the last of it alone. We waited at the bottom. We waited a long time.\n\nQ: Did she come down?\nA: ...\n\nQ: Did she come down?\nA: Is it over now? Tell me it is over.\n\n(Answered as the rules say. The candles went out on their own after that.)\n\nScribe's note: nearly the same words as the woman from the Ark barrow and the old man at the pass. Three centuries apart. One story. Only the name of the one they followed changes."
+PickUpSound: 0C7A54:Skyrim.esm
+PutDownSound: 0C7A56:Skyrim.esm
+Keywords:
+- 0937A2:Skyrim.esm
+Type: NoteOrScroll
+Teaches:
+  MutagenObjectType: BookTeachesNothing
+InventoryArt: 01541B:Skyrim.esm

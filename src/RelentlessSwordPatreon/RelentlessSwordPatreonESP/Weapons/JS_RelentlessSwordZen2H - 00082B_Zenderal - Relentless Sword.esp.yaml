@@ -2,10 +2,12 @@ FormKey: 00082B:Zenderal - Relentless Sword.esp
 EditorID: JS_RelentlessSwordZen2H
 Name:
   TargetLanguage: English
-  Value: Relentless Zen
+  Value: Relentless
 Model:
   File: johnskyrim\relentless\relentless2h_zen.nif
   Data: 0x020000000000000000000000
+ObjectEffect: 000833:Zenderal - Relentless Sword.esp
+EnchantmentAmount: 1000
 EquipmentType: 013F45:Skyrim.esm
 BlockBashImpact: 0183FF:Skyrim.esm
 AlternateBlockMaterial: 097786:Skyrim.esm
@@ -14,6 +16,10 @@ Keywords:
 - 06D931:Skyrim.esm
 - 01E71E:Skyrim.esm
 - 06727B:Skyrim.esm
+- 10AA1A:Skyrim.esm
+- 14CE9A:Skyrim.esm
+- 0C27BD:Skyrim.esm
+- 000B87:Zenderal - Prophecy.esp
 Description:
   TargetLanguage: English
   Value: ''
@@ -23,9 +29,9 @@ AttackFailSound: 0E4CAC:Skyrim.esm
 EquipSound: 03C8A9:Skyrim.esm
 UnequipSound: 03C8AA:Skyrim.esm
 BasicStats:
-  Value: 1000
+  Value: 2500
   Weight: 17
-  Damage: 37
+  Damage: 44
 Data:
   AnimationType: TwoHandSword
   Unused: 0x000000
@@ -41,7 +47,7 @@ Data:
   Skill: TwoHanded
   Stagger: 1.1
 Critical:
-  Damage: 11
+  Damage: 23
   PercentMult: 1
   Flags:
   - OnDeath

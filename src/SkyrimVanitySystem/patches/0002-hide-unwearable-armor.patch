@@ -1,0 +1,286 @@
+diff --git a/data/Interface/SkyrimVanitySystem/locales/en.json b/data/Interface/SkyrimVanitySystem/locales/en.json
+index d6b3646..4e49696 100644
+--- a/data/Interface/SkyrimVanitySystem/locales/en.json
++++ b/data/Interface/SkyrimVanitySystem/locales/en.json
+@@ -50,6 +50,7 @@
+     "catalog.favorites_only": "Favorites Only",
+     "catalog.inventory_only": "Inventory Only",
+     "catalog.hide_unnamed": "Hide unnamed",
++    "catalog.hide_unwearable": "Hide unwearable",
+     "catalog.show_all": "Show all",
+     "catalog.preview_selected": "Preview Selected",
+     "catalog.filters.any_slot": "Any slot",
+@@ -333,6 +334,7 @@
+     "help.host_toggle.popout": "Pop the catalog out into its own window.",
+     "help.show_all_slots.1": "When unchecked, only slots that currently have equipped items are shown.",
+     "help.show_all_slots.2": "Enable this to browse every supported equipment slot, including slots that are currently empty.",
++    "help.hide_unwearable.1": "Hides armor no playable race can wear (creature skins, child clothes) and outfits holding any. Previewing those can crash the game.",
+ 
+     "dav.status.unavailable": "Dynamic Armor Variants Extended is unavailable. Browsing will work, but previews and overrides are disabled.",
+     "dav.status.too_old": "Dynamic Armor Variants Extended 1.3.0 or newer is required. Browsing will work, but previews and overrides are disabled.",
+diff --git a/src/ArmorUtils.cpp b/src/ArmorUtils.cpp
+index fb899ad..915e8e5 100644
+--- a/src/ArmorUtils.cpp
++++ b/src/ArmorUtils.cpp
+@@ -187,6 +187,42 @@ bool HasArmorAddons(const RE::TESObjectARMO *a_armor) {
+                              });
+ }
+ 
++namespace {
++const std::vector<RE::TESRace *> &GetPlayableRaces() {
++  static const std::vector<RE::TESRace *> races = [] {
++    std::vector<RE::TESRace *> result;
++    if (auto *dataHandler = RE::TESDataHandler::GetSingleton()) {
++      for (auto *race : dataHandler->GetFormArray<RE::TESRace>()) {
++        if (race && race->GetPlayable()) {
++          result.push_back(race);
++        }
++      }
++    }
++    logger::info("Wearable filter: {} playable races", result.size());
++    return result;
++  }();
++  return races;
++}
++} // namespace
++
++bool IsWearableByPlayableRace(const RE::TESObjectARMO *a_armor) {
++  if (!a_armor) {
++    return false;
++  }
++
++  const auto &races = GetPlayableRaces();
++  if (races.empty()) {
++    // Nothing to judge by: hide nothing.
++    return true;
++  }
++
++  return std::ranges::any_of(a_armor->armorAddons, [&races](const auto *a_addon) {
++    return a_addon && std::ranges::any_of(races, [a_addon](auto *a_race) {
++             return a_addon->IsValidRace(a_race);
++           });
++  });
++}
++
+ std::vector<std::string>
+ GetArmorAddonSlotLabels(const RE::TESObjectARMO *a_armor) {
+   return GetArmorSlotLabels(GetArmorAddonSlotMask(a_armor));
+diff --git a/src/ArmorUtils.h b/src/ArmorUtils.h
+index adf4945..a0cd3c2 100644
+--- a/src/ArmorUtils.h
++++ b/src/ArmorUtils.h
+@@ -15,6 +15,10 @@ std::uint32_t GetArmorSlotNumber(std::uint64_t a_slotMask);
+ std::vector<std::string> GetArmorSlotLabels(std::uint64_t a_slotMask);
+ std::uint64_t GetArmorAddonSlotMask(const RE::TESObjectARMO *a_armor);
+ bool HasArmorAddons(const RE::TESObjectARMO *a_armor);
++// Zenderal: true when at least one addon is valid for a playable race (the engine's own
++// TESObjectARMA::IsValidRace, which follows armor parent races). Creature skins, child clothes
++// and addon-less armors are not; putting a creature-rigged mesh on the player can crash.
++bool IsWearableByPlayableRace(const RE::TESObjectARMO *a_armor);
+ std::vector<std::string>
+ GetArmorAddonSlotLabels(const RE::TESObjectARMO *a_armor);
+ std::string GetPluginName(const RE::TESForm *a_form);
+diff --git a/src/EquipmentCatalog.h b/src/EquipmentCatalog.h
+index 27d9545..b0d0c63 100644
+--- a/src/EquipmentCatalog.h
++++ b/src/EquipmentCatalog.h
+@@ -52,6 +52,8 @@ struct GearEntry {
+   std::string name;
+   std::string editorID;
+   bool hasDisplayName{false};
++  // Zenderal: false when no playable race can wear any of its addons (creature skins, child clothes).
++  bool wearable{true};
+   std::string plugin;
+   std::string category;
+   std::string slot;
+@@ -69,6 +71,8 @@ struct OutfitEntry {
+   std::string id;
+   std::string name;
+   std::string editorID;
++  // Zenderal: false when any of its armors is unwearable (see GearEntry::wearable).
++  bool wearable{true};
+   std::string plugin;
+   std::string summary;
+   std::shared_ptr<const CatalogResolvedData> resolved;
+diff --git a/src/catalog/EntryBuilders.cpp b/src/catalog/EntryBuilders.cpp
+index 9485b14..a499638 100644
+--- a/src/catalog/EntryBuilders.cpp
++++ b/src/catalog/EntryBuilders.cpp
+@@ -551,6 +551,7 @@ std::optional<GearEntry> BuildGearEntry(
+   entry.name = std::move(displayName);
+   entry.editorID = editorID;
+   entry.hasDisplayName = hasDisplayName;
++  entry.wearable = sosr::armor::IsWearableByPlayableRace(a_armor);
+   entry.plugin = sosr::armor::GetPluginName(a_armor);
+   entry.category = metadata.category;
+   entry.slots = metadata.slots;
+@@ -606,6 +607,11 @@ std::optional<OutfitEntry> BuildOutfitEntry(
+   entry.resolved = FinalizeResolvedData(
+       std::move(description.armorFormIDs), std::move(description.itemTree),
+       std::move(description.pieces), a_armorMetadataCache);
++  entry.wearable = std::ranges::all_of(
++      entry.GetArmorFormIDs(), [](const RE::FormID a_formID) {
++        const auto *armor = RE::TESForm::LookupByID<RE::TESObjectARMO>(a_formID);
++        return !armor || sosr::armor::IsWearableByPlayableRace(armor);
++      });
+   entry.searchText = BuildOutfitSearchText(entry);
+   return entry;
+ }
+diff --git a/src/ui/Menu.Browser.cpp b/src/ui/Menu.Browser.cpp
+index fae74bc..366481b 100644
+--- a/src/ui/Menu.Browser.cpp
++++ b/src/ui/Menu.Browser.cpp
+@@ -289,6 +289,7 @@ void Menu::DrawCatalogHostBody(const bool a_drawBodyChild) {
+     const auto favoritesOnlyLabel = localization->Get("catalog.favorites_only");
+     const auto inventoryOnlyLabel = localization->Get("catalog.inventory_only");
+     const auto hideUnnamedLabel = localization->Get("catalog.hide_unnamed");
++    const auto hideUnwearableLabel = localization->Get("catalog.hide_unwearable");
+     const auto showAllLabel = localization->Get("catalog.show_all");
+     const auto previewSelectedLabel =
+         localization->Get("catalog.preview_selected");
+@@ -423,6 +424,34 @@ void Menu::DrawCatalogHostBody(const bool a_drawBodyChild) {
+         SaveUserSettings();
+       }
+     }
++    // Zenderal: hide armor no playable race can wear (and outfits holding any).
++    if (browser.activeTab == ui::catalog::BrowserTab::Gear ||
++        browser.activeTab == ui::catalog::BrowserTab::Outfits) {
++      ImGui::SameLine();
++      if (ImGui::Checkbox(hideUnwearableLabel.data(), &browser.hideUnwearable)) {
++        if (browser.hideUnwearable && !browser.selectedKey.empty()) {
++          bool selectedHidden = false;
++          if (browser.activeTab == ui::catalog::BrowserTab::Gear) {
++            const auto &catalog = EquipmentCatalog::Get().GetGear();
++            const auto it =
++                std::ranges::find(catalog, browser.selectedKey, &GearEntry::id);
++            selectedHidden = it != catalog.end() && !it->wearable;
++          } else {
++            const auto &catalog = EquipmentCatalog::Get().GetOutfits();
++            const auto it = std::ranges::find(catalog, browser.selectedKey,
++                                              &OutfitEntry::id);
++            selectedHidden = it != catalog.end() && !it->wearable;
++          }
++          if (selectedHidden) {
++            ClearCatalogSelection();
++          }
++        }
++        SaveUserSettings();
++      }
++      ui::catalog::DrawCatalogTabHelpTooltip(
++          "catalog:hide-unwearable", ui::catalog::IsDelayedHover(0.55f),
++          {localization->Get("help.hide_unwearable.1").data()});
++    }
+     if (browser.activeTab == ui::catalog::BrowserTab::Slots) {
+       if (ImGui::Checkbox(showAllLabel.data(), &browser.showAllSlots)) {
+         SaveUserSettings();
+diff --git a/src/ui/Menu.Catalog.Filters.cpp b/src/ui/Menu.Catalog.Filters.cpp
+index 1ee473b..5e39bab 100644
+--- a/src/ui/Menu.Catalog.Filters.cpp
++++ b/src/ui/Menu.Catalog.Filters.cpp
+@@ -53,6 +53,10 @@ bool Menu::MatchesGearFilters(const GearEntry &a_entry) const {
+     return false;
+   }
+ 
++  if (browser.hideUnwearable && !a_entry.wearable) {
++    return false;
++  }
++
+   const auto &catalog = EquipmentCatalog::Get();
+   if (browser.gearPluginIndex > 0 &&
+       a_entry.plugin != catalog.GetGearPlugins()[browser.gearPluginIndex - 1]) {
+@@ -70,6 +74,10 @@ bool Menu::MatchesOutfitFilters(const OutfitEntry &a_entry) const {
+     return false;
+   }
+ 
++  if (browser.hideUnwearable && !a_entry.wearable) {
++    return false;
++  }
++
+   const auto &catalog = EquipmentCatalog::Get();
+   if (browser.outfitPluginIndex > 0 &&
+       a_entry.plugin !=
+@@ -239,6 +247,7 @@ const std::vector<const GearEntry *> &Menu::GetFilteredGearRows() {
+       .favoritesOnly = browser.favoritesOnly,
+       .inventoryOnly = browser.inventoryOnly,
+       .hideUnnamedGear = browser.hideUnnamedGear,
++      .hideUnwearable = browser.hideUnwearable,
+       .pluginIndex = browser.gearPluginIndex,
+       .selectedSlotFilters = browser.selectedSlotFilters,
+       .searchText = ReadFilterInputText(browser.gearSearch),
+@@ -262,6 +271,7 @@ const std::vector<const OutfitEntry *> &Menu::GetFilteredOutfitRows() {
+       .catalogRevision = std::string(EquipmentCatalog::Get().GetRevision()),
+       .favoritesRevision = catalogDerived_.favoritesRevision,
+       .favoritesOnly = browser.favoritesOnly,
++      .hideUnwearable = browser.hideUnwearable,
+       .pluginIndex = browser.outfitPluginIndex,
+       .selectedSlotFilters = browser.selectedSlotFilters,
+       .searchText = ReadFilterInputText(browser.outfitSearch),
+diff --git a/src/ui/Menu.Settings.cpp b/src/ui/Menu.Settings.cpp
+index ff4e565..ef87fb6 100644
+--- a/src/ui/Menu.Settings.cpp
++++ b/src/ui/Menu.Settings.cpp
+@@ -102,6 +102,8 @@ void Menu::LoadUserSettings() {
+         json.value("catalogInventoryOnly", browser.inventoryOnly);
+     browser.hideUnnamedGear =
+         json.value("catalogHideUnnamedGear", browser.hideUnnamedGear);
++    browser.hideUnwearable =
++        json.value("catalogHideUnwearable", browser.hideUnwearable);
+   } catch (const std::exception &exception) {
+     logger::warn("Failed to parse user settings from {}: {}", userSettingsPath_,
+                  exception.what());
+@@ -139,6 +141,7 @@ void Menu::SaveUserSettings() const {
+       {"catalogFavoritesOnly", CatalogBrowserState().favoritesOnly},
+       {"catalogInventoryOnly", CatalogBrowserState().inventoryOnly},
+       {"catalogHideUnnamedGear", CatalogBrowserState().hideUnnamedGear},
++      {"catalogHideUnwearable", CatalogBrowserState().hideUnwearable},
+       {"catalogHostMode", catalogPane_.hostMode == ui::catalog::HostMode::Popout
+                               ? "popout"
+                               : "docked"}};
+diff --git a/src/ui/catalog/BrowserState.h b/src/ui/catalog/BrowserState.h
+index a0f1cac..72b1b9f 100644
+--- a/src/ui/catalog/BrowserState.h
++++ b/src/ui/catalog/BrowserState.h
+@@ -25,6 +25,7 @@ struct BrowserState {
+   bool favoritesOnly{false};
+   bool inventoryOnly{false};
+   bool hideUnnamedGear{true};
++  bool hideUnwearable{true};
+   std::string selectedKey;
+   std::string pendingSelectionAfterRefresh;
+   std::unordered_set<std::string> favoriteKeys;
+diff --git a/src/ui/catalog/DerivedState.h b/src/ui/catalog/DerivedState.h
+index 86b7215..3239cec 100644
+--- a/src/ui/catalog/DerivedState.h
++++ b/src/ui/catalog/DerivedState.h
+@@ -24,6 +24,7 @@ struct GearFilterState {
+   bool favoritesOnly{false};
+   bool inventoryOnly{false};
+   bool hideUnnamedGear{true};
++  bool hideUnwearable{true};
+   int pluginIndex{0};
+   std::vector<bool> selectedSlotFilters;
+   std::string searchText;
+@@ -34,6 +35,7 @@ struct GearFilterState {
+            favoritesOnly == a_other.favoritesOnly &&
+            inventoryOnly == a_other.inventoryOnly &&
+            hideUnnamedGear == a_other.hideUnnamedGear &&
++           hideUnwearable == a_other.hideUnwearable &&
+            pluginIndex == a_other.pluginIndex &&
+            selectedSlotFilters == a_other.selectedSlotFilters &&
+            searchText == a_other.searchText;
+@@ -44,6 +46,7 @@ struct OutfitFilterState {
+   std::string catalogRevision;
+   std::uint64_t favoritesRevision{0};
+   bool favoritesOnly{false};
++  bool hideUnwearable{true};
+   int pluginIndex{0};
+   std::vector<bool> selectedSlotFilters;
+   std::string searchText;
+@@ -52,6 +55,7 @@ struct OutfitFilterState {
+     return catalogRevision == a_other.catalogRevision &&
+            favoritesRevision == a_other.favoritesRevision &&
+            favoritesOnly == a_other.favoritesOnly &&
++           hideUnwearable == a_other.hideUnwearable &&
+            pluginIndex == a_other.pluginIndex &&
+            selectedSlotFilters == a_other.selectedSlotFilters &&
+            searchText == a_other.searchText;

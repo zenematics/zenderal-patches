@@ -1,0 +1,24 @@
+FormKey: 00081E:Zenderal - Owl Bow.esp
+EditorID: ZP_OwlBowOwlRelay
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZP_OwlBowOwlRelayEffect
+Name:
+  TargetLanguage: English
+  Value: Andrasta's Owl
+Flags:
+- NoMagnitude
+- NoArea
+- HideInUI
+- Painless
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+TargetType: Touch
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''

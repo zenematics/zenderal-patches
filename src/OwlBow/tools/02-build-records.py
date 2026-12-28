@@ -29,6 +29,14 @@
   81A GLOB ZP_OwlBowCritReady     1 from the 5th shot's release to the next release (ZP_OwlBowQuiverEffect)
   81B PERK ZP_OwlBowCritPerk      hidden; Calculate My Critical Hit Chance +100 while 81A = 1 with Snowveil
            (Prophecy Deadeye's entry; tabs: owner = global, weapon = GetIsID 800). The 5th shot also hoots (811)
+  81D SPEL ZP_OwlBowIceRainShard  one falling ice shard of the sky shot's ice rain (curator 2026-11-19: the
+           guaranteed-crit arrow shot up into the sky rains ice on the nearest enemy): vanilla's trap Ice Spike
+           effect TrapFrostDamageFFAimed 10192F (the icicle projectile, aimed) at RAIN_DAMAGE + the frost slow
+           FrostSlowFFAimed 0B729F at RAIN_SLOW% for RAIN_SLOW_SECONDS (TrapIceSpike01 07E569's pair).
+           ZP_OwlBowQuiverEffect RemoteCasts it from FXEmptyActivator 0B79FF markers high above to markers on the
+           ground, as Clockwork Thunder's bolts fly marker to marker
+  81E MGEF ZP_OwlBowOwlRelay      script ZP_OwlBowOwlRelayEffect on the enchantment (1 s): calls Prophecy's Andrasta's
+           Owl (2026-12-06) when the wielder has its talent, forms by GetFormFromFile, no Prophecy master
   81C REFR                        Snowveil laid across the arms of the Ice King's throne (131163) in Old Hatolis, Ice
            King's Hall (cell MaxNordwindgebirgeL4 130C29; curator's pick 2026-11-19). The cell header is Skyrim.esm's,
            the only plugin that defines the cell or the throne (tools/00-scan-overriders.py -> overriders.json)
@@ -46,12 +54,15 @@ OUT = os.path.join(ROOT, 'src', 'OwlBow', 'OwlBowESP')
 STING = os.path.join(ROOT, 'src', 'StingAndRise', 'StingAndRiseESP')
 ME = 'Zenderal - Owl Bow.esp'
 
-NAME = 'Snowveil'             # curator 2026-11-16 ("for now"); EditorIDs, files and the plugin keep OwlBow
+NAME = 'Snowfall'             # curator 2026-11-20 (was Snowveil, 2026-11-16); EditorIDs, files and the plugin keep OwlBow
 BOW_DAMAGE, BOW_CRIT = 23, 17
 ARROW_DAMAGE = 8              # the list's arrows: steel 5 .. Righteous Path 9
 SLOW, SLOW_SECONDS = 30, 4
 FREEZE_CHANCE, FREEZE_SECONDS = 5, 3   # curator: 5% to freeze weak targets
 FLAPS = 8                     # tools/03's single wing beats (SnowveilShotFlap1..8.wav)
+RAIN_DAMAGE, RAIN_SLOW, RAIN_SLOW_SECONDS = 30, 30, 4   # per shard (curator: the "strong finisher"; 15 hit too softly, 2026-11-20)
+# RAIN_DAMAGE is only the record value: the quiver script sets it before each rain from Elementalism (15 + 0.3/point,
+# capped at 100; 2026-12-05), so 30 = Elementalism 50.
 CHARGE = 3000
 VALUE = 1500
 BOUNDS = ('-19, -63, -4', '7, 63, 4')   # tools/01's mesh: plumes to 62.2 and z 4, string -18.7, grip feathers 6.5
@@ -259,6 +270,35 @@ Effects:
     Data:
       MutagenObjectType: GetRandomPercentConditionData
     ComparisonValue: {FREEZE_CHANCE}
+- BaseEffect: {fk(0x81E)}
+  Data:
+    Duration: 1
+""")
+
+    # 81E Andrasta's Owl relay (curator 2026-12-06: "Andrastas Owl doesn't trigger when using Snowfall"): Prophecy's
+    # owl rides the shared bow-hit spell (ApplyCombatHitSpell, one spell per hit), so Snowfall's own enchantment, which
+    # the engine casts apart from that slot, calls the owl too. No Prophecy master: the script finds its forms by file
+    rec('MagicEffects', 'ZP_OwlBowOwlRelay', 0x81E, f"""FormKey: {fk(0x81E)}
+EditorID: ZP_OwlBowOwlRelay
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZP_OwlBowOwlRelayEffect
+{name("Andrasta's Owl")}Flags:
+- NoMagnitude
+- NoArea
+- HideInUI
+- Painless
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+TargetType: Touch
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''
 """)
 
     # 805 the quiver ability, 808 its effect
@@ -279,7 +319,7 @@ Effects:
 """)
     rec('MagicEffects', 'ZP_OwlBowQuiverEffect', 0x808, f"""FormKey: {fk(0x808)}
 EditorID: ZP_OwlBowQuiverEffect
-{script('ZP_OwlBowQuiverEffect', [('IceArrow', fk(0x802)), ('ReleaseHoot', fk(0x811)), ('ShotFlap', fk(0x819)), ('CritReady', fk(0x81A)), ('CritPerk', fk(0x81B)), ('DrawAir1', fk(0x813)), ('DrawAir2', fk(0x815)), ('DrawAir3', fk(0x817))])}{name(NAME)}Flags:
+{script('ZP_OwlBowQuiverEffect', [('IceArrow', fk(0x802)), ('ReleaseHoot', fk(0x811)), ('ShotFlap', fk(0x819)), ('CritReady', fk(0x81A)), ('CritPerk', fk(0x81B)), ('IceShard', fk(0x81D)), ('EmptyActivator', '0B79FF:Skyrim.esm'), ('DrawAir1', fk(0x813)), ('DrawAir2', fk(0x815)), ('DrawAir3', fk(0x817))])}{name(NAME)}Flags:
 - NoDuration
 - NoMagnitude
 - NoArea
@@ -364,6 +404,29 @@ LoopAndRumble: {{}}
 Priority: 128
 """)
         rec('SoundMarkers', eid, sm, f'FormKey: {fk(sm)}\nEditorID: {eid}\nFormVersion: 43\nSoundDescriptor: {fk(sd)}\n')
+
+    # 81D the ice rain's shard
+    rec('Spells', 'ZP_OwlBowIceRainShard', 0x81D, f"""FormKey: {fk(0x81D)}
+EditorID: ZP_OwlBowIceRainShard
+{name('Ice Rain')}MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+BaseCost: 0
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: Aimed
+Effects:
+- BaseEffect: 10192F:Skyrim.esm
+  Data:
+    Magnitude: {RAIN_DAMAGE}
+- BaseEffect: 0B729F:Skyrim.esm
+  Data:
+    Magnitude: {RAIN_SLOW}
+    Duration: {RAIN_SLOW_SECONDS}
+""")
 
     # 81A/81B the guaranteed crit every 5th shot (curator 2026-11-17)
     rec('Globals', 'ZP_OwlBowCritReady', 0x81A, f'MutagenObjectType: GlobalShort\nFormKey: {fk(0x81A)}\nEditorID: ZP_OwlBowCritReady\nData: 0\n')

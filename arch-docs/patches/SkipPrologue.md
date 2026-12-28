@@ -1,5 +1,15 @@
 # SkipPrologue
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Skip The Prologue.esp`
+- **Block:** `0x800–0x802`
+
+One `MQ01.SetStage(130)` lands the player at Jespar's camp
+
 > Moved out of `CLAUDE.md` on 2026-10-13. Text is verbatim; `[verified]` marks and dates are as originally recorded.
 
 - **Source:** `src/SkipPrologue/`

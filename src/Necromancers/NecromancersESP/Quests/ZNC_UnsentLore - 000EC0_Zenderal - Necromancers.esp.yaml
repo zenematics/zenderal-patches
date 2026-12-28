@@ -1,0 +1,9 @@
+FormKey: 000EC0:Zenderal - Necromancers.esp
+EditorID: ZNC_UnsentLore
+Flags:
+- StartGameEnabled
+Priority: 100
+Type: Misc
+Name:
+  TargetLanguage: English
+  Value: 'The Unsent'

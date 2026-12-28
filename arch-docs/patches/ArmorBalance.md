@@ -1,5 +1,15 @@
 # ArmorBalance
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Armor Balance.esp`
+- **Block:** none
+
+Three mod armors put on EGO's crafting ladder (forged cuirass: Leather 16.4 / Firm 19.8 Smithing 20 / Pyrean 25.9 S38 / Assassin 28.8 S45 / Aeterna 33.3 S60, each + blueprint). **Owns** Fuse00's 4 Adventurer ARMO (25/15/10/10 → Firm Leather's 19.8/12.1/8.6/7.0; were tagged `ArmorHeavy`+iron while light: EGO's heavy spell-cost perk hit them) + their 4 recipes (had no conditions → Smithing 20), Grievous Rose's craft-book recipe `000813` (free → hidden; the book drops from Adila) and Jakal's Soldier Cuirass `000810:Pretty Pyrean Armory.esp` (34.8 → 26.6). Load after all three. `tools/00` = the list-wide armor audit. Generated. Unverified in game
+
 - **Source:** `src/ArmorBalance/`
 - **Ships:** `Zenderal - Armor Balance.esp` (ESL, HEDR 1.7; masters `Skyrim.esm`, `Update.esm`, FS,
   `_Fuse00_AdventurerArmor.esp`, `Grievous Rose Multicolor.esp`, `Pretty Pyrean Armory.esp`)

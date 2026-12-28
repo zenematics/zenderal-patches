@@ -1,0 +1,53 @@
+FormKey: 00080E:Zenderal - Necromancers.esp
+EditorID: ZNC_DarkKnightGreatHelm
+FormVersion: 39
+BodyTemplate:
+  FirstPersonFlags:
+  - Hair
+  - LongHair
+  - Ears
+  - 0x4000
+  Flags:
+  - 0x200
+  - 0x2000
+  - 0x8000
+  - 0x10000
+  - 0x20000
+  - 0x80000
+  - 0x400000
+  - 0x800000
+  ArmorType: Clothing
+Race: 000019:Skyrim.esm
+Priority:
+  Male: 10
+  Female: 10
+WeightSliderEnabled:
+  Male: False
+  Female: False
+WorldModel:
+  Male:
+    File: LeiteUHTDKmeshes\m\darkknightgreathelmM.nif
+    Data: '[]'
+  Female:
+    File: LeiteUHTDKmeshes\f\darkknightgreathelmF.nif
+    Data: '[]'
+AdditionalRaces:
+- 013741:Skyrim.esm
+- 013742:Skyrim.esm
+- 013743:Skyrim.esm
+- 013744:Skyrim.esm
+- 013746:Skyrim.esm
+- 013748:Skyrim.esm
+- 013749:Skyrim.esm
+- 067CD8:Skyrim.esm
+- 088794:Skyrim.esm
+- 08883C:Skyrim.esm
+- 08883D:Skyrim.esm
+- 088840:Skyrim.esm
+- 088844:Skyrim.esm
+- 088846:Skyrim.esm
+- 088884:Skyrim.esm
+- 097A3D:Skyrim.esm
+- 0A82BA:Skyrim.esm
+- 0B7998:Skyrim.esm
+- 10760A:Skyrim.esm

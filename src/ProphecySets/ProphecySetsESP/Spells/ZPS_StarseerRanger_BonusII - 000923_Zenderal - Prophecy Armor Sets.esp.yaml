@@ -1,0 +1,17 @@
+FormKey: 000923:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_StarseerRanger_BonusII
+Name:
+  TargetLanguage: English
+  Value: 'Starseer Ranger: Set Bonus (II)'
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'Bows do 10% more damage.'
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Ability
+CastType: ConstantEffect
+Effects:
+- BaseEffect: 000925:Zenderal - Prophecy Armor Sets.esp
+  Data: {}

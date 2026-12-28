@@ -1,0 +1,23 @@
+FormKey: 000849:Zenderal - Pathless Hand.esp
+EditorID: PH_Wayrest_Gauntlets
+MajorFlags:
+- NonPlayable
+Name:
+  TargetLanguage: English
+  Value: 'Sellsword''s Gauntlets'
+WorldModel:
+  Male:
+    Model:
+      File: pulcharmsolis\wrstknight\go\gauntlets_0.nif
+      Data: 0x020000000000000000000000
+BodyTemplate:
+  FirstPersonFlags:
+  - Hands
+  ArmorType: HeavyArmor
+  ActsLike44: True
+Race: 000019:Skyrim.esm
+Armature:
+- 00084A:Zenderal - Pathless Hand.esp
+Value: 125
+Weight: 6
+ArmorRating: 14

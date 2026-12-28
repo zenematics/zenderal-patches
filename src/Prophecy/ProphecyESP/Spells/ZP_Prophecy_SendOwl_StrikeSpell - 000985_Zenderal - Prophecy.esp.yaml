@@ -15,3 +15,12 @@ TargetType: Touch
 Effects:
 - BaseEffect: 000986:Zenderal - Prophecy.esp
   Data: {}
+- BaseEffect: 000986:Zenderal - Prophecy.esp
+  Data: {}
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    CompareOperator: GreaterThanOrEqualTo
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 000B83:Zenderal - Prophecy.esp
+    ComparisonValue: 4

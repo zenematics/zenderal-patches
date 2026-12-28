@@ -1,5 +1,15 @@
 # Marksman Rename
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Marksman Rename.esp`
+- **Block:** none
+
+Curator's taste: every shown "Archery" naming the skill reads Marksman (Enderal's own UI name): 33 winning records, English strings only (learning-book effects, level-up message, Fortify effects/enchantments, EGO potions, affinities). Our own plugins rename in their generators (Prophecy `marksman()`, Flame Shot). Load after `EGO SE - KataPUMB New Affinities.esp`. Generated (`tools/00` scan of the whole load order → `01`). Unverified in game
+
 - **Ships:** `Zenderal - Marksman Rename.esp` (ESL, HEDR 1.7), its own MO2 mod *Zenderal - Marksman Rename*
 - **Source:** `src/MarksmanRename/` (generated: `tools/00-find-archery.py` → `tools/01-build-marksman-rename.py`)
 - **Load:** after `EGO SE - KataPUMB New Affinities.esp`, the last plugin whose records it copies

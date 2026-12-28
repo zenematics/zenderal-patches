@@ -1,0 +1,7 @@
+FormKey: 000E91:Zenderal - Necromancers.esp
+EditorID: ZNC_MoteOfNight
+ObjectBounds:
+  First: -22, -22, -22
+  Second: 22, 22, 22
+Model:
+  File: Zenderal\Necromancers\NightMote.nif

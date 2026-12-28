@@ -1,0 +1,23 @@
+FormKey: 000B5F:Zenderal - Pathless Hand.esp
+EditorID: PH4Rank1I
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Three jobs and you''re still breathing. That makes you a Cutpurse. Don''t let it go to your head; it''s the bottom of the ladder.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 0008A0:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1

@@ -1,0 +1,17 @@
+FormKey: 000824:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_LightbornPenitent_BonusIII
+Name:
+  TargetLanguage: English
+  Value: 'Lightborn Penitent: Set Bonus (III)'
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'Smite calls down its pillar of light twice as often, and Consecrate Dead restores 50% more.'
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Ability
+CastType: ConstantEffect
+Effects:
+- BaseEffect: 000826:Zenderal - Prophecy Armor Sets.esp
+  Data: {}

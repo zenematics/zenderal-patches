@@ -1,0 +1,9 @@
+FormKey: 000981:Zenderal - Pathless Hand.esp
+EditorID: PH_ThugFaction
+Relations:
+- Target: 000DB1:Skyrim.esm
+  Reaction: Enemy
+- Target: 000981:Zenderal - Pathless Hand.esp
+  Reaction: Ally
+Flags: []
+VendorValues: {}

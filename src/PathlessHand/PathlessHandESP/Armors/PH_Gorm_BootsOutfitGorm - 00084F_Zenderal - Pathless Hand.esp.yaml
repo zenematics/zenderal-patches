@@ -1,0 +1,26 @@
+FormKey: 00084F:Zenderal - Pathless Hand.esp
+EditorID: PH_Gorm_BootsOutfitGorm
+MajorFlags:
+- NonPlayable
+Name:
+  TargetLanguage: English
+  Value: 'Pathless Hand Boots'
+WorldModel:
+  Male:
+    Model:
+      File: Fuse00\Armor\Gorm\Gorm_Go_Boots.nif
+      Data: 0x020000000000000000000000
+  Female:
+    Model:
+      File: Fuse00\Armor\Gorm\Gorm_Go_Boots.nif
+      Data: 0x020000000000000000000000
+BodyTemplate:
+  FirstPersonFlags:
+  - Feet
+  ActsLike44: True
+Race: 000019:Skyrim.esm
+Armature:
+- 000850:Zenderal - Pathless Hand.esp
+Value: 200
+Weight: 2
+ArmorRating: 12

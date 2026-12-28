@@ -1,0 +1,51 @@
+FormKey: 000946:Zenderal - Pathless Hand.esp
+EditorID: PHBen01I1
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+LinkTo:
+- 000948:Zenderal - Pathless Hand.esp
+- 00094B:Zenderal - Pathless Hand.esp
+- 00094E:Zenderal - Pathless Hand.esp
+- 000951:Zenderal - Pathless Hand.esp
+- 000957:Zenderal - Pathless Hand.esp
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'We started as a handful of Pathless kids who''d been told where we belonged, and didn''t care for the answer.'
+  ScriptNotes: ''
+  Edits: ''
+- EmotionValue: 50
+  ResponseNumber: 2
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'The Sublimes have their Paths. The Order has its Light. We have our hands.'
+  ScriptNotes: ''
+  Edits: ''
+- EmotionValue: 50
+  ResponseNumber: 3
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'So we take a little from those with too much. Never from below, mind. Never from the Undercity. That''s the one rule Halfcrown would kill for.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 0008A2:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1

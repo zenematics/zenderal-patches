@@ -1,0 +1,45 @@
+FormKey: 000E4C:Zenderal - Pathless Hand.esp
+EditorID: PH8BetI1
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+LinkTo:
+- 000E4E:Zenderal - Pathless Hand.esp
+- 000E51:Zenderal - Pathless Hand.esp
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Who''s carrying your coin? The Anvil, or Little Tobin?'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 000E08:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  CompareOperator: NotEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000E28:Zenderal - Pathless Hand.esp
+  ComparisonValue: 2
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000E29:Zenderal - Pathless Hand.esp
+  ComparisonValue: 0
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 000014:Skyrim.esm
+    ItemOrList: 00000F:Skyrim.esm
+  ComparisonValue: 50

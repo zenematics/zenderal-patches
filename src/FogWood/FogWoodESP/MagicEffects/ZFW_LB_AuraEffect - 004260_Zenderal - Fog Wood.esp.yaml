@@ -1,0 +1,21 @@
+FormKey: 004260:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_AuraEffect
+Name:
+  TargetLanguage: English
+  Value: 'Lightborn'
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- Recover
+- NoDuration
+- HideInUI
+Archetype:
+  MutagenObjectType: MagicEffectLightArchetype
+  Association: 004205:Zenderal - Fog Wood.esp
+HitShader: 004206:Zenderal - Fog Wood.esp
+SkillUsageMultiplier: 1
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: 'A shape the fog gave a dead god.'

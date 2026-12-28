@@ -1,0 +1,17 @@
+FormKey: 000B24:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_Deathbinder_BonusIII
+Name:
+  TargetLanguage: English
+  Value: 'Deathbinder: Set Bonus (III)'
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'A Willing Sacrifice''s blasts deal 50% more damage.'
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Ability
+CastType: ConstantEffect
+Effects:
+- BaseEffect: 000B26:Zenderal - Prophecy Armor Sets.esp
+  Data: {}

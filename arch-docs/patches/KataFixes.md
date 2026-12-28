@@ -1,5 +1,15 @@
 # KataFixes
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Kata Fixes.esp` + `.pex`
+- **Block:** none
+
+**Owns** vendor chests `102AD5`, `118050`, `05BCD6` (must keep each `*_CustomMerchandise` hook); dedupes Kata spell packs; since 2026-12-05 also keeps the Magic Package's Blink and Curse I–III out (`;ZP-REMOVE`), and all its summons (Spell Package ones replace them); since 2026-12-05 Torius' chest drops the shared trader tome lists, Mark/Return and the Mystical list, and Gabrielle's the trader, Mystical and Emberlord sell-all lists (`DROP`); the script no longer injects Fire/Frost/Shock Shield V, Lightborn Recital III, Mind Wrack VII, Death Beam VI and Ritual of the Damned
+
 > Moved out of `CLAUDE.md` on 2026-10-13. Text is verbatim; `[verified]` marks and dates are as originally recorded.
 
 - **Source:** `src/KataFixes/`

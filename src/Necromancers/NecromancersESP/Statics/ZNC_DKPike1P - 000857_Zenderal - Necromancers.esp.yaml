@@ -1,0 +1,10 @@
+FormKey: 000857:Zenderal - Necromancers.esp
+EditorID: ZNC_DKPike1P
+FormVersion: 39
+Model:
+  File: LeiteUHTDKmeshes\weapons\spear.nif
+  Data: '[]'
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

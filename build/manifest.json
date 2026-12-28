@@ -2,7 +2,7 @@
   "$comment": "Single source of truth for the CI/local build. Each release lists the Spriggit YAML folders to deserialize and where the built .esp lands inside the release (FOMOD) tree. 'dest' paths must match the source= attributes in that release's fomod/ModuleConfig.xml (verified by build/build.ps1 -CheckFomod). Paths are repo-relative, and every patch's sources live under src/<PatchName>/. Optional per-release keys: 'scripts' {from,to} bulk-copies committed .pex; 'allowUnreferencedPlugins' silences the warning about a plugin the FOMOD never installs; 'fomod': false ships a plain archive with no installer - the right shape whenever the install has nothing to ask (a single .esp with no options, e.g. a replacement plugin), and build/staging/<name>/fomod/ must then not exist. 'files' [{from,to}] copies committed loose files (a file or a whole folder) into the archive, where to='' means the ARCHIVE ROOT - that is how a SPID _DISTR.ini ships, since SPID scans the Data folder non-recursively and never sees a config in a subfolder; combine it with 'plugins': [] for a config-only release. Optional per-plugin key: 'scripts' [{from,to}] copies individual .pex. Add releases with the /mod-new-plugin skill. An empty 'releases' array is valid - the build reports 'nothing to build' and succeeds, so the repo stays green before the first patch exists.",
   "releases": [
     {
-      "$comment": "Targets johnskyrim's Patreon 'ZEN' build of Relentless Sword - eight blades, 43 records. The plugin filename stays 'Zenderal - Relentless Sword.esp' (not renamed with the release) so blades already in a save keep their FormIDs. The free six-blade Nexus build is no longer supported: its tree was removed 2026-08-16, along with the generator that derived this one from it - this folder is now hand-edited source of truth.",
+      "$comment": "Targets johnskyrim's Patreon 'ZEN' build of Relentless Sword - eight blades, 36 records; the Zen blade is Relentless, Zen's sword, and since 2026-12-05 Zen is its only source (no blueprint, merchant or forge recipe gives any blade). The plugin filename stays 'Zenderal - Relentless Sword.esp' (not renamed with the release) so blades already in a save keep their FormIDs. The free six-blade Nexus build is no longer supported: its tree was removed 2026-08-16, along with the generator that derived this one from it - this folder is now hand-edited source of truth.",
       "name": "Zenderal - Relentless Sword Patreon",
       "archiveName": "Zenderal - Relentless Sword Patreon",
       "fomod": false,
@@ -14,7 +14,7 @@
       ]
     },
     {
-      "$comment": "All magic compatibility/balance patches for the list in ONE plugin. Currently: Apocalypse cost-ladder repricing (175 player-spell overrides, ManualCostCalc + hand BaseCost onto the EGO ladder); weapon-enchantment x2 (30 ENCH overrides, regenerate with src/MagicPatches/tools/08-scale-weapon-enchants.py). Regenerate the overrides with src/MagicPatches/tools/01-apocalypse-cost-ladder.ps1; the pricing table it applies is committed next to it.",
+      "$comment": "All magic compatibility/balance patches for the list in ONE plugin. What it covers, the load order and the regeneration order: arch-docs/patches/MagicPatches.md, Current summary.",
       "name": "Zenderal - Magic Patches",
       "archiveName": "Zenderal - Magic Patches",
       "fomod": false,
@@ -141,6 +141,10 @@
         {
           "from": "src/FogWood/Scripts/source",
           "to": "Scripts/Source"
+        },
+        {
+          "from": "src/FogWood/data",
+          "to": ""
         }
       ]
     },
@@ -278,6 +282,18 @@
       ]
     },
     {
+      "$comment": "World fire sounds -8 dB (18 SoundDescriptor overrides: campfires, fireplaces/embers, braziers, sconces, wall torches; StaticAttenuation +8 on the live winner - mostly Reverb and Ambiance Overhaul - Enderal, which took back Audio Overhaul's quieter levels, and Enderal's own campfire at 0). The torch in the hand is untouched. Regenerate with src/QuieterFires/tools/00-scan-fire-sounds.py then 01-build-quieter-fires.py. Masters RAO, so the engine enforces load-after.",
+      "name": "Zenderal - Quieter Fires",
+      "archiveName": "Zenderal - Quieter Fires",
+      "fomod": false,
+      "plugins": [
+        {
+          "yamlSource": "src/QuieterFires/QuieterFiresESP",
+          "dest": "Zenderal - Quieter Fires.esp"
+        }
+      ]
+    },
+    {
       "$comment": "One TXST override: base Enderal's _00E_Rockpath01Iced 030FEB points its Height slot at a NORMAL map (rockpath02_n_DXT1.dds); ENB complex terrain parallax traced it as height and smeared the ground at Frost Crystal Passage. Height slot cleared, every other field verbatim.",
       "name": "Zenderal - Terrain Texture Set Fix",
       "archiveName": "Zenderal - Terrain Texture Set Fix",
@@ -382,6 +398,30 @@
           "from": "src/PrologueRopeFix/readme.txt",
           "to": ""
         }
+      ]
+    },
+    {
+      "$comment": "Script only - no plugin. Forks Triumvirate's TVR_Pull_Script (Pull Through Shadows' pull effect 30D2A3; closed source, disassembled from its BSA). Triumvirate slid the target to the caster with TranslateTo at 20000 units/s, which an actor's own movement and physics fight: the pull failed, crept along with the body stretched, or finished seconds later (player report 2026-11-29). Now MoveTo in front of the caster, facing it; logs [ZP Pull]. Same 3 properties as Triumvirate's .pex. Loose, so it outranks Triumvirate's BSA. Live copy in Patch Collection. Credit: Triumvirate's author.",
+      "name": "Zenderal - Pull Through Shadows Fix",
+      "archiveName": "Zenderal - Pull Through Shadows Fix",
+      "fomod": false,
+      "plugins": [],
+      "scripts": { "from": "src/PullThroughShadowsFix/Scripts/compiled", "to": "Scripts" },
+      "files": [
+        { "from": "src/PullThroughShadowsFix/Scripts/source", "to": "Scripts/Source" },
+        { "from": "src/PullThroughShadowsFix/readme.txt", "to": "" }
+      ]
+    },
+    {
+      "$comment": "Script only - no plugin. Forks SureAI's _00E_FS_NQ01_Functions (A Drop in an Ocean, ScriptsEnderal.zip 2.1.4.4), generated by src/EventualityWeaponFix/tools/01. The second eventuality's player copy gets a copy of the player's equipped weapons and drops them when the archer kills it; StopSC04 deleted only the copy, so the player could pick up a duplicate (reports 2026-11-28). The dropped references are now blocked from activation after the kill and deleted with the copy (PO3 FindAllReferencesOfFormType). Same 141 properties as base Enderal's .pex. No other mod in the list ships this script. Live copy in Patch Collection. Credit: SureAI.",
+      "name": "Zenderal - Eventuality Weapon Fix",
+      "archiveName": "Zenderal - Eventuality Weapon Fix",
+      "fomod": false,
+      "plugins": [],
+      "scripts": { "from": "src/EventualityWeaponFix/Scripts/compiled", "to": "Scripts" },
+      "files": [
+        { "from": "src/EventualityWeaponFix/Scripts/source", "to": "Scripts/Source" },
+        { "from": "src/EventualityWeaponFix/readme.txt", "to": "" }
       ]
     },
     {
@@ -521,7 +561,7 @@
       ]
     },
     {
-      "$comment": "No plugin - one SKSE DLL + ini. Runtime byte patches for Improved Camera SE, each gated on 24 verified bytes of the build. 1.1.2.4228: TranslateCamera() raises the first-person camera by the NPCEyeBone height only while the weapon is sheathed, so every sheathe ends with a one-frame camera snap upwards - ImprovedCameraSE.dll+0x78282 (xorps xmm11,xmm11 = 'upDisplacement = 0 when weapon drawn') becomes a 4-byte NOP so the raise always applies. 2.0.0.2226 (1.2.0, 2026-11-08): CAMERA::Manager::UpdateFOV writes the profile's FOV into the camera every frame in every IC state but Free/Cinematic, so SmoothCam's third-person FOV offsets never showed - the 18-byte cmp/je pair at +0x367DC jumps into a stub that also sends the states in [ImprovedCamera2] HandsOffFOVStates (default 9 ThirdPerson, 13 Animation) down the hands-off path; and its camera states request 'third-person body' through a Modifier byte that SetMode honours by taking the third-person camera and zooming it onto the head (chairs, Immersive Interactions' Force 3rd Person, eating looked first person) - ThirdPersonBody=0 turns SetMode's movzx ebp,r8b at +0x34A48 into xor ebp,ebp and NOPs the Furniture/Animation OnEnter zoom + ForceThirdPerson sites (+0x395FB, +0x3CF71, +0x3CFD3, +0x3D077), each after verifying its context bytes (1.5.0; the 1.4.x hook / pending-flag switches stay but furniture never takes that path). 1.5.4 NOPs IC's two PlayerCamera::worldFOV stores (its first-person lerp leaked on every camera-state change), 1.5.5 holds SmoothCam's camera control through its API while IC's head camera (mode 2) is up, so SmoothCam's third-person FOV offset no longer zooms a first-person-look animation. Any other IC build is left untouched and logged. Build with src/ImprovedCameraSheatheFix/build.cmd (shares the CommonLibSSE-NG clone in the repo-root lib/); compiled DLL committed because CI cannot build it. 1.7.0 (2026-11-08 night): HoldCameraOnHeadCameraEntry=1 keeps the previous frame's camera-root transform on the one frame where IC has entered its ThirdPersonState (mode 2) but not yet written a position - the vanilla third-person camera flashed from behind the player for a frame at the start of every eating animation (traced); pairs with Zen.json Camera/Firstperson/forward = -10, the knob IC's ThirdPersonState feeds into Manager::BasePosition (head anchor + (forward + 8) x body forward), so the head camera starts where the first-person camera was. Verified 2026-11-08 (5 bites): held frame at the first-person transform, start cut within 1.7 units; the end of a bite still cuts 4-11 units back. 1.8.0 (2026-11-09): HeadCameraNearDistance=4 caps the near plane while IC's mode is 2 - IC's UpdateNearDistance runs its first-person pitch rule there (15 looking level), which sliced the food and the hand during a bite (recording). Verified 2026-11-09.",
+      "$comment": "No plugin - one SKSE DLL + ini. Runtime byte patches for Improved Camera SE, each gated on 24 verified bytes of the build. 1.1.2.4228: TranslateCamera() raises the first-person camera by the NPCEyeBone height only while the weapon is sheathed, so every sheathe ends with a one-frame camera snap upwards - ImprovedCameraSE.dll+0x78282 (xorps xmm11,xmm11 = 'upDisplacement = 0 when weapon drawn') becomes a 4-byte NOP so the raise always applies. 2.0.0.2226 (1.2.0, 2026-11-08): CAMERA::Manager::UpdateFOV writes the profile's FOV into the camera every frame in every IC state but Free/Cinematic, so SmoothCam's third-person FOV offsets never showed - the 18-byte cmp/je pair at +0x367DC jumps into a stub that also sends the states in [ImprovedCamera2] HandsOffFOVStates (default 9 ThirdPerson, 13 Animation) down the hands-off path; and its camera states request 'third-person body' through a Modifier byte that SetMode honours by taking the third-person camera and zooming it onto the head (chairs, Immersive Interactions' Force 3rd Person, eating looked first person) - ThirdPersonBody=0 turns SetMode's movzx ebp,r8b at +0x34A48 into xor ebp,ebp and NOPs the Furniture/Animation OnEnter zoom + ForceThirdPerson sites (+0x395FB, +0x3CF71, +0x3CFD3, +0x3D077), each after verifying its context bytes (1.5.0; the 1.4.x hook / pending-flag switches stay but furniture never takes that path). 1.5.4 NOPs IC's two PlayerCamera::worldFOV stores (its first-person lerp leaked on every camera-state change), 1.5.5 holds SmoothCam's camera control through its API while IC's head camera (mode 2) is up, so SmoothCam's third-person FOV offset no longer zooms a first-person-look animation. Any other IC build is left untouched and logged. Build with src/ImprovedCameraSheatheFix/build.cmd (shares the CommonLibSSE-NG clone in the repo-root lib/); compiled DLL committed because CI cannot build it. 1.7.0 (2026-11-08 night): HoldCameraOnHeadCameraEntry=1 keeps the previous frame's camera-root transform on the one frame where IC has entered its ThirdPersonState (mode 2) but not yet written a position - the vanilla third-person camera flashed from behind the player for a frame at the start of every eating animation (traced); pairs with Zen.json Camera/Firstperson/forward = -10, the knob IC's ThirdPersonState feeds into Manager::BasePosition (head anchor + (forward + 8) x body forward), so the head camera starts where the first-person camera was. Verified 2026-11-08 (5 bites): held frame at the first-person transform, start cut within 1.7 units; the end of a bite still cuts 4-11 units back. 1.8.0 (2026-11-09): HeadCameraNearDistance=4 caps the near plane while IC's mode is 2 - IC's UpdateNearDistance runs its first-person pitch rule there (15 looking level), which sliced the food and the hand during a bite (recording). Verified 2026-11-09. 1.10.0 (2026-12-05): Improved Camera 2.0.0.2326 (TimeDateStamp 6B0895BE) supported as a third gated build - its update on 2026-11-28 had left every patch unapplied (third person at FOV 100 instead of SmoothCam's 85); the 2.0 builds share one Ic2Build table (RVAs, context bytes, state names; StatsMenu is new at 25, HandsOffFOVStates runs to 35). Unverified in game.",
       "name": "Zenderal - IC Sheathe Fix",
       "archiveName": "Zenderal - IC Sheathe Fix",
       "fomod": false,
@@ -1106,6 +1146,42 @@
         {
           "yamlSource": "src/EppiShortcutLeverFix/EppiShortcutLeverFixESP",
           "dest": "Zenderal - EPPI Shortcut Lever Fix.esp"
+        }
+      ]
+    },
+    {
+      "$comment": "The Word of the Dead (MQ07A) last scene: Jespar leaned inside the dead pine 020915, which Happy Little Trees replaces with a trunk that reaches 77 units toward his lean marker at his feet and 43-54 above (vanilla 36-44). His lean marker MQ07a_SC13_JesparLean 10A759 (persistent) moved along the same line 45 -> 62 units from the tree. Headers forwarded from Zenderal - EPPI Shortcut Lever Fix (the plugin before it). Generated by tools/01-build-jespar-lean-fix.py. Load directly after the EPPI lever fix, before DynDOLOD.esp.",
+      "name": "Zenderal - Jespar Lean Fix",
+      "archiveName": "Zenderal - Jespar Lean Fix",
+      "fomod": false,
+      "plugins": [
+        {
+          "yamlSource": "src/JesparLeanFix/JesparLeanFixESP",
+          "dest": "Zenderal - Jespar Lean Fix.esp"
+        }
+      ]
+    },
+    {
+      "$comment": "EVG Animated Traversal - Enderal Addon's climb set by the Galleon Wreck (000998-00099B) climbed SureAI's ShipwreckLarge04 020F4B, which Ships of the First Vassals sinks to z -30000, so its Up prompt and marker hung in the air. All four disabled the xEdit way; WRLD + persistent cell forwarded from the Jespar Lean Fix, cell 0052A8 from EVGAT. Generated by tools/01-build-evgat-shipwreck-fix.py. Load directly after the Jespar Lean Fix, before DynDOLOD.esp.",
+      "name": "Zenderal - EVGAT Shipwreck Fix",
+      "archiveName": "Zenderal - EVGAT Shipwreck Fix",
+      "fomod": false,
+      "plugins": [
+        {
+          "yamlSource": "src/EVGATShipwreckFix/EVGATShipwreckFixESP",
+          "dest": "Zenderal - EVGAT Shipwreck Fix.esp"
+        }
+      ]
+    },
+    {
+      "$comment": "The Elixir (FS_NQ05 01C82F) counts SkeeverTail 03AD6F, which Enderal Food & Harvest renames Rat Tail while naming other items Raw: Rat Meat; the quest and Mirell's recipe 01C84E asked for rat meat. Both verbatim from FS with their three English strings saying rat tail; no list plugin overrides either. Not localized. Generated by tools/01-build-elixir-rat-tail-fix.py.",
+      "name": "Zenderal - Elixir Rat Tail Fix",
+      "archiveName": "Zenderal - Elixir Rat Tail Fix",
+      "fomod": false,
+      "plugins": [
+        {
+          "yamlSource": "src/ElixirRatTailFix/ElixirRatTailFixESP",
+          "dest": "Zenderal - Elixir Rat Tail Fix.esp"
         }
       ]
     },
@@ -1840,7 +1916,7 @@
       ]
     },
     {
-      "$comment": "Curator's taste (2026-11-08): enemies charge For Honor Reforged's empowered side attacks (arrows) more often. Overrides Reforged Directional Combat's four side arrow effects 801/802/804/805, verbatim except the GetRandomPercent roll (light 10 -> 30, heavy 15 -> 40). The MO2 mod also carries 120 generated OAR user.json overrides (side attacks 10% -> 25% per side, with the arrow 30 -> 50 / 50 -> 60), not in this archive: rerun src/FHRDirectionalFrequency/tools/01. Nothing else overrides the effects (scan 2026-11-08).",
+      "$comment": "Curator's taste (2026-11-08): enemies charge For Honor Reforged's empowered side attacks (arrows) more often. Overrides Reforged Directional Combat's four side arrow effects 801/802/804/805, verbatim except the GetRandomPercent roll (light 10 -> 30, heavy 15 -> 40). Also adds ZEN_FHRNoDirectionalFaction 800 (an opt-out: the Pathless Hand's ring fighters). Patch Collection also carries 169 generated OAR user.json overrides (side attacks 10% -> 25% per side, with the arrow 30 -> 50 / 50 -> 60; every side and back submod refuses the opt-out faction), not in this archive: rerun src/FHRDirectionalFrequency/tools/01. Nothing else overrides the effects (scan 2026-11-08).",
       "name": "Zenderal - FHR Directional Frequency",
       "archiveName": "Zenderal - FHR Directional Frequency",
       "fomod": false,
@@ -1976,7 +2052,8 @@
         {
           "from": "src/ClockworkThunder/Scripts/source",
           "to": "Scripts/Source"
-        }
+        },
+        { "from": "src/ClockworkThunder/seq/Zenderal - Clockwork Thunder.seq", "to": "SEQ" }
       ]
     },
     {
@@ -2046,7 +2123,7 @@
       ]
     },
     {
-      "$comment": "Owl Bow, in game Snowveil (curator 2026-11-16): a unique silver bow on Real Bows' Daedric bow (DecimusMaximus; Pretty Enderal Armory's Firewind model): polished silver, gray grip and cord wraps with silver bands and lacing, its tips Real Bows' own sleeve and spike in silver with a plume of white feathers at the spike's base and a collar of six a face over the wrap's end (the game's hawk feather made white), four more a face at each grip end, a glowing white-blue string, a light snowfall while drawn (enchant art on Chillrend's frame with the game's falling-snow look; Glow Be Gone exclusion via src/StingAndRise/tools/03). Needs no arrows: equipping it gives the quiver ability (ZP_OwlBowQuiverEffect) that keeps 50 hidden non-playable arrows (the bound arrow in white energy, no quiver) equipped and topped up after each shot; unequipping takes them and puts the old arrows back (powerofthree's Papyrus Extender GetEquippedAmmo). Enchantment: slows 30% for 4 s; 5% to freeze a weak enemy (no higher level, not unique) solid for 3 s. WEAP 800 (Firewind's record, 23 damage, unique). Records: src/OwlBow/tools/02; mesh/textures/arrows/snow generated by tools/01 into Zenderal - Patch Collection (not committed), which also carries a live copy of the plugin and scripts.",
+      "$comment": "Owl Bow, in game Snowfall (curator 2026-11-16): a unique silver bow on Real Bows' Daedric bow (DecimusMaximus; Pretty Enderal Armory's Firewind model): polished silver, gray grip and cord wraps with silver bands and lacing, its tips Real Bows' own sleeve and spike in silver with a plume of white feathers at the spike's base and a collar of six a face over the wrap's end (the game's hawk feather made white), four more a face at each grip end, a glowing white-blue string, a light snowfall while drawn (enchant art on Chillrend's frame with the game's falling-snow look; Glow Be Gone exclusion via src/StingAndRise/tools/03). Needs no arrows: equipping it gives the quiver ability (ZP_OwlBowQuiverEffect) that keeps 50 hidden non-playable arrows (the bound arrow in white energy, no quiver) equipped and topped up after each shot; unequipping takes them and puts the old arrows back (powerofthree's Papyrus Extender GetEquippedAmmo). Enchantment: slows 30% for 4 s; 5% to freeze a weak enemy (no higher level, not unique) solid for 3 s. WEAP 800 (Firewind's record, 23 damage, unique). Records: src/OwlBow/tools/02; mesh/textures/arrows/snow generated by tools/01 into Zenderal - Patch Collection (not committed), which also carries a live copy of the plugin and scripts.",
       "name": "Zenderal - Owl Bow",
       "archiveName": "Zenderal - Owl Bow",
       "fomod": false,
@@ -2123,6 +2200,54 @@
       ]
     },
     {
+      "$comment": "Player report (2026-11-17): a legendary minotaur dropped base Enderal's Panic (Rank II) tome 137454, which EGO retired. Enderal Legendary Enemies Enhanced's reward lists LEE_RewardSpellTome_L01..L40 (000F52-000F56) verbatim minus the 52 tomes EGO retired. Load after EnderalLegendaryEnemiesEnhanced.esp. Generated by tools/01-build-tome-fix.py. Unverified in game.",
+      "name": "Zenderal - Legendary Enemies Tome Fix",
+      "archiveName": "Zenderal - Legendary Enemies Tome Fix",
+      "fomod": false,
+      "plugins": [
+        {
+          "yamlSource": "src/LegendaryEnemiesTomeFix/LegendaryEnemiesTomeFixESP",
+          "dest": "Zenderal - Legendary Enemies Tome Fix.esp"
+        }
+      ]
+    },
+    {
+      "$comment": "Player report (evLRise, 2026-12-07): Night Eye showed as an active effect but did not brighten anything. Bottled Shaders 2.0.9's Night Eye feature only switches on for magic effects on a list hardcoded in CommunityShaders.dll (Skyrim's NightEyeEffect 06B10C and two non-Enderal effects); the list's Night Eye is EGO's spell 000875 with EGO's own effect 000876. EGO's spell verbatim with its effect on 06B10C, and 06B10C overridden with EGO's 000876. Masters EGO. Generated by tools/01-build-night-eye-fix.py. Unverified in game.",
+      "name": "Zenderal - Night Eye Shader Fix",
+      "archiveName": "Zenderal - Night Eye Shader Fix",
+      "fomod": false,
+      "plugins": [
+        {
+          "yamlSource": "src/NightEyeShaderFix/NightEyeShaderFixESP",
+          "dest": "Zenderal - Night Eye Shader Fix.esp"
+        }
+      ]
+    },
+    {
+      "$comment": "Curator's report (2026-11-21): men in Pretty's Fine Clothes 02 had no shins. Pretty Enderal Clothing's boots addon FineBoots02AA 0CEE81 claims Feet + Calves for its knee-high boots, but ships the men's only under Clothes/FineClothes02/black/, so the male path fell through to Tempered Skins for Males' low shoes. Pretty's record with the male world model on black/BootsM_1.nif. Masters Pretty Enderal Clothing.esp. Generated by tools/01-build-fine-boots-fix.py. Unverified in game.",
+      "name": "Zenderal - Pretty Fine Boots Fix",
+      "archiveName": "Zenderal - Pretty Fine Boots Fix",
+      "fomod": false,
+      "plugins": [
+        {
+          "yamlSource": "src/PrettyFineBootsFix/PrettyFineBootsFixESP",
+          "dest": "Zenderal - Pretty Fine Boots Fix.esp"
+        }
+      ]
+    },
+    {
+      "$comment": "evLRise's report (2026-11-29): the Eye of the Scarlett Night 0E1F17 showed as Skyrim's Ancient Shrouded Cowl. Beard Mask Fix (a Skyrim plugin) overrides that vanilla FormID with Skyrim's whole cowl (Fortify Marksman, no set script). Enderal 2.1's record + BMF's slot 44 flag. Does not master BeardMaskFix.esp: place after it. Generated by tools/01-build-scarlett-night-hood-fix.py. Unverified in game.",
+      "name": "Zenderal - Scarlett Night Hood Fix",
+      "archiveName": "Zenderal - Scarlett Night Hood Fix",
+      "fomod": false,
+      "plugins": [
+        {
+          "yamlSource": "src/ScarlettNightHoodFix/ScarlettNightHoodFixESP",
+          "dest": "Zenderal - Scarlett Night Hood Fix.esp"
+        }
+      ]
+    },
+    {
       "$comment": "Curator's request (2026-11-16): bows, crossbows, muskets and pistols do 60% damage while locked on with True Directional Movement; manual aim does full damage. TDM's lock-on effect TDM_TargetLock 000804 verbatim + PerkToApply = hidden perk 800 (x0.6 ModAttackDamage + crit damage on WeapTypeBow, x0.6 ModSpellMagnitude on ZP_FlintlockShot). Load after TrueDirectionalMovement.esp and the Flintlock Overhaul. Generated by tools/01-build-lock-on-ranged-damage.py. Unverified in game.",
       "name": "Zenderal - Lock-On Ranged Damage",
       "archiveName": "Zenderal - Lock-On Ranged Damage",
@@ -2131,6 +2256,78 @@
         {
           "yamlSource": "src/LockOnRangedDamage/LockOnRangedDamageESP",
           "dest": "Zenderal - Lock-On Ranged Damage.esp"
+        }
+      ]
+    },
+    {
+      "$comment": "Curator's request (2026-11-19, after cptflame's report): NPCs cast Levin's Enderal Spell Ward Rework's fire-and-forget bubble ward too, not the vanilla front-facing concentration ward. Nine NPC ward SPELs (EGO's NPCWard1-4, base Enderal's and FS's _NPC ranks) verbatim with the rework's ShellWardSelf0/50 + ShieldWardSelf0 effects, its 0.3 s charge time, and duration/cost from the player rank of nearest strength. The combat AI's ward caster is keyed on WardPower, not casting type (SkyrimSE.exe 1.7.104 disassembled). Masters EGO + WardsShellVariantEnderal.esp; load after both. Generated by tools/00 + 01. Unverified in game.",
+      "name": "Zenderal - NPC Bubble Wards",
+      "archiveName": "Zenderal - NPC Bubble Wards",
+      "fomod": false,
+      "plugins": [
+        {
+          "yamlSource": "src/NpcBubbleWards/NpcBubbleWardsESP",
+          "dest": "Zenderal - NPC Bubble Wards.esp"
+        }
+      ]
+    },
+    {
+      "$comment": "Prophecy Armor Sets (curator 2026-11-19): one unique armor set per Prophecy tree, on third-party armor mods' meshes (their plugins stay unticked): Lightborn Penitent (Faith, Lifesworn Vestiges), Banner-Bearer (Glory, Landsknecht Set), Bloodsworn (Rage, Fluted Armor + HDT-SMP patch), Powder Duelist (Firearms, Inquisitor), Starseer Ranger (Arcane Archery, Scout), Grovewarden (Druidic, Woodland Wizard Robes), Veilwalker (Shadow, Master Thief), Dust Pit Brawler (Martial Arts, Adventurer's Tunic), Eclipse (Sorcery, Eclipse Mage Outfit), Starling Tinker (Gadgets, Homebrew Dwemer Armor). Enderal's own _00E_ArmorSetScript on every counted piece; counters are Prophecy's ZP_SetCount_* globals (0xB7B-0xB85). Generated by src/ProphecySets/tools/01-build-sets.py; masters Prophecy and Flintlock Overhaul. See arch-docs/patches/ProphecySets.md.",
+      "name": "Zenderal - Prophecy Armor Sets",
+      "archiveName": "Zenderal - Prophecy Armor Sets",
+      "fomod": false,
+      "scripts": { "from": "src/ProphecySets/Scripts/compiled", "to": "Scripts" },
+      "plugins": [
+        {
+          "yamlSource": "src/ProphecySets/ProphecySetsESP",
+          "dest": "Zenderal - Prophecy Armor Sets.esp"
+        }
+      ],
+      "files": [
+        { "from": "src/ProphecySets/Scripts/source", "to": "Scripts/Source" }
+      ]
+    },
+    {
+      "$comment": "The Pathless Hand (curator 2026-11-20): a thieves' guild in Ark's Undercity. Phase 2, the hideout: The Honest Penny, built in SureAI's never-connected wing of the House of the Apothecarii (UndercityBarracks2ApothekariLower 0D8E1B), entered through a dead load door in the Undercity Marketplace (0CC545), with the guild's cast (placeholder faces), fence and bar vendors, and the gates that keep non-members out. Generated by src/PathlessHand/tools/01-build-hideout.py; masters RAO (its Marketplace header). See arch-docs/patches/PathlessHand.md.",
+      "name": "Zenderal - Pathless Hand",
+      "archiveName": "Zenderal - Pathless Hand",
+      "fomod": false,
+      "scripts": { "from": "src/PathlessHand/Scripts/compiled", "to": "Scripts" },
+      "plugins": [
+        {
+          "yamlSource": "src/PathlessHand/PathlessHandESP",
+          "dest": "Zenderal - Pathless Hand.esp"
+        }
+      ],
+      "files": [
+        { "from": "src/PathlessHand/Scripts/source", "to": "Scripts/Source" },
+        { "from": "src/PathlessHand/seq/Zenderal - Pathless Hand.seq", "to": "SEQ" }
+      ]
+    },
+    {
+      "$comment": "The Unsent (curator 2026-11-29, named 2026-12-03): Phasmalists who learned of the Cycle from its dead predecessors, in robes and death-knight plate, allied with the undead (members are also in UndeadFaction), in ritual camps across Vyn at four tiers set by each camp's surrounding level. Each camp has a blood pentagram its casters link to (ZNC_RitualScript: while one fights, the dead rise after 20 s; kill every caster to break the rite). Zen, First of the Unsent (2026-12-04): a four-stage boss in his own circle in Zenderal - Necromancers Hall.esp (Hall of the First, a dark copy of Ark's Sun Temple Sanctum, tools/08-build-hall.py; reached by the rift ZNC_Rites opens once every rite is broken) (ZNC_ZenScript), carrying Relentless (his sword), with a TrueHUD boss bar (data/SKSE/Plugins/TrueHUD); his loot is the Set of the First (four enchanted pieces with Enderal's set bonus: at four, the enemies the player slays rise for 60 s). Gear = Ebonwraith - Dark Knight Armors and Weapons (Nexus 172689, LeiteUHT) and Eclipse Mage Outfit (Nexus 77244, nukanekom3260); their plugins stay unticked, meshes and textures only, under our own records on EGO's ladder. Generated: src/Necromancers/tools/01-build-records.py, 02-plan-camps.py, 03-build-camps.py (need the 00a-serialize-all output). Not in the archive (generated, third-party copies): the belt textures (04), the pentagram meshes and textures (05), Zen's facegen (06) and voice (07). Masters EGO, KataPUMB_SpellPackage.esp (Lost One summons) and Zenderal - Relentless Sword.esp (Zen's blade); needs PO3's Papyrus Extender, Dark Hierophant Magic (Ghostlight.esl, read at runtime) and Prophecy's ZP_Aim; load right before PG_1.esp / DynDOLOD.esp. See arch-docs/patches/Necromancers.md.",
+      "name": "Zenderal - Necromancers",
+      "archiveName": "Zenderal - Necromancers",
+      "fomod": false,
+      "scripts": { "from": "src/Necromancers/Scripts/compiled", "to": "Scripts" },
+      "plugins": [
+        {
+          "yamlSource": "src/Necromancers/NecromancersESP",
+          "dest": "Zenderal - Necromancers.esp"
+        },
+        {
+          "yamlSource": "src/Necromancers/HallESP",
+          "dest": "Zenderal - Necromancers Hall.esp"
+        }
+      ],
+      "files": [
+        {
+          "from": "src/Necromancers/Scripts/source",
+          "to": "Scripts/Source"
+        },
+        {
+          "from": "src/Necromancers/data",
+          "to": ""
         }
       ]
     }

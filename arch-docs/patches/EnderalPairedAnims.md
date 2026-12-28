@@ -1,5 +1,15 @@
 # EnderalPairedAnims
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** Pandora-native patch `Pandora_Engine/mod/zpaired`
+- **Block:** none
+
+Enderal's 6 FNIS `pa`/`km` scenes (Calia MQ07b, hugs, kisses) re-added to Pandora's 0_master. Generated
+
 - **Source:** `src/EnderalPairedAnims/`
 - **Ships:** *(no plugin — a Pandora-native behaviour patch, `Pandora_Engine/mod/zpaired/`, MO2 mod `Zenderal - Enderal Paired Animations`; tick **Zenderal - Enderal Paired Animations** in Pandora)*
 - **FormID block:** _(none)_

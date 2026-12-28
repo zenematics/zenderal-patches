@@ -1,5 +1,15 @@
 # VeldunFuturaFont
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** MO2 mod `Zenderal - Vel'dun Futura Font` (`Interface/fontconfig.txt`)
+- **Block:** none
+
+Curator's taste: Vel'dun UI's menus in Futura Book BT again. Vel'dun 1.7's OII 3 beta installer option (installed 2026-11-03) maps all five menu fonts to Lato; this is the winning Vel'dun config with those maps (+ `$ListFont`) on Futura and the `$Mage` lines guaranteed. Must outrank every mod shipping `Interface/fontconfig.txt` (Veldun fomod files, Vel'dun UI Enderal Default, OII). Wabbajack Include rule. Rerun `tools/01` after a Vel'dun or OII update. Generated. Unverified in game
+
 - **Source:** `src/VeldunFuturaFont/tools/01-build-fontconfig.py` → `src/VeldunFuturaFont/Interface/fontconfig.txt`
 - **Ships:** MO2 mod `Zenderal - Vel'dun Futura Font` (`Interface/fontconfig.txt` only); `build/manifest.json`
   release of the same name. Wabbajack `Include` rule.

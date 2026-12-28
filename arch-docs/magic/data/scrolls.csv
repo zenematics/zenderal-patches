@@ -182,6 +182,7 @@ Form Key,Editor Id,Name,Cast Type,Target Type,Base Cost,Computed Auto Cost,Charg
 15031F:Skyrim.esm,_01E_TeleportrolleUnknownPlace,Scroll: Teleport to a Strange Place,Scroll,Self,0,0,3,,50,0.2,Enderal SE - Gameplay Overhaul.esp
 12970F:Skyrim.esm,_01E_TeleportrolleBauenkueste,Scroll: Teleport to the Farmers Coast,Scroll,Self,0,0,3,,40,0.2,Enderal SE - Gameplay Overhaul.esp
 129711:Skyrim.esm,_01E_TeleportrolleHerzlandGrenze,Scroll: Teleport to the Heartland's Border,Scroll,Self,0,0,3,,40,0.2,Enderal SE - Gameplay Overhaul.esp
+0009BD:Zenderal - Pathless Hand.esp,PH_PennyScroll,Scroll: Teleport to the Honest Penny,Scroll,Self,0,0,3,,40,0.2,Zenderal - Pathless Hand.esp
 129710:Skyrim.esm,_01E_TeleportrolleHerzlandNord,Scroll: Teleport to the Northern Heartland,Scroll,Self,0,0,3,,40,0.2,Enderal SE - Gameplay Overhaul.esp
 0F9101:Skyrim.esm,_01E_TeleportrolleSonnentempel,Scroll: Teleport to the Sun Temple,Scroll,Self,0,0,3,,45,0.2,Enderal SE - Gameplay Overhaul.esp
 02E68E:Enderal - Forgotten Stories.esm,_01E_FS_TeleportrolleRhalataTemple,Scroll: Teleport to the Temple of the Rhalâta,Scroll,Self,0,0,3,,40,0.2,Enderal SE - Gameplay Overhaul.esp

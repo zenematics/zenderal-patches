@@ -1,0 +1,21 @@
+FormKey: 000EA9:Zenderal - Necromancers.esp
+EditorID: ZNC_FirstSet_3Pieces
+Name:
+  TargetLanguage: English
+  Value: 'Set of the First: Set Bonus (II)'
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'Increases Health by <50> points and magic resistance by <15>%.'
+BaseCost: 119
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Ability
+Effects:
+- BaseEffect: 0493AA:Skyrim.esm
+  Data:
+    Magnitude: 50
+- BaseEffect: 0B7A35:Skyrim.esm
+  Data:
+    Magnitude: 15

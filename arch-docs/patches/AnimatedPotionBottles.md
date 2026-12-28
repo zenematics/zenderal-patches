@@ -1,5 +1,15 @@
 # AnimatedPotionBottles
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** generated `meshes/Animobjects` props, MO2 mod `Zenderal - Animated Potion Bottles` (not committed)
+- **Block:** none
+
+The bottle in the hand while drinking (Ultimate Animated Potions NG, also via Swift Potion) is the Less silly potions bottle (Enderal Nexus 85 + 144): UAPNG loads `meshes\AnimObjects\<file name of the potion's model>` (read from its DLL), and its own copies there are vanilla bottles. 115 props: the winning world mesh's shapes + `Prn` = `AnimObjectR`, no collision, read back against the source; each raised along its axis so its body (top of `Liquid`) sits at JellyFish's thumb, prop Z 12.2 (`tools/00` measures the playing clips' grip; build 1 hung below the fist). No cork (`DROP_SHAPES`, build 3: the prop only exists while drinking; Less silly corks are their own shape over an open neck). Must outrank UAPNG and the old ZUPA Less silly patch. Wabbajack `NoMatchInclude`. Rerun `tools/01` after a potion mesh mod or UAPNG change (`tools/00` first after a drinking-animation change). Third-person walk/run drinks (UAPNG's clips) hold the base: bottle above the hand. Generated. Verified in game 2026-11-12 (build 3)
+
 - **Source:** `src/AnimatedPotionBottles/` (generated: `tools/01-build-potion-props.py`)
 - **Ships:** MO2 mod `Zenderal - Animated Potion Bottles`, 115 generated `meshes/Animobjects/*.nif`, not committed
   (they are the Less silly authors' meshes, rebuilt from the user's own install). No plugin. **Must outrank Ultimate

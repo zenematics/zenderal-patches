@@ -1,5 +1,15 @@
 # ZenPlayer3DTrace
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `ZenPlayer3DTrace.dll`
+- **Block:** none
+
+**Testing tool, not part of the list.** Logs the player's race, own/race skin, skeleton path, filled biped slots and 3D tree while the player is a given race (built for Force of Nature's Horned Lord: found the player's own `SkinNaked 000D64` winning over the race skin). Removed from the list after use (2026-10-28)
+
 - **Source:** `src/ZenPlayer3DTrace/` (CommonLibSSE-NG, AE / Address Library; `build.cmd`)
 - **Ships:** nothing — **testing tool, not part of the list**
 - **FormID block:** _(none)_

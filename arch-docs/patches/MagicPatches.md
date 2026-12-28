@@ -1,5 +1,40 @@
 # MagicPatches
 
+## Current summary
+
+The one home for magic balance and compatibility in the list. History and reasons are in the dated sections below.
+
+- **Ships:** `Zenderal - Magic Patches.esp`, 2 loose `.pex` (`ZMP_HealingAuraScript`, `WB_HethothsGrimoire_Script`),
+  `Zenderal - Myths and Legends Tomes_DISTR.ini`
+- **Block:** `0x800–0x80F` (`0x800`–`0x809` used)
+- **Load after:** The Sunfire's Light (a master since 2026-12-04), Triumvirate, Gargoyles in Enderal and the Kata/EGO
+  plugins it masters. **Load before:** Reversal Shadow, Prophecy, Unresolved References Cleanup. It does *not* master
+  Legendary Enemies Enhanced: [LegendaryEnemiesTomeFix](LegendaryEnemiesTomeFix.md) owns those lists.
+- **Status:** all generated. Nothing since 2026-11-19 is verified in game.
+
+| Area | State | Tools |
+|---|---|---|
+| Costs | Apocalypse and Triumvirate (both 2.0) on EGO's cost ladder; summons repriced | `01`–`03`, `05`–`07`, `12`, `18` |
+| Fever | self-heals taxed; 2.0's duplicate Mental Expert variant dropped from 19 heals | `03`, `07`, `14` |
+| Schools | Warlock/Shadow destruction → Entropy; 11 Apocalypse spells and Kata's Spirits re-schooled | `09`–`11`, `18` |
+| Weapon enchants | damage/absorb ×2 | `08` |
+| Duplicates and ranks | Magic Key, Twister, Blink, Curse out of play; Nova V, Telekinesis I–III, Create Illusion I–V, Grave Curse IV, Spectral Chest IV | `16`, `17` |
+| Merchants | Master tomes: Light Magic = Sunwright (after his quest), Elementalism = Torius, Mentalism = Gabrielle, Psionics = Sister Envy, Entropy = Aurora; every other sold spell has one merchant who always stocks it | `15`, `19`–`24` |
+| Fixes | Kata shields don't stack; Eventuality Grimoire doesn't hit its caster; Healing Aura vs food; Stable Spellwork vs potions; Ritual of the Damned's text | `13`, `16`, `25`, `26` |
+
+**Regeneration order (the only current one; orders quoted in older sections are history):**
+02 → 03 → 11 → 14, 06 → 07 → 09 → 10, 04, 08, 12, 13, 15 → 16 → 17 → 18 → 19 → 20 → 21 → 22 → 23 → 24, 25, 26. Then Kata
+Fixes `tools/01`, Legendary Enemies Tome Fix `tools/01` (reads `tools/exclusive-tomes.json`, written by 24) and Reversal
+Shadow `tools/02`.
+
+### Open for 1.0
+
+- Deploy, with The Sunfire's Light installed and loading before this plugin, then regenerate Unresolved References
+  Cleanup. Until then its copies of `085582`, `020FD4` and `085576` keep the old names Pale Shadow, Evil Twin and
+  Spectral Warband in the active-effects list.
+- Test in game: merchant stock, Sunwright's quest lock, the renamed ranks, Eventuality Grimoire, Healing Aura and
+  Stable Spellwork. The Kata Magic Package changes need a new game.
+
 > Moved out of `CLAUDE.md` on 2026-10-13. Text is verbatim; `[verified]` marks and dates are as originally recorded.
 
 - **Source:** `src/MagicPatches/`
@@ -595,3 +630,70 @@ Spirit summons is EGO-balanced; the Ghostly ones are.
 
 Every source record is the current load-order winner (EGO's Kata patch's copy, else the Spell Package's). Not tested
 in game.
+
+## Healing Aura and Stable Spellwork vs food and potions (2026-12-06)
+
+Two player reports (GreaseLord, 2026-11-17, still happening 2026-11-20):
+
+**1. Healing Aura healed ~100% of Health a second after eating.** EGO's Healing Aura (`XionHealAura 0008A2`, Rank II
+`XionHealAura2 0008A5`) is a PeakValueModifier on `HealRate`, +100 / +150. Base Enderal's player ability
+`_00E_Game_AbHealRateDamageFull 01DA25` takes `HealRateMult` down by 99, to 1%. So the aura alone gives
+100 × 1% = 1% of max Health a second, as its text says. Enderal Food & Harvest builds food the other way round: the
+Pretzel `0B360E` gives `HealRate` +1 and `HealRateMult` +100 for 180 s, and 19 more foods give up to +200. Eat one with
+the aura up and the multiplier is 101%: (100 + 1) × 101% ≈ 100% of max Health a second. EGO's own foods (`HealRate`
++70 to +160) multiplied by Food & Harvest's `HealRateMult` blow up the same way. Those are not changed here.
+
+`tools/25-healing-aura-and-stable-spellwork.py` writes both MGEFs: EGO's records verbatim, archetype turned `Script`
+with `ZMP_HealingAuraScript` (`Scripts/source`). Once a second, while the caster is out of combat, it restores
+magnitude / 100 % of max Health (SKSE `GetActorValueMax`), capped at what is missing. The magnitude is 100 or 150, so
+1% or 1.5%. `fCombatHealthRegenRateMult` is 0 in this list, so the old aura did nothing in combat either. Food's own
+regen now adds on top instead of multiplying the aura. Restoration magnitude perks still scale it, as they scaled the
+old `HealRate`.
+
+**2. Stable Spellwork lengthened potions and food.** A water bottle's 1 Stamina over 20 s ran for 40 s. EGO's perk
+`XionSpellIncreasedDuration 0083E8` (Ranks I–III: ×1.4 / ×1.7 / ×2 `ModSpellDuration`) filters its spell tab only
+by damage keywords, and the entry point also runs for ingestibles. The same tool adds five spell-tab conditions to
+each of its three entries: `EPMagic_SpellHasKeyword` `VendorItemPotion 08CDEC` / `VendorItemFood 08CDEA` /
+`VendorItemFoodRaw 0A0E56` / `VendorItemPoison 08CDED` / `VendorItemIngredient 08CDEB` == 0.
+
+- **Engine check (SkyrimSE.exe 1.7.104):** `EPMagic_SpellHasKeyword`'s condition function (`0x14033EC60`) calls the
+  item's `BGSKeywordForm::HasKeyword` (vtable +0x20). That is `0x140151AA0` for `SpellItem`, `AlchemyItem` and
+  `IngredientItem` alike, and it checks the item's own keywords (`0x1401D89E0`) before its effects' keywords. So an
+  ALCH's vendor keyword counts.
+- Of the 418 winning ALCH, only FS's werewolf Chymicums / Wolf Blood and Immersive Interactions' Training carry none
+  of these keywords, so they keep the bonus.
+
+EGO wins all three records in Ultra (master-aware scan, 2026-12-06). The step writes only those three files.
+
+**Magic Patches now ships a script.** The manifest has `scripts`, and the live copy is in Patch Collection's
+`Scripts/`.
+
+Verified so far:
+- The plugin builds clean and round-trips.
+- The new plugin differs from the previous live copy only by these three records (both serialized and compared).
+- Deployed to Patch Collection; the previous copy is in `E:/Zenderal-backups/2026-12-06-magic-patches`.
+
+**Unverified in game.**
+
+## Ritual of the Damned's text (2026-12-06)
+
+Player report (evLRise, 2026-11-17): the tome's spell promises −80% cost for Entropy spells; what it gives is +2
+summons.
+
+`KataPUMB_SpellPackage.esp`'s Ritual of the Damned (`Kata_Spell_CowlOfDeath 00717D`, tome `00717E`) has one effect,
+the cloak `Kata_CowlOfDeath_Cast 007179`. Its description is what the spell menu shows, and it still reads like the
+Cowl of Death it was copied from ("all Entropy spells cost 80% less, last 50% more and are 10% stronger"). What the
+spell actually does is the ability `Kata_AB_CowlOfDeath 007178`:
+- Health −50 and Stamina −50 (`00717B`/`00717C`).
+- The perk `Kata_RitualOfTheDamnedPerk 007E9A` ("Erodan's Recital"): `ModCommandedActorLimit` +2 for summon and
+  raise-dead spells.
+
+`00717B`'s own text says the same, and nothing in the pack lowers Entropy costs. So the bug is the text, not the
+effect.
+
+`tools/26-ritual-of-the-damned-text.py` writes `007179`: Kata's record verbatim with the description replaced. It now
+reads: lose 50 Health and 50 Stamina, have 2 more summoned or raised minions, recast to remove. Only Kata defines it.
+Kata's other pack (`KataPUMBSpellPack.esp`) has its own Ritual of the Damned (+1 summon, its text is right); that one
+is untouched.
+
+Deployed to Patch Collection together with the section above. **Unverified in game.**

@@ -1,5 +1,15 @@
 # EmbersXDForges
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** 2 meshes copied from Embers XD (not committed)
+- **Block:** none
+
+Forges get Embers XD's coals: SMIM outranked Embers XD on `Furniture\BlacksmithForgeMarker(WR).nif` and PGPatcher patched SMIM's copy. MO2 mod directly above SMIM; rerun PGPatcher (from MO2, output unticked, Update Output) after. Unverified in game
+
 - **Source:** none. The mod is two files copied unchanged from Embers XD 3.2.6 (nothing committed).
 - **Ships:** MO2 mod `Zenderal - Embers XD Forges` containing `meshes/furniture/blacksmithforgemarker.nif` and
   `blacksmithforgemarkerwr.nif`. It sits directly above `Static Mesh Improvement Mod` and below `PG Patcher Output`.

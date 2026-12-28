@@ -49,7 +49,7 @@ ID_TIERS = [0x807, 0x808, 0x809, 0x80A, 0x80B]
 ID_POTIONS = 0x80D
 ID_BEST, ID_WAVE = 0x80E, 0x80F
 ID_ENTER_MSG, ID_LEAVE_MSG = 0x810, 0x811
-ID_RUN_MSG = 0x81E                    # the stone during a run: call the next wave / leave / stay (2026-11-15)
+ID_RUN_MSG = 0x81E                    # the stone during a run: gather what is left to it / leave / stay (2026-11-15; a gather since 11-20)
 # The Rogue (2026-11-15, curator): a man in the Set of the Tracker sitting on the fence base by the Castle Bleakstar
 # road sign in Dark Valley takes the player in; the Vyn stone is retired (the exit stone in the wood stays). His
 # records: NPC, outfit, two top-level dialogue branches (take me / what is it) with their topics and responses.
@@ -70,7 +70,7 @@ ROGUE_HELLOS = ["The mist's creeping in... what do you want?",   # hello_1 the c
                 "The Fog's thick tonight..."]   # hello_3 the curator's words, 2026-11-19
 ROGUE_BYES = ['Mind the fog.', "Don't get lost in the woods now..."]   # bye_2 the curator's words, 2026-11-19
 ROGUE_REFUSE = 'No. The fog wants something it can take. Come back when you can bleed.'
-# Dakeyras (curator, 2026-11-19: "change his appearance to my preset Zen's Joseph Goatee", "rename him to: Dakeyras"):
+# Dakeyras (curator, 2026-11-19: "change his appearance to my preset Zen's Joseph Goatee", "rename him to: Dakeyras"; 2026-11-28: "Dakeyras the Fogwalker", so players read him as the guide to the Fog Wood):
 # the preset's head parts, morphs, tints, weight and hair colour written into the record, Traits template gone; the
 # facegen mesh + tint come from a RaceMenu head export installed by tools/04 (a record alone gives a dark face).
 # Head parts as the .jslot lists them (an ESL's formIdentifier carries the index bits: Beards of Power 032974 = 000974).
@@ -126,6 +126,8 @@ TRACKER_SET = [k + ':Skyrim.esm' for k in ('0508C6', '0508C4', '0508C8')]   # Se
 ID_PACKS = {1.0: (0x813, 'ZFW_PackFull'), 0.5: (0x814, 'ZFW_PackHalf'), 0.35: (0x815, 'ZFW_PackThird'), 0.7: (0x816, 'ZFW_PackMost')}
 # 0x80D ZFW_HealthPotions (was ZFW_Potions), 0x817 ZFW_ManaPotions
 ID_THEMES_ALL, ID_WAVE_SIZE = 0x818, 0x819   # every theme in order (objective index = theme index); the wave's pack size
+ID_ELITE_CAPS = {2: (0x83D, 'ZFW_EliteCapTwo')}   # a theme list's optional [5]: a GlobalFloat capping its elites (2026-12-07, curator:
+ELITE_CAP = {'Spirits': 2, 'RestlessSpirits': 2}  # Crystal Ghosts "maybe 1 or 2 as elites never an entire horde"; the Ice Storm monks too)
 # Quest objectives = the wave banner (curator, 2026-11-06: "large in the centre screen like the quest text"): the
 # script shows objective OBJ_WAVE0 + theme index (or OBJ_BOSS0 + index on a boss wave) with text replacement
 # <Global=ZFW_CurrentWave>, <Global=ZFW_WaveSize> and <Alias=ZFW_Spawn01> (the boss fills alias 1).
@@ -242,10 +244,15 @@ THEMES = [
      ['04D9C6' + SK, '11C3BC' + SK],
      ['0D9404' + SK],                                   # Ice Bear L29
      ['13F526' + SK]),                                  # Powerful Brown Bear
+    # 2026-12-07 (curator: "we should never have every enemy doing frost damage as it completely just removes the players
+    # stamina, remove Crystal Spectres from the waves, you have maybe 1 or 2 as elites"): the three regulars were all frost
+    # (Ancestral Spirit = WispRace with NPCWispVolley's Ice Volley + frost slow; Crystal Ghost L20/L30 = IceWraithRace) and
+    # the elites/boss the L40 Crystal Ghost. Now two Guardian Ghosts (melee, SkeletonRace) to one Ancestral Spirit, the L40
+    # Crystal Ghost only as an elite and at most two of them (ELITE_CAP), the revenant Ghostly Monk as the boss.
     ('Spirits', 'Spirits', [4], 1.0,
-     ['0B631B' + SK, '10A86F' + SK, '1400CB' + SK],     # Ancestral Spirit, Crystal Specters
-     ['150190' + SK],
-     ['150190' + SK]),
+     ['107183' + SK, '107183' + SK, '0B631B' + SK],     # Guardian Ghost L25 x2, Ancestral Spirit L25
+     ['150190' + SK],                                   # Crystal Ghost L40, capped at 2
+     ['141FF0' + SK]),                                  # Ghostly Monk L40 (revenant)
     ('VatyrWarband', 'Vatyr Warband', [4], 1.0,
      ['12E284' + SK, '12E287' + SK, '12EBD5' + SK],
      ['12EBEA' + SK],
@@ -291,7 +298,7 @@ THEMES = [
     # Guardians (melee ghost skeletons, vanilla race) to 2 Spectral Apothecarii in the pool
     ('RestlessSpirits', 'Restless Spirits', [3, 4], 0.7,
      ['107183' + SK, '107183' + SK, '107183' + SK, '106869' + SK, '106866' + SK],   # Conjured Guardian L25 x3, Apothecarius L23 x2
-     ['141FEE' + SK],                                  # Monk (ghost) L40
+     ['141FEE' + SK],                                  # Monk (ghost) L40: Ice Storm, so capped at 2 (ELITE_CAP, 2026-12-07)
      ['141FF0' + SK]),
 ]
 # Enderal's Health / Mana Potions Cheap, Standard, Quality, Exclusive (02E-05E_Genesungstrank / _Manatrank): the
@@ -481,7 +488,7 @@ def rogue_yaml():
     sub(r'^EditorID: .*$', 'EditorID: ZFW_Rogue')
     cut(r'^VirtualMachineAdapter:\n(?:  .*\n)+')
     sub(r'^Configuration:\n', 'Configuration:\n  Flags:\n  - Essential\n  - Unique\n')
-    sub(r'^    Level: 5$', '    Level: 10')
+    sub(r'^    Level: 5$', '    Level: 90')              # curator, 2026-11-20: level 90 (was 10)
     cut(r'^  TemplateFlags:\n(?:  - .*\n)+')
     cut(r'^Factions:\n(?:- .*\n|  .*\n)+')
     cut(r'^DeathItem: .*\n')
@@ -500,7 +507,7 @@ def rogue_yaml():
         '  Mood: Neutral\n  Assistance: HelpsNobody\n  AggroRadiusBehavior: False\n  Warn: 1300\n  WarnOrAttack: 800\n  Attack: 800\n')
     sub(r'^Packages:\n(?:- .*\n)+', 'Packages:\n' + ''.join('- %s\n' % (k or fk(ID_DAKEYRAS_SIT)) for k in ROGUE_PACKAGES))
     sub(r'^Class: .*$', 'Class: ' + ROGUE_CLASS)
-    sub(r'^Name:\n  TargetLanguage: English\n  Values:\n(?:  - .*\n|    .*\n)+', 'Name:\n  TargetLanguage: English\n  Value: Dakeyras\n')
+    sub(r'^Name:\n  TargetLanguage: English\n  Values:\n(?:  - .*\n|    .*\n)+', 'Name:\n  TargetLanguage: English\n  Value: Dakeyras the Fogwalker\n')
     sub(r'^DefaultOutfit: .*$', 'DefaultOutfit: ' + fk(ID_ROGUE_OUTFIT))
     assert 'Highwayman' not in s and '02F32B' not in s and '02A1BA' not in s and (chr(10) + '  Values:') not in s, 'bandit data left in the Rogue'
     lines = s.split('\n')
@@ -633,8 +640,16 @@ def main():
     for sub in ('Quests', 'Activators', 'Factions', 'FormLists', 'Globals', 'Messages', 'Npcs', 'Containers', 'Outfits', 'Colors',
                 'ArmorAddons', 'Armors', 'Packages',
                 'DialogBranches', 'DialogTopics'):
-        if os.path.isdir(os.path.join(OUT, sub)):
-            shutil.rmtree(os.path.join(OUT, sub))
+        d = os.path.join(OUT, sub)
+        if os.path.isdir(d):
+            for entry in os.listdir(d):
+                if entry.startswith(('ZFW_LB_', 'ZFW_Dark', 'ZFW_Lantern')):
+                    continue                    # tools/07's records (rerun 07 after this: it patches the quest written here)
+                p = os.path.join(d, entry)
+                if os.path.isdir(p):
+                    shutil.rmtree(p)
+                else:
+                    os.remove(p)
     assert os.path.isfile(WOLF_SRC), WOLF_SRC
 
     props = obj('PlayerRef', PLAYER_REF) + obj('EPFaction', EP_FACTION) + obj('ArenaFaction', fk(ID_FACTION))
@@ -700,6 +715,10 @@ def main():
     for scale, (local, edid) in ID_PACKS.items():
         write(os.path.join(OUT, 'Globals', '%s - %06X_%s.yaml' % (edid, local, PLUGIN)),
               ['MutagenObjectType: GlobalFloat', 'FormKey: ' + fk(local), 'EditorID: ' + edid, 'Data: ' + repr(float(scale))])
+    for cap, (local, edid) in ID_ELITE_CAPS.items():
+        write(os.path.join(OUT, 'Globals', '%s - %06X_%s.yaml' % (edid, local, PLUGIN)),
+              ['MutagenObjectType: GlobalFloat', 'FormKey: ' + fk(local), 'EditorID: ' + edid, 'Data: ' + repr(float(cap))])
+    assert all(k in {th[0] for th in THEMES} for k in ELITE_CAP) and all(v in ID_ELITE_CAPS for v in ELITE_CAP.values()), ELITE_CAP
 
     tiers = {t: [] for t in range(1, 6)}
     seen = set()
@@ -726,8 +745,11 @@ def main():
               formlist(b_id, 'ZFW_Theme_%s_Bosses' % edid, bosses))
         write(os.path.join(OUT, 'Messages', 'ZFW_Theme_%s_Name - %06X_%s.yaml' % (edid, m_id, PLUGIN)),
               message(m_id, 'ZFW_Theme_%s_Name' % edid, shown, [], name=shown))
+        entries = [fk(r_id), fk(e_id), fk(b_id), fk(m_id), fk(ID_PACKS[pack][0])]
+        if edid in ELITE_CAP:
+            entries.append(fk(ID_ELITE_CAPS[ELITE_CAP[edid]][0]))   # [5]: the script caps this theme's elites (SpawnWave)
         write(os.path.join(OUT, 'FormLists', 'ZFW_Theme_%s - %06X_%s.yaml' % (edid, t_id, PLUGIN)),
-              formlist(t_id, 'ZFW_Theme_%s' % edid, [fk(r_id), fk(e_id), fk(b_id), fk(m_id), fk(ID_PACKS[pack][0])]))
+              formlist(t_id, 'ZFW_Theme_%s' % edid, entries))
         for t in in_tiers:
             tiers[t].append(fk(t_id))
     for t, local in enumerate(ID_TIERS, 1):
@@ -763,8 +785,8 @@ def main():
         ID_LEAVE_MSG, 'ZFW_LeaveMsg', 'Leave the Fog Wood? The run ends here.', ['Leave', 'Stay']))
     write(os.path.join(OUT, 'Messages', 'ZFW_RunMsg - %06X_%s.yaml' % (ID_RUN_MSG, PLUGIN)), message(
         ID_RUN_MSG, 'ZFW_RunMsg',
-        'The fog waits. Call the next wave now - whatever still stands is taken by the fog - or leave the wood? The run ends if you leave.',
-        ['Call the next wave', 'Leave the Fog Wood', 'Stay']))
+        'The fog waits. Call whatever still stands to the stone, so the wave can end here, or leave the wood? The run ends if you leave.',
+        ['Call them to the stone', 'Leave the Fog Wood', 'Stay']))
     # The Rogue who takes the player in (2026-11-15).
     write(os.path.join(OUT, 'Outfits', 'ZFW_RogueOutfit - %06X_%s.yaml' % (ID_ROGUE_OUTFIT, PLUGIN)),
           ['FormKey: ' + fk(ID_ROGUE_OUTFIT), 'EditorID: ZFW_RogueOutfit', 'Items:'] + ['- ' + k for k in TRACKER_SET if not k.startswith('0508C6')] + ['- ' + fk(ID_DAKEYRAS_CUIRASS)])

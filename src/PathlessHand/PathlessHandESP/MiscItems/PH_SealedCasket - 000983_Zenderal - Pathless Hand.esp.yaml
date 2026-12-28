@@ -1,0 +1,9 @@
+FormKey: 000983:Zenderal - Pathless Hand.esp
+EditorID: PH_SealedCasket
+Name:
+  TargetLanguage: English
+  Value: 'Sealed Casket'
+Model:
+  File: Clutter\Common\StrongBox01.nif
+Value: 0
+Weight: 3

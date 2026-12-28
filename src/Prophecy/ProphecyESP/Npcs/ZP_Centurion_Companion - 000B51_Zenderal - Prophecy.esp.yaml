@@ -29,6 +29,9 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: CenturionList
       Object: 000B52:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Destroyed
+      Object: 000B91:Zenderal - Prophecy.esp
 ObjectBounds:
   First: -63, -64, 0
   Second: 63, 64, 224

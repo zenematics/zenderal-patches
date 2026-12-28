@@ -1,0 +1,50 @@
+FormKey: 0009C1:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_DustPitBrawler_AdventurersTunicGlovesLightAA
+FormVersion: 40
+BodyTemplate:
+  FirstPersonFlags:
+  - Hands
+  Flags:
+  - 0x200
+  - 0x2000
+  - 0x8000
+  - 0x10000
+  - 0x20000
+  - 0x80000
+  - 0x400000
+  - 0x800000
+Race: 000019:Skyrim.esm
+Priority:
+  Male: 10
+  Female: 10
+WeightSliderEnabled:
+  Male: True
+  Female: True
+Unknown2: 22
+WorldModel:
+  Male:
+    File: ghouls\AdventurersTunic\AdventurersTunic_Light_Gloves_m_1.nif
+    Data: 0x020000000600000000000000AFC0680064647300C1EC4368B129BDE064647300C1EC4368B388C454646473000FD3010C060D085E646473000FD3010C9FAFD911646473000FD3010C8FD747020000000000000000
+  Female:
+    File: ghouls\AdventurersTunic\AdventurersTunic_Light_Gloves_f_1.nif
+    Data: 0x020000000600000000000000AFC0680064647300C1EC4368B129BDE064647300C1EC43682896234A6464730066BB204C91BDC1C96464730066BB204C94B0B00A6464730066BB204C8FD747020000000000000000
+AdditionalRaces:
+- 013741:Skyrim.esm
+- 013742:Skyrim.esm
+- 013743:Skyrim.esm
+- 013744:Skyrim.esm
+- 013746:Skyrim.esm
+- 013747:Skyrim.esm
+- 013748:Skyrim.esm
+- 013749:Skyrim.esm
+- 067CD8:Skyrim.esm
+- 088794:Skyrim.esm
+- 08883C:Skyrim.esm
+- 08883D:Skyrim.esm
+- 088840:Skyrim.esm
+- 088844:Skyrim.esm
+- 088846:Skyrim.esm
+- 088884:Skyrim.esm
+- 0A82B9:Skyrim.esm
+- 0A82BA:Skyrim.esm
+- 10760A:Skyrim.esm

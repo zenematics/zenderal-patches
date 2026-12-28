@@ -1,0 +1,7 @@
+FormKey: 000AF0:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_Deathbinder_TexBelt
+Diffuse: Zenderal\ProphecySets\Deathbinder\Belt_d.dds
+NormalOrGloss: Zenderal\ProphecySets\Deathbinder\Belt_n.dds
+EnvironmentMaskOrSubsurfaceTint: Zenderal\ProphecySets\Deathbinder\Belt_m.dds
+Environment: cubemaps\ShinyContrast_e.dds
+Flags: []

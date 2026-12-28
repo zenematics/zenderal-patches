@@ -1,0 +1,17 @@
+FormKey: 0008E3:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_PowderDuelist_BonusII
+Name:
+  TargetLanguage: English
+  Value: 'Powder Duelist: Set Bonus (II)'
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'Pistol and musket shots do 10% more damage.'
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Ability
+CastType: ConstantEffect
+Effects:
+- BaseEffect: 0008E6:Zenderal - Prophecy Armor Sets.esp
+  Data: {}

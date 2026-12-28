@@ -1,0 +1,7 @@
+FormKey: 000AD3:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_StarlingTinker_TexDwarvenSphereCenturion
+Diffuse: Zenderal\ProphecySets\StarlingTinker\DwarvenSphereCenturion_d.dds
+NormalOrGloss: Zenderal\ProphecySets\StarlingTinker\DwarvenSphereCenturion_n.dds
+EnvironmentMaskOrSubsurfaceTint: Zenderal\ProphecySets\StarlingTinker\DwarvenSphereCenturion_m.dds
+Environment: Zenderal\StingAndRise\RiseGold_e.dds
+Flags: []

@@ -48,6 +48,7 @@ public sealed class ModlistLoadOrder
     public required IReadOnlyList<PluginEntry> Entries { get; init; }
     public required List<string> Warnings { get; init; }
     public required string BeesModFolder { get; init; }
+    public required string GameData { get; init; }
     public bool BeesEnabled { get; init; }
     /// <summary>The SKSE runtime found beside the game's Data folder, e.g. "1_7_104"; null if none.</summary>
     public string? SkseRuntime { get; init; }
@@ -164,6 +165,7 @@ public sealed class ModlistLoadOrder
             Entries = entries,
             Warnings = warnings,
             BeesModFolder = Path.Combine(modsDir, "Backported Extended ESL Support"),
+            GameData = gameDataDir,
             BeesEnabled = beesEnabled,
             SkseRuntime = skseRuntime,
             NativeHedr171 = nativeHedr171,

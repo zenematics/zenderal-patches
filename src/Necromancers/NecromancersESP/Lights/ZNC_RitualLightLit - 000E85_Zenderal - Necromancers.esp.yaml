@@ -1,0 +1,21 @@
+FormKey: 000E85:Zenderal - Necromancers.esp
+EditorID: ZNC_RitualLightLit
+ObjectBounds:
+  First: -38, -40, -74
+  Second: 38, 40, 48
+Time: -1
+Radius: 640
+Color: '#00B04CFF'
+Flags:
+- Dynamic
+- Flicker
+- PortalStrict
+FalloffExponent: 1
+FOV: 90
+NearClip: 2.7052
+FlickerPeriod: 0.35
+FlickerIntensityAmplitude: 0.35
+FlickerMovementAmplitude: 4
+FadeValue: 1
+MajorFlags:
+- PortalStrict

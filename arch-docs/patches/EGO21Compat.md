@@ -1,5 +1,15 @@
 # EGO21Compat
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - EGO 2.1 Compatibility.esp`
+- **Block:** none
+
+Enderal 2.1 moved the playable Half Arazealean/Qyranian to `013746`/`013748`; EGO still makes the old `033899`/`033898` playable (duplicate races). **Owns** all four RACEs: DS Unique Races' record on the new ones, minus Playable on the old. Must load after DS Unique Races. **Owns** the 4 EGO-won ARMAs that lost 2.1's races (`145879` Righteous Path boots, `14587A`, `0E35C7`, `14483D`; invisible on the player; `tools/00` scans the load order), and since 2026-11-01 the mod-defined ARMAs listing only the old races (Kata's Arcanist set and spellbooks, EAM; 16 since 2026-11-11: Pretty 2.1 lists both 2.1 races itself, so its 6 ARMAs and the 3 Pretty masters were dropped). EGO's 75 NPC / 1 FLST old-race refs not yet remapped. Generated. Unverified in game
+
 - **Source:** `src/EGO21Compat/` (generated — run `tools/01-build-race-overrides.py` and
   `tools/00-scan-arma-races.py` → `tools/02-build-armor-addons.py`; never hand-edit `Races/` or `ArmorAddons/`)
 - **Ships:** `Zenderal - EGO 2.1 Compatibility.esp` (ESL)

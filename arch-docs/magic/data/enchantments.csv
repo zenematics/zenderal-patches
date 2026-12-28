@@ -65,6 +65,7 @@ Form Key,Editor Id,Name,Enchant Type,Cast Type,Target Type,Enchantment Cost,Ench
 10A2D5:Skyrim.esm,TrapDweFlamePillarEnch05,Burning,Enchantment,FireAndForget,Touch,0,0,0,,Enderal SE - Gameplay Overhaul.esp
 10A2D6:Skyrim.esm,TrapDweFlamePillarEnch06,Burning,Enchantment,FireAndForget,Touch,0,0,0,,Enderal SE - Gameplay Overhaul.esp
 143324:Skyrim.esm,_00E_A1_FireArrowWayfarerEnch,Burning,Enchantment,FireAndForget,Touch,17,17,0,,Skyrim.esm
+000803:Zenderal - Caldera.esp,ZP_CalderaEnchant,Caldera,Enchantment,FireAndForget,Touch,1,3000,0,,Zenderal - Caldera.esp
 0098C2:KataPUMB_SpellPackage.esp,Kata_BookEnch_LightningBook,Call of Lightning,Enchantment,ConstantEffect,Self,3,3,0,,KataPUMB_SpellPackage.esp
 02EAB6:Enderal - Forgotten Stories.esm,_00E_A3_Theriantrophist_HowlEnch,Call of the Hunt,Enchantment,FireAndForget,Touch,1,1,0,,Enderal - Forgotten Stories.esm
 001CDF:Enderal SE - Gameplay Overhaul.esp,XionRuneCalmExplosion,Calm,Enchantment,FireAndForget,Touch,122,122,0,,Enderal SE - Gameplay Overhaul.esp
@@ -552,6 +553,7 @@ Form Key,Editor Id,Name,Enchant Type,Cast Type,Target Type,Enchantment Cost,Ench
 12E18B:Skyrim.esm,_02E_15_MSet_MageNemesisSetGloves_Ench,Nemesis Gauntlets,Enchantment,ConstantEffect,Self,595,595,0,,Skyrim.esm
 12E18A:Skyrim.esm,_02E_15_MSet_MageNemesisSetBoots_Ench,Nemesis Shoes,Enchantment,ConstantEffect,Self,493,493,0,,Skyrim.esm
 053FE4:Skyrim.esm,_02E_10_MSet_EnigmaticNomadAmulett_Ench,Nimbus of the Mysterious Nomad,Enchantment,ConstantEffect,Self,9,9,0,,Skyrim.esm
+000804:Zenderal - Owl Bow.esp,ZP_OwlBowFrost,Owl Frost,Enchantment,FireAndForget,Touch,1,3000,0,,Zenderal - Owl Bow.esp
 01EFE6:Enderal - Forgotten Stories.esm,_60E_FS_Mystical_PanaceaEnch,Panacea,Enchantment,FireAndForget,Touch,72,72,0,,Enderal - Forgotten Stories.esm
 05B466:Skyrim.esm,EnchWeaponFear02,Panic,Enchantment,FireAndForget,Touch,11,11,0,,Enderal SE - Gameplay Overhaul.esp
 05B467:Skyrim.esm,EnchWeaponFear03,Panic,Enchantment,FireAndForget,Touch,16,16,0,,Enderal SE - Gameplay Overhaul.esp
@@ -642,6 +644,7 @@ Form Key,Editor Id,Name,Enchant Type,Cast Type,Target Type,Enchantment Cost,Ench
 01EB41:Enderal - Forgotten Stories.esm,_04E_30_LSet_ScarlettNightsHood_Ench,Scarlet Night's Eye,Enchantment,ConstantEffect,Self,526,526,0,,Enderal - Forgotten Stories.esm
 01EB43:Enderal - Forgotten Stories.esm,_04E_30_LSet_ScarlettNightsCuirass_Ench,Scarlet Night's Soul,Enchantment,ConstantEffect,Self,515,515,0,,Enderal - Forgotten Stories.esm
 01EB42:Enderal - Forgotten Stories.esm,_04E_30_LSet_ScarlettNightsBoots_Ench,Scarlet Night's Trail,Enchantment,ConstantEffect,Self,246,246,0,,Enderal - Forgotten Stories.esm
+00089D:Ghostlight.esl,_BL_PenanceSummonWeaponEnch,Searing Light,Enchantment,FireAndForget,Touch,0,0,0,,Ghostlight.esl
 12E182:Skyrim.esm,_02E_15_HSet_SelnasBastion_Ench,Selna's Bastion,Enchantment,ConstantEffect,Self,359,359,0,,Skyrim.esm
 12E181:Skyrim.esm,_02E_15_HSet_SelnasFist_Ench,Selna's Fists,Enchantment,ConstantEffect,Self,401,401,0,,Skyrim.esm
 12E17F:Skyrim.esm,_02E_15_HSet_SelnasMarch_Ench,Selna's March,Enchantment,ConstantEffect,Self,293,293,0,,Skyrim.esm
@@ -694,6 +697,7 @@ Form Key,Editor Id,Name,Enchant Type,Cast Type,Target Type,Enchantment Cost,Ench
 05B464:Skyrim.esm,EnchWeaponSoulTrap06,Soul Trap,Enchantment,FireAndForget,Touch,53,53,0,,Skyrim.esm
 10FB9A:Skyrim.esm,EnchWeaponSoulTrapBase,Soul Trap,Enchantment,FireAndForget,Touch,9,9,0,,Skyrim.esm
 148A18:Skyrim.esm,_40E_MSet_WandererTunicEnch,Soul of the Wandering Mage,Enchantment,ConstantEffect,Self,804,804,0,,Enderal SE - Gameplay Overhaul.esp
+000E18:[FB] Dread Sovereign Armor.esp,000_Ench_Soulbinder,Soulbinder,Enchantment,FireAndForget,Touch,56,56,0,,[FB] Dread Sovereign Armor.esp
 0C51F7:Skyrim.esm,_03E_25_Unique_TheSpellBreaker_Ench,Spellbreaker,Enchantment,ConstantEffect,Self,169,169,0,,Skyrim.esm
 072674:Skyrim.esm,EnchStagger,Stagger,Enchantment,FireAndForget,Touch,0,0,0,,Skyrim.esm
 0EEFBF:Skyrim.esm,_00E_A2_StarlingdummyDebuffEnch,Starling Dummy,Enchantment,FireAndForget,Touch,665,665,0,,Skyrim.esm
@@ -705,6 +709,11 @@ Form Key,Editor Id,Name,Enchant Type,Cast Type,Target Type,Enchantment Cost,Ench
 02F249:Enderal - Forgotten Stories.esm,04E_FS_Phasmalist_SummonersRingEnch,Strengthen Apparition,Enchantment,ConstantEffect,Self,120,120,0,,Enderal SE - Gameplay Overhaul.esp
 02F24A:Enderal - Forgotten Stories.esm,05E_FS_Phasmalist_SummonersRingEnch,Strengthen Apparition,Enchantment,ConstantEffect,Self,172,172,0,,Enderal SE - Gameplay Overhaul.esp
 02F415:Enderal - Forgotten Stories.esm,_00E_FS_Phasmalist_SummonersRing_EnchBase,Strengthen Apparition,Enchantment,ConstantEffect,Self,62,62,0,,Enderal SE - Gameplay Overhaul.esp
+0008DA:Zenderal - Pathless Hand.esp,PH_SetPathlessHandArmor_Ench,The Pathless Hand,Enchantment,ConstantEffect,Self,386,386,0,,Zenderal - Pathless Hand.esp
+0008DB:Zenderal - Pathless Hand.esp,PH_SetPathlessHandBoots_Ench,The Pathless Hand,Enchantment,ConstantEffect,Self,386,386,0,,Zenderal - Pathless Hand.esp
+0008DC:Zenderal - Pathless Hand.esp,PH_SetPathlessHandGloves_Ench,The Pathless Hand,Enchantment,ConstantEffect,Self,386,386,0,,Zenderal - Pathless Hand.esp
+0008DD:Zenderal - Pathless Hand.esp,PH_SetPathlessHandHood_Ench,The Pathless Hand,Enchantment,ConstantEffect,Self,386,386,0,,Zenderal - Pathless Hand.esp
+0008DE:Zenderal - Pathless Hand.esp,PH_SetPathlessHandGear_Ench,The Pathless Hand,Enchantment,ConstantEffect,Self,386,386,0,,Zenderal - Pathless Hand.esp
 13F357:Skyrim.esm,_02E_15_LSet_CallOfNorthBoots_Ench,Traces of the North,Enchantment,ConstantEffect,Self,725,725,0,,Enderal SE - Gameplay Overhaul.esp
 02EF69:Enderal - Forgotten Stories.esm,_06E_50_LSet_VenturerBoots_Ench,Traces of the Venturer,Enchantment,ConstantEffect,Self,639,639,0,,Enderal - Forgotten Stories.esm
 05B46C:Skyrim.esm,EnchWeaponTurnUndead01,Turn Undead,Enchantment,FireAndForget,Touch,23,23,0,,Skyrim.esm

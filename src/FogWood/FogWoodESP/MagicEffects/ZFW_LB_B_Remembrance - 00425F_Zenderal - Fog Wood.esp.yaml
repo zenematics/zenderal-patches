@@ -1,0 +1,19 @@
+FormKey: 00425F:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_B_Remembrance
+Name:
+  TargetLanguage: English
+  Value: 'Esara''s Remembrance'
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- Recover
+- NoDuration
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+SkillUsageMultiplier: 1
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: 'Every kill in the Fog Wood restores 15% of your Health.'

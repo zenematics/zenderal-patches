@@ -1,5 +1,15 @@
 # ArkGateSiegeFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Ark Gate Siege Fix.esp` + 2 scripts
+- **Block:** `0x800–0x801`
+
+**Enderal 2.0 (old release) only — never ship with 2.1.** Black Light siege: Ark City Gate Consistency Patch rebuilds Castle Quarters gate `09EECD` on 2.1's record, dropping 2.0's `InheritedAndRemoved` on `_00E_ChestAndDoorLockScript`, so the quest's gate says it needs a key. Restores it (new games), plus a hidden perk (SureAI `0493DB`'s shape) that opens `09EECD` with `Activate(player, true)` during MQ12b 5–125, given by a start-game quest, because **saves keep a script removed in a plugin**. Load directly after the gate patch. 2.1 exempts the gate by ref ID in perk `0493DB`. Generated. Unverified in game
+
 - **Source:** `src/ArkGateSiegeFix/` (generated: `tools/01-build-ark-gate-siege-fix.py`)
 - **Ships:** `Zenderal - Ark Gate Siege Fix.esp` + 2 scripts — **Enderal 2.0 / old Zenderal release only**
 - **FormID block:** `0x800–0x801` (perk, quest) + one override

@@ -1,0 +1,17 @@
+FormKey: 000E8A:Zenderal - Necromancers.esp
+EditorID: ZNC_ZenRift
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZNC_RiftScript
+Name:
+  TargetLanguage: English
+  Value: "Rift to the First"
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: "Step through"
+ObjectBounds:
+  First: -75, -50, -9
+  Second: 75, 71, 136
+Model:
+  File: Effects\FXDA14PortalDoor.nif
+Flags: []

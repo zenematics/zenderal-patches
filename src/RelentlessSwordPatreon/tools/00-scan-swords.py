@@ -1,14 +1,16 @@
-"""Every one-handed sword in the live load order, ranked by base damage, and whether Relentless Zen
-still out-stats them all.
+"""Every one- and two-handed sword in the live load order, ranked by base damage, and whether Relentless
+(Zen's blade: 1H 00082A, its greatsword form 00082B since 2026-12-05) still out-stats them all.
 
 Master-aware binary scan of the MO2 profile's enabled plugins (same approach as
 src/MaceSpeed/tools/00-scan-maces.py): walks each plugin's WEAP group and keeps the WINNING record of
-each FormKey. A record counts as a sword when its winning DNAM animation type is OneHandSword (1).
-Non-playable records (DNAM flag 0x80) are listed apart: NPC-only and summon weapons.
+each FormKey. A record counts as a sword when its winning DNAM animation type is OneHandSword (1) or
+TwoHandSword (5). Non-playable records (DNAM flag 0x80) are listed apart: NPC-only and summon weapons.
+Relentless is compared with every other sword, never with its own deployed records.
 
 Johnskyrim's own 'Relentless Sword SE - Johnskyrim.esp' is skipped: the port in this folder replaces it.
 
-Writes tools/swords.json. Run from the repo root: python -I src/RelentlessSwordPatreon/tools/00-scan-swords.py
+Writes tools/swords.json. Exits 1 when either form is no longer strictly the strongest of its kind in
+damage and in critical damage. Run from the repo root: python -I src/RelentlessSwordPatreon/tools/00-scan-swords.py
 """
 import json
 import os
@@ -22,10 +24,15 @@ MODS = r'E:/Zenderal/mods'
 GAME_DATA = r'E:/Zenderal/Stock Game/Data'
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'swords.json')
-ZEN_YAML = os.path.join(HERE, '..', 'RelentlessSwordPatreonESP', 'Weapons',
-                        'JS_RelentlessSwordZen - 00082A_Zenderal - Relentless Sword.esp.yaml')
-SKIP = {'relentless sword se - johnskyrim.esp'}
 ONE_HAND_SWORD = 1
+TWO_HAND_SWORD = 5
+# (animation type, Relentless's form of that kind, its YAML)
+RELENTLESS = [(ONE_HAND_SWORD, '00082A:Zenderal - Relentless Sword.esp',
+               'JS_RelentlessSwordZen - 00082A_Zenderal - Relentless Sword.esp.yaml'),
+              (TWO_HAND_SWORD, '00082B:Zenderal - Relentless Sword.esp',
+               'JS_RelentlessSwordZen2H - 00082B_Zenderal - Relentless Sword.esp.yaml')]
+WEAPONS_YAML = os.path.join(HERE, '..', 'RelentlessSwordPatreonESP', 'Weapons')
+SKIP = {'relentless sword se - johnskyrim.esp'}
 NON_PLAYABLE = 0x80
 
 
@@ -121,8 +128,8 @@ def scan(path):
     return out
 
 
-def zen_stats():
-    text = open(ZEN_YAML, encoding='utf-8').read()
+def zen_stats(yaml_name):
+    text = open(os.path.join(WEAPONS_YAML, yaml_name), encoding='utf-8').read()
     damage = re.search(r'^BasicStats:\n(?:  .*\n)*?  Damage: (\d+)', text, re.M)
     crit = re.search(r'^Critical:\n  Damage: (\d+)', text, re.M)
     return int(damage.group(1)), int(crit.group(1))
@@ -141,33 +148,40 @@ def main():
     swords = {}
     for fk, chain in chains.items():
         r = chain[-1][1]
-        if r['anim'] == ONE_HAND_SWORD:
+        if r['anim'] in (ONE_HAND_SWORD, TWO_HAND_SWORD):
             r = dict(r)
             r['chain'] = [n for n, _ in chain]
             swords[fk] = r
     with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(swords, f, indent=1, sort_keys=True)
 
-    ranked = sorted(swords.items(), key=lambda kv: (-kv[1]['damage'], -kv[1].get('crit_damage', 0)))
-    print('%-44s %-40s %4s %4s %5s %5s %s' % ('FormKey', 'EditorID', 'dmg', 'crit', 'speed', 'reach', 'winner'))
-    for playable in (True, False):
-        print('--- %s ---' % ('playable' if playable else 'non-playable'))
-        n = 0
-        for fk, r in ranked:
-            if r['nonplayable'] == (not playable):
-                print('%-44s %-40s %4d %4s %5s %5s %s%s' % (fk, r['edid'][:40], r['damage'], r.get('crit_damage', '-'),
-                                                         r['speed'], r['reach'], r['chain'][-1],
-                                                         ' [ench]' if r['enchanted'] else ''))
-                n += 1
-                if n >= 25:
-                    break
-    best = max((r['damage'] for r in swords.values() if obtainable(r)), default=0)
-    best_crit = max((r.get('crit_damage', 0) for r in swords.values() if obtainable(r)), default=0)
-    zen, zen_crit = zen_stats()
-    ok = zen > best and zen_crit > best_crit
-    print('%d one-handed swords; strongest obtainable: damage %d, crit %d; Relentless Zen %d / %d -> %s'
-          % (len(swords), best, best_crit, zen, zen_crit, 'STRONGEST' if ok else 'NOT the strongest'))
-    return 0 if ok else 1
+    all_ok = True
+    for anim, zen_fk, yaml_name in RELENTLESS:
+        kind = {ONE_HAND_SWORD: 'one-handed', TWO_HAND_SWORD: 'two-handed'}[anim]
+        mine = {fk: r for fk, r in swords.items() if r['anim'] == anim}
+        ranked = sorted(mine.items(), key=lambda kv: (-kv[1]['damage'], -kv[1].get('crit_damage', 0)))
+        print('\n=== %s swords ===' % kind)
+        print('%-44s %-40s %4s %4s %5s %5s %s' % ('FormKey', 'EditorID', 'dmg', 'crit', 'speed', 'reach', 'winner'))
+        for playable in (True, False):
+            print('--- %s ---' % ('playable' if playable else 'non-playable'))
+            n = 0
+            for fk, r in ranked:
+                if r['nonplayable'] == (not playable):
+                    print('%-44s %-40s %4d %4s %5s %5s %s%s' % (fk, r['edid'][:40], r['damage'], r.get('crit_damage', '-'),
+                                                             r['speed'], r['reach'], r['chain'][-1],
+                                                             ' [ench]' if r['enchanted'] else ''))
+                    n += 1
+                    if n >= 25:
+                        break
+        rivals = [r for fk, r in mine.items() if obtainable(r) and fk not in {z for _, z, _ in RELENTLESS}]
+        best = max((r['damage'] for r in rivals), default=0)
+        best_crit = max((r.get('crit_damage', 0) for r in rivals), default=0)
+        zen, zen_crit = zen_stats(yaml_name)
+        ok = zen > best and zen_crit > best_crit
+        all_ok = all_ok and ok
+        print('%d %s swords; strongest other obtainable: damage %d, crit %d; Relentless %d / %d -> %s'
+              % (len(mine), kind, best, best_crit, zen, zen_crit, 'STRONGEST' if ok else 'NOT the strongest'))
+    return 0 if all_ok else 1
 
 
 if __name__ == '__main__':

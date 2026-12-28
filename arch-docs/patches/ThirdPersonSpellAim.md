@@ -1,5 +1,15 @@
 # ThirdPersonSpellAim → Hit Where You Aim + SmoothCam settings
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** third-party Hit Where You Aim + `Zenderal - Settings`' `SmoothCam.json`
+- **Block:** none
+
+Third-person spells missed the crosshair, most up close (Consecrate Dead's 10-unit beam passed over corpses): the engine fires from the left hand's `LMag` node parallel to the camera's forward, which starts ~130 units away (traced). SmoothCam can't fix it (its projectile fix is arrows only; its 3D magic crosshair only moves the crosshair). HWYA re-aims each projectile at the crosshair point; it needs SmoothCam's `use3DBowAimCrosshair`/`use3DMagicCrosshair` **false**, so a SmoothCam preset load must not turn them back on. Verified in game
+
 **Ships:** nothing of ours. The fix is the third-party mod
 [Hit Where You Aim](https://www.nexusmods.com/skyrimspecialedition/mods/193960) (Tossapon, 1.1.2,
 GPL-3, [source](https://github.com/tossaponk/HitWhereYouAim)), MO2 mod
@@ -52,6 +62,15 @@ correction + target leading on, `MCM/Config/HitWhereYouAim/settings.ini`).
 
 Backups: `E:\Zenderal-backups\SmoothCamMagicCrosshair\` (the original `SmoothCam.json`, and the
 one with the magic crosshair on).
+
+**It came back on (found 2026-12-06).** `Settings`' `SmoothCam.json` read `use3DBowAimCrosshair: true` again, and
+every SmoothCam preset that wins in the list turns it on (`SmoothCamPreset1.json` Apostate, `2` Veldun fomod files,
+`3` Hellblade; Taz's and Vagabond's too). Loading a preset or saving SmoothCam's menu after one undoes this fix: the
+third-person musket/bow dot moved off the screen centre where HWYA sends the shots
+([`MusketHandling`](MusketHandling.md) section 5). `Zenderal - Settings/SKSE/Plugins/` now also ships copies of the
+three winning presets with both 3D crosshairs `false` (nothing else changed, asserted by the script that wrote them);
+Settings outranks every preset mod. If a preset mod is added or updated, copy its preset over again with the two keys
+off. Backup of the `true` file: `E:/Zenderal-backups/2026-12-06-smoothcam-3d-crosshair/`.
 
 ## Status
 

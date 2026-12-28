@@ -1,0 +1,19 @@
+FormKey: 0042E6:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_GlowMorala
+Name:
+  TargetLanguage: English
+  Value: 'Morala''s Light'
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- Recover
+- NoDuration
+Archetype:
+  MutagenObjectType: MagicEffectLightArchetype
+  Association: 0042DC:Zenderal - Fog Wood.esp
+SkillUsageMultiplier: 1
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: 'The fog lights a dead god from within.'

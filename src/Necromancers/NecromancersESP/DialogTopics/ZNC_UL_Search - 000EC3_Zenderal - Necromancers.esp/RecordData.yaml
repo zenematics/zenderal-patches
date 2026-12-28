@@ -1,0 +1,9 @@
+FormKey: 000EC3:Zenderal - Necromancers.esp
+EditorID: ZNC_UL_Search
+Name:
+  TargetLanguage: English
+  Value: ZNC_UL_Search
+Quest: 000EC0:Zenderal - Necromancers.esp
+Category: Detection
+Subtype: AlertIdle
+SubtypeName: ALIL

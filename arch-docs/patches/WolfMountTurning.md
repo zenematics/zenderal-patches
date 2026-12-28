@@ -1,5 +1,15 @@
 # WolfMountTurning
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Wolf Mount Turning.esp`
+- **Block:** none
+
+Father Shadow (Shadow of Transience mount, race `HorseFluteWolfMountRace 0450F7`) only ran straight: a ridden mount moves on the MOVT its graph names (`Wolf_Default_MT 055D28` / `Wolf_Run_MT 0EA64B`), and EGO's copies have turn-while-moving 0 (stock 360 °/s). **Owns** `0450F7`: EGO's record + race-only `MTYP`/`SPED` overrides (radians; Spriggit `MovementTypes`, `Unknown` = while moving); wild wolves keep EGO's. Load after EGO. Generated (`tools/01`, checked by `02-verify`). Horse MOVTs untouched. Verified in game 2026-11-12
+
 - **Source:** `src/WolfMountTurning/` (generated: `tools/01-build-wolf-mount-turning.py`; `tools/00-scan-mount-movement.py`
   shows who wins the mount races and movement types; `tools/02-verify.py` checks the build against the live winner)
 - **Ships:** `Zenderal - Wolf Mount Turning.esp` (ESL, HEDR 1.7, masters Skyrim/Update/FS only). Deployed 2026-11-12 as

@@ -1,0 +1,14 @@
+FormKey: 0042DD:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_ManifestLightIrlanda
+Time: -1
+Radius: 1000
+Color: '#00FFFFFF'
+Flags:
+- Flicker
+FalloffExponent: 1
+FOV: 90
+NearClip: 1.1689
+FlickerPeriod: 1
+FlickerIntensityAmplitude: 0.25
+FlickerMovementAmplitude: 1
+FadeValue: 2.0

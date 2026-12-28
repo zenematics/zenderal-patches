@@ -1,5 +1,15 @@
 # HighPolyDefaultHeads
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - High Poly Default Heads.esp`
+- **Block:** none
+
+The 18 vanilla humanoid head parts (`Male/FemaleHead*`) use High Poly Head's mesh + 3 .tri (Enderal's record, only the 4 paths swapped), so Enderal's presets (all vanilla heads) start high-poly and the list's HPH-fitted beards fit — the head poked through their stubble shells (chin patches). Masters only Skyrim.esm; needs HPH's files. Generated. **Retired 2026-10-25 for [`HighPolyPlayerHead`](HighPolyPlayerHead.md): hard-froze the game; freeze gone with it off (verified in game)** (facegen NPCs keep their 898-vert baked mesh but take the HDPT's 3598-vert HPH .tri morphs; MQP03 temple corpse). Never ship vanilla HDPTs with a new topology without regenerating facegen
+
 - **Source:** `src/HighPolyDefaultHeads/` (generated: `tools/01-build-high-poly-default-heads.py`, from
   `reference/mods/HighPolyHead` = Spriggit serialize of `High Poly Head.esm`)
 - **Ships:** `Zenderal - High Poly Default Heads.esp` (ESL, HEDR 1.7, masters `Skyrim.esm` only)

@@ -1,0 +1,26 @@
+FormKey: 000920:Zenderal - Pathless Hand.esp
+EditorID: PHByeI8
+Flags:
+  Flags:
+  - Random
+  - RandomEnd
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Off you go. Bring back something I can boast about.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 0008A2:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1

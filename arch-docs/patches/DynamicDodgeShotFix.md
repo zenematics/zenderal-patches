@@ -1,5 +1,15 @@
 # DynamicDodgeShotFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Dynamic Dodge Shot Fix.esp`
+- **Block:** none
+
+Re-parents `BowDodge` so it fires
+
 > Moved out of `CLAUDE.md` on 2026-10-13. Text is verbatim; `[verified]` marks and dates are as originally recorded.
 
 - **Source:** `src/DynamicDodgeShotFix/`

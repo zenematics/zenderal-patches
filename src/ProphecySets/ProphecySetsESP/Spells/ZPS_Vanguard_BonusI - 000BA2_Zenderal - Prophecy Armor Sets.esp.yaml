@@ -1,0 +1,18 @@
+FormKey: 000BA2:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_Vanguard_BonusI
+Name:
+  TargetLanguage: English
+  Value: 'Vanguard: Set Bonus (I)'
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'Increases Stamina by 40 points.'
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Ability
+CastType: ConstantEffect
+Effects:
+- BaseEffect: 049507:Skyrim.esm
+  Data:
+    Magnitude: 40

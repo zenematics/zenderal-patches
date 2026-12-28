@@ -1,7 +1,8 @@
 """Check the three stances without the game: High (F1), Mid (F2) and Low (F3), each = untouched sources +
 `Zenderal - Stance Overlays`. Fails if the shelved LSdF High mod is enabled alongside.
 
-  - Gating: every enabled submod starts with its stance's perk and the player (and the weapon drawn where its author
+  - Gating: every enabled submod starts with its stance's perk and the player, or a member of the stance's
+    npc_factions (01's who_conds) (and the weapon drawn where its author
     asks or it holds the sheathed sprint mt_sprintforward; NOT IsSprinting where it holds any sprint clip, since the
     list's sprint mods own the sprint); every submod folder of every source
     has an overlay user.json (a folder without one would run on its own conditions: NPCs, all stances), and the
@@ -120,9 +121,9 @@ def _overlap_hands(a, b, st0):
     return False
 
 
-def gate_ok(conds, perk):
-    """Perk, player, weapon pairs, then only FHR exceptions (negated) - or, for a directional addon, one direction
-    gate first (01's direction_cond)."""
+def gate_ok(conds, st):
+    """Perk and player (01's who_conds: or a member of the stance's npc_factions), weapon pairs, then only FHR
+    exceptions (negated) - or, for a directional addon, one direction gate first (01's direction_cond)."""
     rest = conds[3:]
     if rest and (rest[0] in DIRECTION_GATES or rest[0] == ov.IN_COMBAT):    # an addon's or an in-combat guard's gate
         rest = rest[1:]
@@ -130,10 +131,8 @@ def gate_ok(conds, perk):
         rest = rest[1:]
     if rest and rest[0] == ov.IS_DRAWN:
         rest = rest[1:]
-    return (conds[0]['condition'] == 'HasPerk' and conds[0]['Perk']['formID'] == perk
-            and conds[0]['Perk']['pluginName'] == ss.STANCES_ESP
-            and conds[1]['condition'] == 'IsActorBase' and conds[1]['Actor base']['formID'] == '7'
-            and not conds[1].get('negated') and not conds[2].get('negated')
+    return (conds[:2] == ov.who_conds(st)
+            and not conds[2].get('negated')
             and all(x.get('negated') for x in rest))
 
 
@@ -204,7 +203,7 @@ def main():
                         print(f'{label}: disabled without the never-true lock')
                         leaks += 1
                     continue
-                if not gate_ok(cfg['conditions'], st['perk']):
+                if not gate_ok(cfg['conditions'], st):
                     print(f'{label}: gating wrong')
                     leaks += 1
                     continue

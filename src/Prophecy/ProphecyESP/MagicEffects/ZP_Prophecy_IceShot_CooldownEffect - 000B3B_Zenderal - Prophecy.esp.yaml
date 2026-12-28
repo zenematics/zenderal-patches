@@ -14,4 +14,4 @@ CastingSoundLevel: Silent
 Sounds: []
 Description:
   TargetLanguage: English
-  Value: 'Ice Shot can be used again in <dur> seconds.'
+  Value: "Ice Shot can be used again in <dur> seconds."

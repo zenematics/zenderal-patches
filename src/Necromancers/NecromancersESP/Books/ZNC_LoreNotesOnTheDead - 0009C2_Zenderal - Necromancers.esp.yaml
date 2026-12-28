@@ -1,0 +1,21 @@
+FormKey: 0009C2:Zenderal - Necromancers.esp
+EditorID: ZNC_LoreNotesOnTheDead
+ObjectBounds:
+  First: -6, -9, 0
+  Second: 6, 8, 1
+Name:
+  TargetLanguage: English
+  Value: 'Notes on the Questioned Dead'
+Model:
+  File: Clutter\Books\JournalMiner.nif
+  Data: 0x020000000000000000000000
+BookText:
+  TargetLanguage: English
+  Value: "<font face='$HandwrittenFont'>Notes on the Questioned Dead\n\nThe bones under the old fields are older than any record in Ark's archives. The archivists would call that impossible. The bones do not care.\n\nEleven questioned so far this season. Soldiers, mostly. A smith. A girl who carried water for an army. Different centuries, if their clothes and their teeth are anything to go by.\n\nWhat they share:\n\n- Every one followed someone. Never a king or a lord. Someone who \"heard them in sleep\".\n\n- Every one speaks of a sickness of the mind before the end. Neighbour against neighbour. Red.\n\n- Every one stops talking at the same point in the story, as though a door closes on it.\n\n- Not one of them knows what came after. They were never told. I do not think anyone is ever told.\n\nThe Soulspeaker says the pattern is the point. I say a pattern needs a hand to draw it. She told me to keep that thought in camp, where it belongs.\n\nFor the next night: who did the one they followed answer to?"
+Keywords:
+- 0937A2:Skyrim.esm
+Teaches:
+  MutagenObjectType: BookTeachesNothing
+Value: 24
+Weight: 1
+InventoryArt: 01542E:Skyrim.esm

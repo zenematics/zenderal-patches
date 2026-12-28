@@ -1,0 +1,19 @@
+FormKey: 004258:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_B_ResistShock
+Name:
+  TargetLanguage: English
+  Value: 'Lightborn Shock Resistance'
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- Recover
+- NoDuration
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: ResistShock
+SkillUsageMultiplier: 1
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''

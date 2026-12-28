@@ -1,0 +1,14 @@
+FormKey: 03D11C:Skyrim.esm
+EditorID: FXFireSconceMediumLPSD
+Type: Standard
+Category: 071E63:Skyrim.esm
+SoundFiles:
+- fx\fx\fire\sconcemedium\FX_Fire_SconceMedium_03_LP.wav
+- fx\fx\fire\sconcemedium\FX_Fire_SconceMedium_02_LP.wav
+- fx\fx\fire\sconcemedium\FX_Fire_SconceMedium_01_LP.wav
+OutputModel: 07E5DC:Skyrim.esm
+LoopAndRumble:
+  Unknown: 1
+  Loop: Loop
+Priority: 128
+StaticAttenuation: 10

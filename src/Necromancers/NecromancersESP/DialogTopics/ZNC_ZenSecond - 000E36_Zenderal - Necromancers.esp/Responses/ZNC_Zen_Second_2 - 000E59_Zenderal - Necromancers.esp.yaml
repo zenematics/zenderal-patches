@@ -1,0 +1,49 @@
+FormKey: 000E59:Zenderal - Necromancers.esp
+EditorID: ZNC_Zen_Second_2
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZNC_ZenLineInfo
+    Properties:
+    - MutagenObjectType: ScriptIntProperty
+      Name: Gate
+      Data: 15
+  ScriptFragments:
+    MutagenObjectType: ScriptFragments
+    FileName: ZNC_ZenLineInfo
+    OnBegin:
+      ExtraBindDataVersion: 1
+      ScriptName: ZNC_ZenLineInfo
+      FragmentName: Fragment_0
+    OnEnd:
+      ExtraBindDataVersion: 1
+      ScriptName: ZNC_ZenLineInfo
+      FragmentName: Fragment_1
+Flags:
+  Flags:
+  - Random
+  - RandomEnd
+PreviousDialog: 000E58:Zenderal - Necromancers.esp
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Count them as they fall. I count them every night.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000E10:Zenderal - Necromancers.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000E1D:Zenderal - Necromancers.esp
+  ComparisonValue: 15

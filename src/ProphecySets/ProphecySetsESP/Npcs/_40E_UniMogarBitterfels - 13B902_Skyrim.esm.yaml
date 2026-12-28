@@ -1,0 +1,213 @@
+FormKey: 13B902:Skyrim.esm
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
+EditorID: _40E_UniMogarBitterfels
+SkyrimMajorRecordFlags:
+- Compressed
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _00E_CombatSoundtrackScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_Music_Combat_Regular
+      Object: 0773F1:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ActorTypeBoss
+      Object: 090CA9:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerLevel
+      Object: 012595:Skyrim.esm
+  - Name: _00E_EPOnDeath
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BlameSpellKeyword
+      Object: 05BD16:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: EPFaction
+      Object: 039DCE:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerRef
+      Object: 000014:Skyrim.esm
+    - MutagenObjectType: ScriptIntProperty
+      Name: RewardExp
+      Data: 360
+  - Name: _00E_Game_OorbayaSpawnSC
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_MQ11c_RyneusTransformExplosion
+      Object: 092A5A:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_NPCMagicAnomalyScreamM
+      Object: 0E48F2:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_NPCOorbaya_RoarM
+      Object: 096486:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _01E_Oorbaya
+      Object: 08D8D4:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DefaultAshPile1
+      Object: 00001B:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ShockDisintegrate01FXS
+      Object: 0D22FB:Skyrim.esm
+ObjectBounds:
+  First: -22, -14, 0
+  Second: 22, 14, 128
+Configuration:
+  MagickaOffset: 350
+  StaminaOffset: 200
+  Level:
+    MutagenObjectType: NpcLevel
+    Level: 40
+  SpeedMultiplier: 100
+  DispositionBase: 35
+  HealthOffset: 575
+Factions:
+- Faction: 014C6F:Skyrim.esm
+  Fluff: 0x000000
+- Faction: 139A1F:Skyrim.esm
+  Fluff: 0x000000
+DeathItem: 000BC9:Zenderal - Prophecy Armor Sets.esp
+Voice: 09843B:Skyrim.esm
+Race: 013744:Skyrim.esm
+ActorEffect:
+- 0BB969:Skyrim.esm
+- 101064:Skyrim.esm
+- 13CB1D:Skyrim.esm
+AttackRace: 013744:Skyrim.esm
+Perks:
+- Perk: 001D7F:Enderal SE - Gameplay Overhaul.esp
+  Rank: 1
+  Fluff: 0x000000
+Items:
+- Item:
+    Item: 029B85:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 12E361:Skyrim.esm
+    Count: 1
+AIData:
+  Confidence: Foolhardy
+  EnergyLevel: 50
+  Mood: Angry
+  Assistance: HelpsAllies
+  AggroRadiusBehavior: True
+  Attack: 1500
+Keywords:
+- 090CA9:Skyrim.esm
+Class: 01E7D0:Skyrim.esm
+Name:
+  TargetLanguage: English
+  Value: Mogar Bitterstone
+PlayerSkills:
+  SkillValues:
+  - Key: OneHanded
+    Value: 25
+  - Key: TwoHanded
+    Value: 25
+  - Key: Archery
+    Value: 15
+  - Key: Block
+    Value: 20
+  - Key: Smithing
+    Value: 20
+  - Key: HeavyArmor
+    Value: 21
+  - Key: LightArmor
+    Value: 20
+  - Key: Pickpocket
+    Value: 15
+  - Key: Lockpicking
+    Value: 15
+  - Key: Sneak
+    Value: 15
+  - Key: Alchemy
+    Value: 15
+  - Key: Speech
+    Value: 20
+  - Key: Alteration
+    Value: 15
+  - Key: Conjuration
+    Value: 15
+  - Key: Destruction
+    Value: 23
+  - Key: Illusion
+    Value: 25
+  - Key: Restoration
+    Value: 18
+  - Key: Enchanting
+    Value: 15
+  SkillOffsets:
+  - Key: OneHanded
+    Value: 15
+  - Key: TwoHanded
+    Value: 0
+  - Key: Archery
+    Value: 0
+  - Key: Block
+    Value: 15
+  - Key: Smithing
+    Value: 0
+  - Key: HeavyArmor
+    Value: 15
+  - Key: LightArmor
+    Value: 15
+  - Key: Pickpocket
+    Value: 0
+  - Key: Lockpicking
+    Value: 0
+  - Key: Sneak
+    Value: 0
+  - Key: Alchemy
+    Value: 0
+  - Key: Speech
+    Value: 0
+  - Key: Alteration
+    Value: 20
+  - Key: Conjuration
+    Value: 20
+  - Key: Destruction
+    Value: 30
+  - Key: Illusion
+    Value: 34
+  - Key: Restoration
+    Value: 20
+  - Key: Enchanting
+    Value: 0
+  Health: 118
+  Magicka: 80
+  Stamina: 77
+HeadParts:
+- 0513F7:Skyrim.esm
+- 0C7122:Skyrim.esm
+- 0F5009:Skyrim.esm
+- 0F6F85:Skyrim.esm
+HairColor: 0A0431:Skyrim.esm
+CombatStyle: 03BE1C:Skyrim.esm
+NAM5: 255
+Height: 1
+Weight: 50
+SoundLevel: Normal
+DefaultOutfit: 13B900:Skyrim.esm
+TextureLighting: '#00706156'
+FaceMorph:
+  NoseLongVsShort: 0.44
+  JawNarrowVsWide: 0.4
+  CheeksUpVsDown: -0.4
+  CheeksForwardVsBack: -0.4
+  BrowsUpVsDown: 0.8
+  LipsUpVsDown: 0.8
+  LipsInVsOut: 0.4
+  ChinUnderbiteVsOverbite: 0.4
+FaceParts:
+  Nose: 16
+  Eyes: 14
+  Mouth: 7
+TintLayers:
+- Index: 2
+  Color: '#00212B52'
+  InterpolationValue: 0.34
+  Preset: 75
+MajorFlags:
+- 0x40000

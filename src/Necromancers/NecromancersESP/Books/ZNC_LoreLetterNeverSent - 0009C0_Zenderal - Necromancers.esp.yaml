@@ -1,0 +1,22 @@
+FormKey: 0009C0:Zenderal - Necromancers.esp
+EditorID: ZNC_LoreLetterNeverSent
+ObjectBounds:
+  First: -8, -5, 0
+  Second: 8, 5, 0
+Name:
+  TargetLanguage: English
+  Value: 'Letter, Never Sent'
+Model:
+  File: Clutter\Books\NoteBloodstained01.nif
+  Data: 0x020000000000000000000000
+BookText:
+  TargetLanguage: English
+  Value: "<font face='$HandwrittenFont'>Tamsin,\n\nYou'll have heard I left the farm. Don't believe what Father tells the neighbours. I'm not dead and I haven't gone mad, though some nights I wonder about the second.\n\nThey found me after the fever took Grandmother. I sat by her grave three nights running, and on the third she answered. Not in words. In cold. The Phasmalists felt it from a hill away. They said I had the ear for it.\n\nI've learned to listen properly now. The dead out here are old, Tamsin. Older than the farm, older than Ark's walls. And they all tell the same story, as if they had learned it by heart.\n\nI can't write you what the story is. The Second reads our letters before they leave camp, and anyway I don't think you would sleep.\n\nOnly this: if you ever start dreaming of a place you have never been, don't tell the priests. Come and find us.\n\nI don't think this letter will be sent either.\n\nYour brother"
+PickUpSound: 0C7A54:Skyrim.esm
+PutDownSound: 0C7A56:Skyrim.esm
+Keywords:
+- 0937A2:Skyrim.esm
+Type: NoteOrScroll
+Teaches:
+  MutagenObjectType: BookTeachesNothing
+InventoryArt: 01541C:Skyrim.esm

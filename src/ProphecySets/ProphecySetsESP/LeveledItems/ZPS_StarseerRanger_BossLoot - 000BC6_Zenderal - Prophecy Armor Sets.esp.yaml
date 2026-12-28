@@ -1,0 +1,29 @@
+FormKey: 000BC6:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_StarseerRanger_BossLoot
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 000913:Zenderal - Prophecy Armor Sets.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000914:Zenderal - Prophecy Armor Sets.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000912:Zenderal - Prophecy Armor Sets.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000910:Zenderal - Prophecy Armor Sets.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000915:Zenderal - Prophecy Armor Sets.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000911:Zenderal - Prophecy Armor Sets.esp
+    Count: 1

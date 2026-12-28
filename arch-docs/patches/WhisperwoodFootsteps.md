@@ -1,5 +1,15 @@
 # WhisperwoodFootsteps
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Whisperwood Footsteps.esp`
+- **Block:** none
+
+Footsteps on the Whisperwood soil: base Enderal gave its two dirt LTEX `_00E_PilzwaldDirt 016680` / `_Fern 02142D` `MaterialOrganicLarge 0D309F` (flesh), which no footstep impact set maps (base or Audio Overhaul), so they were silent even in stock Enderal. Both → `MaterialDirt 012F38`, nothing else changed. Live copy in Patch Collection. Generated. Unverified in game
+
 - **Source:** `src/WhisperwoodFootsteps/` (generated: `tools/01-build-whisperwood-footsteps.py`)
 - **Ships:** `Zenderal - Whisperwood Footsteps.esp` (ESL, HEDR 1.7, 2 overrides, masters only Skyrim.esm), inside
   `Zenderal - Patch Collection`

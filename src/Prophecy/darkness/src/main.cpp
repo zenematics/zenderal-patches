@@ -66,6 +66,11 @@ namespace
 		// Draining Shroud (1.3.0): each absorb tick of its cloak proc on an enemy is a step towards a point of Darkness
 		RE::FormID         shroudProc{ 0 };
 		int                shroudTicksPerPoint{ 4 };
+		// Set of the Veilwalker (1.6.0, 2026-11-19): with setPieces of it worn (Prophecy's ZP_SetCount_Shadow, written by
+		// Enderal's _00E_ArmorSetScript) Darkness gathers setGatherMult as fast, in the dark and from Draining Shroud
+		RE::TESGlobal*     setCount{ nullptr };
+		int                setPieces{ 4 };
+		double             setGatherMult{ 1.5 };
 		// the meter: Oxygen Meter 2's movie, our own copy of its menu (setLocation's arguments, two colours)
 		double             meterX{ 50.0 }, meterY{ 21.0 }, meterRot{ 0.0 }, meterXScale{ 50.0 }, meterYScale{ 50.0 };
 		double             meterBar{ 0x2A1A5E }, meterFlash{ 0x6B48C8 };
@@ -184,6 +189,13 @@ namespace
 				c.shroudProc = proc->GetFormID();
 			}
 			c.shroudTicksPerPoint = std::max(1, sh["ticksPerPoint"].get<int>());
+		}
+		if (j.contains("set")) {
+			auto& s = j["set"];
+			c.setCount = Lookup<RE::TESGlobal>(plugin, s["global"], "Veilwalker set counter");
+			c.setPieces = s["pieces"].get<int>();
+			c.setGatherMult = s["gatherMult"].get<double>();
+			SKSE::log::info("Veilwalker set: Darkness gathers x{} with {} pieces", c.setGatherMult, c.setPieces);
 		}
 		if (j.contains("meter")) {
 			auto& m = j["meter"];
@@ -555,8 +567,14 @@ namespace
 	std::map<RE::FormID, Clock::time_point> g_shroudHits;
 	constexpr double  kShroudDedupe = 0.9;
 	constexpr double  kShroudHoldsDrain = 1.5;   // light does not drain Darkness this long after a tick
-	int               g_shroudTicks = 0;
+	double            g_shroudTicks = 0.0;   // 1.6.0: a double, the Veilwalker set counts a tick as setGatherMult
 	Clock::time_point g_lastShroudTick{};
+
+	double SetGather()
+	{
+		const auto* g = g_cfg.setCount;
+		return g && g->value >= static_cast<float>(g_cfg.setPieces) ? g_cfg.setGatherMult : 1.0;
+	}
 
 	void ShroudTick(RE::Actor* a_target)
 	{
@@ -567,8 +585,9 @@ namespace
 		}
 		last = now;
 		g_lastShroudTick = now;
-		if (++g_shroudTicks >= g_cfg.shroudTicksPerPoint) {
-			g_shroudTicks = 0;
+		g_shroudTicks += SetGather();
+		if (g_shroudTicks >= g_cfg.shroudTicksPerPoint) {
+			g_shroudTicks = 0.0;
 			if (g_dark < g_cfg.max) {
 				SetDarkness(g_dark + 1, fmt::format("Draining Shroud on {:08X}", a_target->GetFormID()));
 			}
@@ -827,7 +846,7 @@ namespace
 		if (step != g_cfg.fill.end()) {
 			g_drainTimer = 0.0;
 			const bool veil = g_cfg.veilEffect && player->AsMagicTarget()->HasMagicEffect(g_cfg.veilEffect);
-			g_fillTimer += dt * (veil ? g_cfg.veilMult : 1.0);
+			g_fillTimer += dt * (veil ? g_cfg.veilMult : 1.0) * SetGather();
 			if (g_fillTimer >= step->second) {
 				g_fillTimer = 0.0;
 				if (g_dark < g_cfg.max) {
@@ -908,7 +927,7 @@ namespace
 SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse);
-	SKSE::log::info("ZenProphecyDarkness 1.5.2 loading, runtime {}", REL::Module::get().version().string());
+	SKSE::log::info("ZenProphecyDarkness 1.6.0 loading, runtime {}", REL::Module::get().version().string());
 	REL::Relocation<std::uintptr_t> spellVtbl{ RE::VTABLE_SpellItem[0] };
 	AdjustCost::func = spellVtbl.write_vfunc(0x63, AdjustCost::thunk);
 	REL::Relocation<std::uintptr_t> casterVtbl{ RE::VTABLE_ActorMagicCaster[0] };

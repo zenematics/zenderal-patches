@@ -1,0 +1,23 @@
+FormKey: 000A42:Zenderal - Pathless Hand.esp
+EditorID: PH1BarkWaitI
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Splendid. I''ll wait in the bar. Near the door. With my back to a wall.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 000998:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1

@@ -1,0 +1,10 @@
+FormKey: 000853:Zenderal - Necromancers.esp
+EditorID: ZNC_DKWarAxe1P
+FormVersion: 39
+Model:
+  File: LeiteUHTDKmeshes\weapons\waraxe.nif
+  Data: '[]'
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

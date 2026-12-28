@@ -1,0 +1,72 @@
+FormKey: 069CEF:Skyrim.esm
+EditorID: _00E_Class_Trickster_P09_MasterThief
+Version2: 5
+VirtualMachineAdapter:
+  Scripts:
+  - Name: PRKF_ZEN_PO_SeenThisBefore_00069CEF
+  ScriptFragments:
+    FileName: PRKF_ZEN_PO_SeenThisBefore_00069CEF
+    Fragments:
+    - Unknown2: 1
+      ScriptName: PRKF_ZEN_PO_SeenThisBefore_00069CEF
+      FragmentName: Fragment_0
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: 'Trickster: Master Thief'
+  - Language: German
+    String: Der ausgewählte Datenträger ist nicht mehr verfügbar. Wähle beim nächsten Speichern einen anderen Datenträger aus. Bis dahin ist das automatische Speichern deaktiviert.
+  - Language: Spanish
+    String: El dispositivo de almacenamiento que has seleccionado ya no se encuentra disponible. Tendrás que seleccionar un nuevo dispositivo la siguiente vez que quieras guardar. Hasta entonces, se deshabilitará el guardado automático.
+  - Language: Italian
+    String: Il dispositivo di memorizzazione selezionato non è più disponibile. Seleziona un nuovo dispositivo la prossima volta che salvi. Fino ad allora il salvataggio automatico è disattivato.
+  - Language: Polish
+    String: Wybrane urządzenie magazynujące nie jest już dostępne. Wybierz inne przy kolejnym zapisie. Do tego czasu automatyczny zapis będzie wyłączony.
+  - Language: Russian
+    String: Устройство хранения, выбранное вами, недоступно. При следующем сохранении выберите другое устройство. Автосохранение временно отключено.
+  - Language: French
+    String: Le périphérique de stockage sélectionné n'est plus disponible. Vous devrez en sélectionner un autre lors de votre prochaine sauvegarde. D'ici là, la sauvegarde automatique est désactivée.
+  - Language: Japanese
+    String: 選択したストレージ機器が存在しません。次に保存する時は別のストレージ機器を選択する必要があります。それまでは、オートセーブ機能がオフになります。
+  - Language: Chinese
+    String: '诡计师: 盗贼大师'
+  - Language: Korean
+    String: '재주꾼: 대도둑'
+Description:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: Master locks can now be picked and all locks are 35 percent easier to pick. Your arrows often stagger opponents (excluding the largest ones).
+  - Language: Chinese
+    String: 现在你可以尝试撬开大师锁，所有锁头的撬锁难度降低35%。你的弓箭经常会导致敌人失衡(大型敌人不受影响)。
+  - Language: Korean
+    String: 이제 달인 수준의 자물쇠를 딸 수 있으며 모든 수준의 자물쇠 따기가 35% 더 쉬워집니다. 활 공격이 가끔 적을 비틀거리게 합니다. (대형 몬스터 제외)
+NumRanks: 3
+Playable: True
+Effects:
+- MutagenObjectType: PerkAbilityEffect
+  Ability: 06C0F4:Skyrim.esm
+- MutagenObjectType: PerkEntryPointModifyValue
+  EntryPoint: ModLockpickSweetSpot
+  PerkConditionTabCount: 2
+  Modification: Multiply
+  Value: 1.35
+- MutagenObjectType: PerkEntryPointAddActivateChoice
+  Conditions:
+  - RunOnTabIndex: 1
+    Conditions:
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: GetLockedConditionData
+      ComparisonValue: 1
+    - MutagenObjectType: ConditionFloat
+      CompareOperator: LessThanOrEqualTo
+      Data:
+        MutagenObjectType: GetLockLevelConditionData
+      ComparisonValue: 75
+  ButtonLabel:
+    TargetLanguage: English
+    Value: Bypass Lock
+  EntryPoint: Activate
+  PerkConditionTabCount: 2

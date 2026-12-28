@@ -98,7 +98,7 @@ Per tree, with class, is in the catalog; the combat trees in short:
   perks rely on vanilla attack-type keywords firing on the race's attack data — **must be tested in
   game** with this list's combat stack before relying on any of them.
 - **`OnHit` scripts.** 36 Ordinator scripts use `OnHit`, where the "weapon" parameter is the hit
-  *source* and FHR makes it a Spell on every blow (see the `OnHit` gotcha in `CLAUDE.md`).
+  *source* and FHR makes it a Spell on every blow (see the `OnHit` trap in [`../workspace/traps.md`](../workspace/traps.md)).
 - **Timed block / stagger / poise.** The list already has a timed-block mechanic and Chocolate Poise;
   Ordinator's Block tree and its stagger/knockdown perks would double up.
 - **Shouts.** Enderal delivers *talents* through the shout machinery, so Ordinator's "when you
@@ -112,7 +112,7 @@ Per tree, with class, is in the catalog; the combat trees in short:
 
 The picked perks get their **own perk tree**, opened by a **Prophecy** power and drawn by Custom
 Skills Framework, paid for with a separate **Prophecy points** currency. Prototype: `src/Prophecy/`
-(see its row in `CLAUDE.md`). The three options below were the alternatives considered.
+(see its doc in `../patches/`). The three options below were the alternatives considered.
 
 ## Alternatives considered: where would cherry-picked perks live?
 

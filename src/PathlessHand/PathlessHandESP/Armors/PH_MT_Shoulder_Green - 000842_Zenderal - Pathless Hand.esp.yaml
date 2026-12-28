@@ -1,0 +1,38 @@
+FormKey: 000842:Zenderal - Pathless Hand.esp
+EditorID: PH_MT_Shoulder_Green
+MajorFlags:
+- NonPlayable
+Name:
+  TargetLanguage: English
+  Value: 'Pathless Hand Shoulder'
+WorldModel:
+  Male:
+    Model:
+      File: Fafny stash\Master Thief\GO_Shoulder.nif
+      Data: 0x020000000000000000000000
+      AlternateTextures:
+      - Name: Shoulder_Armor
+        NewTexture: 00083B:Zenderal - Pathless Hand.esp
+        Index: 1
+      - Name: Belts2
+        NewTexture: 00083B:Zenderal - Pathless Hand.esp
+  Female:
+    Model:
+      File: Fafny stash\Master Thief\GO_Shoulder.nif
+      Data: 0x020000000000000000000000
+      AlternateTextures:
+      - Name: Shoulder_Armor
+        NewTexture: 00083B:Zenderal - Pathless Hand.esp
+        Index: 1
+      - Name: Belts2
+        NewTexture: 00083B:Zenderal - Pathless Hand.esp
+BodyTemplate:
+  FirstPersonFlags:
+  - 0x10000000
+  ActsLike44: True
+Race: 000019:Skyrim.esm
+Armature:
+- 000843:Zenderal - Pathless Hand.esp
+Value: 25
+Weight: 1
+ArmorRating: 9

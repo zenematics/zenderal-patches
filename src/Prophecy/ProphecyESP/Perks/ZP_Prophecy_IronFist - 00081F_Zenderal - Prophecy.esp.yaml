@@ -38,3 +38,34 @@ Effects:
   PerkConditionTabCount: 3
   ActorValue: Stamina
   Value: 0.10
+- MutagenObjectType: PerkEntryPointModifyActorValue
+  Priority: 250
+  Conditions:
+  - Conditions:
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: HasPerkConditionData
+        Perk: 000808:Zenderal - Prophecy.esp
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: GetEquippedItemTypeConditionData
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: GetEquippedItemTypeConditionData
+        ItemSource: Right
+    - MutagenObjectType: ConditionFloat
+      CompareOperator: GreaterThanOrEqualTo
+      Data:
+        MutagenObjectType: GetGlobalValueConditionData
+        Global: 000B7F:Zenderal - Prophecy.esp
+      ComparisonValue: 3
+  - RunOnTabIndex: 2
+    Conditions:
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: GetIsIDConditionData
+        Object: 000007:Skyrim.esm
+  EntryPoint: ModAttackDamage
+  PerkConditionTabCount: 3
+  ActorValue: Stamina
+  Value: 0.05

@@ -1,0 +1,49 @@
+FormKey: 000A45:Zenderal - Pathless Hand.esp
+EditorID: PH2Ben01I1
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+LinkTo:
+- 000A47:Zenderal - Pathless Hand.esp
+- 000A4A:Zenderal - Pathless Hand.esp
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'The casket? Ah. Sit. The house belongs to a Sublime who keeps more locks than friends.'
+  ScriptNotes: ''
+  Edits: ''
+- EmotionValue: 50
+  ResponseNumber: 2
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'It''ll be upstairs. The precious things are always upstairs. Makes them feel above it all.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 0008A2:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetStageConditionData
+    Quest: 000988:Zenderal - Pathless Hand.esp
+  ComparisonValue: 10
+- MutagenObjectType: ConditionFloat
+  CompareOperator: LessThan
+  Data:
+    MutagenObjectType: GetStageConditionData
+    Quest: 000988:Zenderal - Pathless Hand.esp
+  ComparisonValue: 20

@@ -1,0 +1,175 @@
+FormKey: 0009C1:Zenderal - Pathless Hand.esp
+EditorID: PH_MarkSmuggler
+ObjectBounds:
+  First: -22, -14, 0
+  Second: 22, 14, 128
+Configuration:
+  Flags:
+  - Unique
+  - Essential
+  - AutoCalcStats
+  Level:
+    MutagenObjectType: NpcLevel
+    Level: 35
+  SpeedMultiplier: 100
+  DispositionBase: 35
+  TemplateFlags:
+  - Traits
+Factions:
+- Faction: 0009BB:Zenderal - Pathless Hand.esp
+  Fluff: 0x000000
+CrimeFaction: 137A04:Skyrim.esm
+Voice: 137A1B:Skyrim.esm
+Template: 103563:Skyrim.esm
+Race: 013741:Skyrim.esm
+Items:
+- Item:
+    Item: 019E82:Skyrim.esm
+    Count: 1
+AIData:
+  Aggression: Unaggressive
+  Confidence: Average
+  EnergyLevel: 50
+  Mood: Neutral
+  Assistance: HelpsAllies
+  AggroRadiusBehavior: False
+  Warn: 1300
+  WarnOrAttack: 800
+  Attack: 800
+Packages:
+- 01B217:Skyrim.esm
+Class: 042DC6:Skyrim.esm
+Name:
+  TargetLanguage: English
+  Value: 'Unsworn Smuggler'
+PlayerSkills:
+  SkillValues:
+  - Key: OneHanded
+    Value: 50
+  - Key: TwoHanded
+    Value: 5
+  - Key: Archery
+    Value: 5
+  - Key: Block
+    Value: 5
+  - Key: Smithing
+    Value: 5
+  - Key: HeavyArmor
+    Value: 51
+  - Key: LightArmor
+    Value: 5
+  - Key: Pickpocket
+    Value: 5
+  - Key: Lockpicking
+    Value: 5
+  - Key: Sneak
+    Value: 5
+  - Key: Alchemy
+    Value: 5
+  - Key: Speech
+    Value: 5
+  - Key: Alteration
+    Value: 5
+  - Key: Conjuration
+    Value: 5
+  - Key: Destruction
+    Value: 73
+  - Key: Illusion
+    Value: 95
+  - Key: Restoration
+    Value: 28
+  - Key: Enchanting
+    Value: 5
+  SkillOffsets:
+  - Key: OneHanded
+    Value: 0
+  - Key: TwoHanded
+    Value: 0
+  - Key: Archery
+    Value: 0
+  - Key: Block
+    Value: 0
+  - Key: Smithing
+    Value: 0
+  - Key: HeavyArmor
+    Value: 0
+  - Key: LightArmor
+    Value: 0
+  - Key: Pickpocket
+    Value: 0
+  - Key: Lockpicking
+    Value: 0
+  - Key: Sneak
+    Value: 0
+  - Key: Alchemy
+    Value: 0
+  - Key: Speech
+    Value: 0
+  - Key: Alteration
+    Value: 0
+  - Key: Conjuration
+    Value: 0
+  - Key: Destruction
+    Value: 0
+  - Key: Illusion
+    Value: 0
+  - Key: Restoration
+    Value: 0
+  - Key: Enchanting
+    Value: 0
+  Health: 333
+  Magicka: 220
+  Stamina: 107
+  GearedUpWeapons: 1
+HeadParts:
+- 01750A:Skyrim.esm
+- 024250:Skyrim.esm
+- 051080:Skyrim.esm
+- 051403:Skyrim.esm
+HairColor: 0A0430:Skyrim.esm
+CombatStyle: 03BE1B:Skyrim.esm
+NAM5: 255
+Height: 1
+Weight: 90
+SoundLevel: Normal
+DefaultOutfit: 148521:Skyrim.esm
+HeadTexture: 0D071F:Skyrim.esm
+TextureLighting: '#00C6B0A8'
+FaceMorph:
+  NoseLongVsShort: -0.18
+  NoseUpVsDown: 0.38
+  JawUpVsDown: 0.18
+  JawNarrowVsWide: -0.4
+  JawForwardVsBack: 0.4
+  EyesUpVsDown: -0.38
+  EyesInVsOut: 0.5
+  BrowsUpVsDown: 0.4
+  BrowsInVsOut: -0.44
+  BrowsForwardVsBack: -0.12
+  LipsUpVsDown: 0.4
+  LipsInVsOut: -0.12
+  ChinNarrowVsWide: 0.4
+  ChinUpVsDown: -0.3
+  ChinUnderbiteVsOverbite: 0.26
+  EyesForwardVsBack: 0.32
+FaceParts:
+  Nose: 20
+  Eyes: 5
+  Mouth: 7
+TintLayers:
+- Index: 2
+  Color: '#00C6B0A8'
+  InterpolationValue: 1
+  Preset: 75
+- Index: 39
+  Color: '#002F2013'
+  InterpolationValue: 1
+  Preset: 637
+- Index: 58
+  Color: '#002F2013'
+  InterpolationValue: 1
+  Preset: 642
+- Index: 59
+  Color: '#00000000'
+  InterpolationValue: 0.41
+  Preset: 645

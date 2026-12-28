@@ -1,0 +1,7 @@
+FormKey: 000ADA:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_StarlingTinker_Texspellbreaker
+Diffuse: Zenderal\ProphecySets\StarlingTinker\spellbreaker_d.dds
+NormalOrGloss: Zenderal\ProphecySets\StarlingTinker\spellbreaker_n.dds
+EnvironmentMaskOrSubsurfaceTint: Zenderal\ProphecySets\StarlingTinker\spellbreaker_m.dds
+Environment: Zenderal\StingAndRise\RiseGold_e.dds
+Flags: []

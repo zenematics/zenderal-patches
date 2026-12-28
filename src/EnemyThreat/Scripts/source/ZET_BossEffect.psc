@@ -30,14 +30,17 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 EndEvent
 
 Event OnHit(ObjectReference akAggressor, Form akSource, Projectile akProjectile, Bool abPowerAttack, Bool abSneakAttack, Bool abBashAttack, Bool abHitBlocked)
-	; OnHit runs on its own thread for every hit: the flag keeps two hits from both starting the phase
-	If busy || !boss || boss.IsDead()
-		Return
-	EndIf
-	If boss.GetActorValuePercentage("Health") > EnrageAt
+	; OnHit runs on its own thread for every hit. The flag is taken before any native call: a native yields, and with
+	; IsDead/GetActorValuePercentage between the check and the set, hits landing together all started the phase
+	; (2026-12-07: Zen enraged twice, a Second of the Unsent three times, each with its roar)
+	If busy || !boss
 		Return
 	EndIf
 	busy = True
+	If boss.IsDead() || boss.GetActorValuePercentage("Health") > EnrageAt
+		busy = False
+		Return
+	EndIf
 	If boss.GetFactionRank(PhaseFaction) < 1
 		boss.SetFactionRank(PhaseFaction, 1)
 		EnrageSpell.Cast(boss, boss)

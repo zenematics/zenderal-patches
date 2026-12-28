@@ -376,6 +376,12 @@
       "winner": "DynamicBlockHit.esp"
     },
     {
+      "formKey": "000810:Zenderal - Perk Overhaul.esp",
+      "editorId": "ZEN_PO_DodgeRollPerk",
+      "name": "Dodge Roll",
+      "winner": "Zenderal - Perk Overhaul.esp"
+    },
+    {
       "formKey": "000810:Zenderal - Prophecy.esp",
       "editorId": "ZP_Prophecy_ConsecrateDead",
       "name": "Consecrate Dead",
@@ -416,6 +422,12 @@
       "winner": "Deflection.esp"
     },
     {
+      "formKey": "000813:Zenderal - Perk Overhaul.esp",
+      "editorId": "ZEN_PO_DynamicEntryPerk",
+      "name": "Dynamic Entry",
+      "winner": "Zenderal - Perk Overhaul.esp"
+    },
+    {
       "formKey": "000813:Zenderal - Prophecy.esp",
       "editorId": "ZP_Prophecy_WrathoftheLightborn",
       "name": "Wrath of the Lightborn",
@@ -444,6 +456,12 @@
       "editorId": "GunBoostDamagePerk",
       "name": "Gun Boost Damage Perk",
       "winner": "Pistol animation by Loop.esp"
+    },
+    {
+      "formKey": "000816:Zenderal - Perk Overhaul.esp",
+      "editorId": "ZEN_PO_OnTheRunPerk",
+      "name": "On the Run",
+      "winner": "Zenderal - Perk Overhaul.esp"
     },
     {
       "formKey": "000816:Zenderal - Prophecy.esp",
@@ -506,6 +524,12 @@
       "formKey": "00081B:Zen Traits.esp",
       "editorId": "ZenTraits_LightbornPERK",
       "winner": "Zen Traits.esp"
+    },
+    {
+      "formKey": "00081B:Zenderal - Owl Bow.esp",
+      "editorId": "ZP_OwlBowCritPerk",
+      "name": "Snowfall",
+      "winner": "Zenderal - Owl Bow.esp"
     },
     {
       "formKey": "00081B:Zenderal - Prophecy.esp",
@@ -628,6 +652,11 @@
       "winner": "Zenderal - FHR Directional Strip Fix.esp"
     },
     {
+      "formKey": "000830:Zenderal - Prophecy Armor Sets.esp",
+      "editorId": "ZPS_LightbornPenitent_PerkII",
+      "winner": "Zenderal - Prophecy Armor Sets.esp"
+    },
+    {
       "formKey": "000832:Zenderal - Traits.esp",
       "editorId": "ZEN_TR_ArkBornPERK",
       "winner": "Zenderal - Traits.esp"
@@ -694,6 +723,16 @@
       "winner": "For Honor Balance Patch.esp"
     },
     {
+      "formKey": "000870:Zenderal - Prophecy Armor Sets.esp",
+      "editorId": "ZPS_BannerBearer_PerkII",
+      "winner": "Zenderal - Prophecy Armor Sets.esp"
+    },
+    {
+      "formKey": "000871:Zenderal - Prophecy Armor Sets.esp",
+      "editorId": "ZPS_BannerBearer_PerkIII",
+      "winner": "Zenderal - Prophecy Armor Sets.esp"
+    },
+    {
       "formKey": "000876:For Honor Balance Patch.esp",
       "editorId": "ReforgedParryController",
       "name": "Reforged Parry Controller",
@@ -748,10 +787,25 @@
       "winner": "For Honor Balance Patch.esp"
     },
     {
+      "formKey": "0008B0:Zenderal - Prophecy Armor Sets.esp",
+      "editorId": "ZPS_Bloodsworn_PerkII",
+      "winner": "Zenderal - Prophecy Armor Sets.esp"
+    },
+    {
       "formKey": "0008CE:Enderal SE - Gameplay Overhaul.esp",
       "editorId": "XionArmorHeavyPlayer",
       "name": "Player Armor Rebalance Perk",
       "winner": "Enderal SE - Gameplay Overhaul.esp"
+    },
+    {
+      "formKey": "0008F0:Zenderal - Prophecy Armor Sets.esp",
+      "editorId": "ZPS_PowderDuelist_PerkI",
+      "winner": "Zenderal - Prophecy Armor Sets.esp"
+    },
+    {
+      "formKey": "0008F1:Zenderal - Prophecy Armor Sets.esp",
+      "editorId": "ZPS_PowderDuelist_PerkII",
+      "winner": "Zenderal - Prophecy Armor Sets.esp"
     },
     {
       "formKey": "000916:Zenderal - Prophecy.esp",
@@ -776,6 +830,11 @@
       "editorId": "ZP_Prophecy_WarBanner",
       "name": "War Banner",
       "winner": "Zenderal - Prophecy.esp"
+    },
+    {
+      "formKey": "000930:Zenderal - Prophecy Armor Sets.esp",
+      "editorId": "ZPS_StarseerRanger_PerkII",
+      "winner": "Zenderal - Prophecy Armor Sets.esp"
     },
     {
       "formKey": "00093A:Zenderal - Prophecy.esp",
@@ -814,6 +873,11 @@
       "winner": "Zenderal - Prophecy.esp"
     },
     {
+      "formKey": "000970:Zenderal - Prophecy Armor Sets.esp",
+      "editorId": "ZPS_Grovewarden_PerkIII",
+      "winner": "Zenderal - Prophecy Armor Sets.esp"
+    },
+    {
       "formKey": "000984:Zenderal - Prophecy.esp",
       "editorId": "ZP_Prophecy_SendOwl_StrikePerk",
       "name": "Andrasta\u0027s Owl",
@@ -848,6 +912,11 @@
       "editorId": "ZP_Prophecy_LegionDamned",
       "name": "Legion of the Damned",
       "winner": "Zenderal - Prophecy.esp"
+    },
+    {
+      "formKey": "0009B0:Zenderal - Prophecy Armor Sets.esp",
+      "editorId": "ZPS_Veilwalker_PerkII",
+      "winner": "Zenderal - Prophecy Armor Sets.esp"
     },
     {
       "formKey": "0009C4:Zenderal - Prophecy.esp",
@@ -1102,6 +1171,16 @@
       "winner": "Zenderal - Prophecy.esp"
     },
     {
+      "formKey": "000A30:Zenderal - Prophecy Armor Sets.esp",
+      "editorId": "ZPS_Eclipse_PerkII",
+      "winner": "Zenderal - Prophecy Armor Sets.esp"
+    },
+    {
+      "formKey": "000A31:Zenderal - Prophecy Armor Sets.esp",
+      "editorId": "ZPS_Eclipse_PerkIII",
+      "winner": "Zenderal - Prophecy Armor Sets.esp"
+    },
+    {
       "formKey": "000A6D:Zenderal - Prophecy.esp",
       "editorId": "ZP_Prophecy_Chaff",
       "name": "Chaff",
@@ -1118,6 +1197,11 @@
       "editorId": "ZP_Prophecy_SilentStep",
       "name": "Silent Step",
       "winner": "Zenderal - Prophecy.esp"
+    },
+    {
+      "formKey": "000A70:Zenderal - Prophecy Armor Sets.esp",
+      "editorId": "ZPS_StarlingTinker_PerkII",
+      "winner": "Zenderal - Prophecy Armor Sets.esp"
     },
     {
       "formKey": "000A70:Zenderal - Prophecy.esp",
@@ -1516,6 +1600,11 @@
       "winner": "Zenderal - Prophecy.esp"
     },
     {
+      "formKey": "000B30:Zenderal - Prophecy Armor Sets.esp",
+      "editorId": "ZPS_Deathbinder_PerkII",
+      "winner": "Zenderal - Prophecy Armor Sets.esp"
+    },
+    {
       "formKey": "000B4D:Zenderal - Prophecy.esp",
       "editorId": "ZP_Prophecy_StarlingPowerArmor",
       "name": "Starling Power Armor",
@@ -1526,6 +1615,16 @@
       "editorId": "ZP_Centurion_PowerAttackPerk",
       "name": "Starling Power Armor power attack",
       "winner": "Zenderal - Prophecy.esp"
+    },
+    {
+      "formKey": "000BB0:Zenderal - Prophecy Armor Sets.esp",
+      "editorId": "ZPS_Vanguard_PerkII",
+      "winner": "Zenderal - Prophecy Armor Sets.esp"
+    },
+    {
+      "formKey": "000BB1:Zenderal - Prophecy Armor Sets.esp",
+      "editorId": "ZPS_Vanguard_PerkIII",
+      "winner": "Zenderal - Prophecy Armor Sets.esp"
     },
     {
       "formKey": "000C32:Pistol animation by Loop.esp",
@@ -2260,6 +2359,12 @@
       "editorId": "WB_InvisibleManager_Perk",
       "name": "Invisible Manager",
       "winner": "Apocalypse - Magic of Skyrim.esp"
+    },
+    {
+      "formKey": "0042E2:Zenderal - Fog Wood.esp",
+      "editorId": "ZFW_LB_SpellTemper",
+      "name": "Lightborn Temper",
+      "winner": "Zenderal - Fog Wood.esp"
     },
     {
       "formKey": "0047AD:KataPUMBSpellPack.esp",
@@ -3253,7 +3358,7 @@
       "formKey": "069CD7:Skyrim.esm",
       "editorId": "_00E_Class_Trickster_P06_ExpertLocksmith",
       "name": "Gauner: Expertenschlosser",
-      "winner": "Enderal SE - Gameplay Overhaul.esp"
+      "winner": "Zenderal - Perk Overhaul.esp"
     },
     {
       "formKey": "069CEA:Skyrim.esm",
@@ -3283,7 +3388,7 @@
       "formKey": "069CEF:Skyrim.esm",
       "editorId": "_00E_Class_Trickster_P09_MasterThief",
       "name": "Trickster: Master Thief",
-      "winner": "Skyrim.esm"
+      "winner": "Zenderal - Perk Overhaul.esp"
     },
     {
       "formKey": "069CF0:Skyrim.esm",
@@ -3631,7 +3736,7 @@
       "formKey": "069D30:Skyrim.esm",
       "editorId": "_00E_Class_Infiltrator_P03_A_KnifeThrust",
       "name": "Infiltrator: Messersto\u00DF",
-      "winner": "Enderal SE - Gameplay Overhaul.esp"
+      "winner": "Zenderal - Perk Overhaul.esp"
     },
     {
       "formKey": "069D31:Skyrim.esm",
@@ -3667,13 +3772,13 @@
       "formKey": "069D36:Skyrim.esm",
       "editorId": "_00E_Class_Infiltrator_P05_C_Swindler",
       "name": "Infiltrator: Swindler",
-      "winner": "Enderal SE - Gameplay Overhaul.esp"
+      "winner": "Zenderal - Perk Overhaul.esp"
     },
     {
       "formKey": "069D37:Skyrim.esm",
       "editorId": "_00E_Class_Infiltrator_P06_SilentFeet",
       "name": "Infiltrator: Leise F\u00FC\u00DFe",
-      "winner": "Enderal SE - Gameplay Overhaul.esp"
+      "winner": "Zenderal - Perk Overhaul.esp"
     },
     {
       "formKey": "069D38:Skyrim.esm",
@@ -3685,7 +3790,7 @@
       "formKey": "069D39:Skyrim.esm",
       "editorId": "_00E_Class_Infiltrator_P08_A_Pickpocket",
       "name": "Infiltrator: Taschendieb",
-      "winner": "Enderal SE - Gameplay Overhaul.esp"
+      "winner": "Zenderal - Perk Overhaul.esp"
     },
     {
       "formKey": "069D3A:Skyrim.esm",
@@ -3703,7 +3808,7 @@
       "formKey": "069D3C:Skyrim.esm",
       "editorId": "_00E_Class_Infiltrator_P09_WarriorOfTheShadows",
       "name": "Infiltrator: Krieger der Schatten",
-      "winner": "Enderal SE - Gameplay Overhaul.esp"
+      "winner": "Zenderal - Perk Overhaul.esp"
     },
     {
       "formKey": "069D3D:Skyrim.esm",
@@ -5190,6 +5295,11 @@
       "winner": "Enderal SE - Bug Fixes.esp"
     },
     {
+      "formKey": "000800:Ghostlight.esl",
+      "editorId": "_BL_LightSpellKeyword",
+      "winner": "Ghostlight.esl"
+    },
+    {
       "formKey": "000800:OCF.esp",
       "editorId": "OCF_WeapTypeChakram1H",
       "winner": "OCF.esp"
@@ -6420,6 +6530,11 @@
       "winner": "OCF.esp"
     },
     {
+      "formKey": "00086D:Ghostlight.esl",
+      "editorId": "_BL_CraftingKeyword",
+      "winner": "Ghostlight.esl"
+    },
+    {
       "formKey": "00086D:OCF.esp",
       "editorId": "OCF_AmmoTypeArrow",
       "winner": "OCF.esp"
@@ -7528,6 +7643,11 @@
       "formKey": "003E7C:Apocalypse - Magic of Skyrim.esp",
       "editorId": "WB_IsBall",
       "winner": "Apocalypse - Magic of Skyrim.esp"
+    },
+    {
+      "formKey": "0042E3:Zenderal - Fog Wood.esp",
+      "editorId": "ZFW_LB_Mechanic",
+      "winner": "Zenderal - Fog Wood.esp"
     },
     {
       "formKey": "00496C:Apocalypse - Magic of Skyrim.esp",
@@ -14819,6 +14939,12 @@
       "winner": "KittySpellPack02.esl"
     },
     {
+      "formKey": "000803:Zenderal - Owl Bow.esp",
+      "editorId": "ZP_OwlBowIceArrowProj",
+      "name": "Ice Arrow",
+      "winner": "Zenderal - Owl Bow.esp"
+    },
+    {
       "formKey": "000805:Pistol animation by Loop.esp",
       "editorId": "Bulletprojectile",
       "winner": "Pistol animation by Loop.esp"
@@ -14958,9 +15084,19 @@
       "winner": "Aero.esl"
     },
     {
+      "formKey": "00083B:Ghostlight.esl",
+      "editorId": "_BL_BeamProjectile",
+      "winner": "Ghostlight.esl"
+    },
+    {
       "formKey": "00083B:KittySpellPack02.esl",
       "editorId": "_K02_DiamondWallSpawnHazardProj",
       "winner": "KittySpellPack02.esl"
+    },
+    {
+      "formKey": "00083C:Ghostlight.esl",
+      "editorId": "_BL_SwordProjectile",
+      "winner": "Ghostlight.esl"
     },
     {
       "formKey": "00083C:KittySpellPack02.esl",
@@ -14968,9 +15104,34 @@
       "winner": "KittySpellPack02.esl"
     },
     {
+      "formKey": "00083D:Ghostlight.esl",
+      "editorId": "_BL_SwordBigProjectile",
+      "winner": "Ghostlight.esl"
+    },
+    {
       "formKey": "00083D:KittySpellPack02.esl",
       "editorId": "_K02_ElementalStormProj",
       "winner": "KittySpellPack02.esl"
+    },
+    {
+      "formKey": "00083E:Ghostlight.esl",
+      "editorId": "_BL_OppressiveBarrierSpawnHazardProjectile",
+      "winner": "Ghostlight.esl"
+    },
+    {
+      "formKey": "00083F:Ghostlight.esl",
+      "editorId": "_BL_InstantanousProjectile",
+      "winner": "Ghostlight.esl"
+    },
+    {
+      "formKey": "000840:Ghostlight.esl",
+      "editorId": "_BL_OrdinanceProjectile",
+      "winner": "Ghostlight.esl"
+    },
+    {
+      "formKey": "000841:Ghostlight.esl",
+      "editorId": "_BL_InhibitionReverseVelocityProjectile",
+      "winner": "Ghostlight.esl"
     },
     {
       "formKey": "000842:Sanguine Symphony.esp",

@@ -1,0 +1,150 @@
+FormKey: 000804:Zenderal - Pathless Hand.esp
+EditorID: PH00_Hideout
+VirtualMachineAdapter:
+  Scripts:
+  - Name: PH_HideoutQuest
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerRef
+      Object: 000014:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: GuildFaction
+      Object: 000800:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: GateMarker
+      Object: 00089D:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Appointment
+      Object: 000985:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FenceChest
+      Object: 00089E:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BarChest
+      Object: 00089F:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PennyCell
+      Object: 000806:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MarketCell
+      Object: 0813CC:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MarketDoor
+      Object: 0CC545:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BoothDoor
+      Object: 000C11:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BrakkRef
+      Object: 0008A3:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BrakkPost
+      Object: 0008A6:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: OdoStockList
+      Object: 0008E6:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TildaStockList
+      Object: 0008E7:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptStringListProperty
+      Name: ExtraPlugins
+      Data:
+      - Zenderal - Flintlock Overhaul.esp
+      - Zenderal - Flintlock Overhaul.esp
+      - OrdoLegionisMuskets.esp
+      - OrdoLegionisMuskets.esp
+      - OrdoLegionisMuskets.esp
+      - Apocalypse - Magic of Skyrim.esp
+      - Apocalypse - Magic of Skyrim.esp
+      - Apocalypse - Magic of Skyrim.esp
+      - Apocalypse - Magic of Skyrim.esp
+      - Apocalypse - Magic of Skyrim.esp
+      - Apocalypse - Magic of Skyrim.esp
+      - Apocalypse - Magic of Skyrim.esp
+    - MutagenObjectType: ScriptIntListProperty
+      Name: ExtraIds
+      Data:
+      - 2048
+      - 2069
+      - 12189
+      - 62945
+      - 62910
+      - 547599
+      - 231666
+      - 231689
+      - 1734952
+      - 231701
+      - 233089
+      - 240065
+    - MutagenObjectType: ScriptIntListProperty
+      Name: ExtraCounts
+      Data:
+      - 30
+      - 10
+      - 30
+      - 15
+      - 10
+      - 2
+      - 2
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+    - MutagenObjectType: ScriptIntListProperty
+      Name: ExtraShops
+      Data:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: Cast
+      Objects:
+      - Name: ''
+        Object: 0008A0:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0008A1:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0008A2:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0008A3:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0008A4:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0008A5:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: CastCells
+      Objects:
+      - Name: ''
+        Object: 000806:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 000806:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 000806:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0813CC:Skyrim.esm
+      - Name: ''
+        Object: 000806:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 000806:Zenderal - Pathless Hand.esp
+  FileName: ''
+Name:
+  TargetLanguage: English
+  Value: 'The Pathless Hand'
+Flags:
+- StartGameEnabled
+Priority: 60
+Type: Misc
+Stages:
+- Index: 0
+  Flags:
+  - StartUpStage

@@ -1,5 +1,15 @@
 # DragonPriestStaffSwap
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** loose meshes (not committed)
+- **Block:** none
+
+Curator's taste: Pretty's chain-lightning staff mesh at the Dragon Priest staff paths
+
 > Moved out of `CLAUDE.md` on 2026-10-13. Text is verbatim; `[verified]` marks and dates are as originally recorded.
 
 - **Source:** `src/DragonPriestStaffSwap/`

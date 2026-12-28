@@ -1,0 +1,19 @@
+FormKey: 000802:Enderal - Forgotten Stories.esm
+Version2: 1
+NavMeshVersion: 12
+MapInfos:
+- NavigationMesh: 000807:Zenderal - Pathless Hand.esp
+  Point: 1224.4135, -266.1891, -191.2343
+  LinkedDoors:
+  - Unknown: -460622861
+    Door: 000C12:Zenderal - Pathless Hand.esp
+  Unknown2: -1511415748
+  Parent:
+    MutagenObjectType: NavigationMapInfoCellParent
+    ParentCell: 000806:Zenderal - Pathless Hand.esp
+- NavigationMesh: 0008A7:Zenderal - Pathless Hand.esp
+  Point: 2473.3421, 1419.1527, -370.4423
+  Unknown2: -1511415748
+  Parent:
+    MutagenObjectType: NavigationMapInfoCellParent
+    ParentCell: 0813CC:Skyrim.esm

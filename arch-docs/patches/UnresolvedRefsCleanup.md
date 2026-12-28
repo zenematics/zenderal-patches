@@ -1,5 +1,15 @@
 # UnresolvedRefsCleanup
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Unresolved References Cleanup.esp`
+- **Block:** none
+
+Removes 1192 refs to forms nothing defines (Skyrim/DLC leftovers in ported mods: Apocalypse, Kittytails' packs, Dynamic Impact, Deflection, AOS…) from 511 winning records (2026-11-11; conditions deliberately left alone: a condition on a missing form is false, dropping it would make it true), so xEdit/DynDOLOD load clean. **Load LAST; regenerate (tools 00a→00b→01) when a winning plugin changes.** Generated
+
 - **Source:** `src/UnresolvedRefsCleanup/` (generated: `tools/00a-serialize-all.py` → `00b-find-unresolved.py` → `01-build-unresolved-cleanup.py`)
 - **Ships:** `Zenderal - Unresolved References Cleanup.esp` (ESL), loaded **last**
 - **FormID block:** none (overrides only)
@@ -101,6 +111,14 @@ replaced too (done 2026-10-26, backup in `.../patch-collection/`). Saves made ne
 mods were installed still crash on load (Engine Fixes in region-sound code, then Oxygen Meter 2 on a null player):
 their loaded crystal elementals use the removed golem forms. Older saves load. Reinstalling the two golem mods from
 MO2's downloads would bring those saves back.
+
+## Beard Mask Fix's cowl dropped (2026-11-29)
+
+Its `DBArmorHelmetSP 0E1F17` was Beard Mask Fix's Skyrim Ancient Shrouded Cowl, which in Enderal is the Eye of the
+Scarlett Night; loading last, it would have won over [`ScarlettNightHoodFix`](ScarlettNightHoodFix.md). Dropped from
+the YAML by hand and the plugin rebuilt: 511 records, exactly `0E1F17` fewer, same 48 masters (`BeardMaskFix.esp` is
+still needed by `05ABC4`). A full rerun leaves it out by itself, since the fix's record has no unresolved reference.
+Deployed to Patch Collection; previous copy in `E:/Zenderal-backups/2026-11-29-scarlett-night-hood/`.
 
 ## Regeneration after Pretty 2.1, and two scan fixes (2026-11-11)
 

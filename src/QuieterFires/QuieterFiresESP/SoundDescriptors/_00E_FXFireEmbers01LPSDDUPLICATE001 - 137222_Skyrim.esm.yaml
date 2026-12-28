@@ -1,0 +1,15 @@
+FormKey: 137222:Skyrim.esm
+EditorID: _00E_FXFireEmbers01LPSDDUPLICATE001
+Type: Standard
+Category: 09F254:Skyrim.esm
+SoundFiles:
+- fx\fx\fire\embers01\FX_Fire_Embers_01_B_LP.wav
+- fx\fx\fire\embers01\FX_Fire_Embers_01_A_LP.wav
+OutputModel: 13720E:Skyrim.esm
+LoopAndRumble:
+  Unknown: 1
+  Loop: Loop
+PercentFrequencyVariance: 10
+Priority: 128
+Variance: 2
+StaticAttenuation: 8.88

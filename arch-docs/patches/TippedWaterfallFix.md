@@ -1,5 +1,15 @@
 # TippedWaterfallFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Tipped Waterfall Fix.esp` + Enderal's mesh (not committed)
+- **Block:** `0x800`
+
+The MQ01 campsite mill-dam stream (thin waterfall `1033F2` tipped ~84° by SureAI: `072D1D`–`072D1F`) sprayed sideways under Water for ENB - Particle Waterfalls; those 3 refs now use a copy of `1033F2` on Enderal's own mesh. ~50 other tipped uses left alone. Load before DynDOLOD.esp. Generated. Verified in game
+
 - **Source:** `src/TippedWaterfallFix/` (generated: `tools/01-build-tipped-waterfall-fix.py`, which also writes the mesh
   into the MO2 mod when given its folder)
 - **Ships:** `Zenderal - Tipped Waterfall Fix.esp` (ESL) plus `meshes\effects\zenderal\fxwaterfallthin256x128flat.nif`,

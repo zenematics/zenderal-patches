@@ -1,0 +1,48 @@
+FormKey: 082432:Skyrim.esm
+EditorID: CapitalCityMirellasAlchemy
+Version2: 2
+Name:
+  TargetLanguage: English
+  Value: Ark, Mirella's Miraculous Mixtures
+Flags:
+- IsInteriorCell
+- PublicArea
+Lighting:
+  AmbientColor: '#002C291B'
+  DirectionalColor: '#000D0D0B'
+  FogNearColor: '#00757782'
+  FogFar: 8500
+  DirectionalRotationZ: 90
+  FogClipDistance: 2500
+  FogPower: 0.7
+  AmbientColors:
+    DirectionalXPlus: '#000E1621'
+    DirectionalXMinus: '#000B161E'
+    DirectionalYPlus: '#000D1720'
+    DirectionalYMinus: '#000D1420'
+    DirectionalZPlus: '#00060A0E'
+    DirectionalZMinus: '#00132131'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#00757782'
+  FogMax: 1
+LightingTemplate: 0B2157:Skyrim.esm
+WaterHeight: 0
+Location: 082445:Skyrim.esm
+Owner: 075462:Skyrim.esm
+WaterEnvironmentMap: data\textures\cubemaps\duncaveruingreen_e.dds
+AcousticSpace: 0C5B6D:Skyrim.esm
+Music: 0B3671:Skyrim.esm
+ImageSpace: 0A2687:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 09B753:Skyrim.esm
+  Version2: 1
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 0028F0:Skyrim.esm
+  Scale: 0.77
+  Placement:
+    Position: -734.82983, 1295.2455, 562.9889
+    Rotation: 0, -0, 4.5331874

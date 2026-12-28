@@ -1,0 +1,9 @@
+FormKey: 0009B3:Zenderal - Pathless Hand.esp
+EditorID: PH_HeirloomMedal
+Name:
+  TargetLanguage: English
+  Value: 'Grandfather''s War Medal'
+Model:
+  File: Clutter\dominioncoin.nif
+Value: 0
+Weight: 0.5

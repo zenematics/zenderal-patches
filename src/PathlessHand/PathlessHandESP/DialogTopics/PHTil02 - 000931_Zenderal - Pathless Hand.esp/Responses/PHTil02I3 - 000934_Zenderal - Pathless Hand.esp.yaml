@@ -1,0 +1,23 @@
+FormKey: 000934:Zenderal - Pathless Hand.esp
+EditorID: PHTil02I3
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'What''s the difference between a merchant and a thief? Three signatures and a Sickle seal.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 0008A5:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1

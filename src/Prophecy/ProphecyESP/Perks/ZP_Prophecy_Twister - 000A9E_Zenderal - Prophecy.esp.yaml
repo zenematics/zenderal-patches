@@ -2,7 +2,7 @@ FormKey: 000A9E:Zenderal - Prophecy.esp
 EditorID: ZP_Prophecy_Twister
 Description:
   TargetLanguage: English
-  Value: 'Grants the "Twister" spell (97 Mana): a column of deadly wind that deals 40 damage per second for 10 seconds and staggers those caught in it.'
+  Value: 'Grants the "Twister" spell (97 Mana): aim it at the ground and a column of deadly wind rises there, dealing 40 damage per second for 10 seconds and staggering those caught in it. Aimed straight at a body it only strikes once.'
 Name:
   TargetLanguage: English
   Value: 'Twister'

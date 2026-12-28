@@ -1,0 +1,55 @@
+FormKey: 000800:Zenderal - Pathless Hand.esp
+EditorID: PH_GuildFaction
+Name:
+  TargetLanguage: English
+  Value: 'The Pathless Hand'
+Relations:
+- Target: 103476:Skyrim.esm
+  Reaction: Friend
+Flags:
+- CanBeOwner
+CrimeValues:
+  Arrest: True
+  AttackOnSight: True
+Ranks:
+- Number: 0
+  Title:
+    Male:
+      TargetLanguage: English
+      Value: Footpad
+    Female:
+      TargetLanguage: English
+      Value: Footpad
+- Number: 1
+  Title:
+    Male:
+      TargetLanguage: English
+      Value: Cutpurse
+    Female:
+      TargetLanguage: English
+      Value: Cutpurse
+- Number: 2
+  Title:
+    Male:
+      TargetLanguage: English
+      Value: Shadow
+    Female:
+      TargetLanguage: English
+      Value: Shadow
+- Number: 3
+  Title:
+    Male:
+      TargetLanguage: English
+      Value: Fingers
+    Female:
+      TargetLanguage: English
+      Value: Fingers
+- Number: 4
+  Title:
+    Male:
+      TargetLanguage: English
+      Value: Ghost
+    Female:
+      TargetLanguage: English
+      Value: Ghost
+VendorValues: {}

@@ -1,5 +1,15 @@
 # MenuFrameworkFutura
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** generated `SKSE/Plugins/Fonts/MainFont.ttf` (not committed)
+- **Block:** none
+
+Curator's taste: SKSE Menu Framework windows (Prophecy v3, Local Map Upgrade, its panel) in regular Futura Book BT, converted from Vel'dun UI's `fonts_futura.swf` (SMF reads 0 faces from it). The list's SMF ini already asks for `MainFont.ttf`. Rerun `tools/01` after a Vel'dun update. Unverified in game
+
 - **Source:** `src/MenuFrameworkFutura/tools/` (`swffont.py` reads SWF fonts, `01-build-font.py` writes the TTF)
 - **Ships:** MO2 mod `Zenderal - Menu Framework Futura`: `SKSE/Plugins/Fonts/MainFont.ttf`, generated, **not committed**
 - **FormID block:** none (no plugin)

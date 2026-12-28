@@ -1,0 +1,106 @@
+FormKey: 0009A1:Zenderal - Pathless Hand.esp
+EditorID: PH03_Heirloom
+Name:
+  TargetLanguage: English
+  Value: 'A Family Matter'
+Flags: []
+Priority: 70
+Type: SideQuest
+Stages:
+- Index: 0
+  Flags:
+  - StartUpStage
+- Index: 10
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Value: 'Halfcrown has a job: a family heirloom to bring home from a house up top. Bring the heirloom, not the guard.'
+- Index: 20
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Value: 'I have the heirloom. Halfcrown is waiting for it.'
+- Index: 100
+  LogEntries:
+  - Flags:
+    - CompleteQuest
+    Entry:
+      TargetLanguage: English
+      Value: 'Halfcrown has paid me for the job.'
+- Index: 110
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Value: 'The job is off.'
+Objectives:
+- Index: 10
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Steal the family heirloom from Elumund''s Tailoring in the Marketplace'
+  Targets:
+  - AliasID: 0
+    Flags: []
+- Index: 11
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Steal the family heirloom from Lateral View in the South Quarter'
+  Targets:
+  - AliasID: 0
+    Flags: []
+- Index: 12
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Steal the family heirloom from Graybeard''s Potion Palor in the Foreign Quarter'
+  Targets:
+  - AliasID: 0
+    Flags: []
+- Index: 13
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Steal the family heirloom from Rotang''s Bakery in the Foreign Quarter'
+  Targets:
+  - AliasID: 0
+    Flags: []
+- Index: 14
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Steal the family heirloom from Fitzai''s Puzzle Box in the Nobles Quarter'
+  Targets:
+  - AliasID: 0
+    Flags: []
+- Index: 15
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Steal the family heirloom from Mirella''s Miraculous Mixtures in the Nobles Quarter'
+  Targets:
+  - AliasID: 0
+    Flags: []
+- Index: 90
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Bring the heirloom to Halfcrown'
+  Targets:
+  - AliasID: 1
+    Flags: []
+NextAliasID: 2
+Aliases:
+- ID: 0
+  Name: Target
+  Flags:
+  - Optional
+  VoiceTypes: Null
+- ID: 1
+  Name: Halfcrown
+  Flags: []
+  ForcedReference: 0008A0:Zenderal - Pathless Hand.esp
+  VoiceTypes: Null

@@ -1,5 +1,15 @@
 # EnderalTogether
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** MO2 mod `Zenderal - Enderal Together (testing)` + profile `Ultra - Co-op (testing)`
+- **Block:** none
+
+**Testing; shipped opt-in from 0.9.6** (Include + AlwaysEnabled, profile in `AdditionalProfiles`; rebuild the profile from Ultra before each compile). Co-op: Skyrim Together Reborn `dev` (already targets 1.7.104) + Frelm's Enderal fork changes (null globals, per-player quests, registry key, 4 scripts) + Zenderal fixes: the launcher **blocked Engine Fixes** (greylist `^` regex, `0005`), `SkyrimTogether.esp` minus its overrides of Enderal's/EGO's cloak spells `03AE9F`/`03AEA2`/`03AEA3` (must stay a full plugin), class-menu script merged with Meditation Area's, null-action crash in the action hook (`0006`), upstream's "attribute regen" hook sat on `GetSubmergedLevel` and crashed in a cell's water check (`0011`), **Engine Fixes' memory patches stay ON** (off, the game hung while loading 3 of 3; the same hang, all logs stopping mid actor/inventory load, also happens with them on: open), overlay UI in the list's Futura Book BT + an Enderal prologue warning instead of Helgen (`0007`; keys moved off the F1-F4 stance keys: overlay Numpad 7, debug Numpad 8, reveal Numpad 9 (`0008`); the TTF comes from Patch Collection at packaging time, never committed). `patches/` + `build.cmd` (clone in `lib/rebuilds/TiltedEvolution`). **`0012` (2026-11-10): a script's `Delete`/`Disable` of a temporary actor (the Fog Wood's corpses) removes it on the server for every player instead of handing it to the next player in range** (new `OwnershipReleaseReason::Deleted`; client + server, so every player needs the new exe and the host the new server; unverified with two clients, see [`FogWood`](FogWood.md)'s co-op postmortem). Launcher, overlay and a local connection verified in game 2026-11-09; crash fix not retested
+
 **Testing, shipped as an opt-in from list 0.9.6 (2026-11-09).** Co-op for Zenderal: Skyrim Together Reborn built from source with the
 Enderal changes of Frelm's *Enderal Together* fork, plus Zenderal fixes.
 

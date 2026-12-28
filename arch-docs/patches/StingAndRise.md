@@ -1,5 +1,15 @@
 # StingAndRise
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Sting and Rise.esp` + 2 `.pex` + 2 generated enchant-art meshes + Sting's own mesh + burst mesh + 7 gold textures (not committed), all in Patch Collection
+- **Block:** `0x800–0x833` (`0x831` retired)
+
+Curator's request (2026-11-13): two unique daggers on **Pretty Enderal Armory's models, referenced by path, never copied** (curator: no vanilla models). Sting ("Midnight Sting" since 2026-11-14) (assassin blade `irondagger2.nif`; since 2026-11-13 its own copy `Sting.nif` with a generated blackened-steel spider clutching the ring pommel, `tools/spider.py`, first-person STAT `818`: the one Pretty mesh copied, curator's call) poisons 5/s for 6 s and slows 10% (`817`, Enderal's Shadowtongue Oil slow) (EGO's weapon poison, minus `DispelWithKeywords`: it would put Rise's fire out); Rise ("Sunrise" in game since 2026-11-15) (Aeterna dagger) burns 5/s for 6 s (Enderal's Burning) and is silver (`WeapMaterialSilver 10AA1A`). **Rise's hits ignore armor while Sting's venom is on the target**: perk `809` = Mod Target Damage Resistance ×0 (EGO's mace-bonus shape), given to the player on first equip by Rise's script (SPID never targets the player). **Blood Boil** (`80E–812`, curator same day): either dagger striking a target carrying the other's damage over time (a conditioned second enchantment effect) bursts its blood, A Willing Sacrifice's shape: explosion `814` = FS's gore burst (Father's Legacy) minus its 14 meat chunks (`tools/01` detaches them; blood drops + streams from chest height, blood decals via impact set `01F82A`) + 40 damage blamed on the wielder to it and every enemy within 250, Enderal's bloody shader (`815`, quick fade-in) on each, 6 s cooldown per target; needs PO3's Papyrus Extender (curator: the first look, Apocalypse's Blood Boil shader, read as "just red flames"). The looks are **EnchantArt** (shows only while drawn; **the art alone showed nothing in game, so each effect also carries an invisible EnchantShader `813`**, Chillrend's with all alpha 0: every working enchant art in the list has one; **Glow Be Gone Redone - NG nulls every unprotected enchant shader at load**, so `tools/03` writes its toml with `802`/`806` excluded into Zenderal - Settings; coat and flames verified in game 2026-11-13): Sting = a lumpy coat in the Dwemer ichor puddle's own material on the tip + 15% of the blade (curator, `COVER_BELOW_TIP`), Rise = Chillrend's enchant FX with the torch flame's look. **Rise is reflective gold metal** through TXST swaps on Pretty's blade and scabbard shapes (model alternate textures on the WEAP + its own 1st-person STAT, vanilla Nettlebane's pattern; generated from Pretty's on Precious Objects CM's gold recipe (build 4): Complex Material mask R 0.94/G 0.93/B 1/A 0, pale gold diffuse, Pretty's normals with the metal's highlight mask raised 0.18 → 0.85, a gold chrome cubemap (from Bethesda's `chrome_e.dds`) for where CM is off; scabbard `816`: metal fittings gold, leather kept, cannot reflect (Pretty's `scb` shader has no Environment_Mapping flag)); `tools/nifse.py` = SE block splicer (`nifsplice.py` is LE only). **Where found:** Midnight Sting drops from **Princess Aïsolôn** (Old Aisolon's spider queen at the dungeon's end, below the Undercity Tar Pit; 2026-12-05, tester evLRise: the boss gave nothing; curator: "put the weapon on the body"): her NPC `1003C5` **owned** (EGO's record, DeathItem → LVLI `833` = EGO's queen loot `001D8B` + Sting, UseAll); it lay in FS's Undercity Old Vault coffin as REFR `831` 2026-11-15 to 12-05 (retired). Sunrise `832` on the pedestal at the end of Old Soltyris (The Void), beside the loot already there (placed 2026-11-15, `surface.py`). **On-hit rework** (curator, same day; Blood Boil and the armor bonus kept but **hidden**: no text names them, perk `809` Hidden): an enemy that dies with Sting's venom on it bursts into a **Venom Spiderling** ally (`819`–`822`: EGO's Young Moss Crawler at 0.5 (0.30 gave it a ~22-unit bite reach: it barely bit), max 5, 30 s, double speed, hunts the nearest enemy, a bite assist `82F`/`830` lands hit frames the game's check missed; Legion of the Damned's pattern) whose hits web enemies in place for 6 s (3 until 2026-11-15) (its ability script, PO3 `OnWeaponHit`/`OnMagicHit` → SpeedMult −100 + white `WebbedFXS` body shader + web sheets, then 3 s free; `82B` in Glow Be Gone's exclusion; the first build's perk `829` never fired: retired) and that bursts in venom when it dies (25 poison within 200, blamed on the player; its kills spawn again: the burst's mark `81A` is `NoDeathDispel`); Rise marks **undead** with a **mote of sunlight** (`823`–`827`: EGO's Mage Light in sun gold, 30 s) and a successful Turn Undead on a marked undead bursts it in a fire nova that burns it too (`828`: Enderal's Wayfarer nova on a Fire Storm ring scaled to its 300 radius; 25 + 2.5/level fire set by the script via SKSE, re-marks undead; mote script's `OnMagicEffectApply`: TurnUndead archetype 24 via PO3, still active 0.25 s later, 2 s cooldown); the on-death nova was removed 2026-11-15 (curator). Spiderling deaths are caught the soul-trap way (`OnEffectFinish` + `IsDead`); 3 scripts. **Rise.nif** (curator: pommel "replaced", wings "overlaying" the guard): Pretty's dagger minus its knob piece (`nifse.set_triangles`) + a gold sun pommel (was an angel; curator: "just a Sun") on a socket capping the grip band + wings whose leading edge sheathes each guard arm (sliced from the arm's triangles, every arm vertex asserted inside), `tools/angel.py`; ornament shapes on their own shader copies with a plain gold set; ~25k extra triangles. Grips recoloured by UV island (Sting very dark green `StingBlade_d`, Rise ivory inside `RiseGold_d`). Masters EGO. Rerun `01` then `02` after a Pretty update, `03` after a Glow Be Gone update. Generated. Effects verified in game; DoTs, armor bonus, Blood Boil, gold, spiderlings, motes, nova, ornaments and grips unverified
+
 - **Source:** `src/StingAndRise/`
 - **Ships:** `Zenderal - Sting and Rise.esp` + 5 scripts (`ZP_RiseArmorPierceScript`, `ZP_BloodBoilEffect`,
   `ZP_StingBroodMarkEffect`, `ZP_StingSpiderlingEffect`, `ZP_RiseMoteEffect`; `.pex` + source) + Sting's own mesh
@@ -7,7 +17,10 @@
   guard) + 2 generated enchant-art meshes + Blood Boil's burst mesh + the spiderling's venom burst + Rise's sun mote
   and fire nova + Sting's green-gripped diffuse + 7 gold textures (Rise's grip ivory) + 3 ornament textures + 3
   recoloured palettes (not committed), all inside **Zenderal - Patch Collection** (as Clockwork Thunder)
-- **FormID block:** `0x800–0x832` (`0x831`-`0x832` the placed daggers)
+- **FormID block:** `0x800–0x833` (`0x832` placed Sunrise; `0x833` Princess Aïsolôn's death loot; `0x831`, Midnight
+  Sting's old coffin placement, retired: never reuse)
+- **Overrides:** `_20E_UndercityPrincessAisolon 1003C5:Skyrim.esm` (EGO's record, only `DeathItem` changed), owned
+  here
 - **Needs:** powerofthree's Papyrus Extender (every area search: Blood Boil, the venom burst and fire nova, the
   spiderling's first target; as Prophecy's A Willing Sacrifice); an exclusion in Glow Be Gone's toml (`tools/03`,
   below)
@@ -435,7 +448,8 @@ both back (the rest of the list's effects keep showing no hit glow).
 `tools/03-glow-be-gone-exclusion.py` writes Glow Be Gone's own toml with `802` and `806` added to
 `MagicEffectExclusionList` (`"Zenderal - Sting and Rise.esp:00000802"`; it keeps the low 12 bits for a light
 plugin) into **Zenderal - Settings** (outranks Glow Be Gone; generated from a third-party file, not committed;
-rerun after a Glow Be Gone update; a new file, so refresh MO2 before launching). **[verified in game]
+rerun after a Glow Be Gone update; a new file, so refresh MO2 before launching). The same list now also keeps the
+Owl Bow's `806` and Caldera's `804` (2026-11-19: the head's flames, the same enchant-art recipe). **[verified in game]
 2026-11-13**: with the exclusion in place the coat and the flames show (curator's third look). The art nifs were
 never the problem: the same meshes stayed invisible in both builds that had no live enchant shader.
 
@@ -498,20 +512,41 @@ SureAI's own game files.
 
 ## Placement
 
-**Placed 2026-11-15** (curator, each from a shortlist of three), by `tools/02`'s `place_records` with this folder's
+- **Midnight Sting: on the body of Princess Aïsolôn** (2026-12-05). Tester evLRise: the spider queen at the end of
+  Old Aisolon (the cave complex below the Undercity's Tar Pit, where the Blind Miner dies) "has literally 0 rewards",
+  and the dagger's theme fits; the curator: "put the weapon on the body of Princess Aïsolôn". She is
+  `_20E_UndercityPrincessAisolon 1003C5` (level 20, `FrostbiteSpiderRaceGiant`, ActorTypeBoss), placed once: ACHR
+  `1003F1` in `UndercityAltAisolonL3 0FF032` ("Old Aïsolôn, Princess' Hall"), dropping from the ceiling ambush
+  `1002AF`; her script `_00E_UndercityAisolonBossScript` wakes three tunnel-spider swarms at 100/75/50% Health. She
+  carries no items; her loot is EGO's `DeathItemFrostbiteSpiderQueen 001D8B` (UseAll: `09151B`, 4 x `000832:EGO`,
+  `001D8C:EGO`), which three other giant spiders share (`06A2E0`, `1356C6`, `15024A`), so it is left alone: **LVLI
+  `833` `ZP_StingQueenDeathItem`**
+  (UseAll) holds that list whole + Midnight Sting, and **her NPC record is owned here**: EGO's (the winner over FS and
+  Skyrim.esm; `00-scan-overriders` / `EXPECTED_WINNERS` check it) with `DeathItem` → `833`, nothing else changed.
+  A death item, not an `Items` entry: the giant spider never gets a weapon to equip. A save where she is already dead
+  gets no dagger (the death list is rolled at death): `player.additem` it there. The floor of her hall was tried
+  first (bumpy cave dirt over a few ruin tiles, under the daylight shaft `1004BF`) and dropped for her body. Unverified
+  in game.
+- *Until 2026-12-05:* REFR `831` (retired) in the open coffin of FS's Undercity Old Vault (`FSNQ03Hideout
+  02A9C6:FS`, coffin `02AF7A`), placed 2026-11-15 from the curator's shortlist.
+
+**Placed 2026-11-15** (curator, from a shortlist of three), by `tools/02`'s `place_records` with this folder's
 `tools/surface.py` (below):
-- **Midnight Sting**, REFR `831`: "Undercity Old Vault", Forgotten Stories' vault in Ark's underworld overrun by tunnel
-  spiders (level 25; cell `FSNQ03Hideout 02A9C6:FS`, FS's header verbatim, the only plugin with it): **inside the open
-  coffin** that lies on a table in its coffin room (CommonCoffinOpen01 ref `02AF7A`; the coffin stacked under it,
-  `02AF7B`, ends at z 1475.2, under this one's floor), along its length, centred: position (-687.09, 4807.61,
-  1480.64), heading pi/2, 0.1 over the floor (mesh z 3.79, z 1479.0). The two cluttered low tables were passed over.
 - **Sunrise**, REFR `832`: "Old Soltyris, The Void", the end of the Sun Path desert ruin (cell
   `DesertAltSoltyrisL2KeyLvl2 06E4F3`, Skyrim.esm's header): **on the Dwemer pedestal** (`06EEB4`) where the dungeon
   leaves its reward (the Wall of Frost tome, two potions, a soul gem, a helmet), in the free strip beside them, each
   item's mesh 2 units clear (the tome as a 26 x 20 box: its mesh has no shape the reader understands): position
   (471.75, -2373.38, 1054.88), heading 1.963, 0.1 over the top (mesh z 87.42, z 1053.54).
 
-Both lie with **Don't Havok Settle** (still until touched, so they never shove the pedestal's loot). Unverified in game.
+It lies with **Don't Havok Settle** (still until touched, so it never shoves the pedestal's loot). Unverified in game.
+
+**PG Patcher's blocklist** (2026-12-05, curator): `*\zenderal\stingandrise\*` (with Argent Verdict, Clockwork Thunder
+and Owl Bow). PG Patcher's 2026-11-29 run had written its own `rise.nif` into PG Patcher Output, which outranks Patch
+Collection: the same shapes and vertices, but the gold's cubemap `RiseGold_e.dds` swapped for Community Shaders'
+`dynamic1pxcubemap_black.dds`, so from 11-29 to 12-05 Sunrise reflected through Dynamic Cubemaps, not our gold
+cubemap. That copy (and the other three uniques') was moved to `E:/Zenderal-backups/2026-12-05-pg-unique-copies/`
+with the old `settings.json`; put them back to return to PG's look. `tools/02` still reads the geometry from Patch
+Collection's copy if PG ever wins again, after asserting PG's has the same shapes (`_winning_nif`).
 
 `tools/surface.py` (shared: Whisper's and Argent Verdict's placements import it too): reads a cell's refs from the
 reference serializations (Skyrim.esm, FS, EGO merged), samples the winning furniture mesh (node transforms composed,

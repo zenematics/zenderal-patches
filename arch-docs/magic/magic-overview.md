@@ -5,16 +5,16 @@ Load-order-winning values for every magic record in the installed Zenderal modli
 
 ## BEES dependency
 
-None: the game runtime is **1.7.104**, which loads HEDR 1.71 plugins natively, so no record depends on *Backported Extended ESL Support*.
+**111 enabled plugins have HEDR 1.71** and load only because *Backported Extended ESL Support* is installed. Records whose winner is one of them carry `winnerNeedsBees: true`. Remove BEES and this dataset is wrong for all of them with no error anywhere.
 
 ## Datasets
 
 | Dataset | Winning records | With overrides | New (non-master) |
 |---|---:|---:|---:|
-| `spells.json` (SPEL) | 3245 | 1010 | 2103 |
-| `magic-effects.json` (MGEF) | 4024 | 706 | 2726 |
-| `enchantments.json` (ENCH) | 906 | 299 | 196 |
-| `scrolls.json` (SCRL) | 187 | 41 | 153 |
+| `spells.json` (SPEL) | 3336 | 1016 | 2194 |
+| `magic-effects.json` (MGEF) | 4126 | 726 | 2828 |
+| `enchantments.json` (ENCH) | 915 | 299 | 205 |
+| `scrolls.json` (SCRL) | 188 | 41 | 154 |
 | `ingestibles.json` (ALCH) | 418 | 278 | 97 |
 | `shouts.json` (SHOU) | 75 | 42 | 20 |
 | `leveled-spells.json` (LVSP) | 10 | 1 | 8 |
@@ -26,12 +26,12 @@ Plugins ranked by how many overridden magic records they end up winning:
 
 | Plugin | Conflicted records won |
 |---|---:|
-| Enderal SE - Gameplay Overhaul.esp | 1322 |
-| Zenderal - Magic Patches.esp | 318 |
+| Enderal SE - Gameplay Overhaul.esp | 1319 |
+| Zenderal - Magic Patches.esp | 332 |
 | EGO - KataPUMB Spell Package.esp | 149 |
 | Enderal Food & Harvest.esp | 117 |
 | Zenderal - Unresolved References Cleanup.esp | 108 |
-| Zenderal - Prophecy.esp | 52 |
+| Zenderal - Prophecy.esp | 58 |
 | EGO SE - KataPUMB Hidden Powers.esp | 48 |
 | Zenderal - 2.1 Levelsystem Cleanup.esp | 38 |
 | EGO SE - Psionic affects Constructs.esp | 36 |
@@ -41,22 +41,22 @@ Plugins ranked by how many overridden magic records they end up winning:
 | For Honor Balance Patch.esp | 24 |
 | Enderal - Forgotten Stories.esm | 18 |
 | Zenderal - Rage Effects.esp | 14 |
+| Zenderal - NPC Bubble Wards.esp | 9 |
 | WardsShellVariantEnderal.esp | 6 |
 | Zenderal - Flame Shot.esp | 5 |
 | Zenderal - FHR Directional Frequency.esp | 4 |
 | Enderal SE - Smart NPC Potions.esp | 4 |
-| For Honor Reforged - Removed Effects Patch.esp | 4 |
 
 ## Spells by school
 
 | School (Enderal name) | Actor value | Winning spells |
 |---|---|---:|
-| (none) | — | 1342 |
-| Elementalism | Destruction | 748 |
-| Entropy | Conjuration | 334 |
-| Mentalism | Alteration | 294 |
+| (none) | — | 1409 |
+| Elementalism | Destruction | 773 |
+| Entropy | Conjuration | 333 |
+| Mentalism | Alteration | 295 |
 | Psionics | Illusion | 269 |
-| Light Magic | Restoration | 256 |
+| Light Magic | Restoration | 255 |
 | Block | Block | 2 |
 
 ## Cost model

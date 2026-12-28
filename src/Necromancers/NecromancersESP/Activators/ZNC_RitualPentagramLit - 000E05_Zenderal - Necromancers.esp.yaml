@@ -1,0 +1,8 @@
+FormKey: 000E05:Zenderal - Necromancers.esp
+EditorID: ZNC_RitualPentagramLit
+ObjectBounds:
+  First: -145, -145, 0
+  Second: 145, 145, 2
+Model:
+  File: Zenderal\Necromancers\RitualPentagramLit.nif
+Flags: []

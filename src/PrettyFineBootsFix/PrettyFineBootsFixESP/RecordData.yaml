@@ -1,0 +1,22 @@
+SpriggitSource:
+  PackageName: Spriggit.Yaml.Skyrim
+  Version: 0.40
+ModKey: Zenderal - Pretty Fine Boots Fix.esp
+GameRelease: EnderalSE
+ModHeader:
+  Flags:
+  - Small
+  Stats:
+    Version: 1.7
+  Author: Zenderal
+  Description: Men in Pretty's Fine Clothes 02 get Pretty's own knee-high boots (black\BootsM_1.nif), so the boots that claim the calves draw them. Load after Pretty Enderal Clothing.esp.
+  MasterReferences:
+  - Master: Skyrim.esm
+    FileSize: 0
+  - Master: Update.esm
+    FileSize: 0
+  - Master: Enderal - Forgotten Stories.esm
+    FileSize: 0
+  - Master: Pretty Enderal Clothing.esp
+    FileSize: 0
+  INTV: 1

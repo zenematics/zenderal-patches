@@ -1,0 +1,55 @@
+FormKey: 000E4F:Zenderal - Necromancers.esp
+EditorID: ZNC_Zen_Attack_1
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZNC_ZenBarkInfo
+    Properties:
+    - MutagenObjectType: ScriptIntProperty
+      Name: Line
+      Data: 16
+  ScriptFragments:
+    MutagenObjectType: ScriptFragments
+    FileName: ZNC_ZenBarkInfo
+    OnBegin:
+      ExtraBindDataVersion: 1
+      ScriptName: ZNC_ZenBarkInfo
+      FragmentName: Fragment_0
+Flags:
+  Flags:
+  - Random
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Fall.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000E10:Zenderal - Necromancers.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000E24:Zenderal - Necromancers.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  CompareOperator: NotEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000E25:Zenderal - Necromancers.esp
+  ComparisonValue: 16
+- MutagenObjectType: ConditionFloat
+  CompareOperator: LessThan
+  Data:
+    MutagenObjectType: GetRandomPercentConditionData
+  ComparisonValue: 50

@@ -1,0 +1,8 @@
+FormKey: 000B41:Zenderal - Pathless Hand.esp
+EditorID: PH3BenPrison
+Name:
+  TargetLanguage: English
+  Value: 'Where''s the old way into the prison?'
+Branch: 000B40:Zenderal - Pathless Hand.esp
+Quest: 0009A0:Zenderal - Pathless Hand.esp
+SubtypeName: CUST

@@ -7,9 +7,10 @@ Pretty keeps those paths (it IS the Righteous Path); this copies ERA's five piec
 
   ARMA 0x800-0x803  copies of the winning Righteous Path armor addons, meshes repointed
   ARMO 0x804-0x807  copies of the winning FORGED Righteous Path armors (stats, keywords), renamed, new addon
-  COBJ 0x808-0x80B  copies of the winning Forged forge recipes (same blueprint, Smithing 50, materials)
+  COBJ 0x808-0x80B  copies of the winning Forged forge recipes (same blueprint, Smithing 50, materials):
+                    RETIRED 2026-12-06 (FORGE_RECIPES), never reuse
   COBJ 0x80C-0x80F  copies of the Forged temper recipes
-  0x810-0x813       the shield's ARMA, ARMO, forge recipe and temper recipe (added second)
+  0x810-0x813       the shield's ARMA, ARMO, forge recipe (0x812, retired with the others) and temper recipe
 
 Winning versions [scanned 2026-10-27, every enabled plugin]: Forged cuirass 13C54B, Forged shield 13C54D and the
 five forge recipes are EGO's; boots addon 145879 is Zenderal - EGO 2.1 Compatibility's; everything else is base
@@ -32,6 +33,10 @@ PLUGIN = 'Zenderal - Knight of the Path.esp'
 MOD = 'Zenderal - Knight of the Path'
 ERA = 'Enderal Remastered Armory Part 1 - Standard Armory'
 NEW_DIR = 'armor\\zenderal\\knightofthepath'
+# The forge recipes are gone since 2026-12-06 (curator: the set is the Faith set's heavy variant now, see
+# arch-docs/patches/ProphecySets.md, and its look stays unique to that set). Their IDs 0x808-0x80B and 0x812 are
+# retired: never reuse them. The temper recipes stay, for pieces players already crafted
+FORGE_RECIPES = False
 
 BASE = os.path.join(REPO, 'reference', 'base', 'Skyrim')
 EGO = os.path.join(REPO, 'reference', 'mods', 'EGO - Enderal Gameplay Overhaul')
@@ -180,8 +185,10 @@ def main():
         swap_ref(lines, path, f'- {old_aa}:Skyrim.esm', f'- {aa_id:06X}:{PLUGIN}')
         write('Armors', armo_edid, armo_id, lines, nl, dry)
 
-        for src, fid, edid in ((recipe, cobj_id, f'ZEN_RecipeArmor_KnightOfThePath{piece}'),
-                               (temper, temper_id, f'ZEN_Temper_KnightOfThePath{piece}')):
+        made = [(temper, temper_id, f'ZEN_Temper_KnightOfThePath{piece}')]
+        if FORGE_RECIPES:
+            made.insert(0, (recipe, cobj_id, f'ZEN_RecipeArmor_KnightOfThePath{piece}'))
+        for src, fid, edid in made:
             lines, nl, path = load(src)
             retarget(lines, path, fid, edid)
             swap_ref(lines, path, f'CreatedObject: {old_armo}:Skyrim.esm', f'CreatedObject: {armo_id:06X}:{PLUGIN}')

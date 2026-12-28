@@ -1,0 +1,25 @@
+FormKey: 000844:Zenderal - Pathless Hand.esp
+EditorID: PH_Wayrest_Cuirass
+MajorFlags:
+- NonPlayable
+Name:
+  TargetLanguage: English
+  Value: 'Sellsword''s Cuirass'
+WorldModel:
+  Male:
+    Model:
+      File: pulcharmsolis\wrstknight\go\cuirass_0.nif
+      Data: 0x020000000000000000000000
+BodyTemplate:
+  FirstPersonFlags:
+  - Body
+  - 0x40000000
+  ArmorType: HeavyArmor
+  ActsLike44: True
+Race: 000019:Skyrim.esm
+Armature:
+- 000845:Zenderal - Pathless Hand.esp
+- 000846:Zenderal - Pathless Hand.esp
+Value: 625
+Weight: 38
+ArmorRating: 40

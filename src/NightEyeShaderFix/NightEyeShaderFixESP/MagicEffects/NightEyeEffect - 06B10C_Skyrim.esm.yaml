@@ -1,0 +1,62 @@
+FormKey: 06B10C:Skyrim.esm
+EditorID: NightEyeEffect
+VirtualMachineAdapter:
+  Scripts:
+  - Name: magicNightEyeScript
+    Properties:
+    - MutagenObjectType: ScriptFloatProperty
+      Name: fDelay
+      Data: 0.96
+    - MutagenObjectType: ScriptObjectProperty
+      Name: IntroFX
+      Object: 06B10A:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: IntroSoundFX
+      Object: 07C723:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MainFX
+      Object: 06B108:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NightEyeTransitionGlobal
+      Object: 0EFC75:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: OutroFX
+      Object: 06B10B:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: OutroSoundFX
+      Object: 07C722:Skyrim.esm
+Name:
+  TargetLanguage: English
+  Value: Night Eye
+MenuDisplayObject: 0435A5:Skyrim.esm
+Keywords:
+- 0AD7C6:Skyrim.esm
+Flags:
+- DispelWithKeywords
+- NoArea
+- NoRecast
+- PowerAffectsDuration
+- NoHitEffect
+BaseCost: 1
+MagicSkill: Illusion
+CastingLight: 06B110:Skyrim.esm
+MinimumSkillLevel: 25
+SpellmakingCastingTime: 0.5
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+CastingArt: 06B10F:Skyrim.esm
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds:
+- Sound: 07BBAB:Skyrim.esm
+- Type: Release
+  Sound: 07BBAE:Skyrim.esm
+- Type: Charge
+  Sound: 07C71F:Skyrim.esm
+- Type: Ready
+  Sound: 07C720:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Improved night vision for <dur> seconds.

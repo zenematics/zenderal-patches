@@ -1,0 +1,7 @@
+FormKey: 00081D:Zenderal - Caldera.esp
+EditorID: ZP_CalderaFlameFX
+Version2: 1
+Model:
+  File: Zenderal\Caldera\CalderaFlames.nif
+Type:
+- MagicHitEffect

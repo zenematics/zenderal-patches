@@ -58,7 +58,7 @@ SMOKE_INVISIBLE_SECONDS = 10
 # Ice Shot is a talent (a shout) with Flame Shot's cooldown since 2026-10-28 (curator): IceCooldown = EGO's Fire Arrow
 # RecoveryTime (110, all ranks), and no Magicka cost - the 50 Magicka replaced the first build's cooldown on 2026-10-23
 ARC = {'ElementDamage': 10, 'IceArrows': 3, 'IceSeconds': 1, 'IceMagicka': 0, 'IceCooldown': 110, 'IceDamage': 25,
-       'FreezeSeconds': 8, 'OwlDrain': 10, 'OwlRegen': 2}
+       'FreezeSeconds': 8, 'OwlDrain': 10, 'OwlRegen': 2, 'OwlActive': 10, 'OwlCooldown': 20}
 # Necromancy's numbers (curator's design 2026-10-23; the balance is ours). A Willing Sacrifice deals half the summon's
 # base Health - SureAI's own Corpse Explosion rule (_00E_FS_Entropy_CorpseExplosionSC) - to each enemy within
 # 300 units (14 ft; Enderal's Fireball is 12 ft), with a 15 s cooldown so it cannot be chained with Revive.
@@ -145,7 +145,7 @@ DRAGONS_BREATH = {'Every': 7, 'Damage': 60}
 # usable with credit) boardable Steam Centurion as a Prophecy power. The mod's plugin never loads in Enderal (Skyrim
 # cells, Tamriel = MQP01Home, NAVI 012FB4, DLC masters); its Centurion closure is copied here under our IDs with the
 # three scripts rewritten (ZP_Centurion*). Duration / cooldown = the mod's defaults.
-CENTURION = {'Duration': 180, 'Cooldown': 300}   # 5 -> 7 in the Martial Arts balance pass (curator 2026-11-12)
+CENTURION = {'Duration': 180, 'Cooldown': 300, 'RebuildCost': 30}   # 5 -> 7 in the Martial Arts balance pass (curator 2026-11-12); RebuildCost in Spare Parts after the armor is destroyed (curator 2026-12-07)
 SHADE_VEIL_DETECT = 50   # Shade Veil: ModDetectionSneakSkill Add, SureAI's "percent" (Infiltrator: Devious 15)
 NIGHTFALL_FEVER = 50     # Shadow's capstone power: Arcane Fever per use; refused at this much or more (as Wrath)
 # Druid's numbers (curator 2026-10-27). Force of Nature's 60 s are Triumvirate's own (its spell 28E6EB); the familiars
@@ -246,8 +246,8 @@ TREES = [
   ]),
   ('Firearms', 'Muskets, powder and lead.', [
     ('gun1', 'Quick Reload', 'You reload muskets 30% faster.', '105F19:Skyrim.esm', [], []),
-    ('gun2', 'Elemental Rounds', 'Your musket hits deal 10 extra fire damage.', None, [], ['gun1']),
-    ('gun3', 'Bleeding Shot', 'Your musket hits make living targets bleed for 50 damage over 5 seconds.', None, [], ['gun1']),
+    ('gun2', 'Elemental Rounds', 'Your musket hits deal 10 extra fire damage (your pistol shots too, once you know Hair Trigger).', None, [], ['gun1']),
+    ('gun3', 'Bleeding Shot', 'Your musket hits make living targets bleed for 50 damage over 5 seconds (your pistol shots too, once you know Hair Trigger).', None, [], ['gun1']),
     # Ricochet Rounds (curator 2026-10-29): pistols, off Steady Aim (the root's stat talent), allocated last
     # (FIREARMS_LATE_NODES). ZenProphecyRage.dll does the bounce (write_rage's 'ricochet')
     ('gun6', 'Ricochet Rounds', f"Your pistol shots have a {RICOCHET['Chance']}% chance to ricochet off their target into another enemy up to {RICOCHET['Feet']} feet away, hitting it with the same shot.", None, [], ['gst1']),
@@ -274,7 +274,7 @@ TREES = [
     ('gad5', 'Overclock', 'Your Clockwork Turret power deploys two turrets side by side, and they fire 2% faster with every shot, up to 200%.', None, [o('056C9F'), o('056CA7')], ['gad4']),
     # Centurion Armor (2026-11-13): a second capstone off Overclock (EXTRA_CAPSTONES), allocated after everything
     # else (GADGETS_LATE_NODES_2) so no older ID moved. Numbers = CENTURION, defined above
-    ('gad7', 'Starling Power Armor', 'Grants the "Starling Power Armor" power: call a gilded Starling war machine to your side. It follows you and fights for you, and activating it lets you climb in and pilot it for 3 minutes: attack with either arm, hold Activate to put your weight behind every blow - the left arm then bursts in a shock nova, and lightning chains from whoever the right arm strikes - hold Shout to breathe steam or an element chosen with the Favorites key, and hold the Tween Menu key to fly. Afterwards it needs 5 minutes to cool. Use the power again to recall the armor, or to climb out; sneak and activate it to dismiss it.', None, [], ['gad5']),
+    ('gad7', 'Starling Power Armor', f'Grants the "Starling Power Armor" power: call a gilded Starling war machine to your side. It follows you and fights for you, and activating it lets you climb in and pilot it for 3 minutes: attack with either arm, hold Activate to put your weight behind every blow - the left arm then bursts in a shock nova, and lightning chains from whoever the right arm strikes - hold Shout to breathe steam or an element chosen with the Favorites key, and hold the Tween Menu key to fly. Afterwards it needs 5 minutes to cool. Use the power again to recall the armor, or to climb out; sneak and activate it to dismiss it. If the armor is destroyed, rebuilding it costs {CENTURION["RebuildCost"]} Spare Parts.', None, [], ['gad5']),
   ]),
   # Shadow (2026-10-27, curator's design): Triumvirate's Shadow Mage spells, granted by the menu (SHADOW_GRANTS; Magic
   # Patches prices them), and Nightfall as a fever-priced power (write_shadow). Allocated after every older block
@@ -306,7 +306,7 @@ TREES = [
   # block (GLORY_FIRST_ID) so adding it did not renumber the four older trees in existing saves.
   ('Glory', 'Charges, banners and hard-won grit.', [
     ('glo1', 'Seismic Stomp', f'Grants the "Seismic Stomp" talent ({STOMP_COOLDOWN} seconds cooldown): stomp the ground to send out a shockwave that makes every enemy within 19 feet bleed for 50 damage over 5 seconds, while time briefly slows. Enemies of your level or lower are hurled into the air; stronger and unique enemies are staggered for 3 seconds instead.', None, [], []),
-    ('glo2', 'Second Wind', 'While you are at or below half Health, every hit you take restores 20 Stamina.', None, [], ['glo1']),
+    ('glo2', 'Second Wind', 'While you are at or below half Health, every hit you take restores 20 Stamina. Poison never drains your Stamina.', None, [], ['glo1']),
     ('glo3', 'Dragon Scale', 'You gain 25% resistance to fire, frost and lightning.', None, [], ['glo1']),
     ('glo5', 'Surrounded', 'While 3 or more enemies are near you, you regenerate 2 Stamina per second.', None, [], ['glo2', 'glo3']),
     ('glo4', 'War Banner', 'Grants the "War Banner" power: plant a banner for 15 seconds. While you stand near it, you heal 20 Health per second, and enemies who come close are bound in chains, as by a Stave of Binding. Usable once every 5 minutes.', None, [], ['glo5']),   # capstone after Surrounded (curator 2026-10-24)
@@ -349,10 +349,10 @@ TREES = [
     # Wolf Pack (2026-10-29): a branch off The Hunt, allocated last (DRUID_LATE_NODES_2)
     ('dru9', 'Wolf Pack', 'The Hunt calls two Gray Wolves instead of one.', None, [], ['dru2']),
     ('vst3', 'Sap of Life', None, None, [], ['dru2']),
-    ('dru3', 'Bramble Growth', 'Grants the "Bramble Growth" spell: a bed of brambles that deals 10 bleed and poison damage for 15 seconds. A target that dies on it sprouts a Goodberry.', None, [], ['dru2']),
+    ('dru3', 'Bramble Growth', 'Grants the "Bramble Growth" spell: aim it at the ground and a bed of brambles grows there, dealing 10 bleed and poison damage for 15 seconds to all who stand in it. A target that dies on it sprouts a Goodberry. Aimed straight at a body it only pricks.', None, [], ['dru2']),
     # Twister (2026-10-27): the third branch, Abyssal Wind Magic's spell (Aero.esl, which Prophecy masters). Added after
     # the tree's first build, so allocated last (DRUID_LATE_NODES). A dead end: the menu holds two parents at most.
-    ('dru8', 'Twister', f'Grants the "Twister" spell ({TWISTER_COST} Mana): a column of deadly wind that deals 40 damage per second for 10 seconds and staggers those caught in it.', None, [], ['vst1']),
+    ('dru8', 'Twister', f'Grants the "Twister" spell ({TWISTER_COST} Mana): aim it at the ground and a column of deadly wind rises there, dealing 40 damage per second for 10 seconds and staggering those caught in it. Aimed straight at a body it only strikes once.', None, [], ['vst1']),
     ('dru4', 'Water Totem', 'Grants the "Create Water Totem" spell: a totem stands for 60 seconds, heals 5 Health and Mana per second and cures disease. An Elementalism spell.', None, [], ['vst1']),
     ('vst4', 'Deep Roots', None, None, [], ['dru4']),
     ('dru5', 'Tree Totem', 'Grants the "Create Tree Totem" spell: a totem stands for 60 seconds and deals 10 poison damage per second to nearby enemies in combat. An Elementalism spell.', None, [], ['dru4']),
@@ -370,7 +370,7 @@ TREES = [
     ('arc1', 'Arcane Arsenal', f'Grants the "Arcane Arsenal" power: choose Fire, Frost or Lightning, and your bow hits deal {ARC["ElementDamage"]} extra damage of that element.', None, [], []),
     ('arc2', 'No Distractions', 'While you aim a bow, a Spell Ward (Rank II) surrounds you. It fades when you fire or lower the bow.', None, [], ['arc1']),
     ('arc3', 'Ice Shot', f'Grants the "Ice Shot" talent ({ARC["IceCooldown"]} seconds cooldown): with a bow equipped, add {ARC["IceArrows"]} ice arrows to your quiver. They deal {ARC["IceDamage"]} frost damage and freeze a weak target - no higher level than you, never a unique foe - solid for {ARC["FreezeSeconds"]} seconds, and your next arrow shatters it.', None, [], ['arc1']),
-    ('arc4', "Andrasta's Owl", f'Your bow hits send a barn owl to attack the target. It fights at your side until it is killed, each later hit sends it after that target, and each of its strikes drains {ARC["OwlDrain"]} Magicka from its target and gives it to you. While it is out, you regenerate {ARC["OwlRegen"]} Magicka per second. Only one owl can be out at a time.', None, [], ['arc2', 'arc3']),
+    ('arc4', "Andrasta's Owl", f'Your bow hits send a barn owl to attack the target for {ARC["OwlActive"]} seconds, or until it is killed; each later hit sends it after that target. Each of its strikes drains {ARC["OwlDrain"]} Magicka from its target and gives it to you, and while it is out you regenerate {ARC["OwlRegen"]} Magicka per second. Afterwards it needs {ARC["OwlCooldown"]} seconds to return.', None, [], ['arc2', 'arc3']),
     ('arc5', 'Arcane Echo', 'Grants the "Arcane Echo" power: use it while dual casting a spell to store that spell. Your fully drawn bow shots in combat then also release the stored spell toward your crosshair. Only works with spells cast at others.', o('010258'), [], ['arc4']),  # Ordinator's Lion's Arrow, renamed (curator 2026-10-23)
   ]),
   # Necromancy (2026-10-23, curator's design): all hand-built - see write_necro. Allocated after every older block
@@ -642,7 +642,8 @@ SURROUNDED = {'Radius': 400.0, 'MinEnemies': 3, 'StaminaPerSecond': 2.0}
 EXTRA_SEEDS = [s('00084F'),          # Monk - its bleed spell/MGEF become Bleeding Shot's
                o('07B101')]          # ORD_Bck_QuickReflexes_Spell_Self - the slow-time spell Flow State casts
 # Plain numeric edits on copied perk effects: (node, EntryPoint, old value, new value)
-VALUE_EDITS = [('ma1', 'ModAttackDamage', '0.05', '0.10')]   # Iron Fist: Ordinator's 5% of Stamina; was 15% here until the 2026-11-12 balance pass
+VALUE_EDITS = [('ma1', 'ModAttackDamage', '0.05', '0.10')]
+IRON_FIST_SET = '0.05'   # Dust Pit Brawler set: Iron Fist adds 15% of Stamina instead of 10% (a second, gated entry)   # Iron Fist: Ordinator's 5% of Stamina; was 15% here until the 2026-11-12 balance pass
 # Martial Arts balance pass (curator 2026-11-12, "do all of it"): edits on copied records, by EditorID - (regex,
 # replacement, expected count), applied in write(). Hissing Dragon's cone was cast by Ordinator's ORD_RisingTide_Script
 # on the Iron Fist ability from the weaponSwing/weaponLeftSwing animation events: every SWING, hit or miss, no
@@ -1108,6 +1109,13 @@ def main():
             if vn == nid:
                 t2 = re.sub(rf'(EntryPoint: {ep}\n(?:  .*\n)*?  Value: ){re.escape(old)}\n', lambda m: m.group(1) + new + '\n', t, count=1)
                 assert t2 != t, (nid, ep); t = t2
+        if nid == 'ma1':     # Dust Pit Brawler set (2026-11-19): a second entry, +5% of Stamina while it is worn
+            ent = re.search(r'^- MutagenObjectType: PerkEntryPointModifyActorValue\n(?:  .*\n)*', t, re.M)
+            assert ent and 'EntryPoint: ModAttackDamage\n' in ent.group(0) and '  - RunOnTabIndex: 2\n' in ent.group(0), 'Iron Fist entry'
+            e = ent.group(0).replace('  - RunOnTabIndex: 2\n', set_cond('MartialArts', pad='    ') + '  - RunOnTabIndex: 2\n', 1)
+            e, n = re.subn(r'^  Value: .*$', f'  Value: {IRON_FIST_SET}', e, count=1, flags=re.M)
+            assert n == 1, 'Iron Fist set entry value'
+            t = t[:ent.end()] + e + t[ent.end():]
         if nid == 'ma3':     # Stunning Blows: Saboteur restricted to unarmed (right hand item type 0)
             t = add_unarmed(t)
         if nid == 'ma4':     # Breaking Waves: Ordinator's crit damage also needed SpeedMult > 100, which no
@@ -1291,6 +1299,11 @@ Priority: 128
                                         'sor9': WYRM_SHOUT,                     # Veil Wyrm: all three words
                                         **shout_grants})                        # the 50%-fever powers, as shouts (replaces faith4's spell)
     guard_staggers(write)
+    write_set_counters(write)
+    write_smite_empowered(write, faith)
+    # the fixed IDs sit after everything allocated in sequence: a new record appended above must start past them
+    assert nxt <= SET_COUNTER_FIRST, f'allocated records reach 0x{nxt:03X}, into the set counters at 0x{SET_COUNTER_FIRST:03X}'
+    nxt = CENTURION_DESTROYED_ID + 1
     print(f'records copied {len(copy)}, perks {len(nodes)}, next free ID 0x{nxt:03X}, models {len(models)}, scripts {len(scripts)}')
 
 
@@ -1331,18 +1344,29 @@ RP_BLOCKING = ('  Conditions:\n'
                '      MutagenObjectType: GetEquippedItemTypeConditionData\n      ItemSource: Left\n    ComparisonValue: 9\n'
                '  - MutagenObjectType: ConditionFloat\n    Data:\n      MutagenObjectType: IsBlockingConditionData\n'
                '    ComparisonValue: 1\n')
+def smite_entry(empowered, spell):
+    """faith3's ApplyCombatHitSpell entry: silver melee weapons, with (1) or without (0) ZP_SmiteEmpowered on the
+    weapon. The two entries are exclusive, so which one the engine reads first never matters. Tab 2 (the target) must
+    be alive (curator 2026-12-07: Smite proc'd on corpses)."""
+    def kw(keyword, value):
+        return ('    - MutagenObjectType: ConditionFloat\n      Data:\n'
+                f'        MutagenObjectType: HasKeywordConditionData\n        Keyword: {keyword}\n'
+                f'      ComparisonValue: {value}\n')
+    alive = ('  - RunOnTabIndex: 2\n    Conditions:\n    - MutagenObjectType: ConditionFloat\n      Data:\n'
+             '        MutagenObjectType: GetDeadConditionData\n      ComparisonValue: 0\n')
+    return ('- MutagenObjectType: PerkEntryPointSelectSpell\n  Conditions:\n  - RunOnTabIndex: 1\n    Conditions:\n'
+            + kw(WEAPMATERIALSILVER, 1) + kw(WEAPTYPEBOW, 0) + kw(smite_empowered('kw'), empowered) + alive
+            + f'  EntryPoint: ApplyCombatHitSpell\n  PerkConditionTabCount: 3\n  Spell: {spell}\n')
+
+
 FAITH_NEW = {
     'faith1': lambda f: '',      # Consecrate Dead: the spell is granted by the menu (write_menu grants)
     'faith2': lambda f: f"Effects:\n- MutagenObjectType: PerkAbilityEffect\n  Ability: {f['rpab']}\n",
     # Smite: its own combat hit spell, on melee hits only (bows and muskets keep the shared gun hit spell: one
     # ApplyCombatHitSpell per hit)
-    'faith3': lambda f: ('Effects:\n- MutagenObjectType: PerkEntryPointSelectSpell\n  Conditions:\n  - RunOnTabIndex: 1\n'
-                         '    Conditions:\n    - MutagenObjectType: ConditionFloat\n      Data:\n'
-                         f'        MutagenObjectType: HasKeywordConditionData\n        Keyword: {WEAPMATERIALSILVER}\n'
-                         '      ComparisonValue: 1\n    - MutagenObjectType: ConditionFloat\n      Data:\n'
-                         f'        MutagenObjectType: HasKeywordConditionData\n        Keyword: {WEAPTYPEBOW}\n'
-                         '      ComparisonValue: 0\n  EntryPoint: ApplyCombatHitSpell\n  PerkConditionTabCount: 3\n'
-                         f"  Spell: {f['smitespell']}\n"),
+    # (2026-12-05) two exclusive entries: a weapon with ZP_SmiteEmpowered (Relentless) takes the empowered copy
+    'faith3': lambda f: ('Effects:\n' + smite_entry(0, f['smitespell'])
+                         + smite_entry(1, smite_empowered('hitspell'))),
     'faith4': lambda f: '',      # Wrath of the Lightborn: granted by the menu
 }
 
@@ -1455,15 +1479,17 @@ Flags:
 CastType: FireAndForget
 TargetType: Touch
 Effects:
-- BaseEffect: {f['smiteme']}
+""" + ''.join(f"""- BaseEffect: {f['smiteme']}
   Data: {{}}
   Conditions:
   - MutagenObjectType: ConditionFloat
     CompareOperator: LessThan
     Data:
       MutagenObjectType: GetRandomPercentConditionData
-    ComparisonValue: {SMITE_CHANCE}
-""")
+    ComparisonValue: {chance}
+""" + set_cond('Faith', worn) for chance, worn in ((SMITE_CHANCE, False), (SMITE_CHANCE * 2, True))))
+    # (Set of the Lightborn Penitent, 2026-11-19: the second effect, twice the chance, while the set is worn in full;
+    # the two are exclusive, so one hit never drops two bolts)
 
 
 def wrath_split(t, ty, faith, write):
@@ -1580,9 +1606,18 @@ def write_holy(hidx, hcopy, remap, write, faith):
         if fk == htm('000829'):
             t = wrath_split(t, ty, faith, write)
             hits['wrath'] += 1
+        # 2026-11-20 (AmiableGlobe: "Consecrate Dead only restores Health and Mana"): the Magicka effect restores Stamina
+        # as its second value, and Kittytail's record carries no SecondActorValueWeight (the engine's default is 0)
+        if re.search(r'^EditorID: ZP_Holy_ConsecrateHealMagickaStaminaMGEF\s*$', t, re.M):
+            t, n = re.subn(r'^SecondActorValue: Stamina\n', 'SecondActorValue: Stamina\nSecondActorValueWeight: 1\n', t, count=1, flags=re.M)
+            assert n == 1, 'Consecrate second value'
+            hits['consecrate stamina'] += 1
+        if re.search(r'^EditorID: ZP_Holy_ConsecrateDeadHeal\s*$', t, re.M):   # Lightborn Penitent set: +50%
+            t = set_bonus_effects(t, 'Faith', 0.5, 'Consecrate Dead heal')
+            hits['set bonus'] += 1
         write(ty, t)
     assert hits == {'edit': len(HOLY_EDITS), 'cost': len(HOLY_COST), 'explosion script': 4, 'hazard script': 1,
-                    'ash pile': 1, 'wrath': 1, 'consecrate skeletons': 1}, hits
+                    'ash pile': 1, 'wrath': 1, 'consecrate skeletons': 1, 'consecrate stamina': 1, 'set bonus': 1}, hits
 
 
 def copy_holy_assets(hidx, hcopy):
@@ -1868,6 +1903,33 @@ Effects:
     Magnitude: {FLOW_NOVA['Damage']}
     Area: 13
 """)
+    # Twin Effigies' copy (EFFIGY_CHAIN_ID): the same bolt, landing only on actors hostile to the player
+    write('Spells', f"""FormKey: {EFFIGY_CHAIN_ID:06X}:{MOD}
+EditorID: ZP_Prophecy_EffigyChainLightning
+Name:
+  TargetLanguage: English
+  Value: Twin Effigies
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+- NoAbsorbOrReflect
+CastType: FireAndForget
+TargetType: Aimed
+Effects:
+- BaseEffect: {chainme}
+  Data:
+    Magnitude: {FLOW_NOVA['Damage']}
+    Area: 13
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: IsHostileToActorConditionData
+      TargetNpc: 000014:Skyrim.esm
+    ComparisonValue: 1
+""")
 
 
 # ---------------------------------------------------------------- Centurion Armor (curator 2026-11-13)
@@ -2036,6 +2098,8 @@ def write_centurion(c, write, nova):
     write('FormLists', f"FormKey: {c['gear']}\nEditorID: ZP_Centurion_Gear\nItems: []\n")
     # the right arm's power swing (2026-11-15): 1 from the swing until its hit (the Rage DLL clears it) or 2 s
     write('Globals', f"MutagenObjectType: GlobalShort\nFormKey: {c['arm']}\nEditorID: ZP_Centurion_RightArm\nData: 0\n")
+    # destroyed (2026-12-07): set by ZP_CenturionActor.OnDeath (or by the power finding a dead one); the next summon costs Spare Parts
+    write('Globals', f"MutagenObjectType: GlobalShort\nFormKey: {CENTURION_DESTROYED}\nEditorID: ZP_Centurion_Destroyed\nData: 0\n")
     # the companion: Enderal's Starling Centurion (EGO's record: its stats, combat style, sounds, steam-breath ability)
     # on our armor race, a teammate on SureAI's follow package; no template, no EP on death, no loot
     t = open(CENTURION_NPC_BASE, encoding='utf-8').read().replace('\r\n', '\n')
@@ -2043,7 +2107,7 @@ def write_centurion(c, write, nova):
     t = re.sub(r'^EditorID: .*$', 'EditorID: ZP_Centurion_Companion', t, count=1, flags=re.M)
     t = vmad(t, 'ZP_CenturionActor', [('RideSpell', c['ride']), ('CoolEffect', c['coolme']), ('CoolMsg', c['coolmsg']),
                                       ('Gear', c['gear']), ('Duration', c['duration']), ('EquipSound', c['equipmark']),
-                                      ('CenturionList', c['list'])])
+                                      ('CenturionList', c['list']), ('Destroyed', CENTURION_DESTROYED)])
     for pat, repl in [
             (r'^  TemplateFlags:\n  - Factions\n', '  Flags:\n  - Protected\n  - DoesNotBleed\n'),
             (r'^Factions:\n(?:- .*\n(?:  .*\n)*)', f'Factions:\n- Faction: {PLAYER_FACTION}\n  Fluff: 0x000000\n'),
@@ -2097,6 +2161,15 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: ActivateSound
       Object: {c['actmark']}
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Destroyed
+      Object: {CENTURION_DESTROYED}
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SpareParts
+      Object: {SPARE_PARTS}
+    - MutagenObjectType: ScriptIntProperty
+      Name: RebuildCost
+      Data: {CENTURION['RebuildCost']}
 Name:
   TargetLanguage: English
   Value: {A}
@@ -2394,7 +2467,8 @@ Effects:
 - BaseEffect: 01CEA7:Skyrim.esm
   Data:
     Magnitude: {DROID['HealAmount']}
-""")
+""" + set_gate(f"- BaseEffect: 01CEA7:Skyrim.esm\n  Data:\n    Magnitude: {DROID['HealAmount']}\n", 'Gadgets'))
+    # (Set of the Starling Tinker, 2026-11-19: the same heal again while the set is worn in full = twice as much)
 
 
 def write_dummies(write):
@@ -2815,9 +2889,12 @@ def arcane_hits(a, late, nodeperk, gate, lacks):
     WeapTypeBow too, so the perk entries' keyword check lets them through."""
     out = ''
     for value, me in ((1, FIRE_ENCH), (2, FROST_ENCH), (3, SHOCK_ENCH)):
-        out += (f"- BaseEffect: {me}\n  Data:\n    Magnitude: {ARC['ElementDamage']}\n    Duration: 0\n" + gate(nodeperk['arc1'])
-                + '  - MutagenObjectType: ConditionFloat\n    Data:\n      MutagenObjectType: GetGlobalValueConditionData\n'
-                + f"      Global: {a['arglob']}\n    ComparisonValue: {value}\n" + BOW_IN_HAND)
+        # the second pass: Starseer Ranger set (2026-11-19), half the damage again while it is worn in full
+        for mag, worn in ((ARC['ElementDamage'], False), (ARC['ElementDamage'] // 2, True)):
+            out += (f"- BaseEffect: {me}\n  Data:\n    Magnitude: {mag}\n    Duration: 0\n" + gate(nodeperk['arc1'])
+                    + '  - MutagenObjectType: ConditionFloat\n    Data:\n      MutagenObjectType: GetGlobalValueConditionData\n'
+                    + f"      Global: {a['arglob']}\n    ComparisonValue: {value}\n" + BOW_IN_HAND
+                    + (set_cond('ArcaneArchery') if worn else ''))
     # Send a Raven: a 1 s spawn/redirect effect. No "not already on the target" condition: a hit-spell effect's
     # conditions are re-checked while it runs, and that one ended the first build's effect - and raven - after 2 s.
     out += (f"- BaseEffect: {a['ravenme']}\n  Data:\n    Duration: 1\n" + gate(nodeperk['arc4'])
@@ -3036,7 +3113,14 @@ SoundLevel: 1
                                                                   ('PlayerFaction', 'Object', PLAYER_FACTION),
                                                                   ('RavenBrain', 'Object', late['ravenab']),
                                                                   ('BirdBase', 'Object', late['ravennpc']),
-                                                                  ('SpawnSound', 'Object', late['cawmarker'])]))))
+                                                                  ('SpawnSound', 'Object', late['cawmarker']),
+                                                                  ('CooldownEffect', 'Object', owl_cooldown('cdme'))]))))
+    # its time out and cooldown (curator 2026-12-07: "10 second active, 20 second cooldown" - enemies fought the owl, a
+    # ghost in their face while the bow was drawn, and ignored the player): RavenBrain removes the owl after OwlActive
+    # seconds and casts the cooldown spell on the player (on its death too); the send effect refuses while its effect is
+    # on. Fixed IDs after Relentless's Smite block.
+    cooldown_records(write, 'ZP_Prophecy_SendOwl', "Andrasta's Owl", {'cdspell': owl_cooldown('cdspell'), 'cdme': owl_cooldown('cdme')},
+                     ARC['OwlCooldown'])
     # the owl: Triumvirate's raven record (its winning copy) with no sound types - its only one was the looping crow
     # call TVR_Primal_Descriptor_Crow_Conscious 000853 - named Barn Owl, wearing the owl skin, with the owl's
     # Magicka-drain perk in place of Triumvirate's TVR_Primal_Perk_ExtraDamageTaken 181F3A
@@ -3069,7 +3153,9 @@ SoundLevel: 1
                    f"  EntryPoint: ApplyCombatHitSpell\n  PerkConditionTabCount: 3\n  Spell: {late['owlhit']}\n"
                    + ''.join(friendly_immune(ep) for ep in ('ModIncomingDamage', 'ModIncomingSpellMagnitude')))
     write('Spells', spell(late['owlhit'], 'ZP_Prophecy_SendOwl_StrikeSpell', "Andrasta's Owl", None, 'FireAndForget',
-                          f"- BaseEffect: {late['owlhitme']}\n  Data: {{}}\n",
+                          f"- BaseEffect: {late['owlhitme']}\n  Data: {{}}\n"
+                          # Starseer Ranger set (2026-11-19): the drain script runs twice while it is worn in full
+                          + set_gate(f"- BaseEffect: {late['owlhitme']}\n  Data: {{}}\n", 'ArcaneArchery'),
                           extra='Flags:\n- NoAbsorbOrReflect\n').replace('CastType: FireAndForget\n', 'CastType: FireAndForget\nTargetType: Touch\n'))
     write('MagicEffects', touch(mgef(late['owlhitme'], 'ZP_Prophecy_SendOwl_StrikeEffect', 'Magicka Drain', '',
                                ['Hostile', 'Detrimental', 'NoMagnitude', 'NoArea', 'NoDuration', 'HideInUI'], '  Type: Script\n',
@@ -3093,7 +3179,9 @@ Priority: 128
     write('MagicEffects', mgef(late['ravenabme'], 'ZP_Prophecy_SendRaven_RavenEffect', "Andrasta's Owl", '',
                                hidden + ['NoDeathDispel'], '  Type: Script\n', cast='ConstantEffect',
                                vmad=script('ZP_RavenBrainEffect', [('Ravens', 'Object', a['ravenlist']),
-                                                                   ('PlayerMagickaPerSecond', 'Float', ARC['OwlRegen'])])))
+                                                                   ('PlayerMagickaPerSecond', 'Float', ARC['OwlRegen']),
+                                                                   ('ActiveSeconds', 'Float', ARC['OwlActive']),
+                                                                   ('Cooldown', 'Object', owl_cooldown('cdspell'))])))
 
     # --- Lion's Arrow, bows only: its in-combat effect (ORD_LionsArrow_Script, OnPlayerBowShot) only with a bow
     p = [x for x in glob.glob(os.path.join(ESP, 'Spells', '*.yaml')) if os.path.basename(x).startswith('ZP_ORD_Arc_LionsArrow_Spell_Ab - ')]
@@ -3212,7 +3300,7 @@ Priority: 128
     write('Spells', spell(g['swab'], 'ZP_Prophecy_SecondWind_Ability', 'Second Wind', 'Ability', 'ConstantEffect',
                           f'- BaseEffect: {g["swme"]}\n  Data: {{}}\n'))
     write('MagicEffects', mgef(g['swme'], 'ZP_Prophecy_SecondWind_Effect', 'Second Wind',
-                               'While at or below half Health, every hit you take restores 20 Stamina.',
+                               'While at or below half Health, every hit you take restores 20 Stamina. Poison never drains your Stamina.',
                                ['NoMagnitude', 'NoArea', 'NoDuration', 'Painless'], '  Type: Script\n', cast='ConstantEffect',
                                vmad=script('ZP_SecondWindEffect', [('Stamina', 'Float', 20), ('HealthThreshold', 'Float', 0.5)])))
 
@@ -3370,11 +3458,15 @@ Description:
   TargetLanguage: English
   Value: A dark totem stands for <dur> seconds. You and your undead summons near it heal {NEC['EffigyHeal']} Health per second, and you and your allies near it gain {NEC['EffigyArmor']} armor.
 """)
-    write('Spells', target_actor(spell(n['armorspell'], 'ZP_Prophecy_DarkEffigy_Armor', 'Dark Effigy', None, 'FireAndForget',
-                                       f"- BaseEffect: {n['armorme']}\n  Data:\n    Magnitude: {NEC['EffigyArmor']}\n    Duration: 2\n",
-                                       extra='Flags:\n- NoAbsorbOrReflect\n')))
-    write('MagicEffects', target_actor(mgef(n['armorme'], 'ZP_Prophecy_DarkEffigy_ArmorEffect', 'Dark Effigy',
-                                            'Armor rating increased by <mag>.', ['Recover', 'NoArea'], '  ActorValue: DamageResist\n')))
+    # 2026-11-20 (AmiableGlobe: "Dark Effigy can stack the armour buff"): the +250 was a 2 s fire-and-forget spell
+    # re-cast on each ally every second, and the re-casts stacked. Now an ability (one instance per actor, ever) that
+    # ZP_DarkEffigyEffect adds while the actor is near the totem and removes when it leaves or the totem ends.
+    write('Spells', spell(n['armorspell'], 'ZP_Prophecy_DarkEffigy_Armor', 'Dark Effigy', 'Ability', 'ConstantEffect',
+                          f"- BaseEffect: {n['armorme']}\n  Data:\n    Magnitude: {NEC['EffigyArmor']}\n",
+                          extra='Flags:\n- NoAbsorbOrReflect\n'))
+    write('MagicEffects', mgef(n['armorme'], 'ZP_Prophecy_DarkEffigy_ArmorEffect', 'Dark Effigy',
+                               'Armor rating increased by <mag>.', ['Recover', 'NoArea', 'NoDuration'], '  ActorValue: DamageResist\n',
+                               cast='ConstantEffect'))
 
     # --- A Willing Sacrifice
     write('Spells', spell(n['wspower'], 'ZP_Prophecy_WillingSacrifice_Power', 'A Willing Sacrifice', 'LesserPower', 'FireAndForget',
@@ -3766,6 +3858,9 @@ Description:
                        **({'damageSpell': hexid(sh['nbspell']), 'perPoint': NIGHTBLADE['PerPoint']}
                           if NIGHTBLADE['Damage'] else {})},
         'shroud': {'procPlugin': TRIUMVIRATE, 'procId': SHROUD_CLOAK, 'ticksPerPoint': SHROUD_DARKNESS['TicksPerPoint']},
+        # Set of the Veilwalker (Prophecy Armor Sets, 2026-11-19, DLL 1.6.0): Darkness gathers 50% faster
+        'set': {'global': hexid(set_count('Shadow')), 'pieces': SET_FULL_PIECES.get('Shadow', 4),
+                'gatherMult': SET_DLL['DarknessGather']},
     }
     os.makedirs(os.path.dirname(DARKNESS_JSON), exist_ok=True)
     with open(DARKNESS_JSON, 'w', encoding='utf-8', newline='\n') as fh:
@@ -4371,11 +4466,17 @@ def blink_power(t, s):
     cond = ('  Conditions:\n  - MutagenObjectType: ConditionFloat\n    CompareOperator: GreaterThanOrEqualTo\n'
             '    Data:\n      MutagenObjectType: GetActorValueConditionData\n      ActorValue: Magicka\n'
             f'    ComparisonValue: {BLINK_MANA}\n')
-    t, n = re.subn(r'^(- BaseEffect: 000E51:Shatterveil\.esp\n  Data: \{\}\n)', lambda m: m.group(1) + cond, t, flags=re.M)
+    # Set of the Eclipse (2026-11-19): with it worn in full Blink Step is free - the blink and its sounds need
+    # [Mana >= cost OR the set], the cost effect [Mana >= cost AND not the set]
+    free = cond.replace('    CompareOperator: GreaterThanOrEqualTo\n', '    CompareOperator: GreaterThanOrEqualTo\n    Flags:\n    - OR\n', 1)
+    assert free != cond, 'Blink Step: OR flag'
+    free += set_cond('Sorcery')
+    pay = cond + set_cond('Sorcery', worn=False)
+    t, n = re.subn(r'^(- BaseEffect: 000E51:Shatterveil\.esp\n  Data: \{\}\n)', lambda m: m.group(1) + free, t, flags=re.M)
     assert n == 1, 'Blink Step: effect'
-    return (t.rstrip('\n') + f"\n- BaseEffect: {s['blinkme']}\n  Data:\n    Magnitude: {BLINK_MANA}\n" + cond +
-            f"- BaseEffect: {s['blinkplay']}\n  Data: {{}}\n" + cond +
-            f"- BaseEffect: {s['swooshplay']}\n  Data: {{}}\n" + cond)
+    return (t.rstrip('\n') + f"\n- BaseEffect: {s['blinkme']}\n  Data:\n    Magnitude: {BLINK_MANA}\n" + pay +
+            f"- BaseEffect: {s['blinkplay']}\n  Data: {{}}\n" + free +
+            f"- BaseEffect: {s['swooshplay']}\n  Data: {{}}\n" + free)
 
 
 def sorc_record(fk):
@@ -5466,13 +5567,27 @@ Description:
         # Firearms' graph flags (2026-11-16, DLL 1.13.0): see GRAPH_FLAGS
         'graphFlags': [{'variable': var, 'perk': hexid(nodeperk[nid]), 'enderalPlugin': 'Skyrim.esm', 'enderalPerk': ep}
                        for var, nid, ep in GRAPH_FLAGS],
+        # Second Wind (Glory, 2026-11-20, DLL 1.15.0; moved from Surrounded the same evening, curator): with its perk, no
+        # poison-resisted effect changes the player's Stamina
+        'poisonStaminaImmunity': {'perk': hexid(nodeperk['glo2'])},
+        # Surrounded (Glory, DLL 1.15.1, curator 2026-11-20: "regen the stamina immediately"): paid by the DLL's tick, not
+        # the ability's Papyrus OnUpdate (which only logs now)
+        'surrounded': {'perk': hexid(nodeperk['glo5']), 'radius': SURROUNDED['Radius'], 'minEnemies': SURROUNDED['MinEnemies'],
+                       'perSecond': SURROUNDED['StaminaPerSecond']},
         # Starling Power Armor (Gadgets, 2026-11-15): while armGlobal is 1 (the control script's right-arm power swing),
         # the player's next hit on an enemy casts chainSpell (Dragon's Breath's chain lightning) at it and clears the global
         'centurion': {'armGlobal': hexid(cent['arm']), 'chainSpell': hexid(dragon['Shockspell'])},
         # Twin Effigies (Sorcery, 2026-10-29): Shatterveil's effigies cast the spells the player held when casting it
         'effigies': {'plugin': SHVL, 'spells': list(EFFIGY_CAST['Spells']), 'faction': EFFIGY_CAST['Faction'],
                      'base': EFFIGY_CAST['Base'], 'castEvery': EFFIGY_CAST['CastEvery'], 'range': EFFIGY_CAST['Range'],
-                     'spawnWindow': EFFIGY_CAST['SpawnWindow'], 'castSpell': hexid(flowchain)},
+                     'spawnWindow': EFFIGY_CAST['SpawnWindow'], 'castSpell': f'{EFFIGY_CHAIN_ID:06X}'},
+        # Prophecy Armor Sets (2026-11-19, DLL 1.14.0): the sets' last tiers that live in the DLL (SET_DLL)
+        'sets': {'rage': {'global': hexid(set_count('Rage')), 'pieces': SET_FULL_PIECES.get('Rage', 4),
+                          'bonus': SET_DLL['RageBonus']},
+                 'firearms': {'global': hexid(set_count('Firearms')), 'pieces': SET_FULL_PIECES.get('Firearms', 4),
+                              'ricochetBonus': SET_DLL['RicochetBonus']},
+                 'martialArts': {'global': hexid(set_count('MartialArts')), 'pieces': SET_FULL_PIECES.get('MartialArts', 4),
+                                 'invokerEvery': SET_DLL['InvokerEvery']}},
         'actions': [{'name': nodes_name, 'perk': hexid(nodeperk[nid]), 'trigger': trig,
                      'cost': RAGE['Cost'][nodes_name], 'spells': spells}
                     for nid, (trig, spells) in RAGE_ACTIONS.items()
@@ -5523,7 +5638,7 @@ def cooldown_records(write, edid, name, ids, cooldown):
     write('MagicEffects', f"FormKey: {ids['cdme']}\nEditorID: {edid}_CooldownEffect\nName:\n  TargetLanguage: English\n  Value: {name}\n"
                           "Flags:\n- Recover\nArchetype:\n  MutagenObjectType: MagicEffectArchetype\n  Type: Script\n"
                           "CastType: FireAndForget\nDualCastScale: 1\nCastingSoundLevel: Silent\nSounds: []\n"
-                          f"Description:\n  TargetLanguage: English\n  Value: '{name} can be used again in <dur> seconds.'\n")
+                          f'Description:\n  TargetLanguage: English\n  Value: "{name} can be used again in <dur> seconds."\n')   # double-quoted: Andrasta's
 
 
 def add_talent_cooldown(edid, name, power, cooldown, ids, write):
@@ -5617,6 +5732,162 @@ def convert_powers_to_shouts(shouts, nodeperk, write, extra_powers):
 
 
 RESPEC_MSG = 0xB4B     # ZP_ProphecyRespecConfirm, read by ID in ZP_ProphecyMenu: never move it
+# Piece counters of the Prophecy armor sets (curator 2026-11-19, src/ProphecySets): Enderal's _00E_ArmorSetScript on
+# every set piece writes the number of that set's pieces the player wears into its __Config_SetGlobal. The globals
+# live HERE, not in Zenderal - Prophecy Armor Sets.esp (which masters Prophecy), so Prophecy's own records and the
+# Prophecy DLLs can test "the set is worn" (GetGlobalValue >= pieces) without a circular master. Fixed IDs, read by
+# ID in ZenProphecyRage.dll / ZenProphecyDarkness.dll: never move them. Necromancy's is read by ZP_WillingSacrificeEffect (the Deathbinder, 2026-11-29).
+SET_COUNTER_FIRST = 0xB7B
+SET_COUNTER_TREES = ('Faith', 'Firearms', 'Gadgets', 'Shadow', 'MartialArts', 'Glory', 'Rage', 'Druidic',
+                     'ArcaneArchery', 'Sorcery', 'Necromancy')     # 0xB7B-0xB85
+# Twin Effigies' chain lightning (2026-11-20, evLRise: "the clones of Twin Effigies damage yourself with chain
+# lightning"): a chain explosion leaps to every actor near the one struck, and the effigies' bolts are cast from the
+# effigy, so the player and the other effigy were fair game. The effigies cast this copy of Flow State's chain
+# lightning, whose effect lands only on actors hostile to the player. Fixed ID, read by ZenProphecyRage.json.
+EFFIGY_CHAIN_ID = 0xB86
+# Relentless (2026-12-05, curator: Zen's sword "makes smites 30% stronger"). A perk on the player can't raise Smite's
+# damage: the 40-point pillar is a hazard the sky-bolt's script places with PlaceAtMe (no owner), and only the beams are
+# RemoteCast blamed on the player (_LIP_LightshaftSkyboltActivatorScript, disassembled). So a silver weapon carrying
+# keyword ZP_SmiteEmpowered (Zenderal - Relentless Sword.esp's Relentless, both forms; it masters Prophecy) takes
+# faith3's second entry: the same rolls, placing a copy of the whole sky-bolt chain whose pillar and beams hit
+# SMITE_EMPOWERED_MULT harder. The copies are made from this run's own records, so they never drift from Smite.
+# Fixed IDs: the keyword is read by the sword's plugin, never move it.
+SMITE_EMPOWERED_FIRST_ID = 0xB87
+SMITE_EMPOWERED_MULT = 1.3
+SMITE_EMPOWERED = ('kw', 'hitspell', 'effect', 'explosion', 'activator', 'hazard', 'pillar', 'beams')   # 0xB87-0xB8E
+# Andrasta's Owl's cooldown spell + effect (2026-12-07), after the Smite block
+OWL_COOLDOWN_FIRST_ID = SMITE_EMPOWERED_FIRST_ID + len(SMITE_EMPOWERED)                                 # 0xB8F-0xB90
+OWL_COOLDOWN = ('cdspell', 'cdme')
+
+
+def owl_cooldown(key):
+    return f'{OWL_COOLDOWN_FIRST_ID + OWL_COOLDOWN.index(key):06X}:{MOD}'
+
+
+# the Starling Power Armor's "destroyed" flag (2026-12-07): 1 once the companion has died, cleared when it is rebuilt for Spare Parts
+CENTURION_DESTROYED_ID = OWL_COOLDOWN_FIRST_ID + len(OWL_COOLDOWN)                                     # 0xB91
+CENTURION_DESTROYED = f'{CENTURION_DESTROYED_ID:06X}:{MOD}'
+
+
+def smite_empowered(key):
+    return f'{SMITE_EMPOWERED_FIRST_ID + SMITE_EMPOWERED.index(key):06X}:{MOD}'
+
+
+def write_smite_empowered(write, faith):
+    """Relentless's Smite: hit spell -> effect -> explosion -> sky-bolt activator -> pillar hazard + beam spell, each a
+    copy of Smite's own record with the next link repointed, the two damage spells scaled. Run after every other
+    record is on disk."""
+    e = {k: smite_empowered(k) for k in SMITE_EMPOWERED}
+
+    def read(fk):
+        h, plugin = fk.split(':', 1)
+        assert plugin == MOD, fk
+        ps = glob.glob(os.path.join(ESP, '*', f'* - {h}_{MOD}.yaml'))
+        assert len(ps) == 1, (fk, ps)
+        return os.path.basename(os.path.dirname(ps[0])), open(ps[0], encoding='utf-8').read().replace('\r\n', '\n')
+
+    def field(t, pat, what):
+        m = re.search(pat, t, re.M)
+        assert m, f'Smite chain: no {what}'
+        return m.group(1)
+
+    def bump(m):
+        v = round(float(m.group(2)) * SMITE_EMPOWERED_MULT, 4)
+        return f'{m.group(1)}{int(v) if v == int(v) else v}\n'
+
+    def copy(src, key, edid, subs=(), scale=False):
+        ty, t = read(src)
+        for pat, repl in ((r'^FormKey: .*$', f'FormKey: {e[key]}'), (r'^EditorID: .*$', f'EditorID: {edid}')):
+            t, n = re.subn(pat, repl, t, count=1, flags=re.M)
+            assert n == 1, (edid, pat)
+        for old, new in subs:
+            n = t.count(old)
+            assert n >= 1, (edid, old)
+            t = t.replace(old, new)
+        if scale:
+            # the damage effects are this plugin's; the beams' stagger push (Skyrim.esm 0153D3) keeps its 0.25
+            t, n = re.subn(rf'(- BaseEffect: [0-9A-F]{{6}}:{re.escape(MOD)}\n  Data:\n(?:    .*\n)*?    Magnitude: )(\S+)\n',
+                           bump, t)
+            assert n == 2, (edid, 'damage effects scaled', n)
+        write(ty, t)
+        return t
+
+    hit, eff = faith['smitespell'], faith['smiteme']
+    _, efft = read(eff)
+    expl = field(efft, r'Name: ExplosionRef\n      Object: (.+?)\s*$', 'ExplosionRef on the Smite effect')
+    _, explt = read(expl)
+    acti = field(explt, r'^PlacedObject: (.+?)\s*$', "PlacedObject on Smite's explosion")
+    _, actit = read(acti)
+    hazd = field(actit, r'Name: DamageEffect\n      Object: (.+?)\s*$', "DamageEffect on the sky-bolt")
+    beams = field(actit, r'Name: LightshaftSpell\n      Object: (.+?)\s*$', "LightshaftSpell on the sky-bolt")
+    _, hazdt = read(hazd)
+    pillar = field(hazdt, r'^Spell: (.+?)\s*$', "Spell on the pillar hazard")
+    write('Keywords', f"FormKey: {e['kw']}\nEditorID: ZP_SmiteEmpowered\nColor: '#00000000'\n")
+    copy(pillar, 'pillar', 'ZP_Holy_LightshaftHazardDamage_Empowered', scale=True)
+    copy(beams, 'beams', 'ZP_Holy_LightshaftScatterProjSpell_Empowered', scale=True)
+    copy(hazd, 'hazard', 'ZP_Holy_LightshaftDamageHazard_Empowered', [(f'Spell: {pillar}\n', f"Spell: {e['pillar']}\n")])
+    copy(acti, 'activator', 'ZP_Holy_LightshaftActivator_Empowered',
+         [(f'Name: DamageEffect\n      Object: {hazd}\n', f"Name: DamageEffect\n      Object: {e['hazard']}\n"),
+          (f'Name: LightshaftSpell\n      Object: {beams}\n', f"Name: LightshaftSpell\n      Object: {e['beams']}\n")])
+    copy(expl, 'explosion', 'ZP_Holy_LightShaftExpSpawnActivator_Empowered',
+         [(f'PlacedObject: {acti}\n', f"PlacedObject: {e['activator']}\n")])
+    copy(eff, 'effect', 'ZP_Prophecy_SmiteEmpowered_Effect',
+         [(f'Name: ExplosionRef\n      Object: {expl}\n', f"Name: ExplosionRef\n      Object: {e['explosion']}\n")])
+    t = copy(hit, 'hitspell', 'ZP_Prophecy_SmiteEmpowered_HitSpell', [(f'- BaseEffect: {eff}\n', f"- BaseEffect: {e['effect']}\n")])
+    assert t.count(f"- BaseEffect: {e['effect']}\n") == 2 and eff not in t, "Relentless's Smite: both rolls repointed"
+    print(f"Relentless's Smite: {len(SMITE_EMPOWERED)} records 0x{SMITE_EMPOWERED_FIRST_ID:03X}+, x{SMITE_EMPOWERED_MULT}")
+
+
+def write_set_counters(write):
+    for i, tree in enumerate(SET_COUNTER_TREES):
+        fid = SET_COUNTER_FIRST + i
+        for p in glob.glob(os.path.join(ESP, 'Globals', f'* - {fid:06X}_*')): os.remove(p)
+        write('Globals', f'MutagenObjectType: GlobalShort\nFormKey: {fid:06X}:{MOD}\nEditorID: ZP_SetCount_{tree}\nData: 0\n')
+
+
+# The sets' last tier: 4 pieces worn, 3 for the Dust Pit Brawler (no helm). Its "talent" half lives on Prophecy's own
+# records, gated on the counter (Smite, Consecrate Dead, Iron Fist, Arcane Arsenal, Andrasta's Owl, Blink Step, the
+# Utility Droid; the Clockwork Turret reads it in ZP_ClockworkTurretEffect), or in the DLLs (Rage, Ricochet, Invoker,
+# Darkness). The descriptions are the sets plugin's (src/ProphecySets/tools/01-build-sets.py, SETS).
+SET_FULL_PIECES = {'MartialArts': 3}
+# the DLL halves: Bloodsworn Rage +20% (curator 2026-11-19: "Rage builds 20% faster"), Powder Duelist Ricochet +20,
+# Dust Pit Brawler Invoker every 5th unarmed hit (DRAGONS_BREATH['Every'] without it), Veilwalker Darkness x1.5
+SET_DLL = {'RageBonus': 0.2, 'RicochetBonus': 20, 'InvokerEvery': 5, 'DarknessGather': 1.5}
+
+
+def set_count(tree):
+    return f'{SET_COUNTER_FIRST + SET_COUNTER_TREES.index(tree):06X}:{MOD}'
+
+
+def set_cond(tree, worn=True, pad='  '):
+    """A condition list item: the tree's armor set at its last tier (worn) or not (worn=False)."""
+    return (f'{pad}- MutagenObjectType: ConditionFloat\n'
+            f'{pad}  CompareOperator: {"GreaterThanOrEqualTo" if worn else "LessThan"}\n'
+            f'{pad}  Data:\n{pad}    MutagenObjectType: GetGlobalValueConditionData\n{pad}    Global: {set_count(tree)}\n'
+            f'{pad}  ComparisonValue: {SET_FULL_PIECES.get(tree, 4)}\n')
+
+
+def set_gate(effect, tree, worn=True):
+    """A spell effect ("- BaseEffect: ..." block) with the set condition added to its conditions."""
+    if '\n  Conditions:\n' not in effect:
+        effect += '  Conditions:\n'
+    return effect + set_cond(tree, worn)
+
+
+def set_bonus_effects(t, tree, scale, what):
+    """Appends to a spell a copy of each of its effects at `scale` of its magnitude, held only while the tree's set is
+    worn in full: Consecrate Dead's heal +50% = its two restore effects again at half magnitude."""
+    m = re.search(r'^Effects:\n((?:[- ].*\n)*)', t, re.M)
+    assert m, f'{what}: no Effects'
+    add = ''
+    for e in re.findall(r'^- BaseEffect: .*\n(?:  .*\n)*', m.group(1), re.M):
+        mag = re.search(r'^    Magnitude: (\S+)$', e, re.M)
+        assert mag, f'{what}: an effect without a magnitude'
+        v = float(mag.group(1)) * scale
+        e = e.replace(mag.group(0), f'    Magnitude: {int(v) if v == int(v) else v}')
+        add += set_gate(e, tree)
+    assert add, f'{what}: no effects'
+    return t[:m.end()] + add + t[m.end():]
 STAGGER_LOCKOUT_KW = 0xB4C   # ZP_StaggerLockout, carried by Zenderal - Enemy Threat's boss lockout effect: never move it
 STAGGER_MGEFS = 10           # Prophecy's Stagger-archetype effects today; the guard asserts the count
 

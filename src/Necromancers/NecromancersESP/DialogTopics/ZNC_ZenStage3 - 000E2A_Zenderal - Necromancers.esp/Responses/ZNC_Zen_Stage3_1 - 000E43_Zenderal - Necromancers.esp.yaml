@@ -1,0 +1,46 @@
+FormKey: 000E43:Zenderal - Necromancers.esp
+EditorID: ZNC_Zen_Stage3_1
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZNC_ZenLineInfo
+    Properties:
+    - MutagenObjectType: ScriptIntProperty
+      Name: Gate
+      Data: 3
+  ScriptFragments:
+    MutagenObjectType: ScriptFragments
+    FileName: ZNC_ZenLineInfo
+    OnBegin:
+      ExtraBindDataVersion: 1
+      ScriptName: ZNC_ZenLineInfo
+      FragmentName: Fragment_0
+    OnEnd:
+      ExtraBindDataVersion: 1
+      ScriptName: ZNC_ZenLineInfo
+      FragmentName: Fragment_1
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Every one of them was you. Every one of them was me. Face us all.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000E10:Zenderal - Necromancers.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000E1D:Zenderal - Necromancers.esp
+  ComparisonValue: 3

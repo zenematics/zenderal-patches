@@ -158,6 +158,14 @@ List-wide traps that are not tied to one Zenderal patch.
   that counts atomically. Bottled Shaders 1.0.22 (source `f9a357c1`) lacked it; **1.0.27 has it** (RTTI
   `.?AVSharedBlob` in its `CommunityShaders.dll`), installed 2026-11-09. The thread-count advice above is moot from
   1.0.27 on. See the 1.0.27 entry below.
+  **A second, different crash through Bottled (2026-11-28 15:31, once):** a #GP in `EngineFixes.dll+96E34` (7.0.21, the
+  allocator under its render-pass-cache patch) on the main thread 2 s after the Honest Penny test save thawed, the stack
+  running render loop -> `CommunityShaders.dll+2AC3EC` -> game -> Engine Fixes with the stack misaligned at Engine
+  Fixes' entry, right after Bottled had compiled seven new CameraFX permutations and a `ReflectionsRayTracing` vertex
+  shader at launch (`overwrite/ShaderCache/DDC`, 15:31:00). No crash log; WER report + `%LOCALAPPDATA%\CrashDumps` dump
+  (how to read them: testing-and-debugging.md). Not a plugin's doing: the Fog Wood race copies and the Perk Overhaul
+  thief perks deployed minutes earlier are nowhere on the stack. The 14:41 launch of the same save had loaded fine. If it
+  repeats: Engine Fixes' `bOverrideRenderPassCache = false` for one boot, then Bottled's Camera FX off, to split the two.
 
 - **Random objects drawn flat white/grey (a sack, ground-cover plants, a different few each session) = Bottled
   Shaders' HiZ Occlusion Culling (v0.3.0, BETA). Off since 2026-10-30.** **[verified in game 2026-10-30]**
@@ -174,6 +182,39 @@ List-wide traps that are not tied to one Zenderal patch.
 - **NPCs Use Potions strips every corpse** when re-enabled — see [`patches/NpcPotions.md`](../patches/NpcPotions.md).
 
 - **`Fix Lip Sync` (Nexus 75951) is a 32-bit Skyrim LE DLL** and never loads: `skse64.log` shows `couldn't load plugin LipSyncFix.dll (Error 193)`. Player lip sync under DBVO + CCC: see [`patches/DBVOPlayerLipSync.md`](../patches/DBVOPlayerLipSync.md).
+
+- **Women's mouths moved half as far as men's because Even More Expressive's low-poly `FemaleHead.tri` has half a jaw.
+  Fixed 2026-11-30 by MO2 order.** **[verified on disk and against BFA's log and source 2026-11-30; unverified in game]**
+  The curator's report: lip sync on women looked bad across the board, on Enderal's own lines and on ours alike.
+  - **Which file.** All 12 human/elf female head parts (`FemaleHeadNord 051623`, Breton, Imperial and the rest; Argonian
+    and Khajiit have their own) take their expression and phoneme morphs from
+    `Actors\Character\Character Assets\FemaleHead.tri`. In Ultra that file came from *Even More Expressive High And Low
+    Poly Facial Animation* (Nexus 71235, 3.36c), which outranked *Expressive Facial Animation -Female Edition-* (EFA).
+  - **What is wrong with it.** Its open-mouth morphs are about half the size of every other copy's. BigAah is 0.73
+    against 1.55 for EFA and for Enderal's own copy in `E - Meshes.bsa`. Aah is 0.51 against 1.08, Eh 0.51 against
+    0.80, I 0.49 against 0.77 and Oh 0.58 against 0.88 (peak vertex displacement, EFA's figures).
+  - **Only its low-poly head is cut.** The same mod's teeth (`MouthHumanF.tri`, BigAah 1.45) and its High Poly Head
+    head (1.79) are full size. Its low-poly head also has asymmetric blinks (0.56 left, 0.69 right) and two empty Look
+    morphs. Men use EFA Male (BigAah 2.26).
+  - **How it reached every woman.** Better Facial Animations 4.3.2 (Audio2Face) drives every NPC face in the list. It
+    scales each head's mouth by `clamp(BigAah peak / fitted scale / 2.5, 0.4, 1)` (`AutoScale` in its `direct.cc`).
+    Its log gave Tilda `strength brows 0.85 cheeks 0.90 mouth 0.45` and every man `1.00`; 0.728 / 0.648 / 2.5 = 0.45
+    reproduces the mouth figure, and the brow and cheek figures check the same way. When BFA is off or not yet ready,
+    the engine's own lip sync blends the same half-size morphs.
+  - **Fix.** EFA Female now sits directly above Even More Expressive in Ultra and in `Ultra - Co-op (testing)` (backup
+    in `E:/Zenderal-backups/2026-11-30-female-lipsync/`). Only these two mods ship EFA's 9 files. The 8 vanilla-topology
+    female `.tri` files (head, brows, masks, eyes, teeth) are now EFA's, as one matched set. High Poly Head women keep
+    Even More Expressive's `meshes\KL\High Poly Head\femalehead.tri` and its face parts. Women on Malphas' Blessing heads
+    were never affected: they use its own `MB\0heads\femalehead.tri` (BigAah 1.53).
+  - **Expected result.** BFA's fit should give a mouth strength of about 0.96. BFA's EFA detection then multiplies it
+    by 0.85, the factor men already get. To check in game, `BetterFacialAnimations.log` should read
+    `Expressive Facial Animation: men detected, women detected`, and a 996-vertex `/f` head line should show `mouth`
+    near 0.9.
+  - **Ruled out on the way.**
+    - Our generated `.lip` files: frame rate, phoneme activity and jaw range all match Enderal's lines of the same
+      voice types, and BFA animates from the audio anyway.
+    - Smooth Lip Sync NG: it only fills gaps while BFA is not ready, and BFA played every line in the log.
+    - CCC: its lip sync writes the player only, and `SD_user.ini` turns it off.
 
 - **`bGamepadEnable` is read from `[MAIN]` of `EnderalPrefs.ini`** (verified A/B in game 2026-08-16 — see [`zenderal-controller-setup.md`](../zenderal-controller-setup.md) §1/§5); `[Controls]`/`[General]` copies are ignored. On 2026-10-18 a `bGamepadEnable=1` was added under `[Controls]` of the Ultra profile on the mistaken belief that `[Controls]` is the live section — harmless, but it is not the setting. The 0.6.4 `.wabbajack` (compiled 2026-10-18 21:47) was checked by reading its `modlist` directives: it ships Ultra's `[MAIN] bGamepadEnable=1`, Complete Controller Setup, Gamepad++, Auto Input Switch 1.1.2 and Controller Tweaks enabled, and `Zenderal - Input Defaults`' controlmap/`ControlMap_Custom.txt` byte-identical to the live ones. To audit a compile the same way, open the `.wabbajack` as a zip, parse `modlist`, and read `InlineFile` entries by `SourceDataID`.
 
@@ -326,6 +367,14 @@ List-wide traps that are not tied to one Zenderal patch.
   profile returns before counting). The player keeps the default anti-stun-lock. Its in-game page (SKSE Menu
   Framework) saves into that same file through MO2. FHR already rations NPC knockdowns with its own 10 s cooldowns.
   See [`FHRFirstPerson`](../patches/FHRFirstPerson.md). Unverified in game.
+- **An unarmed NPC's punch is often FHR's side-step feint, not a punch** (2026-12-04). `For Honor Reforged`'s
+  `Brawler - NPC Addon` replaces an NPC's fist attacks with side attacks on a random roll (25% a side with
+  [`FHRDirectionalFrequency`](../patches/FHRDirectionalFrequency.md)) and a back attack while the target attacks; its
+  side light clips are a step with a `FakeHit` and no swing event. FHR's normal fist clips have no `HitFrame` either
+  (`WeaponSwing` then `FakeHit`). A script that drives NPC attacks switches the side/back sets off by adding the NPC
+  to our `ZEN_FHRNoDirectionalFaction 000800:Zenderal - FHR Directional Frequency.esp`. FHR's own
+  `NPCDirectionalCooldownSpell 0008B9` does not: its cooldowns only hold while the NPC carries the marker of its last
+  side attack. See [`PathlessHand`](../patches/PathlessHand.md) (the Penny Ring).
 
 - **MCM Helper - Enderal Patch re-applies Enderal's MCM on every load** (2026-11-01): its `_00E_EnderalMCM` reads
   MCM Helper's ini in `OnGameReload`, so any plugin default or applier value for kill moves or the companion
@@ -395,6 +444,21 @@ List-wide traps that are not tied to one Zenderal patch.
   claim hides your partition"). The mod is redundant on 2.1, whose playable half races are `013746`/`013748`.
   **Rule: when an armor piece draws only partly, compare each partition's slot with the addon's `FirstPersonFlags`, and
   check which plugin last overrode that addon.**
+- **Show Player In Inventory makes FSMP simulate inside the paused inventory** (found 2026-11-19 from a player's crash,
+  `hdtsmp64.dll+0010ED6`, SMP armor + SMP hair, in the inventory). FSMP suspends itself while `GameIsPaused`. Show
+  Player In Inventory opens a FLICK camera session with `kRunPhysics`, and FLICK (`src/System/Physics.cpp`) hooks both
+  sides of FSMP's frame hook to zero `numPausesGame` for it, so FSMP keeps stepping the player's SMP parts while gear
+  changes in the menu. FLICK newer than 1.7.3 (its commit of 2026-11-07; Nexus 1.8.2) skips this while a FLICK freeze
+  holds the shown actor, and Show Player In Inventory freezes the player when *Animate Character* is off. So
+  `Zenderal - Settings` ships `FUCKs/ShowPlayerInInventory/settings.ini` with `bAnimateCharacter = false` (the default
+  layer FLICK reads before the player's `settings_user.ini`; Settings outranks the mod). It needs FLICK 1.8.x and Show
+  Player In Inventory 3.x installed; with 1.7.3 the character only stands still. **Installed 2026-11-19: FLICK 1.8.2 +
+  Show Player In Inventory 3.0.5 (ships no `settings.ini` of its own). Read in the binaries:** FLICK's PDB names
+  `Physics::IsWanted` (`FUCK.dll+13B2B0`), which returns false when any freeze hold carries hold-physics, and
+  `SetActorFrozen_Impl` passes hold-physics 1; 3.0.5's one freeze call (`+0x25AC0`) goes through `SetActorFrozenEx`
+  (API table `+0x9E4`) with `r9b = 1`. Menu Studio and Fitting Room drive
+  FSMP in menus the same way and are unticked. **Check after updating either mod: SMP hair must hang still in the
+  inventory.** Crash row in [`testing-and-debugging.md`](../workspace/testing-and-debugging.md).
 - **CINEMACAM 2.0.1 changes the FOV around sprinting, in first person too.** Its Camera Noise sections carry *Sprint
   Effects*: `SprintZoomEnabled` / `SprintZoom=5` (a 5-degree FOV kick when a sprint starts, 0.15 s in, 0.35 s back) and
   `IdleZoomEnabled` / `IdleZoom=3` (a 3-degree zoom-in when a sprint stops straight to standing), each in
@@ -475,7 +539,11 @@ List-wide traps that are not tied to one Zenderal patch.
   `Body/Action/*` offsets are body-vs-camera offsets, not the camera's. **1.8.0 (2026-11-09)**: in the head camera
   IC's `UpdateNearDistance` runs its first-person pitch rule (near plane 15 looking level, 4 at 50 deg down), and
   the mouth is ~10 units ahead of the camera, so a bite's food and hand were sliced by the near plane (recording);
-  `HeadCameraNearDistance=4` caps the plane while IC's mode is 2, plain first person untouched. Verified 2026-11-09. A *scripted* forced third person (Eating Animations and
+  `HeadCameraNearDistance=4` caps the plane while IC's mode is 2, plain first person untouched. Verified 2026-11-09.
+  **An Improved Camera update switches all of this off until ZenICSheatheFix knows the new build** (every patch is
+  gated on that build's bytes): 2.0.0.2326, installed 2026-11-28, ran unpatched until 2026-12-05 (third person at FOV
+  100 instead of SmoothCam's 85, the curator's "higher FOV"); 1.10.0 supports it. After any IC update read the first
+  lines of `ZenICSheatheFix.log`, and port before compiling the list (the IC mod folder ships by Include rule). A *scripted* forced third person (Eating Animations and
   Sounds always does one when you eat in first person; Immersive Interactions on *Force 3rd Person*) is a separate
   path (IC's Papyrus-side hook + a pending flag) and keeps IC's head camera by default (1.5.1), because the
   first-person arms have no eating/idle animations; `TakeOverForcedThirdPerson=0` + `IgnorePendingThirdPerson=1`
@@ -562,3 +630,22 @@ every magic effect that is neither protected (Conjuration school; bound
   every time and fills `ArmorSetListener`/`__Config_SetList`, which the old script lacks. Hidden in MO2
   (`_00e_armorsetscript.pex.mohidden`) so the BSA's 2.1 script runs; Kata's own `kata_*` scripts untouched. Saves heal
   on the next equip/unequip of a set piece. Re-hide after reinstalling Kata's mod. **Next Patch Collection (after the 2026-11-16 upload): ship Enderal 2.1's own `.pex` (from its BSA) in it**, so players get the fix without hiding anything. Unverified in game.
+- **Unarmed NPCs raise their fists and never attack: SCAR runs their attacks from For Honor Reforged's fist data,
+  which can barely start one (2026-12-04, curator: "other NPCs with raised unarmed fists don't actually attack at
+  all").** Read from SCAR's source (max-su-2019/SCAR `main`, `Hook_AttackStart.cpp`, `SCARActionData.cpp`,
+  `Function.cpp`, `DataHandler.cpp`) and the installed files; **not yet tested in game.** When the NPC's active graph
+  holds a clip with `SCAR_ActionData` annotations, SCAR's hook on the combat AI's attack start returns SCAR's own result
+  and **never calls the game's attack start**. For every NPC with a bare right hand the clip is FHR's
+  `Brawler - NPC Addon/SCAR Data/SCAR_1hmReadyDummy.hkx` (priority 8070052: not the player, right hand type 0 or a
+  claw), which lists two attacks, tried in descending annotation time: `ADXP_NPCPowerAttack` (30%, within
+  188.46 + reach + the target's bound radius), whose event `attackPowerStartInPlace` Attack MCO-DXP's graph takes only
+  with a weapon in the right hand (`amco/1hm_behavior/#4787`: `iRightHandType > 0`, the same refusal
+  [`MCODirectionalPowerAttacks`](../patches/MCODirectionalPowerAttacks.md) fixed for the player's fist power attack),
+  and `ADXP_NPCNormalAttack` (`attackStart`), only within **35.89** + reach + the target's radius horizontally, among
+  the shortest of FHR's NPC sets (23.77 to 177.05; most sword sets 115-150). Any other attack request, and any
+  request without line of sight or failing SCAR's pathing check, returns false and the NPC attacks nothing. SCAR's own
+  `scar-adxp-patch.esp` ships fist versions of both idles (`ADXP_NPCNormalAttack_H2H 000802` = `AttackStartH2HRight`,
+  `ADXP_NPCPowerAttack_H2H 000803` = `attackPowerStartForwardH2HRightHand`); FHR's fist data names the weapon ones.
+  Dump of every SCAR clip in the list: a read-only script over `hkx_annotate.read` (`src/FHRFirstPerson/tools`). The
+  Penny Ring's fighters are fist NPCs too ([`patches/PathlessHand.md`](../patches/PathlessHand.md)). **Fixed the same
+  day by [`patches/FHRFistSCAROff.md`](../patches/FHRFistSCAROff.md)** (that SCAR data switched off; unverified in game).

@@ -1,0 +1,99 @@
+FormKey: 000994:Zenderal - Pathless Hand.esp
+EditorID: PH02_FarewellScene
+Flags: []
+Phases:
+- Name: ''
+  Unused2: {}
+  EditorWidth: 200
+- Name: ''
+  Unused2: {}
+  EditorWidth: 200
+- Name: ''
+  Unused2: {}
+  EditorWidth: 200
+- Name: ''
+  Unused2: {}
+  EditorWidth: 200
+- Name: ''
+  Unused2: {}
+  EditorWidth: 200
+Actors:
+- ID: 0
+  Flags: []
+  BehaviorFlags: []
+- ID: 1
+  Flags: []
+  BehaviorFlags: []
+- ID: 3
+  Flags: []
+  BehaviorFlags: []
+Actions:
+- Name: ''
+  ActorID: 0
+  Index: 1
+  Flags:
+  - FaceTarget
+  StartPhase: 0
+  EndPhase: 0
+  Topic: 000A90:Zenderal - Pathless Hand.esp
+  HeadtrackActorID: 3
+  LoopingMax: 10
+  LoopingMin: 1
+  Emotion: Neutral
+  EmotionValue: 0
+- Name: ''
+  ActorID: 3
+  Index: 2
+  Flags:
+  - FaceTarget
+  StartPhase: 1
+  EndPhase: 1
+  Topic: 000A92:Zenderal - Pathless Hand.esp
+  HeadtrackActorID: 0
+  LoopingMax: 10
+  LoopingMin: 1
+  Emotion: Neutral
+  EmotionValue: 0
+- Name: ''
+  ActorID: 0
+  Index: 3
+  Flags:
+  - FaceTarget
+  StartPhase: 2
+  EndPhase: 2
+  Topic: 000A94:Zenderal - Pathless Hand.esp
+  HeadtrackActorID: 3
+  LoopingMax: 10
+  LoopingMin: 1
+  Emotion: Neutral
+  EmotionValue: 0
+- Name: ''
+  ActorID: 3
+  Index: 4
+  Flags:
+  - FaceTarget
+  StartPhase: 3
+  EndPhase: 3
+  Topic: 000A96:Zenderal - Pathless Hand.esp
+  HeadtrackActorID: 1
+  LoopingMax: 10
+  LoopingMin: 1
+  Emotion: Neutral
+  EmotionValue: 0
+- Name: ''
+  ActorID: 3
+  Index: 5
+  Flags:
+  - FaceTarget
+  StartPhase: 4
+  EndPhase: 4
+  Topic: 000A98:Zenderal - Pathless Hand.esp
+  HeadtrackActorID: 1
+  LoopingMax: 10
+  LoopingMin: 1
+  Emotion: Neutral
+  EmotionValue: 0
+Unused2: {}
+Quest: 000988:Zenderal - Pathless Hand.esp
+LastActionIndex: 5
+VNAM: 0x03000000030000000300000003000000

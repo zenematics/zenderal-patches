@@ -1,0 +1,23 @@
+FormKey: 000A40:Zenderal - Pathless Hand.esp
+EditorID: PH1BarkOstricKillI
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Don''t look at me like that. Beginner''s luck. I had my eyes closed the whole time.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 000998:Zenderal - Pathless Hand.esp
+  ComparisonValue: 1

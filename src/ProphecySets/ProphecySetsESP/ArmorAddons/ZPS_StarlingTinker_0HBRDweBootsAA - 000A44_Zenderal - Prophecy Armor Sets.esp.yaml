@@ -1,0 +1,79 @@
+FormKey: 000A44:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_StarlingTinker_0HBRDweBootsAA
+BodyTemplate:
+  FirstPersonFlags:
+  - Feet
+  - Calves
+  ArmorType: Clothing
+  ActsLike44: True
+Race: 000019:Skyrim.esm
+Priority:
+  Male: 10
+  Female: 10
+WeightSliderEnabled:
+  Male: True
+  Female: True
+Unknown2: 22
+WorldModel:
+  Male:
+    File: HBR\HomeBrewBoots_1.nif
+    Data: 0x020000000000000000000000
+    AlternateTextures:
+    - Name: boots:0
+      NewTexture: 000ADE:Zenderal - Prophecy Armor Sets.esp
+    - Name: boots:1
+      NewTexture: 000ADF:Zenderal - Prophecy Armor Sets.esp
+      Index: 1
+    - Name: Boots
+      NewTexture: 000AD6:Zenderal - Prophecy Armor Sets.esp
+      Index: 2
+    - Name: Dee
+      NewTexture: 000AD6:Zenderal - Prophecy Armor Sets.esp
+      Index: 3
+    - Name: dee2
+      NewTexture: 000AD6:Zenderal - Prophecy Armor Sets.esp
+      Index: 4
+  Female:
+    File: HBR\F\HomeBrewBoots_1.nif
+    Data: 0x020000000000000000000000
+    AlternateTextures:
+    - Name: boots:0
+      NewTexture: 000ADE:Zenderal - Prophecy Armor Sets.esp
+    - Name: boots:1
+      NewTexture: 000ADF:Zenderal - Prophecy Armor Sets.esp
+      Index: 1
+    - Name: Boots
+      NewTexture: 000AD6:Zenderal - Prophecy Armor Sets.esp
+      Index: 2
+    - Name: Dee
+      NewTexture: 000AD6:Zenderal - Prophecy Armor Sets.esp
+      Index: 3
+    - Name: dee2
+      NewTexture: 000AD6:Zenderal - Prophecy Armor Sets.esp
+      Index: 4
+AdditionalRaces:
+- 013740:Skyrim.esm
+- 08883A:Skyrim.esm
+- 013741:Skyrim.esm
+- 08883C:Skyrim.esm
+- 097A3D:Skyrim.esm
+- 013742:Skyrim.esm
+- 08883D:Skyrim.esm
+- 067CD8:Skyrim.esm
+- 0A82BA:Skyrim.esm
+- 013743:Skyrim.esm
+- 088840:Skyrim.esm
+- 013744:Skyrim.esm
+- 088844:Skyrim.esm
+- 013745:Skyrim.esm
+- 088845:Skyrim.esm
+- 10760A:Skyrim.esm
+- 013746:Skyrim.esm
+- 088794:Skyrim.esm
+- 013747:Skyrim.esm
+- 0A82B9:Skyrim.esm
+- 013748:Skyrim.esm
+- 088846:Skyrim.esm
+- 013749:Skyrim.esm
+- 088884:Skyrim.esm
+FootstepSound: 021486:Skyrim.esm

@@ -1,5 +1,15 @@
 # CBBENeverNudeMorphs
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** generated `femalebody.tri` (not committed)
+- **Block:** none
+
+NeverNude bra/panties follow RaceMenu body sliders: CBBE's shipped `.tri` morphed only the `CBBE` shape, so the bra sank into the breasts. Shipped morphs + a BodySlide `CBBE NeverNude` build's `Bra`/`Panty` (and 30 extra body) morphs, merged by `tools/01`; CBBE's meshes untouched. Sort above CBBE. BodySlide is an Ignored tool mod. Verified in game
+
 - **Source:** `src/CBBENeverNudeMorphs/` (generated: `tools/01-merge-tri.py`)
 - **Ships:** *(no plugin — one generated `femalebody.tri`, not committed; MO2 mod `Zenderal - CBBE NeverNude Morphs`)*
 - **FormID block:** _(none)_

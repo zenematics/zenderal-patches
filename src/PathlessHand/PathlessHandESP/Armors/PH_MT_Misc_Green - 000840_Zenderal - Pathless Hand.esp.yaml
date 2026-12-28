@@ -1,0 +1,39 @@
+FormKey: 000840:Zenderal - Pathless Hand.esp
+EditorID: PH_MT_Misc_Green
+MajorFlags:
+- NonPlayable
+Name:
+  TargetLanguage: English
+  Value: 'Pathless Hand Misc'
+WorldModel:
+  Male:
+    Model:
+      File: Fafny stash\Master Thief\GO_Misc.nif
+      Data: 0x020000000000000000000000
+      AlternateTextures:
+      - Name: GO_Misc001
+        NewTexture: 00083B:Zenderal - Pathless Hand.esp
+        Index: 2
+      - Name: GO_Misc
+        NewTexture: 00083B:Zenderal - Pathless Hand.esp
+        Index: 1
+  Female:
+    Model:
+      File: Fafny stash\Master Thief\GO_Misc.nif
+      Data: 0x020000000000000000000000
+      AlternateTextures:
+      - Name: GO_Misc001
+        NewTexture: 00083B:Zenderal - Pathless Hand.esp
+        Index: 2
+      - Name: GO_Misc
+        NewTexture: 00083B:Zenderal - Pathless Hand.esp
+        Index: 1
+BodyTemplate:
+  FirstPersonFlags:
+  - 0x1000000
+  ActsLike44: True
+Race: 000019:Skyrim.esm
+Armature:
+- 000841:Zenderal - Pathless Hand.esp
+Value: 5
+Weight: 0.1

@@ -1,0 +1,24 @@
+FormKey: 000E19:Zenderal - Necromancers.esp
+EditorID: ZNC_ZenRushShock
+Name:
+  TargetLanguage: English
+  Value: 'Unsent Stride'
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- Hostile
+- HideInUI
+- PowerAffectsMagnitude
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Stagger
+CastType: FireAndForget
+TargetType: TargetActor
+Keywords:
+- 000E17:Zenderal - Necromancers.esp
+SkillUsageMultiplier: 1
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: 'Zen crosses the ground in a breath and lands beside you: you reel.'

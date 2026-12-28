@@ -1,5 +1,15 @@
 # ArcaneFeverGauge
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Arcane Fever Gauge.esp` + 2 `.pex` + SkyUI widget `arcanefever.swf` + MCM Helper page
+- **Block:** `0x800–0x801`
+
+Curator's request (2026-11-12): Arcane Fever (`-LastFlattered`) as a round gauge right of Vel'dun's Health/Mana bars, in the bar frame's colours, with a purple arc. No DLL. **The list's visible bars are TrueHUD's player widget** (`bPlayerWidgetForceHideVanillaBars=1`; the HUD's own Vel'dun bars are hidden near the top, where build 1 landed), so the script loads a second copy of the movie into `_root.TrueHUD.TrueHUD_MainVisibilityWidgets` (menu `TrueHUD`), which unites the player widget bars' `Frame`/`Outline` bounds every 20 frames. The SkyUI HUD copy follows Vel'dun's bar frames (shape 758) and stays hidden while the TrueHUD copy is placed. The `.swf` is our own, built from `widget/arcanefever.as` by `tools/01` (skeleton SWF + FFDec AS2) and committed. Wabbajack `NoMatchInclude`. Layout constants are `AutoReadOnly` in the `.psc` (a save keeps `Auto` values). Build 2's TrueHUD placement verified in game. Build 4 measures the visible arrow tips (Vel'dun's scale-9 `LargeBarFrame` is drawn 9.5 units inside its bounds) with `GapK` 0.15, about 5 px clear at 1440p (curator: looks ok). MCM page via MCM Helper (quest 801; the curator chose it over an SKSE Menu Framework page, which would need a DLL): show/hide hotkey (unbound by default), hidden toggle, optional fade-out 5 s after the last fever change; compile stubs in `Scripts/stubs`. MCM part unverified in game
+
 - **Source:** `src/ArcaneFeverGauge/`:
   - `ArcaneFeverGaugeESP/`: one quest.
   - `Scripts/source/ZFG_ArcaneFeverWidget.psc`, compiled `.pex`.

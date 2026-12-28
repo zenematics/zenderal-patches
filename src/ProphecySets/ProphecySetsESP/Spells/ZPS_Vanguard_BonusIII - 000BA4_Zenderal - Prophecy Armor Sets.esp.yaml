@@ -1,0 +1,17 @@
+FormKey: 000BA4:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_Vanguard_BonusIII
+Name:
+  TargetLanguage: English
+  Value: 'Vanguard: Set Bonus (III)'
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'While your Stamina is above half, your melee attacks do 15% more damage.'
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Ability
+CastType: ConstantEffect
+Effects:
+- BaseEffect: 000BA6:Zenderal - Prophecy Armor Sets.esp
+  Data: {}

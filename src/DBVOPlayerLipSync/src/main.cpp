@@ -23,7 +23,7 @@
 // mouth closes when the track ends, when that handle stops (a skipped line), or when the menu closes.
 
 SKSEPluginInfo(
-	.Version = REL::Version{ 1, 0, 0, 0 },
+	.Version = REL::Version{ 1, 1, 0, 0 },
 	.Name = "ZenDBVOLipSync"sv,
 	.Author = "Zenderal"sv,
 	.StructCompatibility = SKSE::StructCompatibility::Independent,
@@ -43,6 +43,8 @@ namespace
 	float        g_frameRate{ 30.0f };
 	std::string  g_voicePack;
 	bool         g_log{ true };
+	bool         g_resetExpression{ true };
+	float        g_resetAgainSec{ 1.0f };
 
 	std::vector<std::string> g_packs;  // folder names under Data/Sound/DBVO
 
@@ -57,6 +59,8 @@ namespace
 	Line g_line;
 	bool g_handleWasPlaying{ false };
 	bool g_mouthDirty{ false };  // we wrote non-zero phonemes that still need clearing
+	bool   g_wasInDialogue{ false };
+	double g_resetAgainAtMs{ 0.0 };  // 0 = no second reset pending
 
 	double NowMs()
 	{
@@ -273,10 +277,45 @@ namespace
 		}
 	}
 
+	// Back to the neutral face: the dialogue's mood/expression override and every expression, modifier and
+	// phoneme weight, as Papyrus ResetExpression does. Another mod's mood (or the engine's dialogue emotion)
+	// can be left on the player's face when the menu closes, and nothing takes it off again.
+	void ResetFace(RE::PlayerCharacter* a_player, const char* a_why)
+	{
+		auto* anim = a_player->GetFaceGenAnimationData();
+		if (!anim) {
+			return;
+		}
+		const auto before = anim->GetActiveExpression();
+		const bool hadOverride = anim->exprOverride;
+		{
+			RE::BSSpinLockGuard guard{ anim->lock };
+			anim->ClearExpressionOverride();
+		}
+		anim->Reset(0.0f, true, true, true, false);
+		g_mouthDirty = false;
+		if (g_log) {
+			SKSE::log::info("[Expression] face reset ({}): expression was {}{}", a_why, before, hadOverride ? ", override on" : "");
+		}
+	}
+
 	void Tick(RE::PlayerCharacter* a_player)
 	{
 		const auto* topics = RE::MenuTopicManager::GetSingleton();
 		const bool  inDialogue = topics && topics->menuOpen;
+		const bool  wasInDialogue = std::exchange(g_wasInDialogue, inDialogue);
+		if (g_resetExpression) {
+			if (wasInDialogue && !inDialogue) {
+				g_line.active = false;
+				ResetFace(a_player, "dialogue closed");
+				g_resetAgainAtMs = g_resetAgainSec > 0.0f ? NowMs() + g_resetAgainSec * 1000.0 : 0.0;
+			} else if (inDialogue) {
+				g_resetAgainAtMs = 0.0;
+			} else if (g_resetAgainAtMs > 0.0 && NowMs() >= g_resetAgainAtMs) {
+				g_resetAgainAtMs = 0.0;
+				ResetFace(a_player, "again after dialogue");
+			}
+		}
 		const bool  playing = inDialogue && PlayerVoicePlaying(a_player);
 		const bool  wasPlaying = std::exchange(g_handleWasPlaying, playing);
 
@@ -382,7 +421,9 @@ namespace
 		g_frameRate = std::clamp(ReadIniNumber<float>("FrameRate"sv, 30.0f), 5.0f, 120.0f);
 		g_voicePack = ReadIni("General"sv, "VoicePack"sv).value_or("");
 		g_log = ReadIniNumber<std::int32_t>("Log"sv, 1) != 0;
-		SKSE::log::info("OffsetMs={} Strength={:.2f} FrameRate={:.1f} VoicePack=\"{}\" Log={}", g_offsetMs, g_strength, g_frameRate, g_voicePack, g_log);
+		g_resetExpression = ReadIniNumber<std::int32_t>("ResetExpressionAfterDialogue"sv, 1) != 0;
+		g_resetAgainSec = std::clamp(ReadIniNumber<float>("ResetAgainAfterSeconds"sv, 1.0f), 0.0f, 10.0f);
+		SKSE::log::info("OffsetMs={} Strength={:.2f} FrameRate={:.1f} VoicePack=\"{}\" Log={} ResetExpressionAfterDialogue={} ResetAgainAfterSeconds={:.1f}", g_offsetMs, g_strength, g_frameRate, g_voicePack, g_log, g_resetExpression, g_resetAgainSec);
 	}
 
 	void FindPacks()
@@ -403,7 +444,7 @@ namespace
 SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse);
-	SKSE::log::info("ZenDBVOLipSync 1.0.0 loading, runtime {}", REL::Module::get().version().string());
+	SKSE::log::info("ZenDBVOLipSync 1.1.0 loading, runtime {}", REL::Module::get().version().string());
 	LoadSettings();
 
 	REL::Relocation<std::uintptr_t> vtbl{ RE::VTABLE_PlayerCharacter[0] };

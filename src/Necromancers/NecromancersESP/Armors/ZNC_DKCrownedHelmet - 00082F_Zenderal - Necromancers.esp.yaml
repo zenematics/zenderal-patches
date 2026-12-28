@@ -1,0 +1,36 @@
+FormKey: 00082F:Zenderal - Necromancers.esp
+EditorID: ZNC_DKCrownedHelmet
+Name:
+  TargetLanguage: English
+  Value: "Warden's Crowned Helmet"
+WorldModel:
+  Male:
+    Model:
+      File: LeiteUHTDKmeshes\go\crownedhelmet_go.nif
+      Data: 0x020000000000000000000000
+  Female:
+    Model:
+      File: LeiteUHTDKmeshes\go\crownedhelmet_go.nif
+      Data: 0x020000000000000000000000
+BodyTemplate:
+  FirstPersonFlags:
+  - Hair
+  - LongHair
+  - Circlet
+  - 0x4000
+  ArmorType: HeavyArmor
+  ActsLike44: True
+Race: 000019:Skyrim.esm
+Keywords:
+- 06BBD2:Skyrim.esm
+- 06C0EE:Skyrim.esm
+- 06BBD8:Skyrim.esm
+- 08F959:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Armature:
+- 00080F:Zenderal - Necromancers.esp
+Value: 182
+Weight: 10
+ArmorRating: 28.8

@@ -1,0 +1,24 @@
+FormKey: 00420B:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_ChronalDrag
+Name:
+  TargetLanguage: English
+  Value: 'Chronal Drag'
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'Esara slows your hour: 40% slower for 5 seconds.'
+BaseCost: 0
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Spell
+ChargeTime: 0.5
+CastType: FireAndForget
+TargetType: TargetActor
+Range: 9999
+Effects:
+- BaseEffect: 004262:Zenderal - Fog Wood.esp
+  Data:
+    Magnitude: 40.0
+    Duration: 5

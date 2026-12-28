@@ -1,0 +1,10 @@
+FormKey: 000852:Zenderal - Necromancers.esp
+EditorID: ZNC_DKDagger1P
+FormVersion: 39
+Model:
+  File: LeiteUHTDKmeshes\weapons\dagger.nif
+  Data: '[]'
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

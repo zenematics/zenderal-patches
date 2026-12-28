@@ -11,10 +11,12 @@ ModHeader:
   Author: johnskyrim
   Description: >-
     Relentless Sword SE by johnskyrim, converted for Enderal: Forgotten Stories SE by Zenderal.
-    Eight blades, including the Patreon-only Zen design. Requires johnskyrim's Patreon ZEN
-    build installed for its meshes and textures; disable its own .esp. Relentless Zen is silver,
-    out-stats every one-handed sword in the list, and consecrates corpses it strikes (Prophecy's
-    Consecrate Dead).
+    The Patreon-only Zen design is Relentless, the sword of Zen, First of the Unsent, and the only
+    way to get it (Zenderal - Necromancers): no blueprint, merchant or recipe makes any of the
+    blades. Requires johnskyrim's Patreon ZEN build installed for its meshes and textures;
+    disable its own .esp. Relentless is silver, out-stats every sword in the list, consecrates
+    corpses it strikes (Prophecy's Consecrate Dead), reforges at a forge into a greatsword and
+    back, and its Smites strike 30% harder.
   MasterReferences:
   - Master: Skyrim.esm
     FileSize: 0

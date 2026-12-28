@@ -1,5 +1,15 @@
 # FlintlockOverhaul
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `.esp` + script + DAR recipes ESL + KID + icons
+- **Block:** `0x800–0x81A`
+
+Pistols use bullets and reload — incl. Loop's 4 Hunter Pistols (all 8 of Loop's Hunter Pistol/Crossbow recipes hidden since 2026-10-30); Silver Musket Balls ride EGO's silver-arrow ghost perks; 111 NPCs rebuilt over gun mods; **owns** the 14 `0?E_Beute*`/`Kampfitems` chest-loot LVLIs (gun ammo added), Loop's 8 gun recipes, the pack's 5 pistol recipes (accept the blueprint in the inventory, not only in the folio, 2026-10-30) and trader blueprint list `137A06` (pistol blueprints added, EGO + Crossbows merged); load after Enderal SE - Crossbows. First-person aim down sights (2026-11-01, `tools/06` → MO2 mod `Zenderal - Musket Aim Fix`): DAR's hold rolled every musket ~15° and Ordo's barrels are skewed per mesh, so each mesh gets its own OAR clips (one rigid `NPC Spine2` correction: front sight 1° under the crosshair so the dot sits above the muzzle, eye 3 units above the breech, upright); shot clips hold DAR's 2.9° camera/arm kick until 0.067 s after `arrowRelease`, because HWYA aims one frame after the launch along the already-kicked camera (shots landed ~0.3° above the dot, traced). Verified in game 2026-11-01: 75 traced shots land 0.03–0.06° under the crosshair, same as third person. Ramrod reload (`tools/09` third person, then `tools/10` first person → MO2 mod `Zenderal - Musket Ramrod Reload`): Zodd's clips (Nexus 191481) with each gun slid through the right hand so its muzzle meets the ramming hand; first person = those clips retargeted onto the 1P arms, turned up by Zodd's head look-down (IC can't show the 3P body for the reload only), ending on the 1P idle hold (the graph's next state); the sneak shot/reload too (Zodd's standing clips crouched on `sneakmtidle`, chest upright, the two longest guns 80-90% deep; both views end on `sneakmtidle`); a lead ball and a ramrod in the left hand (`tools/11`: ANIO plugin `Zenderal - Musket Ramrod Reload.esp` `0x800–0x80E`, unshipped, + generated meshes; clip annotations `AnimObjLoad`/`AnimObjDraw`/`AnimObjectUnequip` on `AnimObjectL`, left hand IK'd onto the rod); loading sounds as the ball reaches the muzzle (2026-11-02: SNDR `0x80F`–`0x810`, the curator's licensed Motion Array .wavs installed by `tools/12`, unverified in game); the player's shot clips are the shot alone since 2026-11-03 (`tools/09` `SHOT_ONLY`, submod `Ramrod <mesh>, player`, `IsActorBase` player) and [`MusketHandling`](MusketHandling.md) 1.2.0 reloads on the next press, verified in game; **NPCs keep the whole shot with the reload in it** (2026-11-05: with the short shot they fired every ~1.5 s, nothing reloads an NPC on demand; verified in game); run 06 → 09 → 10 → 11 → 12 (09 wipes the mod folder); shipped since 2026-11-03 (permission granted; MO2 mod has an Include rule); verified in game 2026-11-01 (both views, standing and sneak, ball + ramrod)
+
 > Moved out of `CLAUDE.md` on 2026-10-13. Text is verbatim; `[verified]` marks and dates are as originally recorded.
 
 - **Source:** `src/FlintlockOverhaul/`
@@ -348,7 +358,7 @@ near its muzzle; skinned, model-space-normal and vertex-colour flags cleared). T
 Rendered in both views (side view in 3P, the 1P camera): ball at the pouch, beside the hand and at the muzzle; rod
 along the barrel at the grab, out of the muzzle under the fist at both strokes, home under the barrel at the stow.
 **Tick `Zenderal - Musket Ramrod Reload.esp` in MO2's plugin list** (the mod alone is not enough). Run order:
-`tools/06` → `09` → `10` → `11` → `12` (09 rebuilds the mod folder; 12 needs the two .wavs, see below).
+`tools/06` → `09` → `10` → `11` → `12` (09 rebuilds the mod folder; 12 needs the two .wavs, see below). **After `tools/06`, also rerun [`MusketHandling`](MusketHandling.md)'s `tools/01-build-barrel-lines.py`** (1.7.0: the dot follows each musket's ADS eye line, read from these clips) and copy `ZenMusketHandling_Barrels.txt` into Patch Collection.
 
 **In game, 2026-11-01** (traced, `SpellAimTrace` 1.4.x): with the plugin unticked, every `AnimObjLoad` named a
 missing record and nothing attached. Ticked: both props **load and attach in first and third person** (the game

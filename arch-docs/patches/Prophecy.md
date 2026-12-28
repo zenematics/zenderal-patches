@@ -1,5 +1,15 @@
 # Prophecy
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Prophecy.esp` + scripts + Ordinator/Subclasses assets
+- **Block:** `0x800–0xB75` (**masters `Aero.esl`, `KittySpellPack01/02.esl`, `Supernova.esl`** since 2026-10-27 - Kittytails' packs, see KittytailsPacksClean - **and `Shatterveil.esp`** since 2026-10-28 (its DLL runs the effigies/wyrm; installed without its SkyPatcher tome list, wyrm songs off in its ini); Druid's Twister `0xA9E`; Sorcerer tree `0xA9F–0xAB8`: their spells renamed for Enderal and repriced by override; Shatterveil's Blink Step is the root, a lesser power costing 35 Mana (`0xAE1`), Twin Effigies (sor6) climbs its tiers with Psionics (`ZP_SpellTierWatch` ability `0xADC–0xADD`; Bursting Effigy's `0xADA–0xADB` retired; **its effigies cast their own chain lightning `0xB86` since 2026-11-20, landing only on actors hostile to the player: a chain explosion leaps to anyone near the struck actor, and the bolts leave the effigy, so the player took 40 a leap (evLRise); unverified**), Orbit Ward raised while casting (`ZP_CastWardEffect` `0xADE–0xADF`; since 2026-11-14 only a hand without a staff-type weapon counts: pistol shots and reloads raised and held it, player report; **same day nerfed**: casts Prophecy's own shield `0xB76–0xB77` instead of Shatterveil's whole-hit wards, and Rage DLL 1.8.0's detour on hit processing ID 38586 halves the next 2 weapon/arrow/claw hits, then dispels it - `ORBIT_SHIELD`), Gravity Well absorbs 20 Health per enemy (`0xAE2` on Celestial Vortex's hazard spell `000826`), the shout's slow time moved onto Enderal's `13FB41` (Shatterveil's vanilla `048ACD` is missing) and the curator's glass-impact `.wav` as its words' Release sound `0xAE0` (Shatterveil's own wyrm sounds are silent on 1.7.104), Blink Step 20 Mana, Veil Wyrm shout capstone (menu teaches all words) carrying Mana Burn's buff (marker `0xAB6`, restore `0xAD3`, aura `0xAD7`, half-cost perk entry; no fever); Mana Burn's spell/power `0xAB5`, `0xAB7–0xAB8` retired, never reuse; Drowning Orb drain `0xAD4`; Drowning Orb's player regen is a script ability `0xAD5–0xAD6` (the orb hazard never hits its caster); Ice Shot is a shout talent `0xAD8`–`0xAD9` with Flame Shot's 110 s cooldown (menu grants it, takes back the old power); Drowning Orb is Elementalism + frost keyword, 39 Mana; Rage tree `0xAB9–0xAD2`: stacks counted by `ZenProphecyRage.dll` (`src/Prophecy/rage`, TESHitEvent - never ApplyCombatHitSpell, EGO/Enderal already use it), A Dark Warrior's Tale actions by power-attack direction (1.6.3: a hit within 2.5 s of a power-attack start counts as one even without the hit event's flag, which first-person hits lost, 2026-11-09; 1.6.4: hits on corpses build nothing, 2026-11-12; 1.7.1: side/back read from DMK's `DirecionalCycleMoveset`, the variable FHR's own side/back power attacks key on, 2026-11-14), Vehemence capstone, meter = Oxygen Meter 2's SWF in our own menu; 140 talents, past 128 - `ZP_ProphecyMenu.Refresh` warns in game if the arrays were cut; Shadow tree `0xA6E–0xA81`: Triumvirate's Shadow spells granted by the menu, Shade Veil `0xAE6–0xAE9` (mist + 50% harder to detect while sneaking), Darkness `0xAEA–0xAEC` (`ZenProphecyDarkness.dll`, `src/Prophecy/darkness`: fills in darkness, pays for the Shadow spells instead of Mana, Nightfall = full meter, no fever), Darkness talent `0xAED–0xAF2` (copied Triumvirate Darkness spell with a dark-mist hazard), Nightblade on Darkness `0xAF3–0xAF4` (**owns** Triumvirate's proc `335B4F` and buff `335B49`'s description: no Mana drain; since 2026-11-15 the cast costs the full meter and **the dash does no damage at all** (proc's `335B51` at magnitude 0, no DLL damage; a tester dashed for 70-100 every few seconds) **and a dash needs a FULL meter and spends it** (the proc's 6 effects gated on `GetGlobalValue ZP_Darkness >= 10`; DLL 1.4.2 `fullOnly`, 2026-11-16); **no spell since 2026-11-16: the perk carries a constant ability `0xB79`–`0xB7A` (the buff's `TVR_BlinkStrikes_Script`), the DLL (1.5.0 `retiredSpells`) takes `330A43` off saves at load; 1.5.1 plays the buff's Rift art + release sound on the player at each dash; **2026-11-16 evening (Kenir: light attacks dash, no sneak attack): `TVR_BlinkStrikes_Script` casts the proc on `PowerAttack_Start_End`, which SIGMA's/JellyFish's FIRST-PERSON light-attack clips carry, so every proc effect also needs `IsPowerAttacking` on the player and DLL 1.5.2 spends only inside a power attack; the proc's six effects `335B4B–4E`/`335B51`/`381AFB` were all Hostile (alerting the enemy at the cast, before the blade), now **owned** minus Hostile**; a player kill of the enemy dashed to within 8 s refunds 3 Darkness (Darkness DLL 1.4.0 `DeathSink`; 1.3.1 opens the free-follow-up window for Nightfall only)); no Shadow spell touches Mana (2026-10-30: **owns** Draining Shroud's cloak `31C5BE` (no Magicka absorb; its absorb ticks build Darkness, DLL 1.3.0) + `31C5C0`, Shadow Dance's 12 dash MGEFs `30818C–8F`/`30D293–9A` + `308189`), Martial Arts' Invoker (was Dragon's Breath) `0xAF5–0xB01` (every 7th unarmed hit since the 2026-11-12 balance pass - Hissing Dragon's cone then moved from Ordinator's every-swing script onto the DLL's landed-punch path at half damage (1.7.0), Iron Fist 15% → 10% of Stamina, Flow State's nova 8 → 12 s; `ZenProphecyRage.dll` 1.1.1 casts a random fireball explosion, Ice Shot freeze or chain lightning on the enemy; 1.6.2 also wants both hands weapon-free: a staff's spheres arrive blamed on the empty hand's fist, player report 2026-11-06; Flow State's nova adds chain lightning `0xB02`), Nightfall a 50%-fever power through `ZP_WrathGate`; Druid tree `0xA82–0xA9D`: Triumvirate Druid/Shaman spells, Force of Nature = Horned Lord form + 4 familiars (the player's own SkinNaked is swapped for the form's skin: `ZP_ForceOfNatureEffect.FormSkin`; **owns** the race `000837:Triumvirate` (XPMSE male skeleton) and the 3 totem MGEFs `3BE79E`/`3C89CF`/`35E36C` (Elementalism), and the 16 `TVR_Tomes_Litem_*` LVLIs holding granted spells' tomes (incl. Druidcraft + Force of Nature since 2026-10-29, the Triumvirate Darkness + Nightfall the Shadow talents copy/cast since 2026-10-30) (taken out: no Prophecy spell is sold)), stat talents hand-placed via `HAND_STATS`; point-gained sound `0x9B0`–`0x9B1`; v3 selection notes `0x9B2`–`0x9C3`; 42 stat talents `0x9C4`–`0xA19`: 6 per tree, a point every 3 levels, 30 max; Kittytails' Holy Templar Magic copied + rebalanced `0xA1A`–`0xA62`, with permission; Consecrate Dead's corpse effect no longer refuses `MagicNoReanimate` races (skeletons; 2026-11-08); **2026-11-20 tester list (AmiableGlobe): Dark Effigy's +250 armor is an ability added/removed by its script (the 2 s spell re-cast each second stacked); Consecrate Dead's `0xA33` gets `SecondActorValueWeight: 1` (Kittytail's record had none: no Stamina); Twister and Bramble Growth are 'aim at the ground' spells (their column / bed is an impact-data hazard, which the engine spawns only on statics; descriptions say so); Elemental Rounds / Bleeding Shot texts name the pistols-with-Hair-Trigger rule; Force of Nature's free spells / no attacks with spells equipped is OPEN (Triumvirate's closed `tvr_wildshape_script`). Rage DLL 1.14.1 gives every effigy the player's hair/brows/scars/beard (GreaseLord: bald Veil Wyrm copies). All unverified.** Druidcraft's heal effect `0xA96` is Hostile + Detrimental so a corpse accepts it (player report 2026-11-12, no heal / no Goodberry); **a Detrimental effect's Papyrus `GetMagnitude()` is negative, so the heal restored -20 = nothing (same reporter 2026-11-19: berry and plant, no heal); `Math.Abs` since, pex redeployed, unverified**; **Respec** button (v3 window + v1 box, confirm message `0xB4B`, `ZP_ProphecyMenu.Respec`: RemovePerk + the menu's granted forms, points refunded; 2026-11-09); **Starling Power Armor** (was Centurion Armor until 2026-11-15; Gadgets' second capstone `0xB4D`, records `0xB4E–0xB75` + right-arm global `0xB78`, 2026-11-13): Ashihito Power Armor's boardable Steam Centurion (Nexus 50659, assets with credit; its plugin never loads - Tamriel/NAVI/DLC) as a power: a teammate companion on our armor race, activate to pilot it 180 s with the mod's key controls (SetRace + control ability), cooldown 300 s; **destroyed = 30 Spare Parts to rebuild** (GLOB `ZP_Centurion_Destroyed 0xB91` set by its OnDeath, 2026-12-07, unverified); first test 2026-11-13: view inside the mech (IC first person; fixed by ZenICSheatheFix 1.9.0, no `ForceThirdPerson` in the script) and no exit (Climb out only picked the breath spell; now the menu entry and the **Sneak key** end the ride); **piloted power blows (2026-11-15): left = Flow State's Shock Nova `0x93D` placed at the armor, right = chain lightning `0xAFC` on the hit it lands (global `0xB78` set by the script, cast by Rage DLL 1.9.0 `ArmorChain`); the companion alone keeps EGO's attacks + steam; worn polished gold (`tools/09`: own StarlingArmor/Pack/Crest texture sets tone-matched + Rise's gold cubemap, mesh paths swapped; 01 no longer copies the mesh; **the mesh is in PGPatcher's blocklist: PG Patcher Output outranks Patch Collection and had kept a stale patched copy, so build 2 never showed**)**; `write_centurion`, 5 `ZP_Centurion*` scripts, assets from `reference/mods/_raw/AshihitoPowerArmor`; no card art yet; Faith rework records `0xA63`–`0xA6C`; Chaff `0xA6D`, LATE_NODES; **Relentless's Smite `0xB87–0xB8E`** (2026-12-05: a silver weapon with keyword `ZP_SmiteEmpowered 0xB87` takes faith3's second, exclusive entry, whose sky-bolt chain is a copy of Smite's with pillar and beams ×1.3, `write_smite_empowered`; the keyword is read by the Relentless plugin: never move it; a player perk can't scale Smite, its pillar hazard has no owner))
+
+Utility Droid is thrown (Starling Dummy talent chain copied, `0x9AA–0x9AE`; no navmesh snap: PO3's `MoveToNearestNavmeshLocation` jumps to the nearest navmesh **vertex**) and heals through a spell `0x9AF` for Enderal's heal shimmer. Now and then finds the player a Spare Part (15% roll a minute out of combat, at most one per 3 game hours; 2026-11-05). One droid at a time: the power recalls, the placer refunds, and since 2026-11-05 each droid's own ability deletes itself when `DroidList 0x946` names another living droid (cleans existing saves; unverified). Necromancy (seventh tree, 2026-10-23, `0x992–0x9A9`): Corpse Fever (summon limit +1 per 25% fever, all summon kinds), Dark Effigy (a spell, granted by the menu), A Willing Sacrifice (summons explode for half their base Health, SureAI's Corpse Explosion rule; 15 s cooldown), The Dead Don't Forget, Legion of the Damned (six placed skeletons, 50% fever via `ModAV LastFlattered`). Ice Shot freezes on the arrow's **hit** (watcher ability + hit trigger + target-delivered freeze spell, `0x987–0x98E`): its explosion missed big creatures and its effect ended early. **Masters Triumvirate** (since 2026-10-23: Andrasta's Owl's bird `0x97F` is Triumvirate's raven creature wearing `BarnOwl.nif`, Mihail's owl re-rigged onto its skeleton by `tools/05`; Mihail's Barn Owls itself is only scenery). Arcane Archery (sixth tree, 2026-10-23: Arcane Arsenal, No Distractions casts the list's Spell Ward (Rank II), Ice Shot with Arctic Wind's freeze, Andrasta's Owl (Mihail's Barn Owl mesh re-rigged onto Triumvirate's raven creature by `tools/05`, silent, script-flown, drains Magicka to the player; **10 s out, then a 20 s cooldown `0xB8F`-`0xB90` since 2026-12-07**: it stayed until killed and enemies fought the ghosted owl in their face instead of the player), Arcane Echo (Ordinator's Lion's Arrow, renamed)) allocated after everything else, `0x94E–0x97B`; **bows only** (item type 7). Firearms (was Sharpshooter; Druid → Druidic, Sorcerer → Sorcery, 2026-10-27) is **muskets only** (item type 12; Quick Reload's own ability `0x97C`), except its pistol branch (2026-11-01, `0xB12–0xB22`: Hair Trigger (+25% ricochet chance, 50% in all, since 2026-11-02; its faster reload is gone), Point Blank, Blade and Barrel, Coup de Grace, Fan the Hammer, a second capstone via `EXTRA_CAPSTONES`), run by `ZenProphecyRage.dll` 1.4.0+ and the Flintlock reload script, which hardcodes `0xB21` (never move it); Rage DLL 1.6.1 puts Arcane Arsenal's element on the arrowhead, nocked and in flight (art objects `0xB23–0xB25` on vanilla spell-menu orbs; an effect shader covers the whole actor, never use one; **`ApplyArtObject` returns a bool on 1.7.104, never a pointer** - 1.6.0 crashed every first draw on it, player log 2026-11-04; 1.6.1 verified in game 2026-11-05). Explosive Tripwire's wire runs `ZP_TripwireTrigger` (vanilla `Tripwire` + the player refused as a trigger: the wire lands inside its own volume's reach, 2026-11-05). **The 50%-fever powers (Wrath of the Lightborn, Force of Nature, Legion of the Damned, Fan the Hammer) and Seismic Stomp are shouts since 2026-11-05** (Word + Shout `0xB26–0xB2F`, no fever; the old power spells retyped Voice; `convert_powers_to_shouts`; **each talent runs its own cooldown spell** `0xB30–0xB3B` - Force of Nature/Fan 200 s, Stomp 150, Ice Shot 110, **Wrath + Legion 10 min and 25% fever**, **Veil Wyrm 10 min through three gate spells `0xB3C–0xB43` that script-cast Shatterveil's words** - because a shout's RecoveryTime is one shared clock, so every word has 3 s (`SHOUT_RECOVERY`, `add_talent_cooldown`); Fan/Wrath cast sounds `0xB44–0xB49` (`tools/07` into Patch Collection); unverified). Five older trees (Faith, Sharpshooter, Gadgets, Martial Arts: 5 perks; Glory: 5 — 4 at `0x916–0x924`, Seismic Stomp `0x92F–0x939`, Surrounded `0x93A` (was Death or Glory; ability `0x93B`–`0x93C`; late IDs append last, `GLORY_LATE_NODES`; **since 2026-11-20 its Stamina is paid by Rage DLL 1.15.1's 250 ms tick (`SurroundedTick`, `surrounded` in the JSON; the Papyrus ability only logs now: curator wanted it immediate), and **Second Wind `0x917`** keeps every poison off the player's Stamina: Rage DLL 1.15.0 hooks the three value-modifier effects' `ModifyActorValue` (`poisonStaminaImmunity`; was Surrounded's for one build); both Glory Stamina scripts log `[ZP Surrounded]` / `[ZP Second Wind]`, curator doubts they work; unverified**); Flow State's Shock Nova explosion + enchantment `0x93D`–`0x93E`; Utility Droid (Gadgets 3, was Bear Traps; perk `0x81C` kept) `0x93F`–`0x947`; Deadeye shares the gun hit spell `0x910` (one `ApplyCombatHitSpell` per hit - so Enderal's Ghostblade affinity teleport `02A044` rides in it too since 2026-11-14 (Arcane Arsenal / Deadeye took its slot, player report; **Prophecy masters FS since**); its musket bleed is cast by a 1 s relay `0xB4A` since 2026-11-08, because an active effect's conditions are re-checked and the `MUSKET_IN_HAND` gate killed the bleed on a weapon switch), with its trigger sound `0x948`–`0x94A` and Bleeding Shot's `0x94B`–`0x94D`; `0x91A–0x91D` retired, never reuse); power sounds `0x927–0x92E`, all `.wav`s not committed: `tools/03-install-sounds.py` from Ordinator + Subclasses of Skyrim 2, bought through Enderal's UIExtensions list menu from the Prophecy lesser power; points at levels 5/10/15/20/30 then every 5 (max 20), each with a flavour-text prompt on level-up (`ZP_ProphecyMenu` listens for `MessageBoxMenu` closing; hand-written quest `ZP_ProphecyLevelWatch 0x80E` hooks it on existing saves at load; a once-per-save ledger repair fixes saves hit by the unbound-counter bug). Quick Reload + Rapid Shot stack via the generated OAR mod `Zenderal - Quick Reload Stack` (`tools/04`, both-perks condition, clips 1.3x shorter). **Quick Reload's `bPerkQuickdraw` and Run and Gun's `bPerkQuickShot` are set by Rage DLL 1.13.0 every tick = perk AND crossbow-type weapon in hand** (2026-11-16, curator: Firearms perks worked on bows): the engine evaluates a SetBooleanGraphVariable entry's conditions once, at graph init (disassembled), so a musket at load left both flags on for every bow; Enderal's Rapid Shot/Ranger leave the engine's value. **2026-11-17: every Firearms / Arcane Archery `ApplyCombatHitSpell` perk entry carries `GetEquippedItemType Right == 12` / `== 7` on its owner tab** (`owner_item_type`), and the gun hit spell's effect gates run on Target (the caster) instead of PlayerRef: Elemental Rounds' fire landed on bow hits past the PlayerRef effect condition (save-verified: no Arcane Archery talent, element global 0; cause open). **Not CSF** — Skyrim's perk screen doesn't work in Enderal 2.1. Non-ESL. Generated (`tools/01`). Unverified in game
+
 - **Source:** `src/Prophecy/` — **generated** by `tools/01-build-trees.py`; never hand-edit `ProphecyESP/` beyond `0x800–0x809`
 - **Ships:** `Zenderal - Prophecy.esp` + 35 scripts + Ordinator/Subclasses meshes and textures
 - **FormID block:** `0x800–0x9AF`, next free `0x9B0` (still **non-ESL**, deliberately — see below)
@@ -136,7 +146,7 @@ the merge talent; `FAITH_CAPSTONE` tells `weave_stats`. The six stat talents sta
 |---|---|---|
 | `faith1` 0x810 root | Consecrate Dead | the spell, granted by the menu (`write_menu` grants) |
 | `faith2` 0x811 | Righteous Path (was Sunlight Targe) | ability `0xA63`. Script `ZP_RighteousPathEffect` sends the Reflector Beam at each attacker the player blocks (Kittytails' hit logic). 25% magic resistance, disease immunity and a `TurnUnFXShader` glow are gated on IsBlocking + left hand item type 0 or 9 (`RP_BLOCKING`), so a spell in the left hand counts (Dual Wield Parrying) and a shield or left weapon does not. Her summoned shield is NOT used: equipping it would push a spell out of the left hand |
-| `faith3` 0x812 | Smite (was Hallowed Flare) | its own `ApplyCombatHitSpell` on weapons with `WeapMaterialSilver 10AA1A`, not bows (bows and muskets keep the shared gun hit spell; one combat hit spell per hit). Hit spell `0xA66`, 15% roll on its effect `0xA67`, which places Hallowed Flare's player explosion (the sky-bolt) on the target via `ZP_HolyPlaceExplosion` |
+| `faith3` 0x812 | Smite (was Hallowed Flare) | its own `ApplyCombatHitSpell` on weapons with `WeapMaterialSilver 10AA1A`, not bows (bows and muskets keep the shared gun hit spell; one combat hit spell per hit). Hit spell `0xA66`, 15% roll on its effect `0xA67`, which places Hallowed Flare's player explosion (the sky-bolt) on the target via `ZP_HolyPlaceExplosion`. **Relentless (2026-12-05):** a second, exclusive entry for weapons with `ZP_SmiteEmpowered 0xB87` (both forms of Relentless, Zen's sword, [RelentlessSwordPatreon](RelentlessSwordPatreon.md)) casts `0xB88`, whose chain `0xB89–0xB8E` is `write_smite_empowered`'s copy of Smite's with the pillar (40 → 52) and the nine beams (10 → 13) ×1.3. The copies are made from that run's own records, after everything else is written. A player perk could not do it: the pillar is a hazard the sky-bolt script places with `PlaceAtMe` (no owner); only the beams are `RemoteCast` blamed on the player. **Corpses no longer proc it (2026-12-07, curator):** both entries carry a tab-2 (target) `GetDead == 0` condition (`smite_entry`'s `alive`); a hit on a dead body selects no Smite spell. Unverified in game |
 | `faith5` 0x814 merge | Templar | unchanged, fever-free |
 | `faith4` 0x813 capstone | Wrath of the Lightborn (was Wrath of the Heavens) | the spell (`0xA43`), granted by the menu. No Mana (curator), 50% Arcane Fever, cloak reach 45 → 20 ft. **Fixed the same day:** the first version put `LastFlattered > -50` on every effect; the engine re-checks an active effect's conditions, so the cast's own +50% fever ended the cloak after one volley. Now `0xA43` holds only the gate effect `0xA6A` (`ZP_WrathGate`). It checks fever once at cast: at 50% or more it refuses with a message (100% kills); otherwise it casts the cloak `0xA6B` (the balanced Wrath, no conditions, full 60 s) and the fever spell `0xA6C` (`11A4B6` at 50). Code: `wrath_split` |
 
@@ -399,7 +409,9 @@ It sits between Glory and Arcane Archery. Records are allocated after Shadow (`D
   Triumvirate - Enderal Patch puts its `TVR_Tomes_Litem_*` bundles in three merchant lists (Marius `0302D2`, Undercity
   fence `030307`, Undercity wild mage `0302F0`) and distributes nothing at runtime (its `TVR_PopulateSpellBooks_Script`
   says so). Prophecy overrides the 12 bundles holding the 9 granted spells' tomes (the Enderal patch's records, minus
-  those entries; `TVR_Tomes_Litem_All` 74 → 65; single-tome bundles left empty). Merchant lists untouched. Kittytails'
+  those entries; `TVR_Tomes_Litem_All` 74 → 65; single-tome bundles left empty). Merchant lists untouched. **Since
+  2026-11-20 the 6 Adept+ bundles among them no longer carry `ChanceNone: 1`** (= 100% nothing in Spriggit's fraction
+  form), forwarded from the conversion's 1.0.2 fix; see [`TriumvirateTomeFix`](TriumvirateTomeFix.md). Kittytails'
   tomes never sold: their injector quests target vanilla tome lists Enderal lacks (`0FDE79`, `0A272F`, `0A2982`,
   `0A2737`, `0A2984`), Aero's a Dragonborn stub list; Obscure Magic's SPID ini is not installed. Prophecy's own
   spells have no tomes. The debug cheat chest `41EC95` still holds the bundles. Unverified in game.
@@ -678,6 +690,14 @@ plugin never loads; `reference/mods/AshihitoPowerArmor/` (serialized) and `refer
 - **Power** `ZP_Centurion_Power` (lesser power, granted by the menu; `ZP_CenturionPowerEffect`): while piloting ->
   climb out (dispels the ride); a living Centurion in `ZP_Centurion_List` -> recalled to the player's side; otherwise a
   new companion is placed 200 units ahead, a teammate (`SetPlayerTeammate`), one at a time.
+  **Rebuilding a destroyed armor costs 30 Spare Parts (curator 2026-12-07):** GLOB `ZP_Centurion_Destroyed` `0xB91`
+  (`CENTURION_DESTROYED`, fixed ID after the owl cooldown; next free `0xB92`) is set to 1 by `ZP_CenturionActor.OnDeath`
+  (logs `[ZP Centurion] destroyed by`) and, as a backstop, by the power's `Current()` when the list still holds a
+  corpse. With it set, the summon branch wants `RebuildCost` (`CENTURION['RebuildCost']`, 30) of `SpareParts`
+  (`0773ED` `_00E_CraftingPieces`, the Utility Droid's currency): takes them, clears the global, "You rebuild your
+  Starling Power Armor for 30 Spare Parts."; too few = a notification and no armor. A sneak-dismissed armor (disabled
+  and deleted, no death) comes back free, and recall is free. The GLOB is the persistent flag (a save keeps `Auto`
+  property values, so no script variable). The talent text ends with the cost. Unverified in game.
 - **Companion** `ZP_Centurion_Companion`: Enderal's Starling Centurion record (EGO's `100CD1`: level 35, +390
   Health, combat style `09035B`, steam breath ability, Centurion sounds) on **our armor race** `ZP_Centurion_Race`
   (the mod's: `CenturionSkeleton.nif` on the vanilla `SteamProject.hkx` graph, `ArmorRace` = DwarvenCenturionRace,
@@ -1788,6 +1808,19 @@ changed no older record but the gun hit spell and the menu arrays (diffed 2026-1
     `SetGhost`s it while the player has `bBowDrawn` or `IsAttacking`, and for 3 polls (1.5 s) after, enough for an
     arrow in flight. It is solid again otherwise, so enemies can still kill it. Only script variables were added,
     so a running brain in a save picks this up.
+  - **10 s active, 20 s cooldown (curator 2026-12-07: "all enemies seem to ignore the player").** Until then the owl
+    stayed out until killed, and three things made it a permanent taunt: it hovers 70 units in front of the enemy's
+    head and bites, so the combat AI takes it as its threat; it is a ghost whenever the bow is drawn (nearly always
+    for an archer), so enemies swung at something they could never hit; and a killed owl cost nothing, the next arrow
+    brought another. Now `ZP_RavenBrainEffect` counts its polls (`ActiveSeconds` 10, `ARC['OwlActive']`) and
+    removes the owl (`Leave()`: Ravens cleared, `Cooldown` spell `0xB8F` cast on the player, body disabled and
+    deleted; `OnDying` does the same), and `ZP_SendRavenEffect` sends no owl while the player carries its Recover
+    effect `0xB90` (`CooldownEffect`; "Andrasta's Owl can be used again in <dur> seconds" in Active Effects;
+    `cooldown_records`, the talents' shared cooldown shape, now double-quotes the description for the apostrophe).
+    Hits during the 10 s still redirect it and do not extend it. Fixed IDs `OWL_COOLDOWN_FIRST_ID` after the Smite
+    block; next free `0xB91`. A save's running brain keeps the old script's variables, so an owl already out when
+    the build lands stays until killed once; the next one follows the new rule. Logs `[ZP Owl] ... leaves after` /
+    `killed by`. Unverified in game.
   - **+2 Magicka per second while the owl lives** (curator, same day): `ZP_RavenBrainEffect` restores
     `PlayerMagickaPerSecond` (`ARC['OwlRegen']`) × its 0.5 s poll to the player on every update. The regen is a
     script tick, not an ability, so it stops the moment the owl dies or is removed.
@@ -2151,6 +2184,59 @@ and Champollion still point at the missing `C:/Tools`) and their string tables r
 Generated (`tools/01` → `09` → v3 `01`), DLL built, deployed into Patch Collection once the game closed. Unverified in
 game; the Darkness-alarm and early-sneak items above stay open.
 
+## Tester list of 2026-11-20 (AmiableGlobe) and the bald effigies (GreaseLord)
+
+- **Effigies spawn bald** (Veil Wyrm's and Twin Effigies' copies): Shatterveil's `shvl_DecoyBase` has no head parts
+  and its DLL gives each effigy the player's face but not the hair. **Rage DLL 1.14.1** (`EffigyHair`): every effigy
+  seen once gets the player's hair, facial hair, scars and eyebrows (`ChangeHeadPart` on the shared base, which
+  carries the hairline extras too), the player's hair colour, then `DoReset3D`. Log `effigy ...: N head part(s)
+  copied`. Unverified.
+- **Dark Effigy stacked its armor**: the +250 was a 2 s fire-and-forget spell re-cast on each ally every second, and
+  the re-casts stacked. `ZP_Prophecy_DarkEffigy_Armor` is now an **ability** (one instance per actor, ever) that
+  `ZP_DarkEffigyEffect` adds while the ally is within the totem's reach and removes when it leaves or the totem
+  ends (`DropArmor` in `OnEffectFinish`). Unverified.
+- **Consecrate Dead restored no Stamina**: its Magicka effect `0xA33` restores Stamina as a second value, and
+  Kittytail's own record has no `SecondActorValueWeight` (engine default 0). `write_holy` sets it to 1. Unverified.
+- **Run and Gun still slow while aiming**: the talent only sets the graph's `bPerkQuickShot`; MusketHandling's own
+  35-point SpeedMult aim penalty applied on top. MusketHandling 1.6.0 `[Aim] NoPenaltyPerk = Zenderal -
+  Prophecy.esp|000818` exempts a player with the perk (the ini ships in Patch Collection). Unverified.
+- **Elemental Rounds / Bleeding Shot on pistols**: by design with Hair Trigger ("Elemental Rounds and Bleeding Shot
+  work with your pistols too"); the two descriptions now say so.
+- **Twister / Bramble Growth do nothing on a direct body hit**: both are Kittytail's "aim at the ground" spells. Their
+  effects on the struck actor are a plain 20-damage hit (Twister) and an empty Script-archetype placeholder
+  (Bramble); the column / bramble bed is a **hazard spawned by the projectile's impact data** (`_AV_WindImpactSet
+  SpawnTornadoHazard 00088B`, `TVR_Toxic_ImpactSet_BrambleGrowth 0F218E`, both listing the skin materials too), and
+  the engine spawns impact hazards only on statics and terrain, not on an actor hit. Bramble's Goodberry is on its
+  hazard's own effect (`TVR_AddGoodberry_Script`), so it needs the bed. Descriptions now say "aim it at the ground".
+  Not changed otherwise.
+- **Andrasta's Owl "does not attack"**: by design (curator 2026-11-20): it drains Magicka, no damage.
+- **Force of Nature: spells cast free, no light/power attacks with spells equipped**: open. The form is Triumvirate's
+  `tvr_wildshape_script` (closed source; the list's Champollion path `C:/Tools` no longer exists), nothing of ours
+  touches the hands. Needs the script decompiled or an in-game trace.
+
+## Twin Effigies no longer shock the player (2026-11-20)
+
+evLRise: **"The clones of twin effigies spell from the Sorc tree damage yourself with chain lightning."** The effigies
+cast Flow State's chain lightning `0xB02` (Rage DLL `castSpell`, `EffigyTick`: `CastSpellImmediate` from the effigy's
+instant caster at its target, blamed on the player). Its explosion `0xB01` carries the vanilla Chain flag, which leaps
+the bolt to every actor near the one struck, and the engine only spares the projectile's shooter, the effigy: the
+player, the other effigy and followers were fair targets. The effigies now cast their own copy
+`ZP_Prophecy_EffigyChainLightning` `0xB86` (`EFFIGY_CHAIN_ID`, a fixed ID after the set counters), the same bolt with
+one effect condition: `IsHostileToActor PlayerRef == 1` on the struck actor (CTDA fn 719 in the built esp). A leap onto
+the player, an effigy or an ally applies nothing. Flow State's own nova chain `0xB02` is unchanged (the player is its
+shooter). Esp, `ZenProphecyRage.json` and the UI JSON deployed into Patch Collection 2026-11-20 16:46 (the game was
+running; it takes effect at the next launch). Unverified in game.
+
+## Druidcraft heals again (2026-11-19)
+
+AmiableGlobe, the 2026-11-12 reporter, again: **"Druidcraft now only gives a Goodberry, spawns a random plant but does
+not heal you for 20 health."** The berry proves `ZP_DruidcraftHealEffect.OnEffectStart` ran and its corpse check
+passed, so the heal line itself failed: since 2026-11-12 the heal effect `0xA96` is flagged Detrimental (a corpse
+only accepts hostile effects), and Papyrus's `ActiveMagicEffect.GetMagnitude()` reports a Detrimental effect's
+magnitude as a **negative** number [community], so `RestoreActorValue("Health", -20)` restored nothing. The script
+now restores `Math.Abs(GetMagnitude())`. Recompiled (`Abs` asserted in the `.pex`) and deployed into Patch
+Collection 2026-11-19 23:13. Unverified in game.
+
 ## Firearms talents gated on the talent itself (2026-11-17)
 
 Curator, after the graph-flag fix: **"the fire damage perk from Prophecy firearms is still proccing on Bow hits"**,
@@ -2180,6 +2266,47 @@ is known-bad); the fix does not depend on the answer:
 Esp + `ZenProphecyUI.json` deployed into Patch Collection 2026-11-17 00:48. Unverified in game. If fire still lands
 on a bow after this, the perk-entry condition is being evaluated against something other than the shooter's right
 hand, and the next step is a Rage DLL trace of both hand slots at each ranged hit event.
+
+## Glory's Stamina talents traced (2026-11-20)
+
+Curator: **"I'm almost certain none of the Glory 'stamina regen' Surrounded talents work."** Static read: Surrounded
+(perk `0x93A` -> ability `0x93B`, Script effect `0x93C`, `ZP_SurroundedEffect`) and Second Wind (`ZP_SecondWindEffect`)
+are built like every other Prophecy perk ability (PerkAbilityEffect, the same shape EGO's class perks use through
+Enderal's own AddPerk), the deployed `.pex` matched the repo, the search is the one Argent Verdict's Smite verified in
+game (`FindAllReferencesOfFormType(..., 62, ...)`), and the Papyrus log carried no error from either. Nothing in the
+records says why they would not run, and nothing proves they do: neither script logged anything, and the numbers
+(2 Stamina a second; 20 Stamina a hit at half Health or less) are small against EGO's Stamina costs. Both scripts now
+log to the Papyrus log as `[ZP Surrounded]` (ability start; every second it pays, with Stamina before/after; every 10th
+tick in combat below the threshold) and `[ZP Second Wind]` (ability start; each paid hit). Surrounded's update also
+re-acquires its target if the saved reference is empty. Recompiled and deployed into Patch Collection 2026-11-20 21:07.
+Next: the curator's Papyrus log after a fight with 3+ enemies, plus the Active Effects list (both effects show there,
+neither is HideInUI). If the start line never appears, the ability is not on the player and the fault is the perk's
+grant; if it pays and the curator still feels nothing, it is a balance question.
+
+**Second Wind keeps poison off Stamina (same evening, curator: "have Surrounded also stop poison effecting
+stamina", then "add the poison stamina immunity to Second wind instead of Surrounded").** Papyrus cannot do it (PO3's `GetActiveEffects` returns base effects, nothing dispels a potion's active
+effect, and an instant Damage Stamina has already landed by the time a script sees it), and no perk entry point filters
+an incoming spell by the actor value it damages, so it lives in **ZenProphecyRage.dll 1.15.0**: `ModifyActorValue`
+(vfunc 0x20) of `ValueModifierEffect`, `DualValueModifierEffect` and `PeakValueModifierEffect` (Ravage; each class has
+its own vtable copy of the slot) is hooked, and while the player holds Second Wind's perk `0x917` (`poisonStaminaImmunity`
+in `ZenProphecyRage.json`; it named Surrounded `0x93A` for the 1.15.0 build, moved by 1.15.1 the same evening) any effect whose base effect is resisted by `PoisonResist` is skipped whole for `Stamina`,
+`StaminaRate` and `StaminaRateMult`: start, every update and the restore at the finish, so a duration poison neither
+drains nor later refunds. Health and other values of the same poison are untouched. Logged once per active effect
+(`Poison immunity: poison effect '...' kept off the player's Stamina`). Second Wind's card and effect description end in
+"Poison never drains your Stamina." Esp, DLL and both JSONs deployed into Patch Collection 2026-11-20 21:25 (1.15.0) and
+23:10 (1.15.1). Unverified in game.
+
+**Surrounded pays from the DLL's tick (1.15.1, same evening, curator: "make surrounded regen the stamina immediately
+instead of when the regen decay is ready").** The ability's Papyrus `OnUpdate` restored 2 Stamina once a second on
+Papyrus's own clock, which in a crowded fight (the only time the talent applies) runs late and bunches. Now
+`SurroundedTick` in `ZenProphecyRage.dll`, on the main thread every 250 ms, checks perk `0x93A` + `IsInCombat` + at least
+`minEnemies` living actors hostile to the player within `radius` (from `ProcessLists::highActorHandles`, stops counting
+at the threshold) and calls `ActorValueOwner::RestoreActorValue(kStamina, perSecond x dt)` straight into the damage pool,
+so the bar moves at once and keeps moving between the engine's regen ticks; `surrounded` block in `ZenProphecyRage.json`
+(perk, radius 400, minEnemies 3, perSecond 2). Logged on each change (`Surrounded: paying / stopped ...: Stamina N`).
+`ZP_SurroundedEffect` now only traces the ability's start and end (its `OnUpdate` is empty for saves that still hold a
+pending update; its properties stay). If the curator meant the engine's post-use regen delay itself, that is untouched:
+the restore does not wait for it. Unverified in game.
 
 ## ZenProphecyRage.dll 1.13.0: Firearms' graph flags (2026-11-16)
 
@@ -2236,3 +2363,34 @@ then `NiAVObject::Update`. No Euler angles: Papyrus `SetAngle`'s axis order and 
 logged. Built clean, deployed; unverified in game. The same evening Caldera dropped the cracked field for small
 volcanoes, so nothing calls `LayOnGround` any more; it stays in the DLL (no rebuild) for the next flat effect that
 must lie on a slope. `GroundBelow` now also finds the ground under each small volcano.
+
+## 2026-11-19: the armor sets' counters and tier III (Rage DLL 1.14.0, Darkness DLL 1.6.0)
+
+The curator's ten Prophecy armor sets ([`ProphecySets`](ProphecySets.md)) count their worn pieces into globals that
+live **here**: `ZP_SetCount_<Tree>` `0xB7B–0xB85` (Faith, Firearms, Gadgets, Shadow, MartialArts, Glory, Rage,
+Druidic, ArcaneArchery, Sorcery, Necromancy, in that order; `write_set_counters`). They are fixed IDs, read by ID in
+both DLLs and `ZP_ClockworkTurretEffect`: **never move them**. The generator now asserts its sequential allocation
+ends at or below `0xB7B` and reports **next free `0xB86`**.
+
+Each set's last tier (4 pieces worn, 3 for the Dust Pit Brawler: `SET_FULL_PIECES`) strengthens its tree's talents,
+gated on `GetGlobalValue ZP_SetCount_<Tree>` (`set_cond`, `set_gate`, `set_bonus_effects`):
+
+- Smite `000A66`: 15% chance without the set, 30% with it (two exclusive effects).
+- Consecrate Dead's heal `000A41`: +15 Health / Mana-Stamina (+50%).
+- Iron Fist `00081F`: a second entry, +5% of Stamina (`IRON_FIST_SET`).
+- Arcane Arsenal on the gun hit spell `000910`: each element +5 (+50%).
+- Andrasta's Owl strike `000985`: the drain effect twice.
+- Blink Step `000E52:Shatterveil.esp`: free with the Eclipse set (`[Mana >= 35 OR set]` / cost `[Mana >= 35 AND not set]`).
+- Utility Droid heal `0009AF`: twice.
+- `ZP_ClockworkTurretEffect` (recompiled): `NextWait()` = `ShootRate × 0.8` with the Starling Tinker set.
+- `ZenProphecyRage.dll` **1.14.0** (`SET_DLL`, JSON `sets`): Rage gain + 0.2 a hit carried as a fraction
+  (`RageGain`, curator: "Rage builds 20% faster"), Ricochet + 20, Invoker every 5th unarmed hit.
+- `ZenProphecyDarkness.dll` **1.6.0** (JSON `set`): the fill timer and Draining Shroud ticks ×1.5 (`SetGather`).
+- `ZP_WillingSacrificeEffect` (recompiled 2026-11-29, when Necromancy got its set, the Deathbinder): blast damage
+  × 1.5 (`SetBonusMult`) while `ZP_SetCount_Necromancy` (`0xB85`, `GetFormFromFile`) ≥ 4. Deployed into Patch
+  Collection (backup `E:/Zenderal-backups/2026-11-29-prophecy-sets-swap/`); unverified in game.
+
+The talents' own descriptions are unchanged; the set pieces' tier text names the bonus. Built, round-tripped
+(formatting differences only) and deployed into Patch Collection with both DLLs, both JSONs and the turret `.pex`
+(backup `E:/Zenderal-backups/2026-11-19-prophecy-set-tieins/`). The v3 menu layout was rerun: no change.
+Unverified in game.

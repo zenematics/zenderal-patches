@@ -1,0 +1,12 @@
+FormKey: 0042F3:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_MusicWave
+Flags:
+- AbruptTransition
+- CycleTracks
+Data:
+  Priority: 25
+FadeDuration: 0
+Tracks:
+- 004303:Zenderal - Fog Wood.esp
+- 004305:Zenderal - Fog Wood.esp
+- 004313:Zenderal - Fog Wood.esp

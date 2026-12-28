@@ -1,0 +1,7 @@
+FormKey: 000E90:Zenderal - Necromancers.esp
+EditorID: ZNC_MoteOfLight
+ObjectBounds:
+  First: -16, -16, -16
+  Second: 16, 16, 16
+Model:
+  File: Magic\LightSpellProjectile.nif

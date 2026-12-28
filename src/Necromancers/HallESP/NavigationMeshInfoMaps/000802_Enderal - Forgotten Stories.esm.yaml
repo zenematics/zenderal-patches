@@ -1,0 +1,10 @@
+FormKey: 000802:Enderal - Forgotten Stories.esm
+Version2: 1
+NavMeshVersion: 12
+MapInfos:
+- NavigationMesh: 00080D:Zenderal - Necromancers Hall.esp
+  Point: 1531.3838, -6571.3943, 1448.9295
+  Unknown2: -1511415748
+  Parent:
+    MutagenObjectType: NavigationMapInfoCellParent
+    ParentCell: 00080C:Zenderal - Necromancers Hall.esp

@@ -1,0 +1,24 @@
+FormKey: 00420C:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_BindingChains
+Name:
+  TargetLanguage: English
+  Value: 'Binding Chains'
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'Irlanda binds you: 90% slower for 2.5 seconds.'
+BaseCost: 0
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Spell
+ChargeTime: 0.5
+CastType: FireAndForget
+TargetType: TargetActor
+Range: 9999
+Effects:
+- BaseEffect: 004262:Zenderal - Fog Wood.esp
+  Data:
+    Magnitude: 90.0
+    Duration: 3

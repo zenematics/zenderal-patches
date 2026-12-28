@@ -1,0 +1,57 @@
+FormKey: 0009C2:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_DustPitBrawler_AdventurersTunicBootsAA
+FormVersion: 40
+BodyTemplate:
+  FirstPersonFlags:
+  - Feet
+  - Calves
+  Flags:
+  - 0x200
+  - 0x2000
+  - 0x8000
+  - 0x10000
+  - 0x20000
+  - 0x80000
+  - 0x400000
+  - 0x800000
+  ArmorType: Clothing
+Race: 000019:Skyrim.esm
+Priority:
+  Male: 10
+  Female: 10
+WeightSliderEnabled:
+  Male: True
+  Female: True
+Unknown2: 23
+WorldModel:
+  Male:
+    File: ghouls\AdventurersTunic\AdventurersTunic_Light_Boots_m_1.nif
+    Data: 0x020000000200000000000000851C4E1964647300ED8D4D869BF59BF964647300ED8D4D86
+  Female:
+    File: ghouls\AdventurersTunic\AdventurersTunic_Light_Boots_f_1.nif
+    Data: 0x02000000060000000000000064F31B1564647300ED8D4D867A1ACEF564647300ED8D4D86E403E00A6464730066BB204C295389986464730066BB204CA5325E9C6464730066BB204C8FD747020000000000000000
+AdditionalRaces:
+- 013740:Skyrim.esm
+- 013741:Skyrim.esm
+- 013742:Skyrim.esm
+- 013743:Skyrim.esm
+- 013744:Skyrim.esm
+- 013745:Skyrim.esm
+- 013746:Skyrim.esm
+- 013747:Skyrim.esm
+- 013748:Skyrim.esm
+- 013749:Skyrim.esm
+- 067CD8:Skyrim.esm
+- 088794:Skyrim.esm
+- 08883A:Skyrim.esm
+- 08883C:Skyrim.esm
+- 08883D:Skyrim.esm
+- 088840:Skyrim.esm
+- 088844:Skyrim.esm
+- 088845:Skyrim.esm
+- 088846:Skyrim.esm
+- 088884:Skyrim.esm
+- 0A82B9:Skyrim.esm
+- 0A82BA:Skyrim.esm
+- 10760A:Skyrim.esm
+FootstepSound: 012F16:Skyrim.esm

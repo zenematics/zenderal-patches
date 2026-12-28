@@ -1,5 +1,15 @@
 # ZenMountTrace
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `ZenMountTrace.dll`
+- **Block:** none
+
+**Testing tool, not part of the list** (Wabbajack-ignored, ticked in Ultra 2026-11-12). Logs a ridden mount's heading, rotation speed, turn graph variables, input, camera state; owner dump of camera/input vtables; hardware watch (1.2+); 1.5.0 carries a disproved fix attempt (TDM's player rotation-speed skip). Found [`WolfMountTurning`](WolfMountTurning.md). **Untick after use**
+
 - **Source:** `src/ZenMountTrace/` (CommonLibSSE-NG, `build.cmd`; `compiled/ZenMountTrace.dll`)
 - **Ships:** nothing. **Testing tool, not part of the list.** Deployed 2026-11-12 as MO2 mod
   `Zenderal - Mount Trace (testing)`, ticked at the top of the Ultra profile, with a Wabbajack Ignore rule in

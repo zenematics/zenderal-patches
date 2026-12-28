@@ -647,7 +647,7 @@ for 1.6.x, it still has to pass `skse64.log` on 1.7.
 
 ## Phase 8 — Docs
 
-- [ ] CLAUDE.md: the "SSE 1.5.97, not 1.6.x" rule, the HEDR 1.71/BEES rule, the .NET Script Framework
+- [x] (2026-12-27) CLAUDE.md: the "SSE 1.5.97, not 1.6.x" rule, the HEDR 1.71/BEES rule, the .NET Script Framework
       crash-log trap. `arch-docs/enderal/install-and-engine.md`, `workspace/testing-and-debugging.md`.
 - [ ] Patch docs whose fix assumed 1.5.97 (GamepadCombos, ImprovedCameraSheatheFix, ChocolatePoiseEnderal).
 

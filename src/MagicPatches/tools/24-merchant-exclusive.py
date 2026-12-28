@@ -9,9 +9,9 @@ those tomes out of every other source, so the quest is the only way to them:
     _00E_SpellBooksLoot lists, ZP_Apoc_Tomes_R### and the rest): edited in place, so run this after 04, 08, 15-23;
   - Triumvirate's Cleric/Druid/Shaman _100_Restoration tome lists (Mass Immortality, Spirit of the Sun, Shield of Awe;
     one tome each, they fed Torius): Triumvirate's records (the Enderal conversion's, same filename) minus the tome;
-  - Legendary Enemies Enhanced's reward list LEE_RewardSpellTome_L40 (Blessing of Life V, Boon V, Flash Heal V), which
-    its script hands out on a legendary kill: LEE's record minus those tomes. Magic Patches masters LEE for this, so
-    EnderalLegendaryEnemiesEnhanced.esp must load before Magic Patches.
+  - Legendary Enemies Enhanced's reward lists LEE_RewardSpellTome_L01-L40, which its script hands out on a legendary
+    kill: NOT written here. src/LegendaryEnemiesTomeFix owns them and loads right after LEE; it reads
+    exclusive-tomes.json, which this step writes. Rerun its tools/01 whenever that file changes.
 
 Left alone on purpose (none reaches a player): the Phasmalist apparition book/spell FormList (a parallel index list a
 script reads; removing an entry shifts every spell after it) and the apparitions' own hidden inventories, SureAI's test
@@ -23,6 +23,7 @@ Mystic Wind is not in the set: Apocalypse makes it an Apprentice tome (WB R025, 
 says Master.
 """
 import glob
+import json
 import os
 import re
 import sys
@@ -33,7 +34,7 @@ REF = os.path.join(ROOT, 'reference', 'mods')
 ESP = os.path.join(ROOT, 'src', 'MagicPatches', 'MagicPatchesESP')
 LI = os.path.join(ESP, 'LeveledItems')
 SFL, KSP, APO = "The Sunfire's Light.esp", 'KataPUMBSpellPack.esp', 'Apocalypse - Magic of Skyrim.esp'
-TVR, FS, LEE = 'Triumvirate - Mage Archetypes.esp', 'Enderal - Forgotten Stories.esm', 'EnderalLegendaryEnemiesEnhanced.esp'
+TVR, FS = 'Triumvirate - Mage Archetypes.esp', 'Enderal - Forgotten Stories.esm'
 ME = 'Zenderal - Magic Patches.esp'
 # Each merchant's own list: its exclusive tomes stay there and only there.
 KEEPERS = {'Sunwright': f'000A07_{SFL}.yaml', 'Torius': f'000800_{ME}.yaml', 'Gabrielle': f'000801_{ME}.yaml',
@@ -57,9 +58,6 @@ FOREIGN = [
     # Master Mentalism, now Gabrielle's: Chase the Horizon and Sacred Hearth (fed Torius), Night Gate (fed Sister Envy)
     ('TriumvirateEnderalPatch', '438212', TVR, 1), ('TriumvirateEnderalPatch', '4381D3', TVR, 1),
     ('TriumvirateEnderalPatch', '4381ED', TVR, 1),
-    # 3 Light Magic + 6 Elementalism (Blazing Spark VI, Chain Lightning III, Fireball III, Firebolt VI, Frostwind III,
-    # Ice Spike VI)
-    ('LegendaryEnemiesEnhanced', '000F56', LEE, 22),   # + 4 Mentalism, 2 Psionics, 7 Entropy
     # Master Psionics, now Sister Envy's: Exodus (Cleric) and Decrepify (Warlock, fed Aurora Leklerk)
     ('TriumvirateEnderalPatch', '438208', TVR, 1), ('TriumvirateEnderalPatch', '4381FE', TVR, 1),
     # Master Entropy, now Aurora's: Draining Mist (Shadow, fed Sister Envy), Hurl Into Sinistra (Warlock); and the two
@@ -142,6 +140,10 @@ ENEMY_ONLY.update({'000874:GargoylesInEnderal.esp': 'Summon Gargoyle Guardian',
 assert not any(f'Reference: {fk}' in aur for fk in ENEMY_ONLY)
 EXCLUSIVE = {**SUNWRIGHT, **TORIUS, **GABRIELLE, **ENVY, **AURORA, **ENEMY_ONLY}
 assert len(EXCLUSIVE) == len(SUNWRIGHT) + len(TORIUS) + len(GABRIELLE) + len(ENVY) + len(AURORA) + len(ENEMY_ONLY)
+
+# read by src/LegendaryEnemiesTomeFix/tools/01-build-tome-fix.py
+save(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'exclusive-tomes.json'),
+     json.dumps(dict(sorted(EXCLUSIVE.items())), indent=1, ensure_ascii=False) + '\n')
 
 total = 0
 for p in sorted(glob.glob(os.path.join(LI, '*.yaml'))):

@@ -1,0 +1,734 @@
+{
+ "txst": [
+  {
+   "edid": "ZPS_StarlingTinker_TexThievesGuildArmorClothesFVLeader",
+   "diffuse": "Zenderal\\ProphecySets\\StarlingTinker\\ThievesGuildArmorClothesFVLeader_d.dds",
+   "normal": "armor\\thievesguild\\f\\ThievesGuildArmorClothesFVLeader_n.dds"
+  },
+  {
+   "edid": "ZPS_StarlingTinker_TexDwarvenArmor",
+   "diffuse": "Zenderal\\ProphecySets\\StarlingTinker\\DwarvenArmor_d.dds",
+   "normal": "Zenderal\\ProphecySets\\StarlingTinker\\DwarvenArmor_n.dds",
+   "envmask": "Zenderal\\ProphecySets\\StarlingTinker\\DwarvenArmor_m.dds",
+   "env": "Zenderal\\StingAndRise\\RiseGold_e.dds"
+  },
+  {
+   "edid": "ZPS_StarlingTinker_TexDwarvenSphereCenturion",
+   "diffuse": "Zenderal\\ProphecySets\\StarlingTinker\\DwarvenSphereCenturion_d.dds",
+   "normal": "Zenderal\\ProphecySets\\StarlingTinker\\DwarvenSphereCenturion_n.dds",
+   "envmask": "Zenderal\\ProphecySets\\StarlingTinker\\DwarvenSphereCenturion_m.dds",
+   "env": "Zenderal\\StingAndRise\\RiseGold_e.dds"
+  },
+  {
+   "edid": "ZPS_StarlingTinker_TexSteamCenturion",
+   "diffuse": "Zenderal\\ProphecySets\\StarlingTinker\\SteamCenturion_d.dds",
+   "normal": "Zenderal\\ProphecySets\\StarlingTinker\\SteamCenturion_n.dds",
+   "envmask": "Zenderal\\ProphecySets\\StarlingTinker\\SteamCenturion_m.dds",
+   "env": "Zenderal\\StingAndRise\\RiseGold_e.dds"
+  },
+  {
+   "edid": "ZPS_StarlingTinker_TexDweMetalSheet01",
+   "diffuse": "Zenderal\\ProphecySets\\StarlingTinker\\DweMetalSheet01_d.dds",
+   "normal": "Zenderal\\ProphecySets\\StarlingTinker\\DweMetalSheet01_n.dds",
+   "envmask": "Zenderal\\ProphecySets\\StarlingTinker\\DweMetalSheet01_m.dds",
+   "env": "Zenderal\\StingAndRise\\RiseGold_e.dds"
+  },
+  {
+   "edid": "ZPS_StarlingTinker_TexThievesGuildArmorTorsoMLeader",
+   "diffuse": "Zenderal\\ProphecySets\\StarlingTinker\\ThievesGuildArmorTorsoMLeader_d.dds",
+   "normal": "armor\\thievesguild\\m\\ThievesGuildArmorTorsoMLeader_n.dds"
+  },
+  {
+   "edid": "ZPS_StarlingTinker_TexDawnguardBody2",
+   "diffuse": "Zenderal\\ProphecySets\\StarlingTinker\\DawnguardBody2_d.dds",
+   "normal": "Zenderal\\ProphecySets\\StarlingTinker\\DawnguardBody1_n.dds",
+   "envmask": "Zenderal\\ProphecySets\\StarlingTinker\\DawnguardBody_m.dds",
+   "env": "Zenderal\\StingAndRise\\RiseGold_e.dds"
+  },
+  {
+   "edid": "ZPS_StarlingTinker_TexEbonyArmorBodyM",
+   "diffuse": "Zenderal\\ProphecySets\\StarlingTinker\\EbonyArmorBodyM_d.dds",
+   "normal": "Zenderal\\ProphecySets\\StarlingTinker\\EbonyArmorBodyM_n.dds",
+   "envmask": "Zenderal\\ProphecySets\\StarlingTinker\\EbonyArmorBodyM_m.dds",
+   "env": "Zenderal\\StingAndRise\\RiseGold_e.dds"
+  },
+  {
+   "edid": "ZPS_StarlingTinker_TexStormcloaksCuirasssolitudeF",
+   "diffuse": "Zenderal\\ProphecySets\\StarlingTinker\\StormcloaksCuirasssolitudeF_d.dds",
+   "normal": "armor\\stormcloaks\\StormcloaksCuirassF_n.dds"
+  },
+  {
+   "edid": "ZPS_StarlingTinker_Texspellbreaker",
+   "diffuse": "Zenderal\\ProphecySets\\StarlingTinker\\spellbreaker_d.dds",
+   "normal": "Zenderal\\ProphecySets\\StarlingTinker\\spellbreaker_n.dds",
+   "envmask": "Zenderal\\ProphecySets\\StarlingTinker\\spellbreaker_m.dds",
+   "env": "Zenderal\\StingAndRise\\RiseGold_e.dds"
+  },
+  {
+   "edid": "ZPS_StarlingTinker_TexDawnguardBody1",
+   "diffuse": "Zenderal\\ProphecySets\\StarlingTinker\\DawnguardBody1_d.dds",
+   "normal": "Zenderal\\ProphecySets\\StarlingTinker\\DawnguardBody1_n.dds",
+   "envmask": "Zenderal\\ProphecySets\\StarlingTinker\\DawnguardBody_m.dds",
+   "env": "Zenderal\\StingAndRise\\RiseGold_e.dds"
+  },
+  {
+   "edid": "ZPS_StarlingTinker_TexDark_Elf_Outfit_male_body02",
+   "diffuse": "Zenderal\\ProphecySets\\StarlingTinker\\Dark_Elf_Outfit_male_body02_d.dds",
+   "normal": "dlc02\\clothes\\darkelf\\Dark_Elf_Outfit_male_body_n.dds"
+  },
+  {
+   "edid": "ZPS_StarlingTinker_TexDawnguardBody5",
+   "diffuse": "Zenderal\\ProphecySets\\StarlingTinker\\DawnguardBody5_d.dds",
+   "normal": "Zenderal\\ProphecySets\\StarlingTinker\\DawnguardBody1_n.dds",
+   "envmask": "Zenderal\\ProphecySets\\StarlingTinker\\DawnguardBody_m.dds",
+   "env": "Zenderal\\StingAndRise\\RiseGold_e.dds"
+  },
+  {
+   "edid": "ZPS_StarlingTinker_Texboots_variant1",
+   "diffuse": "Zenderal\\ProphecySets\\StarlingTinker\\boots_variant1_d.dds",
+   "normal": "clothes\\mageapprentice\\m\\boots_n.dds"
+  },
+  {
+   "edid": "ZPS_StarlingTinker_TexFurHidden",
+   "diffuse": "Zenderal\\ProphecySets\\StarlingTinker\\Transparent_d.dds",
+   "normal": "clothes\\mageapprentice\\m\\boots_n.dds"
+  },
+  {
+   "edid": "ZPS_StarlingTinker_TexDark_Elf_Outfit_male_hood02",
+   "diffuse": "Zenderal\\ProphecySets\\StarlingTinker\\Dark_Elf_Outfit_male_hood02_d.dds",
+   "normal": "dlc02\\clothes\\darkelf\\Dark_Elf_Outfit_male_hood_n.dds"
+  },
+  {
+   "edid": "ZPS_StarlingTinker_TexDwarvenSpiderCenturion",
+   "diffuse": "Zenderal\\ProphecySets\\StarlingTinker\\DwarvenSpiderCenturion_d.dds",
+   "normal": "Zenderal\\ProphecySets\\StarlingTinker\\DwarvenSpiderCenturion_n.dds",
+   "envmask": "Zenderal\\ProphecySets\\StarlingTinker\\DwarvenSpiderCenturion_m.dds",
+   "env": "Zenderal\\StingAndRise\\RiseGold_e.dds"
+  },
+  {
+   "edid": "ZPS_StarlingTinker_TexDwarvenHelmetF",
+   "diffuse": "Zenderal\\ProphecySets\\StarlingTinker\\DwarvenHelmetF_d.dds",
+   "normal": "Zenderal\\ProphecySets\\StarlingTinker\\DwarvenHelmetF_n.dds",
+   "envmask": "Zenderal\\ProphecySets\\StarlingTinker\\DwarvenHelmetF_m.dds",
+   "env": "Zenderal\\StingAndRise\\RiseGold_e.dds"
+  }
+ ],
+ "models": {
+  "hbr\\1sthomebrewarma_1.nif": [
+   {
+    "name": "TorsoNEW_2",
+    "index": 0,
+    "txst": "ZPS_StarlingTinker_TexThievesGuildArmorClothesFVLeader"
+   },
+   {
+    "name": "DwarvenArmor",
+    "index": 1,
+    "txst": "ZPS_StarlingTinker_TexDwarvenArmor"
+   },
+   {
+    "name": "Sex2",
+    "index": 2,
+    "txst": "ZPS_StarlingTinker_TexDwarvenSphereCenturion"
+   },
+   {
+    "name": "Sakl",
+    "index": 3,
+    "txst": "ZPS_StarlingTinker_TexSteamCenturion"
+   },
+   {
+    "name": "Sas",
+    "index": 4,
+    "txst": "ZPS_StarlingTinker_TexDwarvenArmor"
+   },
+   {
+    "name": "sfa",
+    "index": 5,
+    "txst": "ZPS_StarlingTinker_TexDweMetalSheet01"
+   }
+  ],
+  "hbr\\f\\1sthomebrewarma_1.nif": [
+   {
+    "name": "TorsoNEW_2",
+    "index": 0,
+    "txst": "ZPS_StarlingTinker_TexThievesGuildArmorClothesFVLeader"
+   },
+   {
+    "name": "DwarvenArmor",
+    "index": 1,
+    "txst": "ZPS_StarlingTinker_TexDwarvenArmor"
+   },
+   {
+    "name": "Sex2",
+    "index": 2,
+    "txst": "ZPS_StarlingTinker_TexDwarvenSphereCenturion"
+   },
+   {
+    "name": "Sakl",
+    "index": 3,
+    "txst": "ZPS_StarlingTinker_TexSteamCenturion"
+   },
+   {
+    "name": "Sas",
+    "index": 4,
+    "txst": "ZPS_StarlingTinker_TexDwarvenArmor"
+   },
+   {
+    "name": "sfa",
+    "index": 5,
+    "txst": "ZPS_StarlingTinker_TexDweMetalSheet01"
+   }
+  ],
+  "hbr\\f\\homebrewarma_1.nif": [
+   {
+    "name": "TorsoNEW_2",
+    "index": 0,
+    "txst": "ZPS_StarlingTinker_TexThievesGuildArmorClothesFVLeader"
+   },
+   {
+    "name": "sad",
+    "index": 1,
+    "txst": "ZPS_StarlingTinker_TexThievesGuildArmorTorsoMLeader"
+   },
+   {
+    "name": "DwarvenArmor",
+    "index": 2,
+    "txst": "ZPS_StarlingTinker_TexDwarvenArmor"
+   },
+   {
+    "name": "Cuirass",
+    "index": 3,
+    "txst": "ZPS_StarlingTinker_TexDawnguardBody2"
+   },
+   {
+    "name": "Bels",
+    "index": 4,
+    "txst": "ZPS_StarlingTinker_TexEbonyArmorBodyM"
+   },
+   {
+    "name": "Anus2",
+    "index": 5,
+    "txst": "ZPS_StarlingTinker_TexStormcloaksCuirasssolitudeF"
+   },
+   {
+    "name": "DwarvenPlate:0",
+    "index": 6,
+    "txst": "ZPS_StarlingTinker_TexDwarvenSphereCenturion"
+   },
+   {
+    "name": "Spellbreaker:0",
+    "index": 7,
+    "txst": "ZPS_StarlingTinker_Texspellbreaker"
+   },
+   {
+    "name": "bals",
+    "index": 8,
+    "txst": "ZPS_StarlingTinker_TexDawnguardBody1"
+   },
+   {
+    "name": "Dark_Elf_Outfit_male_robe_1",
+    "index": 9,
+    "txst": "ZPS_StarlingTinker_TexDark_Elf_Outfit_male_body02"
+   },
+   {
+    "name": "sadla",
+    "index": 10,
+    "txst": "ZPS_StarlingTinker_TexDawnguardBody5"
+   },
+   {
+    "name": "saka",
+    "index": 11,
+    "txst": "ZPS_StarlingTinker_TexThievesGuildArmorTorsoMLeader"
+   },
+   {
+    "name": "Sex2",
+    "index": 12,
+    "txst": "ZPS_StarlingTinker_TexDwarvenSphereCenturion"
+   },
+   {
+    "name": "Sakl",
+    "index": 13,
+    "txst": "ZPS_StarlingTinker_TexSteamCenturion"
+   },
+   {
+    "name": "Sas",
+    "index": 14,
+    "txst": "ZPS_StarlingTinker_TexDwarvenArmor"
+   },
+   {
+    "name": "Sal",
+    "index": 15,
+    "txst": "ZPS_StarlingTinker_Texspellbreaker"
+   },
+   {
+    "name": "sfa",
+    "index": 16,
+    "txst": "ZPS_StarlingTinker_TexDweMetalSheet01"
+   }
+  ],
+  "hbr\\f\\homebrewboots_1.nif": [
+   {
+    "name": "boots:0",
+    "index": 0,
+    "txst": "ZPS_StarlingTinker_Texboots_variant1"
+   },
+   {
+    "name": "boots:1",
+    "index": 1,
+    "txst": "ZPS_StarlingTinker_TexFurHidden"
+   },
+   {
+    "name": "Boots",
+    "index": 2,
+    "txst": "ZPS_StarlingTinker_TexThievesGuildArmorTorsoMLeader"
+   },
+   {
+    "name": "Dee",
+    "index": 3,
+    "txst": "ZPS_StarlingTinker_TexThievesGuildArmorTorsoMLeader"
+   },
+   {
+    "name": "dee2",
+    "index": 4,
+    "txst": "ZPS_StarlingTinker_TexThievesGuildArmorTorsoMLeader"
+   }
+  ],
+  "hbr\\f\\homebrewgaun_1.nif": [
+   {
+    "name": "DBgloves",
+    "index": 0,
+    "txst": "ZPS_StarlingTinker_TexThievesGuildArmorTorsoMLeader"
+   },
+   {
+    "name": "Sag",
+    "index": 1,
+    "txst": "ZPS_StarlingTinker_TexDwarvenArmor"
+   },
+   {
+    "name": "Sla",
+    "index": 2,
+    "txst": "ZPS_StarlingTinker_TexDwarvenArmor"
+   }
+  ],
+  "hbr\\gndhomebrewarma.nif": [
+   {
+    "name": "TorsoNEW_2",
+    "index": 0,
+    "txst": "ZPS_StarlingTinker_TexThievesGuildArmorClothesFVLeader"
+   },
+   {
+    "name": "DwarvenArmor",
+    "index": 1,
+    "txst": "ZPS_StarlingTinker_TexDwarvenArmor"
+   },
+   {
+    "name": "Cuirass",
+    "index": 2,
+    "txst": "ZPS_StarlingTinker_TexDawnguardBody2"
+   },
+   {
+    "name": "Bels",
+    "index": 3,
+    "txst": "ZPS_StarlingTinker_TexEbonyArmorBodyM"
+   },
+   {
+    "name": "Anus2",
+    "index": 4,
+    "txst": "ZPS_StarlingTinker_TexStormcloaksCuirasssolitudeF"
+   },
+   {
+    "name": "DwarvenPlate:0",
+    "index": 5,
+    "txst": "ZPS_StarlingTinker_TexDwarvenSphereCenturion"
+   },
+   {
+    "name": "Spellbreaker:0",
+    "index": 6,
+    "txst": "ZPS_StarlingTinker_Texspellbreaker"
+   },
+   {
+    "name": "bals",
+    "index": 7,
+    "txst": "ZPS_StarlingTinker_TexDawnguardBody1"
+   },
+   {
+    "name": "Dark_Elf_Outfit_male_robe_1",
+    "index": 8,
+    "txst": "ZPS_StarlingTinker_TexDark_Elf_Outfit_male_body02"
+   },
+   {
+    "name": "sadla",
+    "index": 9,
+    "txst": "ZPS_StarlingTinker_TexDawnguardBody5"
+   },
+   {
+    "name": "saka",
+    "index": 10,
+    "txst": "ZPS_StarlingTinker_TexThievesGuildArmorTorsoMLeader"
+   },
+   {
+    "name": "Sex2",
+    "index": 11,
+    "txst": "ZPS_StarlingTinker_TexDwarvenSphereCenturion"
+   },
+   {
+    "name": "Sakl",
+    "index": 12,
+    "txst": "ZPS_StarlingTinker_TexSteamCenturion"
+   },
+   {
+    "name": "Sas",
+    "index": 13,
+    "txst": "ZPS_StarlingTinker_TexDwarvenArmor"
+   },
+   {
+    "name": "Sal",
+    "index": 14,
+    "txst": "ZPS_StarlingTinker_Texspellbreaker"
+   },
+   {
+    "name": "sfa",
+    "index": 15,
+    "txst": "ZPS_StarlingTinker_TexDweMetalSheet01"
+   }
+  ],
+  "hbr\\gndhomebrewboots.nif": [
+   {
+    "name": "boots:0",
+    "index": 0,
+    "txst": "ZPS_StarlingTinker_Texboots_variant1"
+   },
+   {
+    "name": "boots:1",
+    "index": 1,
+    "txst": "ZPS_StarlingTinker_TexFurHidden"
+   },
+   {
+    "name": "Boots",
+    "index": 2,
+    "txst": "ZPS_StarlingTinker_TexThievesGuildArmorTorsoMLeader"
+   },
+   {
+    "name": "Dee",
+    "index": 3,
+    "txst": "ZPS_StarlingTinker_TexThievesGuildArmorTorsoMLeader"
+   },
+   {
+    "name": "dee2",
+    "index": 4,
+    "txst": "ZPS_StarlingTinker_TexThievesGuildArmorTorsoMLeader"
+   }
+  ],
+  "hbr\\gndhomebrewgaun.nif": [
+   {
+    "name": "DBgloves",
+    "index": 0,
+    "txst": "ZPS_StarlingTinker_TexThievesGuildArmorTorsoMLeader"
+   },
+   {
+    "name": "Sag",
+    "index": 1,
+    "txst": "ZPS_StarlingTinker_TexDwarvenArmor"
+   },
+   {
+    "name": "Sla",
+    "index": 2,
+    "txst": "ZPS_StarlingTinker_TexDwarvenArmor"
+   }
+  ],
+  "hbr\\gndhomebrewhelmb.nif": [
+   {
+    "name": "Dark_Elf_Outfit_male_hood_1",
+    "index": 0,
+    "txst": "ZPS_StarlingTinker_TexDark_Elf_Outfit_male_hood02"
+   },
+   {
+    "name": "ChitinHelmet_1_2",
+    "index": 1,
+    "txst": "ZPS_StarlingTinker_TexDwarvenArmor"
+   },
+   {
+    "name": "DwarvenScrap4:0",
+    "index": 3,
+    "txst": "ZPS_StarlingTinker_TexDwarvenSpiderCenturion"
+   },
+   {
+    "name": "Slka",
+    "index": 4,
+    "txst": "ZPS_StarlingTinker_Texspellbreaker"
+   },
+   {
+    "name": "ing",
+    "index": 5,
+    "txst": "ZPS_StarlingTinker_TexDwarvenSpiderCenturion"
+   },
+   {
+    "name": "Skal",
+    "index": 6,
+    "txst": "ZPS_StarlingTinker_TexDwarvenArmor"
+   },
+   {
+    "name": "Sda2",
+    "index": 7,
+    "txst": "ZPS_StarlingTinker_TexDwarvenArmor"
+   },
+   {
+    "name": "sda3",
+    "index": 8,
+    "txst": "ZPS_StarlingTinker_TexDwarvenArmor"
+   },
+   {
+    "name": "DwarvenHelmetF",
+    "index": 9,
+    "txst": "ZPS_StarlingTinker_TexDwarvenHelmetF"
+   }
+  ],
+  "hbr\\gndhomebrewhooda.nif": [
+   {
+    "name": "Dark_Elf_Outfit_male_hood_1",
+    "index": 0,
+    "txst": "ZPS_StarlingTinker_TexDark_Elf_Outfit_male_hood02"
+   },
+   {
+    "name": "Slka",
+    "index": 1,
+    "txst": "ZPS_StarlingTinker_Texspellbreaker"
+   },
+   {
+    "name": "ing",
+    "index": 2,
+    "txst": "ZPS_StarlingTinker_TexDwarvenSpiderCenturion"
+   },
+   {
+    "name": "Skal",
+    "index": 3,
+    "txst": "ZPS_StarlingTinker_TexDwarvenArmor"
+   },
+   {
+    "name": "DwarvenHelmetF",
+    "index": 4,
+    "txst": "ZPS_StarlingTinker_TexDwarvenHelmetF"
+   },
+   {
+    "name": "sda",
+    "index": 6,
+    "txst": "ZPS_StarlingTinker_Texspellbreaker"
+   }
+  ],
+  "hbr\\homebrewarma_1.nif": [
+   {
+    "name": "TorsoNEW_2",
+    "index": 0,
+    "txst": "ZPS_StarlingTinker_TexThievesGuildArmorClothesFVLeader"
+   },
+   {
+    "name": "sad",
+    "index": 1,
+    "txst": "ZPS_StarlingTinker_TexThievesGuildArmorTorsoMLeader"
+   },
+   {
+    "name": "DwarvenArmor",
+    "index": 2,
+    "txst": "ZPS_StarlingTinker_TexDwarvenArmor"
+   },
+   {
+    "name": "Cuirass",
+    "index": 3,
+    "txst": "ZPS_StarlingTinker_TexDawnguardBody2"
+   },
+   {
+    "name": "Bels",
+    "index": 4,
+    "txst": "ZPS_StarlingTinker_TexEbonyArmorBodyM"
+   },
+   {
+    "name": "Anus2",
+    "index": 5,
+    "txst": "ZPS_StarlingTinker_TexStormcloaksCuirasssolitudeF"
+   },
+   {
+    "name": "DwarvenPlate:0",
+    "index": 6,
+    "txst": "ZPS_StarlingTinker_TexDwarvenSphereCenturion"
+   },
+   {
+    "name": "Spellbreaker:0",
+    "index": 7,
+    "txst": "ZPS_StarlingTinker_Texspellbreaker"
+   },
+   {
+    "name": "bals",
+    "index": 8,
+    "txst": "ZPS_StarlingTinker_TexDawnguardBody1"
+   },
+   {
+    "name": "Dark_Elf_Outfit_male_robe_1",
+    "index": 9,
+    "txst": "ZPS_StarlingTinker_TexDark_Elf_Outfit_male_body02"
+   },
+   {
+    "name": "sadla",
+    "index": 10,
+    "txst": "ZPS_StarlingTinker_TexDawnguardBody5"
+   },
+   {
+    "name": "saka",
+    "index": 11,
+    "txst": "ZPS_StarlingTinker_TexThievesGuildArmorTorsoMLeader"
+   },
+   {
+    "name": "Sex2",
+    "index": 12,
+    "txst": "ZPS_StarlingTinker_TexDwarvenSphereCenturion"
+   },
+   {
+    "name": "Sakl",
+    "index": 13,
+    "txst": "ZPS_StarlingTinker_TexSteamCenturion"
+   },
+   {
+    "name": "Sas",
+    "index": 14,
+    "txst": "ZPS_StarlingTinker_TexDwarvenArmor"
+   },
+   {
+    "name": "Sal",
+    "index": 15,
+    "txst": "ZPS_StarlingTinker_Texspellbreaker"
+   },
+   {
+    "name": "sfa",
+    "index": 16,
+    "txst": "ZPS_StarlingTinker_TexDweMetalSheet01"
+   }
+  ],
+  "hbr\\homebrewboots_1.nif": [
+   {
+    "name": "boots:0",
+    "index": 0,
+    "txst": "ZPS_StarlingTinker_Texboots_variant1"
+   },
+   {
+    "name": "boots:1",
+    "index": 1,
+    "txst": "ZPS_StarlingTinker_TexFurHidden"
+   },
+   {
+    "name": "Boots",
+    "index": 2,
+    "txst": "ZPS_StarlingTinker_TexThievesGuildArmorTorsoMLeader"
+   },
+   {
+    "name": "Dee",
+    "index": 3,
+    "txst": "ZPS_StarlingTinker_TexThievesGuildArmorTorsoMLeader"
+   },
+   {
+    "name": "dee2",
+    "index": 4,
+    "txst": "ZPS_StarlingTinker_TexThievesGuildArmorTorsoMLeader"
+   }
+  ],
+  "hbr\\homebrewgaun_1.nif": [
+   {
+    "name": "DBgloves",
+    "index": 0,
+    "txst": "ZPS_StarlingTinker_TexThievesGuildArmorTorsoMLeader"
+   },
+   {
+    "name": "Sag",
+    "index": 1,
+    "txst": "ZPS_StarlingTinker_TexDwarvenArmor"
+   },
+   {
+    "name": "Sla",
+    "index": 2,
+    "txst": "ZPS_StarlingTinker_TexDwarvenArmor"
+   }
+  ],
+  "hbr\\homebrewhelma.nif": [
+   {
+    "name": "Dark_Elf_Outfit_male_hood_1",
+    "index": 0,
+    "txst": "ZPS_StarlingTinker_TexDark_Elf_Outfit_male_hood02"
+   },
+   {
+    "name": "Slka",
+    "index": 1,
+    "txst": "ZPS_StarlingTinker_Texspellbreaker"
+   },
+   {
+    "name": "ing",
+    "index": 2,
+    "txst": "ZPS_StarlingTinker_TexDwarvenSpiderCenturion"
+   },
+   {
+    "name": "Skal",
+    "index": 3,
+    "txst": "ZPS_StarlingTinker_TexDwarvenArmor"
+   },
+   {
+    "name": "DwarvenHelmetF",
+    "index": 4,
+    "txst": "ZPS_StarlingTinker_TexDwarvenHelmetF"
+   },
+   {
+    "name": "sda",
+    "index": 6,
+    "txst": "ZPS_StarlingTinker_Texspellbreaker"
+   }
+  ],
+  "hbr\\homebrewhelmb.nif": [
+   {
+    "name": "Dark_Elf_Outfit_male_hood_1",
+    "index": 0,
+    "txst": "ZPS_StarlingTinker_TexDark_Elf_Outfit_male_hood02"
+   },
+   {
+    "name": "ChitinHelmet_1_2",
+    "index": 1,
+    "txst": "ZPS_StarlingTinker_TexDwarvenArmor"
+   },
+   {
+    "name": "DwarvenScrap4:0",
+    "index": 3,
+    "txst": "ZPS_StarlingTinker_TexDwarvenSpiderCenturion"
+   },
+   {
+    "name": "Slka",
+    "index": 4,
+    "txst": "ZPS_StarlingTinker_Texspellbreaker"
+   },
+   {
+    "name": "ing",
+    "index": 5,
+    "txst": "ZPS_StarlingTinker_TexDwarvenSpiderCenturion"
+   },
+   {
+    "name": "Skal",
+    "index": 6,
+    "txst": "ZPS_StarlingTinker_TexDwarvenArmor"
+   },
+   {
+    "name": "Sda2",
+    "index": 7,
+    "txst": "ZPS_StarlingTinker_TexDwarvenArmor"
+   },
+   {
+    "name": "sda3",
+    "index": 8,
+    "txst": "ZPS_StarlingTinker_TexDwarvenArmor"
+   },
+   {
+    "name": "DwarvenHelmetF",
+    "index": 9,
+    "txst": "ZPS_StarlingTinker_TexDwarvenHelmetF"
+   }
+  ]
+ },
+ "trim": {
+  "male": "Zenderal\\ProphecySets\\StarlingTinker\\BootTrim_1.nif",
+  "female": "Zenderal\\ProphecySets\\StarlingTinker\\F\\BootTrim_1.nif",
+  "armo": "ZPS_StarlingTinker_Boots",
+  "copy_arma": "ZPS_StarlingTinker_0HBRDweBootsAA"
+ }
+}

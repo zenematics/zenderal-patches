@@ -1,0 +1,121 @@
+FormKey: 0008E7:Zenderal - Pathless Hand.esp
+EditorID: PH_StockTilda
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 00000F:Skyrim.esm
+    Count: 355
+- Data:
+    Level: 1
+    Reference: 01ADF4:Skyrim.esm
+    Count: 8
+- Data:
+    Level: 1
+    Reference: 034CDF:Skyrim.esm
+    Count: 12
+- Data:
+    Level: 1
+    Reference: 04843C:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 04843D:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 064B31:Skyrim.esm
+    Count: 4
+- Data:
+    Level: 1
+    Reference: 064B32:Skyrim.esm
+    Count: 3
+- Data:
+    Level: 1
+    Reference: 064B3A:Skyrim.esm
+    Count: 4
+- Data:
+    Level: 1
+    Reference: 064B3E:Skyrim.esm
+    Count: 4
+- Data:
+    Level: 1
+    Reference: 065C9A:Skyrim.esm
+    Count: 2
+- Data:
+    Level: 1
+    Reference: 0721E8:Skyrim.esm
+    Count: 8
+- Data:
+    Level: 1
+    Reference: 0722C7:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0869A8:Skyrim.esm
+    Count: 20
+- Data:
+    Level: 1
+    Reference: 0981DE:Skyrim.esm
+    Count: 8
+- Data:
+    Level: 1
+    Reference: 0B360E:Skyrim.esm
+    Count: 8
+- Data:
+    Level: 1
+    Reference: 0E8947:Skyrim.esm
+    Count: 4
+- Data:
+    Level: 1
+    Reference: 015A74:Skyrim.esm
+    Count: 4
+- Data:
+    Level: 1
+    Reference: 03133B:Skyrim.esm
+    Count: 3
+- Data:
+    Level: 1
+    Reference: 03133C:Skyrim.esm
+    Count: 3
+- Data:
+    Level: 1
+    Reference: 0028C8:Skyrim.esm
+    Count: 3
+- Data:
+    Level: 1
+    Reference: 0028C5:Skyrim.esm
+    Count: 4
+- Data:
+    Level: 1
+    Reference: 0028C6:Skyrim.esm
+    Count: 2
+- Data:
+    Level: 1
+    Reference: 0028DB:Skyrim.esm
+    Count: 3
+- Data:
+    Level: 1
+    Reference: 019E3B:Skyrim.esm
+    Count: 3
+- Data:
+    Level: 1
+    Reference: 090892:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0028DE:Skyrim.esm
+    Count: 3
+- Data:
+    Level: 1
+    Reference: 085668:Skyrim.esm
+    Count: 3
+- Data:
+    Level: 1
+    Reference: 09B6CA:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0672D6:Skyrim.esm
+    Count: 2

@@ -1,0 +1,10 @@
+FormKey: 000850:Zenderal - Necromancers.esp
+EditorID: ZNC_DKLongsword1P
+FormVersion: 39
+Model:
+  File: LeiteUHTDKmeshes\weapons\longsword.nif
+  Data: '[]'
+MaxAngle: 90
+Unused: '[]'
+DNAMDataTypeState:
+- Break0

@@ -16,6 +16,142 @@
   "value": 35,
   "weight": 7.0
  },
+ "000803:WayrestSellswordSet.esl": {
+  "anim": 1,
+  "chain": [
+   "WayrestSellswordSet.esl"
+  ],
+  "crit_damage": 4,
+  "crit_mult": 1.0,
+  "damage": 8,
+  "edid": "BKNSword",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.0,
+  "speed": 1.0,
+  "template": false,
+  "value": 45,
+  "weight": 10.0
+ },
+ "000804:mihailirongolem.esp": {
+  "anim": 5,
+  "chain": [
+   "mihailirongolem.esp"
+  ],
+  "crit_damage": 9,
+  "crit_mult": 1.0,
+  "damage": 60,
+  "edid": "mihailirongolem_weapon_nodrop",
+  "enchanted": false,
+  "nonplayable": true,
+  "reach": 1.3,
+  "speed": 0.4,
+  "template": false,
+  "value": 1,
+  "weight": 40.0
+ },
+ "000809:Zenderal - Relentless Sword.esp": {
+  "anim": 1,
+  "chain": [
+   "Zenderal - Relentless Sword.esp"
+  ],
+  "crit_damage": 6,
+  "crit_mult": 1.0,
+  "damage": 23,
+  "edid": "JS_RelentlessSword",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.0,
+  "speed": 1.0,
+  "template": false,
+  "value": 1000,
+  "weight": 10.0
+ },
+ "00080A:Zenderal - Relentless Sword.esp": {
+  "anim": 1,
+  "chain": [
+   "Zenderal - Relentless Sword.esp"
+  ],
+  "crit_damage": 6,
+  "crit_mult": 1.0,
+  "damage": 23,
+  "edid": "JS_RelentlessSwordBlue",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.0,
+  "speed": 1.0,
+  "template": false,
+  "value": 1000,
+  "weight": 10.0
+ },
+ "00080B:Zenderal - Relentless Sword.esp": {
+  "anim": 1,
+  "chain": [
+   "Zenderal - Relentless Sword.esp"
+  ],
+  "crit_damage": 6,
+  "crit_mult": 1.0,
+  "damage": 23,
+  "edid": "JS_RelentlessSwordOrange",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.0,
+  "speed": 1.0,
+  "template": false,
+  "value": 1000,
+  "weight": 10.0
+ },
+ "00080D:Zenderal - Relentless Sword.esp": {
+  "anim": 5,
+  "chain": [
+   "Zenderal - Relentless Sword.esp"
+  ],
+  "crit_damage": 11,
+  "crit_mult": 1.0,
+  "damage": 37,
+  "edid": "JS_RelentlessSword2H",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 1000,
+  "weight": 17.0
+ },
+ "00080E:Zenderal - Relentless Sword.esp": {
+  "anim": 5,
+  "chain": [
+   "Zenderal - Relentless Sword.esp"
+  ],
+  "crit_damage": 11,
+  "crit_mult": 1.0,
+  "damage": 37,
+  "edid": "JS_RelentlessSwordBlue2H",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 1000,
+  "weight": 17.0
+ },
+ "00080F:Zenderal - Relentless Sword.esp": {
+  "anim": 5,
+  "chain": [
+   "Zenderal - Relentless Sword.esp"
+  ],
+  "crit_damage": 11,
+  "crit_mult": 1.0,
+  "damage": 37,
+  "edid": "JS_RelentlessSwordOrange2H",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 1000,
+  "weight": 17.0
+ },
  "000810:mihailancientskeletons.esp": {
   "anim": 1,
   "chain": [
@@ -33,10 +169,199 @@
   "value": 25,
   "weight": 9.0
  },
+ "000811:mihailancientskeletons.esp": {
+  "anim": 5,
+  "chain": [
+   "mihailancientskeletons.esp"
+  ],
+  "crit_damage": 7,
+  "crit_mult": 1.0,
+  "damage": 10,
+  "edid": "mihailskeletongreatsword",
+  "enchanted": false,
+  "nonplayable": true,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 50,
+  "weight": 16.0
+ },
+ "00082A:Zenderal - Relentless Sword.esp": {
+  "anim": 1,
+  "chain": [
+   "Zenderal - Relentless Sword.esp"
+  ],
+  "crit_damage": 34,
+  "crit_mult": 1.0,
+  "damage": 45,
+  "edid": "JS_RelentlessSwordZen",
+  "enchanted": true,
+  "nonplayable": false,
+  "reach": 1.0,
+  "speed": 1.0,
+  "template": false,
+  "value": 2500,
+  "weight": 10.0
+ },
+ "00082B:Zenderal - Relentless Sword.esp": {
+  "anim": 5,
+  "chain": [
+   "Zenderal - Relentless Sword.esp"
+  ],
+  "crit_damage": 11,
+  "crit_mult": 1.0,
+  "damage": 37,
+  "edid": "JS_RelentlessSwordZen2H",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 1000,
+  "weight": 17.0
+ },
+ "000840:Zenderal - Necromancers.esp": {
+  "anim": 1,
+  "chain": [
+   "Zenderal - Necromancers.esp"
+  ],
+  "crit_damage": 13,
+  "crit_mult": 1.0,
+  "damage": 18,
+  "edid": "ZNC_DKLongsword",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.0,
+  "speed": 1.0,
+  "template": false,
+  "value": 180,
+  "weight": 12.0
+ },
+ "000841:Zenderal - Necromancers.esp": {
+  "anim": 1,
+  "chain": [
+   "Zenderal - Necromancers.esp"
+  ],
+  "crit_damage": 12,
+  "crit_mult": 1.0,
+  "damage": 17,
+  "edid": "ZNC_DKBlade",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.0,
+  "speed": 1.0,
+  "template": false,
+  "value": 170,
+  "weight": 11.0
+ },
+ "000845:Zenderal - Necromancers.esp": {
+  "anim": 5,
+  "chain": [
+   "Zenderal - Necromancers.esp"
+  ],
+  "crit_damage": 15,
+  "crit_mult": 1.0,
+  "damage": 31,
+  "edid": "ZNC_DKGreatsword",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 345,
+  "weight": 19.0
+ },
+ "000846:Zenderal - Necromancers.esp": {
+  "anim": 5,
+  "chain": [
+   "Zenderal - Necromancers.esp"
+  ],
+  "crit_damage": 15,
+  "crit_mult": 1.0,
+  "damage": 31,
+  "edid": "ZNC_DKClaymore",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 345,
+  "weight": 20.0
+ },
+ "000847:Zenderal - Necromancers.esp": {
+  "anim": 5,
+  "chain": [
+   "Zenderal - Necromancers.esp"
+  ],
+  "crit_damage": 15,
+  "crit_mult": 1.0,
+  "damage": 30,
+  "edid": "ZNC_DKPike",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 340,
+  "weight": 19.0
+ },
+ "000850:EnderalDeadAdventurerGear.esp": {
+  "anim": 5,
+  "chain": [
+   "EnderalDeadAdventurerGear.esp"
+  ],
+  "crit_damage": 8,
+  "crit_mult": 1.0,
+  "damage": 15,
+  "edid": "EDAG_SojournerSword",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.4,
+  "speed": 0.9,
+  "template": false,
+  "value": 230,
+  "weight": 6.0
+ },
+ "000853:EnderalDeadAdventurerGear.esp": {
+  "anim": 5,
+  "chain": [
+   "EnderalDeadAdventurerGear.esp"
+  ],
+  "crit_damage": 8,
+  "crit_mult": 1.0,
+  "damage": 10,
+  "edid": "EDAG_BluthundSword",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.4,
+  "speed": 0.9,
+  "template": false,
+  "value": 120,
+  "weight": 5.0
+ },
+ "000871:KittyClass_DarkWarrior.esp": {
+  "anim": 5,
+  "chain": [
+   "KittyClass_DarkWarrior.esp",
+   "Zenderal - Unresolved References Cleanup.esp"
+  ],
+  "crit_damage": 11,
+  "crit_mult": 1.0,
+  "damage": 23,
+  "edid": "_CDW_ShadeGreatsword",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 1970,
+  "weight": 21.0
+ },
  "000873:KittyClass_DarkWarrior.esp": {
   "anim": 1,
   "chain": [
-   "KittyClass_DarkWarrior.esp"
+   "KittyClass_DarkWarrior.esp",
+   "Zenderal - Unresolved References Cleanup.esp"
   ],
   "crit_damage": 7,
   "crit_mult": 1.0,
@@ -49,6 +374,40 @@
   "template": false,
   "value": 985,
   "weight": 14.0
+ },
+ "000891:Ghostlight.esl": {
+  "anim": 1,
+  "chain": [
+   "Ghostlight.esl"
+  ],
+  "crit_damage": 10,
+  "crit_mult": 0.0,
+  "damage": 15,
+  "edid": "_BL_BladeOfLight",
+  "enchanted": true,
+  "nonplayable": true,
+  "reach": 1.16,
+  "speed": 1.08,
+  "template": false,
+  "value": 0,
+  "weight": 0.0
+ },
+ "00089F:Ghostlight.esl": {
+  "anim": 5,
+  "chain": [
+   "Ghostlight.esl"
+  ],
+  "crit_damage": 12,
+  "crit_mult": 1.0,
+  "damage": 25,
+  "edid": "_BL_BladeOfLight2H",
+  "enchanted": true,
+  "nonplayable": true,
+  "reach": 1.3,
+  "speed": 0.825,
+  "template": false,
+  "value": 0,
+  "weight": 0.0
  },
  "000900:Dynamic Things Alternative.esp": {
   "anim": 1,
@@ -67,6 +426,57 @@
   "template": false,
   "value": 10,
   "weight": 3.0
+ },
+ "000AF0:KittyClass_DarkWarrior.esp": {
+  "anim": 5,
+  "chain": [
+   "KittyClass_DarkWarrior.esp"
+  ],
+  "crit_damage": 12,
+  "crit_mult": 1.0,
+  "damage": 21,
+  "edid": "_CDW_OpheSword",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.95,
+  "template": false,
+  "value": 3600,
+  "weight": 16.0
+ },
+ "000E16:[FB] Dread Sovereign Armor.esp": {
+  "anim": 1,
+  "chain": [
+   "[FB] Dread Sovereign Armor.esp"
+  ],
+  "crit_damage": 5,
+  "crit_mult": 1.0,
+  "damage": 11,
+  "edid": "000_Soulbinder_Sword",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.0,
+  "speed": 1.0,
+  "template": false,
+  "value": 235,
+  "weight": 13.0
+ },
+ "000E21:Zenderal - Necromancers.esp": {
+  "anim": 1,
+  "chain": [
+   "Zenderal - Necromancers.esp"
+  ],
+  "crit_damage": 34,
+  "crit_mult": 1.0,
+  "damage": 45,
+  "edid": "ZNC_EchoBlade",
+  "enchanted": false,
+  "nonplayable": true,
+  "reach": 1.0,
+  "speed": 1.0,
+  "template": false,
+  "value": 2500,
+  "weight": 10.0
  },
  "001CEB:Enderal SE - Gameplay Overhaul.esp": {
   "anim": 1,
@@ -101,6 +511,40 @@
   "template": false,
   "value": 750,
   "weight": 12.0
+ },
+ "001DF2:Enderal SE - Gameplay Overhaul.esp": {
+  "anim": 5,
+  "chain": [
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "crit_damage": 5,
+  "crit_mult": 1.0,
+  "damage": 10,
+  "edid": "XionRustySilverSword2H",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 78,
+  "weight": 12.0
+ },
+ "001F37:Enderal SE - Gameplay Overhaul.esp": {
+  "anim": 5,
+  "chain": [
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "crit_damage": 0,
+  "crit_mult": 1.0,
+  "damage": 50,
+  "edid": "_00E_FS_NQR05_GrotesqueHammer_Summon",
+  "enchanted": false,
+  "nonplayable": true,
+  "reach": 1.7,
+  "speed": 0.6,
+  "template": false,
+  "value": 1,
+  "weight": 18.0
  },
  "001F41:Enderal SE - Gameplay Overhaul.esp": {
   "anim": 1,
@@ -173,13 +617,30 @@
   "value": 12,
   "weight": 4.0
  },
+ "0028D3:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "crit_damage": 4,
+  "crit_mult": 1.0,
+  "damage": 8,
+  "edid": "_01E_02_IronClaymore",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 20,
+  "weight": 10.0
+ },
  "0030C9:Skyrim.esm": {
   "anim": 1,
   "chain": [
    "Skyrim.esm",
    "Enderal SE - Gameplay Overhaul.esp",
    "Pretty Common Armory.esp",
-   "Pretty Enderal Armory - Fixes.esp",
    "Zenderal - Pretty Armory EGO Patch.esp"
   ],
   "crit_damage": 3,
@@ -193,6 +654,57 @@
   "template": false,
   "value": 12,
   "weight": 4.0
+ },
+ "004242:Zenderal - Fog Wood.esp": {
+  "anim": 1,
+  "chain": [
+   "Zenderal - Fog Wood.esp"
+  ],
+  "crit_damage": 22,
+  "crit_mult": 1.0,
+  "damage": 30,
+  "edid": "ZFW_LB_Weapon_GoldenRiver",
+  "enchanted": true,
+  "nonplayable": false,
+  "reach": 1.0,
+  "speed": 1.0,
+  "template": false,
+  "value": 175,
+  "weight": 10.0
+ },
+ "004243:Zenderal - Fog Wood.esp": {
+  "anim": 5,
+  "chain": [
+   "Zenderal - Fog Wood.esp"
+  ],
+  "crit_damage": 20,
+  "crit_mult": 1.0,
+  "damage": 34,
+  "edid": "ZFW_LB_Weapon_LastRite",
+  "enchanted": true,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 350,
+  "weight": 20.0
+ },
+ "004244:Zenderal - Fog Wood.esp": {
+  "anim": 1,
+  "chain": [
+   "Zenderal - Fog Wood.esp"
+  ],
+  "crit_damage": 31,
+  "crit_mult": 1.0,
+  "damage": 32,
+  "edid": "ZFW_LB_Weapon_GuardiansOath",
+  "enchanted": true,
+  "nonplayable": false,
+  "reach": 1.0,
+  "speed": 1.0,
+  "template": false,
+  "value": 35,
+  "weight": 10.0
  },
  "00F233:Apocalypse - Magic of Skyrim.esp": {
   "anim": 1,
@@ -228,6 +740,57 @@
   "value": 666,
   "weight": 15.0
  },
+ "0128EA:Apocalypse - Magic of Skyrim.esp": {
+  "anim": 5,
+  "chain": [
+   "Apocalypse - Magic of Skyrim.esp"
+  ],
+  "crit_damage": 12,
+  "crit_mult": 1.0,
+  "damage": 15,
+  "edid": "WB_ConjureDremoraHonorGuard_Weapon",
+  "enchanted": false,
+  "nonplayable": true,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 666,
+  "weight": 25.0
+ },
+ "0128EB:Apocalypse - Magic of Skyrim.esp": {
+  "anim": 5,
+  "chain": [
+   "Apocalypse - Magic of Skyrim.esp"
+  ],
+  "crit_damage": 12,
+  "crit_mult": 1.0,
+  "damage": 15,
+  "edid": "WB_ConjureDremoraHonorGuard_Weapon_Enchanted",
+  "enchanted": false,
+  "nonplayable": true,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": true,
+  "value": 666,
+  "weight": 25.0
+ },
+ "015973:Enderal - Forgotten Stories.esm": {
+  "anim": 5,
+  "chain": [
+   "Enderal - Forgotten Stories.esm"
+  ],
+  "crit_damage": 0,
+  "crit_mult": 1.0,
+  "damage": 60,
+  "edid": "_00E_FS_NQR05_GrotesqueHammerSummon",
+  "enchanted": false,
+  "nonplayable": true,
+  "reach": 1.6,
+  "speed": 0.6,
+  "template": false,
+  "value": 1,
+  "weight": 18.0
+ },
  "019B33:Apocalypse - Magic of Skyrim.esp": {
   "anim": 1,
   "chain": [
@@ -261,6 +824,24 @@
   "template": false,
   "value": 0,
   "weight": 20.0
+ },
+ "019E80:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "crit_damage": 6,
+  "crit_mult": 1.0,
+  "damage": 13,
+  "edid": "_01E_07_SteelGreatsword",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 43,
+  "weight": 18.0
  },
  "019E82:Skyrim.esm": {
   "anim": 1,
@@ -357,6 +938,24 @@
   "value": 1600,
   "weight": 10.0
  },
+ "02A026:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "crit_damage": 4,
+  "crit_mult": 1.0,
+  "damage": 8,
+  "edid": "_01E_02_IronClaymoreOfFlames",
+  "enchanted": true,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 20,
+  "weight": 10.0
+ },
  "02E190:Enderal - Forgotten Stories.esm": {
   "anim": 1,
   "chain": [
@@ -380,14 +979,12 @@
   "chain": [
    "Skyrim.esm",
    "Enderal SE - Bug Fixes.esp",
-   "Enderal SE - Gameplay Overhaul.esp",
-   "Pretty Factions Armory.esp",
-   "Zenderal - Pretty Armory EGO Patch.esp"
+   "Enderal SE - Gameplay Overhaul.esp"
   ],
   "crit_damage": 16,
   "crit_mult": 1.0,
   "damage": 21,
-  "edid": "_00E_MendedSword",
+  "edid": "FalmerSword",
   "enchanted": false,
   "nonplayable": false,
   "reach": 1.0,
@@ -413,6 +1010,24 @@
   "template": false,
   "value": 50,
   "weight": 10.0
+ },
+ "036573:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "crit_damage": 19,
+  "crit_mult": 1.0,
+  "damage": 39,
+  "edid": "_05E_45_Unique_KileanGreatsword",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 560,
+  "weight": 16.0
  },
  "036A1C:Skyrim.esm": {
   "anim": 1,
@@ -468,6 +1083,24 @@
   "template": false,
   "value": 700,
   "weight": 10.0
+ },
+ "04396C:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "crit_damage": 0,
+  "crit_mult": 1.0,
+  "damage": 50,
+  "edid": "_00E_FS_NQR05_GrotesqueHammer",
+  "enchanted": false,
+  "nonplayable": true,
+  "reach": 1.3,
+  "speed": 0.6,
+  "template": false,
+  "value": 1,
+  "weight": 18.0
  },
  "044FB8:Skyrim.esm": {
   "anim": 1,
@@ -525,6 +1158,42 @@
   "value": 100,
   "weight": 10.0
  },
+ "0461DA:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "crit_damage": 0,
+  "crit_mult": 1.0,
+  "damage": 55,
+  "edid": "CrGiantClub",
+  "enchanted": false,
+  "nonplayable": true,
+  "reach": 1.3,
+  "speed": 0.6,
+  "template": false,
+  "value": 1,
+  "weight": 18.0
+ },
+ "04A38F:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "crit_damage": 5,
+  "crit_mult": 1.0,
+  "damage": 11,
+  "edid": "_04E_30_Unique_PetrifiedSaberUnused",
+  "enchanted": true,
+  "nonplayable": false,
+  "reach": 1.0,
+  "speed": 1.0,
+  "template": false,
+  "value": 2000,
+  "weight": 10.0
+ },
  "058F5F:Skyrim.esm": {
   "anim": 1,
   "chain": [
@@ -579,6 +1248,25 @@
   "template": false,
   "value": 125,
   "weight": 10.0
+ },
+ "0670F4:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Bug Fixes.esp",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "crit_damage": 19,
+  "crit_mult": 1.0,
+  "damage": 40,
+  "edid": "_05E_45_Unique_BlackWidowsElegy",
+  "enchanted": true,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 35,
+  "weight": 17.0
  },
  "06A24B:Skyrim.esm": {
   "anim": 1,
@@ -653,6 +1341,24 @@
   "value": 5,
   "weight": 10.0
  },
+ "07C98F:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "crit_damage": 18,
+  "crit_mult": 1.0,
+  "damage": 37,
+  "edid": "_04E_31Aeternagroschwert",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 485,
+  "weight": 20.0
+ },
  "07C991:Skyrim.esm": {
   "anim": 1,
   "chain": [
@@ -670,6 +1376,24 @@
   "template": false,
   "value": 285,
   "weight": 13.0
+ },
+ "07C997:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "crit_damage": 17,
+  "crit_mult": 1.0,
+  "damage": 34,
+  "edid": "_03E_27Wegestreuengroschwert",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 400,
+  "weight": 22.0
  },
  "07C999:Skyrim.esm": {
   "anim": 1,
@@ -689,6 +1413,25 @@
   "value": 240,
   "weight": 15.0
  },
+ "07C99E:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp",
+   "Zenderal - Moonsteel Pretty Patch.esp"
+  ],
+  "crit_damage": 13,
+  "crit_mult": 1.0,
+  "damage": 26,
+  "edid": "_02E_19Silberstahlgroschwert",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 240,
+  "weight": 16.0
+ },
  "07C99F:Skyrim.esm": {
   "anim": 1,
   "chain": [
@@ -707,6 +1450,24 @@
   "template": false,
   "value": 155,
   "weight": 9.0
+ },
+ "07C9A1:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "crit_damage": 8,
+  "crit_mult": 1.0,
+  "damage": 17,
+  "edid": "_02E_16Silbergroschwert",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 330,
+  "weight": 16.0
  },
  "07C9A2:Skyrim.esm": {
   "anim": 1,
@@ -745,22 +1506,79 @@
   "value": 90,
   "weight": 10.0
  },
- "0AAC3C:EAM SE - Enderal Apothecarii Monastery.esp": {
-  "anim": 1,
+ "07C9A7:Skyrim.esm": {
+  "anim": 5,
   "chain": [
-   "EAM SE - Enderal Apothecarii Monastery.esp"
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
   ],
-  "crit_damage": 6,
+  "crit_damage": 8,
   "crit_mult": 1.0,
-  "damage": 23,
+  "damage": 17,
+  "edid": "_02E_11_RuneGreatsword",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 130,
+  "weight": 17.0
+ },
+ "0824DA:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "crit_damage": 3,
+  "crit_mult": 1.0,
+  "damage": 7,
+  "edid": "_01E_02_OldIronClaymore",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 13,
+  "weight": 10.0
+ },
+ "090A15:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp",
+   "Pretty Unique Armory.esp",
+   "Zenderal - Pretty Armory EGO Patch.esp"
+  ],
+  "crit_damage": 20,
+  "crit_mult": 1.0,
+  "damage": 40,
+  "edid": "_04E_30_CommanderGreatsword",
+  "enchanted": true,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 350,
+  "weight": 20.0
+ },
+ "0AAC3C:EAM SE - Enderal Apothecarii Monastery.esp": {
+  "anim": 5,
+  "chain": [
+   "EAM SE - Enderal Apothecarii Monastery.esp",
+   "EAM SE - Pretty Apothecarii Monastery Armory.esp"
+  ],
+  "crit_damage": 11,
+  "crit_mult": 1.0,
+  "damage": 37,
   "edid": "_03E_27_SwordOfTheRighteousPath_EAMdaedric",
   "enchanted": true,
   "nonplayable": false,
-  "reach": 1.0,
-  "speed": 1.0,
+  "reach": 1.3,
+  "speed": 0.75,
   "template": false,
   "value": 265,
-  "weight": 17.0
+  "weight": 24.0
  },
  "0B1C15:Apocalypse - Magic of Skyrim.esp": {
   "anim": 1,
@@ -831,6 +1649,26 @@
   "value": 500,
   "weight": 10.0
  },
+ "0C0E18:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp",
+   "Pretty Unique Armory.esp",
+   "Zenderal - Pretty Armory EGO Patch.esp"
+  ],
+  "crit_damage": 3,
+  "crit_mult": 1.0,
+  "damage": 7,
+  "edid": "_01E_02_IronClaymoreColdNight",
+  "enchanted": true,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 25,
+  "weight": 13.0
+ },
  "0D22A9:Skyrim.esm": {
   "anim": 1,
   "chain": [
@@ -867,6 +1705,44 @@
   "template": false,
   "value": 240,
   "weight": 12.0
+ },
+ "0E0475:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "crit_damage": 6,
+  "crit_mult": 1.0,
+  "damage": 13,
+  "edid": "_01E_07_SteelGreatswordOfTheBlaze",
+  "enchanted": true,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 43,
+  "weight": 18.0
+ },
+ "0EA29C:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal - Forgotten Stories.esm",
+   "Enderal SE - Bug Fixes.esp",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "crit_damage": 17,
+  "crit_mult": 1.0,
+  "damage": 34,
+  "edid": "_04E_35_FS_WintersEdge",
+  "enchanted": true,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.75,
+  "template": false,
+  "value": 2750,
+  "weight": 10.0
  },
  "0EBDDB:Skyrim.esm": {
   "anim": 1,
@@ -921,6 +1797,24 @@
   "template": false,
   "value": 90,
   "weight": 11.0
+ },
+ "119BC1:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "crit_damage": 4,
+  "crit_mult": 1.0,
+  "damage": 9,
+  "edid": "_01E_02_IronClaymoreForged",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 84,
+  "weight": 10.0
  },
  "119BC2:Skyrim.esm": {
   "anim": 1,
@@ -1011,6 +1905,24 @@
   "template": false,
   "value": 240,
   "weight": 15.0
+ },
+ "12E362:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "crit_damage": 17,
+  "crit_mult": 1.0,
+  "damage": 34,
+  "edid": "_03E_27WegestreuengroschwertDesFrostzorns",
+  "enchanted": true,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 400,
+  "weight": 22.0
  },
  "135777:Skyrim.esm": {
   "anim": 1,
@@ -1108,6 +2020,24 @@
   "value": 0,
   "weight": 0.0
  },
+ "139AE8:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "crit_damage": 7,
+  "crit_mult": 1.0,
+  "damage": 14,
+  "edid": "_01E_07_SteelGreatswordForged",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 153,
+  "weight": 18.0
+ },
  "139AEC:Skyrim.esm": {
   "anim": 1,
   "chain": [
@@ -1142,6 +2072,24 @@
   "value": 12,
   "weight": 4.0
  },
+ "13B5F3:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "crit_damage": 8,
+  "crit_mult": 1.0,
+  "damage": 17,
+  "edid": "_03E_20_KeeperGreatsword",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 165,
+  "weight": 14.0
+ },
  "13B5F4:Skyrim.esm": {
   "anim": 1,
   "chain": [
@@ -1161,6 +2109,24 @@
   "value": 100,
   "weight": 8.0
  },
+ "13E220:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "crit_damage": 18,
+  "crit_mult": 1.0,
+  "damage": 37,
+  "edid": "_04E_31AeternagroschwertDerLebensabsorbtion",
+  "enchanted": true,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 485,
+  "weight": 20.0
+ },
  "13EF66:Skyrim.esm": {
   "anim": 1,
   "chain": [
@@ -1178,6 +2144,24 @@
   "template": false,
   "value": 430,
   "weight": 9.0
+ },
+ "13EF67:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "crit_damage": 9,
+  "crit_mult": 1.0,
+  "damage": 18,
+  "edid": "_02E_16SilbergroschwertForged",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 540,
+  "weight": 16.0
  },
  "13F1B7:Skyrim.esm": {
   "anim": 1,
@@ -1290,6 +2274,42 @@
   "value": 320,
   "weight": 10.0
  },
+ "1489D2:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "crit_damage": 9,
+  "crit_mult": 1.0,
+  "damage": 18,
+  "edid": "_02E_11_RuneGreatswordForged",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 350,
+  "weight": 17.0
+ },
+ "148A21:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "crit_damage": 15,
+  "crit_mult": 1.0,
+  "damage": 31,
+  "edid": "_03E_21_Sternlingsgrossschwert",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 345,
+  "weight": 19.0
+ },
  "148A24:Skyrim.esm": {
   "anim": 1,
   "chain": [
@@ -1307,6 +2327,24 @@
   "template": false,
   "value": 450,
   "weight": 12.0
+ },
+ "148A28:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "crit_damage": 16,
+  "crit_mult": 1.0,
+  "damage": 33,
+  "edid": "_03E_21_SternlingsgrossschwertForged",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 625,
+  "weight": 19.0
  },
  "148A5E:Skyrim.esm": {
   "anim": 1,
@@ -1326,6 +2364,43 @@
   "template": false,
   "value": 375,
   "weight": 9.0
+ },
+ "148A61:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp",
+   "Zenderal - Moonsteel Pretty Patch.esp"
+  ],
+  "crit_damage": 14,
+  "crit_mult": 1.0,
+  "damage": 28,
+  "edid": "_02E_19SilberstahlgrossschwertForged",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 550,
+  "weight": 16.0
+ },
+ "148A7C:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "crit_damage": 18,
+  "crit_mult": 1.0,
+  "damage": 36,
+  "edid": "_03E_27WegestreuengroschwertForged",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 800,
+  "weight": 22.0
  },
  "148A7E:Skyrim.esm": {
   "anim": 1,
@@ -1363,6 +2438,59 @@
   "value": 700,
   "weight": 13.0
  },
+ "148A9E:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "crit_damage": 19,
+  "crit_mult": 1.0,
+  "damage": 39,
+  "edid": "_04E_31_AeternaGreatswordForged",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 820,
+  "weight": 20.0
+ },
+ "14BF0D:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm"
+  ],
+  "crit_damage": 0,
+  "crit_mult": 1.0,
+  "damage": 95,
+  "edid": "_00E_NQ29_Boss_SteelWatcherAxe",
+  "enchanted": false,
+  "nonplayable": true,
+  "reach": 1.3,
+  "speed": 0.5,
+  "template": false,
+  "value": 1,
+  "weight": 18.0
+ },
+ "14DAE9:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "crit_damage": 8,
+  "crit_mult": 1.0,
+  "damage": 17,
+  "edid": "_03E_25_Unique_KileanGreatsword",
+  "enchanted": false,
+  "nonplayable": false,
+  "reach": 1.3,
+  "speed": 0.7,
+  "template": false,
+  "value": 35,
+  "weight": 18.0
+ },
  "15037A:Skyrim.esm": {
   "anim": 1,
   "chain": [
@@ -1398,6 +2526,24 @@
   "template": false,
   "value": 35,
   "weight": 10.0
+ },
+ "150386:Skyrim.esm": {
+  "anim": 5,
+  "chain": [
+   "Skyrim.esm",
+   "Enderal SE - Gameplay Overhaul.esp"
+  ],
+  "crit_damage": 0,
+  "crit_mult": 1.0,
+  "damage": 50,
+  "edid": "_00E_LostOneZombie_GiantClub",
+  "enchanted": false,
+  "nonplayable": true,
+  "reach": 1.3,
+  "speed": 0.6,
+  "template": false,
+  "value": 1,
+  "weight": 18.0
  },
  "46FD59:Triumvirate - Mage Archetypes.esp": {
   "anim": 1,

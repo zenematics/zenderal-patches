@@ -1,0 +1,165 @@
+FormKey: 0008E6:Zenderal - Pathless Hand.esp
+EditorID: PH_StockOdo
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 00000F:Skyrim.esm
+    Count: 1200
+- Data:
+    Level: 1
+    Reference: 00000A:Skyrim.esm
+    Count: 25
+- Data:
+    Level: 1
+    Reference: 0905A8:Skyrim.esm
+    Count: 4
+- Data:
+    Level: 1
+    Reference: 0905AA:Skyrim.esm
+    Count: 3
+- Data:
+    Level: 1
+    Reference: 0F857B:Skyrim.esm
+    Count: 2
+- Data:
+    Level: 1
+    Reference: 0F857A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0EAB75:Skyrim.esm
+    Count: 2
+- Data:
+    Level: 1
+    Reference: 07B2F8:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 10A860:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12970F:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 129710:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 129711:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 136D1E:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0375D2:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0375D6:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 01E8FC:Enderal - Forgotten Stories.esm
+    Count: 2
+- Data:
+    Level: 1
+    Reference: 033A65:Skyrim.esm
+    Count: 3
+- Data:
+    Level: 1
+    Reference: 11A52A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 084E64:Skyrim.esm
+    Count: 2
+- Data:
+    Level: 1
+    Reference: 04C478:Skyrim.esm
+    Count: 2
+- Data:
+    Level: 1
+    Reference: 019E3E:Skyrim.esm
+    Count: 2
+- Data:
+    Level: 1
+    Reference: 11A52C:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0009BD:Zenderal - Pathless Hand.esp
+    Count: 3
+- Data:
+    Level: 1
+    Reference: 08591B:Skyrim.esm
+    Count: 25
+- Data:
+    Level: 1
+    Reference: 08591D:Skyrim.esm
+    Count: 25
+- Data:
+    Level: 1
+    Reference: 08591E:Skyrim.esm
+    Count: 25
+- Data:
+    Level: 1
+    Reference: 08591F:Skyrim.esm
+    Count: 25
+- Data:
+    Level: 1
+    Reference: 0E762A:Skyrim.esm
+    Count: 25
+- Data:
+    Level: 1
+    Reference: 0E762B:Skyrim.esm
+    Count: 25
+- Data:
+    Level: 1
+    Reference: 0E762C:Skyrim.esm
+    Count: 25
+- Data:
+    Level: 1
+    Reference: 0E762D:Skyrim.esm
+    Count: 25
+- Data:
+    Level: 1
+    Reference: 0E762E:Skyrim.esm
+    Count: 25
+- Data:
+    Level: 1
+    Reference: 0E762F:Skyrim.esm
+    Count: 25
+- Data:
+    Level: 1
+    Reference: 0E7630:Skyrim.esm
+    Count: 25
+- Data:
+    Level: 1
+    Reference: 0E7631:Skyrim.esm
+    Count: 25
+- Data:
+    Level: 1
+    Reference: 000853:Zenderal - Pathless Hand.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000854:Zenderal - Pathless Hand.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000855:Zenderal - Pathless Hand.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000856:Zenderal - Pathless Hand.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000858:Zenderal - Pathless Hand.esp
+    Count: 1

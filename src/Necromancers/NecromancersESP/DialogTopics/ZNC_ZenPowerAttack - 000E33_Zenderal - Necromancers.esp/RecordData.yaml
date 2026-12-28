@@ -1,0 +1,9 @@
+FormKey: 000E33:Zenderal - Necromancers.esp
+EditorID: ZNC_ZenPowerAttack
+Name:
+  TargetLanguage: English
+  Value: ZNC_ZenPowerAttack
+Quest: 000E1F:Zenderal - Necromancers.esp
+Category: Combat
+Subtype: PowerAttack
+SubtypeName: POAT

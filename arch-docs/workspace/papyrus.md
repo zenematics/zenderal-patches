@@ -178,13 +178,56 @@ still going: the Fog Wood spawned two themes at once. Re-arm first, then run the
 with a timeout (an aborted tick never clears its flag), as `ZFW_ArenaQuest.OnUpdate` does
 ([`patches/FogWood.md`](../patches/FogWood.md)).
 
+## A `While` loop must wait each pass, or it starves its whole script (2026-12-04)
+
+Concurrent, but not free: a thread keeps its script while it runs and lets go only while it waits (a frame-synced
+call, `Utility.Wait`). Getters such as `GetHeadingAngle` return at once, so a loop that only reads them never lets
+go. The Penny Ring's facing loop (thirteenth build) spun like that whenever both fighters already faced each other,
+and every animation event and tick of the same script queued behind it: a punch the recording shows at 13:22:53.8
+was handled at :00, and the log came in 3 s bursts. Put a `Utility.Wait` in every loop that runs for longer than
+a moment, as `PH_RingQuest.OnRingFace` now does ([`patches/PathlessHand.md`](../patches/PathlessHand.md)).
+
+## A `Sound` is a SOUN (sound marker), never an SNDR (sound descriptor) (2026-12-06)
+
+`Game.GetFormFromFile(<id>, ...) as Sound` on a **SoundDescriptor** (SNDR, `reference/.../SoundDescriptors/`) is
+None: Papyrus's `Sound` type is the SOUN record (`SoundMarkers/`), which names an SNDR. Nothing complains, the
+`If snd` guard skips the `Play`, and the sound is simply never heard. Three scripts did it: the Unsent's rites and
+Zen (`MAGConjureReanimate 090BA0` is the SNDR; the SOUN is `_00E_MagConjureReanimate 0983AC`) and the Fog Wood's
+Tyr (`VOCShoutFXSlowTimeIn 0ADE24` / `VOCShoutFXSlowTimeOutSD 03F594`). Before using an ID as a `Sound`, find it in
+`SoundMarkers/`; if only a descriptor exists, find a SOUN whose `SoundDescriptor:` names it
+(`grep -l "SoundDescriptor: <id>" .../SoundMarkers/*`), or write one (the Fog Wood's `ZFW_LB_TimeBendIn`: three
+lines). Also read the **winning** descriptor: a list mod can put conditions on it (RAO plays `03F594` only under an
+FS quest spell), or base Enderal can have repointed it (base 2.1's `0ADE24` plays `Elevator.wav`; RAO's restores the
+shout file).
+
+## `GetCurrentRealTime()` restarts at every launch; a saved timestamp does not (2026-11-21)
+
+`Utility.GetCurrentRealTime()` counts seconds since the game was started, from 0 each launch, while a script's
+`Float` timestamps are saved. After a load, `now - since > 2.0` compares two sessions: a wait saved at 3000 s holds
+for 50 minutes, and a timestamp the save lacks (a variable newer than the save, 0) fires at once. The Pathless Hand's
+door opened 2 s after a load because the save knew Ostric had knocked but not when. Its quest scripts read the time
+through a `Clock()` that notices a new session (time going back, or 30 s with no tick) and restarts every running
+wait from now (`PH_IntroQuest`, `PH_TrialQuest`, `PH_JobsQuest`;
+[`patches/PathlessHand.md`](../patches/PathlessHand.md)). Use game time (`GetCurrentGameTime`) when the wait may be
+game time anyway.
+
 ## Never compare an array to None (2026-11-06)
 
-`If myArray == None` compiles but is a **fatal runtime error** (`Error: Cannot cast from None to Actor[]` in the
-Papyrus log) that aborts the whole function at that line; everything after it silently never runs. Test arrays as
-booleans instead: `If !myArray` is true for a None array and for an empty one, `If myArray` for one with elements.
+`If myArray == None` (and `!= None`, and `myArray = None`) compiles to `cast <array temp>, None`, which **fails in
+game** (`Error: Cannot cast from None to Actor[]` / `Int[]` in the Papyrus log), whatever the array holds. Test arrays
+as booleans instead: `If !myArray` is true for a None array and for an empty one, `If myArray` for one with elements.
 Found in the Fog Wood arena, whose load handler died before it could move the entry stone
 ([`patches/FogWood.md`](../patches/FogWood.md)).
+
+**It does not always stop the function (2026-11-30).** The Pathless Hand's `PH_JobsQuest.Ensure` ran on past it:
+`If TIndex != None` failed its cast, the temp it used (`::temp3`, `Int[]`) stayed broken, and the next three
+`new Int[6]` into that same temp each failed `Cannot create an array into a non-array variable`; the creates into
+other temps worked. So `TIndex` was never made, `Ensure` ran again every tick for eight days (375 errors in one
+session) and remade `TItem`/`TActor` each time, wiping a running job's item and target. The hideout's
+`While ExtraShops != None` logged the same cast error at every restock and happened to work.
+**`python tools/papyrus-array-none-scan.py`** lists every such cast in `src/*/Scripts/compiled/*.pex` (prints nothing
+when clean). Left on 2026-11-30: Prophecy's `ZP_DarkEffigyEffect.DropArmor` (`buffed = None`, inside
+`OnEffectFinish`: harmless).
 
 ## Quest script property values live in the save (2026-11-06)
 
@@ -193,7 +236,11 @@ it, and a rebuilt plugin with a new value changes nothing for an existing save. 
 to change (a position, a FormID, a version number) belongs in an `AutoReadOnly` property, which the compiler bakes
 into the `.pex` as a literal, and a form looked up by `Game.GetFormFromFile`. New properties (absent from the save)
 do initialise from the plugin. Found when the Fog Wood stone would not move
-([`patches/FogWood.md`](../patches/FogWood.md)).
+([`patches/FogWood.md`](../patches/FogWood.md)). **Again 2026-11-20:** the Pathless Hand's Penny moved to a new
+cell, but saves kept `PH_IntroQuest.PennyCell` on the old one, so the intro never saw the player arrive and the
+gates stayed shut. For an object property whose target changes, **renaming the property** is the quick cure: the new
+name is a new property, read from the plugin, and the save's old value is dropped
+([`patches/PathlessHand.md`](../patches/PathlessHand.md)).
 
 ## `<Global=...>` in objective text needs `UpdateCurrentInstanceGlobal` (2026-11-06)
 

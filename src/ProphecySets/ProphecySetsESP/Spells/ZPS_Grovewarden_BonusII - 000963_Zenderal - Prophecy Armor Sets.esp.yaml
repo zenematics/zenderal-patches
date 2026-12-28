@@ -1,0 +1,21 @@
+FormKey: 000963:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_Grovewarden_BonusII
+Name:
+  TargetLanguage: English
+  Value: 'Grovewarden: Set Bonus (II)'
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'Health regenerates 25% faster, and you resist 15% of poison.'
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Ability
+CastType: ConstantEffect
+Effects:
+- BaseEffect: 07A0F8:Skyrim.esm
+  Data:
+    Magnitude: 25
+- BaseEffect: 0FF15E:Skyrim.esm
+  Data:
+    Magnitude: 15

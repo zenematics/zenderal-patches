@@ -1,0 +1,17 @@
+FormKey: 000816:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_OnTheRunPerk
+Name:
+  TargetLanguage: English
+  Value: On the Run
+Description:
+  TargetLanguage: English
+  Value: ''
+NumRanks: 1
+Playable: True
+Hidden: True
+Effects:
+- MutagenObjectType: PerkEntryPointModifyValue
+  EntryPoint: ModDetectionSneakSkill
+  PerkConditionTabCount: 2
+  Modification: Add
+  Value: 200

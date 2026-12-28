@@ -1,0 +1,66 @@
+FormKey: 069D3C:Skyrim.esm
+EditorID: _00E_Class_Infiltrator_P09_WarriorOfTheShadows
+Name:
+  TargetLanguage: English
+  Value: 'Infiltrator: Krieger der Schatten'
+Description:
+  TargetLanguage: English
+  Value: Schleichangriffe verursachen zusätzlich 50 Prozent mehr Schaden. Außerdem könnt Ihr nun ausgerüstete Gegenstände stehlen.
+NumRanks: 1
+Playable: True
+Effects:
+- MutagenObjectType: PerkEntryPointModifyValue
+  Conditions:
+  - RunOnTabIndex: 1
+    Conditions:
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: IsEssentialConditionData
+  EntryPoint: CanPickpocketEquippedItem
+  PerkConditionTabCount: 3
+  Value: 1
+- MutagenObjectType: PerkEntryPointModifyValue
+  EntryPoint: ModSneakAttackMult
+  PerkConditionTabCount: 3
+  Modification: Multiply
+  Value: 1.3
+- MutagenObjectType: PerkEntryPointModifyValue
+  Conditions:
+  - RunOnTabIndex: 2
+    Conditions:
+    - MutagenObjectType: ConditionFloat
+      CompareOperator: GreaterThanOrEqualTo
+      Data:
+        MutagenObjectType: GetItemCountConditionData
+        ItemOrList: 000818:Zenderal - Perk Overhaul.esp
+      ComparisonValue: 1
+  PerkConditionTabCount: 3
+  Modification: Multiply
+  Value: 2
+- MutagenObjectType: PerkEntryPointModifyValue
+  Conditions:
+  - RunOnTabIndex: 2
+    Conditions:
+    - MutagenObjectType: ConditionFloat
+      CompareOperator: GreaterThanOrEqualTo
+      Data:
+        MutagenObjectType: GetItemCountConditionData
+        ItemOrList: 000818:Zenderal - Perk Overhaul.esp
+      ComparisonValue: 1
+  EntryPoint: CalculateMyCriticalHitDamage
+  PerkConditionTabCount: 3
+  Modification: Multiply
+  Value: 2
+- MutagenObjectType: PerkEntryPointAddLeveledItem
+  Conditions:
+  - RunOnTabIndex: 1
+    Conditions:
+    - MutagenObjectType: ConditionFloat
+      CompareOperator: GreaterThanOrEqualTo
+      Data:
+        MutagenObjectType: GetItemCountConditionData
+        ItemOrList: 000818:Zenderal - Perk Overhaul.esp
+      ComparisonValue: 1
+  EntryPoint: AddLeveledListOnDeath
+  PerkConditionTabCount: 2
+  Item: 000819:Zenderal - Perk Overhaul.esp

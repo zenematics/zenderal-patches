@@ -1,5 +1,15 @@
 # LostOnesDismembering
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Lost Ones Dismembering.esp` + DF JSON + generated limb meshes (not committed)
+- **Block:** `0x800–0x832` (`0x833–0x83A` reserved)
+
+DF only knew `DraugrRace`/`WolfRace`: UCR's `LostOneTemplateRace` gets DF's draugr limbs, Lost Ones Revised's skeleton races get skeleton limbs cut from Mihail's mesh, Enderal's `WolfRaceLarge`/`WolfRaceSmall`/`WolfHoheRace` get DF's wolf limbs, both minotaur races get per-skin limbs cut from their outfits (`0x805–0x832`), each cut closed with a generated gore cap (2026-11-01, shared `limbmesh.gore_caps`; live copy in Patch Collection). Spiders shelved (DF rebuilds the Spider SE corpse, ~8 s blink). **Stump caps back on 2026-11-07** (`STUMP_CAPS` in `tools/01`, also Goblins' `06`; off 11-01 to 11-07 as a test for the `0FDDB2D` freed-root crash, which came back with them off, so they are cleared; a player's crash on a Fog Wood arena corpse the script had just deleted). **Owns** DF's 5 draugr + 18 wolf body-cap ARMAs; load before the Fluffworks DF patch. Generated. Verified in game (Lost Ones, wolves, minotaurs)
+
 - **Source:** `src/LostOnesDismembering/`
 - **Ships:** MO2 mod `Zenderal - Lost Ones Dismembering`, built locally and not in `build/manifest.json`:
   `Zenderal - Lost Ones Dismembering.esp` (ESL), `SKSE\DismemberingFramework\Zenderal_LostOnes_{LIMBS,DATA}.json`,

@@ -1,0 +1,20 @@
+FormKey: 000865:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_BannerBearer_PerkII
+Name:
+  TargetLanguage: English
+  Value: 'Banner-Bearer: Set Bonus (II)'
+Flags:
+- Recover
+- NoDuration
+- NoMagnitude
+- NoArea
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+DualCastScale: 1
+PerkToApply: 000870:Zenderal - Prophecy Armor Sets.esp
+CastingSoundLevel: Normal
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: 'Power attacks cost 20% less Stamina.'

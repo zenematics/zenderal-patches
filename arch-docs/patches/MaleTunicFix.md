@@ -1,5 +1,15 @@
 # MaleTunicFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Male Tunic Fix.esp`
+- **Block:** none
+
+Forgotten Homeland Part 1 (MQ13a) puts the player in the Tunic `13803C` whatever their sex; Pretty Enderal Clothing made its addon `138036` Kilean's Dancer outfit for both sexes. **Owns** `138036`: Pretty's record with base Enderal's male miner tunic (world + 1st person); women keep Pretty's. Masters Pretty Enderal Clothing. Generated. Unverified in game
+
 - **Source:** `src/MaleTunicFix/` (generated: `tools/01-build-male-tunic-fix.py`)
 - **Ships:** `Zenderal - Male Tunic Fix.esp` (ESL, HEDR 1.7). Masters Skyrim, Update, FS and `Pretty Enderal Clothing.esp`.
   The live copy is in `Zenderal - Patch Collection`. **Must load after `Pretty Enderal Clothing.esp`.**

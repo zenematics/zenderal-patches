@@ -1,0 +1,38 @@
+FormKey: 000EF3:Zenderal - Necromancers.esp
+EditorID: ZNC_Unsent_Death04
+Flags:
+  Flags:
+  - Random
+  - RandomEnd
+PreviousDialog: 000EF2:Zenderal - Necromancers.esp
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: "It's still... turning..."
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetInFactionConditionData
+    Faction: 000860:Zenderal - Necromancers.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  CompareOperator: NotEqualTo
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000E10:Zenderal - Necromancers.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  CompareOperator: NotEqualTo
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000E11:Zenderal - Necromancers.esp
+  ComparisonValue: 1

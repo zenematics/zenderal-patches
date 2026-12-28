@@ -1,0 +1,56 @@
+FormKey: 000856:Zenderal - Pathless Hand.esp
+EditorID: PH_MT_Shop_Hood_Brown
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _00E_ArmorSetScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: __Config_SetBonusesList
+      Object: 0008E4:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: __Config_SetGlobal
+      Object: 0008E5:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: __Config_SetList
+      Object: 0008E3:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ArmorSetListener
+      Object: 0493BF:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerRef
+      Object: 000014:Skyrim.esm
+Name:
+  TargetLanguage: English
+  Value: '(Set of the Pathless Hand) Pathless Hand Hood'
+ObjectEffect: 0008DD:Zenderal - Pathless Hand.esp
+WorldModel:
+  Male:
+    Model:
+      File: Fafny stash\Master Thief\GO_Hood.nif
+      Data: 0x020000000000000000000000
+      AlternateTextures:
+      - Name: Hoods
+        NewTexture: 000832:Zenderal - Pathless Hand.esp
+  Female:
+    Model:
+      File: Fafny stash\Master Thief\GO_Hood.nif
+      Data: 0x020000000000000000000000
+      AlternateTextures:
+      - Name: Hoods
+        NewTexture: 000832:Zenderal - Pathless Hand.esp
+BodyTemplate:
+  FirstPersonFlags:
+  - Hair
+  - Circlet
+  ActsLike44: True
+Race: 000019:Skyrim.esm
+Keywords:
+- 06BBD3:Skyrim.esm
+- 06C0EE:Skyrim.esm
+- 08F959:Skyrim.esm
+- 06BBDB:Skyrim.esm
+Armature:
+- 000857:Zenderal - Pathless Hand.esp
+Value: 50
+Weight: 1.5
+ArmorRating: 13.05

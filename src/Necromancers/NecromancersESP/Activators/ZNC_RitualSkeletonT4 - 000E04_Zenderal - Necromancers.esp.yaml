@@ -1,0 +1,15 @@
+FormKey: 000E04:Zenderal - Necromancers.esp
+EditorID: ZNC_RitualSkeletonT4
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZNC_RitualScript
+    Properties:
+    - MutagenObjectType: ScriptIntProperty
+      Name: Tier
+      Data: 4
+ObjectBounds:
+  First: -73, -10, -12
+  Second: 70, 15, 142
+Model:
+  File: Enderal\Clutter\Bodies\crucified_skeleton_normal.nif
+Flags: []

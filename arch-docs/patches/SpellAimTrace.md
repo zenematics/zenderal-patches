@@ -1,5 +1,15 @@
 # SpellAimTrace → `ZenSpellAimTrace.dll`
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `ZenSpellAimTrace.dll`
+- **Block:** none
+
+**Testing tool, not part of the list.** Logs each player projectile's launch origin/direction vs camera and crosshair pick, its first updates and its impacts (collision layer). Found the parallel-to-camera launch. 1.1.0 (2026-11-01) also tracks arrows/musket balls and logs each impact's offset from the launch-time crosshair ray, plus the 1st-person `Camera1st` vs the render camera. **Off unless its MO2 mod is ticked**
+
 **Testing tool, not part of the list.** MO2 mod `Zenderal - Spell Aim Trace`; disabled 2026-10-29 by
 renaming the DLL to `.mohidden`. Built for [`ThirdPersonSpellAim`](ThirdPersonSpellAim.md).
 

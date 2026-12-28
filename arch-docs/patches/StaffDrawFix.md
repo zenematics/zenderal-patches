@@ -1,5 +1,15 @@
 # StaffDrawFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** OAR submod with vanilla clips
+- **Block:** none
+
+Staff draw plays again over Smooth Magic Casting's always-true equip
+
 > Moved out of `CLAUDE.md` on 2026-10-13. Text is verbatim; `[verified]` marks and dates are as originally recorded.
 
 - **Source:** `src/StaffDrawFix/`

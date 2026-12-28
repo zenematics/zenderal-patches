@@ -1,0 +1,93 @@
+FormKey: 069D81:Skyrim.esm
+EditorID: _00E_Message_Infiltrator_P05_B_Roll
+Version2: 5
+Description:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: When you sprint while sneaking you do a forward roll. For 1 second after a roll, attacks and spells miss you, and your weapons deal 50%% more damage for 3 seconds.
+  - Language: Chinese
+    String: 在潜行时冲刺能向前翻滚。
+  - Language: Korean
+    String: 은신 중에 질주하면 앞으로 구릅니다.
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: 'Infiltrator: Roll'
+  - Language: German
+    String: Und wo arbeitet Ihr?
+  - Language: Spanish
+    String: ¿Y tú dónde trabajas?
+  - Language: Italian
+    String: Dove lavori?
+  - Language: Polish
+    String: Gdzie pracujesz?
+  - Language: Russian
+    String: Так где ты работаешь?
+  - Language: French
+    String: Où travaillez-vous ?
+  - Language: Japanese
+    String: どこで働いているんだ？
+  - Language: Chinese
+    String: '渗透者: 翻滚'
+  - Language: Korean
+    String: '잠입자: 구르기'
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: Unlock memory (1 Memory Point)
+    - Language: Chinese
+      String: 解锁该记忆(1个记忆点数)
+    - Language: Korean
+      String: 기억 해제 (1 기억 점수)
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      Perk: 069D35:Skyrim.esm
+  - MutagenObjectType: ConditionFloat
+    CompareOperator: GreaterThanOrEqualTo
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 05BCFA:Skyrim.esm
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      Perk: 069D33:Skyrim.esm
+    ComparisonValue: 1
+- Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: You already unlocked this memory!
+    - Language: Chinese
+      String: 你已经解锁了这个记忆！
+    - Language: Korean
+      String: 이미 이 기억을 해제했습니다!
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      Perk: 069D35:Skyrim.esm
+    ComparisonValue: 1
+- Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: Back
+    - Language: Chinese
+      String: 后退
+    - Language: Korean
+      String: 뒤로
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      Perk: 069D35:Skyrim.esm

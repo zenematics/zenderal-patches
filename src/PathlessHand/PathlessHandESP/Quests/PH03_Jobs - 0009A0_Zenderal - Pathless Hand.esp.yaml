@@ -1,0 +1,334 @@
+FormKey: 0009A0:Zenderal - Pathless Hand.esp
+EditorID: PH03_Jobs
+VirtualMachineAdapter:
+  Scripts:
+  - Name: PH_JobsQuest
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerRef
+      Object: 000014:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: HalfcrownRef
+      Object: 0008A0:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: GuildFaction
+      Object: 000800:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ArkCrime
+      Object: 08D90C:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: UCCrime
+      Object: 137A04:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Gold
+      Object: 00000F:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: GameDaysPassed
+      Object: 000039:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TrialDone
+      Object: 000805:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: JobsDone
+      Object: 0009A6:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: JobActive
+      Object: 0009A7:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: JobResult
+      Object: 0009A8:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: JobReady
+      Object: 0009A9:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NextJob
+      Object: 0009AA:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NextVariant
+      Object: 0009AB:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: JobSeen
+      Object: 0009AF:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PanicCount
+      Object: 0009AC:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PanicGoal
+      Object: 0009AD:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ScrollPrice
+      Object: 0009AE:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ScrollSold
+      Object: 0009BA:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: JobQuests
+      Objects:
+      - Name: ''
+        Object: 0009A0:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0009A1:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0009A2:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0009A3:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0009A4:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0009A5:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: JobStates
+      Objects:
+      - Name: ''
+        Object: 0009A7:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0008D0:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0008D1:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0008D2:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0008D3:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0008D4:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: JobSeens
+      Objects:
+      - Name: ''
+        Object: 0009A7:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0008D5:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0008D6:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0008D7:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0008D8:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0008D9:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: RankLines
+      Objects:
+      - Name: ''
+        Object: 000B5E:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 000B60:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 000B62:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptIntListProperty
+      Name: RankAt
+      Data:
+      - 3
+      - 8
+      - 14
+    - MutagenObjectType: ScriptIntListProperty
+      Name: RankPay
+      Data:
+      - 100
+      - 150
+      - 200
+      - 250
+    - MutagenObjectType: ScriptFloatListProperty
+      Name: TypePay
+      Data:
+      - 0.0
+      - 1.0
+      - 0.8
+      - 1.5
+      - 1.0
+      - 1.3
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: HeirloomChests
+      Objects:
+      - Name: ''
+        Object: 085C31:Skyrim.esm
+      - Name: ''
+        Object: 09CBA1:Skyrim.esm
+      - Name: ''
+        Object: 090566:Skyrim.esm
+      - Name: ''
+        Object: 0709C9:Skyrim.esm
+      - Name: ''
+        Object: 085868:Skyrim.esm
+      - Name: ''
+        Object: 09B753:Skyrim.esm
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: Heirlooms
+      Objects:
+      - Name: ''
+        Object: 0009B0:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0009B1:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0009B2:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0009B3:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0009B4:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: EvidenceTargets
+      Objects:
+      - Name: ''
+        Object: 0A8959:Skyrim.esm
+      - Name: ''
+        Object: 0A861D:Skyrim.esm
+      - Name: ''
+        Object: 0B5782:Skyrim.esm
+      - Name: ''
+        Object: 0A1E1B:Skyrim.esm
+      - Name: ''
+        Object: 0709DB:Skyrim.esm
+      - Name: ''
+        Object: 0B532E:Skyrim.esm
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: EvidenceItems
+      Objects:
+      - Name: ''
+        Object: 0009B5:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0009B6:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0009B7:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: ContractSpots
+      Objects:
+      - Name: ''
+        Object: 0009D1:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0009D2:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0009D3:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0009D4:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: ContractMarks
+      Objects:
+      - Name: ''
+        Object: 0009C1:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0009C2:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0009C0:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0009C0:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptIntListProperty
+      Name: ContractGuards
+      Data:
+      - 2
+      - 1
+      - 0
+      - 0
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ThugBase
+      Object: 0009C3:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: Quarters
+      Objects:
+      - Name: ''
+        Object: 07072B:Skyrim.esm
+      - Name: ''
+        Object: 07072A:Skyrim.esm
+      - Name: ''
+        Object: 06C943:Skyrim.esm
+      - Name: ''
+        Object: 09B6B5:Skyrim.esm
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: JailSpots
+      Objects:
+      - Name: ''
+        Object: 0009D5:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: Clients
+      Objects:
+      - Name: ''
+        Object: 0009C4:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0009C5:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0009C6:Zenderal - Pathless Hand.esp
+      - Name: ''
+        Object: 0009C7:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PrisonCell
+      Object: 0098FC:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: HonestPennyCell
+      Object: 000806:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: JailDoor
+      Object: 00E2C4:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: KeyedCellDoor
+      Object: 0009DC:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CellKey
+      Object: 0009DA:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: KeyGuard
+      Object: 14C08C:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: EscapeeFaction
+      Object: 0009DB:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: GuardFaction
+      Object: 09B715:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SecretLever
+      Object: 13F9C5:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SecretDoor
+      Object: 13F9B2:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NQMael
+      Object: 13C2E4:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NQDijaam
+      Object: 13FA27:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PennyMark
+      Object: 0009D0:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PennyTeleportScroll
+      Object: 0009BD:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: RecallSpell
+      Object: 0009CA:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BarkGreet
+      Object: 000B4F:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BarkSlow
+      Object: 000B52:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BarkGuards
+      Object: 000B55:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BarkSeen
+      Object: 000B58:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BarkHome
+      Object: 000B5B:Zenderal - Pathless Hand.esp
+  FileName: ''
+  Aliases:
+  - Property:
+      Name: ''
+      Object: 0009A0:Zenderal - Pathless Hand.esp
+      Alias: 0
+    Scripts:
+    - Name: PH_TrapdoorAlias
+Name:
+  TargetLanguage: English
+  Value: 'The Pathless Hand: Jobs'
+Flags:
+- StartGameEnabled
+Priority: 70
+Type: Misc
+TextDisplayGlobals:
+- 0009AE:Zenderal - Pathless Hand.esp
+NextAliasID: 1
+Aliases:
+- ID: 0
+  Name: PrisonTrapdoor
+  Flags: []
+  ForcedReference: 13F9B6:Skyrim.esm
+  VoiceTypes: Null

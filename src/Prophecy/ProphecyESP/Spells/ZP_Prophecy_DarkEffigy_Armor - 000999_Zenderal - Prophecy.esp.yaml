@@ -10,10 +10,9 @@ Description:
   Value: ''
 Flags:
 - NoAbsorbOrReflect
-CastType: FireAndForget
-TargetType: TargetActor
+Type: Ability
+CastType: ConstantEffect
 Effects:
 - BaseEffect: 00099A:Zenderal - Prophecy.esp
   Data:
     Magnitude: 250
-    Duration: 2

@@ -1,5 +1,15 @@
 # FittingRoom
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Fitting Room_DISTR.ini` + rebuilt `FittingRoom.dll` (1.2.0-zen1)
+- **Block:** none
+
+Fitting Room (ESO-style transmog, GPL, 2026-11-02) on Enderal 1.7.104. **Its 1.2.0 DLL crashes on every save load**: `MakeupApi.cpp` hand-codes the AE 1.6 PlayerCharacter tint-list offset `0xB18`, and 1.7.99+ moved every runtime-data member 8 bytes (NG `kAE1799ShiftBytes`), so it read the list's size (36) as the overlay pointer; the rebuild (`patches/`, `build.cmd`, clone in `lib/rebuilds/FittingRoom`) uses `0xB20` there — the MO2 mod must outrank the original. Upstream issues #5/#6 only probe the bad pointer. Its DLL also stocks the Seamstone onto Skyrim's Farengar by FormID (`013BBB` / ACHR `01A67E`, absent here), so SPID gives one each to Gabrielle Emberlord (Ark magic shop) and Tarhutie Leklerk (Riverville) — the two magic vendors whose VEND lists take `VendorItemSoulGem`; SPID's base-container add keeps it one stone per vendor per save. **Menu Studio 1.1.3 died at SKSE load on 1.7.104** (fail-fast, no crash log); 1.2.0 loads (self-check passed). Dye unlocks stay off (`bDyeUnlocks=0`: Skyrim quest rules). Unverified in game
+
 - **Source:** `src/FittingRoom/` — the SPID config (`spid/`), and the rebuilt DLL's source patch
   (`patches/0001-ae-1-7-99-tint-list-offset.patch`, applied to maartenharms/fitting-room `v1.2.0` = `8717ae7`,
   GPL-3.0, `LICENSE` copied here; `build.cmd`; working clone = the gitignored `lib/rebuilds/FittingRoom`)
@@ -118,7 +128,7 @@ Form filters, not EditorID strings: an `NPC_` EditorID filter goes through po3_T
 ## Why SPID and not a chest override
 
 - **Gabrielle's chest is owned.** Her merchant container base is `102AD5`, one of the three
-  contested magic-vendor chests `KataFixes` merges and owns alone (CLAUDE.md "one owner per
+  contested magic-vendor chests `KataFixes` merges and owns alone ([ownership.md](ownership.md) "one owner per
   record"). Adding the stone there would mean Kata Fixes mastering `FittingRoomLore.esp` — a hard
   dependency on an optional mod — or a second override that wipes the merge.
 - **A chest entry sells forever.** A merchant chest respawns from its base list, so a stone in the

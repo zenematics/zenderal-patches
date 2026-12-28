@@ -1,0 +1,15 @@
+FormKey: 000EA4:Zenderal - Necromancers.esp
+EditorID: ZNC_FirstPlate_Ench
+Name:
+  TargetLanguage: English
+  Value: 'Set of the First'
+EnchantmentCost: 386
+EnchantmentAmount: 386
+EnchantType: Enchantment
+Effects:
+- BaseEffect: 0493AA:Skyrim.esm
+  Data:
+    Magnitude: 30
+- BaseEffect: 0B7A35:Skyrim.esm
+  Data:
+    Magnitude: 10

@@ -8,7 +8,9 @@ eldritch burst (BlastVisual, a copy without damage or screen effect) and its sou
 takes the disintegrated actor's inventory, which would leave summon and Legion gear to loot.
 The Dead Don't Forget (perk DeadDontForget): MagickaPerEnemy Magicka for every enemy the sacrifice hit, each counted
 once. Usable again after the Cooldown spell's effect ends; with no summons it does nothing and costs no cooldown.
-Forgotten Stories' forms are read with GetFormFromFile, so the plugin does not master it.}
+Forgotten Stories' forms are read with GetFormFromFile, so the plugin does not master it.
+Set of the Necromancy armor (Prophecy Armor Sets): with 4 pieces worn (ZP_SetCount_Necromancy) the blasts deal
+SetBonusMult times as much.}
 
 Spell Property Blast Auto
 Explosion Property BlastVisual Auto
@@ -21,8 +23,12 @@ Float Property HealthFraction = 0.5 Auto
 Float Property MagickaPerEnemy = 50.0 Auto
 
 Int Property kActorCharacter = 62 AutoReadOnly
+Int Property kSetCountNecromancy = 0x000B85 AutoReadOnly
+Int Property kSetFullPieces = 4 AutoReadOnly
+Float Property SetBonusMult = 1.5 AutoReadOnly
 
 Actor player
+Float fraction
 Actor[] hit
 Int hitCount
 
@@ -58,6 +64,11 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 		Return
 	EndIf
 	Cooldown.Cast(player, player)
+	fraction = HealthFraction
+	GlobalVariable setCount = Game.GetFormFromFile(kSetCountNecromancy, "Zenderal - Prophecy.esp") as GlobalVariable
+	If setCount && setCount.GetValueInt() >= kSetFullPieces
+		fraction = HealthFraction * SetBonusMult
+	EndIf
 	EffectShader fxs = Game.GetFormFromFile(0x02F280, "Enderal - Forgotten Stories.esm") as EffectShader     ; _00E_FS_Entropy_CorpseExplosionFXS
 	Sound boom = Game.GetFormFromFile(0x02F2E3, "Enderal - Forgotten Stories.esm") as Sound                  ; _00E_FS_CorpseExplosionM
 	hit = new Actor[128]
@@ -76,7 +87,7 @@ Function Explode(Actor akVictim, EffectShader akShader, Sound akSound)
 	If akVictim.IsDead()
 		Return
 	EndIf
-	Float damage = akVictim.GetBaseActorValue("Health") * HealthFraction
+	Float damage = akVictim.GetBaseActorValue("Health") * fraction
 	Blast.SetNthEffectMagnitude(0, damage)
 	If akShader
 		akShader.Play(akVictim, 1.0)

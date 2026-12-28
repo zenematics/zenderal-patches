@@ -1,5 +1,15 @@
 # HalfStarlingDS
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Half Starling DS Races.esp`
+- **Block:** none
+
+Restores per-race stats on `WoodElfRace 013749`. **Owns** the Qyranian racial ability `01EC66`: Half Starling's guard pointed at 2.0's `033898`, so 2.1 Qyranians got no cultural bonus; now `013748` (2026-10-27, unverified in game)
+
 > Moved out of `CLAUDE.md` on 2026-10-13. Text is verbatim; `[verified]` marks and dates are as originally recorded.
 
 - **Source:** `src/HalfStarlingDS/`

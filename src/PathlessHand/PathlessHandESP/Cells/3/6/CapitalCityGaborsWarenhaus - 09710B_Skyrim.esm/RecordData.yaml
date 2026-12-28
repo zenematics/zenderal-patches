@@ -1,0 +1,51 @@
+FormKey: 09710B:Skyrim.esm
+MajorRecordFlagsRaw: 131072
+EditorID: CapitalCityGaborsWarenhaus
+SkyrimMajorRecordFlags:
+- Dangerous_OffLimits_InteriorCell
+Name:
+  TargetLanguage: English
+  Value: Ark, Gaboff's Premium Wares
+Flags:
+- IsInteriorCell
+Lighting:
+  AmbientColor: '#00100F0C'
+  DirectionalColor: '#000E0E0C'
+  FogNearColor: '#004B2318'
+  FogFar: 3500
+  FogClipDistance: 2500
+  FogPower: 0.7
+  AmbientColors:
+    DirectionalXPlus: '#00110F0C'
+    DirectionalXMinus: '#000E0F0B'
+    DirectionalYPlus: '#00100F0C'
+    DirectionalYMinus: '#00100E0C'
+    DirectionalZPlus: '#00070705'
+    DirectionalZMinus: '#00181612'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#003FB89F'
+  FogMax: 1
+LightingTemplate: 0B2157:Skyrim.esm
+WaterHeight: 0
+Location: 0A1A18:Skyrim.esm
+Owner: 0A1A03:Skyrim.esm
+LockList: 0A1A08:Skyrim.esm
+Music: 0EAC97:Skyrim.esm
+ImageSpace: 0A2687:Skyrim.esm
+MajorFlags:
+- OffLimits
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 09878F:Skyrim.esm
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 090569:Skyrim.esm
+  Lock:
+    Level: Adept
+    Unused: 0x000000
+    Unused2: 0x0000000000000000000000
+  Placement:
+    Position: 236.60526, -238.31557, 515.86084
+    Rotation: 0, -0, 3.0031922

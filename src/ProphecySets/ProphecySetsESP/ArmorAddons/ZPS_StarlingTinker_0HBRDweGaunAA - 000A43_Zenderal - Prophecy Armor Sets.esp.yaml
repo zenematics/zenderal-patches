@@ -1,0 +1,90 @@
+FormKey: 000A43:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_StarlingTinker_0HBRDweGaunAA
+BodyTemplate:
+  FirstPersonFlags:
+  - Hands
+  ArmorType: Clothing
+  ActsLike44: True
+Race: 000019:Skyrim.esm
+Priority:
+  Male: 10
+  Female: 10
+WeightSliderEnabled:
+  Male: True
+  Female: True
+Unknown2: 23
+WorldModel:
+  Male:
+    File: HBR\HomeBrewGaun_1.nif
+    Data: 0x020000000000000000000000
+    AlternateTextures:
+    - Name: DBgloves
+      NewTexture: 000AD6:Zenderal - Prophecy Armor Sets.esp
+    - Name: Sag
+      NewTexture: 000AD2:Zenderal - Prophecy Armor Sets.esp
+      Index: 1
+    - Name: Sla
+      NewTexture: 000AD2:Zenderal - Prophecy Armor Sets.esp
+      Index: 2
+  Female:
+    File: HBR\F\HomeBrewGaun_1.nif
+    Data: 0x020000000000000000000000
+    AlternateTextures:
+    - Name: DBgloves
+      NewTexture: 000AD6:Zenderal - Prophecy Armor Sets.esp
+    - Name: Sag
+      NewTexture: 000AD2:Zenderal - Prophecy Armor Sets.esp
+      Index: 1
+    - Name: Sla
+      NewTexture: 000AD2:Zenderal - Prophecy Armor Sets.esp
+      Index: 2
+FirstPersonModel:
+  Male:
+    File: HBR\HomeBrewGaun_1.nif
+    Data: 0x020000000000000000000000
+    AlternateTextures:
+    - Name: DBgloves
+      NewTexture: 000AD6:Zenderal - Prophecy Armor Sets.esp
+    - Name: Sag
+      NewTexture: 000AD2:Zenderal - Prophecy Armor Sets.esp
+      Index: 1
+    - Name: Sla
+      NewTexture: 000AD2:Zenderal - Prophecy Armor Sets.esp
+      Index: 2
+  Female:
+    File: HBR\F\HomeBrewGaun_1.nif
+    Data: 0x020000000000000000000000
+    AlternateTextures:
+    - Name: DBgloves
+      NewTexture: 000AD6:Zenderal - Prophecy Armor Sets.esp
+    - Name: Sag
+      NewTexture: 000AD2:Zenderal - Prophecy Armor Sets.esp
+      Index: 1
+    - Name: Sla
+      NewTexture: 000AD2:Zenderal - Prophecy Armor Sets.esp
+      Index: 2
+AdditionalRaces:
+- 013740:Skyrim.esm
+- 08883A:Skyrim.esm
+- 013741:Skyrim.esm
+- 08883C:Skyrim.esm
+- 097A3D:Skyrim.esm
+- 013742:Skyrim.esm
+- 08883D:Skyrim.esm
+- 067CD8:Skyrim.esm
+- 0A82BA:Skyrim.esm
+- 013743:Skyrim.esm
+- 088840:Skyrim.esm
+- 013744:Skyrim.esm
+- 088844:Skyrim.esm
+- 013745:Skyrim.esm
+- 088845:Skyrim.esm
+- 10760A:Skyrim.esm
+- 013746:Skyrim.esm
+- 088794:Skyrim.esm
+- 013747:Skyrim.esm
+- 0A82B9:Skyrim.esm
+- 013748:Skyrim.esm
+- 088846:Skyrim.esm
+- 013749:Skyrim.esm
+- 088884:Skyrim.esm

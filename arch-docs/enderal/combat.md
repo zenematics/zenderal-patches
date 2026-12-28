@@ -92,6 +92,33 @@ Enderal-specific combat globals worth knowing **[verified]**:
 Enderal has a **custom damage type (Eldritch)** with its own divider global and keyword. A damage
 overhaul that only knows about fire/frost/shock will not scale it.
 
+## Critical hits — the engine's formula
+
+Read from `SkyrimSE.exe` 1.7.104 on 2026-11-30: `HitData::Populate` (ID 44001) ends in ID 44016, which
+rolls the crit; ID 26441 computes the base chance; armour and blocking (ID 44014: `ModTargetDamageResistance`,
+`ModPercentBlocked`) run **after** it. **[verified]** by disassembly, not yet by an in-game test.
+
+**Order, per weapon hit:** base damage (skill, temper) → `ModPowerAttackDamage` → `CalculateWeaponDamage` →
+`ModAttackDamage` (attacker) → `ModIncomingDamage` (target) → sneak attack, player only, × `fCombatSneak*Mult`
+→ `ModSneakAttackMult` → **crit roll** → × `fCombatKillMoveDamageMult` in a kill move → × the attacker's
+`AttackDamageMult` AV → armour → block. A hit flagged `kIgnoreCritical` skips the roll (and the sneak bonus).
+
+**Chance:** `CritChance AV × weapon CRDT %Mult × condition factor` (÷ fire rate on an Automatic weapon), then
+`CalculateMyCriticalHitChance` (attacker's perks), then `ModEnemyCriticalHitChance` (target's perks); the roll
+is `rand() % 1000 < int(chance × 10)`, so the result reads as a percent (≥ 100 always crits).
+- The condition factor is a Fallout leftover: `(ceil(1.0 × 0.1) + 1) × fWeaponConditionCriticalChanceMult (0.1)`
+  = **0.2** for any weapon that is not HandToHand (HitData `+0x6C` is always 1.0 here; no plugin sets the GMST).
+  So the `CritChance` AV counts at a fifth with a weapon and in full with fists. Enderal raises that AV only in
+  two set bonuses (`_00E_EnchFortifyCritChance 01EB40`: Scarlet Night 3 pieces +7, Venturer's Armor +10):
+  on paper ~1.4% / 2% with a weapon. Untested in game.
+- `%Mult` only scales the AV part. Perk bonuses are added after it, so a weapon's `%Mult` does nothing to them.
+
+**Damage:** the weapon's `CRDT Damage` (a flat number; unarmed = `fCombatUnarmedCritDamageMult` (Skyrim.esm 1)
+× the damage so far), then `CalculateMyCriticalHitDamage`, **added** to the hit if > 0. Skill, tempering,
+`ModAttackDamage`, power-attack and sneak multipliers do not touch it (applied before); armour and blocking do.
+The crit spell (`CRDT Effect`) is stored with the `OnDeath` flag. Weapon Stat Viewer's "Crit" is this `Damage`
+field from the record, before any perk.
+
 ## Class-specific combat systems (Forgotten Stories)
 
 Both FS classes add combat mechanics that a combat overhaul can collide with:

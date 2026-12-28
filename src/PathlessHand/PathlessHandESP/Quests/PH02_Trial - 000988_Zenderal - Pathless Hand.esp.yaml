@@ -1,0 +1,134 @@
+FormKey: 000988:Zenderal - Pathless Hand.esp
+EditorID: PH02_Trial
+VirtualMachineAdapter:
+  Scripts:
+  - Name: PH_TrialQuest
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: OstricAlias
+      Object: 000988:Zenderal - Pathless Hand.esp
+      Alias: 0
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerRef
+      Object: 000014:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CasketChest
+      Object: 09878F:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Casket
+      Object: 000983:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Token
+      Object: 000984:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Gold
+      Object: 00000F:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ArkCrime
+      Object: 08D90C:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TrialSeen
+      Object: 000986:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TrialDone
+      Object: 000805:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Appointment
+      Object: 000985:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: HideoutQuest
+      Object: 000804:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ReturnScene
+      Object: 000993:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FarewellScene
+      Object: 000994:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: OstricChair
+      Object: 0008BF:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PennyDoor
+      Object: 000C12:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: OstricStand
+      Object: 0008B9:Zenderal - Pathless Hand.esp
+  FileName: ''
+Name:
+  TargetLanguage: English
+  Value: 'One Last Contract'
+Flags: []
+Priority: 70
+Type: SideQuest
+Stages:
+- Index: 10
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Value: 'Halfcrown wants Ostric''s sealed casket brought out of Gaboff''s Premium Wares in the Nobles Quarter. Unopened, and unseen. Benno knows the house.'
+- Index: 20
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Value: 'I have the casket. It is to go to Halfcrown sealed.'
+- Index: 30
+- Index: 32
+- Index: 35
+- Index: 40
+- Index: 50
+  LogEntries:
+  - Flags:
+    - CompleteQuest
+    Entry:
+      TargetLanguage: English
+      Value: 'Ostric has his casket and has settled his accounts with the Pathless Hand. I am one of them now.'
+- Index: 100
+Objectives:
+- Index: 10
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Steal the sealed casket from Gaboff''s Premium Wares'
+  Targets:
+  - AliasID: 2
+    Flags: []
+- Index: 20
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Bring the casket to Halfcrown, unopened'
+  Targets:
+  - AliasID: 3
+    Flags: []
+NextAliasID: 5
+Aliases:
+- ID: 0
+  Name: Ostric
+  Flags: []
+  ForcedReference: 000998:Zenderal - Pathless Hand.esp
+  PackageData:
+  - 00098C:Zenderal - Pathless Hand.esp
+  - 00098D:Zenderal - Pathless Hand.esp
+  VoiceTypes: Null
+- ID: 1
+  Name: Player
+  Flags: []
+  UniqueActor: 000007:Skyrim.esm
+  VoiceTypes: Null
+- ID: 2
+  Name: CasketChest
+  Flags: []
+  ForcedReference: 09878F:Skyrim.esm
+  VoiceTypes: Null
+- ID: 3
+  Name: Halfcrown
+  Flags: []
+  ForcedReference: 0008A0:Zenderal - Pathless Hand.esp
+  VoiceTypes: Null
+- ID: 4
+  Name: Benno
+  Flags: []
+  ForcedReference: 0008A2:Zenderal - Pathless Hand.esp
+  VoiceTypes: Null

@@ -1,5 +1,15 @@
 # FirstPersonUnarmedStances
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** MO2 mod `Zenderal - 1P Unarmed Stance Overlays` (134 OAR `user.json`, nothing else) over 3 untouched Nexus mods (+ 2 Boxing jab copies with one combo-window annotation each, `CLIP_MARKERS`, shipped **in Patch Collection** since 2026-11-11 while modbom1's OK is asked; remove them there if he declines); `Zenderal - JellyFish Unarmed Sounds.esp` + BDI json
+- **Block:** `0x800` (sounds plugin)
+
+Curator's request (2026-11-10): first-person fists get one set per stance, as the SIGMA weapons already do: **F1** JellyFishFP (un)armed, **F2** CFPAO's unarmed set (its 123 other submods disabled; priority raised over SIGMA, it ships 1–4), **F3** First-Person Boxing (ships with NO conditions, so raw it replaced every 1H weapon's 1P block/bash: gated on both hands unarmed); no stance = SIGMA Fisting, untouched, which also fills each stance's missing clips. Table in `fpu_sources.py`; `02-verify` reads the whole 1P OAR tree (0 problems). JellyFish's clips call his own `SoundPlay.JFsfxPunchRustle` (Sound Reprisetory, not installed): the sounds ESL's SNDR `0x800` of that EditorID = Audio Overhaul's winning `WPNSwingUnarmed` verbatim, its BDI json registers the event in every actor graph; finger crack / block rustle stay silent like vanilla. Ticked in Ultra (plugin after Audio Overhaul - Enderal patch). Unverified in game
+
 - **Source:** `src/FirstPersonUnarmedStances/tools/`: `fpu_sources.py` (the source and stance table),
   `00-install-sources.py`, `01-build-overlays.py`, `02-verify.py`; `JellyFishUnarmedSoundsESP/` (Spriggit YAML) and
   `skse/ZenJFUnarmedSounds_BDI.json`.

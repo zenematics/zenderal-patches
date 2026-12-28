@@ -1,5 +1,15 @@
 # UnskippableCinematics
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** 7 recompiled SureAI scripts
+- **Block:** none
+
+Curator's taste: every `Game.PlayBink` (intro, near-death vision ×2, Black Guardian, credits ×3) non-interruptible — a key press ended them, and the intro opens with narration over black that reads as a broken screen. One argument per script; generator checks each fork = rebuilt source = shipped `.pex` strings, and (since 2026-11-14) reads the `PlayBink` bool from the bytecode. MCM "Skip videos" still skips. **Every build until 2026-11-14 was SureAI's unmodified script** (compiler took Enderal's same-named copy first, strings can't see a bool); rebuilt and redeployed into Patch Collection 2026-11-14. Unverified in game (the 2026-10-25 intro test used an uncommitted build)
+
 - **Source:** `src/UnskippableCinematics/` (generated: `tools/01-build-unskippable-cinematics.py`, from SureAI's
   2.1.4.4 source in `papyrus-source/enderal-2.1.4.4`), compiled `.pex` committed
 - **Ships:** *(no plugin — 7 recompiled scripts, MO2 mod `Zenderal - Unskippable Cinematics`)*

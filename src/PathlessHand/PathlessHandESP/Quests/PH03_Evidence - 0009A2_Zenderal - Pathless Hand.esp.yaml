@@ -1,0 +1,120 @@
+FormKey: 0009A2:Zenderal - Pathless Hand.esp
+EditorID: PH03_Evidence
+Name:
+  TargetLanguage: English
+  Value: 'Pocket Justice'
+Flags: []
+Priority: 70
+Type: SideQuest
+Stages:
+- Index: 0
+  Flags:
+  - StartUpStage
+- Index: 10
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Value: 'Halfcrown wants evidence planted on someone in Ark: into their pocket, and nobody feels a thing.'
+- Index: 20
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Value: 'The evidence is planted. Halfcrown will want to hear it.'
+- Index: 30
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Value: 'I was caught. The job is dead, and Halfcrown should hear it from me.'
+- Index: 100
+  LogEntries:
+  - Flags:
+    - CompleteQuest
+    Entry:
+      TargetLanguage: English
+      Value: 'Halfcrown has paid me for the job.'
+- Index: 110
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Value: 'The job is off.'
+Objectives:
+- Index: 10
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Plant the evidence on Elumund Nobleyarn, unseen'
+  Targets:
+  - AliasID: 0
+    Flags: []
+- Index: 11
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Plant the evidence on Calicia Erbgoth, unseen'
+  Targets:
+  - AliasID: 0
+    Flags: []
+- Index: 12
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Plant the evidence on Accountant Tiwon, unseen'
+  Targets:
+  - AliasID: 0
+    Flags: []
+- Index: 13
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Plant the evidence on Mirella Godshand, unseen'
+  Targets:
+  - AliasID: 0
+    Flags: []
+- Index: 14
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Plant the evidence on Bawyn Rotang, unseen'
+  Targets:
+  - AliasID: 0
+    Flags: []
+- Index: 15
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Plant the evidence on Porim Ironhoof, unseen'
+  Targets:
+  - AliasID: 0
+    Flags: []
+- Index: 90
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Tell Halfcrown it''s planted'
+  Targets:
+  - AliasID: 1
+    Flags: []
+- Index: 91
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Tell Halfcrown you were caught'
+  Targets:
+  - AliasID: 1
+    Flags: []
+NextAliasID: 2
+Aliases:
+- ID: 0
+  Name: Target
+  Flags:
+  - Optional
+  VoiceTypes: Null
+- ID: 1
+  Name: Halfcrown
+  Flags: []
+  ForcedReference: 0008A0:Zenderal - Pathless Hand.esp
+  VoiceTypes: Null

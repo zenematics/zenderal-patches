@@ -1,0 +1,61 @@
+FormKey: 000901:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_StarseerRanger_SpellstriderCuirassAA
+FormVersion: 40
+BodyTemplate:
+  FirstPersonFlags:
+  - Body
+  - Forearms
+  - Calves
+  - 0x8000000
+  - 0x40000000
+  Flags:
+  - 0x200
+  - 0x2000
+  - 0x8000
+  - 0x10000
+  - 0x20000
+  - 0x80000
+  - 0x400000
+  - 0x800000
+Race: 000019:Skyrim.esm
+Priority:
+  Male: 5
+  Female: 5
+WeightSliderEnabled:
+  Male: True
+  Female: True
+Unknown2: 23
+WeaponAdjust: 0.15
+WorldModel:
+  Male:
+    File: Spellstrider\cuirass\m\spellstrider_cuirass_0.nif
+  Female:
+    File: Spellstrider\cuirass\f\spellstrider_cuirass_0.nif
+FirstPersonModel:
+  Male:
+    File: Spellstrider\cuirass\m\spellstrider_cuirass_1st_0.nif
+  Female:
+    File: Spellstrider\cuirass\f\spellstrider_cuirass_1st_0.nif
+AdditionalRaces:
+- 013740:Skyrim.esm
+- 013741:Skyrim.esm
+- 013742:Skyrim.esm
+- 013743:Skyrim.esm
+- 013744:Skyrim.esm
+- 013746:Skyrim.esm
+- 013747:Skyrim.esm
+- 013748:Skyrim.esm
+- 013749:Skyrim.esm
+- 067CD8:Skyrim.esm
+- 088794:Skyrim.esm
+- 08883A:Skyrim.esm
+- 08883C:Skyrim.esm
+- 08883D:Skyrim.esm
+- 088840:Skyrim.esm
+- 088844:Skyrim.esm
+- 088846:Skyrim.esm
+- 088884:Skyrim.esm
+- 097A3D:Skyrim.esm
+- 0A82B9:Skyrim.esm
+- 0A82BA:Skyrim.esm
+- 10760A:Skyrim.esm

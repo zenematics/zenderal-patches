@@ -19,6 +19,9 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: SpawnSound
       Object: 000981:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CooldownEffect
+      Object: 000B90:Zenderal - Prophecy.esp
 Name:
   TargetLanguage: English
   Value: Andrasta's Owl

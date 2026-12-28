@@ -1,0 +1,22 @@
+SpriggitSource:
+  PackageName: Spriggit.Yaml.Skyrim
+  Version: 0.40
+ModKey: Zenderal - Pathless Hand.esp
+GameRelease: EnderalSE
+ModHeader:
+  Flags:
+  - Small
+  Stats:
+    Version: 1.7
+  Author: Zenderal
+  Description: "The Pathless Hand: a thieves' guild in Ark's Undercity. Its hideout, The Honest Penny, its cast, fence and bar. Requires Master Thief Armor (FafnyB) for the guild's clothes."
+  MasterReferences:
+  - Master: Skyrim.esm
+    FileSize: 0
+  - Master: Update.esm
+    FileSize: 0
+  - Master: Enderal - Forgotten Stories.esm
+    FileSize: 0
+  - Master: Reverb and Ambiance Overhaul - Enderal.esp
+    FileSize: 0
+  INTV: 1

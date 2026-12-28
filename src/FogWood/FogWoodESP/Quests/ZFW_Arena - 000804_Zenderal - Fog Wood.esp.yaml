@@ -195,6 +195,99 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: RunMsg
       Object: 00081E:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LanternPost
+      Object: 004204:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Darkness
+      Object: 004203:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Lightborn
+      Object: 004201:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Blessings
+      Object: 004202:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SayGate
+      Object: 004200:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TopicArrive
+      Object: 004290:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TopicWounded
+      Object: 004291:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ManifestShader
+      Object: 004206:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ManifestSound
+      Object: 02095F:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ManifestBurst
+      Object: 0225AF:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ChronalDrag
+      Object: 00420B:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BindingChains
+      Object: 00420C:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PillarWard
+      Object: 00420A:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PillarBase
+      Object: 004248:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: StandardBase
+      Object: 004249:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: GrowthBase
+      Object: 00424A:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: GrowthLight
+      Object: 0042FE:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MarkLight
+      Object: 004209:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SaldrinDouble
+      Object: 004227:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SpectralWarrior
+      Object: 107183:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SpectralArcher
+      Object: 04807E:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SpectralChampion
+      Object: 0B631B:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: WoodElemental
+      Object: 11AAC6:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: WoodStone
+      Object: 000961:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FutureStrike
+      Object: 03BC85:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: UnstableBlast
+      Object: 13C22B:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: RemembranceEffect
+      Object: 00425F:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: GhostAbility
+      Object: 0D2056:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: StaggerSpell
+      Object: 01E8E7:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LightbornMusic
+      Object: 0042F2:Zenderal - Fog Wood.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: WaveMusic
+      Object: 0042F3:Zenderal - Fog Wood.esp
   FileName: ''
   Aliases:
   - Property:
@@ -613,6 +706,7 @@ Name:
 Flags:
 - StartGameEnabled
 Type: Misc
+Priority: 80
 TextDisplayGlobals:
 - 00080F:Zenderal - Fog Wood.esp
 - 000819:Zenderal - Fog Wood.esp
@@ -948,6 +1042,198 @@ Objectives:
   DisplayText:
     TargetLanguage: English
     Value: 'Wave <Global=ZFW_CurrentWave>: <Alias=ZFW_Spawn01> leads <Global=ZFW_WaveSize> Restless Spirits'
+  Targets: []
+- Index: 90
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Wave <Global=ZFW_CurrentWave>: the fog takes the shape of Tyr, Father of the Lightborn.'
+  Targets: []
+- Index: 91
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Wave <Global=ZFW_CurrentWave>: the fog takes the shape of Esara, Goddess of Memories.'
+  Targets: []
+- Index: 92
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Wave <Global=ZFW_CurrentWave>: the fog takes the shape of Morala, The Word of Kilé.'
+  Targets: []
+- Index: 93
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Wave <Global=ZFW_CurrentWave>: the fog takes the shape of Irlanda, Goddess of Judgement.'
+  Targets: []
+- Index: 94
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Wave <Global=ZFW_CurrentWave>: the fog takes the shape of Saldrin, God of Knowledge and Progress.'
+  Targets: []
+- Index: 95
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Wave <Global=ZFW_CurrentWave>: the fog takes the shape of Erodan, God of the Old Rites.'
+  Targets: []
+- Index: 96
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Wave <Global=ZFW_CurrentWave>: the fog takes the shape of Malphas, Guardian of the Gods.'
+  Targets: []
+- Index: 100
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Tyr: Shield wall! Break the standard to break the line.'
+  Targets: []
+- Index: 101
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Tyr: Archers, loose! Break the standard to silence them.'
+  Targets: []
+- Index: 102
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Tyr: Champions, charge! Break the standard to stop them.'
+  Targets: []
+- Index: 103
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'The standard falls. Tyr''s soldiers fade with it.'
+  Targets: []
+- Index: 104
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Tyr bends time: you move and swing at half speed.'
+  Targets: []
+- Index: 105
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Esara drags your hour: you move slower.'
+  Targets: []
+- Index: 106
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Esara turns back the hour. Strike her three times to break it!'
+  Targets: []
+- Index: 107
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Esara''s rewind breaks. She reels.'
+  Targets: []
+- Index: 108
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Esara: The hour returns to me.'
+  Targets: []
+- Index: 109
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Esara marks where you stand. Move!'
+  Targets: []
+- Index: 110
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Morala plants four Spore Growths. Tear them all out within ten seconds!'
+  Targets: []
+- Index: 111
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Irlanda: Your healing is a sin. I take it back.'
+  Targets: []
+- Index: 112
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Irlanda: Sorcery! Be judged.'
+  Targets: []
+- Index: 113
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Irlanda: You flee? Be bound.'
+  Targets: []
+- Index: 114
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Saldrin splits. Only the true one chimes.'
+  Targets: []
+- Index: 115
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Saldrin turns your memories against you.'
+  Targets: []
+- Index: 116
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Erodan: Behind you.'
+  Targets: []
+- Index: 117
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Erodan''s power slips. He is spent for a moment.'
+  Targets: []
+- Index: 118
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Malphas raises blessed pillars. Break them to reach him.'
+  Targets: []
+- Index: 119
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'The last pillar falls silent. Malphas is open to your blade.'
+  Targets: []
+- Index: 120
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Malphas blesses a pillar. You kept your distance: he mends the more.'
+  Targets: []
+- Index: 121
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Malphas blesses a pillar and mends.'
+  Targets: []
+- Index: 122
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'The last growth withers. Morala''s harvest fails.'
+  Targets: []
+- Index: 123
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'The growths feed Morala. She mends a quarter of her wounds.'
+  Targets: []
+- Index: 124
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Morala calls wood elementals from the grove.'
   Targets: []
 Aliases:
 - ID: 0

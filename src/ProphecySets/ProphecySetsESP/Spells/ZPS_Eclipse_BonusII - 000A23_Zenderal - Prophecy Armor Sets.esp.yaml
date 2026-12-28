@@ -1,0 +1,17 @@
+FormKey: 000A23:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_Eclipse_BonusII
+Name:
+  TargetLanguage: English
+  Value: 'Eclipse: Set Bonus (II)'
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'Elementalism spells are 10% stronger.'
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Ability
+CastType: ConstantEffect
+Effects:
+- BaseEffect: 000A25:Zenderal - Prophecy Armor Sets.esp
+  Data: {}

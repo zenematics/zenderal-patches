@@ -1,5 +1,15 @@
 # ArpDismembering
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Arp Dismembering.esp` + DF JSON + generated limb meshes (not committed)
+- **Block:** `0x800–0x818`
+
+Arps drop limbs cut from the bodies they render: `Enderal Arp` (`Enderal - Arp.esp`) overrides all 7 Falmer body ARMAs with Enderal's swamp-race meshes (dark skin, red eyes, green dreads), so DF's pale Falmer limbs never matched. 25 limbs (5 per body: 2 forearms, 2 calves, head with eyes/hair) from the winning `swamp_hunter`/`_warrior`/`_v2`/`_v4`/`swamp_shaman`, inside DF's naked male Falmer limb nifs; DF's Falmer caps. Ships DF's `OfficialCreaturePack_Falmer_DATA.json` at its own path with FalmerRace rebuilt (7 skins + ANY; flesh construct `149709` keeps DF's limbs): **the MO2 mod must outrank `DF - Official Creature Asset Pack`; plugin loads after `DF - Official Creature Pack.esp`.** Rerun tools 01→02 after Enderal Arp, a mesh override (PG Patcher, ETATU) or DF's pack changes. Generated. Verified in game (leg + head look right); one unexplained crash on a head cut, log lost
+
 - **Source:** `src/ArpDismembering/` (generated: `tools/01-build-arp-limbs.py` → `tools/arp-limbs.json` →
   `tools/02-build-arp-data.py` → `ArpDismemberingESP/` + `SKSE/DismemberingFramework/`)
 - **Ships:** MO2 mod `Zenderal - Arp Dismembering`, containing:

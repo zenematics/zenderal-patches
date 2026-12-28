@@ -1,0 +1,48 @@
+FormKey: 069D85:Skyrim.esm
+EditorID: _00E_Message_Infiltrator_P08_A_Pickpocket
+Description:
+  TargetLanguage: English
+  Value: While wearing a melee weapon the chance to be detected by enemies while sneaking is reduced by 12%%. Sneaking is 15%% more effective within 30 feet of someone and 30%% within 15 feet. When you enter a town, now and then a passer-by catches your eye. A golden glow marks them for 5 minutes, and they carry gold and valuables worth stealing (more with a higher Pickpocket skill). Rob or speak to the mark and another soon catches your eye, up to 4 more times. This happens at most once every 12 to 60 hours.
+Name:
+  TargetLanguage: English
+  Value: 'Infiltrator: Taschendieb'
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Unlock memory (1 memory point)
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      Perk: 069D38:Skyrim.esm
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      Perk: 069D39:Skyrim.esm
+  - MutagenObjectType: ConditionFloat
+    CompareOperator: GreaterThanOrEqualTo
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 05BCFA:Skyrim.esm
+    ComparisonValue: 1
+- Text:
+    TargetLanguage: English
+    Value: You already unlocked this memory!
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      Perk: 069D39:Skyrim.esm
+    ComparisonValue: 1
+- Text:
+    TargetLanguage: English
+    Value: Back
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      Perk: 069D39:Skyrim.esm

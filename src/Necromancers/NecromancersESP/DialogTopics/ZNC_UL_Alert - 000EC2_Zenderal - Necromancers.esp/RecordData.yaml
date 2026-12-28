@@ -1,0 +1,9 @@
+FormKey: 000EC2:Zenderal - Necromancers.esp
+EditorID: ZNC_UL_Alert
+Name:
+  TargetLanguage: English
+  Value: ZNC_UL_Alert
+Quest: 000EC0:Zenderal - Necromancers.esp
+Category: Detection
+Subtype: NormalToAlert
+SubtypeName: NOTA

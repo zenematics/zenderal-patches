@@ -1,5 +1,15 @@
 # MaceSpeed
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Mace Speed.esp`
+- **Block:** none
+
+1H maces Speed 0.8 → 0.9 (axe parity) on EGO's 22 winning records; other 4 list maces left alone. Rerun `tools/00`+`01` after EGO or a mace mod changes. Generated. Unverified in game
+
 - **Source:** `src/MaceSpeed/`
 - **Ships:** `Zenderal - Mace Speed.esp` (ESL; masters `Skyrim.esm`, `Update.esm`, FS, `Enderal SE - Gameplay Overhaul.esp`)
 - **FormID block:** none (22 overrides)

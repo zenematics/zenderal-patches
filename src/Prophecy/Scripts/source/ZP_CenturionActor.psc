@@ -13,6 +13,7 @@ FormList Property Gear Auto
 GlobalVariable Property Duration Auto
 Sound Property EquipSound Auto
 FormList Property CenturionList Auto
+GlobalVariable Property Destroyed Auto     ; set at death: the next summon costs Spare Parts (ZP_CenturionPowerEffect)
 
 Bool busy
 
@@ -71,7 +72,11 @@ Event OnActivate(ObjectReference akActionRef)
 EndEvent
 
 Event OnDeath(Actor akKiller)
-	; a destroyed armor can be called again
+	; a destroyed armor can be called again, for Spare Parts (curator 2026-12-07)
+	If Destroyed
+		Destroyed.SetValue(1.0)
+	EndIf
+	Debug.Trace("[ZP Centurion] destroyed by " + akKiller)
 	If CenturionList.GetSize() > 0 && CenturionList.GetAt(0) == self
 		CenturionList.Revert()
 	EndIf

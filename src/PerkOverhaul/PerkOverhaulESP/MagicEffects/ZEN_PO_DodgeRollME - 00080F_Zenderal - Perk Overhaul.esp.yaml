@@ -1,0 +1,21 @@
+FormKey: 00080F:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_DodgeRollME
+Name:
+  TargetLanguage: English
+  Value: Dodge Roll
+Flags:
+- NoHitEvent
+- NoArea
+- HideInUI
+- NoHitEffect
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+DualCastScale: 1
+PerkToApply: 000810:Zenderal - Perk Overhaul.esp
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''

@@ -1,0 +1,66 @@
+FormKey: 009906:Skyrim.esm
+EditorID: CapitalCityBar01
+Name:
+  TargetLanguage: English
+  Value: Ark, The Fat Leoran
+Flags:
+- IsInteriorCell
+- PublicArea
+Lighting:
+  AmbientColor: '#00342921'
+  DirectionalColor: '#00322823'
+  FogNearColor: '#00595F66'
+  FogFar: 5000
+  DirectionalRotationZ: 90
+  FogClipDistance: 5000
+  FogPower: 0.7
+  AmbientColors:
+    DirectionalXPlus: '#00392922'
+    DirectionalXMinus: '#002E291F'
+    DirectionalYPlus: '#00342A21'
+    DirectionalYMinus: '#00342721'
+    DirectionalZPlus: '#0018130E'
+    DirectionalZMinus: '#004F3E33'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#00595F66'
+  FogMax: 0.8
+  LightFadeBegin: 100
+  LightFadeEnd: 50000
+LightingTemplate: 06AB01:Skyrim.esm
+WaterHeight: 0
+Location: 14C077:Skyrim.esm
+Owner: 0A8D13:Skyrim.esm
+Music: 10486D:Skyrim.esm
+ImageSpace: 0ABDB4:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedNpc
+  FormKey: 000998:Zenderal - Pathless Hand.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000980:Zenderal - Pathless Hand.esp
+  LinkedReferences:
+  - Reference: 00CE5B:Skyrim.esm
+  Placement:
+    Position: -1090.0, -1000.0, 1.0
+    Rotation: 0, 0, 1.570796
+Temporary:
+- MutagenObjectType: PlacedObject
+  FormKey: 000999:Zenderal - Pathless Hand.esp
+  Base: 0C2A01:Skyrim.esm
+  Placement:
+    Position: -1116.2, -857.6, 0.99
+    Rotation: 0, 0, 3.236544
+- MutagenObjectType: PlacedObject
+  FormKey: 00099A:Zenderal - Pathless Hand.esp
+  Base: 02D847:Skyrim.esm
+  Placement:
+    Position: -1095.0, -972.0, 56.7
+    Rotation: 0, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 00099B:Zenderal - Pathless Hand.esp
+  Base: 07B8C5:Skyrim.esm
+  Placement:
+    Position: -1095.0, -972.0, 163.7
+    Rotation: 0, 0, 0

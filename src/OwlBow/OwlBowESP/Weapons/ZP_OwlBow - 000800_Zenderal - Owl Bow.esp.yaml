@@ -24,7 +24,7 @@ ObjectBounds:
   Second: 7, 63, 4
 Name:
   TargetLanguage: English
-  Value: Snowveil
+  Value: Snowfall
 Model:
   File: Zenderal\OwlBow\OwlBow.nif
 ObjectEffect: 000804:Zenderal - Owl Bow.esp

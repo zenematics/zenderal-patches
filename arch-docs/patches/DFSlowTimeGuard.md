@@ -1,5 +1,15 @@
 # DFSlowTimeGuard
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `ZenDFSlowTimeGuard.dll`
+- **Block:** none
+
+Dismembering Framework's slow-mo reset (`SetGlobalTimeMultiplier(1.0)`) cancelled Seismic Stomp's SlowTime; re-registers that native so DF can't change time while the player has a SlowTime effect. Unverified in game
+
 - **Source:** `src/DFSlowTimeGuard/` (SKSE plugin, CommonLibSSE-NG, Address Library; `build.cmd`)
 - **Ships:** `SKSE/Plugins/ZenDFSlowTimeGuard.dll`, deployed as the MO2 mod `Zenderal - DF SlowTime Guard`
 - **Log:** `Documents/My Games/Skyrim Special Edition/SKSE/ZenDFSlowTimeGuard.log` (this machine: under `OneDrive/Documents`)

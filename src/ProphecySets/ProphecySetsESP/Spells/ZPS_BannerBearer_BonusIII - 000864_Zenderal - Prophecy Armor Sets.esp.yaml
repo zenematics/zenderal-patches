@@ -1,0 +1,17 @@
+FormKey: 000864:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_BannerBearer_BonusIII
+Name:
+  TargetLanguage: English
+  Value: 'Banner-Bearer: Set Bonus (III)'
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'While 3 or more enemies are near you in combat, your melee attacks do 10% more damage.'
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Ability
+CastType: ConstantEffect
+Effects:
+- BaseEffect: 000866:Zenderal - Prophecy Armor Sets.esp
+  Data: {}

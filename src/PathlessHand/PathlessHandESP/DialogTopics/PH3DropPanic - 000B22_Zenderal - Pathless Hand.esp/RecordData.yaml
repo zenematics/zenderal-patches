@@ -1,0 +1,8 @@
+FormKey: 000B22:Zenderal - Pathless Hand.esp
+EditorID: PH3DropPanic
+Name:
+  TargetLanguage: English
+  Value: 'I''m dropping the pocket-picking job.'
+Branch: 000B21:Zenderal - Pathless Hand.esp
+Quest: 0009A0:Zenderal - Pathless Hand.esp
+SubtypeName: CUST

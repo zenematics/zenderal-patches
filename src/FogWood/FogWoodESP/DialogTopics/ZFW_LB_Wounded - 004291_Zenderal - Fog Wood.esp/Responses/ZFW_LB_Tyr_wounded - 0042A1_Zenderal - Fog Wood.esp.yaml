@@ -1,0 +1,28 @@
+FormKey: 0042A1:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_Tyr_wounded
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Blood? From this shape? The fog is thorough... Standards! Hold the line!'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 004220:Zenderal - Fog Wood.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 004200:Zenderal - Fog Wood.esp
+  ComparisonValue: 2

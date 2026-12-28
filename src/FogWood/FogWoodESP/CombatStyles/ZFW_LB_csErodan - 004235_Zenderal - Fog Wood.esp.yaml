@@ -1,0 +1,38 @@
+FormKey: 004235:Zenderal - Fog Wood.esp
+EditorID: ZFW_LB_csErodan
+Version2: 4
+OffensiveMult: 1.0
+DefensiveMult: 0.15
+GroupOffensiveMult: 1.0
+EquipmentScoreMultMelee: 3.0
+EquipmentScoreMultMagic: 1.0
+EquipmentScoreMultRanged: 1.0
+EquipmentScoreMultShout: 1
+EquipmentScoreMultUnarmed: 1
+EquipmentScoreMultStaff: 1.0
+AvoidThreatChance: 0.0
+Melee:
+  AttackStaggeredMult: 2.43
+  PowerAttackStaggeredMult: 2.57
+  PowerAttackBlockingMult: 2.7
+  BashMult: 2.3
+  BashRecoilMult: 2.43
+  BashAttackMult: 1
+  BashPowerAttackMult: 1
+  SpecialAttackMult: 1.0
+CloseRange:
+  CircleMult: 0.0
+  FallbackMult: 0.0
+  FlankDistance: 0.1
+  StalkTime: 0.0
+LongRangeStrafeMult: 0.1
+Flight:
+  HoverChance: 0.33
+  DiveBombChance: 1
+  GroundAttackChance: 0.5
+  HoverTime: 0.5
+  GroundAttackTime: 0.5
+  PerchAttackChance: 0.5
+  PerchAttackTime: 0.5
+  FlyingAttackChance: 0.75
+Flags: []

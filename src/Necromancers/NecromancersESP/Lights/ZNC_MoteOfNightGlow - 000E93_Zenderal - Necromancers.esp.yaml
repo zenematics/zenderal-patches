@@ -1,0 +1,18 @@
+FormKey: 000E93:Zenderal - Necromancers.esp
+EditorID: ZNC_MoteOfNightGlow
+ObjectBounds:
+  First: -8, -8, -8
+  Second: 8, 8, 8
+Time: -1
+Radius: 200
+Color: '#00682A9A'
+Flags:
+- Dynamic
+- Flicker
+FalloffExponent: 1
+FOV: 90
+NearClip: 2.7052
+FlickerPeriod: 1.2
+FlickerIntensityAmplitude: 0.2
+FlickerMovementAmplitude: 2
+FadeValue: 1

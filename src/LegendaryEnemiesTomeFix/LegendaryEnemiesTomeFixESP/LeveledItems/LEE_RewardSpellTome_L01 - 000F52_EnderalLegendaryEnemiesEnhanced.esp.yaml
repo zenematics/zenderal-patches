@@ -1,0 +1,117 @@
+FormKey: 000F52:EnderalLegendaryEnemiesEnhanced.esp
+EditorID: LEE_RewardSpellTome_L01
+Flags:
+- CalculateFromAllLevelsLessThanOrEqualPlayer
+Entries:
+- Data:
+    Level: 1
+    Reference: 02A426:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 031E11:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 043259:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 044F09:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 044F13:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 045DC2:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 04DC92:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 04DC93:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 04DF91:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 051529:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0672AA:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0672AB:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0725EF:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 085662:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0E426B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0E426D:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0E7678:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0F7692:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0F769A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 112679:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 11A510:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 11C38C:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 11C38E:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 135728:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13572B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137449:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137982:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137987:Skyrim.esm
+    Count: 1

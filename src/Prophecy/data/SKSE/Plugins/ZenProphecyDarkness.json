@@ -110,5 +110,10 @@
   "procPlugin": "Triumvirate - Mage Archetypes.esp",
   "procId": "31C5BE",
   "ticksPerPoint": 4
+ },
+ "set": {
+  "global": "000B7E",
+  "pieces": 4,
+  "gatherMult": 1.5
  }
 }

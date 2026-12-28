@@ -16,3 +16,13 @@ Effects:
 - BaseEffect: 01CEA7:Skyrim.esm
   Data:
     Magnitude: 15.0
+- BaseEffect: 01CEA7:Skyrim.esm
+  Data:
+    Magnitude: 15.0
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    CompareOperator: GreaterThanOrEqualTo
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 000B7D:Zenderal - Prophecy.esp
+    ComparisonValue: 4

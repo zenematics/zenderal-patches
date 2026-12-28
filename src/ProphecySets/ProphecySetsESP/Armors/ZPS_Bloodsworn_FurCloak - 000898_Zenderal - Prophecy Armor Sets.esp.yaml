@@ -1,0 +1,27 @@
+FormKey: 000898:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_Bloodsworn_FurCloak
+Name:
+  TargetLanguage: English
+  Value: '(Set of the Bloodsworn) Fur Cloak of the Bloodsworn'
+WorldModel:
+  Male:
+    Model:
+      File: Boar hunter armor\Boar hunter cloak_GND.nif
+      Data: 0x020000000000000000000000
+BodyTemplate:
+  FirstPersonFlags:
+  - 0x10000
+  ActsLike44: True
+  ArmorType: Clothing
+Race: 000019:Skyrim.esm
+Keywords:
+- 06BBE8:Skyrim.esm
+- 08F95B:Skyrim.esm
+- 0C27BD:Skyrim.esm
+Description:
+  TargetLanguage: English
+Armature:
+- 000888:Zenderal - Prophecy Armor Sets.esp
+Value: 300
+Weight: 1
+ArmorRating: 0

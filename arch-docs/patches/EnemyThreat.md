@@ -1,11 +1,22 @@
 # EnemyThreat
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Enemy Threat.esp` + 2 scripts + SPID ini
+- **Block:** `0x800–0x80E`
+
+Curator's request (2026-11-13): mid/endgame difficulty against Prophecy's power. SPID: every NPC gets a perk that, once the player has earned Prophecy points (`ZP_ProphecyPointsEarned`), makes hostile/in-combat non-teammates deal up to +25% and take up to −30% damage (30 points, steps of 3); every `ActorTypeBoss` NPC (91, all on their own record) takes half damage, deals +30%, has 3× poise (CPR reads the target's `ModIncomingStagger`), and after each stagger gets 5 s of Prophecy's keyword `ZP_StaggerLockout 0xB4C` (poise ×0; Prophecy's 10 stagger effects and EGO's power-attack `XionStagger 001D16`, which this **owns**, refuse it); at half health once: enrage, a harmless roar that staggers the player and followers, 2 adds of its kind (77 bosses; not scripted kills, never in the Fog Wood arena). **Masters EGO + Prophecy, load after both.** Ticked in Ultra + co-op. The phase fired 2-3 times per boss (a flurry of hits all passed `OnHit`'s guard, natives between check and set); `busy` is set first since 2026-12-07. Generated (`tools/01`, `02-verify`). Unverified in game
+
 - **Source:** `src/EnemyThreat/` (generated: `tools/01-build-enemy-threat.py`, reader `tools/_npcs.py`, check
   `tools/02-verify.py`; scripts `Scripts/source/ZET_BossEffect.psc`, `ZET_StaggerWatchEffect.psc`; SPID config
   `spid/Zenderal - Enemy Threat_DISTR.ini`; the boss → add table it picked: `tools/boss-adds.json`)
 - **Ships:** `Zenderal - Enemy Threat.esp` (ESL, HEDR 1.7) + 2 scripts + `Zenderal - Enemy Threat_DISTR.ini` at the
   archive root. Masters Skyrim, Update, FS, **EGO** and **Zenderal - Prophecy.esp**: load after both. Deployed
-  2026-11-13 as its own MO2 mod `Zenderal - Enemy Threat` (Wabbajack `NoMatchInclude`); **not ticked yet**.
+  2026-11-13 as its own MO2 mod `Zenderal - Enemy Threat` (Wabbajack `NoMatchInclude`); ticked in Ultra and the co-op
+  profile (it ran in the 2026-12-07 Necromancers fight logs).
 - **FormID block:** `0x800–0x80E`
 - **Owns:** EGO's `XionStagger 001D16` (the stagger every player power-attack hit casts, via `XionPowerStagger
   001DBD`): EGO's record verbatim + one condition.
@@ -65,7 +76,7 @@ Darkhand and Ea; our [`UndeadCreaturesReplacerEGO`](UndeadCreaturesReplacerEGO.m
 | +30% damage dealt | `ModAttackDamage` ×1.3, `ModSpellMagnitude` ×1.3 (damage keywords) |
 | 3× poise | `ModIncomingStagger` ×⅓. Chocolate Poise Reforged sets every hit's vanilla stagger to 0 and multiplies its poise damage by the attacker's entry point 34 (ModTargetStagger) and the **target's 33 (ModIncomingStagger)** (`PoiseAV.cpp`, `HitEventHandler.cpp`, `ActiveEffectHandler.cpp` on GitHub `BlessingS91/Chocolate-Poise-Reforged`) |
 | Not stun-lockable | `ZET_BossAbility`'s second effect `ZET_StaggerWatchEffect 0x804` has the condition `IsStaggered == 1`; each time it turns on it casts `ZET_StaggerLockout 0x805` (5 s of `0x806`, keyword `ZP_StaggerLockout`). While it lasts: `ModIncomingStagger` ×0 (no Chocolate Poise break), and every Prophecy Stagger effect and EGO's `XionStagger 001D16` refuse the target (`HasMagicEffectKeyword ZP_StaggerLockout == 0`, put FIRST so it ANDs with any OR group) |
-| Phase 2 at half health, once | `ZET_BossEffect 0x803` (`ZET_BossEffect.psc`, `OnHit`, guarded against overlapping hits): rank 1 in `ZET_BossPhaseFaction 0x80C`, then enrage + roar + adds. Later hits only renew an expired enrage |
+| Phase 2 at half health, once | `ZET_BossEffect 0x803` (`ZET_BossEffect.psc`, `OnHit`, guarded against overlapping hits: the flag is set before any native call, see below): rank 1 in `ZET_BossPhaseFaction 0x80C`, then enrage + roar + adds. Later hits only renew an expired enrage |
 | Enrage | `ZET_Enrage 0x807`: 600 s of `ZET_EnrageEffect 0x808`, SpeedMult +25 with Enderal's own `_00E_UpdateSpeedmult` (the shape of `_00E_A1_QyraiStanceSpeedMEHidden 067247`), Enderal's Rage-class `_00E_FuryFXShader 07FA6E`; the perk adds ×1.2 damage while it is on (`HasMagicEffect`) |
 | Roar | `ZET_RoarExplosion 0x80B` = Enderal's `_00E_A2_PrimalForceExp 066898` (Rage class) without its enchantment, screen effect (no screen flashes, curator's taste) or force; then `ZET_RoarStagger 0x809` (a copy of `StaggerAttackFFContact 07809B`, magnitude 0.75) on the player and PO3 `GetPlayerFollowers()` within 600 units |
 | Adds | 2 of `ZET_AddBases[i]` where `ZET_AddBosses[i]` is the boss's base, `PlaceAtMe` at the boss, `StartCombat` on its target. Skipped inside the Fog Wood arena (`ZFW_ArenaFaction 0x806` looked up at runtime: the arena tracks and sweeps only its own spawns) |
@@ -98,6 +109,16 @@ Colossus, Crystal Widow, Aura Thief). They still get everything else.
 At 30 points a boss takes ×0.5 × 0.7 = **×0.35** damage and deals ×1.3 × 1.25 = ×1.63 (×1.95 enraged), on top of
 EGO's Normal ×1.6 to the player. That is the chosen strength; tune the constants at the top of `tools/01`.
 
+## The repeated enrage (fixed 2026-12-07)
+
+The Papyrus log of a Necromancers test showed Zen enraged twice and a Second of the Unsent three times inside the same
+second, each time with its roar (and, where the table has one, its adds). `OnHit` runs on its own thread for every hit,
+and the old guard read `busy`, then called `IsDead()` and `GetActorValuePercentage()` before setting it. A native call
+releases the script's lock, so every hit of a flurry passed the check before the first one set the flag. Now `busy` is
+set straight after the check, with no call in between, and the health test runs behind it (clearing the flag on the way
+out). The rule holds for any Papyrus guard: check and set with nothing that yields between them. Unverified in game:
+look for one `[ZET boss] ... enraged at` per boss.
+
 ## Not covered (by design or open)
 
 - Stagger effects from other mods (Apocalypse/Triumvirate/Kittytails spells, shouts) are not guarded. Only Prophecy's
@@ -110,7 +131,7 @@ EGO's Normal ×1.6 to the player. That is the chosen strength; tune the constant
 
 ## Testing checklist
 
-1. Tick `Zenderal - Enemy Threat` in MO2; plugin after `Zenderal - Prophecy.esp` (Patch Collection) and EGO.
+1. `Zenderal - Enemy Threat` ticked in MO2 (done); plugin after `Zenderal - Prophecy.esp` (Patch Collection) and EGO.
 2. `po3_SpellPerkItemDistributor.log`: `ZET_ScalingPerk` registered; `ZET_BossPerk` and `ZET_BossAbility` on ~91
    bases (the boss lines).
 3. A mid-game boss (e.g. a Darkhand, level 33–37): at half health the Fury shader, the roar (player staggers), two

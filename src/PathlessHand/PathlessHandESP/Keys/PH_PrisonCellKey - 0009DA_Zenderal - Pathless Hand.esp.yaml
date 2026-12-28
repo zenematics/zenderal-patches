@@ -1,0 +1,12 @@
+FormKey: 0009DA:Zenderal - Pathless Hand.esp
+EditorID: PH_PrisonCellKey
+Name:
+  TargetLanguage: English
+  Value: 'Ark Prison Key, East Cell'
+Model:
+  File: Clutter\Key01.nif
+  Data: 0x020000000000000000000000
+PickUpSound: 03ED75:Skyrim.esm
+PutDownSound: 03ED78:Skyrim.esm
+Keywords:
+- 0914EF:Skyrim.esm

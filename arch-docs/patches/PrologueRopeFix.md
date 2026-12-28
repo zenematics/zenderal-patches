@@ -1,5 +1,15 @@
 # PrologueRopeFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** recompiled `_00E_MQP02_RopeSC`
+- **Block:** none
+
+Prologue ship, "Find a rope" (MQP02): the rope makes the player AI-driven for scene `07BBCF` (walk to crate `07BB5A`, levitate, dash, knockout = stage 80); a player froze there (report 2026-11-13). No plugin touches any of it (Ultra scan). Watchdog on the rope: logs `[ZP MQP02 rope]` each step, moves a walk that never arrives onto the marker after 20 s, finishes SureAI's dash/knockout if the stage-75 `SplineTranslateTo` chain stalls. Cause unknown (IC BodyBumper suspected). Forked from SureAI's source; live copy in Patch Collection. Unverified in game
+
 **Ships:** recompiled `Scripts/_00E_MQP02_RopeSC.pex` (+ source), script-only. The live copy is in
 `Zenderal - Patch Collection`. **Status:** built and deployed 2026-11-13; compiles clean, same 2
 properties as base Enderal's script (`MQP02`, `MQP02_SC4_VeiledWomanAppears`). **Unverified in game.

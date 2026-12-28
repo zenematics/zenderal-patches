@@ -1,0 +1,53 @@
+diff --git a/src/main.cpp b/src/main.cpp
+index 9dca699..11d7ca8 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -25,8 +25,7 @@ static void SKSEMessageHandler(SKSE::MessagingInterface::Message *a_message) {
+   }
+ }
+ 
+-extern "C" DLLEXPORT bool SKSEAPI
+-SKSEPlugin_Load(const SKSE::LoadInterface *a_skse) {
++SKSEPluginLoad(const SKSE::LoadInterface *a_skse) {
+   REL::Module::reset();
+ 
+   auto *messaging = reinterpret_cast<SKSE::MessagingInterface *>(
+diff --git a/src/ui/MenuHost.cpp b/src/ui/MenuHost.cpp
+index f535bb4..fd2af49 100644
+--- a/src/ui/MenuHost.cpp
++++ b/src/ui/MenuHost.cpp
+@@ -3,23 +3,6 @@
+ #include "Hooks.h"
+ #include "Menu.h"
+ 
+-namespace RE {
+-class GFxCharEvent : public RE::GFxEvent {
+-public:
+-  GFxCharEvent() = default;
+-
+-  explicit GFxCharEvent(std::uint32_t a_wcharCode,
+-                        std::uint8_t a_keyboardIndex = 0)
+-      : GFxEvent(EventType::kCharEvent), wcharCode(a_wcharCode),
+-        keyboardIndex(a_keyboardIndex) {}
+-
+-  std::uint32_t wcharCode{};
+-  std::uint32_t keyboardIndex{};
+-};
+-
+-static_assert(sizeof(GFxCharEvent) == 0x0C);
+-} // namespace RE
+-
+ namespace {
+ [[nodiscard]] bool IsTextInputCharacter(const std::uint32_t a_codePoint) {
+   return a_codePoint >= 0x20U && a_codePoint != 0x7FU;
+@@ -114,8 +97,8 @@ void OnKeyEvent(const RE::GFxEvent *a_event, bool a_down) {
+ void OnCharEvent(const RE::GFxEvent *a_event) {
+   const auto *charEvent = reinterpret_cast<const RE::GFxCharEvent *>(a_event);
+   auto &io = ImGui::GetIO();
+-  if (io.WantTextInput && IsTextInputCharacter(charEvent->wcharCode)) {
+-    io.AddInputCharacter(charEvent->wcharCode);
++  if (io.WantTextInput && IsTextInputCharacter(charEvent->wCharCode)) {
++    io.AddInputCharacter(charEvent->wCharCode);
+   }
+ }
+ 

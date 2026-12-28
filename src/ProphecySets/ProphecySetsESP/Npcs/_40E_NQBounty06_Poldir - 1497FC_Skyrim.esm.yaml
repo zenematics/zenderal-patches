@@ -1,0 +1,210 @@
+FormKey: 1497FC:Skyrim.esm
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
+EditorID: _40E_NQBounty06_Poldir
+SkyrimMajorRecordFlags:
+- Compressed
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _00E_CombatSoundtrackScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_Music_Combat_Regular
+      Object: 0773F1:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ActorTypeBoss
+      Object: 090CA9:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerLevel
+      Object: 012595:Skyrim.esm
+  - Name: _00E_DeadBodyCleanupScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_DeathContainer
+      Object: 046D86:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_NPCDumpMarker
+      Object: 13458F:Skyrim.esm
+  - Name: _00E_EPOnDeath
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BlameSpellKeyword
+      Object: 05BD16:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: EPFaction
+      Object: 039DCE:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerRef
+      Object: 000014:Skyrim.esm
+    - MutagenObjectType: ScriptIntProperty
+      Name: RewardExp
+      Data: 360
+ObjectBounds:
+  First: -22, -14, 0
+  Second: 22, 14, 128
+Configuration:
+  Flags:
+  - Essential
+  - Unique
+  MagickaOffset: 450
+  StaminaOffset: 160
+  Level:
+    MutagenObjectType: NpcLevel
+    Level: 40
+  SpeedMultiplier: 100
+  DispositionBase: 35
+  HealthOffset: 575
+Factions:
+- Faction: 014C6F:Skyrim.esm
+  Fluff: 0x000000
+- Faction: 03C755:Skyrim.esm
+  Fluff: 0x000000
+- Faction: 139A1F:Skyrim.esm
+  Fluff: 0x000000
+DeathItem: 000BC6:Zenderal - Prophecy Armor Sets.esp
+Voice: 09843B:Skyrim.esm
+Race: 013743:Skyrim.esm
+ActorEffect:
+- 001F30:Enderal SE - Gameplay Overhaul.esp
+- 045F9C:Skyrim.esm
+- 0BB969:Skyrim.esm
+- 101064:Skyrim.esm
+AttackRace: 013743:Skyrim.esm
+Perks:
+- Perk: 001D7F:Enderal SE - Gameplay Overhaul.esp
+  Rank: 1
+  Fluff: 0x000000
+Items:
+- Item:
+    Item: 001F42:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Item:
+    Item: 00000F:Skyrim.esm
+    Count: 33
+- Item:
+    Item: 091ECC:Skyrim.esm
+    Count: 1
+AIData:
+  Aggression: Aggressive
+  Confidence: Foolhardy
+  EnergyLevel: 100
+  Responsibility: NoCrime
+  Assistance: HelpsAllies
+  AggroRadiusBehavior: True
+  Attack: 1200
+Keywords:
+- 090CA9:Skyrim.esm
+Class: 01CE14:Skyrim.esm
+Name:
+  TargetLanguage: English
+  Value: Poldir
+PlayerSkills:
+  SkillValues:
+  - Key: OneHanded
+    Value: 5
+  - Key: TwoHanded
+    Value: 5
+  - Key: Archery
+    Value: 5
+  - Key: Block
+    Value: 5
+  - Key: Smithing
+    Value: 5
+  - Key: HeavyArmor
+    Value: 5
+  - Key: LightArmor
+    Value: 5
+  - Key: Pickpocket
+    Value: 5
+  - Key: Lockpicking
+    Value: 5
+  - Key: Sneak
+    Value: 5
+  - Key: Alchemy
+    Value: 5
+  - Key: Speech
+    Value: 5
+  - Key: Alteration
+    Value: 10
+  - Key: Conjuration
+    Value: 10
+  - Key: Destruction
+    Value: 10
+  - Key: Illusion
+    Value: 15
+  - Key: Restoration
+    Value: 10
+  - Key: Enchanting
+    Value: 10
+  SkillOffsets:
+  - Key: OneHanded
+    Value: 0
+  - Key: TwoHanded
+    Value: 0
+  - Key: Archery
+    Value: 0
+  - Key: Block
+    Value: 0
+  - Key: Smithing
+    Value: 0
+  - Key: HeavyArmor
+    Value: 0
+  - Key: LightArmor
+    Value: 0
+  - Key: Pickpocket
+    Value: 0
+  - Key: Lockpicking
+    Value: 0
+  - Key: Sneak
+    Value: 0
+  - Key: Alchemy
+    Value: 0
+  - Key: Speech
+    Value: 0
+  - Key: Alteration
+    Value: 50
+  - Key: Conjuration
+    Value: 90
+  - Key: Destruction
+    Value: 65
+  - Key: Illusion
+    Value: 50
+  - Key: Restoration
+    Value: 50
+  - Key: Enchanting
+    Value: 0
+  Health: 330
+  Magicka: 225
+  Stamina: 150
+  GearedUpWeapons: 1
+HeadParts:
+- 0CDCBE:Skyrim.esm
+- 0EC3B3:Skyrim.esm
+- 0F6F80:Skyrim.esm
+HairColor: 0A0437:Skyrim.esm
+CombatStyle: 044CD0:Skyrim.esm
+NAM5: 255
+Height: 1
+Weight: 50
+SoundLevel: Normal
+DefaultOutfit: 001E50:Enderal SE - Gameplay Overhaul.esp
+DefaultPackageList: 021E81:Skyrim.esm
+HeadTexture: 0F204A:Skyrim.esm
+TextureLighting: '#006D653D'
+FaceMorph:
+  CheeksUpVsDown: 0.4
+  EyesInVsOut: 0.4
+  BrowsInVsOut: -0.4
+  BrowsForwardVsBack: 0.8
+  ChinUpVsDown: -0.4
+  EyesForwardVsBack: -0.4
+FaceParts:
+  Eyes: 36
+  Mouth: 15
+TintLayers:
+- Index: 1
+  Color: '#006D653D'
+  InterpolationValue: 1
+  Preset: 59
+MajorFlags:
+- 0x40000

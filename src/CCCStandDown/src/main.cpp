@@ -22,7 +22,7 @@
 // on the main thread, where SmoothCam accepts them (it answers BadThread elsewhere) and where CCC makes its own.
 
 SKSEPluginInfo(
-	.Version = REL::Version{ 1, 2, 2, 0 },
+	.Version = REL::Version{ 1, 4, 1, 0 },
 	.Name = "ZenCCCStandDown"sv,
 	.Author = "Zenderal"sv,
 	.StructCompatibility = SKSE::StructCompatibility::Independent,
@@ -193,10 +193,193 @@ namespace
 		}
 	}
 
+	// 1.3.0: the prologue stays in first person (2026-12-07). Players were put in third person on the ship
+	// before the race menu, showing Enderal's placeholder male (curator; Skycap: the first-person key then
+	// "zooms in slightly and deletes the head"), and the race menu also hands the camera back in third person
+	// (trace: engine camera 9 on the first frame after it closed). The cause before the menu is not traced yet:
+	// every engine camera-state change before character creation is logged, and while the game runs (no menu
+	// open) a third-person camera is put back in first person - logged each time, so the next log names it.
+	// Once more on the frame character creation ends, if this session saw the prologue.
+	bool          g_sawChargen{ false };
+	bool          g_firstPersonPrologue{ true };
+	std::uint32_t g_lastCamState{ 0xFFFFFFFF };
+	std::uint32_t g_forced{ 0 };
+
+	// The cause, found 2026-12-07: Immersive Equipping Animations' player alias (IDA_Dress_Ref_AliasScript,
+	// OnObjectEquipped) calls Game.ForceThirdPerson() to show a dressing animation whenever something is
+	// equipped in first person. The ship scene dresses the placeholder, so it forced third person there, and
+	// Improved Camera turned that into its headless head camera (curator's screenshot, Rocio's lines). Its
+	// two switches, EnableAnimation and F_EnableAnimation, are held at 0 before character creation and set
+	// back to 1 (the plugin's default) when it ends in a session that saw the prologue. Nothing in that mod
+	// is edited.
+	constexpr std::string_view kIEAPlugin = "Immersive Equipping Animations.esp"sv;
+	constexpr RE::FormID        kIEAGlobals[] = { 0x806, 0xD71 };  // EnableAnimation, F_EnableAnimation
+
+	void SetEquipAnimations(bool a_on)
+	{
+		auto* dh = RE::TESDataHandler::GetSingleton();
+		if (!dh) {
+			return;
+		}
+		for (const auto id : kIEAGlobals) {
+			auto* glob = dh->LookupForm<RE::TESGlobal>(id, kIEAPlugin);
+			if (!glob) {
+				continue;
+			}
+			const float want = a_on ? 1.0f : 0.0f;
+			if (glob->value != want) {
+				glob->value = want;
+				if (g_log) {
+					SKSE::log::info("Immersive Equipping Animations {} {} ({})", glob->GetFormEditorID(),
+						a_on ? "back on after character creation" : "off before character creation", want);
+				}
+			}
+		}
+	}
+
+	void KeepFirstPersonInPrologue(bool a_beforeChargen)
+	{
+		auto* camera = RE::PlayerCamera::GetSingleton();
+		if (!camera || !camera->currentState) {
+			return;
+		}
+		const auto state = static_cast<std::uint32_t>(camera->currentState->id);
+		// 1.4.0: logged for the whole ship quest (MQP02 running), not only before character creation, with what
+		// the player was doing: the curator saw third person from Sirius's line before the fight until the charge,
+		// in a window where every HUD-driven trace was blind.
+		const auto* mqp02 = RE::TESForm::LookupByID<RE::TESQuest>(kMQP02);
+		const bool  onShip = mqp02 && mqp02->IsEnabled() && !mqp02->IsStopping() && !mqp02->IsCompleted();
+		if ((a_beforeChargen || onShip) && state != g_lastCamState && g_log) {
+			auto*       player = RE::PlayerCharacter::GetSingleton();
+			auto*       ui = RE::UI::GetSingleton();
+			std::string menus;
+			if (ui) {
+				for (const auto name : { RE::DialogueMenu::MENU_NAME, RE::RaceSexMenu::MENU_NAME, RE::LoadingMenu::MENU_NAME, RE::FaderMenu::MENU_NAME }) {
+					if (ui->IsMenuOpen(name)) {
+						menus += std::format(" {}", name);
+					}
+				}
+			}
+			SKSE::log::info("Prologue: engine camera state {} -> {} (MQP02 stage {}, sneaking {}, weapon state {}, controls move {} look {} pov {}, menus:{})",
+				g_lastCamState, state, mqp02 ? mqp02->GetCurrentStageID() : 0,
+				player ? player->IsSneaking() : false,
+				player ? static_cast<int>(player->AsActorState()->GetWeaponState()) : -1,
+				RE::ControlMap::GetSingleton() ? RE::ControlMap::GetSingleton()->IsMovementControlsEnabled() : false,
+				RE::ControlMap::GetSingleton() ? RE::ControlMap::GetSingleton()->IsLookingControlsEnabled() : false,
+				RE::ControlMap::GetSingleton() ? RE::ControlMap::GetSingleton()->IsPOVSwitchControlsEnabled() : false,
+				menus.empty() ? " none" : menus);
+		}
+		g_lastCamState = state;
+		if (!g_firstPersonPrologue) {
+			return;
+		}
+		const bool justDone = !a_beforeChargen && std::exchange(g_sawChargen, false);
+		if (justDone && g_log) {
+			if (auto* pc = RE::PlayerCharacter::GetSingleton()) {
+				const auto pos = pc->GetPosition();
+				SKSE::log::info("Character creation done; player at ({:.1f}, {:.1f}, {:.1f})", pos.x, pos.y, pos.z);
+			}
+		}
+		if (a_beforeChargen) {
+			g_sawChargen = true;
+		}
+		if (a_beforeChargen) {
+			SetEquipAnimations(false);
+		} else if (justDone) {
+			SetEquipAnimations(true);
+		}
+		// The per-frame switch back to first person was removed the same day: during the ship's wake-up idles
+		// (TG05_Knockout / TG05_GetUp) the engine held third person with no script call, the switch never stuck
+		// (#600 in 10 s) and broke the get-up, so the race menu opened on a player still lying in the wall.
+		// Only the one switch when the race menu closes is kept.
+		if (!justDone) {
+			return;
+		}
+		if (!camera->IsInThirdPerson()) {
+			return;
+		}
+		if (auto* ui = RE::UI::GetSingleton(); ui && (ui->GameIsPaused() || ui->IsMenuOpen(RE::RaceSexMenu::MENU_NAME))) {
+			return;
+		}
+		camera->ForceFirstPerson();
+		++g_forced;
+		if (g_log && (g_forced <= 20 || g_forced % 600 == 0)) {
+			SKSE::log::info("{}: the camera was in third person, back to first person (#{})",
+				"Character creation done", g_forced);
+		}
+	}
+
+	// 1.4.0: where the race menu opens (2026-12-07, curator: "the placement of where the character is, is the
+	// issue"). WakeUp() moves the player to MQP02_D0_PlayerStartMarker 0775F8, in the cabin's corner, and the
+	// knock-out / get-up clips carry no root motion (animationdatasinglefile.txt, clips 841/842: translation
+	// 0 0 0), so the race menu opened with the character half inside the walls. While MQP02 is at stage 7
+	// (WakeUp running, the screen held black by FadeToBlackHOLDIMod), a player within 60 units of that marker is
+	// set down on SureAI's unused PlayerMoveToMarker 0775F2, 73 units out into the room toward Sirius (own height
+	// and heading kept). Once per session. The first build did it when the race menu opened, which never ran:
+	// PlayerCharacter::Update is not called while the race menu pauses the game.
+	// 1.4.1 (2026-12-07, curator: still half in the wall): 1.4.0's SetPosition moved only the reference, not the
+	// player's character controller; the race menu closed with the player at (300, -271), back near the corner
+	// (319, -283). Now a real MoveTo onto the marker (what WakeUp itself uses, controller included), and from
+	// stage 7 until the race menu opens (stage 15) the player is put back on it if they drift over 30 units
+	// (at most 3 times, each logged).
+	bool g_chargenSpot{ true };
+	bool g_chargenMoved{ false };
+	int  g_chargenReplaced{ 0 };
+
+	void MoveForChargen(RE::PlayerCharacter* a_player, bool a_beforeChargen)
+	{
+		if (!g_chargenSpot || !a_beforeChargen) {
+			return;
+		}
+		const auto* mqp02 = RE::TESForm::LookupByID<RE::TESQuest>(kMQP02);
+		const auto  stage = mqp02 ? mqp02->GetCurrentStageID() : 0;
+		if (stage < 7 || stage > 15) {
+			return;
+		}
+		auto* dh = RE::TESDataHandler::GetSingleton();
+		auto* start = dh ? dh->LookupForm<RE::TESObjectREFR>(0x0775F8, "Skyrim.esm"sv) : nullptr;
+		auto* spot = dh ? dh->LookupForm<RE::TESObjectREFR>(0x0775F2, "Skyrim.esm"sv) : nullptr;
+		if (!start || !spot) {
+			if (!g_chargenMoved) {
+				g_chargenMoved = true;
+				SKSE::log::info("Wake-up: a cabin marker is missing, the player is not moved");
+			}
+			return;
+		}
+		if (a_player->GetParentCell() != spot->GetParentCell()) {
+			return;
+		}
+		const auto  pos = a_player->GetPosition();
+		const auto  t = spot->GetPosition();
+		if (!g_chargenMoved) {
+			const auto s = start->GetPosition();
+			if (stage != 7 || std::hypot(pos.x - s.x, pos.y - s.y) > 60.0f) {
+				return;  // WakeUp has not moved the player to the corner marker yet
+			}
+			g_chargenMoved = true;
+			a_player->MoveTo(spot);
+			const auto now = a_player->GetPosition();
+			SKSE::log::info("Wake-up (screen black): player on the corner marker at ({:.1f}, {:.1f}, {:.1f}), moved to PlayerMoveToMarker ({:.1f}, {:.1f}, {:.1f}), now at ({:.1f}, {:.1f}, {:.1f})",
+				pos.x, pos.y, pos.z, t.x, t.y, t.z, now.x, now.y, now.z);
+			return;
+		}
+		const float d = std::hypot(pos.x - t.x, pos.y - t.y);
+		if (d <= 30.0f || g_chargenReplaced >= 3) {
+			return;
+		}
+		++g_chargenReplaced;
+		a_player->MoveTo(spot);
+		SKSE::log::info("Wake-up: player drifted {:.1f} units off the marker to ({:.1f}, {:.1f}, {:.1f}) at MQP02 stage {}, moved back (#{})",
+			d, pos.x, pos.y, pos.z, stage, g_chargenReplaced);
+	}
+
 	void Check(RE::PlayerCharacter* a_player)
 	{
 		const auto* camera = RE::PlayerCamera::GetSingleton();
-		if (g_hideBody && camera && camera->IsInFirstPerson() && !BeforeChargenReason().empty()) {
+		const bool  beforeChargen = !BeforeChargenReason().empty();
+		KeepFirstPersonInPrologue(beforeChargen);
+		MoveForChargen(a_player, beforeChargen);
+		if (g_hideBody && camera && camera->IsInFirstPerson() && beforeChargen) {
 			HideBody(a_player);
 		} else {
 			ShowBody();
@@ -288,15 +471,17 @@ namespace
 		g_beforeChargen = ReadIniInt(kIniPath, "General"sv, "BeforeChargen"sv, 1) != 0;
 		g_hideBody = ReadIniInt(kIniPath, "General"sv, "HideBodyBeforeChargen"sv, 1) != 0;
 		g_log = ReadIniInt(kIniPath, "General"sv, "Log"sv, 1) != 0;
-		SKSE::log::info("ScaleBelowPct={} AlphaBelowPct={} ChildRace={} BeforeChargen={} HideBodyBeforeChargen={} Log={}",
-			scalePct, alphaPct, g_childRace, g_beforeChargen, g_hideBody, g_log);
+		g_firstPersonPrologue = ReadIniInt(kIniPath, "General"sv, "FirstPersonInPrologue"sv, 1) != 0;
+		g_chargenSpot = ReadIniInt(kIniPath, "General"sv, "ChargenSpot"sv, 1) != 0;
+		SKSE::log::info("ScaleBelowPct={} AlphaBelowPct={} ChildRace={} BeforeChargen={} HideBodyBeforeChargen={} FirstPersonInPrologue={} Log={}",
+			scalePct, alphaPct, g_childRace, g_beforeChargen, g_hideBody, g_firstPersonPrologue, g_log);
 	}
 }
 
 SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse);
-	SKSE::log::info("ZenCCCStandDown 1.2.2 loading, runtime {}", REL::Module::get().version().string());
+	SKSE::log::info("ZenCCCStandDown 1.4.1 loading, runtime {}", REL::Module::get().version().string());
 	LoadSettings();
 
 	const auto* messaging = SKSE::GetMessagingInterface();

@@ -1,5 +1,15 @@
 # CastingBarAE
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `CastingBar.dll`
+- **Block:** none
+
+zax-ftw/CastingBar 3.0 (Apache-2.0) rebuilt for 1.7.104: the SKSE Menu Framework edition froze at load (its CommonLib reads Address Library formats 1–2; 1.7.104 is format 5, fatal box hidden behind the game). Re-adds the SMF page + per-widget layouts; hides with Ultimate Immersion Toggle (follows `HUD Menu` `_root._alpha`). Sort above Casting Bar (SWFs). Unverified in game
+
 - **Source:** `src/CastingBarAE/` — zax-ftw/CastingBar 3.0.0 (GitHub, Apache-2.0, `LICENSE` kept) + Zenderal changes;
   CommonLibSSE-NG from the repo-root `lib/`, `build.cmd`
 - **Ships:** `SKSE/Plugins/CastingBar.dll` (AE, Address Library), MO2 mod `Zenderal - Casting Bar AE`, sorted

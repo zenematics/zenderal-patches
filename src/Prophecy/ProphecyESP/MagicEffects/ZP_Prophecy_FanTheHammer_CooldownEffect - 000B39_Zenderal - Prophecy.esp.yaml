@@ -14,4 +14,4 @@ CastingSoundLevel: Silent
 Sounds: []
 Description:
   TargetLanguage: English
-  Value: 'Fan the Hammer can be used again in <dur> seconds.'
+  Value: "Fan the Hammer can be used again in <dur> seconds."

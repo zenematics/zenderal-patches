@@ -1,5 +1,15 @@
 # SuraClaymoreFix
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Sura Claymore Fix.esp`
+- **Block:** none
+
+**Owns** Sura's chest `05BCD7`; merges SureAI's duplicate Iron Claymore entry (suspected buy-4/sell-crash with Item Stacking Tweaks). Unverified in game
+
 - **Source:** `src/SuraClaymoreFix/`
 - **Ships:** `Zenderal - Sura Claymore Fix.esp`
 - **FormID block:** none (overrides only)

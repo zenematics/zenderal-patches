@@ -1,18 +1,20 @@
 {
   "schemaVersion": 1,
   "generatedBy": "MagicExtract (Mutagen.Bethesda.Skyrim 0.54.4, read-only)",
-  "extractedAt": "2026-12-04 21:31:31",
-  "requiresBees": false,
+  "extractedAt": "2026-11-29 14:51:47",
+  "requiresBees": true,
   "costModelEnabled": true,
   "counts": {
-    "spells": 3245,
-    "magicEffects": 4024,
-    "enchantments": 906,
-    "scrolls": 187,
+    "spells": 3336,
+    "magicEffects": 4126,
+    "enchantments": 915,
+    "scrolls": 188,
     "ingestibles": 418,
     "shouts": 75,
     "leveledSpells": 10,
     "gameSettings": 1734
   },
-  "warnings": []
+  "warnings": [
+    "runtime 1.7.104.0: HEDR 1.71 loads natively; BEES canary skipped (111 plugins at 1.71)"
+  ]
 }

@@ -1,11 +1,25 @@
 # Caldera
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Caldera.esp` + 4 `.pex` + its own mesh + shockwave ring + small-volcano mesh + 11 generated textures + the curator's 3 sounds (not committed), in Patch Collection
+- **Block:** `0x800–0x81E` (`0x812` retired)
+
+Curator's request (2026-11-16): unique 1H mace, a forge hammer with molten lava in its cracks. Pretty's Aeterna Mace (**Caenraes' Noble Armory: credit Caenraes**) minus its flanged head and long shaft; collar, grip, ring and pommel shortened x0.896 / thickened x1.268 to Craftsman Tools Replacer hammer01's proportions (**measured only: that mod forbids reuse**; the curator picked its sledge head and its handle's length and width), the hand still at the origin; pommel and collar recoloured to the head's dark iron in our copy of Noble's texture; a generated rounded sledge head (13.8 x 8.4 x 8.4) whose textures are painted from 3D fields (warped 3D Voronoi walls = cracks, so they cross every edge): dark iron, dark fissures, lava in a **glow map** (the Noble shader turned glow type 2, `Glow_Map` + `Own_Emit`). **Five head copies under nodes `ZP_CalderaTier0`-`4`**: tier 0 a whole head, no crack (own crack-free texture set; as found, and after an eruption), the cracks appear at the 2nd hit with lava, each tier more molten cracks, tier 4 = the curator's picked look (45% of the walls); the stub on top worn like the pommel (its texture patches); `SetNodeScale` shows one (Argent Verdict's mote pattern). Every hit burns (Enderal's Burning, 5/s for 6 s); **head flames grow with the charge** (2026-11-19, curator: "like Sunrise"): Sunrise's enchant art (`81D` + invisible carrier `81E` on Burning `804`, which Glow Be Gone's exclusion must name: StingAndRise `tools/03`) on the head as `CalderaFlames.nif`, its local-space particle system under node `ZP_CalderaFlames`, scaled by the tier script (0.001 = none, up to 1.0 at full); every 2 light-attack hits light a tier (8 a full charge, GLOB `807`, the curator's metal whoosh at full (`815`)); a power attack on a full charge **erupts**, hit or miss, for 20 Mana (curator: "add a mana cost to the power attack trigger and make it so you don't need to hit to trigger it"; the cracks' ability hears the swing, SKSE actor action 0 + PO3 `IsPowerAttacking`, and casts self spell `81B`/`81C`; the enchantment's hit is the fallback; no Mana = the charge kept), under the enemy swung at (nearest within 260 / 50 degrees) or 110 in front: Fire Storm's ring scaled to 350 (`80A`) + fire (22.5 + 0.45 per point of Elementalism) and a stagger to every enemy in it (`80B`-`80D`, never the player), and **Apocalypse's Volcano** there (`80E` Pyroclasm explosion placing `80F`, our copy of its controller `WB_VolcanoController2_Script`: 6 s, 450 units, lava bombs `810` at 7.5 + 0.19 per point; both damages set by the script with SKSE `SetNthEffectMagnitude`, records at Elementalism 50; curator: scale with Elementalism, then 25% less), and **five small volcanoes** round it, mainly for show (curator: "remove the fissure effect and instead add smaller volcanos scattered around"; the glowing cracked field `812` retired): Apocalypse's controller again (`816`) on its fountain at 0.4 (`817`, `tools/01` CalderaVent.nif from Apocalypse's BSA copy: scale on a child node, never the root; the world-space lava spray's speed and gravity scaled by hand), light `818`, 3-damage bombs `819` for 4 s, each 170-420 units out on its own ground ray (none over a drop); the curator's lava-river loop `813` plays once at the volcano (`81A`, `Sound.Play`/`StopInstance`). **All on the ground under the enemy**: `ZP_Aim.GroundBelow` (ZenProphecyRage.dll 1.11.0) casts a pathing-pick ray straight down (never actors; 1.12.0: stops only on terrain/statics, it once stopped 20 units above a dead goblin), because a power attack that kills or knocks the enemy down leaves a ragdoll whose position rides its body: the volcano rose at waist height (`ZP_Aim.LayOnGround`, 1.12.0's slope fit for the field, is no longer called). Reach 1.15 (curator: hit range a little short). Masters Apocalypse; needs PO3 and ZenProphecyRage.dll 1.12.0 + Prophecy's `ZP_Aim` (Patch Collection; without them the enemy's own height, flat). Mesh path in PGPatcher's blocklist. Enabled in Ultra after Argent Verdict. Not placed yet. Generated (`tools/01`, `02`). Unverified in game
+
 - **Source:** `src/Caldera/`
 - **Ships:** `Zenderal - Caldera.esp` + 4 scripts + its own meshes `meshes/Zenderal/Caldera/Caldera.nif` (both views),
-  `CalderaShockwave.nif` and `CalderaVent.nif` (the small volcanoes) + 3 sounds (the curator's own files, `tools/03`,
+  `CalderaShockwave.nif`, `CalderaVent.nif` (the small volcanoes) and `CalderaFlames.nif` (the head's flames,
+  enchant art) + 3 sounds (the curator's own files, `tools/03`,
   not committed) + 11 generated textures (`textures/Zenderal/Caldera/Caldera_d`, `_n`, `_g0`..`_g4`,
   `Caldera_clean_d`, `_n`, `CalderaHandle_d`, `_m`; not committed), inside **Zenderal - Patch Collection** (as Argent Verdict). Enabled in Ultra right after Argent Verdict.
-- **FormID block:** `0x800–0x81C` (`0x812`, the cracked field, retired: never reuse); `0x81D+` free (placement).
+- **FormID block:** `0x800–0x81E` (`0x812`, the cracked field, retired: never reuse); `0x81F+` free (placement).
+- **Glow Be Gone:** its exclusion must name `804` (StingAndRise `tools/03` `KEEP`, written into Zenderal - Settings'
+  `GlowBeGoneSSE.toml`): it nulls every effect's enchant shader at load, and the flames' art shows only with one. The
+  exclusion also brings back `804`'s burning hit shader on struck enemies (as Sunrise's).
 - **Needs:** Apocalypse - Magic of Skyrim (master: its volcano's controller script, meshes, sounds and lava bomb
   effects run as they are), powerofthree's Papyrus Extender (the blast's `FindAllReferencesOfFormType`,
   `IsPowerAttacking` on the swing), SKSE (`NetImmerse.SetNodeScale`, `Spell.SetNthEffectMagnitude`,
@@ -34,6 +48,10 @@ weapon capsule follows the record's reach, and the hammer is short, 38 units).
   lava on the hammer gets and its starts with no lava on it", "and progressively gets more molten cracks on it"). The
   charge that fills it plays the curator's metal whoosh (curator: "add this sound when the hammer is charged",
   MA_Floraphonic_Swing_Whoosh_Metal_Hit_39.wav; vanilla's oil trap igniting `TRPOilIgniteHighSD` until then).
+- **Flames** (curator 2026-11-19: "add a flame effect on the hammer like Sunrise as it get more and more charged"):
+  while the hammer is drawn, torch flames lick up from the head, growing with the tiers: none as found (and after an
+  eruption), small at the second hit, full at a full charge (radius 4, rising ~12 above the head). Sunrise's enchant
+  art recipe on the sledge head; see the mesh section.
 - **Eruption:** the next power attack on a full charge, **hit or miss**, for **20 Mana** (curator: "charge enough
   light attacks and a power attack can trigger a volcanic eruption (look for a spell effect or 2 to combine)"; then
   "add a mana cost to the power attack trigger and make it so you don't need to hit to trigger it"; Argent Verdict's
@@ -129,6 +147,18 @@ far too tall, this is where to look. The cracked field (`CalderaFissures.nif` + 
 plates with lava in every crack on Dawnguard's frozen-lake crack plane) was removed from `01` and from Patch
 Collection on 2026-11-16; Caldera had never been committed, so this description is all that is left of it.
 
+`CalderaFlames.nif` (`build_flames`, 2026-11-19): Sunrise's enchant art (StingAndRise `tools/01` `build_rise`:
+Chillrend's `ChillrendEnchFX.nif` with the held torch's flame look: shader, alpha, 8-frame atlas, colour and size
+curves) with the emitter box on the whole sledge head (13.8 x 8.4 x 8.4 at the head's centre 0.5, 12.94, 0.01, measured
+from `ZP_CalderaHead0`), radius 4 +- 0.8, 48 a second, 0.45 s lives, world-up gravity 120, 48 particles at most; 15 of
+its 27 blocks changed, the rest asserted byte-identical. The particle system sits under a new node
+`ZP_CalderaFlames` at the head's centre, scale 0.001 in the file. Chillrend's particle system is **local space**
+(asserted), so that node's scale sizes the flames (radius, speed and rise, all in its units) while new flames are still
+born in the emitter's box, which hangs off the root: `ZP_CalderaTiersScript.FlameScale` = 0.001 / 0.35 / 0.55 / 0.75 /
+1.0 by tier. 0.001 hides them (a 0.004-unit sprite); exactly 0 would make the emitter-to-system transform singular. The
+enchant art is attached under the weapon while it is drawn, so SKSE's `NetImmerse.SetNodeScale` finds the node in the
+player's 3D (unverified: the draw logs `[ZP Caldera flames] ... node in third person True/False, first person ...`).
+
 `CalderaShockwave.nif`: vanilla Fire Storm's ring (`meshes/magic/FireStormAreaEffect.nif`, the winner) with its root
 scaled so its reach marker `BlastRadiusNode` (615) is the eruption script's `ShockRadius` (350), as Sunrise's nova.
 
@@ -143,7 +173,7 @@ The mesh path `*\zenderal\caldera\*` is in PGPatcher's blocklist (`Tools/PG Patc
 | `801` | STAT `1stPersonZP_Caldera` | `1stPersonElvenMace 036BCF` on the same mesh |
 | `802` | COBJ `ZP_TemperCaldera` | the Aeterna Mace's grindstone temper `148ABB`, new product |
 | `803` | ENCH `ZP_CalderaEnchant` | on every hit: `804` always; `805` on a light attack on a hostile while `807` < 8; `806` on a power attack on a hostile while `807` >= 8 and the player has 20 Mana (the fallback: the swing comes first) |
-| `804` | MGEF `ZP_CalderaBurnEffect` "Burning" | Enderal's Fire Arrow burn `067252` (Flame Shot's copy, the winner), no `NoRecast`, FireFXShader `01B212` |
+| `804` | MGEF `ZP_CalderaBurnEffect` "Burning" | Enderal's Fire Arrow burn `067252` (Flame Shot's copy, the winner), no `NoRecast`, FireFXShader `01B212`; EnchantArt `81D` + EnchantShader `81E` (the enchantment's costliest effect, whose art the weapon shows, as Sunrise's `806`) |
 | `805` | MGEF `ZP_CalderaChargeMGEF` | a charge: instant script effect `ZP_CalderaChargeScript`, hidden |
 | `806` | MGEF `ZP_CalderaEruptionEffect` "Eruption" | the release on a hit: `ZP_CalderaEruptionScript`, the item card's text; the fallback for a swing the game never reported |
 | `807` | GLOB `ZP_CalderaCharges` | 0..8 |
@@ -165,6 +195,8 @@ The mesh path `*\zenderal\caldera\*` is in PGPatcher's blocklist (`Tools/PG Patc
 | `81A` | SOUN `ZP_CalderaLavaLoopSound` | `813`, played by the eruption script at the volcano and stopped after 7 s |
 | `81B` | SPEL `ZP_CalderaEruptionSwing` "Eruption" | the eruption on the swing: a self spell (Prophecy's Orbit Ward spell `B76`'s shape) carrying `81C`, cast on the player by `ZP_CalderaTiersScript` |
 | `81C` | MGEF `ZP_CalderaEruptionSwingEffect` | `ZP_CalderaEruptionScript` on the player (Self, hidden), `806`'s properties |
+| `81D` | ARTO `ZP_CalderaFlameFX` | Chillrend's enchant art `10A045` on `CalderaFlames.nif` |
+| `81E` | EFSH `ZP_CalderaFlameCarrierFXS` | Chillrend's enchant shader `10A043` with every colour, alpha and its frost hum taken out (Sunrise's `813`): enchant art shows only with an enchant shader |
 
 The generator checks every copied record's winner (Ultra load order, the fountain `0834B2` and its light `0834B8`
 included), the scripts' `Hits` (8), `Tiers` (5), `ManaCost` (20), `ShockRadius` (350), `SoundLife` (7) and the damage scaling
@@ -181,7 +213,10 @@ ground marker).
    `ZP_CalderaTiersScript.Show(player, Tier(charges))`: exactly one `ZP_CalderaTier` node at scale 1, both views.
    `Tier` = charges x 4 / 8 in whole steps, so the top tier lights only at a full charge.
 2. **The display** (`ZP_CalderaTiersScript`, ability `809`): sets the tier on start and every second, because a
-   weapon's 3D is rebuilt with the file's scales (Tier0) on every equip, load and race change.
+   weapon's 3D is rebuilt with the file's scales (Tier0) on every equip, load and race change. `Show` also sets the
+   flame node `ZP_CalderaFlames` to `FlameScale(tier)` in both views, and the script hears the draw's end (SKSE actor
+   action 8, source the hammer: the enchant art was just attached at the file's 0.001) to set it at once and log
+   whether the node was found in each view.
    `ZP_CalderaEquipScript` adds it on equip and removes it once the hammer is out of hand.
    It also **hears the swing** (Whisper's Soul Cleave's way): SKSE's `RegisterForActorAction(0)` (weapon swing),
    registered on start and again on every poll (a set; an ability started by an older build picks it up without a
@@ -229,7 +264,7 @@ ground marker).
 ## Regenerate
 
 ```
-python src/Caldera/tools/01-build-mesh.py      # mesh, shockwave ring, small volcano, textures into Patch Collection
+python src/Caldera/tools/01-build-mesh.py      # mesh, shockwave ring, small volcano, flames, textures into Patch Collection
                                                # (--out-root <dir>: dry run)
 python src/Caldera/tools/02-build-records.py   # YAML (refuses if a copied record changed hands, Pretty's mesh moved,
                                                # or tools/01's mesh is not the winner of its path)
@@ -304,3 +339,10 @@ script's docstring had grown to 4407 bytes, over the game's script loader buffer
 [papyrus.md](../workspace/papyrus.md)). Cut to 891 bytes, recompiled and redeployed; `02` now refuses a Caldera
 script whose docstring is over 3000 characters (`check_docstrings`, tested on a 4407-character one). The rest of the
 list's `.pex` strings were scanned: none over 3854.
+
+2026-11-19: "add a flame effect on the hammer like Sunrise as it get more and more charged". `CalderaFlames.nif`
+(`01` `build_flames`), art `81D` + carrier shader `81E` on Burning `804`, the tier script scaling the flame node and
+logging the draw; `804` added to Glow Be Gone's exclusion (StingAndRise `tools/03`). `01` rerun: every other Caldera
+file byte-identical; script compiled (docstring 1280 bytes), plugin round trip clean, all 69 FormKey references
+resolve. **Unverified in game**: that the flames show at all (the draw's log line), their size per tier, both
+views.

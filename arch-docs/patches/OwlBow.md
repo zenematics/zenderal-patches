@@ -1,9 +1,21 @@
 # OwlBow — Snowveil, a unique silver bow that needs no arrows
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Owl Bow.esp` + 4 `.pex` + generated mesh/textures/energy arrows/snow art (not committed), in Patch Collection
+- **Block:** `0x800–0x81E`
+
+Curator's request (2026-11-16), in game **Snowveil**: unique silver bow on Real Bows' Daedric bow (Pretty's Firewind model; credit DecimusMaximus), gray grip/cord wraps with silver bands and lacing, tips reworked after the first in-game look: Real Bows' own tip metal in silver (a lofted ferrule and talons were tried and removed) with a plume of seven white feathers at the spike's base, a collar of six a face over the wrap's end (the game's hawk feather made white, own alpha shape) plus four a face at each grip end (weighted to the limb bones), white-blue glowing string (own shape, own-emit), light snowfall while drawn (enchant art + invisible carrier shader `80A`; Glow Be Gone exclusion via StingAndRise `tools/03`; denser 2026-11-17), the fired arrow trails snow (`flight_snow`: the flight model is the snowfall nif with the arrow copied in, birth keyed to start on release). Needs no arrows: equip script + quiver ability keep 50 hidden NonPlayable arrows (`802`, the bound arrow in white energy, no quiver; a skinned arrow in the bow mesh forms on the string as it is drawn) equipped and topped up, old arrows restored on unequip (PO3). Slows 30% 4 s; 5% to freeze a weak enemy 3 s (Ice Shot's rule, no shatter). 23 damage. Mesh = Real Bows' file with only its shape group spliced (PyNifly writes the skinned shapes). Sounds (2026-11-17, `tools/03-install-sounds.py`, licensed wavs not committed): one of 3 air swells per draw in turn (`812`–`817`, on `arrowAttach`, peak at `BowDrawn` +0.91 s), a random single wing beat per shot (`818`/`819`), Prophecy's Andrasta's Owl also called by the enchantment's relay `81E` (2026-12-06; it never came with Snowfall, cause unfound; forms by file, no master; unverified); every 5th shot the owl's hoot + a guaranteed crit (global `81A`, hidden perk `81B` `CalculateMyCriticalHitChance` +100), and the arrow right after it (2026-11-20, curator), fired 40°+ up, rains ice on the nearest hostile within 4000 (2026-11-20: spell `81D` = vanilla trap Ice Spike effect `10192F` 15 + 0.3 per point of Elementalism (30 at 50; set by the script, 2026-12-05) + frost slow `0B729F` 30%/4 s, RemoteCast from `FXEmptyActivator` markers 700 above, one per 0.12 s for 4 s, 70% aimed at a hostile inside the storm (random ground spots alone hit too rarely); unverified); `80C`–`80F` retired. Snowfall `806` needs `FXPersist` (every working enchant art has it). **The list's winning `FXSnowSub.dds` is The Weathers of Enderal's blank (alpha 0) texture**: the snow ships the game's own flakes as `SnowveilFlakes.dds` (found by `ZenSnowveilTrace.dll`, `trace/`, testing only, removed after use); snow verified in game 2026-11-19, wind unconfirmed. Generated (`tools/01`, `02`, `03`). **Placed 2026-11-19** (`81C`, curator's pick): across the arms of the Ice King's throne `131163` in Old Hatolis, Ice King's Hall (`MaxNordwindgebirgeL4 130C29`; header Skyrim.esm's, the only definer: `tools/00-scan-overriders.py`); unverified in game. The forming arrow passes through a silver-ringed hole in the riser (`arrow_hole`, line lifted 2.5 above the first-person fist; unverified). An energy-arrow build (steel shape + `ZenSnowveilArrow.dll` reveal) is banked in `E:/Zenderal-backups/2026-11-16-snowveil-energy-arrow-bank`
+
 In game **Snowveil** (curator 2026-11-16, "for now"; EditorIDs, files and the plugin keep OwlBow). `Zenderal - Owl Bow.esp` (ESL, masters `Skyrim.esm` only) + 3 scripts + generated mesh, textures, energy
 arrow models and snowfall art, all shipped in **Zenderal - Patch Collection**. Curator's design, 2026-11-16, agreed
 over a series of rendered mocks. **Unverified in game. Not placed yet** (location still open); for testing,
 `help "Snowveil"` in the console, then `player.additem <id> 1`.
+
+**PG Patcher:** `*\zenderal\owlbow\*` is in its blocklist (2026-12-05, curator): its 2026-11-29 run had swapped the silver reflection cubemap for Community Shaders' dynamic one in a copy that outranked Patch Collection; that copy is in `E:/Zenderal-backups/2026-12-05-pg-unique-copies/`.
 
 ## The look (tools/01)
 
@@ -322,3 +334,42 @@ Rerun 01 after a Pretty Enderal Armory update (Real Bows' mesh/texture) or an Ar
 - **Pose.** `02-build-records.py` `place_record` lays the bow flat, its length along the throne's width. Its lowest tip point (feathers, z −3.97) rests on the armrests, which are flat at 56.25 in the mesh, at scale 1.48.
 - **Checks.** It asserts every tip vertex is over an armrest and checks the overriders file.
 - **Status.** A top-down/front plot of the throne mesh and the bow checks the pose. Unverified in game. The other candidates were Frostwater Chasm and Old Ishmartep, Nest.
+
+**Sky shot: ice rain (2026-11-20, curator: shooting the guaranteed-crit arrow up into the sky rains ice; picks: on the nearest enemy, strong finisher).**
+
+- **Trigger.** On the 5th shot's `arrowRelease` (the crit one, which also hoots), if the wielder's `GetAngleX()` is ≤ −40° (`SkyPitch`; negative = up), `ZP_OwlBowQuiverEffect.IceRain` runs.
+- **Target.** The nearest hostile, non-teammate, living actor within 4000 (PO3 `FindAllReferencesOfFormType` 62). With none in range, nothing happens.
+- **The rain.** For 4 s, one shard every 0.12 s (33 in all):
+  - a random point within 300 of the target, following it while it lives;
+  - each shard RemoteCast, blamed on the player, from an `FXEmptyActivator 0B79FF` 700 above (±40 jitter) to one on the ground at the target's height;
+  - this is Clockwork Thunder's marker-to-marker pattern, because an actor casts along its own facing;
+  - markers are recycled after ten shards and all deleted 1.5 s after the last.
+- **The shard.** Spell `81D` `ZP_OwlBowIceRainShard` (Aimed, fire and forget): vanilla's trap Ice Spike effect `TrapFrostDamageFFAimed 10192F` (the icicle projectile, not overridden in the list) at 15, plus the frost slow `0B729F` at 30 for 4 s, the pair `TrapIceSpike01` uses.
+- **Aim handling.** ZenRemoteCastAim leaves these casts on their own aim, because they start far from the player.
+- **Log.** `[ZP Snowveil rain]` logs the pitch and the target.
+- **Status.** Unverified in game.
+- **Moved the same day** (curator: "make it the arrow just after the Owl hoot Crit"). The 5th shot stays the guaranteed crit and hoots, which sets `skyReady`. The **next** release, if fired 40°+ up, runs `IceRain`. That release clears `skyReady` either way, so the storm is never banked past it.
+- **Hits (2026-11-20, curator: "doesn't really do damage or hit enemies well").** The log showed 9 storms, all with a target, so the trigger worked; the shards fell on random ground spots, and a goblin is ~30 units across in a 300 circle.
+  - Now 70% of the shards (`RainAimed`) are RemoteCast at a hostile inside the storm: the target, or any other within 400, rescanned every 4 shards (`HostilesNear`). Each falls from 700 above it with ±60 jitter. The rest still land at random spots for the look.
+  - Damage per shard 15 → 30.
+  - The log now shows the pitch read at release. It used to be read after the enemy scan, by when the aim had come down.
+- **Scales with Elementalism (2026-12-05, curator).** Before each rain the script sets the shard's damage effect (index 0 of `81D`) with SKSE `SetNthEffectMagnitude` from the wielder's Elementalism (`Destruction`, capped at 100): `RainBase` 15 + `RainPerPoint` 0.3 per point. That gives 15 at 0, 30 at 50 (the old fixed value; `RAIN_DAMAGE` in 02 stays 30 as the record default) and 45 at 100. This is Caldera's rule. The slow is unchanged. The log line gives the skill and the damage per shard. Unverified in game.
+
+## Andrasta's Owl relay (2026-12-06)
+
+Curator: "Andrastas Owl doesn't trigger when using Snowfall". Prophecy's Arcane Archery talent Andrasta's Owl (perk `000951:Zenderal - Prophecy.esp`) rides Prophecy's shared bow-hit spell `000910`, which the engine applies through `ApplyCombatHitSpell` (one spell per hit). No cause specific to Snowfall was found:
+
+- Snowfall's hidden Ice Arrows `802` are real arrow projectiles. The Rage DLL log shows Arcane Arsenal's art on each one (`IceArrowFlight`).
+- The arrow-hit code (ID 43710, `SkyrimSE.exe` 1.7.104, disassembled) runs the entry point with the projectile's `weaponSource` (`+0x1B8`). It applies the arrow's enchantment (`+0x1E8`) and poison (`+0x1F0`) separately, so an enchanted bow does not block it.
+- No perk entry in the list's serialized plugins keys on anything only Snowfall has.
+
+So Snowfall now calls the owl itself. Its enchantment `804` carries a 1 s script effect `81E` (`ZP_OwlBowOwlRelayEffect`), which the engine casts on every arrow hit apart from the hit-spell slot. The script:
+
+- needs the talent (`HasPerk 000951`);
+- finds Prophecy's forms with `GetFormFromFile`: list `968`, brain `97D`, owl `97F`, caw `981`; the Owl Bow takes no Prophecy master;
+- waits 0.4 s, then follows `ZP_SendRavenEffect`'s rules: one stamped owl (`Variable08` = 7), fetched if far, redirected to each new target;
+- logs `[ZP Snowfall owl]`.
+
+Prophecy's `ZP_SendRavenEffect` now logs `[ZP Owl] hit spell on ...` at its start, so a test shows whether the normal path also fires with Snowfall. If it does, the relay only redirects the same owl; remove the relay or the trace once that is known. Unverified in game.
+
+**Renamed Snowfall (2026-11-20, curator).** `NAME` in `tools/02` sets the in-game name on the bow `800`, its quiver ability `805` and effect `808`, and the crit perk `81B`. Files, EditorIDs, texture/sound file names and the `[ZP Snowveil …]` log tags keep their old names.

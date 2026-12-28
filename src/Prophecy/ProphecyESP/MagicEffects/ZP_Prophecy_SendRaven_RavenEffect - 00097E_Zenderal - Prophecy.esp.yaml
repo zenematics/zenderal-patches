@@ -10,6 +10,12 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptFloatProperty
       Name: PlayerMagickaPerSecond
       Data: 2
+    - MutagenObjectType: ScriptFloatProperty
+      Name: ActiveSeconds
+      Data: 10
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Cooldown
+      Object: 000B8F:Zenderal - Prophecy.esp
 Name:
   TargetLanguage: English
   Value: Andrasta's Owl

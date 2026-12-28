@@ -104,6 +104,15 @@
    "enderalPerk": "069CD4"
   }
  ],
+ "poisonStaminaImmunity": {
+  "perk": "000917"
+ },
+ "surrounded": {
+  "perk": "00093A",
+  "radius": 400.0,
+  "minEnemies": 3,
+  "perSecond": 2.0
+ },
  "centurion": {
   "armGlobal": "000B78",
   "chainSpell": "000AFC"
@@ -121,7 +130,24 @@
   "castEvery": 6.0,
   "range": 2048.0,
   "spawnWindow": 3.0,
-  "castSpell": "000B02"
+  "castSpell": "000B86"
+ },
+ "sets": {
+  "rage": {
+   "global": "000B81",
+   "pieces": 4,
+   "bonus": 0.2
+  },
+  "firearms": {
+   "global": "000B7C",
+   "pieces": 4,
+   "ricochetBonus": 20
+  },
+  "martialArts": {
+   "global": "000B7F",
+   "pieces": 3,
+   "invokerEvery": 5
+  }
  },
  "actions": [
   {

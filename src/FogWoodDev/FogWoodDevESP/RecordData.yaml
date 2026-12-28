@@ -1,0 +1,23 @@
+SpriggitSource:
+  PackageName: Spriggit.Yaml.Skyrim
+  Version: 0.40
+ModKey: Zenderal - Fog Wood Dev.esp
+GameRelease: EnderalSE
+ModHeader:
+  Flags:
+  - Small
+  Stats:
+    Version: 1.7
+  Author: Zenderal
+  Description: >-
+    Fog Wood dev mode, for the curator only. While this plugin is loaded with ZFW_DevMode at 1, the Fog Wood
+    arena script allows the console and god mode during a run and Dakeyras takes an immortal. Never shipped
+    (Wabbajack Ignore rule on its MO2 mod).
+  MasterReferences:
+  - Master: Skyrim.esm
+    FileSize: 0
+  - Master: Update.esm
+    FileSize: 0
+  - Master: Enderal - Forgotten Stories.esm
+    FileSize: 0
+  INTV: 1

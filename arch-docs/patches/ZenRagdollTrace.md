@@ -1,5 +1,15 @@
 # ZenRagdollTrace
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `ZenRagdollTrace.dll`
+- **Block:** none
+
+**Testing tool, not part of the list.** Logs graph events in/out + 4 Hz knock/ragdoll/controller state for any non-player actor that ragdolls, to find the mid-air skeleton freeze. **Disabled 2026-10-25** (DLL `.mohidden`): first suspected of the MQP03 temple freeze, then cleared (it froze without it too)
+
 - **Source:** `src/ZenRagdollTrace/` (SKSE plugin, CommonLibSSE-NG, Address Library; `build.cmd`)
 - **Ships:** nothing. **Testing tool, not part of the list.** Deployed as the MO2 mod `Zenderal - Ragdoll Trace`
   (`SKSE/Plugins/ZenRagdollTrace.dll`); disable it when the investigation is done.

@@ -1,0 +1,8 @@
+FormKey: 000B4C:Zenderal - Pathless Hand.esp
+EditorID: PH3ClientScroll
+Name:
+  TargetLanguage: English
+  Value: 'Read this scroll. It''ll take you to the Hand.'
+Branch: 000B4B:Zenderal - Pathless Hand.esp
+Quest: 0009A0:Zenderal - Pathless Hand.esp
+SubtypeName: CUST

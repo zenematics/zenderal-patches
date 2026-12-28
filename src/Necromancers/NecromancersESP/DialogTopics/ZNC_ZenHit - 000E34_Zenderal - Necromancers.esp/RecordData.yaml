@@ -1,0 +1,9 @@
+FormKey: 000E34:Zenderal - Necromancers.esp
+EditorID: ZNC_ZenHit
+Name:
+  TargetLanguage: English
+  Value: ZNC_ZenHit
+Quest: 000E1F:Zenderal - Necromancers.esp
+Category: Combat
+Subtype: Hit
+SubtypeName: HIT_

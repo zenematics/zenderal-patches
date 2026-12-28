@@ -1,0 +1,9 @@
+FormKey: 000EC9:Zenderal - Necromancers.esp
+EditorID: ZNC_UL_Death
+Name:
+  TargetLanguage: English
+  Value: ZNC_UL_Death
+Quest: 000EC0:Zenderal - Necromancers.esp
+Category: Combat
+Subtype: Death
+SubtypeName: DETH

@@ -1,5 +1,15 @@
 # PusBeetleFixes
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Pus Beetle Fixes.esp` + generated `skeleton.nif` (not committed)
+- **Block:** none
+
+Pus beetle (chaurus) ranged hits register: Pus Beetle Replacer's kwama body stuck out of the chaurus hit capsules (22.6% of it > 10 units out; vanilla 3.1%), so capsules grown to fit (0.1%). Spit no longer knocks back: EGO's `XionParalyzeKnockback` dropped from `crChaurusPoisonSpit01 06F6FE` (owns it; load after EGO). Mod sorts above Pus Beetle Replacer. Generated. Unverified in game
+
 - **Source:** `src/PusBeetleFixes/` (generated: `tools/01-widen-hit-capsules.py`, `tools/02-build-spit-without-knockback.py`)
 - **Ships:** `Zenderal - Pus Beetle Fixes.esp` + a generated `skeleton.nif` (not committed), MO2 mod `Zenderal - Pus Beetle Fixes`
 - **FormID block:** _(none — one override)_

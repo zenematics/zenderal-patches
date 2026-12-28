@@ -70,7 +70,11 @@ STANCES = [
         # sword + shield; forward power attack = its shield bash. Its back power attack stays off: FHR owns back attacks
         ('lothric', 'oar', ['Lothric Fighter/Moveset'], None, {'Lothric Fighter/Shield Bash': 'Forward'}),
     ]},
-    {'name': 'Mid', 'key': 'F2', 'perk': '42519', 'priority': 1_500_010_000, 'layers': [
+    # npc_factions: NPCs that fight in this stance's sets too, by faction (01 gates every enabled folder on "the player
+    # with the perk, or a member"): the Pathless Hand's Penny Ring brawlers, PH_RingFighterFaction (curator
+    # 2026-12-04: "give the fighters the F2 stance moveset"; unarmed, so Muay Thai)
+    {'name': 'Mid', 'key': 'F2', 'perk': '42519', 'priority': 1_500_010_000,
+     'npc_factions': [('Zenderal - Pathless Hand.esp', 'E32')], 'layers': [
         ('desert', 'dar', None, None),
         ('ec_axe', 'dar', None, None),
         ('ec_blade', 'oar', ['Elder Creed - Blade/Free Left Hand', 'Elder Creed - Blade/Shield Equipped'], None),

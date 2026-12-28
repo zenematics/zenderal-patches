@@ -206,3 +206,18 @@ __pycache__/
 # local DLL build logs
 /src/*/build-*.log
 /src/*/*/build-*.log
+!src/ProphecySets/Scripts/compiled/
+!src/ProphecySets/Scripts/compiled/*.pex
+# Prophecy armor sets: the placement review renders (02-place-sets.py)
+/src/ProphecySets/tools/layouts/
+!src/PathlessHand/Scripts/compiled/
+!src/PathlessHand/Scripts/compiled/*.pex
+# Pathless Hand: per-character recording scripts (tools/00-recording-scripts.py)
+/src/PathlessHand/dialogue/recording/
+# Necromancers: the Unsent recording scripts (tools/build_lore.py)
+/src/Necromancers/dialogue/recording/
+!src/EventualityWeaponFix/Scripts/compiled/
+!src/EventualityWeaponFix/Scripts/compiled/*.pex
+# Necromancers (The Unsent): ritual circles + Zen, First of the Unsent
+!src/Necromancers/Scripts/compiled/
+!src/Necromancers/Scripts/compiled/*.pex

@@ -1,0 +1,17 @@
+FormKey: 000BC9:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_DustPitBrawler_BossLoot
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 0009D2:Zenderal - Prophecy Armor Sets.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0009D0:Zenderal - Prophecy Armor Sets.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0009D1:Zenderal - Prophecy Armor Sets.esp
+    Count: 1

@@ -179,9 +179,10 @@ them as records appear. Do not scaffold empty ones.
 
 ## Notes
 
-- Record `<PatchName>` and its FormKey block as a one-line row in `CLAUDE.md`'s allocations table,
-  put the full mechanism/history in a new `arch-docs/patches/<PatchName>.md` (and a row in
-  `arch-docs/patches/README.md`), and add the patch to `arch-docs/zenderal-curation.md` — those files are what future sessions read to avoid reassigning
+- Record `<PatchName>` and its FormKey block as a one-line row in `arch-docs/patches/README.md`, put the
+  full mechanism/history in a new `arch-docs/patches/<PatchName>.md` (start it with a `## Current summary`),
+  list any contested record it takes over in `arch-docs/patches/ownership.md`, and add the patch to
+  `arch-docs/zenderal-curation.md`. Do not add it to `CLAUDE.md` — those files are what future sessions read to avoid reassigning
   a FormID and to know why the patch exists.
 - Read `arch-docs/enderal-record-patterns.md` before authoring the first record; it documents the
   record shapes that work in-game and the ones that silently don't, starting with the

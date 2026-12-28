@@ -1,5 +1,15 @@
 # WheelerSaveFix → `ZenWheelerSaveFix.dll`
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `ZenWheelerSaveFix.dll`
+- **Block:** none
+
+Wheeler's wheels no longer vanish: WHEELER - Refined 1.3.4 writes its co-save JSON with nlohmann's strict UTF-8 check after opening the record, so one weapon/armour named with an Enderal Windows-1252 accent (Kiléan Falcata, Rhalâta gear) left every save's `WJSN` record 0 bytes (the wheel kept working until the next load cleared it). Patches that dump call to `error_handler_t::replace` in memory (`wheeler.dll+0x1238A3`, timestamp `6AB24A10` only; 1.0.1 allocates its stub within rel32). Verified in game
+
 **Ships:** one SKSE plugin, MO2 mod `Zenderal - Wheeler Save Fix`. No plugin file, no edits to WHEELER - Refined's
 files. Source `src/WheelerSaveFix/`, built with its `build.cmd` (shares the CommonLibSSE-NG clone in `lib/`).
 

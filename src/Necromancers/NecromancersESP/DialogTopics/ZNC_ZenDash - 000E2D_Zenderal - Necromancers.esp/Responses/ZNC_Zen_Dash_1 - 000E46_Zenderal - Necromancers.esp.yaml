@@ -1,0 +1,48 @@
+FormKey: 000E46:Zenderal - Necromancers.esp
+EditorID: ZNC_Zen_Dash_1
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZNC_ZenLineInfo
+    Properties:
+    - MutagenObjectType: ScriptIntProperty
+      Name: Gate
+      Data: 6
+  ScriptFragments:
+    MutagenObjectType: ScriptFragments
+    FileName: ZNC_ZenLineInfo
+    OnBegin:
+      ExtraBindDataVersion: 1
+      ScriptName: ZNC_ZenLineInfo
+      FragmentName: Fragment_0
+    OnEnd:
+      ExtraBindDataVersion: 1
+      ScriptName: ZNC_ZenLineInfo
+      FragmentName: Fragment_1
+Flags:
+  Flags:
+  - Random
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: 'Too slow.'
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000E10:Zenderal - Necromancers.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000E1D:Zenderal - Necromancers.esp
+  ComparisonValue: 6

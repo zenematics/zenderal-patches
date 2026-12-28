@@ -1,4 +1,7 @@
 {
+ "001D8B:Enderal SE - Gameplay Overhaul.esp": [
+  "Enderal SE - Gameplay Overhaul.esp"
+ ],
  "001F73:Enderal SE - Gameplay Overhaul.esp": [
   "Enderal SE - Gameplay Overhaul.esp",
   "Zenderal - No Screen Flashes.esp"
@@ -56,6 +59,11 @@
  ],
  "0F8641:Skyrim.esm": [
   "Skyrim.esm"
+ ],
+ "1003C5:Skyrim.esm": [
+  "Skyrim.esm",
+  "Enderal - Forgotten Stories.esm",
+  "Enderal SE - Gameplay Overhaul.esp"
  ],
  "10A043:Skyrim.esm": [
   "Skyrim.esm"

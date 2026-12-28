@@ -1,0 +1,370 @@
+FormKey: 01C84E:Enderal - Forgotten Stories.esm
+EditorID: _00E_FS_NQ05_Rezept
+Version2: 4
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _00E_SetStageOnRead
+    Properties:
+    - MutagenObjectType: ScriptIntProperty
+      Name: __Config_iDesiredStage
+      Data: 30
+    - MutagenObjectType: ScriptObjectProperty
+      Name: QuestToSet
+      Object: 01C82F:Enderal - Forgotten Stories.esm
+ObjectBounds:
+  First: -8, -5, 0
+  Second: 8, 5, 0
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: Mirell's Recipe
+  - Language: Japanese
+    String: ミレルのレシピ
+  - Language: Spanish
+    String: 'Receta de Mirell '
+  - Language: Polish
+    String: Przepis Mirella
+  - Language: Italian
+    String: Ricetta di Mirell
+  - Language: Korean
+    String: 미렐의 조합법
+  - Language: French
+    String: Recette de Mirell
+  - Language: Chinese
+    String: 米雷尔的配方
+  - Language: German
+    String: Mirells Rezept
+  - Language: Russian
+    String: Рецепт Мирелла
+Model:
+  File: Clutter\Books\NotePlain20.nif
+  Data: 0x020000000000000000000000
+BookText:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: >-
+      <font face="$HandwrittenFont">
+
+      <p align="center">
+
+      Recipe for a an elixir against intestinal worms
+
+      - certificated by the League of the Apothecarii -
+
+
+      Ingredients:
+
+      one rat tail
+
+      one batch of garlic
+
+      one pair of yellow butterfly wings
+
+      one vynroot
+
+
+      Preparation:
+
+      Hack the garlic bluntly. Cut the vynroot in finger-width pieces. Hack the rat tail into small pieces and sear it in a pot. Then fill the pot with an beaker full of water and add the other ingredients. Leave it cooking while stirring occasionally until it gets a pasty consistency. Let the finished product cool down, then squeeze the paste through a linen cloth and fill the leaking fluids into a glass bottle.
+
+
+      Usage:
+
+      The elixir needs to be given three times a day (in the morning, around noon and in the evening).
+
+      The usage is to be repeated until the health of the sick person recovers.
+  - Language: Spanish
+    String: >-
+      <font face="$HandwrittenFont">
+
+      <p align="center">
+
+      Receta para un elixir contra gusanos de intestino
+
+      - certificada por la Liga de Apotecarios -
+
+
+      Ingredientes:
+
+      una porción de carne de rata
+
+      un manojo de ajos
+
+      un par de alas de mariposa amarilla
+
+      una raíz de Vyn
+
+
+      Preparación:
+
+      Machacar el ajo a conciencia. Cortar la raíz de Vyn en pedazos del tamaño de un dedo. Picar la carne de rata y sofreir en una cazuela. Llenar la cazuela de agua y añadir el resto de ingredientes. Dejar cocinar mezclando ocasionalmente hasta que logre una consistencia pastosa. Dejar enfriar y exprimir el preparado a través de una tela de lino vertiendo el fluido a una botella de cristal. glass bottle.
+
+
+      Uso:
+
+      Consúmase tres veces al día (por la mañana, al mediodía y por la noche)
+
+      Mantener la consumición hasta que la salud del paciente se recupere.
+  - Language: Polish
+    String: >-
+      <font face="$HandwrittenFont">
+
+      <p align="center">
+
+      Przepis na eliksir zwalczający glizdówkę
+
+      - certyfikowany przez Ligę Aptekariuszy -
+
+
+      Składniki:
+
+      Jedna porcja szczurzego mięsa
+
+      Jedna główka czosnku
+
+      Jedna para skrzydeł żółtego motyla
+
+      Jeden korzeń Vyn.
+
+
+      Sposób przygotowania:
+
+      Czosnek posiekać na drobne kawałki. Korzeń Vyn pociąć na kawałki szerokości palca. Szczurze mięso pokroić na małe kawałki i podsmażyć w kotle, następnie napełnić kocioł wodą i dodać resztę składników. Zostawić na ogniu, co jakiś czas mieszając, aż do uzyskania konsystencji pasty. W końcu zdjąć z ognia, by mieszanina wystygła. Wycisnąć chłodną pastę przez lnianą ścierkę i wypełnić butelkę wyciekającym płynem.
+
+
+      Sposób użycia:
+
+      Eliksir musi być podawany trzy razy dziennie (rano, po południu i wieczorem).
+
+      Podawać do czasu, aż chory wyzdrowieje.
+  - Language: Italian
+    String: >-
+      <font face="$HandwrittenFont">
+
+      <p align="center">
+
+      Ricetta per un elisir anti-vermi intestinali
+
+      - certificato dalla Gilda degli Speziali -
+
+
+      Ingredienti:
+
+      una dose di carne di ratto
+
+      dell'aglio
+
+      un paio di ali di farfalla gialla
+
+      una radice di Vyn
+
+
+      Preparazione:
+
+      Sminuzzare l'aglio grossolanamente. Tagliare la radice di Vyn in pezzi della larghezza di un dito. Tagliare la carne di ratto in pezzi piccoli e scottarla in pentola. Riempire la pentola con una bottiglia piena d'acqua e aggiungere gli altri ingredienti. Lasciar cuocere mescolando di tanto in tanto, fino a raggiungere una consistenza pastosa. Lasciar raffreddare il prodotto finito, quindi spremere la pasta con una tela di lino e riempire una bottiglia di vetro con i liquidi fuoriuscenti.
+
+
+      Uso:
+
+      L'elisir deve essere somministrato tre volte al giorno (mattino, pomeriggio e sera).
+
+      L'uso va ripetuto fino a che la persona non si rimetterà in salute.
+  - Language: Korean
+    String: >-
+      <font face="$HandwrittenFont">
+
+      <p align="center">
+
+      내장 기생충을 치료하는 영약 조제법
+
+      - 약제사 연맹이 인증함 -
+
+
+      재료:
+
+      쥐고기 약간 
+
+      마늘 한 줌
+
+      한 쌍의 노란 나비 날개
+
+      빈루트 한 개 
+
+
+      제조:
+
+      마늘을 거칠게 뭉갠다. 빈루트를 손가락 넓이로 자른다. 쥐 고기를 잘게 썰어 냄비에 데친다. 그러고나서 냄비에 물을 가득 채우고 다른 재료도 넣는다. 가끔 저어주며 반죽이 될 때까지 놔둔다. 만들어진 것을 식히고 나서 그 반죽을 리넨 천위에 꽉 차서 흘러나오는 액체를 병에 담는다. 
+
+
+      용법:
+
+      이 영약은 하루에 3번 쓰여야 한다. (아침, 정오, 저녁)
+
+      환자가 회복될 때까지 계속 사용해야한다.
+  - Language: French
+    String: >-
+      <font face="$HandwrittenFont">
+
+      <p align="center">
+
+      Recette pour un élixir contre les vers intestinaux
+
+      - certifié par la Ligue des Apothicarii -
+
+
+      Ingrédients :
+
+      un morceau de viande de rat
+
+      un peu d'ail
+
+      une paire d'ailes de papillon jaune
+
+      une racine de Vyn
+
+
+      Préparation :
+
+      Hacher l'ail finement. Couper la racine de Vyn en morceaux d'un doigt d'épaisseur. Couper la viande de rat en petits morceaux et la saisir dans une marmite. Ensuite, remplir la marmite avec une pinte d'eau et ajouter les autres ingrédients. Laisser cuire en remuant de temps en temps jusqu'à obtenir une consistance pâteuse. Laisser refroidir le produit, puis presser la pâte à travers un tissu de lin et emplir une bouteille en verre du fluide filtré.
+
+
+      Usage :
+
+      L'élixir doit être donné trois fois par jour (matin, midi et soir).
+
+      L'utilisation doit être répétée jusqu'à ce que le malade récupère.
+  - Language: Chinese
+    String: >-
+      <font face="$HandwrittenFont">
+
+      <p align="center">
+
+      治疗肠道蠕虫灵药的配方-经药剂师联盟认证-
+
+
+      原料：
+
+      一份鼠肉
+
+      一份大蒜
+
+      一对黄色蝴蝶翅膀
+
+      一份维恩根
+
+
+      准备：
+
+      把大蒜剁碎。维恩根切成手指长的小段。把老鼠肉剁成小块，放在锅里烤熟。然后把罐子装满水，加入其他配料。让它煮着，偶尔搅拌一下，直到它变成糊状。让成品冷却，然后用亚麻布挤压浆料，将漏出的液体倒入玻璃瓶中。
+
+
+      用途：
+
+      这种药剂每天需要使用三次（早上，中午和晚上）。反复使用，直到患者恢复健康。
+  - Language: German
+    String: >-
+      <font face="$HandwrittenFont">
+
+      <p align="center">
+
+      Rezept für ein Elixier gegen Darmwürmer
+
+      - zertifiziert durch den Bund der Apothekarii -
+
+
+      Zutaten:
+
+      eine Portion Rattenfleisch
+
+      ein Bündel Knoblauch
+
+      ein Paar gelbe Schmetterlingsflügel
+
+      eine Vynwurz
+
+
+      Zubereitung:
+
+      Den Knoblauch grob hacken. Den Vynwurz in fingerbreite Streifen schneiden. Das Rattenfleisch zerkleinern und in einem Topf scharf anbraten. Anschließend den Topf mit einem Bierhumpen voll Wasser auffüllen und die übrigen Zutaten in den Topf geben. Unter gelegentlichem Umrühren so lange köcheln lassen, bis eine breiige Konsistenz entsteht. Das fertige Gemisch abkühlen lassen, durch ein Leinentuch ausdrücken und in eine Glasflasche abfüllen.
+
+
+      Anwendung:
+
+      Das Mittel muss 3 mal täglich (morgens, mittags, abends) verabreicht werden.
+
+      Die Anwendung ist so lange zu wiederholen, bis eine Verbesserung des Gesundheitszustandes auftritt.
+  - Language: Russian
+    String: >-
+      <font face="$HandwrittenFont">
+
+      <p align="center">
+
+      Рецепт эликсира против брюшных червей
+
+      - сертифицирован Лигой апотекариев -
+
+
+      Ингредиенты:
+
+      один кусок мяса крысы
+
+      одна головка чеснока
+
+      одна пара крыльев желтого мотылька
+
+      один корень Вина
+
+
+      Приготовление:
+
+      Растолките чеснок. Нарежьте корень Вина на куски толщиной в палец. Мелко порубите мясо крысы и слегка обжарьте его. Добавьте в горшок кружку воды и остальные ингредиенты. Периодически помешивая, варите до тестообразной консистенции. Дайте продукту остыть, затем отожмите пасту через льняную ткань и наполните бутылку полученной жидкостью.
+
+
+      Применение:
+
+      Эликсир следует принимать трижды в день (утром, около полудня и вечером).
+
+      Применять до выздоровления больного.
+  - Language: Japanese
+    String: >-
+      <font face="$HandwrittenFont">
+
+      <p align="center">
+
+      「腹虫の治療薬」のレシピ
+
+      - アポテカリウス連盟による承認済 -
+
+
+      材料：
+
+      ネズミの肉 1個
+
+      ニンニク 1個
+
+      黄色い蝶の羽 1個
+
+      ヴィンルート 1個
+
+
+      手順：
+
+      ニンニクを叩き潰す。ヴィンルートを指一本分くらいの長さに切る。ネズミの肉を細切れにし、鍋でサっと火を通す。ビーカーを水で満たし、他の材料も一緒に入れる。ペースト状になるまで、時折かきまぜながら煮つめる。冷めたら、リネンの布でペーストをこし、液体をガラスの瓶に詰める。
+
+
+      用法：
+
+      一日三回服用すること。（朝/昼/晩）
+
+      患者の容態が改善するまで毎日続けるように。
+PickUpSound: 0C7A54:Skyrim.esm
+PutDownSound: 0C7A56:Skyrim.esm
+Keywords:
+- 0FF9FB:Skyrim.esm
+Teaches:
+  MutagenObjectType: BookTeachesNothing
+InventoryArt: 02A980:Enderal - Forgotten Stories.esm
+Description:
+  TargetLanguage: English

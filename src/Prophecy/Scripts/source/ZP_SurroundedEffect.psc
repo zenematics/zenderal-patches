@@ -1,8 +1,9 @@
 Scriptname ZP_SurroundedEffect extends ActiveMagicEffect
-{Prophecy Glory - Surrounded (ability, perk 0x93A - Death or Glory's slot): once a second, while the player is in
-combat, counts the living actors hostile to them within Radius; at MinEnemies or more it restores StaminaPerSecond
-Stamina. Uses Seismic Stomp's search (powerofthree's Papyrus Extender FindAllReferencesOfFormType) and stops counting
-as soon as the threshold is met.}
+{Prophecy Glory - Surrounded (ability, perk 0x93A). Since 2026-11-20 (curator: "regen the stamina immediately instead of
+when the regen decay is ready") the Stamina is paid by ZenProphecyRage.dll 1.15.1's main-thread tick (perk + in combat +
+MinEnemies living hostiles within Radius, 2/s restored into the damage pool every 250 ms); this script only logs
+[ZP Surrounded] when the ability starts and ends, so a Papyrus log shows whether the talent granted it. The properties
+stay for saves that hold the older script, which paid once a second from OnUpdate.}
 
 Float Property Radius = 400.0 Auto
 Int Property MinEnemies = 3 Auto
@@ -10,37 +11,14 @@ Float Property StaminaPerSecond = 2.0 Auto
 
 Int Property kActorCharacter = 62 AutoReadOnly
 
-Actor me
-
 Event OnEffectStart(Actor akTarget, Actor akCaster)
-	me = akTarget
-	RegisterForSingleUpdate(1.0)
+	Debug.Trace("[ZP Surrounded] ability on " + akTarget + " (the Rage DLL pays " + StaminaPerSecond + " Stamina/s at " + MinEnemies + "+ enemies within " + Radius + ")")
 EndEvent
 
 Event OnEffectFinish(Actor akTarget, Actor akCaster)
-	me = None
+	Debug.Trace("[ZP Surrounded] ability ended on " + akTarget)
 EndEvent
 
 Event OnUpdate()
-	If !me
-		Return
-	EndIf
-	If me.IsInCombat() && CountEnemies() >= MinEnemies
-		me.RestoreActorValue("Stamina", StaminaPerSecond)
-	EndIf
-	RegisterForSingleUpdate(1.0)
+	; an older save's pending update: nothing to do, the DLL pays
 EndEvent
-
-Int Function CountEnemies()
-	ObjectReference[] near = PO3_SKSEFunctions.FindAllReferencesOfFormType(me, kActorCharacter, Radius)
-	Int n = 0
-	Int i = 0
-	While near && i < near.Length && n < MinEnemies
-		Actor a = near[i] as Actor
-		If a && a != me && !a.IsDead() && a.IsHostileToActor(me)
-			n += 1
-		EndIf
-		i += 1
-	EndWhile
-	Return n
-EndFunction

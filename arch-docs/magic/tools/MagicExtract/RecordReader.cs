@@ -124,6 +124,20 @@ public static class RecordReader
         var needy = lo.Included.Where(e => e.NeedsBees).ToList();
         if (needy.Count == 0) return errors;
 
+        // SSE 1.6+ reads HEDR 1.71 natively (the list moved to 1.7.104 on 2026-10-21), so BEES
+        // is only required on a 1.5.x runtime. The exe sits one level above the Data folder.
+        var exe = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(lo.GameData.TrimEnd('/', '\\')))!, "SkyrimSE.exe");
+        if (File.Exists(exe))
+        {
+            var fv = System.Diagnostics.FileVersionInfo.GetVersionInfo(exe);
+            if (fv.FileMajorPart > 1 || (fv.FileMajorPart == 1 && fv.FileMinorPart >= 6))
+            {
+                warnings.Add($"runtime {fv.FileVersion}: HEDR 1.71 loads natively; BEES canary skipped " +
+                             $"({needy.Count} plugins at 1.71)");
+                return errors;
+            }
+        }
+
         if (!Directory.Exists(lo.BeesModFolder) || !lo.BeesEnabled)
         {
             errors.Add($"{needy.Count} enabled plugins have HEDR > 1.70 and would NOT load without " +

@@ -1,0 +1,45 @@
+FormKey: 085A73:Skyrim.esm
+EditorID: CapitalCitySchneider
+Name:
+  TargetLanguage: English
+  Value: Ark, Elumund's Tailoring
+Flags:
+- IsInteriorCell
+Lighting:
+  AmbientColor: '#00341E0A'
+  DirectionalColor: '#001E2428'
+  FogNearColor: '#004B4234'
+  FogFar: 5000
+  FogPower: 1
+  AmbientColors:
+    DirectionalXPlus: '#00391E0A'
+    DirectionalXMinus: '#002E1E09'
+    DirectionalYPlus: '#00341F0A'
+    DirectionalYMinus: '#00341C0A'
+    DirectionalZPlus: '#00180E04'
+    DirectionalZMinus: '#004F2D0F'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#000B7699'
+  FogMax: 1
+LightingTemplate: 0C0C75:Skyrim.esm
+WaterHeight: 0
+Location: 0A895F:Skyrim.esm
+Owner: 0A895E:Skyrim.esm
+LockList: 0A8954:Skyrim.esm
+Music: 0B3671:Skyrim.esm
+ImageSpace: 0F1CB8:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 085C31:Skyrim.esm
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 0452C5:Skyrim.esm
+  Lock:
+    Level: Apprentice
+    Unused: 0x000000
+    Unused2: 0x0000000000000000000000
+  Placement:
+    Position: 2601.5786, 2329.6804, 495.0791
+    Rotation: 0, -0, 3.425001

@@ -1,0 +1,51 @@
+FormKey: 00081A:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_Thief
+VirtualMachineAdapter:
+  FileName: ''
+  Aliases:
+  - Property:
+      Name: ''
+      Object: 00081A:Zenderal - Perk Overhaul.esp
+      Alias: 0
+    Scripts:
+    - Name: ZEN_PO_ThiefPlayerSC
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: PlayerRef
+        Object: 000014:Skyrim.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: BloodlustPerk
+        Object: 069D38:Skyrim.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: RollPerk
+        Object: 069D35:Skyrim.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: ShadowsPerk
+        Object: 069D3C:Skyrim.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: FencePerk
+        Object: 069D34:Skyrim.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: OnTheRunSpell
+        Object: 000814:Zenderal - Perk Overhaul.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: DodgeRollSpell
+        Object: 00080E:Zenderal - Perk Overhaul.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: DynamicEntrySpell
+        Object: 000811:Zenderal - Perk Overhaul.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: CursedCoin
+        Object: 000818:Zenderal - Perk Overhaul.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: CrimeFactions
+        Object: 00081B:Zenderal - Perk Overhaul.esp
+Flags:
+- StartGameEnabled
+Priority: 20
+NextAliasID: 1
+Aliases:
+- Name: Player
+  Flags: []
+  ForcedReference: 000014:Skyrim.esm
+  VoiceTypes: Null

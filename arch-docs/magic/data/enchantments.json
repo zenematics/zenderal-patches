@@ -102,7 +102,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Zenderal - Sting and Rise.esp",
-        "winnerLoadOrderIndex": 484,
+        "winnerLoadOrderIndex": 499,
         "chain": [
           "Zenderal - Sting and Rise.esp"
         ],
@@ -141,7 +141,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "_Fuse00_AdventurerArmor.esp",
-        "winnerLoadOrderIndex": 91,
+        "winnerLoadOrderIndex": 95,
         "chain": [
           "_Fuse00_AdventurerArmor.esp"
         ],
@@ -182,7 +182,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Zenderal - Clockwork Thunder.esp",
-        "winnerLoadOrderIndex": 499,
+        "winnerLoadOrderIndex": 523,
         "chain": [
           "Zenderal - Clockwork Thunder.esp"
         ],
@@ -265,7 +265,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Zenderal - Reversal Shadow.esp",
-        "winnerLoadOrderIndex": 399,
+        "winnerLoadOrderIndex": 405,
         "chain": [
           "Zenderal - Reversal Shadow.esp"
         ],
@@ -358,7 +358,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Zenderal - Whisper.esp",
-        "winnerLoadOrderIndex": 497,
+        "winnerLoadOrderIndex": 515,
         "chain": [
           "Zenderal - Whisper.esp"
         ],
@@ -596,9 +596,168 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Zenderal - Argent Verdict.esp",
-        "winnerLoadOrderIndex": 495,
+        "winnerLoadOrderIndex": 512,
         "chain": [
           "Zenderal - Argent Verdict.esp"
+        ],
+        "winnerHeaderVersion": 1.7,
+        "winnerNeedsBees": false
+      }
+    },
+    {
+      "formKey": "000803:Zenderal - Caldera.esp",
+      "editorId": "ZP_CalderaEnchant",
+      "name": "Caldera",
+      "enchantmentCost": 1,
+      "enchantmentAmount": 3000,
+      "enchantType": "Enchantment",
+      "castType": "FireAndForget",
+      "targetType": "Touch",
+      "chargeTime": 0,
+      "flags": [
+        "NoAutoCalc"
+      ],
+      "effects": [
+        {
+          "index": 0,
+          "baseEffect": {
+            "formKey": "000804:Zenderal - Caldera.esp",
+            "editorId": "ZP_CalderaBurnEffect",
+            "name": "Burning"
+          },
+          "magnitude": 5,
+          "area": 0,
+          "duration": 6,
+          "effectCost": 3,
+          "archetype": "ValueModifier",
+          "actorValue": "Health"
+        },
+        {
+          "index": 1,
+          "baseEffect": {
+            "formKey": "000805:Zenderal - Caldera.esp",
+            "editorId": "ZP_CalderaChargeMGEF",
+            "name": "Caldera Charge"
+          },
+          "magnitude": 0,
+          "area": 0,
+          "duration": 0,
+          "effectCost": 0,
+          "archetype": "Script",
+          "conditions": [
+            {
+              "function": "IsHostileToActor",
+              "runOn": "Subject",
+              "parameters": {
+                "TargetNpc": "000014:Skyrim.esm",
+                "SecondUnusedIntParameter": "0",
+                "RunOnTypeIndex": "-1"
+              },
+              "operator": "EqualTo",
+              "value": 1,
+              "or": false
+            },
+            {
+              "function": "IsPowerAttacking",
+              "runOn": "Reference",
+              "reference": "000014:Skyrim.esm",
+              "parameters": {
+                "FirstUnusedIntParameter": "0",
+                "SecondUnusedIntParameter": "0",
+                "RunOnTypeIndex": "-1"
+              },
+              "operator": "EqualTo",
+              "value": 0,
+              "or": false
+            },
+            {
+              "function": "GetGlobalValue",
+              "runOn": "Subject",
+              "parameters": {
+                "Global": "000807:Zenderal - Caldera.esp",
+                "SecondUnusedIntParameter": "0",
+                "RunOnTypeIndex": "-1"
+              },
+              "operator": "LessThan",
+              "value": 8,
+              "or": false
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "baseEffect": {
+            "formKey": "000806:Zenderal - Caldera.esp",
+            "editorId": "ZP_CalderaEruptionEffect",
+            "name": "Eruption"
+          },
+          "magnitude": 0,
+          "area": 0,
+          "duration": 0,
+          "effectCost": 0,
+          "archetype": "Script",
+          "conditions": [
+            {
+              "function": "IsHostileToActor",
+              "runOn": "Subject",
+              "parameters": {
+                "TargetNpc": "000014:Skyrim.esm",
+                "SecondUnusedIntParameter": "0",
+                "RunOnTypeIndex": "-1"
+              },
+              "operator": "EqualTo",
+              "value": 1,
+              "or": false
+            },
+            {
+              "function": "IsPowerAttacking",
+              "runOn": "Reference",
+              "reference": "000014:Skyrim.esm",
+              "parameters": {
+                "FirstUnusedIntParameter": "0",
+                "SecondUnusedIntParameter": "0",
+                "RunOnTypeIndex": "-1"
+              },
+              "operator": "EqualTo",
+              "value": 1,
+              "or": false
+            },
+            {
+              "function": "GetGlobalValue",
+              "runOn": "Subject",
+              "parameters": {
+                "Global": "000807:Zenderal - Caldera.esp",
+                "SecondUnusedIntParameter": "0",
+                "RunOnTypeIndex": "-1"
+              },
+              "operator": "GreaterThanOrEqualTo",
+              "value": 8,
+              "or": false
+            },
+            {
+              "function": "GetActorValue",
+              "runOn": "Reference",
+              "reference": "000014:Skyrim.esm",
+              "parameters": {
+                "ActorValue": "Magicka",
+                "SecondUnusedIntParameter": "0",
+                "RunOnTypeIndex": "-1"
+              },
+              "operator": "GreaterThanOrEqualTo",
+              "value": 20,
+              "or": false
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "definedIn": "Zenderal - Caldera.esp",
+        "isNewRecord": true,
+        "isInjected": false,
+        "winner": "Zenderal - Caldera.esp",
+        "winnerLoadOrderIndex": 513,
+        "chain": [
+          "Zenderal - Caldera.esp"
         ],
         "winnerHeaderVersion": 1.7,
         "winnerNeedsBees": false
@@ -651,9 +810,78 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Zenderal - Flintlock Overhaul.esp",
-        "winnerLoadOrderIndex": 353,
+        "winnerLoadOrderIndex": 359,
         "chain": [
           "Zenderal - Flintlock Overhaul.esp"
+        ],
+        "winnerHeaderVersion": 1.7,
+        "winnerNeedsBees": false
+      }
+    },
+    {
+      "formKey": "000804:Zenderal - Owl Bow.esp",
+      "editorId": "ZP_OwlBowFrost",
+      "name": "Owl Frost",
+      "enchantmentCost": 1,
+      "enchantmentAmount": 3000,
+      "enchantType": "Enchantment",
+      "castType": "FireAndForget",
+      "targetType": "Touch",
+      "chargeTime": 0,
+      "flags": [
+        "NoAutoCalc"
+      ],
+      "effects": [
+        {
+          "index": 0,
+          "baseEffect": {
+            "formKey": "000806:Zenderal - Owl Bow.esp",
+            "editorId": "ZP_OwlBowSlowEffect",
+            "name": "Owl Frost"
+          },
+          "magnitude": 30,
+          "area": 0,
+          "duration": 4,
+          "effectCost": 0,
+          "archetype": "PeakValueModifier",
+          "actorValue": "SpeedMult"
+        },
+        {
+          "index": 1,
+          "baseEffect": {
+            "formKey": "000807:Zenderal - Owl Bow.esp",
+            "editorId": "ZP_OwlBowFreezeEffect",
+            "name": "Frozen Solid"
+          },
+          "magnitude": 0,
+          "area": 0,
+          "duration": 3,
+          "effectCost": 0,
+          "archetype": "Script",
+          "conditions": [
+            {
+              "function": "GetRandomPercent",
+              "runOn": "Subject",
+              "parameters": {
+                "FirstUnusedIntParameter": "0",
+                "SecondUnusedIntParameter": "0",
+                "RunOnTypeIndex": "-1"
+              },
+              "operator": "LessThan",
+              "value": 5,
+              "or": false
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "definedIn": "Zenderal - Owl Bow.esp",
+        "isNewRecord": true,
+        "isInjected": false,
+        "winner": "Zenderal - Owl Bow.esp",
+        "winnerLoadOrderIndex": 517,
+        "chain": [
+          "Zenderal - Owl Bow.esp"
         ],
         "winnerHeaderVersion": 1.7,
         "winnerNeedsBees": false
@@ -706,7 +934,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "AdventurerFlintlockPack.esp",
-        "winnerLoadOrderIndex": 349,
+        "winnerLoadOrderIndex": 355,
         "chain": [
           "AdventurerFlintlockPack.esp"
         ],
@@ -761,7 +989,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Zenderal - Flintlock Overhaul.esp",
-        "winnerLoadOrderIndex": 353,
+        "winnerLoadOrderIndex": 359,
         "chain": [
           "Zenderal - Flintlock Overhaul.esp"
         ],
@@ -869,7 +1097,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Zenderal - Sting and Rise.esp",
-        "winnerLoadOrderIndex": 484,
+        "winnerLoadOrderIndex": 499,
         "chain": [
           "Zenderal - Sting and Rise.esp"
         ],
@@ -924,7 +1152,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Zenderal - Flintlock Overhaul.esp",
-        "winnerLoadOrderIndex": 353,
+        "winnerLoadOrderIndex": 359,
         "chain": [
           "Zenderal - Flintlock Overhaul.esp"
         ],
@@ -979,7 +1207,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "AdventurerFlintlockPack.esp",
-        "winnerLoadOrderIndex": 349,
+        "winnerLoadOrderIndex": 355,
         "chain": [
           "AdventurerFlintlockPack.esp"
         ],
@@ -1034,7 +1262,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Zenderal - Flintlock Overhaul.esp",
-        "winnerLoadOrderIndex": 353,
+        "winnerLoadOrderIndex": 359,
         "chain": [
           "Zenderal - Flintlock Overhaul.esp"
         ],
@@ -1089,7 +1317,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "AdventurerFlintlockPack.esp",
-        "winnerLoadOrderIndex": 349,
+        "winnerLoadOrderIndex": 355,
         "chain": [
           "AdventurerFlintlockPack.esp"
         ],
@@ -1144,7 +1372,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Zenderal - Flintlock Overhaul.esp",
-        "winnerLoadOrderIndex": 353,
+        "winnerLoadOrderIndex": 359,
         "chain": [
           "Zenderal - Flintlock Overhaul.esp"
         ],
@@ -1199,7 +1427,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "AdventurerFlintlockPack.esp",
-        "winnerLoadOrderIndex": 349,
+        "winnerLoadOrderIndex": 355,
         "chain": [
           "AdventurerFlintlockPack.esp"
         ],
@@ -1347,7 +1575,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Zenderal - Flintlock Overhaul.esp",
-        "winnerLoadOrderIndex": 353,
+        "winnerLoadOrderIndex": 359,
         "chain": [
           "Zenderal - Flintlock Overhaul.esp"
         ],
@@ -1495,7 +1723,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Zenderal - Flintlock Overhaul.esp",
-        "winnerLoadOrderIndex": 353,
+        "winnerLoadOrderIndex": 359,
         "chain": [
           "Zenderal - Flintlock Overhaul.esp"
         ],
@@ -1550,7 +1778,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Zenderal - Flintlock Overhaul.esp",
-        "winnerLoadOrderIndex": 353,
+        "winnerLoadOrderIndex": 359,
         "chain": [
           "Zenderal - Flintlock Overhaul.esp"
         ],
@@ -1681,7 +1909,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "For Honor in Skyrim.esp",
-        "winnerLoadOrderIndex": 265,
+        "winnerLoadOrderIndex": 271,
         "chain": [
           "For Honor in Skyrim.esp"
         ],
@@ -1734,7 +1962,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "mihailancientskeletons.esp",
-        "winnerLoadOrderIndex": 402,
+        "winnerLoadOrderIndex": 408,
         "chain": [
           "mihailancientskeletons.esp"
         ],
@@ -1789,7 +2017,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Zenderal - Flintlock Overhaul.esp",
-        "winnerLoadOrderIndex": 353,
+        "winnerLoadOrderIndex": 359,
         "chain": [
           "Zenderal - Flintlock Overhaul.esp"
         ],
@@ -1844,7 +2072,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Zenderal - Flintlock Overhaul.esp",
-        "winnerLoadOrderIndex": 353,
+        "winnerLoadOrderIndex": 359,
         "chain": [
           "Zenderal - Flintlock Overhaul.esp"
         ],
@@ -1899,7 +2127,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Zenderal - Flintlock Overhaul.esp",
-        "winnerLoadOrderIndex": 353,
+        "winnerLoadOrderIndex": 359,
         "chain": [
           "Zenderal - Flintlock Overhaul.esp"
         ],
@@ -1954,7 +2182,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Zenderal - Flintlock Overhaul.esp",
-        "winnerLoadOrderIndex": 353,
+        "winnerLoadOrderIndex": 359,
         "chain": [
           "Zenderal - Flintlock Overhaul.esp"
         ],
@@ -1996,7 +2224,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Zenderal - Unresolved References Cleanup.esp",
-        "winnerLoadOrderIndex": 493,
+        "winnerLoadOrderIndex": 510,
         "chain": [
           "KittySpellPack01.esl",
           "Zenderal - Unresolved References Cleanup.esp"
@@ -2005,7 +2233,7 @@
           "effects"
         ],
         "winnerHeaderVersion": 1.71,
-        "winnerNeedsBees": false
+        "winnerNeedsBees": true
       }
     },
     {
@@ -2041,7 +2269,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Zenderal - Relentless Sword.esp",
-        "winnerLoadOrderIndex": 459,
+        "winnerLoadOrderIndex": 473,
         "chain": [
           "Zenderal - Relentless Sword.esp"
         ],
@@ -2079,12 +2307,12 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "FEC.esp",
-        "winnerLoadOrderIndex": 182,
+        "winnerLoadOrderIndex": 187,
         "chain": [
           "FEC.esp"
         ],
         "winnerHeaderVersion": 1.71,
-        "winnerNeedsBees": false
+        "winnerNeedsBees": true
       }
     },
     {
@@ -2175,9 +2403,330 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
+        ],
+        "winnerHeaderVersion": 1.7,
+        "winnerNeedsBees": false
+      }
+    },
+    {
+      "formKey": "00089D:Ghostlight.esl",
+      "editorId": "_BL_PenanceSummonWeaponEnch",
+      "name": "Searing Light",
+      "enchantmentCost": 0,
+      "enchantmentAmount": 0,
+      "enchantType": "Enchantment",
+      "castType": "FireAndForget",
+      "targetType": "Touch",
+      "chargeTime": 0,
+      "flags": [
+        "NoAutoCalc"
+      ],
+      "effects": [
+        {
+          "index": 0,
+          "baseEffect": {
+            "formKey": "00089B:Ghostlight.esl",
+            "editorId": "_BL_PenanceSummonWeaponEnchMGEF",
+            "name": "Searing Light"
+          },
+          "magnitude": 30,
+          "area": 0,
+          "duration": 0,
+          "effectCost": 42,
+          "archetype": "ValueModifier",
+          "actorValue": "Health"
+        },
+        {
+          "index": 1,
+          "baseEffect": {
+            "formKey": "00089C:Ghostlight.esl",
+            "editorId": "_BL_PenanceSummonWeaponEnchStaminaMagickaMGEF",
+            "name": "Searing Light"
+          },
+          "magnitude": 30,
+          "area": 0,
+          "duration": 0,
+          "effectCost": 42,
+          "archetype": "DualValueModifier",
+          "actorValue": "Stamina"
+        }
+      ],
+      "provenance": {
+        "definedIn": "Ghostlight.esl",
+        "isNewRecord": true,
+        "isInjected": false,
+        "winner": "Ghostlight.esl",
+        "winnerLoadOrderIndex": 41,
+        "chain": [
+          "Ghostlight.esl"
+        ],
+        "winnerHeaderVersion": 1.7,
+        "winnerNeedsBees": false
+      }
+    },
+    {
+      "formKey": "0008DA:Zenderal - Pathless Hand.esp",
+      "editorId": "PH_SetPathlessHandArmor_Ench",
+      "name": "The Pathless Hand",
+      "enchantmentCost": 386,
+      "enchantmentAmount": 386,
+      "enchantType": "Enchantment",
+      "castType": "ConstantEffect",
+      "targetType": "Self",
+      "chargeTime": 0,
+      "effects": [
+        {
+          "index": 0,
+          "baseEffect": {
+            "formKey": "07A103:Skyrim.esm",
+            "editorId": "EnchFortifySneakConstantSelf",
+            "name": "Fortify Sneak"
+          },
+          "magnitude": 8,
+          "area": 0,
+          "duration": 0,
+          "effectCost": 177,
+          "archetype": "PeakValueModifier",
+          "actorValue": "SneakingModifier"
+        },
+        {
+          "index": 1,
+          "baseEffect": {
+            "formKey": "049507:Skyrim.esm",
+            "editorId": "EnchFortifyStaminaConstantSelf",
+            "name": "Fortify Stamina"
+          },
+          "magnitude": 15,
+          "area": 0,
+          "duration": 0,
+          "effectCost": 117,
+          "archetype": "PeakValueModifier",
+          "actorValue": "Stamina"
+        }
+      ],
+      "provenance": {
+        "definedIn": "Zenderal - Pathless Hand.esp",
+        "isNewRecord": true,
+        "isInjected": false,
+        "winner": "Zenderal - Pathless Hand.esp",
+        "winnerLoadOrderIndex": 504,
+        "chain": [
+          "Zenderal - Pathless Hand.esp"
+        ],
+        "winnerHeaderVersion": 1.7,
+        "winnerNeedsBees": false
+      }
+    },
+    {
+      "formKey": "0008DB:Zenderal - Pathless Hand.esp",
+      "editorId": "PH_SetPathlessHandBoots_Ench",
+      "name": "The Pathless Hand",
+      "enchantmentCost": 386,
+      "enchantmentAmount": 386,
+      "enchantType": "Enchantment",
+      "castType": "ConstantEffect",
+      "targetType": "Self",
+      "chargeTime": 0,
+      "effects": [
+        {
+          "index": 0,
+          "baseEffect": {
+            "formKey": "07A103:Skyrim.esm",
+            "editorId": "EnchFortifySneakConstantSelf",
+            "name": "Fortify Sneak"
+          },
+          "magnitude": 8,
+          "area": 0,
+          "duration": 0,
+          "effectCost": 177,
+          "archetype": "PeakValueModifier",
+          "actorValue": "SneakingModifier"
+        },
+        {
+          "index": 1,
+          "baseEffect": {
+            "formKey": "07A105:Skyrim.esm",
+            "editorId": "EnchFortifyStaminaRateConstantSelf",
+            "name": "Regenerate Stamina"
+          },
+          "magnitude": 15,
+          "area": 0,
+          "duration": 0,
+          "effectCost": 196,
+          "archetype": "PeakValueModifier",
+          "actorValue": "StaminaRateMult"
+        }
+      ],
+      "provenance": {
+        "definedIn": "Zenderal - Pathless Hand.esp",
+        "isNewRecord": true,
+        "isInjected": false,
+        "winner": "Zenderal - Pathless Hand.esp",
+        "winnerLoadOrderIndex": 504,
+        "chain": [
+          "Zenderal - Pathless Hand.esp"
+        ],
+        "winnerHeaderVersion": 1.7,
+        "winnerNeedsBees": false
+      }
+    },
+    {
+      "formKey": "0008DC:Zenderal - Pathless Hand.esp",
+      "editorId": "PH_SetPathlessHandGloves_Ench",
+      "name": "The Pathless Hand",
+      "enchantmentCost": 386,
+      "enchantmentAmount": 386,
+      "enchantType": "Enchantment",
+      "castType": "ConstantEffect",
+      "targetType": "Self",
+      "chargeTime": 0,
+      "effects": [
+        {
+          "index": 0,
+          "baseEffect": {
+            "formKey": "07A0FC:Skyrim.esm",
+            "editorId": "EnchFortifyLockpickingConstantSelf",
+            "name": "Fortify Lockpicking"
+          },
+          "magnitude": 12,
+          "area": 0,
+          "duration": 0,
+          "effectCost": 153,
+          "archetype": "PeakValueModifier",
+          "actorValue": "LockpickingModifier"
+        },
+        {
+          "index": 1,
+          "baseEffect": {
+            "formKey": "07A100:Skyrim.esm",
+            "editorId": "EnchFortifyPickpocketConstantSelf",
+            "name": "Fortify Sleight of Hand"
+          },
+          "magnitude": 10,
+          "area": 0,
+          "duration": 0,
+          "effectCost": 138,
+          "archetype": "PeakValueModifier",
+          "actorValue": "PickpocketModifier"
+        }
+      ],
+      "provenance": {
+        "definedIn": "Zenderal - Pathless Hand.esp",
+        "isNewRecord": true,
+        "isInjected": false,
+        "winner": "Zenderal - Pathless Hand.esp",
+        "winnerLoadOrderIndex": 504,
+        "chain": [
+          "Zenderal - Pathless Hand.esp"
+        ],
+        "winnerHeaderVersion": 1.7,
+        "winnerNeedsBees": false
+      }
+    },
+    {
+      "formKey": "0008DD:Zenderal - Pathless Hand.esp",
+      "editorId": "PH_SetPathlessHandHood_Ench",
+      "name": "The Pathless Hand",
+      "enchantmentCost": 386,
+      "enchantmentAmount": 386,
+      "enchantType": "Enchantment",
+      "castType": "ConstantEffect",
+      "targetType": "Self",
+      "chargeTime": 0,
+      "effects": [
+        {
+          "index": 0,
+          "baseEffect": {
+            "formKey": "07A103:Skyrim.esm",
+            "editorId": "EnchFortifySneakConstantSelf",
+            "name": "Fortify Sneak"
+          },
+          "magnitude": 8,
+          "area": 0,
+          "duration": 0,
+          "effectCost": 177,
+          "archetype": "PeakValueModifier",
+          "actorValue": "SneakingModifier"
+        },
+        {
+          "index": 1,
+          "baseEffect": {
+            "formKey": "07A100:Skyrim.esm",
+            "editorId": "EnchFortifyPickpocketConstantSelf",
+            "name": "Fortify Sleight of Hand"
+          },
+          "magnitude": 10,
+          "area": 0,
+          "duration": 0,
+          "effectCost": 138,
+          "archetype": "PeakValueModifier",
+          "actorValue": "PickpocketModifier"
+        }
+      ],
+      "provenance": {
+        "definedIn": "Zenderal - Pathless Hand.esp",
+        "isNewRecord": true,
+        "isInjected": false,
+        "winner": "Zenderal - Pathless Hand.esp",
+        "winnerLoadOrderIndex": 504,
+        "chain": [
+          "Zenderal - Pathless Hand.esp"
+        ],
+        "winnerHeaderVersion": 1.7,
+        "winnerNeedsBees": false
+      }
+    },
+    {
+      "formKey": "0008DE:Zenderal - Pathless Hand.esp",
+      "editorId": "PH_SetPathlessHandGear_Ench",
+      "name": "The Pathless Hand",
+      "enchantmentCost": 386,
+      "enchantmentAmount": 386,
+      "enchantType": "Enchantment",
+      "castType": "ConstantEffect",
+      "targetType": "Self",
+      "chargeTime": 0,
+      "effects": [
+        {
+          "index": 0,
+          "baseEffect": {
+            "formKey": "07A0F4:Skyrim.esm",
+            "editorId": "EnchFortifyCarryConstantSelf",
+            "name": "Fortify Carry Weight"
+          },
+          "magnitude": 25,
+          "area": 0,
+          "duration": 0,
+          "effectCost": 258,
+          "archetype": "PeakValueModifier",
+          "actorValue": "CarryWeight"
+        },
+        {
+          "index": 1,
+          "baseEffect": {
+            "formKey": "07A104:Skyrim.esm",
+            "editorId": "EnchFortifySpeechcraftConstantSelf",
+            "name": "Fortify Barter"
+          },
+          "magnitude": 5,
+          "area": 0,
+          "duration": 0,
+          "effectCost": 158,
+          "archetype": "PeakValueModifier",
+          "actorValue": "SpeechcraftModifier"
+        }
+      ],
+      "provenance": {
+        "definedIn": "Zenderal - Pathless Hand.esp",
+        "isNewRecord": true,
+        "isInjected": false,
+        "winner": "Zenderal - Pathless Hand.esp",
+        "winnerLoadOrderIndex": 504,
+        "chain": [
+          "Zenderal - Pathless Hand.esp"
         ],
         "winnerHeaderVersion": 1.7,
         "winnerNeedsBees": false
@@ -2229,7 +2778,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Zenderal - Prophecy.esp",
-        "winnerLoadOrderIndex": 429,
+        "winnerLoadOrderIndex": 443,
         "chain": [
           "Zenderal - Prophecy.esp"
         ],
@@ -2283,7 +2832,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Zenderal - Prophecy.esp",
-        "winnerLoadOrderIndex": 429,
+        "winnerLoadOrderIndex": 443,
         "chain": [
           "Zenderal - Prophecy.esp"
         ],
@@ -2677,6 +3226,59 @@
       }
     },
     {
+      "formKey": "000E18:[FB] Dread Sovereign Armor.esp",
+      "editorId": "000_Ench_Soulbinder",
+      "name": "Soulbinder",
+      "enchantmentCost": 56,
+      "enchantmentAmount": 56,
+      "enchantType": "Enchantment",
+      "castType": "FireAndForget",
+      "targetType": "Touch",
+      "chargeTime": 0,
+      "baseEnchantment": "000E18:[FB] Dread Sovereign Armor.esp",
+      "effects": [
+        {
+          "index": 0,
+          "baseEffect": {
+            "formKey": "0AA155:Skyrim.esm",
+            "editorId": "EnchAbsorbHealthFFContact",
+            "name": "Absorb Health"
+          },
+          "magnitude": 10,
+          "area": 0,
+          "duration": 1,
+          "effectCost": 17,
+          "archetype": "Absorb",
+          "actorValue": "Health"
+        },
+        {
+          "index": 1,
+          "baseEffect": {
+            "formKey": "05B452:Skyrim.esm",
+            "editorId": "EnchSoulTrapFFContact",
+            "name": "Soul Trap"
+          },
+          "magnitude": 0,
+          "area": 0,
+          "duration": 7,
+          "effectCost": 16,
+          "archetype": "Script"
+        }
+      ],
+      "provenance": {
+        "definedIn": "[FB] Dread Sovereign Armor.esp",
+        "isNewRecord": true,
+        "isInjected": false,
+        "winner": "[FB] Dread Sovereign Armor.esp",
+        "winnerLoadOrderIndex": 103,
+        "chain": [
+          "[FB] Dread Sovereign Armor.esp"
+        ],
+        "winnerHeaderVersion": 1.7,
+        "winnerNeedsBees": false
+      }
+    },
+    {
       "formKey": "001479:KataHiddenPowers.esp",
       "editorId": "Kata_FireBombEnch",
       "name": "Lava Bomb",
@@ -2845,7 +3447,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "EGO SE - KataPUMB Hidden Powers.esp",
-        "winnerLoadOrderIndex": 251,
+        "winnerLoadOrderIndex": 256,
         "chain": [
           "KataHiddenPowers.esp",
           "EGO SE - KataPUMB Hidden Powers.esp"
@@ -2902,7 +3504,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -2955,7 +3557,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -2994,7 +3596,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -3046,7 +3648,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -3085,7 +3687,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -3138,7 +3740,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -3180,7 +3782,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -3221,7 +3823,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -3262,7 +3864,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -3304,7 +3906,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -3344,7 +3946,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -3384,7 +3986,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -3440,7 +4042,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp",
           "Zenderal - Magic Patches.esp"
@@ -3488,7 +4090,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -3540,7 +4142,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -3580,7 +4182,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -3620,7 +4222,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -3661,7 +4263,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -3701,7 +4303,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -3740,7 +4342,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -3780,7 +4382,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -3819,7 +4421,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "KataPUMB_SpellPackage.esp",
-        "winnerLoadOrderIndex": 249,
+        "winnerLoadOrderIndex": 254,
         "chain": [
           "KataPUMB_SpellPackage.esp"
         ],
@@ -3858,7 +4460,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "KataPUMB_SpellPackage.esp",
-        "winnerLoadOrderIndex": 249,
+        "winnerLoadOrderIndex": 254,
         "chain": [
           "KataPUMB_SpellPackage.esp"
         ],
@@ -3897,7 +4499,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "KataPUMB_SpellPackage.esp",
-        "winnerLoadOrderIndex": 249,
+        "winnerLoadOrderIndex": 254,
         "chain": [
           "KataPUMB_SpellPackage.esp"
         ],
@@ -3936,7 +4538,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "KataPUMB_SpellPackage.esp",
-        "winnerLoadOrderIndex": 249,
+        "winnerLoadOrderIndex": 254,
         "chain": [
           "KataPUMB_SpellPackage.esp"
         ],
@@ -3975,7 +4577,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "KataPUMB_SpellPackage.esp",
-        "winnerLoadOrderIndex": 249,
+        "winnerLoadOrderIndex": 254,
         "chain": [
           "KataPUMB_SpellPackage.esp"
         ],
@@ -4014,7 +4616,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "KataPUMB_SpellPackage.esp",
-        "winnerLoadOrderIndex": 249,
+        "winnerLoadOrderIndex": 254,
         "chain": [
           "KataPUMB_SpellPackage.esp"
         ],
@@ -4054,7 +4656,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -4109,7 +4711,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -4162,7 +4764,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -4215,7 +4817,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "KataPUMB_SpellPackage.esp",
-        "winnerLoadOrderIndex": 249,
+        "winnerLoadOrderIndex": 254,
         "chain": [
           "KataPUMB_SpellPackage.esp"
         ],
@@ -4268,7 +4870,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "KataPUMB_SpellPackage.esp",
-        "winnerLoadOrderIndex": 249,
+        "winnerLoadOrderIndex": 254,
         "chain": [
           "KataPUMB_SpellPackage.esp"
         ],
@@ -4335,7 +4937,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "KataPUMB_SpellPackage.esp",
-        "winnerLoadOrderIndex": 249,
+        "winnerLoadOrderIndex": 254,
         "chain": [
           "KataPUMB_SpellPackage.esp"
         ],
@@ -4430,7 +5032,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "KataPUMB_SpellPackage.esp",
-        "winnerLoadOrderIndex": 249,
+        "winnerLoadOrderIndex": 254,
         "chain": [
           "KataPUMB_SpellPackage.esp"
         ],
@@ -4469,7 +5071,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal SE - Gameplay Overhaul.esp"
         ],
@@ -4563,7 +5165,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "KataPUMB_SpellPackage.esp",
-        "winnerLoadOrderIndex": 249,
+        "winnerLoadOrderIndex": 254,
         "chain": [
           "KataPUMB_SpellPackage.esp"
         ],
@@ -4619,7 +5221,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "KataPUMBSpellPack.esp",
-        "winnerLoadOrderIndex": 252,
+        "winnerLoadOrderIndex": 257,
         "chain": [
           "KataPUMBSpellPack.esp"
         ],
@@ -4661,7 +5263,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "KataPUMBSpellPack.esp",
-        "winnerLoadOrderIndex": 252,
+        "winnerLoadOrderIndex": 257,
         "chain": [
           "KataPUMBSpellPack.esp"
         ],
@@ -4703,7 +5305,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "KataPUMBSpellPack.esp",
-        "winnerLoadOrderIndex": 252,
+        "winnerLoadOrderIndex": 257,
         "chain": [
           "KataPUMBSpellPack.esp"
         ],
@@ -4744,7 +5346,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "KataPUMBSpellPack.esp",
-        "winnerLoadOrderIndex": 252,
+        "winnerLoadOrderIndex": 257,
         "chain": [
           "KataPUMBSpellPack.esp"
         ],
@@ -4856,7 +5458,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "KataPUMBSpellPack.esp",
-        "winnerLoadOrderIndex": 252,
+        "winnerLoadOrderIndex": 257,
         "chain": [
           "KataPUMBSpellPack.esp"
         ],
@@ -4951,7 +5553,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "KataPUMBSpellPack.esp",
-        "winnerLoadOrderIndex": 252,
+        "winnerLoadOrderIndex": 257,
         "chain": [
           "KataPUMBSpellPack.esp"
         ],
@@ -4993,7 +5595,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "KataPUMBSpellPack.esp",
-        "winnerLoadOrderIndex": 252,
+        "winnerLoadOrderIndex": 257,
         "chain": [
           "KataPUMBSpellPack.esp"
         ],
@@ -5035,7 +5637,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "KataPUMBSpellPack.esp",
-        "winnerLoadOrderIndex": 252,
+        "winnerLoadOrderIndex": 257,
         "chain": [
           "KataPUMBSpellPack.esp"
         ],
@@ -5091,7 +5693,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "EGO - KataPUMB Spell Package.esp",
-        "winnerLoadOrderIndex": 253,
+        "winnerLoadOrderIndex": 258,
         "chain": [
           "KataPUMBSpellPack.esp",
           "EGO - KataPUMB Spell Package.esp"
@@ -5138,7 +5740,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "KataPUMBSpellPack.esp",
-        "winnerLoadOrderIndex": 252,
+        "winnerLoadOrderIndex": 257,
         "chain": [
           "KataPUMBSpellPack.esp"
         ],
@@ -5194,7 +5796,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "KataPUMBSpellPack.esp",
-        "winnerLoadOrderIndex": 252,
+        "winnerLoadOrderIndex": 257,
         "chain": [
           "KataPUMBSpellPack.esp"
         ],
@@ -5274,7 +5876,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "EGO - KataPUMB Spell Package.esp",
-        "winnerLoadOrderIndex": 253,
+        "winnerLoadOrderIndex": 258,
         "chain": [
           "KataPUMBSpellPack.esp",
           "EGO - KataPUMB Spell Package.esp"
@@ -5321,7 +5923,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "KataPUMBSpellPack.esp",
-        "winnerLoadOrderIndex": 252,
+        "winnerLoadOrderIndex": 257,
         "chain": [
           "KataPUMBSpellPack.esp"
         ],
@@ -5362,7 +5964,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "EGO - KataPUMB Spell Package.esp",
-        "winnerLoadOrderIndex": 253,
+        "winnerLoadOrderIndex": 258,
         "chain": [
           "KataPUMBSpellPack.esp",
           "EGO - KataPUMB Spell Package.esp"
@@ -5409,7 +6011,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "KataPUMBSpellPack.esp",
-        "winnerLoadOrderIndex": 252,
+        "winnerLoadOrderIndex": 257,
         "chain": [
           "KataPUMBSpellPack.esp"
         ],
@@ -5503,7 +6105,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -5585,7 +6187,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -5686,7 +6288,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -5730,7 +6332,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -5791,7 +6393,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -6161,7 +6763,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -6370,7 +6972,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Zenderal - Magic Patches.esp"
@@ -6415,7 +7017,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -6463,7 +7065,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -6538,7 +7140,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Zenderal - Magic Patches.esp"
@@ -6611,7 +7213,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -6804,7 +7406,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -6876,7 +7478,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -6948,7 +7550,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -7114,7 +7716,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp",
@@ -7179,7 +7781,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -7227,7 +7829,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp",
@@ -7314,7 +7916,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -7557,7 +8159,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -7657,7 +8259,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -7702,7 +8304,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -7758,7 +8360,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -7814,7 +8416,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -7913,7 +8515,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -7974,7 +8576,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -8022,7 +8624,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -8081,7 +8683,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -8137,7 +8739,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -8324,7 +8926,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -8428,7 +9030,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp",
@@ -8478,7 +9080,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp",
@@ -8524,7 +9126,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -8612,7 +9214,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -9095,7 +9697,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -9180,7 +9782,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal Food \u0026 Harvest.esp",
-        "winnerLoadOrderIndex": 382,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp",
@@ -9431,7 +10033,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -9597,7 +10199,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -9911,7 +10513,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal Food \u0026 Harvest.esp",
-        "winnerLoadOrderIndex": 382,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp",
@@ -10160,7 +10762,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -10366,7 +10968,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -10451,7 +11053,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -10736,7 +11338,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal Food \u0026 Harvest.esp",
-        "winnerLoadOrderIndex": 382,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp",
@@ -10784,7 +11386,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -10909,7 +11511,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -10953,7 +11555,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -10998,7 +11600,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -11043,7 +11645,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -11133,7 +11735,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -11302,7 +11904,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -11388,7 +11990,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Bug Fixes.esp",
@@ -11433,7 +12035,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -11618,7 +12220,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Enderal - Forgotten Stories.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -11799,7 +12401,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -11885,7 +12487,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -11971,7 +12573,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -12057,7 +12659,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -12104,7 +12706,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -12205,7 +12807,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -12252,7 +12854,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -12299,7 +12901,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -12346,7 +12948,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -12392,7 +12994,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -12437,7 +13039,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -12482,7 +13084,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal Food \u0026 Harvest.esp",
-        "winnerLoadOrderIndex": 382,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp",
@@ -12709,7 +13311,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -12796,7 +13398,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -12842,7 +13444,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -12969,7 +13571,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -13015,7 +13617,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -13102,7 +13704,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -13148,7 +13750,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Marksman Rename.esp",
-        "winnerLoadOrderIndex": 458,
+        "winnerLoadOrderIndex": 472,
         "chain": [
           "Skyrim.esm",
           "Zenderal - Marksman Rename.esp"
@@ -13193,7 +13795,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Marksman Rename.esp",
-        "winnerLoadOrderIndex": 458,
+        "winnerLoadOrderIndex": 472,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp",
@@ -13241,7 +13843,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -13288,7 +13890,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -13458,7 +14060,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -13503,7 +14105,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -13549,7 +14151,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -13595,7 +14197,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -13764,7 +14366,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -13851,7 +14453,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -13898,7 +14500,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -13947,7 +14549,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -14035,7 +14637,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -14163,7 +14765,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -14210,7 +14812,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -14257,7 +14859,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -14303,7 +14905,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -14349,7 +14951,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -14435,7 +15037,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -14480,7 +15082,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -14539,7 +15141,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -14585,7 +15187,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -14647,7 +15249,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Skyrim.esm",
           "Zenderal - Magic Patches.esp"
@@ -14777,7 +15379,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -14837,7 +15439,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -14982,7 +15584,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -15026,7 +15628,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -15119,7 +15721,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Skyrim.esm",
           "Zenderal - Magic Patches.esp"
@@ -15167,7 +15769,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp",
@@ -15217,7 +15819,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Skyrim.esm",
           "Zenderal - Magic Patches.esp"
@@ -15358,7 +15960,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Bug Fixes.esp",
@@ -15422,7 +16024,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp",
@@ -15485,7 +16087,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp",
@@ -15548,7 +16150,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp",
@@ -15703,7 +16305,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp",
@@ -15753,7 +16355,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp",
@@ -15803,7 +16405,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp",
@@ -16049,7 +16651,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -16343,7 +16945,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Skyrim.esm",
           "Zenderal - Magic Patches.esp"
@@ -16441,7 +17043,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -16531,7 +17133,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Marksman Rename.esp",
-        "winnerLoadOrderIndex": 458,
+        "winnerLoadOrderIndex": 472,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp",
@@ -16630,7 +17232,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -16673,7 +17275,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -16719,7 +17321,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -16764,7 +17366,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -16851,7 +17453,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -17028,7 +17630,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -17085,7 +17687,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal Food \u0026 Harvest.esp",
-        "winnerLoadOrderIndex": 382,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp",
@@ -17280,7 +17882,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -17338,7 +17940,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -17666,7 +18268,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Skyrim.esm",
           "Zenderal - Magic Patches.esp"
@@ -17914,7 +18516,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Skyrim.esm",
           "Zenderal - Magic Patches.esp"
@@ -18371,7 +18973,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -18415,7 +19017,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -18459,7 +19061,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -18503,7 +19105,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -18547,7 +19149,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -18688,7 +19290,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp",
@@ -19058,7 +19660,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -19105,7 +19707,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -19154,7 +19756,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -19199,7 +19801,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Marksman Rename.esp",
-        "winnerLoadOrderIndex": 458,
+        "winnerLoadOrderIndex": 472,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp",
@@ -19246,7 +19848,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -19292,7 +19894,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -19338,7 +19940,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -19383,7 +19985,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -19712,7 +20314,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -19946,7 +20548,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -19994,7 +20596,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -20041,7 +20643,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -20088,7 +20690,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -20162,7 +20764,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -20210,7 +20812,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -20422,7 +21024,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -20711,7 +21313,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Marksman Rename.esp",
-        "winnerLoadOrderIndex": 458,
+        "winnerLoadOrderIndex": 472,
         "chain": [
           "Skyrim.esm",
           "Zenderal - Marksman Rename.esp"
@@ -21080,7 +21682,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -21118,7 +21720,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -21156,7 +21758,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -21194,7 +21796,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -21232,7 +21834,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -21270,7 +21872,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -21308,7 +21910,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -21346,7 +21948,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -21384,7 +21986,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -21436,7 +22038,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -21502,7 +22104,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -21567,7 +22169,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -21632,7 +22234,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -21684,7 +22286,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -21779,7 +22381,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -21818,7 +22420,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -21884,7 +22486,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -21923,7 +22525,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -21962,7 +22564,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -22001,7 +22603,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -22040,7 +22642,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -22079,7 +22681,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -22118,7 +22720,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -22157,7 +22759,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -22195,7 +22797,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -22233,7 +22835,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -22271,7 +22873,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -22309,7 +22911,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -22347,7 +22949,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -22385,7 +22987,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -22451,7 +23053,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -22489,7 +23091,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -22527,7 +23129,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -22565,7 +23167,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -22855,7 +23457,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -22893,7 +23495,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -22931,7 +23533,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -22969,7 +23571,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -23034,7 +23636,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -23086,7 +23688,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -23138,7 +23740,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -23176,7 +23778,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -23230,7 +23832,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Bug Fixes.esp",
@@ -23364,7 +23966,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -23402,7 +24004,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -23440,7 +24042,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -23479,7 +24081,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -23517,7 +24119,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -23569,7 +24171,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -23608,7 +24210,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -23646,7 +24248,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -23684,7 +24286,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -23979,7 +24581,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -24022,7 +24624,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -24152,7 +24754,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -24194,7 +24796,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -24233,7 +24835,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -24280,7 +24882,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp",
@@ -24330,7 +24932,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Skyrim.esm",
           "Zenderal - Magic Patches.esp"
@@ -24379,7 +24981,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Skyrim.esm",
           "Zenderal - Magic Patches.esp"
@@ -24428,7 +25030,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp",
@@ -24478,7 +25080,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp",
@@ -24645,7 +25247,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -24729,7 +25331,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -24776,7 +25378,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Skyrim.esm",
           "Zenderal - Magic Patches.esp"
@@ -24825,7 +25427,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Skyrim.esm",
           "Zenderal - Magic Patches.esp"
@@ -24911,7 +25513,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -24968,7 +25570,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "EAM SE - Enderal Apothecarii Monastery.esp",
-        "winnerLoadOrderIndex": 102,
+        "winnerLoadOrderIndex": 107,
         "chain": [
           "EAM SE - Enderal Apothecarii Monastery.esp"
         ],
@@ -25008,7 +25610,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -25533,7 +26135,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -25578,7 +26180,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -26385,7 +26987,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Marksman Rename.esp",
-        "winnerLoadOrderIndex": 458,
+        "winnerLoadOrderIndex": 472,
         "chain": [
           "Skyrim.esm",
           "Zenderal - Marksman Rename.esp"
@@ -26429,7 +27031,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Marksman Rename.esp",
-        "winnerLoadOrderIndex": 458,
+        "winnerLoadOrderIndex": 472,
         "chain": [
           "Skyrim.esm",
           "Zenderal - Marksman Rename.esp"
@@ -27394,7 +27996,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -27641,7 +28243,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -27723,7 +28325,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -27769,7 +28371,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -27850,7 +28452,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -28013,7 +28615,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -28051,7 +28653,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -28089,7 +28691,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -28127,7 +28729,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -28165,7 +28767,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -28203,7 +28805,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -28254,7 +28856,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -28293,7 +28895,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -28573,7 +29175,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -28977,7 +29579,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Marksman Rename.esp",
-        "winnerLoadOrderIndex": 458,
+        "winnerLoadOrderIndex": 472,
         "chain": [
           "Skyrim.esm",
           "Zenderal - Marksman Rename.esp"
@@ -29021,7 +29623,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Marksman Rename.esp",
-        "winnerLoadOrderIndex": 458,
+        "winnerLoadOrderIndex": 472,
         "chain": [
           "Skyrim.esm",
           "Zenderal - Marksman Rename.esp"
@@ -29065,7 +29667,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Marksman Rename.esp",
-        "winnerLoadOrderIndex": 458,
+        "winnerLoadOrderIndex": 472,
         "chain": [
           "Skyrim.esm",
           "Zenderal - Marksman Rename.esp"
@@ -30750,7 +31352,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -30796,7 +31398,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -30884,7 +31486,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -31024,7 +31626,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -31438,7 +32040,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -31505,7 +32107,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -31546,7 +32148,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -31662,7 +32264,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -31710,7 +32312,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -31753,7 +32355,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -32193,7 +32795,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -32478,7 +33080,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -32685,7 +33287,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -32729,7 +33331,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -32774,7 +33376,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -32819,7 +33421,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -32864,7 +33466,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -32913,7 +33515,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -32973,7 +33575,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -33034,7 +33636,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -33086,7 +33688,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -33663,7 +34265,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -34980,7 +35582,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -35025,7 +35627,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -35069,7 +35671,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -35113,7 +35715,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -35157,7 +35759,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -35201,7 +35803,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -35286,7 +35888,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -35330,7 +35932,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -35374,7 +35976,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -35418,7 +36020,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -35462,7 +36064,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -35506,7 +36108,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -35549,7 +36151,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -35592,7 +36194,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -35635,7 +36237,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -35678,7 +36280,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -35721,7 +36323,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -35834,7 +36436,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -35946,7 +36548,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -36058,7 +36660,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -36104,7 +36706,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -36150,7 +36752,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -36196,7 +36798,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -36242,7 +36844,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -36288,7 +36890,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -36332,7 +36934,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -36701,7 +37303,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -36759,7 +37361,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -36817,7 +37419,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -37091,7 +37693,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -37298,7 +37900,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -37356,7 +37958,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -37468,7 +38070,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -37620,7 +38222,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -37664,7 +38266,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -38071,7 +38673,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -38129,7 +38731,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -38187,7 +38789,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -38246,7 +38848,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -38304,7 +38906,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -38347,7 +38949,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Magic Patches.esp",
-        "winnerLoadOrderIndex": 389,
+        "winnerLoadOrderIndex": 395,
         "chain": [
           "Skyrim.esm",
           "Zenderal - Magic Patches.esp"
@@ -38471,7 +39073,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -38515,7 +39117,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -38599,7 +39201,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -38643,7 +39245,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -38808,7 +39410,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -38972,7 +39574,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -39016,7 +39618,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Marksman Rename.esp",
-        "winnerLoadOrderIndex": 458,
+        "winnerLoadOrderIndex": 472,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp",
@@ -39062,7 +39664,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -39147,7 +39749,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -39231,7 +39833,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -39275,7 +39877,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -39399,7 +40001,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -39644,7 +40246,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -39808,7 +40410,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -39929,7 +40531,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -39972,7 +40574,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -40028,7 +40630,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Bug Fixes.esp",
@@ -40150,7 +40752,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -40451,7 +41053,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -40964,7 +41566,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -41049,7 +41651,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -41092,7 +41694,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -41176,7 +41778,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -41264,7 +41866,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -41310,7 +41912,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -41357,7 +41959,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -41403,7 +42005,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -41449,7 +42051,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -41494,7 +42096,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -41541,7 +42143,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -41588,7 +42190,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -41634,7 +42236,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -41680,7 +42282,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -41725,7 +42327,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -41771,7 +42373,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -41818,7 +42420,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -41947,7 +42549,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -41994,7 +42596,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -42080,7 +42682,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -42125,7 +42727,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Zenderal - Marksman Rename.esp",
-        "winnerLoadOrderIndex": 458,
+        "winnerLoadOrderIndex": 472,
         "chain": [
           "Skyrim.esm",
           "Zenderal - Marksman Rename.esp"
@@ -42376,7 +42978,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -42542,7 +43144,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -42627,7 +43229,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -42793,7 +43395,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -43054,7 +43656,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -43140,7 +43742,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -43226,7 +43828,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -43312,7 +43914,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -43478,7 +44080,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -43644,7 +44246,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal Food \u0026 Harvest.esp",
-        "winnerLoadOrderIndex": 382,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp",
@@ -43733,7 +44335,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -43780,7 +44382,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -43866,7 +44468,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -43952,7 +44554,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -44037,7 +44639,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal Food \u0026 Harvest.esp",
-        "winnerLoadOrderIndex": 382,
+        "winnerLoadOrderIndex": 388,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp",
@@ -44126,7 +44728,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -44185,7 +44787,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -44446,7 +45048,7 @@
         "isNewRecord": false,
         "isInjected": false,
         "winner": "Enderal SE - Gameplay Overhaul.esp",
-        "winnerLoadOrderIndex": 67,
+        "winnerLoadOrderIndex": 71,
         "chain": [
           "Skyrim.esm",
           "Enderal SE - Gameplay Overhaul.esp"
@@ -44583,7 +45185,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -44649,7 +45251,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -44700,7 +45302,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -44738,7 +45340,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -44776,7 +45378,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -44815,7 +45417,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -44853,7 +45455,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Apocalypse - Magic of Skyrim.esp",
-        "winnerLoadOrderIndex": 388,
+        "winnerLoadOrderIndex": 394,
         "chain": [
           "Apocalypse - Magic of Skyrim.esp"
         ],
@@ -44892,7 +45494,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],
@@ -44956,7 +45558,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],
@@ -44994,7 +45596,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],
@@ -45032,7 +45634,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],
@@ -45070,7 +45672,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],
@@ -45108,7 +45710,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],
@@ -45161,7 +45763,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],
@@ -45213,7 +45815,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],
@@ -45330,7 +45932,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],
@@ -45396,7 +45998,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],
@@ -45434,7 +46036,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],
@@ -45472,7 +46074,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],
@@ -45510,7 +46112,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],
@@ -45548,7 +46150,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],
@@ -45586,7 +46188,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],
@@ -45670,7 +46272,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Zenderal - Reversal Shadow.esp",
-        "winnerLoadOrderIndex": 399,
+        "winnerLoadOrderIndex": 405,
         "chain": [
           "Triumvirate - Mage Archetypes.esp",
           "Zenderal - Reversal Shadow.esp"
@@ -45741,7 +46343,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],
@@ -45794,7 +46396,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],
@@ -45846,7 +46448,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],
@@ -45885,7 +46487,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],
@@ -45924,7 +46526,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],
@@ -45962,7 +46564,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],
@@ -46000,7 +46602,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],
@@ -46053,7 +46655,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],
@@ -46092,7 +46694,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],
@@ -46131,7 +46733,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],
@@ -46170,7 +46772,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],
@@ -46236,7 +46838,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],
@@ -46274,7 +46876,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],
@@ -46312,7 +46914,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],
@@ -46350,7 +46952,7 @@
         "isNewRecord": true,
         "isInjected": false,
         "winner": "Triumvirate - Mage Archetypes.esp",
-        "winnerLoadOrderIndex": 289,
+        "winnerLoadOrderIndex": 295,
         "chain": [
           "Triumvirate - Mage Archetypes.esp"
         ],

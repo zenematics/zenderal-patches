@@ -1,5 +1,15 @@
 # LSdFHighStance
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** generated OAR mod `Zenderal - Le Sentiment du Fer High Stance` (960 clips, not committed)
+- **Block:** none
+
+Curator's request (2026-11-10): Khonraad's Le Sentiment du Fer (SkySA, **SSE** build 50798, read from MO2 `downloads/`; the LE 107910 is 32-bit) converted to MCO as the Stances **High stance (F1 = `stances_highstance_perk 042518`)**, third person, player only. LSdF's DAR folders evaluated exactly per weapon pair × One-/Two-Handed band (its 25/50/75 progression kept = Enderal's tiers), clips renamed to `mco_attack/powerattack1..10` and annotated in the binary (`SkySA_AttackWinstart/End` → MCO windows + Recovery, next slots, `$FHFX` on power attacks; dual-wield left `HitFrame`s moved in from its SkySA graph patch). FHR compatibility: each attack submod carries NOT(<every FHR special submod's conditions>) (directional, back-light parry, follow-ups, combo layers), so FHR's own clips and mechanics play in those windows. Guard (idle/walk/turn/run) included, block/bash/recoil not. Forward steps: SkySA keeps root motion in its Nemesis animation data, not the clips, so it is written as AMR `animmotion` keys, played early enough to finish by the combo window. **Shelved 2026-11-10** (curator: Nordic pack on F1 instead, see StanceMovesets): unticked in Ultra, tools and doc kept; its shared helpers (DAR parser, `fhr_negations`) still feed StanceMovesets. Pace/steps unverified in game
+
 > **Shelved 2026-11-10.** The curator put cheming1228's Nordic pack on F1 instead
 > ([`StanceMovesets`](StanceMovesets.md)). The MO2 mod is unticked in Ultra (folder kept), the tools and this doc stay
 > for a later return; `tools/01`'s DAR parser and `fhr_negations` are still imported by StanceMovesets. Last state:

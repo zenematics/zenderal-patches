@@ -1,4 +1,5 @@
 Form Key,Editor Id,Name,School,Type,Cast Type,Target Type,Base Cost,Computed Auto Cost,Charge Time,Arcane Fever,Winner Overwrite,Taught By
+000822:Ghostlight.esl,_BL_Discharge,Absolution,Elementalism,Spell,Concentration,Aimed,1365,968,0.4,,Ghostlight.esl,_BL_SpellTome75C
 000898:Aero.esl,_AV_PLAYER_WindSelfSpawnMegaTornado_100,Annihilation,Elementalism,Spell,FireAndForget,Self,1902,123,3,,Zenderal - Unresolved References Cleanup.esp,_AV_SpellTomeWindSelfSpawnMegaTornado_100
 023316:Apocalypse - Magic of Skyrim.esp,WB_Des_Spectral5_Spell_Apocalypse,Apocalypse,Elementalism,Spell,FireAndForget,Aimed,138,800,0,,Zenderal - Magic Patches.esp,WB_D100_Apocalypse_Book
 00086A:Aero.esl,_AV_PLAYER_PoisonBall_75,Bladed Poison Bolt,Elementalism,Spell,FireAndForget,Aimed,304,41,0.5,,Aero.esl,_AV_SpellTomePoisonBall_75
@@ -119,6 +120,7 @@ Form Key,Editor Id,Name,School,Type,Cast Type,Target Type,Base Cost,Computed Aut
 020A58:Apocalypse - Magic of Skyrim.esp,WB_Des_Frost5_Spell_FrozenOrb,Frozen Orb,Elementalism,Spell,FireAndForget,TargetLocation,117,680,0,,Zenderal - Magic Patches.esp,WB_D100_FrozenOrb_Book
 000867:Aero.esl,_AV_PLAYER_WindBlades_50,Gale Fans,Elementalism,Spell,FireAndForget,Aimed,140,1093,0.5,,Aero.esl,_AV_SpellTomeWindBlades_50
 001554:KittyClass_DarkWarrior.esp,_CDW_DarkWarriorSpikeSkewer2,Gloaming Skewer,Elementalism,Spell,FireAndForget,Aimed,300,0,0.5,,KittyClass_DarkWarrior.esp,_CDW_SpellTomeDarkWarriorSpikesskewer2
+000820:Ghostlight.esl,_BL_GrandCross,Grand Cross,Elementalism,Spell,FireAndForget,Aimed,1245,1162,0.5,,Ghostlight.esl,_BL_SpellTome75A
 051890:Skyrim.esm,_01E_Erdung,Grounding (Rank I),Elementalism,Spell,Concentration,Aimed,11,9,0.8,,Enderal SE - Gameplay Overhaul.esp,_01E_SpellBookGrounding
 12E127:Skyrim.esm,_16E_Erdung,Grounding (Rank II),Elementalism,Spell,Concentration,Aimed,24,22,0.8,,Enderal SE - Gameplay Overhaul.esp,_16E_SpellBookGrounding
 12E12D:Skyrim.esm,_32E_Erdung,Grounding (Rank III),Elementalism,Spell,Concentration,Aimed,41,42,0.8,,Enderal SE - Gameplay Overhaul.esp,_32E_SpellBookGrounding
@@ -144,17 +146,25 @@ Form Key,Editor Id,Name,School,Type,Cast Type,Target Type,Base Cost,Computed Aut
 085910:Apocalypse - Magic of Skyrim.esp,WB_Des_Fire3_Spell_IncendiaryFlow_NPC,Incendiary Flow,Elementalism,Spell,FireAndForget,Aimed,59,134,0.5,,Zenderal - Magic Patches.esp,WB_D050_IncendiaryFlow_Book
 000824:KittySpellPack01.esl,_K01_InfernalMist,Infernal Mist,Elementalism,Spell,FireAndForget,Aimed,315,133,0.5,,KittySpellPack01.esl,_K01_SpellTomeInfernalMist
 022DAB:Apocalypse - Magic of Skyrim.esp,WB_Des_Fire2_Spell_Inferno,Inferno,Elementalism,Spell,FireAndForget,Self,116,180,3,,Zenderal - Magic Patches.esp,WB_D025_Inferno_Book
+000829:Ghostlight.esl,_BL_Inhibition,Inhibition,Elementalism,Spell,FireAndForget,Aimed,925,2,0.5,,Ghostlight.esl,_BL_SpellTome75D
 03AEA3:Skyrim.esm,XionSpellCloakLightning,Lightning Cowl,Elementalism,Spell,FireAndForget,Self,148,331,0.75,,Enderal SE - Gameplay Overhaul.esp,_30E_SpellBookCloakLightning
 144793:Skyrim.esm,_18E_Blitzrune,Lightning Rune (Rank I),Elementalism,Spell,FireAndForget,TargetLocation,60,140,1.1,,Enderal SE - Gameplay Overhaul.esp,_18E_SpellBookLightningRune
 144794:Skyrim.esm,_35E_Blitzrune,Lightning Rune (Rank II),Elementalism,Spell,FireAndForget,TargetLocation,96,266,1.1,,Enderal SE - Gameplay Overhaul.esp,_30E_SpellBookLightningRune
 002878:Apocalypse - Magic of Skyrim.esp,WB_Des_Shock4_Spell_LightningStrike,Lightning Strike,Elementalism,Spell,FireAndForget,TargetLocation,89,361,0.5,,Zenderal - Magic Patches.esp,WB_D075_LightningStrike_Book
+00082A:Ghostlight.esl,_BL_MassInhibition,Mass Inhibition,Elementalism,Spell,FireAndForget,Self,1675,10,0.5,,Ghostlight.esl,_BL_SpellTome100B
 1A4A4A:Apocalypse - Magic of Skyrim.esp,WB_Des_Spectral3_Spell_Multivortex,Multivortex,Elementalism,Spell,FireAndForget,Self,87,200,0.5,,Zenderal - Magic Patches.esp,WB_D050_Multivortex_Book
 330A43:Triumvirate - Mage Archetypes.esp,TVR_Shadow_D050_Spell_Nightblade,Nightblade,Elementalism,Spell,FireAndForget,Self,118,259,0.5,,Zenderal - Magic Patches.esp,TVR_Shadow_D050_Book_Nightblade
 000869:Aero.esl,_AV_PLAYER_PoisonNeedles_50,Noxious Stings,Elementalism,Spell,FireAndForget,Aimed,139,18,0.5,,Aero.esl,_AV_SpellTomePoisonNeedles_50
+000821:Ghostlight.esl,_BL_Ordinance,Ordinance of Light,Elementalism,Spell,FireAndForget,Aimed,4500,13,0.5,,Ghostlight.esl,_BL_SpellTome100A
+000824:Ghostlight.esl,_BL_Penance,Penance,Elementalism,Spell,FireAndForget,Aimed,245,270,0.01,,Ghostlight.esl,_BL_SpellTome50A
+000893:Ghostlight.esl,_BL_PenanceSummonWeapon,Penance Arm,Elementalism,Spell,FireAndForget,Self,245,196,0.01,,Ghostlight.esl,_BL_SpellTome50D
+000826:Ghostlight.esl,_BL_PenanceCloakFanOut,Penance Aura - Fanning,Elementalism,Spell,FireAndForget,Self,485,134,0.5,,Ghostlight.esl,_BL_SpellTome50C
+000827:Ghostlight.esl,_BL_PenanceCloakFanIn,Penance Aura - Shielding,Elementalism,Spell,FireAndForget,Self,485,156,0.5,,Ghostlight.esl,_BL_SpellTome50B
 00086A:Enderal SE - Gameplay Overhaul.esp,XionSpellPoisonTouchUNUSED,Poisonous Touch,Elementalism,Spell,FireAndForget,TargetActor,73,11,0.5,,Enderal SE - Gameplay Overhaul.esp,XionPoisonSpray
 0008A4:Aero.esl,_AV_PLAYER_CorrodeArmor_75,Potent Corrosive Torrent,Elementalism,Spell,FireAndForget,Aimed,349,0,0.5,,Aero.esl,_AV_SpellTomeCorrodeArmor_75
 00CC14:Apocalypse - Magic of Skyrim.esp,WB_Alt_WorldInteractions2_Spell_RaiseWall,Raise Wall,Elementalism,Spell,Concentration,Self,7,8,0.5,,Zenderal - Magic Patches.esp,WB_A025_RaiseWall_Book
 15E728:Apocalypse - Magic of Skyrim.esp,WB_Des_Shock4_Spell_RavagingStorm,Ravaging Storm,Elementalism,Spell,FireAndForget,Self,106,431,0.5,,Zenderal - Magic Patches.esp,WB_D075_RavagingStorm_Book
+000823:Ghostlight.esl,_BL_OppressiveBarrier,Retribution,Elementalism,Spell,FireAndForget,Aimed,1290,27,0.5,,Ghostlight.esl,_BL_SpellTome75B
 0253C2:Apocalypse - Magic of Skyrim.esp,WB_Des_Shock2_Spell_RiftBolt_NPC,Rift Bolt,Elementalism,Spell,FireAndForget,Aimed,36,56,0.5,,Zenderal - Magic Patches.esp,WB_D025_RiftBolt_Book
 024E49:Apocalypse - Magic of Skyrim.esp,WB_Des_Shock3_Spell_Scattershock_NPC,Scattershock,Elementalism,Spell,Concentration,Aimed,29,36,2.5,,Zenderal - Magic Patches.esp,WB_D050_Scattershock_Book
 02388C:Apocalypse - Magic of Skyrim.esp,WB_Des_Fire4_Spell_ScorchingHands_NPC,Scorching Hands,Elementalism,Spell,Concentration,Aimed,45,142,1.5,,Zenderal - Magic Patches.esp,WB_D075_ScorchingHands_Book

@@ -1,0 +1,8 @@
+FormKey: 000A06:Zenderal - Pathless Hand.esp
+EditorID: PH1Ost01
+Name:
+  TargetLanguage: English
+  Value: 'What do you want from me?'
+Branch: 000A05:Zenderal - Pathless Hand.esp
+Quest: 000987:Zenderal - Pathless Hand.esp
+SubtypeName: CUST

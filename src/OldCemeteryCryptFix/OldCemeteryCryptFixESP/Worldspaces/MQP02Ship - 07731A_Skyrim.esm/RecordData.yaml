@@ -1,0 +1,135 @@
+FormKey: 07731A:Skyrim.esm
+EditorID: MQP02Ship
+Version2: 13
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: The Red Sea
+  - Language: Chinese
+    String: 红海
+  - Language: Korean
+    String: 붉은 바다
+Water: 085FC8:Skyrim.esm
+LodWater: 000018:Skyrim.esm
+LodWaterHeight: 0
+LandDefaults:
+  DefaultLandHeight: -2048
+MapData:
+  CameraMinHeight: 50000
+  CameraMaxHeight: 80000
+  CameraInitialPitch: 50
+WorldMapOffsetScale: 1
+DistantLodMultiplier: 1
+Flags:
+- SmallWorld
+- CannotFastTravel
+ObjectBoundsMin: -2, -3
+ObjectBoundsMax: 4, 3
+TopCell:
+  FormKey: 07738B:Skyrim.esm
+  MajorRecordFlagsRaw: 1024
+  Version2: 8
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Flags:
+  - HasWater
+  Grid:
+    Flags: -1289567232
+  WaterHeight: 3.4028235E+38
+  Persistent:
+  - MutagenObjectType: PlacedObject
+    FormKey: 0DB527:Skyrim.esm
+    MajorRecordFlagsRaw: 3072
+    Version2: 1
+    SkyrimMajorRecordFlags:
+    - 0x400
+    - InitiallyDisabled
+    Base: 06C765:Skyrim.esm
+    EnableParent:
+      Reference: 000014:Skyrim.esm
+      Flags:
+      - SetEnableStateToOppositeOfParent
+      Unknown: 0x000000
+    Placement:
+      Position: 425.9803, 66.02725, -30000
+      Rotation: 1.5000001, -0, 0
+  - MutagenObjectType: PlacedObject
+    FormKey: 0DB528:Skyrim.esm
+    MajorRecordFlagsRaw: 3072
+    SkyrimMajorRecordFlags:
+    - 0x400
+    - InitiallyDisabled
+    Base: 06C765:Skyrim.esm
+    EnableParent:
+      Reference: 000014:Skyrim.esm
+      Flags:
+      - SetEnableStateToOppositeOfParent
+      Unknown: 0x000000
+    Placement:
+      Position: 379.17227, 249.94539, -30000
+      Rotation: 1.4988415, 0.17954317, 6.270314
+  - MutagenObjectType: PlacedObject
+    FormKey: 0DB529:Skyrim.esm
+    MajorRecordFlagsRaw: 3072
+    Version2: 1
+    SkyrimMajorRecordFlags:
+    - 0x400
+    - InitiallyDisabled
+    Base: 0C6653:Skyrim.esm
+    EnableParent:
+      Reference: 000014:Skyrim.esm
+      Flags:
+      - SetEnableStateToOppositeOfParent
+      Unknown: 0x000000
+    Placement:
+      Position: 644.6715, 58.661423, -30000
+      Rotation: 1.7002964, 0.56618553, 0.06974367
+  - MutagenObjectType: PlacedObject
+    FormKey: 0DB52A:Skyrim.esm
+    MajorRecordFlagsRaw: 3072
+    SkyrimMajorRecordFlags:
+    - 0x400
+    - InitiallyDisabled
+    Base: 0C6653:Skyrim.esm
+    EnableParent:
+      Reference: 000014:Skyrim.esm
+      Flags:
+      - SetEnableStateToOppositeOfParent
+      Unknown: 0x000000
+    Placement:
+      Position: 524.0291, 105.246475, -30000
+      Rotation: 1.8646116, 1.1849672, 0.2733143
+  - MutagenObjectType: PlacedObject
+    FormKey: 0DB52B:Skyrim.esm
+    MajorRecordFlagsRaw: 3072
+    SkyrimMajorRecordFlags:
+    - 0x400
+    - InitiallyDisabled
+    Base: 0C6653:Skyrim.esm
+    EnableParent:
+      Reference: 000014:Skyrim.esm
+      Flags:
+      - SetEnableStateToOppositeOfParent
+      Unknown: 0x000000
+    Placement:
+      Position: 365.086, 96.9169, -30000
+      Rotation: -1.9069237, 1.2340372, 2.823061
+  - MutagenObjectType: PlacedObject
+    FormKey: 0DB52C:Skyrim.esm
+    MajorRecordFlagsRaw: 3072
+    SkyrimMajorRecordFlags:
+    - 0x400
+    - InitiallyDisabled
+    Base: 0C6653:Skyrim.esm
+    EnableParent:
+      Reference: 000014:Skyrim.esm
+      Flags:
+      - SetEnableStateToOppositeOfParent
+      Unknown: 0x000000
+    Placement:
+      Position: 591.7228, 200.67783, -30000
+      Rotation: -1.9069237, 1.2340372, 2.823061
+  MajorFlags:
+  - Persistent
+SubCellsUnknown: 16843009

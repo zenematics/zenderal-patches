@@ -1,5 +1,15 @@
 # AspectLayout
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `_ZenAspectLayout.dll` + ini + generated layout sets (not committed)
+- **Block:** none
+
+No resolution/HUD preset to pick: at SKSE load writes `SSEDisplayTweaks_custom.ini` with the primary monitor's resolution and copies Vel'dun's 16x9/21x9/32x9 HUD layout into place (only when the shape changes, so in-game HUD edits stick). Replaces the 8 `Zenderal - Resolution …` presets and the 3 Vel'dun aspect patches (keep those disabled); must outrank Zenderal - Settings, Vel'dun UI and Casting Bar. Rerun `tools/01` then `tools/02` (fits the list's wallpaper to the 16x9 menu mesh) then `tools/03` (the list's main-menu logo: `assets/startmenu_logo.webp` rebuilt into Vel'dun's `startmenu_logo.swf`, same box as the old orb logo; 2026-11-06, unverified in game) after a Vel'dun patch update. Verified in game (3360x1440; 16x9 menu at 1920x1080). 1.1.0: never writes a file listed in `SKSE/Plugins/ZenAspectLayout_Skip.txt`, which only the curator's unshipped Zen's Ultrawide carries (MO2's VFS made it overwrite that mod). 1.2.0: re-copies active files that still hold another layout's copy (a Wabbajack update resets them but keeps the player's `applied.txt` in overwrite: 16:9 players got the 21x9 menu). **1.3.0 (2026-11-09): marks the game per-monitor DPI-aware** (`DpiAware = 1`): `SkyrimSE.exe` declares none, so above 100% Windows scaling (4K default 150%) the window was stretched (zoomed/cut-off picture, DLSS/FG wrong size; a 4K player's report). Replaces the docs' manual *Override high DPI scaling → Application* step; logs the Windows scale. Works after Desktop Splash Screen's window exists (tested). Unverified in game, 150% untested
+
 - **Source:** `src/AspectLayout/` — `_ZenAspectLayout.dll` (CommonLibSSE-NG, `build.cmd`, compiled DLL committed),
   `ZenAspectLayout.ini`, and `tools/01-build-layout-sets.py`, which generates the layout sets
 - **Ships:** MO2 mod `Zenderal - Aspect Layout`: the DLL + ini, Vel'dun's three HUD layouts under

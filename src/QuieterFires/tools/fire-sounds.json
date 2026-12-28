@@ -1,0 +1,350 @@
+{
+ "03CDEA:Skyrim.esm": {
+  "chain": [
+   [
+    "Skyrim.esm",
+    17.18,
+    "0172A1:Skyrim.esm",
+    "0D78B4:Skyrim.esm"
+   ],
+   [
+    "Audio Overhaul Skyrim.esp",
+    14.0,
+    "0172A1:Skyrim.esm",
+    "05A28A:Skyrim.esm"
+   ]
+  ],
+  "edid": "OBJTorchBurnLPSD",
+  "target": false
+ },
+ "03D11C:Skyrim.esm": {
+  "chain": [
+   [
+    "Skyrim.esm",
+    1.76,
+    "071E63:Skyrim.esm",
+    "07E5DC:Skyrim.esm"
+   ],
+   [
+    "Audio Overhaul Skyrim.esp",
+    8.0,
+    "071E63:Skyrim.esm",
+    "000D62:Audio Overhaul Skyrim.esp"
+   ],
+   [
+    "Reverb and Ambiance Overhaul - Enderal.esp",
+    2.0,
+    "071E63:Skyrim.esm",
+    "07E5DC:Skyrim.esm"
+   ]
+  ],
+  "edid": "FXFireSconceMediumLPSD",
+  "target": true
+ },
+ "03EDC5:Skyrim.esm": {
+  "chain": [
+   [
+    "Skyrim.esm",
+    3.96,
+    "09F254:Skyrim.esm",
+    "0E322C:Skyrim.esm"
+   ],
+   [
+    "Audio Overhaul Skyrim.esp",
+    12.8,
+    "071E63:Skyrim.esm",
+    "099391:Skyrim.esm"
+   ],
+   [
+    "Reverb and Ambiance Overhaul - Enderal.esp",
+    8.0,
+    "09F254:Skyrim.esm",
+    "0E322C:Skyrim.esm"
+   ]
+  ],
+  "edid": "FXFireEmbers02LPSD",
+  "target": true
+ },
+ "03F204:Skyrim.esm": {
+  "chain": [
+   [
+    "Skyrim.esm",
+    5.73,
+    "09F254:Skyrim.esm",
+    "05A28A:Skyrim.esm"
+   ],
+   [
+    "Audio Overhaul Skyrim.esp",
+    10.22,
+    "071E63:Skyrim.esm",
+    "010A66:Audio Overhaul Skyrim.esp"
+   ],
+   [
+    "Reverb and Ambiance Overhaul - Enderal.esp",
+    9.0,
+    "09F254:Skyrim.esm",
+    "07E5DC:Skyrim.esm"
+   ]
+  ],
+  "edid": "FXFireCampfireLPSD",
+  "target": true
+ },
+ "03F3E2:Skyrim.esm": {
+  "chain": [
+   [
+    "Skyrim.esm",
+    0.88,
+    "09F254:Skyrim.esm",
+    "0E322C:Skyrim.esm"
+   ],
+   [
+    "Audio Overhaul Skyrim.esp",
+    8.75,
+    "071E63:Skyrim.esm",
+    "099391:Skyrim.esm"
+   ],
+   [
+    "Reverb and Ambiance Overhaul - Enderal.esp",
+    1.0,
+    "09F254:Skyrim.esm",
+    "0E322C:Skyrim.esm"
+   ]
+  ],
+  "edid": "FXFireEmbers01LPSD",
+  "target": true
+ },
+ "03F8B8:Skyrim.esm": {
+  "chain": [
+   [
+    "Skyrim.esm",
+    2.2,
+    "071E63:Skyrim.esm",
+    "05A28A:Skyrim.esm"
+   ],
+   [
+    "Audio Overhaul Skyrim.esp",
+    8.37,
+    "071E63:Skyrim.esm",
+    "010A66:Audio Overhaul Skyrim.esp"
+   ],
+   [
+    "Reverb and Ambiance Overhaul - Enderal.esp",
+    1.0,
+    "071E63:Skyrim.esm",
+    "05A28A:Skyrim.esm"
+   ]
+  ],
+  "edid": "FXFireEmbers01ForgeLPSD",
+  "target": true
+ },
+ "0DDE3B:Skyrim.esm": {
+  "chain": [
+   [
+    "Skyrim.esm",
+    2.39,
+    "09F254:Skyrim.esm",
+    "0D78B4:Skyrim.esm"
+   ],
+   [
+    "Audio Overhaul Skyrim.esp",
+    2.0,
+    "071E63:Skyrim.esm",
+    "000D62:Audio Overhaul Skyrim.esp"
+   ],
+   [
+    "Reverb and Ambiance Overhaul - Enderal.esp",
+    0.64,
+    "09F254:Skyrim.esm",
+    "0D78B4:Skyrim.esm"
+   ]
+  ],
+  "edid": "FXFireMedium01LPSD",
+  "target": true
+ },
+ "0E9DDF:Skyrim.esm": {
+  "chain": [
+   [
+    "Skyrim.esm",
+    0.0,
+    "09F254:Skyrim.esm",
+    "0E322C:Skyrim.esm"
+   ],
+   [
+    "Audio Overhaul Skyrim.esp",
+    10.4,
+    "071E63:Skyrim.esm",
+    "099391:Skyrim.esm"
+   ]
+  ],
+  "edid": "FXFireEmbers03LPSD",
+  "target": true
+ },
+ "0F143F:Skyrim.esm": {
+  "chain": [
+   [
+    "Skyrim.esm",
+    3.08,
+    "09F254:Skyrim.esm",
+    "0ABEF3:Skyrim.esm"
+   ],
+   [
+    "Audio Overhaul Skyrim.esp",
+    4.0,
+    "071E63:Skyrim.esm",
+    "0FE240:Skyrim.esm"
+   ],
+   [
+    "Reverb and Ambiance Overhaul - Enderal.esp",
+    0.0,
+    "09F254:Skyrim.esm",
+    "0ABEF3:Skyrim.esm"
+   ]
+  ],
+  "edid": "FXFireGiantCampfireLP",
+  "target": true
+ },
+ "100FA4:Skyrim.esm": {
+  "chain": [
+   [
+    "Skyrim.esm",
+    3.71,
+    "071E63:Skyrim.esm",
+    "0F1B12:Skyrim.esm"
+   ],
+   [
+    "Audio Overhaul Skyrim.esp",
+    7.05,
+    "071E63:Skyrim.esm",
+    "07F80C:Skyrim.esm"
+   ],
+   [
+    "Reverb and Ambiance Overhaul - Enderal.esp",
+    3.0,
+    "071E63:Skyrim.esm",
+    "0F1B12:Skyrim.esm"
+   ]
+  ],
+  "edid": "FXFireLarge01LPSD",
+  "target": true
+ },
+ "10EEA0:Skyrim.esm": {
+  "chain": [
+   [
+    "Skyrim.esm",
+    0.0,
+    "0172A1:Skyrim.esm",
+    "0E324B:Skyrim.esm"
+   ],
+   [
+    "Audio Overhaul Skyrim.esp",
+    4.85,
+    "07F80B:Skyrim.esm",
+    "05A28A:Skyrim.esm"
+   ],
+   [
+    "Reverb and Ambiance Overhaul - Enderal.esp",
+    0.0,
+    "00080D:Reverb and Ambiance Overhaul - Enderal.esp",
+    "0E324B:Skyrim.esm"
+   ]
+  ],
+  "edid": "AMBDungeonDwemerFlameLPSD",
+  "target": true
+ },
+ "13156D:Skyrim.esm": {
+  "chain": [
+   [
+    "Skyrim.esm",
+    14.1,
+    null,
+    "099391:Skyrim.esm"
+   ]
+  ],
+  "edid": "_00E_FXFireTorchLPSD",
+  "target": true
+ },
+ "131571:Skyrim.esm": {
+  "chain": [
+   [
+    "Skyrim.esm",
+    0.88,
+    "09F254:Skyrim.esm",
+    "13157E:Skyrim.esm"
+   ]
+  ],
+  "edid": "_00E_FXFireEmbers01LPSD",
+  "target": true
+ },
+ "131573:Skyrim.esm": {
+  "chain": [
+   [
+    "Skyrim.esm",
+    4.41,
+    "09F254:Skyrim.esm",
+    "13157D:Skyrim.esm"
+   ]
+  ],
+  "edid": "_00E_FXFireEmbers02LPSD",
+  "target": true
+ },
+ "131576:Skyrim.esm": {
+  "chain": [
+   [
+    "Skyrim.esm",
+    0.0,
+    "09F254:Skyrim.esm",
+    "13157E:Skyrim.esm"
+   ]
+  ],
+  "edid": "_00E_FXFireCampfireLPSD",
+  "target": true
+ },
+ "137210:Skyrim.esm": {
+  "chain": [
+   [
+    "Skyrim.esm",
+    4.41,
+    "09F254:Skyrim.esm",
+    "137212:Skyrim.esm"
+   ]
+  ],
+  "edid": "_00E_FXFireEmbers02LPSDDUPLICATE001",
+  "target": true
+ },
+ "137214:Skyrim.esm": {
+  "chain": [
+   [
+    "Skyrim.esm",
+    0.0,
+    "09F254:Skyrim.esm",
+    "13720E:Skyrim.esm"
+   ]
+  ],
+  "edid": "_00E_FXFireCampfireLPSDDUPLICATE001",
+  "target": true
+ },
+ "137222:Skyrim.esm": {
+  "chain": [
+   [
+    "Skyrim.esm",
+    0.88,
+    "09F254:Skyrim.esm",
+    "13720E:Skyrim.esm"
+   ]
+  ],
+  "edid": "_00E_FXFireEmbers01LPSDDUPLICATE001",
+  "target": true
+ },
+ "1372FD:Skyrim.esm": {
+  "chain": [
+   [
+    "Skyrim.esm",
+    14.1,
+    null,
+    "099391:Skyrim.esm"
+   ]
+  ],
+  "edid": "_00E_FXFireTorchLPSDDUPLICATE001",
+  "target": true
+ }
+}

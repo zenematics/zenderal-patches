@@ -1,5 +1,15 @@
 # MyradFlightPrice
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Myrad Flight Price.esp`
+- **Block:** none
+
+Myrad flights cost 25 pennies, as the keeper says: EGO's 4 flight responses (`12E110`/`12E111`/`14CB50`/`14CB51`) gated at 50 gold, now 2.1's 25. **Owns** topic `12E0EC` (DBVO_EnderalPatch's header) + those responses; load after EGO and DBVO_EnderalPatch. The charge (`MyradTripPrice`, unfilled on EGO's quest) is filled by Levelsystem21Cleanup. Generated. Unverified in game
+
 - **Source:** `src/MyradFlightPrice/` (generated: `tools/01-build-myrad-flight-price.py`)
 - **Ships:** `Zenderal - Myrad Flight Price.esp` (ESL, HEDR 1.7, masters Skyrim/Update/FS only). The live copy is in
   `Zenderal - Patch Collection`. **Must load after `EGO SE - Gameplay Overhaul.esp` and `DBVO_EnderalPatch.esp`.**

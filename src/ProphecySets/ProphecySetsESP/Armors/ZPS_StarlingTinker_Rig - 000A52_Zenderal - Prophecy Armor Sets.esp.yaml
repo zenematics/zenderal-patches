@@ -1,0 +1,147 @@
+FormKey: 000A52:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_StarlingTinker_Rig
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _00E_ArmorSetScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: __Config_SetBonusesList
+      Object: 000A61:Zenderal - Prophecy Armor Sets.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: __Config_SetGlobal
+      Object: 000B7D:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: __Config_SetList
+      Object: 000A60:Zenderal - Prophecy Armor Sets.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ArmorSetListener
+      Object: 0493BF:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerRef
+      Object: 000014:Skyrim.esm
+Name:
+  TargetLanguage: English
+  Value: '(Set of the Starling Tinker) Rig of the Starling Tinker'
+WorldModel:
+  Male:
+    Model:
+      File: HBR\GNDHomeBrewArma.nif
+      Data: 0x020000000000000000000000
+      AlternateTextures:
+      - Name: TorsoNEW_2
+        NewTexture: 000AD1:Zenderal - Prophecy Armor Sets.esp
+      - Name: DwarvenArmor
+        NewTexture: 000AD2:Zenderal - Prophecy Armor Sets.esp
+        Index: 1
+      - Name: Cuirass
+        NewTexture: 000AD7:Zenderal - Prophecy Armor Sets.esp
+        Index: 2
+      - Name: Bels
+        NewTexture: 000AD8:Zenderal - Prophecy Armor Sets.esp
+        Index: 3
+      - Name: Anus2
+        NewTexture: 000AD9:Zenderal - Prophecy Armor Sets.esp
+        Index: 4
+      - Name: DwarvenPlate:0
+        NewTexture: 000AD3:Zenderal - Prophecy Armor Sets.esp
+        Index: 5
+      - Name: Spellbreaker:0
+        NewTexture: 000ADA:Zenderal - Prophecy Armor Sets.esp
+        Index: 6
+      - Name: bals
+        NewTexture: 000ADB:Zenderal - Prophecy Armor Sets.esp
+        Index: 7
+      - Name: Dark_Elf_Outfit_male_robe_1
+        NewTexture: 000ADC:Zenderal - Prophecy Armor Sets.esp
+        Index: 8
+      - Name: sadla
+        NewTexture: 000ADD:Zenderal - Prophecy Armor Sets.esp
+        Index: 9
+      - Name: saka
+        NewTexture: 000AD6:Zenderal - Prophecy Armor Sets.esp
+        Index: 10
+      - Name: Sex2
+        NewTexture: 000AD3:Zenderal - Prophecy Armor Sets.esp
+        Index: 11
+      - Name: Sakl
+        NewTexture: 000AD4:Zenderal - Prophecy Armor Sets.esp
+        Index: 12
+      - Name: Sas
+        NewTexture: 000AD2:Zenderal - Prophecy Armor Sets.esp
+        Index: 13
+      - Name: Sal
+        NewTexture: 000ADA:Zenderal - Prophecy Armor Sets.esp
+        Index: 14
+      - Name: sfa
+        NewTexture: 000AD5:Zenderal - Prophecy Armor Sets.esp
+        Index: 15
+  Female:
+    Model:
+      File: HBR\GNDHomeBrewArma.nif
+      Data: 0x020000000000000000000000
+      AlternateTextures:
+      - Name: TorsoNEW_2
+        NewTexture: 000AD1:Zenderal - Prophecy Armor Sets.esp
+      - Name: DwarvenArmor
+        NewTexture: 000AD2:Zenderal - Prophecy Armor Sets.esp
+        Index: 1
+      - Name: Cuirass
+        NewTexture: 000AD7:Zenderal - Prophecy Armor Sets.esp
+        Index: 2
+      - Name: Bels
+        NewTexture: 000AD8:Zenderal - Prophecy Armor Sets.esp
+        Index: 3
+      - Name: Anus2
+        NewTexture: 000AD9:Zenderal - Prophecy Armor Sets.esp
+        Index: 4
+      - Name: DwarvenPlate:0
+        NewTexture: 000AD3:Zenderal - Prophecy Armor Sets.esp
+        Index: 5
+      - Name: Spellbreaker:0
+        NewTexture: 000ADA:Zenderal - Prophecy Armor Sets.esp
+        Index: 6
+      - Name: bals
+        NewTexture: 000ADB:Zenderal - Prophecy Armor Sets.esp
+        Index: 7
+      - Name: Dark_Elf_Outfit_male_robe_1
+        NewTexture: 000ADC:Zenderal - Prophecy Armor Sets.esp
+        Index: 8
+      - Name: sadla
+        NewTexture: 000ADD:Zenderal - Prophecy Armor Sets.esp
+        Index: 9
+      - Name: saka
+        NewTexture: 000AD6:Zenderal - Prophecy Armor Sets.esp
+        Index: 10
+      - Name: Sex2
+        NewTexture: 000AD3:Zenderal - Prophecy Armor Sets.esp
+        Index: 11
+      - Name: Sakl
+        NewTexture: 000AD4:Zenderal - Prophecy Armor Sets.esp
+        Index: 12
+      - Name: Sas
+        NewTexture: 000AD2:Zenderal - Prophecy Armor Sets.esp
+        Index: 13
+      - Name: Sal
+        NewTexture: 000ADA:Zenderal - Prophecy Armor Sets.esp
+        Index: 14
+      - Name: sfa
+        NewTexture: 000AD5:Zenderal - Prophecy Armor Sets.esp
+        Index: 15
+BodyTemplate:
+  FirstPersonFlags:
+  - Body
+  ActsLike44: True
+  ArmorType: LightArmor
+Race: 000019:Skyrim.esm
+Keywords:
+- 06BBD3:Skyrim.esm
+- 06C0EC:Skyrim.esm
+- 06BBD7:Skyrim.esm
+- 08F959:Skyrim.esm
+Description:
+  TargetLanguage: English
+Armature:
+- 000A42:Zenderal - Prophecy Armor Sets.esp
+Value: 1500
+Weight: 9
+ArmorRating: 34.5

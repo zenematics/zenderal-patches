@@ -1,5 +1,15 @@
 # LevelUpSound
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Level Up Sound.esp` + 1 loose `.wav` (not committed)
+- **Block:** none
+
+Curator's taste: level-up sound `UILevelUpSD 057B44` repointed to its own Motion Array holy spell cast `.wav` (Rumble - UI had already swapped Enderal's for Skyrim's). **Owns** `057B44` (Rumble - UI's record + new path); load after `Rumble - UI.esp`. Unverified in game
+
 - **Source:** `src/LevelUpSound/` (`tools/01-build-level-up-sound.py` builds the sound file)
 - **Ships:** `Zenderal - Level Up Sound.esp` (ESL, HEDR 1.7, one override) + 1 loose `.wav` (not committed)
 - **FormID block:** none

@@ -1,0 +1,1317 @@
+FormKey: 01C82F:Enderal - Forgotten Stories.esm
+EditorID: FS_NQ05
+Version2: 2
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _00E_FS_NQ05_Functions
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_FS_NQ05_FemaleMumblingM
+      Object: 02E175:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_FS_NQ05_GarlicCountGlobal
+      Object: 02E80B:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_FS_NQ05_MothWingMonarchCountGlobal
+      Object: 02E80C:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_FS_NQ05_Rezept
+      Object: 01C84E:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_FS_NQ05_SkeeverTailCountGlobal
+      Object: 02E80D:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_FS_NQ05_VynrootCountGlobal
+      Object: 02E80E:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_AlchemyMessagebox
+      Object: 01C83D:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_Amulett
+      Object: 01C84F:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_Blutspray1
+      Object: 01C7C4:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_Blutspray2
+      Object: 01C7C8:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_Blutspray3
+      Object: 01C7C7:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_CollisionsBox
+      Object: 01C821:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_Elixier
+      Object: 01C83B:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_Grabstein
+      Object: 01C82A:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_GrabsteinMarker
+      Object: 01C829:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_Haustuer
+      Object: 0099C8:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_Posting01REF
+      Object: 01C825:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_Posting02REF
+      Object: 01C826:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_Ratte
+      Object: 01C7CD:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_SceneGoAway
+      Object: 02F370:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_SceneKeller
+      Object: 01C7BF:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_SceneTochter
+      Object: 02E176:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05AushangStatic
+      Object: 01C827:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05Jaildoor
+      Object: 01C7CB:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05MirellGrabMarker
+      Object: 01C828:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05MirellKuratoriumMarker
+      Object: 01C7C0:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05MirellStandbyMarker
+      Object: 01C7CA:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05MirellTodMarker
+      Object: 01C7C6:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05MirellWohnzimmerMarker
+      Object: 01C81E:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05TochterKuratoriumMarker
+      Object: 01C7C1:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05TochterTodMarker
+      Object: 01C7C5:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05Trapdoor
+      Object: 01C820:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: GameDaysPassed
+      Object: 000039:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Garlic
+      Object: 034D22:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Levelsystem
+      Object: 010AA2:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Mirell
+      Object: 01C824:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MothWingMonarch
+      Object: 0727E0:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerRef
+      Object: 000014:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkeeverTail
+      Object: 03AD6F:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Tochter
+      Object: 01C7CE:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vynroot
+      Object: 059B86:Skyrim.esm
+  - Name: QF_FS_NQ05_0101C82F
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_AchievementsEnabled
+      Object: 046F83:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_FS_NQ05_CraftPotionPerk
+      Object: 014CF6:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_Elixier
+      Object: 01C82F:Enderal - Forgotten Stories.esm
+      Alias: 8
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_Marker1
+      Object: 01C82F:Enderal - Forgotten Stories.esm
+      Alias: 1
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_Marker2
+      Object: 01C82F:Enderal - Forgotten Stories.esm
+      Alias: 3
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_Mirell
+      Object: 01C82F:Enderal - Forgotten Stories.esm
+      Alias: 0
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_Player
+      Object: 01C82F:Enderal - Forgotten Stories.esm
+      Alias: 6
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_Rezept
+      Object: 01C82F:Enderal - Forgotten Stories.esm
+      Alias: 7
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_Stuhl
+      Object: 01C82F:Enderal - Forgotten Stories.esm
+      Alias: 4
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_Tochter
+      Object: 01C82F:Enderal - Forgotten Stories.esm
+      Alias: 2
+  FileName: QF_FS_NQ05_0101C82F
+  Fragments:
+  - Stage: 5
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_2
+  - Stage: 20
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_3
+  - Stage: 30
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_12
+  - Stage: 35
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_14
+  - Stage: 36
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_21
+  - Stage: 40
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_15
+  - Stage: 50
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_16
+  - Stage: 55
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_32
+  - Stage: 60
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_17
+  - Stage: 65
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_33
+  - Stage: 70
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_35
+  - Stage: 75
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_34
+  - Stage: 80
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_19
+  - Stage: 90
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_20
+  - Stage: 100
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_22
+  - Stage: 110
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_23
+  - Stage: 120
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_24
+  - Stage: 130
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_36
+  - Stage: 140
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_37
+  - Stage: 150
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_38
+  - Stage: 160
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_39
+  - Stage: 170
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_40
+  - Stage: 180
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_41
+  - Stage: 190
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_42
+  - Stage: 200
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_43
+  Aliases:
+  - Property:
+      Name: ''
+      Object: 01C82F:Enderal - Forgotten Stories.esm
+      Alias: 6
+    Scripts:
+    - Name: _00e_fs_nq05_playeralias
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: _00E_EmptyFormlist
+        Object: 0493B7:Skyrim.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: _00E_FS_NQ05_GarlicCountGlobal
+        Object: 02E80B:Enderal - Forgotten Stories.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: _00E_FS_NQ05_MothWingMonarchCountGlobal
+        Object: 02E80C:Enderal - Forgotten Stories.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: _00E_FS_NQ05_SkeeverTailCountGlobal
+        Object: 02E80D:Enderal - Forgotten Stories.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: _00E_FS_NQ05_VynrootCountGlobal
+        Object: 02E80E:Enderal - Forgotten Stories.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: FS_NQ05
+        Object: 01C82F:Enderal - Forgotten Stories.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Garlic
+        Object: 034D22:Skyrim.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: MothWingMonarch
+        Object: 0727E0:Skyrim.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: PlayerRef
+        Object: 000014:Skyrim.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: SkeeverTail
+        Object: 03AD6F:Skyrim.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Vynroot
+        Object: 059B86:Skyrim.esm
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: The Elixir
+  - Language: Japanese
+    String: 治療薬
+  - Language: Spanish
+    String: El Elixir
+  - Language: Polish
+    String: Eliksir
+  - Language: Italian
+    String: L'Elisir
+  - Language: Korean
+    String: 영약
+  - Language: French
+    String: L'élixir
+  - Language: Chinese
+    String: 灵药
+  - Language: German
+    String: Das Elixier
+  - Language: Russian
+    String: Эликсир
+Priority: 20
+Type: SideQuest
+TextDisplayGlobals:
+- 02E80B:Enderal - Forgotten Stories.esm
+- 02E80C:Enderal - Forgotten Stories.esm
+- 02E80D:Enderal - Forgotten Stories.esm
+- 02E80E:Enderal - Forgotten Stories.esm
+Filter: Nebenquest\
+Stages:
+- Index: 1
+  Flags:
+  - StartUpStage
+- Index: 5
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: I noticed a posting in which Mirell Hoofbeat searches for help for a loved one. I am supposed to meet him at his farm in the Farmers Coast or in the Red Ox.
+      - Language: Spanish
+        String: Dí con una nota en la que Mirell Batecuerno buscaba ayuda para un ser querido. Debo encontrarme con él en su granja de la Costa de los Granjeros o en el Buey Rojo.
+      - Language: Polish
+        String: Podczas podróży dane mi było trafić na ogłoszenie, które mówiło, że Mirell Tętent Kopyt szuka pomocy dla kogoś bliskiego. Znajdę go w jego gospodarstwie na Rolnym Wybrzeżu lub w Czerwonym Wole.
+      - Language: Italian
+        String: Ho notato un annuncio in cui Mirell Hoofbeat ha bisogno di una mano nei confronti di una persona cara. Devo incontrarlo alla sua fattoria sulla Costa Agricola o al Bue Rosso.
+      - Language: Korean
+        String: 나는 미렐 후프비트가 자기 자식을 도와줄 사람을 찾는 게시물을 발견했다. 농부의 해안에 있는 그의 농장이나 붉은 숫소 여관에서 그를 만날 수 있을 것이다.
+      - Language: French
+        String: J'ai remarqué un message dans lequel Mirell Frappied cherche de l'aide pour un être cher. Je suis censé le rencontrer à sa ferme sur la côte des Fermiers ou au Boeuf rouge.
+      - Language: Chinese
+        String: 我注意到一份告示，上面说米雷尔·蹄音在为自己心爱的人寻求帮助。我可以在他在农民海滨的农场或者红牛酒馆里见到他。
+      - Language: German
+        String: Ich habe einen Aushang gefunden, mit dem ein gewisser Mirell Hufschlag nach Hilfe für einen geliebten Menschen sucht. Ich soll Mirell bei seinem Hof an der Bauernküste oder am Roten Ochsen treffen.
+      - Language: Russian
+        String: Мне повстречалось сообщение, в котором Мирелл Ударокопытый ищет помощи для любимого человека. Мне стоит встретиться с ним на его ферме на Фермерском побережье, либо в Красном быке.
+      - Language: Japanese
+        String: ミレル フッフビートという人物が愛する者のために助けを求めている張り紙をみた。農民海岸の彼の農場か、「赤い雄牛」亭で彼に会ってみようと思う。
+- Index: 10
+- Index: 20
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: The farmer Mirell Hoofbeat searches for help for his ill daughter Bea. An apothecarius gave him the recipe of an elixir which is supposed to heal her, but its ingredients are hard to gather. I should read the recipe.
+      - Language: Spanish
+        String: El granjero Mirell Batecuerno busca ayuda para su hija enferma, Bea. Un apotecario le dió la receta de un elixir que, se supone, la curará pero los ingredientes son complicados de encontrar. Debería leer la receta.
+      - Language: Polish
+        String: Rolnik, Mirell Tętent Kopyt szuka pomocy dla swojej chorej córki Bei. Aptekariusz dał mu przepis na miksturę, która powinna ją wyleczyć. Sęk w tym, że składniki ciężko znaleźć. Muszę przeczytać ten przepis.
+      - Language: Italian
+        String: Il contadino Mirell Hoofbeat cerca aiuto per la figlia malata, Bea. Uno Speziale gli ha dato una ricetta per un elisir che dovrebbe curarla, ma è difficile ottenerne gli ingredienti. Devo leggere la ricetta.
+      - Language: Korean
+        String: 농부 미렐 후프비트가 그의 아픈 딸 베아를 도와줄 사람을 찾고 있다. 한 약제사가 그녀를 치료해 줄 영약의 제조법을 알려줬지만, 재료를 모으기가 쉽지 않다고 한다. 그 제조법을 한번 읽어봐야겠다.
+      - Language: French
+        String: Le fermier Mirell Frappied cherche de l'aide pour sa fille malade Béa. Un Apothicarius lui a donné la recette d'un élixir qui est censé la guérir, mais ses ingrédients sont difficiles à trouver. Je devrais lire la recette.
+      - Language: Chinese
+        String: 农民米雷尔·蹄音为他生病的女儿贝亚寻求帮助。一名药剂师给了他一份灵药配方，可以用来治疗他的女儿，但是其原料很难收集。我应该看一下配方。
+      - Language: German
+        String: Der Bauer Mirell Hufenschlag sucht Hilfe für seine erkrankte Tochter, Bea. Ein Apothekarius gab ihm ein Rezept für ein Elixir, das sie heilen soll, aber die Zutaten sind schwer zu beschaffen. Ich sollte einen Blick auf das Rezept werfen.
+      - Language: Russian
+        String: Фермер Мирелл Ударокопытый ищет помощи для своей больной дочери Бии. Апотекарий дал ему рецепт эликсира, который должен исцелить ее, но его компоненты трудно собрать. Мне стоит изучить рецепт.
+      - Language: Japanese
+        String: ミレル フッフビートという農民が愛娘ベアの病気を治すための手助けを求めている。娘さんを治療できる可能性のある治療薬のレシピをアポテカリウスが彼に与えたそうだが、材料を集めるのが難しいらしい。そのレシピに目を通してみよう。
+- Index: 30
+  LogEntries:
+  - Flags: []
+- Index: 35
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: I spoke with Mirell and learned that his daughter Bea is very ill. A traveling healer told him that Bea fell victim to intestinal worms from Qyra and gave him a recipe for a cure. Mirell wants me to gather the needed ingredients and to brew the elixir.
+      - Language: Spanish
+        String: Hablé con Mirel y me contó que su hija Bea está muy enferma. Un apotecario ambulante le dijo que tenía gusanos en el estómago, una enfermedad qyrea, y le dió una receta para la cura. Mirell quiere que encuentre los ingredientes y prepare el elixir.
+      - Language: Polish
+        String: Mirell powiedział, że jego córka, Bea, jest chora. Wędrowny lekarz powiedział mu, że Bea padła ofiarą "glizdówki", choroby z Qyry i sprzedał mu przepis na lekarstwo. Moim zadaniem jest znalezienie składników i uwarzenie eliksiru.
+      - Language: Italian
+        String: Ho parlato con Mirell e ho appreso che sua figlia Bea è molto malata. Un guaritore errante gli ha rivelato che Bea ha contratto i vermi intestinali di Qyra e gli ha dato una ricetta per la cura. Mirell vuole che recuperi gli ingredienti necessari a preparare l'elisir.
+      - Language: Korean
+        String: 나는 미렐과 이야기를 했고 그의 딸 베아가 매우 아프다는 것을 알게 되었다. 여행 중인 한 치료사는 그에게 베아가 퀴라의 장내 기생충의 희생양이 됐다고 하며 치료법을 알려줬다고 한다. 미렐은 내가 필요한 재료들을 모아 영약을 만들어주길 원한다.
+      - Language: French
+        String: J'ai parlé à Mirell et j'ai appris que sa fille Béa était très malade. Un guérisseur itinérant lui a dit qu'elle avait été victime de vers intestinaux de Qyra et lui a donné la recette d'un remède. Mirell veut que je rassemble les ingrédients nécessaires et que je prépare l'élixir.
+      - Language: Chinese
+        String: 我跟米雷尔谈过，得知其女儿贝亚病得非常严重。一名旅行医者告诉他说贝亚染上了源于库兰的肠道蠕虫病，并给予他一份用于治疗的配方。米雷尔想要我收集所需原料并制造灵药。
+      - Language: German
+        String: Ich habe mit Mirell Hufenschlag gesprochen und erfahren, dass seine Tochter Bea schwer erkrankt ist. Ein fahrender Heiler sagte ihm, dass sie mit Darmwürmern aus Qyra erkrankt sei und gab ihm ein Rezept für ein Heilmittel. Mirell bat mich, ihm die in dem Rezept genannten Zutaten zu besorgen und das Elixier zu brauen.
+      - Language: Russian
+        String: Поговорив с Миреллом, мне стало известно, что его дочь Бия очень больна. Странствующий целитель сказал ему, что она стала жертвой брюшных червей из Киры, а также дал ему рецепт для лечения. Мирелл попросил меня собрать необходимые ингредиенты и приготовить эликсир.
+      - Language: Japanese
+        String: ミレルと話しをしたところ、彼の娘ベアが重病だと判明した。旅の治癒師が、ベアはキラ産の寄生虫に感染していると診断し、治療薬のレシピをミレルに与えたそうだ。ミレルは治療薬を作るための材料集めをしてほしがっている。
+- Index: 36
+  LogEntries:
+  - Flags: []
+- Index: 40
+  LogEntries:
+  - Flags: []
+- Index: 50
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: I brewed the elixir and wanted to give it to Mirell but he was not at home. I should wait for a bit, perhaps he will return soon.
+      - Language: Spanish
+        String: Preparé la poción y se la quise dar a Mirell pero no estaba en casa. Debería esperar un poco, igual vuelve.
+      - Language: Polish
+        String: Mikstura uwarzona. Okazuje się jednak,że Mirella nie ma w domu. Zapewne niedługo wróci.
+      - Language: Italian
+        String: Ho preparato l'elisir. Volevo darlo a Mirell, ma non era in casa. Dovrei aspettare un po', forse tornerà presto.
+      - Language: Korean
+        String: 영약을 제조하고 미렐에게 가져다 주려했지만 그는 집에 없었다. 어쩌면 그가 금방 돌아올지 모르니 조금 기다려 봐야겠다.
+      - Language: French
+        String: J'ai concocté l'élixir et je voulais le donner à Mirell, mais il n'était pas chez lui. Je devrais attendre un peu, peut-être qu'il reviendra bientôt.
+      - Language: Chinese
+        String: 我制造好了灵药，并准备将其交给米雷尔，可是他并不在家。我应该等待一下，也许他很快就会回来。
+      - Language: German
+        String: Ich habe für Mirell das Elixier gebraut und wollte es ihm bringen, doch er scheint nicht in seinem Haus zu sein. Ich sollte ein wenig warten, vielleicht ist er bald wieder da.
+      - Language: Russian
+        String: Мне удалось приготовить эликсир, но Мирелла пока нет дома, чтобы отдать его ему. Мне стоит немного подождать, возможно, он скоро вернется.
+      - Language: Japanese
+        String: 治療薬を作ったのでミレルに渡そうと思ったが、自宅にいないようだ。おそらく少し待てばミレルが帰ってくるだろう。
+- Index: 55
+  LogEntries:
+  - Flags: []
+- Index: 60
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: While I was sitting next to the fireplace I heared strange noises from below. I should go and search for its source.
+      - Language: Spanish
+        String: Mientras esperaba sentado junto a la chimenea escuché ruidos del sótano. Mejor investigar.
+      - Language: Polish
+        String: W czasie oczekiwania na Mirella doszedł do moich uszu hałas, wydobywający się gdzieś z dołu. Muszę sprawdzić jego źródło.
+      - Language: Italian
+        String: Mentre ero seduto vicino al fuoco ho sentito degli strani rumori provenire da sotto. Dovrei andare a controllarne la fonte del rumore.
+      - Language: Korean
+        String: 벽난로 옆에 앉아 있는 동안 아래쪽에서 이상한 소리가 들렸다. 그 소리가 어디서 나는지 한 번 찾아봐야겠다.
+      - Language: French
+        String: Alors que je m'asseyais près de la cheminée, j'ai entendu d'étranges bruits venant d'en bas. Je devrais aller voir d'où cela provient.
+      - Language: Chinese
+        String: 当我坐在火炉边取暖的时候，我听到从底下传来奇怪的声音。我应该去搜查一下其来源。
+      - Language: German
+        String: Als ich am Kamin saß und auf Mirell wartete, hörte ich ein seltsames Geräusch unter mir. Ich sollte herausfinden, was es damit auf sich hat.
+      - Language: Russian
+        String: Мне послышались странные звуки снизу. Стоит сходить и посмотреть, что их издает.
+      - Language: Japanese
+        String: 暖炉の脇に座ってミレルの帰宅を待っていると、奇妙な音が階下から聞こえた。音の出所をさがしてみようと思う。
+- Index: 65
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: The strange noises come from Mirell's daughter Bea who is kept imprisoned in the basement and who isn't responsive anymore. She shows all signs of the Red Madness. I should return to the fireplace and wait for Mirell.
+      - Language: Spanish
+        String: Los extraños sonidos provenían de Bea, la hija de Mirell, que está encerrada en el sótano y está en frenesí. Muestra todos los signos de la locura roja. Debería volver a la chimenea y esperar a Mirell.
+      - Language: Polish
+        String: Hałasy pochodziły z piwnicy, gdzie więziona jest córka Mirella, z którą nie ma już żadnego kontaktu. Wszystko wskazuje na Krwawy Amok. Muszę wrócić na górę i poczekać na Mirella.
+      - Language: Italian
+        String: La causa degli strani rumori è Bea, la figlia di Mirell. È tenuta prigioniera nel seminterrato ed è fuori di senno. Mostra tutti i segni della Follia Rossa. Sarà meglio tornare al focolare e aspettare Mirell.
+      - Language: Korean
+        String: 이상한 소리는 지하실에 갇혀 더 이상 반응하지 않는 미렐의 딸 베아에게서 들려왔다. 모든 증상이 그녀가 붉은 광기에 걸렸다고 말하고 있었다. 벽난로로 돌아가서 미렐을 기다려야겠다.
+      - Language: French
+        String: Les bruits étranges viennent de la fille de Mirell, Béa, qui est emprisonnée au sous-sol et qui ne réagit plus. Elle montre tous les signes de la Folie pourpre. Je devrais retourner près de la cheminée et attendre Mirell.
+      - Language: Chinese
+        String: 这种奇怪的噪声是米雷尔的女儿贝亚造成的，她被囚禁在地下室，并且没有任何反应。她显示出了所有血色疯狂的典型症状。我应该回到火炉边并等待米雷尔回来。
+      - Language: German
+        String: Die seltsamen Geräusche kommen von Mirells Tochter Bea, die im Keller gefangen gehalten wird und nicht ansprechbar ist. Sie zeigt alle Anzeichen des Roten Wahnsinns. Ich sollte mich wieder oben an den Kamin setzen und darauf warten, dass Mirell auftaucht.
+      - Language: Russian
+        String: Странные звуки исходили от дочери Мирелла, Бии, которая заперта в подвале и не реагирует ни на что. Все говорит о том, что она больна красным безумием. Мне стоит вернуться к очагу и подождать Мирелла.
+      - Language: Japanese
+        String: 奇妙な物音を立てていたのは、地下室に閉じ込められていたミレルの娘ベアだった。彼女はこちらの呼びかけに反応しない。ベアのあらゆる症状が赤い狂気の兆候を示している。暖炉の脇に戻り、ミレルの帰宅を待たなければ。
+- Index: 70
+  LogEntries:
+  - Flags: []
+- Index: 75
+  LogEntries:
+  - Flags: []
+- Index: 80
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: I gave Mirell the elixir despite my concerns and got an old amulet of Mirell's family. Perhaps I should return some time in the future and see if the elixir had any effect.
+      - Language: Spanish
+        String: Entregué el elixir a Mirell a pesar de mis reticencias y a cambio recibí un antiguo amuleto familiar. Podría volver en algún momento pasado un tiempo a ver si el elixir surte efecto.
+      - Language: Polish
+        String: Mimo mych obiekcji Mirell dostał swój eliksir, w zamian za co ofiarował mi stary, rodzinny naszyjnik. Myślę, że niedługo ponownie przyjdę zobaczyć, czy eliksir faktycznie zadziałał.
+      - Language: Italian
+        String: Ho dato a Mirell l'elisir nonostante le mie preoccupazioni e mi ha dato un vecchio amuleto di famiglia. Forse dovrei tornare in futuro per vedere se l'elisir ha avuto effetto.
+      - Language: Korean
+        String: 걱정이 되었지만 미렐에게 영약을 건넸고 미렐의 가족의 오래된 목걸이 하나를 받았다. 영약이 효과가 있었는지 알기 위해서는 시간이 좀 지난 뒤에 다시 와 봐야 할 것 같다.
+      - Language: French
+        String: J'ai donné l'élixir à Mirell malgré mes inquiétudes et j'ai reçu une vieille amulette de la famille de Mirell. Peut-être devrais-je revenir un jour pour voir si l'élixir a fonctionné.
+      - Language: Chinese
+        String: 我无视自己的想法，把灵药交给了米雷尔，拿到了米雷尔家族的一条远古护符作为奖励。也许我应该过段时间再过来一次，看看灵药是否起到了效果。
+      - Language: German
+        String: Ich habe Mirell das Elixier trotz meiner Bedenken gegeben und als Belohnung ein altes Familienamulett erhalten. Vielleicht sollte ich in einiger Zeit noch einmal wiederkommen und schauen, was das Elixier bewirkt hat.
+      - Language: Russian
+        String: Мирелл получил от меня эликсир, несмотря на мои сомнения, а также отдал мне старый семейный амулет. Возможно, мне стоит вернуться позднее и проверить, возымел ли эликсир какой-либо эффект.
+      - Language: Japanese
+        String: 懸念はあるが、ミレルに治療薬を渡し、お礼として家宝のアミュレットをもらった。治療薬が効いたかどうか、あとで確認しにきてみようと思う。
+- Index: 90
+  LogEntries:
+  - Flags: []
+- Index: 100
+  LogEntries:
+  - Flags:
+    - CompleteQuest
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "I returned to Mirell's farm to check on his daughter Bea - as I couldn't meet either Mirell nor his daughter I went back into the basement. A terrible sight greeted me: It seems that Mirell wanted to give the elixir to his daughter but she put up a fight - a fight which none of them survived."
+      - Language: Spanish
+        String: Volví a la granja de Mirell para echar un ojo a su hija pero como no pude ver a ninguno de los dos volví al sótano, donde me encontré una vista horrenda. Mirell intentó dar el elixir a su hija pero ella lo atacó y ninguno sobrevivió a la lucha.
+      - Language: Polish
+        String: 'W domu Mirella nikogo nie było. W piwnicy zastał mnie makabryczny widok: Wygląda na to, że Mirell próbował podać córce miksturę, ale doszło do walki - walki, w której oboje polegli.'
+      - Language: Italian
+        String: "Sono tornato alla fattoria di Mirell per vedere come sta sua figlia Bea. Dal momento che non ho trovato né Mirell né sua figlia, sono tornato nel seminterrato. Una terribile vista mi si è parata dinanzi: a quanto pare, Mirell voleva dare l'elisir alla figlia, ma lei ha opposto resistenza. Sono morti entrambi."
+      - Language: Korean
+        String: 나는 미렐의 딸 베아를 보기 위해 미렐의 농장으로 돌아왔다. 미렐도 그의 딸도 만날 수 없었기 때문에 다시 지하실로 들어갔다. 끔찍한 광경이 나를 맞이했다. 미렐은 그의 딸에게 영약을 주려했지만 그녀가 덤벼들었고, 싸움 끝에 둘 중 누구도 살아남지 못했다.
+      - Language: French
+        String: "Je suis retourné à la ferme de Mirell pour m'occuper de sa fille Béa. Comme je ne trouvais ni Mirell ni sa fille, je suis retourné au sous-sol. Un terrible spectacle m'a accueilli : il semble que Mirell ait voulu donner l'élixir à sa fille, mais qu'elle se soit débattue. Une lutte à laquelle aucun de deux n'a survécu."
+      - Language: Chinese
+        String: 我回到了米雷尔的农场并准备查看一下她的女儿贝拉-当我进入地下室的时候，却没有找到米雷尔和他的女儿。一幅可怕的景象映入我的眼帘：似乎米雷尔想要把灵药给女儿喝下去，但这引起了一场战斗-最终没有人存活下来。
+      - Language: German
+        String: 'Ich war noch einmal auf Mirells Hof und wollte mich erkundigen, wie es seiner Tochter Bea geht. Da keiner von beiden anzutreffen war, bin ich in den Keller hinabgestiegen. Mir bot sich ein grausamer Anblick: Anscheinend wollte Mirell seiner Tochter das Elixier verabreichen. Dabei kam es zum Kampf, den bedauerlicherweise keiner von beiden überlebt hat.'
+      - Language: Russian
+        String: 'Вернувшись на ферму Мирелла, чтобы проверить его дочь Бию, мне не удалось найти ни Мирелла, ни его дочь. В подвале меня ожидало ужасающее зрелище: похоже Мирелл хотел дать эликсир дочери, но завязалась драка, в которой никто из них не выжил.'
+      - Language: Japanese
+        String: ベアが元気になったかどうか確認しようと農場をふたたび訪れてみたが、二人に会うことは叶わなかった。地下室は凄惨な光景だった。ミレルが娘のベアに治療薬を渡そうとしたところ、ベアが父親に襲い掛かり、どちらも生き残らなかった様子だ。
+- Index: 110
+  LogEntries:
+  - Flags: []
+- Index: 120
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: I didn't give the elixir to Mirell and confronted him with the fact that his daughter fell ill with the Red Madness. A reasonable discussion wasn't possible with him and he started to attack me. Now I have to decide what to do with Bea.
+      - Language: Spanish
+        String: 'Negué el elixir a Mirell y traté de hacerle entrar en razón sobre la verdad de su hija: ha contraído la locura roja. Fue imposible tener una discusión razonada y se lanzó a por mí. Ahora debo decidir qué hacer con Bea.'
+      - Language: Polish
+        String: 'Moją decyzją było zachowanie eliksiru i skonfrontowanie Mirella z prawdą na temat stanu zdrowia jego córki. O racjonalnej dyskusji nie było mowy. Rzucił się na mnie. A teraz pytanie: Co zrobić z Beą?'
+      - Language: Italian
+        String: Non ho consegnato l'elisir a Mirell e non gli ho chiesto il perché la figlia sia stata contagiata dalla Follia Rossa. Non sono riuscito ad avere una discussione ragionevole con lui e mi ha attaccato. Ora devo decidere cosa farne di Bea.
+      - Language: Korean
+        String: 미렐에게 영약을 주지 않고 그의 딸이 붉은 광기에 걸렸다는 사실을 직면하게 하였다. 그에겐 이성적인 대화가 통하지 않았고 그는 이내 나에게 덤벼들었다. 이제 베아를 어떻게 할 것인지 결정해야 한다.
+      - Language: French
+        String: Je n'ai pas donné l'élixir à Mirell et je l'ai confronté au fait que sa fille est tombée malade de la Folie pourpre. Impossible d'avoir une discussion raisonnable avec lui et il a commencé à m'attaquer. À présent, je dois décider quoi faire de Béa.
+      - Language: Chinese
+        String: 我没有把灵药交给米雷尔，并将事实摆在他面前：他的女儿染上了血色疯狂。与他进行合理讨论已成为不可能，他开始攻击我。现在我必须要决定如何对待贝拉。
+      - Language: German
+        String: Ich habe Mirell das Elixier nicht gegeben und ihn mit der Tatsache konfrontiert, dass seine Tochter Bea am Roten Wahnsinn erkrankt ist. Er ließ nicht mit sich diskutieren und es kam zum Kampf. Nun muss ich entscheiden, was ich mit seiner Tochter mache.
+      - Language: Russian
+        String: Мирелл не получил эликсир и услышал от меня, что его дочь больна красным безумием. Благоразумного разговора у нас с ним не прошло и он напал на меня. Теперь мне нужно решить, что делать с Бией.
+      - Language: Japanese
+        String: ミレルに治療薬を渡すのを拒み、娘ベアが赤い狂気に感染している事実を告げた。理性的な議論にはならず、ミレルはわたしに戦いを挑んできた。ベアをどうするか、わたしが決断しなくては。
+- Index: 130
+  LogEntries:
+  - Flags:
+    - CompleteQuest
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: I didn't give the elixir to Mirell and confronted him with the fact that his daughter fell ill with the Red Madness. A reasonable discussion wasn't possible with him and he started to attack me. I locked Bea into the basement and left the house.
+      - Language: Spanish
+        String: 'Negué el elixir a Mirell y traté de hacerle entrar en razón sobre la verdad de su hija: ha contraído la locura roja. Fue imposible tener una discusión razonada y se lanzó a por mí. Encerré a Bea en el sótano y dejé la casa.'
+      - Language: Polish
+        String: Moją decyzją było zachowanie eliksiru i skonfrontowanie Mirella z prawdą na temat stanu zdrowia jego córki. O racjonalnej dyskusji nie było mowy. Rzucił się na mnie. Co do Bei... Ona zostanie zamknięta w piwnicy.
+      - Language: Italian
+        String: Non ho consegnato l'elisir a Mirell e non gli ho chiesto il perché la figlia sia stata contagiata dalla Follia Rossa. Non sono riuscito ad avere una discussione ragionevole con lui e mi ha attaccato. Ho chiuso Bea nel seminterrato e ho lasciato la casa.
+      - Language: Korean
+        String: 미렐에게 영약을 주지 않고 그의 딸이 붉은 광기에 걸렸다는 사실을 직면하게 하였다. 그에겐 이성적인 대화가 통하지 않았고 그는 이내 나에게 덤벼들었다. 나는 베아를 지하실에 가두고 집을 나왔다.
+      - Language: French
+        String: Je n'ai pas donné l'élixir à Mirell et je l'ai confronté au fait que sa fille est tombée malade de la Folie pourpre. Impossible d'avoir une discussion raisonnable avec lui et il a commencé à m'attaquer. J'ai enfermé Béa au sous-sol et j'ai quitté la maison.
+      - Language: Chinese
+        String: 我没有把灵药交给米雷尔，并将事实摆在他面前：他的女儿染上了血色疯狂。与他进行合理讨论已成为不可能，他开始攻击我。我把贝拉锁在地下室并离开了房子。
+      - Language: German
+        String: Ich habe Mirell das Elixier nicht gegeben und ihn mit der Tatsache konfrontiert, dass seine Tochter Bea am Roten Wahnsinn erkrankt ist. Er ließ nicht mit sich diskutieren und es kam zum Kampf, den er nicht überlebte. Ich habe Bea im Keller eingesperrt und das Haus verlassen.
+      - Language: Russian
+        String: Мирелл не получил эликсир и услышал от меня, что его дочь больна красным безумием. Благоразумного разговора у нас с ним не прошло и он напал на меня. Мной было решено запереть Бию в подвале и оставить дом.
+      - Language: Japanese
+        String: ミレルに治療薬を渡すのを拒み、娘ベアが赤い狂気に感染している事実を伝えた。理性的な議論にはならず、ミレルはわたしに戦いを挑んできた。わたしはベアを地下室に閉じ込め、農場を離れた。
+- Index: 140
+  LogEntries:
+  - Flags:
+    - CompleteQuest
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: I didn't give the elixir to Mirell and confronted him with the fact that his daughter fell ill with the Red Madness. A reasonable discussion wasn't possible with him and he started to attack me. I put and end to the tragedy and killed her as well.
+      - Language: Spanish
+        String: 'Negué el elixir a Mirell y traté de hacerle entrar en razón sobre la verdad de su hija: ha contraído la locura roja. Fue imposible tener una discusión razonada y se lanzó a por mí. Decidí acabar con la tragedia y maté también a Bea.'
+      - Language: Polish
+        String: Moją decyzją było zachowanie eliksiru i skonfrontowanie Mirella z prawdą na temat stanu zdrowia jego córki. O racjonalnej dyskusji nie było mowy. Rzucił się na mnie. Co do Bei... Zabicie jej ukróciło tę tragedię.
+      - Language: Italian
+        String: Non ho consegnato l'elisir a Mirell e non gli ho chiesto il perché la figlia sia stata contagiata dalla Follia Rossa. Non sono riuscito ad avere una discussione ragionevole con lui e mi ha attaccato. Ho posto fine a questa tragedia e ho ucciso anche lei.
+      - Language: Korean
+        String: 미렐에게 영약을 주지 않고 그의 딸이 붉은 광기에 걸렸다는 사실을 직면하게 하였다. 그에겐 이성적인 대화가 통하지 않았고 그는 이내 나에게 덤벼들었다. 나는 이 비극을 끝맺고 그녀 또한 죽였다.
+      - Language: French
+        String: Je n'ai pas donné l'élixir à Mirell et je l'ai confronté au fait que sa fille est tombée malade de la Folie pourpre. Impossible d'avoir une discussion raisonnable avec lui et il a commencé à m'attaquer. J'ai mis fin à cette tragédie et j'ai tué Béa aussi.
+      - Language: Chinese
+        String: 我没有把灵药交给米雷尔，并将事实摆在他面前：他的女儿染上了血色疯狂。与他进行合理讨论已成为不可能，他开始攻击我。我终结了这场悲剧，也杀死了贝拉。
+      - Language: German
+        String: Ich habe Mirell das Elixier nicht gegeben und ihn mit der Tatsache konfrontiert, dass seine Tochter Bea am Roten Wahnsinn erkrankt ist. Er ließ nicht mit sich diskutieren und es kam zum Kampf, den er nicht überlebte. Ich habe die Tragödie beendet und auch seine Tochter getötet.
+      - Language: Russian
+        String: Мирелл не получил эликсир и услышал от меня, что его дочь больна красным безумием. Благоразумного разговора у нас с ним не прошло и он напал на меня. Мной было решено покончить с этой трагедией и убить ее.
+      - Language: Japanese
+        String: ミレルに治療薬を渡すのを拒み、娘ベアが赤い狂気に感染している事実を伝えた。理性的な議論をすることはできず、ミレルはわたしに戦いを挑んできた。これ以上の悲劇を起こすまいと、わたしはベアを殺害する決断をした。
+- Index: 150
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: I gave the elixir to Mirell, but I also confronted him with the fact that his daughter fell ill with the Red Madness. I managed to convince him that the elixir won't help Bea and that a peaceful death would be a better gift for her. Perhaps I should return some time in the future to see what transpired after I left.
+      - Language: Spanish
+        String: Entregué el elixir a Mirell e intenté convencerlo de que su hija había contraído la locura roja. Logré que comprendiera que el elixir no surtiría efecto y que sería mejor dar una muerte tranquila a Bea. Igual sería buena idea volver en un futuro para ver como ha cambiado todo.
+      - Language: Polish
+        String: Mirell dostał eliksir, jednak moją decyzją było również powiedzenie prawdy na temat stanu zdrowia jego córki. Udało mi się go przekonać, że ten eliksir nie pomoże Bei i lepsza dla niej będzie spokojna śmierć. Muszę niebawem go odwiedzić i sprawdzić, co z tego wyszło.
+      - Language: Italian
+        String: Ho consegnato l'elisir a Mirell, e gli ho anche chiesto il perché la figlia sia stata contagiata dalla Follia Rossa. Sono riuscito a convincerlo che l'elisir non aiuterà Bea e che è meglio concederle una morte serena. Dovrei tornare in futuro per vedere cosa sarà accaduto dopo il mio congedo.
+      - Language: Korean
+        String: 미렐에게 영약을 주면서, 그의 딸이 붉은 광기에 걸렸다는 것을 직면하게 하였다. 영약은 베아에게 도움이 되지 않을 것이며 그녀가 평온한 죽음을 맞도록 해주는 것이 그녀에게 더 나은 일이 되리라 그를 설득했다. 내가 떠난 뒤에 어떤일이 일어났는지 알기 위해서는 시간이 좀 지난 뒤에 다시 와 봐야 할 것 같다.
+      - Language: French
+        String: J'ai donné l'élixir à Mirell, mais je l'ai aussi confronté au fait que sa fille est tombée malade de la Folie pourpre. J'ai réussi à le convaincre que l'élixir n'aidera pas Béa et qu'une mort paisible serait un meilleur cadeau pour elle. Peut-être devrais-je revenir un peu plus tard pour voir ce qui s'est passé après mon départ.
+      - Language: Chinese
+        String: 我把灵药交给米雷尔，并将事实摆在他面前：他的女儿染上了血色疯狂。我设法说服了他，灵药无法帮助贝拉，一次平静的死亡对她而言才是更好的礼物。也许我应该过段时间再来看看我走后发生了什么。
+      - Language: German
+        String: Ich habe Mirell das Elixier gegeben, ihn aber mit der Tatsache konfrontiert, dass seine Tochter Bea am Roten Wahnsinn erkrankt ist. Ich konnte ihn überzeugen, dass Bea das Elixier nicht helfen wird und es besser wäre, ihr einen friedlichen Tod zu schenken. Vielleicht sollte ich in einiger Zeit noch einmal wiederkommen und schauen, was passiert ist.
+      - Language: Russian
+        String: Мирелл получил от меня эликсир, но мне также пришлось рассказать ему о том, что его дочь больна красным безумием. Мне удалось его убедить в том, что эликсир не поможет Бие и что мирная смерть будет для нее лучшим подарком. Возможно, мне стоит через некоторое время вернуться, чтобы проверить, как все прошло.
+      - Language: Japanese
+        String: ミレルに治療薬を渡した上で、娘さんは赤い狂気に感染しているという事実を告げた。渡した治療薬で娘さんを治せるわけではないので、穏やかな死を迎えさせてやることがせめてもの贈り物だと説得をした。しばらく経ったら、二人を再訪してみようと思う。
+- Index: 160
+  LogEntries:
+  - Flags: []
+- Index: 170
+  LogEntries:
+  - Flags:
+    - CompleteQuest
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: Mirell kept his promise and gave his daughter a peaceful death. I hope that he regains his courage to face life in the future.
+      - Language: Spanish
+        String: Mirell mantuvo su promesa y acabó con la vida de su hija. Espero que recupere las fuerzas para retomar su vida en el futuro.
+      - Language: Polish
+        String: Mirell dotrzymał obietnicy. Jego córka umarła spokojną śmiercią. Mam nadzieję, że w przyszłości odzyska odwagę, by stawić czoła wyzwaniom życia.
+      - Language: Italian
+        String: Mirell ha mantenuto la sua promessa e ha concesso a sua figlia una morte serena. Spero che recuperi il coraggio di affrontare la vita in futuro.
+      - Language: Korean
+        String: 미렐은 약속을 지켜 그의 딸이 평온한 죽음을 맞을 수 있게 하였다. 그가 앞으로 살아갈 용기를 되찾길 바랄 뿐이다.
+      - Language: French
+        String: Mirell a tenu sa promesse et a donné à sa fille une mort paisible. J'espère qu'il trouvera le courage d'affronter l'avenir.
+      - Language: Chinese
+        String: 米雷尔遵守了承诺，给予自己女儿一次平静的死亡。我希望他能重拾信心面对未来的生活。
+      - Language: German
+        String: Mirell hat sein Versprechen gehalten und seiner am Roten Wahnsinn erkrankten Tochter einen friedlichen Tod geschenkt. Hoffentlich findet er seinen Lebensmut wieder.
+      - Language: Russian
+        String: Мирелл сдержал обещание и подарил дочери мирную смерть. Надеюсь, он наберется мужества и вернется к обычной жизни в будущем.
+      - Language: Japanese
+        String: ミレルは約束を守り、娘を安楽死させた。今後の人生に向き合うための活力が彼に戻ることを願おう。
+- Index: 180
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: I gave the elixir to Mirell, but I also confronted him with the fact that his daughter fell ill with the Red Madness. I managed to convince him that the elixir won't help Bea and that he should seek help from the apothecarii in the Sun Temple. Perhaps I should return some time in the future to see what transpired after I left.
+      - Language: Spanish
+        String: Entregué el elixir a Mirell e intenté convencerlo de que su hija había contraído la locura roja. Logré que comprendiera que el elixir no surtiría efecto y que sería mejor solicitar ayuda a los apotecarios del Templo del Sol. Igual sería buena idea volver en un futuro para ver como ha cambiado todo.
+      - Language: Polish
+        String: Mirell dostał eliksir, jednak moją decyzją było również powiedzenie prawdy na temat stanu zdrowia jego córki. Udało mi się go przekonać, że ten eliksir nie pomoże Bei i żeby poszukał pomocy u Aptekariuszy w Świątyni Słońca. Muszę niebawem go odwiedzić i sprawdzić, co z tego wyszło.
+      - Language: Italian
+        String: Ho consegnato l'elisir a Mirell, e gli ho anche chiesto il perché la figlia sia stata contagiata dalla Follia Rossa. Sono riuscito a convincerlo che l'elisir non serviva a Bea e che dovrebbe cercare aiuto dagli Speziali al Tempio del Sole. Dovrei tornare in futuro per vedere cosa sarà accaduto dopo il mio congedo.
+      - Language: Korean
+        String: 미렐에게 영약을 주면서, 그의 딸이 붉은 광기에 걸렸다는 것을 직면하게 하였다. 영약은 베아에게 도움이 되지 않을것이며 그가 태양신전의 약제사를 찾아가 도움을 청해야 한다고 설득하였다. 내가 떠난 뒤에 어떤일이 일어났는지 알기 위해서는 나중에 다시 한 번 돌아와야 할 것이다.
+      - Language: French
+        String: J'ai donné l'élixir à Mirell, mais je l'ai aussi confronté au fait que sa fille est tombée malade de la Folie pourpre. J'ai réussi à le convaincre que l'élixir n'aidera pas Béa et qu'il devrait demander de l'aide aux Apothicarii du Temple du Soleil. Peut-être devrais-je revenir un peu plus tard pour voir ce qui s'est passé après mon départ.
+      - Language: Chinese
+        String: 我把灵药交给米雷尔，并将事实摆在他面前：他的女儿染上了血色疯狂。我设法说服了他，灵药无法帮助贝拉，他应该向太阳神殿的药剂师寻求帮助。也许我应该过段时间再来看看我走后发生了什么。
+      - Language: German
+        String: Ich habe Mirell das Elixier gegeben, ihn aber mit der Tatsache konfrontiert, dass seine Tochter Bea am Roten Wahnsinn erkrankt ist. Ich konnte ihn überzeugen, dass Bea das Elixier nicht helfen wird und er sich Hilfe bei den Apothekarii im Sonnentempel suchen soll. Vielleicht sollte ich in einiger Zeit noch einmal wiederkommen und schauen, was passiert ist.
+      - Language: Russian
+        String: Мирелл получил от меня эликсир, но мне также пришлось рассказать ему о том, что его дочь больна красным безумием. Мне удалось его убедить в том, что эликсир не поможет Бие и что ему стоит искать помощи у апотекариев в храме Солнца. Возможно, мне стоит через некоторое время встретиться с ним, чтобы проверить, как все прошло.
+      - Language: Japanese
+        String: ミレルに治療薬を渡した上で、娘さんは赤い狂気に感染しているという事実を告げた。渡した治療薬で娘さんを治せるわけではないので、太陽の聖堂のアポテカリウスを頼るようにどうにかして説得した。しばらく経ったら、二人を再訪してみようと思う。
+- Index: 190
+  LogEntries:
+  - Flags: []
+- Index: 200
+  LogEntries:
+  - Flags:
+    - CompleteQuest
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: Mirell kept his promise and had his sick daughter brought to the Sun Temple. The apothecarii will examine her to try to understand the Red Madness better. I hope that he regains his courage to face life in the future.
+      - Language: Spanish
+        String: Mirell mantuvo su promesa y llevó a su hija enferma al Templo del Sol. Ahora la examinarán los apotecarios para tratar de comprender mejor la locura roja. Espero que recupere las fuerzas para retomar su vida en el futuro.
+      - Language: Polish
+        String: Mirell dotrzymał obietnicy. Jego córka została przywieziona do Świątyni Słońca. Aptekariusz zbada ją, by lepiej zrozumieć krwawy amok. Mam nadzieję, że w przyszłości Mirell odzyska odwagę, by stawić czoła wyzwaniom życia.
+      - Language: Italian
+        String: Mirell ha mantenuto la sua parola e ha fatto portare la figlia malata al Tempio del Sole. Gli Speziali la visiteranno e proveranno a capire qualcosa di più sulla Follia Rossa. Spero che recuperi il coraggio di affrontare la vita in futuro.
+      - Language: Korean
+        String: 미렐은 약속대로 그의 병든 딸을 태양신전으로 데려왔다. 약제사가 그녀를 진찰하고 붉은 광기에 대해 더 잘 파악하고자 노력할 것이다. 그가 앞으로 살아갈 용기를 되찾길 바랄 뿐이다.
+      - Language: French
+        String: Mirell a tenu sa promesse et a emmené sa fille malade au Temple du Soleil. Les Apothicarii l'examinent et essaient de mieux comprendre la Folie pourpre. J'espère qu'il trouvera le courage d'affronter l'avenir.
+      - Language: Chinese
+        String: 米雷尔遵守了承诺，把自己生病的女儿带到了太阳神殿。药剂师对她进行检查，希望更好的理解血色疯狂。我希望他能重拾信心面对未来的生活。
+      - Language: German
+        String: Mirell hat sein Versprechen gehalten und seine am Roten Wahnsinn erkrankte Tochter in den Sonnentempel bringen lassen. Die Apothekarii untersuchen sie und versuchen die Krankheit besser zu verstehen. Hoffentlich findet Mirell so seinen Lebensmut wieder.
+      - Language: Russian
+        String: Мирелл сдержал обещание и привел больную дочь в храм Солнца. Апотекарии исследуют ее и попытаются лучше понять красное безумие. Надеюсь, что он наберется мужества и вернется к обычной жизни в будущем.
+      - Language: Japanese
+        String: ミレルは約束を守り、娘を太陽の聖堂に連れて行った。アポテカリウスは彼女を診療し、赤い狂気の研究に役立てるだろう。今後の人生に向き合うための活力が彼に戻ることを願おう。
+Objectives:
+- Index: 10
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: Find Mirell and offer him your support
+    - Language: Japanese
+      String: ミレルをみつけて、助力を申し出る
+    - Language: Spanish
+      String: Encuentra a Mirell y ofrécele tu ayuda
+    - Language: Polish
+      String: Znajdź Mirella i zaoferuj swoją pomoc
+    - Language: Italian
+      String: Trova Mirell e offrigli il tuo sostegno
+    - Language: Korean
+      String: 미렐을 찾아 도움을 제안하기
+    - Language: French
+      String: Trouvez Mirell et offrez-lui votre aide
+    - Language: Chinese
+      String: 找到米雷尔并提供帮助
+    - Language: German
+      String: Mirell finden und ihm meine Hilfe anbieten
+    - Language: Russian
+      String: Найдите Мирелла и предложите ему свою помощь
+  Targets:
+  - {}
+- Index: 20
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: Read the recipe for the elixir
+    - Language: Japanese
+      String: 治療薬のレシピを読む
+    - Language: Spanish
+      String: Lee la receta del elixir
+    - Language: Polish
+      String: Przeczytaj przepis na eliksir
+    - Language: Italian
+      String: Leggi la ricetta dell'elisir
+    - Language: Korean
+      String: 영약의 조제법을 읽기
+    - Language: French
+      String: Lisez la recette pour l'élixir
+    - Language: Chinese
+      String: 阅读灵药配方
+    - Language: German
+      String: Das Rezept für das Elixier lesen
+    - Language: Russian
+      String: Прочитайте рецепт эликсира
+- Index: 30
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: Talk with Mirell about the recipe
+    - Language: Japanese
+      String: ミレルとレシピについて話す
+    - Language: Spanish
+      String: Habla con Mirell sobre la receta
+    - Language: Polish
+      String: Porozmawiaj z Mirellem o przepisie
+    - Language: Italian
+      String: Parla con Mirell della ricetta
+    - Language: Korean
+      String: 미렐과 조제법에 대해서 이야기하기
+    - Language: French
+      String: Parlez à Mirell de la recette
+    - Language: Chinese
+      String: 与米雷尔谈谈关于配方的事情
+    - Language: German
+      String: Mirell auf das Rezept ansprechen
+    - Language: Russian
+      String: Поговорите с Миреллом о рецепте
+  Targets:
+  - {}
+- Index: 35
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: Gather the ingredients for the recipe and brew the elixir (*)
+    - Language: Japanese
+      String: 材料を集めて、治療薬を作る (*)
+    - Language: Spanish
+      String: Recolecta los ingredientes para la receta y prepara el elixir (*)
+    - Language: Polish
+      String: Zbierz składniki wskazane w przepisie i uwarz eliksir (*)
+    - Language: Italian
+      String: Raccogli gli ingredienti per la ricetta e prepara l'elisir (*)
+    - Language: Korean
+      String: 조제법에 적힌 재료들을 찾아 영약을 조제하기 (*)
+    - Language: French
+      String: Rassemblez les ingrédients pour la recette et préparez l'élixir (*)
+    - Language: Chinese
+      String: 收集配方所需的材料并制造灵药(*)
+    - Language: German
+      String: Die Zutaten für das Rezept sammeln und das Elixier brauen (*)
+    - Language: Russian
+      String: Соберите ингредиенты из рецепта и приготовьте эликсир (*)
+- Index: 36
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: Gather a rat tail for the elixir (<Global=_00E_FS_NQ05_SkeeverTailCountGlobal>/1)
+    - Language: Japanese
+      String: ネズミの肉を集める (<Global=_00E_FS_NQ05_SkeeverTailCountGlobal>/1)
+    - Language: Spanish
+      String: Reúne carne de rata para el elixir (<Global=_00E_FS_NQ05_SkeeverTailCountGlobal>/1)
+    - Language: Polish
+      String: Zdobądź szczurze mięso potrzebne do eliksiru (<Global=_00E_FS_NQ05_SkeeverTailCountGlobal>/1)
+    - Language: Italian
+      String: Raccogli la carne di ratto per l'elisir (<Global=_00E_FS_NQ05_SkeeverTailCountGlobal>/1)
+    - Language: Korean
+      String: 영약에 쓸 쥐 고기 구하기 (<Global=_00E_FS_NQ05_SkeeverTailCountGlobal>/1)
+    - Language: French
+      String: Trouvez de la viande de rat pour l'élixir (<Global=_00E_FS_NQ05_SkeeverTailCountGlobal>/1)
+    - Language: Chinese
+      String: 为灵药收集鼠肉(<Global=_00E_FS_NQ05_SkeeverTailCountGlobal>/1)
+    - Language: German
+      String: Rattenfleisch für das Elixier auftreiben (<Global=_00E_FS_NQ05_SkeeverTailCountGlobal>/1)
+    - Language: Russian
+      String: Соберите крысиное мясо для эликсира (<Global=_00E_FS_NQ05_SkeeverTailCountGlobal>/1)
+- Index: 37
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: Gather garlic for the elixir (<Global=_00E_FS_NQ05_GarlicCountGlobal>/1)
+    - Language: Japanese
+      String: ニンニクを集める(<Global=_00E_FS_NQ05_GarlicCountGlobal>/1)
+    - Language: Spanish
+      String: Obtén ajo para el elixir (<Global=_00E_FS_NQ05_GarlicCountGlobal>/1)
+    - Language: Polish
+      String: Zdobądź czosnek potrzebny do eliksiru (<Global=_00E_FS_NQ05_GarlicCountGlobal>/1)
+    - Language: Italian
+      String: Raccogli l'aglio per l'elisir (<Global=_00E_FS_NQ05_GarlicCountGlobal>/1)
+    - Language: Korean
+      String: 영약에 쓸 마늘 구하기 (<Global=_00E_FS_NQ05_GarlicCountGlobal>/1)
+    - Language: French
+      String: Trouvez de l'ail pour l'élixir (<Global=_00E_FS_NQ05_GarlicCountGlobal>/1)
+    - Language: Chinese
+      String: 为灵药收集大蒜(<Global=_00E_FS_NQ05_GarlicCountGlobal>/1)
+    - Language: German
+      String: Knoblauch für das Elixier besorgen (<Global=_00E_FS_NQ05_GarlicCountGlobal>/1)
+    - Language: Russian
+      String: Соберите чеснок для эликсира (<Global=_00E_FS_NQ05_GarlicCountGlobal>/1)
+- Index: 38
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: Gather yellow butterfly wings for the elixir (<Global=_00E_FS_NQ05_MothWingMonarchCountGlobal>/1)
+    - Language: Japanese
+      String: 黄色い蝶の羽を集める (<Global=_00E_FS_NQ05_MothWingMonarchCountGlobal>/1)
+    - Language: Spanish
+      String: Obtén alas de mariposa amarilla para el elixir (<Global=_00E_FS_NQ05_MothWingMonarchCountGlobal>/1)
+    - Language: Polish
+      String: Zdobądź skrzydła motyla żółtego potrzebne do eliksiru (<Global=_00E_FS_NQ05_MothWingMonarchCountGlobal>/1)
+    - Language: Italian
+      String: Raccogli le ali di farfalla gialla per l'elisir (<Global=_00E_FS_NQ05_MothWingMonarchCountGlobal>/1)
+    - Language: Korean
+      String: 영약에 쓰일 노란 나비 날개 구하기 (<Global=_00E_FS_NQ05_MothWingMonarchCountGlobal>/1)
+    - Language: French
+      String: Trouvez des ailes de papillon jaune pour l'élixir (<Global=_00E_FS_NQ05_MothWingMonarchCountGlobal>/1)
+    - Language: Chinese
+      String: 为灵药收集黄色蝴蝶翅膀(<Global=_00E_FS_NQ05_MothWingMonarchCountGlobal>/1)
+    - Language: German
+      String: Gelbe Schmetterlingsflügel für das Elixier beschaffen (<Global=_00E_FS_NQ05_MothWingMonarchCountGlobal>/1)
+    - Language: Russian
+      String: Соберите крылья желтой бабочки для эликсира (<Global=_00E_FS_NQ05_MothWingMonarchCountGlobal>/1)
+- Index: 39
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: Gather Vynroot for the elixir (<Global=_00E_FS_NQ05_VynrootCountGlobal>/1)
+    - Language: Japanese
+      String: ヴィンルートを集める (<Global=_00E_FS_NQ05_VynrootCountGlobal>/1)
+    - Language: Spanish
+      String: Obtén raiz de Vyn para el elixir (<Global=_00E_FS_NQ05_VynrootCountGlobal>/1)
+    - Language: Polish
+      String: Zdobądź korzeń vyn potrzebny do eliksiru (<Global=_00E_FS_NQ05_VynrootCountGlobal>/1)
+    - Language: Italian
+      String: Raccogli la radice di Vyn per l'elisir (<Global=_00E_FS_NQ05_VynrootCountGlobal>/1)
+    - Language: Korean
+      String: 영약을 위해 빈루트를 수집하기 (<Global=_00E_FS_NQ05_VynrootCountGlobal>/1)
+    - Language: French
+      String: Trouvez de la racine de Vyn pour l'élixir (<Global=_00E_FS_NQ05_VynrootCountGlobal>/1)
+    - Language: Chinese
+      String: 为灵药收集维恩根(<Global=_00E_FS_NQ05_VynrootCountGlobal>/1)
+    - Language: German
+      String: Vynwurz für das Elixier finden (<Global=_00E_FS_NQ05_VynrootCountGlobal>/1)
+    - Language: Russian
+      String: Соберите корень Вина для эликсира (<Global=_00E_FS_NQ05_VynrootCountGlobal>/1)
+- Index: 40
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: Meet Mirell in his house at the Farmers Coast (*)
+    - Language: Japanese
+      String: 農民海岸のミレルの自宅でミレルに会う (*)
+    - Language: Spanish
+      String: Encuentra a Mirell en su casa en la Costa de los Granjeros (*)
+    - Language: Polish
+      String: Spotkaj się z Mirellem w jego domu na Rolnym Wybrzeżu (*)
+    - Language: Italian
+      String: Incontra Mirell a casa sua sulla Costa Agricola (*)
+    - Language: Korean
+      String: 농부의 해안가에 있는 미렐의 집에서 미렐을 만나기
+    - Language: French
+      String: Retrouvez Mirell dans sa maison sur la côte des Fermiers (*)
+    - Language: Chinese
+      String: 前往米雷尔在农民海滨的房子与他见面(*)
+    - Language: German
+      String: Mirell in seinem Haus an der Bauernküste aufsuchen (*)
+    - Language: Russian
+      String: Встретьтесь с Миреллом у его дома на Фермерском побережье (*)
+  Targets:
+  - AliasID: 1
+- Index: 50
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: Wait for Mirell
+    - Language: Japanese
+      String: ミレルを待つ
+    - Language: Spanish
+      String: Espera a Mirell
+    - Language: Polish
+      String: Poczekaj na Mirella
+    - Language: Italian
+      String: Attendi Mirell
+    - Language: Korean
+      String: 미렐을 기다리기
+    - Language: French
+      String: Attendez Mirell
+    - Language: Chinese
+      String: 等待米雷尔
+    - Language: German
+      String: Auf Mirell warten
+    - Language: Russian
+      String: Подождите Мирелла
+  Targets:
+  - AliasID: 4
+- Index: 55
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: Find the source of that noise
+    - Language: Japanese
+      String: 音の発生源をみつける
+    - Language: Spanish
+      String: Encuentra el origen del ruido
+    - Language: Polish
+      String: Znajdź źródło hałasu
+    - Language: Italian
+      String: Trova la fonte del rumore
+    - Language: Korean
+      String: 소음의 근원을 조사하기
+    - Language: French
+      String: Trouvez la source du bruit
+    - Language: Chinese
+      String: 找到噪音来源
+    - Language: German
+      String: Den Ursprung des Geräusches finden
+    - Language: Russian
+      String: Найдите источник шума
+- Index: 60
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: Wait for Mirell's return
+    - Language: Japanese
+      String: ミレルが戻るのを待つ
+    - Language: Spanish
+      String: Espera al regreso de Mirell
+    - Language: Polish
+      String: Poczekaj na powrót Mirella
+    - Language: Italian
+      String: Attendi il ritorno di Mirell
+    - Language: Korean
+      String: 미렐이 돌아오는 것을 기다리기
+    - Language: French
+      String: Attendez le retour de Mirell
+    - Language: Chinese
+      String: 等待米雷尔回来
+    - Language: German
+      String: Auf Mirells Rückkehr warten
+    - Language: Russian
+      String: Подождите возвращения Мирелла
+  Targets:
+  - AliasID: 4
+- Index: 65
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: Await the course of events
+    - Language: Japanese
+      String: 成り行きを見守る
+    - Language: Spanish
+      String: Observa el curso de los sucesos
+    - Language: Polish
+      String: Czekaj na rozwój wydarzeń
+    - Language: Italian
+      String: Attendi il corso degli eventi
+    - Language: Korean
+      String: 사건의 경과를 기다리기
+    - Language: French
+      String: Attendez le déroulement des événements
+    - Language: Chinese
+      String: 等待事态发展
+    - Language: German
+      String: Den Lauf der Dinge abwarten
+    - Language: Russian
+      String: Ждите хода развития событий
+- Index: 70
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: Take a look whether the elixir had an effect
+    - Language: Japanese
+      String: 治療薬に効果があったか確認する
+    - Language: Spanish
+      String: Verifica si el elixir a tenido efecto
+    - Language: Polish
+      String: Zobacz, czy eliksir przyniósł jakieś efekty
+    - Language: Italian
+      String: Controlla se l'elisir ha avuto effetto
+    - Language: Korean
+      String: 치료제가 효과가 있는 지 지켜보기
+    - Language: French
+      String: Regardez si l'élixir a eu un effet
+    - Language: Chinese
+      String: 看看灵药是否起效
+    - Language: German
+      String: Nachsehen, ob das Elixier gewirkt hat
+    - Language: Russian
+      String: Посмотрите, был ли эффект у эликсира
+  Targets:
+  - AliasID: 3
+- Index: 80
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: Leave the house
+    - Language: Japanese
+      String: 家を去る
+    - Language: Spanish
+      String: Abandona la casa
+    - Language: Polish
+      String: Opuść dom
+    - Language: Italian
+      String: Lascia la casa
+    - Language: Korean
+      String: 집을 떠나기
+    - Language: French
+      String: Quittez la maison
+    - Language: Chinese
+      String: 离开房子
+    - Language: German
+      String: Das Haus verlassen
+    - Language: Russian
+      String: Покиньте дом
+- Index: 90
+  Flags:
+  - OrWithPrevious
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: Kill Mirell's daughter
+    - Language: Japanese
+      String: ミレルの娘を殺す
+    - Language: Spanish
+      String: Da muerte a la hija de Mirell
+    - Language: Polish
+      String: zabij córkę Mirella
+    - Language: Italian
+      String: Uccidi la figlia di Mirell
+    - Language: Korean
+      String: 미렐의 딸을 죽이기
+    - Language: French
+      String: Tuez la fille de Mirell
+    - Language: Chinese
+      String: 杀死米雷尔的女儿
+    - Language: German
+      String: Mirells Tochter töten
+    - Language: Russian
+      String: Убейте дочь Мирелла
+- Index: 100
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: Look for Mirell
+    - Language: Japanese
+      String: ミレルをさがす
+    - Language: Spanish
+      String: Busca a Mirell
+    - Language: Polish
+      String: Odnajdź Mirella
+    - Language: Italian
+      String: Cerco Mirell
+    - Language: Korean
+      String: 미렐을 찾기
+    - Language: French
+      String: Cherchez Mirell
+    - Language: Chinese
+      String: 寻找米雷尔
+    - Language: German
+      String: Nach Mirell sehen
+    - Language: Russian
+      String: Найдите Мирелла
+  Targets:
+  - {}
+- Index: 110
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: Visit Mirell and Bea in the Curatorium
+    - Language: Japanese
+      String: 施療室にいるミレルとベアを訪ねる
+    - Language: Spanish
+      String: Visita a Mirell y Bea en el Curarium
+    - Language: Polish
+      String: Odwiedź Mirella i Beaę w Kuratorium
+    - Language: Italian
+      String: Fai visita a Mirell e Bea nel Curarium
+    - Language: Korean
+      String: 치료청에서 베아와 미렐을 만나기
+    - Language: French
+      String: Rendez visite à Mirell et Béa au Curarium
+    - Language: Chinese
+      String: 在医疗室寻找米雷尔和贝拉
+    - Language: German
+      String: Mirell und Bea im Kuratorium besuchen
+    - Language: Russian
+      String: Навестите Мирелла и Бию в куратории
+  Targets:
+  - {}
+NextAliasID: 9
+Aliases:
+- Name: Mirell
+  Flags:
+  - Optional
+  - AllowDead
+  - AllowDisabled
+  - AllowReserved
+  - AllowDestroyed
+  ForcedReference: 01C824:Enderal - Forgotten Stories.esm
+  PackageData:
+  - 02EDA7:Enderal - Forgotten Stories.esm
+  VoiceTypes: Null
+- ID: 1
+  Name: Marker1
+  Flags: []
+  ForcedReference: 01C81F:Enderal - Forgotten Stories.esm
+  VoiceTypes: Null
+- ID: 2
+  Name: Tochter
+  Flags:
+  - Optional
+  - AllowDead
+  - AllowDisabled
+  - AllowReserved
+  - AllowDestroyed
+  ForcedReference: 01C7CE:Enderal - Forgotten Stories.esm
+  VoiceTypes: Null
+- ID: 3
+  Name: Marker2
+  Flags: []
+  ForcedReference: 01C7C9:Enderal - Forgotten Stories.esm
+  VoiceTypes: Null
+- ID: 4
+  Name: Stuhl
+  Flags: []
+  ForcedReference: 00F928:Skyrim.esm
+  VoiceTypes: Null
+- ID: 6
+  Name: Player
+  Flags:
+  - Optional
+  ForcedReference: 000014:Skyrim.esm
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetStageConditionData
+      Quest: 01C82F:Enderal - Forgotten Stories.esm
+    ComparisonValue: 35
+  VoiceTypes: Null
+- ID: 7
+  Name: Rezept
+  Flags:
+  - Optional
+  - QuestObject
+  - AllowDead
+  - AllowDisabled
+  CreateReferenceToObject:
+    Object: 01C84E:Enderal - Forgotten Stories.esm
+    Create: In
+  VoiceTypes: Null
+- ID: 8
+  Name: Elixier
+  Flags:
+  - Optional
+  - QuestObject
+  - AllowDead
+  - AllowDisabled
+  - AllowReserved
+  - AllowDestroyed
+  CreateReferenceToObject:
+    Object: 01C83B:Enderal - Forgotten Stories.esm
+    AliasID: 2
+    Create: In
+  VoiceTypes: Null

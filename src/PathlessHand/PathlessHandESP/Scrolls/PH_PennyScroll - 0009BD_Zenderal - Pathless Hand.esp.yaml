@@ -1,0 +1,25 @@
+FormKey: 0009BD:Zenderal - Pathless Hand.esp
+EditorID: PH_PennyScroll
+ObjectBounds:
+  First: -15, -4, -4
+  Second: 17, 4, 4
+Name:
+  TargetLanguage: English
+  Value: 'Scroll: Teleport to the Honest Penny'
+Keywords:
+- 0A0E57:Skyrim.esm
+- 0914E9:Skyrim.esm
+EquipmentType: 013F45:Skyrim.esm
+Model:
+  File: Clutter\Common\Scroll05.nif
+  Data: 0x020000000000000000000000
+Value: 40
+Weight: 0.2
+Flags:
+- ManualCostCalc
+ChargeTime: 3
+CastType: 3
+Effects:
+- BaseEffect: 0009BE:Zenderal - Pathless Hand.esp
+  Data:
+    Duration: 2

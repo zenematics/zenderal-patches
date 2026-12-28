@@ -1,5 +1,15 @@
 # ControllerLayout
 
+## Current summary
+
+> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
+> short version of this doc.
+
+- **Ships:** `Zenderal - Controller Layout.esp` + `.pex` + every input config file
+- **Block:** `0x800`
+
+The whole pad layout as one on/off mod; must outrank every input mod. Writes Gamepad++/Quick Light save state once per `LAYOUT_VERSION`; B + D-pad Up taps H for Enderal 2.1's native Hero Menu (the Papyrus `_00E_Game_SkillmenuSC` is gone). Never set OCPA's key to RT (`ZenOCPASecondKey` owns it)
+
 - **Source:** `src/ControllerLayout/`
 - **Ships:** `Zenderal - Controller Layout.esp` (ESL, masters only `Skyrim.esm`) + `ZEN_ControllerLayout.pex` + the loose config files in `src/ControllerLayout/files/`
 - **FormID block:** `0x800` (`ZEN_ControllerLayoutQuest`)

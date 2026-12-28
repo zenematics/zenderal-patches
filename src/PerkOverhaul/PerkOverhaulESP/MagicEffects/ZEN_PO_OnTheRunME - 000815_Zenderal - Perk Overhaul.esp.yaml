@@ -1,0 +1,26 @@
+FormKey: 000815:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_OnTheRunME
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZEN_PO_SpeedRefreshSC
+Name:
+  TargetLanguage: English
+  Value: On the Run
+Flags:
+- Recover
+- NoHitEvent
+- NoArea
+- HideInUI
+- NoHitEffect
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: ValueModifier
+  ActorValue: SpeedMult
+CastType: FireAndForget
+DualCastScale: 1
+PerkToApply: 000816:Zenderal - Perk Overhaul.esp
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''

@@ -1,0 +1,55 @@
+FormKey: 000855:Zenderal - Pathless Hand.esp
+EditorID: PH_MT_Shop_Gloves_Brown
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _00E_ArmorSetScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: __Config_SetBonusesList
+      Object: 0008E4:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: __Config_SetGlobal
+      Object: 0008E5:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: __Config_SetList
+      Object: 0008E3:Zenderal - Pathless Hand.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ArmorSetListener
+      Object: 0493BF:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerRef
+      Object: 000014:Skyrim.esm
+Name:
+  TargetLanguage: English
+  Value: '(Set of the Pathless Hand) Pathless Hand Gloves'
+ObjectEffect: 0008DC:Zenderal - Pathless Hand.esp
+WorldModel:
+  Male:
+    Model:
+      File: Fafny stash\Master Thief\GO_Gauntlets.nif
+      Data: 0x020000000000000000000000
+      AlternateTextures:
+      - Name: GO_Gloves
+        NewTexture: 000832:Zenderal - Pathless Hand.esp
+  Female:
+    Model:
+      File: Fafny stash\Master Thief\GO_Gauntlets.nif
+      Data: 0x020000000000000000000000
+      AlternateTextures:
+      - Name: GO_Gloves
+        NewTexture: 000832:Zenderal - Pathless Hand.esp
+BodyTemplate:
+  FirstPersonFlags:
+  - Hands
+  ActsLike44: True
+Race: 000019:Skyrim.esm
+Keywords:
+- 06BBD3:Skyrim.esm
+- 06C0EF:Skyrim.esm
+- 08F959:Skyrim.esm
+- 06BBDB:Skyrim.esm
+Armature:
+- 000836:Zenderal - Pathless Hand.esp
+Value: 58
+Weight: 2
+ArmorRating: 8.37
