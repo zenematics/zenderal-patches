@@ -18,3 +18,7 @@ Effects:
 - BaseEffect: 0A0D59:Apocalypse - Magic of Skyrim.esp
   Data:
     Duration: 15
+- BaseEffect: 11A4B6:Skyrim.esm
+  Data:
+    Magnitude: 1
+    Duration: 1

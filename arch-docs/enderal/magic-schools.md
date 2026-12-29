@@ -169,7 +169,7 @@ mechanic itself is covered in [`crafting-alchemy-economy.md`](crafting-alchemy-e
 
 **Patch implications.** In this list a heal that charges no fever reads as a lore break as well as a
 balance break. That is why `MagicPatches` taxes ported self-heals. Mentalism and Elementalism being
-"safe, environment-drawn" disciplines is the lore justification for leaving them untaxed. Entropy's
+"safe, environment-drawn" disciplines is why Mentalism's buffs pay less than Light Magic's (1% against 1.5%, since 2026-12-29) and Elementalism pays nothing. Entropy's
 lore cost is the caster's life force, not fever.
 
 ## Cultural stance (*Encyclopedia Arcana IV*)

@@ -16,7 +16,7 @@ The one home for magic balance and compatibility in the list. History and reason
 | Area | State | Tools |
 |---|---|---|
 | Costs | Apocalypse and Triumvirate (both 2.0) on EGO's cost ladder; summons repriced | `01`–`03`, `05`–`07`, `12`, `18` |
-| Fever | self-heals taxed; 2.0's duplicate Mental Expert variant dropped from 19 heals | `03`, `07`, `14` |
+| Fever | self-heals taxed; 2.0's duplicate Mental Expert variant dropped from 19 heals; 53 buff spells charge 0.5 to 5% a cast ([list](../magic/buff-fever-proposal.md)) | `03`, `07`, `14`, `35` |
 | Schools | Warlock/Shadow destruction → Entropy; 11 Apocalypse spells and Kata's Spirits re-schooled | `09`–`11`, `18` |
 | Tome prices | Adept, Expert and Master tomes: base value 200 / 370 / 1,200 by tier, scaled by Magicka cost ([list](../magic/tome-prices.md)) | `27`–`29` |
 | Weapon enchants | damage/absorb ×2 (30 overrides, restored 2026-12-29) | `08` |
@@ -30,7 +30,7 @@ The one home for magic balance and compatibility in the list. History and reason
 
 **Regeneration order (the only current one; orders quoted in older sections are history):**
 02 → 03 → 11 → 14, 06 → 07 → 09 → 10, 04, 12, 13, Master Tomes Patch `01`, 16 → 17 → 18 → 19 → 20 → 21 → 22 → 23 → 24, 25, 26, 28 (27 → 28 → 29 when spell costs or stock changed). Then Master Tomes
-Patch `02`, **30 (always after both Master Tomes Patch steps, while the hold lasts)**, 31 (any time after 18), Kata
+Patch `02`, **30 (always after both Master Tomes Patch steps, while the hold lasts)**, 31 (any time after 18), 35 (any time after 02, 03, 11 and 14), Kata
 Fixes `tools/01`, Legendary Enemies Tome Fix `tools/01` (reads `tools/exclusive-tomes.json`, written by 24) and Reversal
 Shadow `tools/02`.
 
@@ -40,7 +40,7 @@ winner, and it rebuilds the whole `ObjectEffects/` folder, which would delete th
 ### Open for 1.0
 
 - Put the Triumvirate tomes Prophecy does not take back on sale (step `30`).
-- Test in game: merchant stock, Sunwright's quest lock, the renamed ranks, Eventuality Grimoire, Healing Aura,
+- Test in game: buff fever (amounts shown, stored buffs, Depth of Concentration), merchant stock, Sunwright's quest lock, the renamed ranks, Eventuality Grimoire, Healing Aura,
   Stable Spellwork, and switching Ritual of the Damned off with Practiced Ritualist learned. The Kata Magic Package changes need a new game.
 
 > Moved out of `CLAUDE.md` on 2026-10-13. Text is verbatim; `[verified]` marks and dates are as originally recorded.
@@ -956,3 +956,18 @@ branch already used 16-18: enemy frost Stamina is `tools/32`, resistance depleti
 - **Frost and resistance records unchanged.** The records imported on 2026-12-28 are the installed plugin's, so `32`
   and `33` were not rerun. Rerunning `32` rewrites its files with the Chinese and Korean strings the import dropped.
 - **Checked:** every record file of the installed plugin (9 December) is in this build.
+
+## Buff spells cost Arcane Fever (2026-12-29)
+
+Decided by WhisperDealer: all schools, a flat charge per line, Healing Aura at 5. The spells, prices, reasons and what stays free are in
+[`buff-fever-proposal.md`](../magic/buff-fever-proposal.md). `tools/35-buff-fever.py` writes the 53 spells: the winning
+record plus the fever effect as its last effects. This reverses step `07`'s "fortifies stay free" for these spells;
+Triumvirate's buffs are still free until its tomes are back on sale.
+
+**Depth of Concentration raises fever unless the spell compensates.** `069CFE` / `085638` multiply every magnitude of a
+spell with a `MagicSchoolRestoration` or `MagicSchoolAlteration` effect by 1.14 / 1.26. EGO's three fever entries on Flash
+Heal (1.5, 1.3158, 1.1904, by perk) divide that back out, so the charge stays 1.5. They are not a discount. 42 of the 53 need
+that block and have it; the other 11 have no such keyword and carry the plain effect.
+
+Checked: the built plugin round-trips, and its 53 records equal the live winners (Ultra, extracted the same day) in name,
+cost and every effect except the fever. No other Zenderal plugin carries them. **Not tested in game.**
