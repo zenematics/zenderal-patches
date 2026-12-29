@@ -24,7 +24,7 @@ The one home for magic balance and compatibility in the list. History and reason
 | Merchants | Master tomes: Light Magic = Sunwright (after his quest), Elementalism = Torius, or Talia with the [quest mods](MasterTomesPatch.md), Mentalism = Gabrielle, Psionics = Sister Envy, Entropy = Aurora, or Isra with the quest mods; every other sold spell has one merchant who always stocks it | Master Tomes Patch `01`, `19`–`24` |
 | Triumvirate tomes | **Temporarily off sale everywhere** until Prophecy's perk tree has settled which spells it takes ([below](#triumvirate-tomes-off-sale-for-now-2026-12-29)) | `30` |
 | Resistance | The player's fire/frost/shock/magic resistance wears down as spells land (`ZMP_ResistDepletion 000808`) | source not in the repo |
-| Fixes | Kata shields don't stack; Eventuality Grimoire doesn't hit its caster; Healing Aura vs food; Stable Spellwork vs potions; Ritual of the Damned's text | `13`, `16`, `25`, `26` |
+| Fixes | Kata shields don't stack; Eventuality Grimoire doesn't hit its caster; Healing Aura vs food; Stable Spellwork vs potions; Ritual of the Damned's text, and its recast no longer costs 2.3x Mana | `13`, `16`, `25`, `26` |
 
 **Regeneration order (the only current one; orders quoted in older sections are history):**
 02 → 03 → 11 → 14, 06 → 07 → 09 → 10, 04, 12, 13, Master Tomes Patch `01`, 16 → 17 → 18 → 19 → 20 → 21 → 22 → 23 → 24, 25, 26, 28 (27 → 28 → 29 when spell costs or stock changed). Then Master Tomes
@@ -39,8 +39,8 @@ winner, and it rebuilds the whole `ObjectEffects/` folder, which would delete th
 
 - Put the Triumvirate tomes Prophecy does not take back on sale (step `30`).
 - Push the source of the resistance depletion work (generator and `ZMP_ResistDepletionScript.psc`) to this repo.
-- Test in game: merchant stock, Sunwright's quest lock, the renamed ranks, Eventuality Grimoire, Healing Aura and
-  Stable Spellwork. The Kata Magic Package changes need a new game.
+- Test in game: merchant stock, Sunwright's quest lock, the renamed ranks, Eventuality Grimoire, Healing Aura,
+  Stable Spellwork, and switching Ritual of the Damned off with Practiced Ritualist learned. The Kata Magic Package changes need a new game.
 
 > Moved out of `CLAUDE.md` on 2026-10-13. Text is verbatim; `[verified]` marks and dates are as originally recorded.
 
@@ -698,12 +698,34 @@ spell actually does is the ability `Kata_AB_CowlOfDeath 007178`:
 `00717B`'s own text says the same, and nothing in the pack lowers Entropy costs. So the bug is the text, not the
 effect.
 
-`tools/26-ritual-of-the-damned-text.py` writes `007179`: Kata's record verbatim with the description replaced. It now
+`tools/26-ritual-of-the-damned.py` writes `007179`: Kata's record verbatim with the description replaced. It now
 reads: lose 50 Health and 50 Stamina, have 2 more summoned or raised minions, recast to remove. Only Kata defines it.
 Kata's other pack (`KataPUMBSpellPack.esp`) has its own Ritual of the Damned (+1 summon, its text is right); that one
 is untouched.
 
 Deployed to Patch Collection together with the section above. **Unverified in game.**
+
+## Ritual of the Damned could not be switched off (2026-12-29)
+
+Player report (Discord): 422 Mana, menu cost 197, and the recast that should end the ritual fails with "not enough
+Mana". Started after taking Sinistrope memories.
+
+- `Kata_Spell_CowlOfDeath 00717D` is two-handed (`BothHands`) but has no `NoDualCastModification` flag. Sinistrope's
+  Practiced Ritualist `069D22` (`CanDualCastSpell` for Entropy and Psionics) therefore makes every cast a dual cast.
+- A dual cast costs `fMagicDualCastingCostMult` times as much, 2.3 under EGO: 197 x 2.3 = **453**. The menu shows the
+  single-cast cost. The first cast worked because the memory was not learned yet (inferred from the report).
+- SkyrimSE.exe 1.7.104: the two-handed cast start (`0x1406D6A23`) calls the spell's flag getter (vtable +0x2F8, bit 23)
+  and only sets the dual-casting state when it is clear; the Mana check (`0x1405CA304`) and the Mana payment
+  (`0x1405BFF38`) multiply the cost whenever that state is set. So the flag removes the extra cost. **[verified]**
+
+`tools/26` now also writes `00717D`: Kata's record plus the flag. Only Kata defines it. No new game is needed.
+Builds and round-trips; **unverified in game.**
+
+**Same gap, not changed** (taught, two-handed, no flag; base cost): Kata's other Ritual of the Damned `003B14` (150),
+Soul Cloak II `003B1B` (180), Recital of Erodan `002238` (100, Light Magic), the Ghostly War Horse / Horse / Spider /
+Vatyr summons (170 / 65 / 70 / 185), Deep Storage `003907` (80), Acceleration Rune `124EC9` (215), Conjure Leviathan
+`22E328` (111), and Enderal's Mark / Return `03C5F5` / `03C5F6` (100 / 125, no school in the dataset, so no dual-cast memory
+may apply). With the matching dual-cast memory the others cost 2.3x too.
 
 ## Apocalypse 2.1.0, Triumvirate 2.0.1 and the installed list (2026-12-28)
 
