@@ -114,10 +114,6 @@ Entries:
     Count: 1
 - Data:
     Level: 1
-    Reference: 419B27:Triumvirate - Mage Archetypes.esp
-    Count: 1
-- Data:
-    Level: 1
     Reference: 137795:Skyrim.esm
     Count: 1
 - Data:
@@ -174,10 +170,6 @@ Entries:
     Count: 1
 - Data:
     Level: 1
-    Reference: 419B28:Triumvirate - Mage Archetypes.esp
-    Count: 1
-- Data:
-    Level: 1
     Reference: 01E8E3:Enderal - Forgotten Stories.esm
     Count: 1
 - Data:
@@ -206,15 +198,7 @@ Entries:
     Count: 1
 - Data:
     Level: 15
-    Reference: 419B5C:Triumvirate - Mage Archetypes.esp
-    Count: 1
-- Data:
-    Level: 15
     Reference: 01FE21:Enderal - Forgotten Stories.esm
-    Count: 1
-- Data:
-    Level: 15
-    Reference: 41EC7A:Triumvirate - Mage Archetypes.esp
     Count: 1
 - Data:
     Level: 15

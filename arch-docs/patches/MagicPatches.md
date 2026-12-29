@@ -22,12 +22,13 @@ The one home for magic balance and compatibility in the list. History and reason
 | Weapon enchants | damage/absorb ×2 | `08` |
 | Duplicates and ranks | Magic Key, Twister, Blink, Curse out of play; Nova V, Telekinesis I–III, Create Illusion I–V, Grave Curse IV, Spectral Chest IV | `16`, `17` |
 | Merchants | Master tomes: Light Magic = Sunwright (after his quest), Elementalism = Torius, or Talia with the [quest mods](MasterTomesPatch.md), Mentalism = Gabrielle, Psionics = Sister Envy, Entropy = Aurora, or Isra with the quest mods; every other sold spell has one merchant who always stocks it | Master Tomes Patch `01`, `19`–`24` |
+| Triumvirate tomes | **Temporarily off sale everywhere** until Prophecy's perk tree has settled which spells it takes ([below](#triumvirate-tomes-off-sale-for-now-2026-12-29)) | `30` |
 | Resistance | The player's fire/frost/shock/magic resistance wears down as spells land (`ZMP_ResistDepletion 000808`) | source not in the repo |
 | Fixes | Kata shields don't stack; Eventuality Grimoire doesn't hit its caster; Healing Aura vs food; Stable Spellwork vs potions; Ritual of the Damned's text | `13`, `16`, `25`, `26` |
 
 **Regeneration order (the only current one; orders quoted in older sections are history):**
 02 → 03 → 11 → 14, 06 → 07 → 09 → 10, 04, 12, 13, Master Tomes Patch `01`, 16 → 17 → 18 → 19 → 20 → 21 → 22 → 23 → 24, 25, 26, 28 (27 → 28 → 29 when spell costs or stock changed). Then Master Tomes
-Patch `02`, Kata
+Patch `02`, **30 (always after both Master Tomes Patch steps, while the hold lasts)**, Kata
 Fixes `tools/01`, Legendary Enemies Tome Fix `tools/01` (reads `tools/exclusive-tomes.json`, written by 24) and Reversal
 Shadow `tools/02`.
 
@@ -36,6 +37,7 @@ winner, and it rebuilds the whole `ObjectEffects/` folder, which would delete th
 
 ### Open for 1.0
 
+- Put the Triumvirate tomes Prophecy does not take back on sale (step `30`).
 - Push the source of the resistance depletion work (generator and `ZMP_ResistDepletionScript.psc`) to this repo.
 - Test in game: merchant stock, Sunwright's quest lock, the renamed ranks, Eventuality Grimoire, Healing Aura and
   Stable Spellwork. The Kata Magic Package changes need a new game.
@@ -749,3 +751,18 @@ the tier and cast type), clamped to 80–130%, rounded to 25. `tools/28` writes 
 - **Checked:** all 414 tomes equal the live winner except for the value, no plugin after this one touches them, and the
   rest of the plugin is unchanged. Installed 2026-12-28; the curator booted the game with it and the prices look good
   (2026-12-29).
+
+## Triumvirate tomes off sale for now (2026-12-29)
+
+Curator: some Triumvirate spells are moving into Prophecy's perk tree, and which ones is not settled. Until it is, no
+merchant sells any of them. `tools/30-hold-triumvirate-tomes.py` runs last and takes 58 entries (52 tomes) out of ten
+finished lists: Torius' hook 22, Aurora's 9 + 2, Sister Envy's 7 + 4, Tarhutie's 4, Gabrielle's 3, and in Master Tomes
+Patch Sunwright's 2 + 3 and Isra's 2.
+
+- **Left alone:** the 20 staves on those hooks (they teach nothing), the Psionics stash in the Sun Temple's vault
+  `4C0D60`, the Myths and Legends reward chest `14BECE` (Prophecy's), and the tome prices.
+- `exclusive-tomes.json` still names the Master tomes, so they stay out of trader lists and Legendary Enemies' drops.
+- **To bring them back:** take the spells Prophecy grants out of the tables in `19`–`24` and Master Tomes Patch `01`, then
+  rerun `19`–`24` and Master Tomes Patch `01` and `02` in the usual order without `30`. Delete `30` when nothing is held.
+- **Checked:** in the installed list with the two new builds swapped in, no merchant chest reaches a Triumvirate tome.
+  Both plugins differ from the installed ones by those removed entries only. Not tested in game.

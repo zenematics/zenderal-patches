@@ -15,11 +15,14 @@ Man 1.0.0.
 
 | Merchant (quest) | Sells from the start | After the quest |
 |---|---|---|
-| Sunwright (Sunfire's Light) | 47 Light Magic tomes by level | 20 Master |
+| Sunwright (Sunfire's Light) | 45 Light Magic tomes by level | 17 Master |
 | Talia Flamedrink (The Writing on the Wall) | 57 Elementalism tomes by level | all 22 Master |
-| Isra (The Hollow Man) | 62 Entropy tomes by level | all 28 Master |
+| Isra (The Hollow Man) | 62 Entropy tomes by level | 26 Master |
 
-Torius and Aurora keep their lower tiers, Mysticals and Triumvirate tomes. Their Master tier (Level 15) is removed **in this
+Triumvirate's tomes are off sale for now (2 + 3 of Sunwright's, 2 of Isra's): Magic Patches `tools/30`, which must run after
+`01` and `02` here. See [MagicPatches](MagicPatches.md#triumvirate-tomes-off-sale-for-now-2026-12-29).
+
+Torius and Aurora keep their lower tiers, and Mysticals. Their Master tier (Level 15) is removed **in this
 plugin only**, so a profile without the quests still has it.
 
 ## Shops (2026-12-28)

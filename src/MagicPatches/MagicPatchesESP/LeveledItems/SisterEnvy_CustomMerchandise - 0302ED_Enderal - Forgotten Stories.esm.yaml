@@ -5,30 +5,6 @@ Flags:
 Entries:
 - Data:
     Level: 1
-    Reference: 419B1B:Triumvirate - Mage Archetypes.esp
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 419B1C:Triumvirate - Mage Archetypes.esp
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 419B1D:Triumvirate - Mage Archetypes.esp
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 419B20:Triumvirate - Mage Archetypes.esp
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 419B21:Triumvirate - Mage Archetypes.esp
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 419B27:Triumvirate - Mage Archetypes.esp
-    Count: 1
-- Data:
-    Level: 1
     Reference: 419B18:Triumvirate - Mage Archetypes.esp
     Count: 1
 - Data:
@@ -42,8 +18,4 @@ Entries:
 - Data:
     Level: 1
     Reference: 419B1A:Triumvirate - Mage Archetypes.esp
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 419B28:Triumvirate - Mage Archetypes.esp
     Count: 1

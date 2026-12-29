@@ -94,7 +94,7 @@ Retired FormIDs are never reused; each patch doc lists its own.
 | Changed | Rerun |
 |---|---|
 | Apocalypse or Triumvirate (new version) | the Magic Patches chain, ApocalypseNaviFix `01` |
-| Magic Patches | MasterTomesPatch `01` and `02`, KataFixes `01`, LegendaryEnemiesTomeFix `01` (after its `24`), ReversalShadow `02`, UnresolvedRefsCleanup |
+| Magic Patches | MasterTomesPatch `01` and `02`, then Magic Patches `30` (takes Triumvirate's tomes off sale in both), KataFixes `01`, LegendaryEnemiesTomeFix `01` (after its `24`), ReversalShadow `02`, UnresolvedRefsCleanup |
 | Prophecy `tools/01` | ProphecyV3 `tools/01-build-layout.py` (its JSON holds every talent description); deploy it with the esp |
 | Knight of the Path | ProphecySets `tools/01`, then `02` |
 | Goblins `02` + `03` | EnemyDensity `01` + `02` |
