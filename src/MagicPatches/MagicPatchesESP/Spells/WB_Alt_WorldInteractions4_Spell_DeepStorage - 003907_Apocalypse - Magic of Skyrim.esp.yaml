@@ -11,6 +11,7 @@ Description:
 BaseCost: 500
 Flags:
 - ManualCostCalc
+- NoDualCastModification
 ChargeTime: 4
 CastType: FireAndForget
 HalfCostPerk: 0C44B9:Skyrim.esm

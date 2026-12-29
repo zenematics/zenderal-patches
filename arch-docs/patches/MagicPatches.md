@@ -24,11 +24,11 @@ The one home for magic balance and compatibility in the list. History and reason
 | Merchants | Master tomes: Light Magic = Sunwright (after his quest), Elementalism = Torius, or Talia with the [quest mods](MasterTomesPatch.md), Mentalism = Gabrielle, Psionics = Sister Envy, Entropy = Aurora, or Isra with the quest mods; every other sold spell has one merchant who always stocks it | Master Tomes Patch `01`, `19`–`24` |
 | Triumvirate tomes | **Temporarily off sale everywhere** until Prophecy's perk tree has settled which spells it takes ([below](#triumvirate-tomes-off-sale-for-now-2026-12-29)) | `30` |
 | Resistance | The player's fire/frost/shock/magic resistance wears down as spells land (`ZMP_ResistDepletion 000808`) | source not in the repo |
-| Fixes | Kata shields don't stack; Eventuality Grimoire doesn't hit its caster; Healing Aura vs food; Stable Spellwork vs potions; Ritual of the Damned's text, and its recast no longer costs 2.3x Mana | `13`, `16`, `25`, `26` |
+| Fixes | Kata shields don't stack; Eventuality Grimoire doesn't hit its caster; Healing Aura vs food; Stable Spellwork vs potions; Ritual of the Damned's text, and no two-handed spell costs 2.3x Mana as a dual cast | `13`, `16`, `25`, `26`, `31` |
 
 **Regeneration order (the only current one; orders quoted in older sections are history):**
 02 → 03 → 11 → 14, 06 → 07 → 09 → 10, 04, 12, 13, Master Tomes Patch `01`, 16 → 17 → 18 → 19 → 20 → 21 → 22 → 23 → 24, 25, 26, 28 (27 → 28 → 29 when spell costs or stock changed). Then Master Tomes
-Patch `02`, **30 (always after both Master Tomes Patch steps, while the hold lasts)**, Kata
+Patch `02`, **30 (always after both Master Tomes Patch steps, while the hold lasts)**, 31 (any time after 18), Kata
 Fixes `tools/01`, Legendary Enemies Tome Fix `tools/01` (reads `tools/exclusive-tomes.json`, written by 24) and Reversal
 Shadow `tools/02`.
 
@@ -721,11 +721,22 @@ Mana". Started after taking Sinistrope memories.
 `tools/26` now also writes `00717D`: Kata's record plus the flag. Only Kata defines it. No new game is needed.
 Builds and round-trips; **unverified in game.**
 
-**Same gap, not changed** (taught, two-handed, no flag; base cost): Kata's other Ritual of the Damned `003B14` (150),
-Soul Cloak II `003B1B` (180), Recital of Erodan `002238` (100, Light Magic), the Ghostly War Horse / Horse / Spider /
-Vatyr summons (170 / 65 / 70 / 185), Deep Storage `003907` (80), Acceleration Rune `124EC9` (215), Conjure Leviathan
-`22E328` (111), and Enderal's Mark / Return `03C5F5` / `03C5F6` (100 / 125, no school in the dataset, so no dual-cast memory
-may apply). With the matching dual-cast memory the others cost 2.3x too.
+**The same gap in ten more spells (same day).** `tools/31-two-handed-no-dual-cast.py` adds the flag to every other
+taught two-handed spell that lacked it. No cost, duration or strength changes; they just can't be dual cast any more.
+
+| Spell | Record | Cost | Written as |
+|---|---|---|---|
+| Ritual of the damned (Kata's other one, +1 summon) | `003B14:KataPUMBSpellPack.esp` | 150 | Kata's record + flag |
+| Soul Cloak (Rank II) | `003B1B:KataPUMBSpellPack.esp` | 180 | Kata's record + flag |
+| Recital of Erodan | `002238:KataPUMB_SpellPackage.esp` | 100 | Kata's record + flag |
+| Summon Ghostly War Horse | `00081A:EGO - KataPUMB Spell Package.esp` | 170 | EGO patch's record + flag |
+| Summon Ghostly Horse / Spider / Vatyr | `002E84` / `002E86` / `002E90:KataPUMBSpellPack.esp` | 65 / 70 / 185 | EGO patch's record + flag |
+| Deep Storage (Spectral Chest IV) | `003907:Apocalypse - Magic of Skyrim.esp` | 500 | flag on step `16`'s record |
+| Acceleration Rune | `124EC9:Apocalypse - Magic of Skyrim.esp` | 215 | flag on step `02`'s record |
+| Conjure Leviathan | `22E328:Triumvirate - Mage Archetypes.esp` | 111 | flag on step `06`'s record |
+
+Mark and Return (`03C5F5`, `03C5F6`) lack the flag too but need nothing: EGO's effects have no magic school, and the
+dual-cast memories only cover schools. **Unverified in game.**
 
 ## Apocalypse 2.1.0, Triumvirate 2.0.1 and the installed list (2026-12-28)
 

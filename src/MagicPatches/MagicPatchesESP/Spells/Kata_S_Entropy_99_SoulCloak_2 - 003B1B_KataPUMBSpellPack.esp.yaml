@@ -1,0 +1,24 @@
+FormKey: 003B1B:KataPUMBSpellPack.esp
+EditorID: Kata_S_Entropy_99_SoulCloak_2
+Name:
+  TargetLanguage: English
+  Value: Soul Cloak (Rank II)
+MenuDisplayObject: 0A6459:Skyrim.esm
+EquipmentType: 013F45:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+BaseCost: 180
+Flags:
+- ManualCostCalc
+- IgnoreResistance
+- NoAbsorbOrReflect
+- NoDualCastModification
+ChargeTime: 3
+CastType: FireAndForget
+HalfCostPerk: 0C44BE:Skyrim.esm
+Effects:
+- BaseEffect: 003B19:KataPUMBSpellPack.esp
+  Data:
+    Magnitude: 20
+    Duration: 900

@@ -13,6 +13,7 @@ Flags:
 - ManualCostCalc
 - IgnoreResistance
 - NoAbsorbOrReflect
+- NoDualCastModification
 ChargeTime: 3.5
 CastType: FireAndForget
 HalfCostPerk: 0C44BE:Skyrim.esm
