@@ -6,7 +6,7 @@ The one home for magic balance and compatibility in the list. History and reason
 
 - **Ships:** `Zenderal - Magic Patches.esp`, 3 loose `.pex` (`ZMP_HealingAuraScript`, `ZMP_ResistDepletionScript`, `WB_HethothsGrimoire_Script`),
   `Zenderal - Myths and Legends Tomes_DISTR.ini`
-- **Block:** `0x800–0x808` resistance depletion (in the installed list, so in saves), `0x810–0x819` merchant lists; next free `0x81A`
+- **Block:** `0x800–0x807` enemy frost Stamina, `0x808` resistance depletion (both in the installed list, so in saves), `0x810–0x819` merchant lists; next free `0x81A`
 - **Built on:** Apocalypse - Enderal Patch 2.1.0, Triumvirate - Enderal Conversion 2.0.1 (2026-12-28).
 - **Load after:** Apocalypse, Triumvirate, Gargoyles in Enderal and the Kata/EGO plugins it masters. **Load before:** Reversal Shadow, Prophecy, Unresolved References Cleanup. It does *not* master
   Legendary Enemies Enhanced ([LegendaryEnemiesTomeFix](LegendaryEnemiesTomeFix.md) owns those lists) or Sunfire's Light
@@ -19,11 +19,13 @@ The one home for magic balance and compatibility in the list. History and reason
 | Fever | self-heals taxed; 2.0's duplicate Mental Expert variant dropped from 19 heals | `03`, `07`, `14` |
 | Schools | Warlock/Shadow destruction → Entropy; 11 Apocalypse spells and Kata's Spirits re-schooled | `09`–`11`, `18` |
 | Tome prices | Adept, Expert and Master tomes: base value 200 / 370 / 1,200 by tier, scaled by Magicka cost ([list](../magic/tome-prices.md)) | `27`–`29` |
-| Weapon enchants | damage/absorb ×2 | `08` |
+| Weapon enchants | damage/absorb ×2 (30 overrides, restored 2026-12-29) | `08` |
 | Duplicates and ranks | Magic Key, Twister, Blink, Curse out of play; Nova V, Telekinesis I–III, Create Illusion I–V, Grave Curse IV, Spectral Chest IV | `16`, `17` |
 | Merchants | Master tomes: Light Magic = Sunwright (after his quest), Elementalism = Torius, or Talia with the [quest mods](MasterTomesPatch.md), Mentalism = Gabrielle, Psionics = Sister Envy, Entropy = Aurora, or Isra with the quest mods; every other sold spell has one merchant who always stocks it | Master Tomes Patch `01`, `19`–`24` |
 | Triumvirate tomes | **Temporarily off sale everywhere** until Prophecy's perk tree has settled which spells it takes ([below](#triumvirate-tomes-off-sale-for-now-2026-12-29)) | `30` |
-| Resistance | The player's fire/frost/shock/magic resistance wears down as spells land (`ZMP_ResistDepletion 000808`) | source not in the repo |
+| Resistance | The player's fire/frost/shock/magic resistance wears down as spells land (`ZMP_ResistDepletion 000808`) | `33` |
+| Enemy frost | Enemy frost drains a quarter of the Stamina it did | `32` |
+| Psionics on undead | Apocalypse's and Triumvirate's perk twins use Enderal's Sinistrope perk `069E5D` | `34` |
 | Fixes | Kata shields don't stack; Eventuality Grimoire doesn't hit its caster; Healing Aura vs food; Stable Spellwork vs potions; Ritual of the Damned's text, and no two-handed spell costs 2.3x Mana as a dual cast | `13`, `16`, `25`, `26`, `31` |
 
 **Regeneration order (the only current one; orders quoted in older sections are history):**
@@ -33,12 +35,11 @@ Fixes `tools/01`, Legendary Enemies Tome Fix `tools/01` (reads `tools/exclusive-
 Shadow `tools/02`.
 
 **Do not run 08 as it stands.** It stops on `01EB4B`, because the magic dataset now lists this plugin as that record's
-winner, and it rebuilds the whole `ObjectEffects/` folder, which would delete the 5 imported frost staff enchantments.
+winner, and it rebuilds the whole `ObjectEffects/` folder, which would delete the 5 frost staff enchantments of step `32`.
 
 ### Open for 1.0
 
 - Put the Triumvirate tomes Prophecy does not take back on sale (step `30`).
-- Push the source of the resistance depletion work (generator and `ZMP_ResistDepletionScript.psc`) to this repo.
 - Test in game: merchant stock, Sunwright's quest lock, the renamed ranks, Eventuality Grimoire, Healing Aura,
   Stable Spellwork, and switching Ritual of the Damned off with Practiced Ritualist learned. The Kata Magic Package changes need a new game.
 
@@ -799,3 +800,159 @@ Patch Sunwright's 2 + 3 and Isra's 2.
   rerun `19`–`24` and Master Tomes Patch `01` and `02` in the usual order without `30`. Delete `30` when nothing is held.
 - **Checked:** in the installed list with the two new builds swapped in, no merchant chest reaches a Triumvirate tome.
   Both plugins differ from the installed ones by those removed entries only. Not tested in game.
+
+## Enemy frost drains a quarter of the Stamina (2026-12-08)
+
+Curator: "in general turn down the amount of stamina enemies drain from you with frost by 75%" - "its so aggressive at
+the moment, 1 frost spell just renders you useless".
+
+Every frost damage effect in the list is a `DualValueModifier` on Health with Stamina as its second actor value;
+`SecondActorValueWeight` says how much Stamina goes per point of Health (1 on most, 2 on the wisps' bite, the Ice
+Elemental's fist and the trap Ice Storm, 1.3 on MQ07a's battlemage). The survey (`arch-docs/magic/data`, dataset of
+2026-12-08) found 95 winning frost effects with a Stamina second value behind 166 spells; which spells enemies actually
+get was read from the NPC records and leveled spell lists of Skyrim.esm, FS, EGO, Kata and Apocalypse
+(`reference/`). That split the work three ways, all in `tools/32-enemy-frost-stamina.py`:
+
+- **13 enemy-side effects, weight ×0.25** (the winner's record, nothing else changed): Skyrim's `FrostDamageConcAimed
+  013CAA` / `FrostDamageFFAimed 01CEA2` / `FrostDamageFFAimedArea 01CEA3` (every `NPCFrostbite*`, `NPCIceSpike*`,
+  `NPCIceStorm*` and FS `_xxE_Spell*_NPC` spell, the wisps' breath and storm), `WispFrostConcShortRange 0F117F`,
+  `WispIceVolleyEffect 0EFC60`, `crAtronachFrostDamageFFContact 078C11` (the Ice Elemental's fist), the trap
+  `TrapFrostDamageConcAimed 101930` / `TrapFrostDamageFFAimedArea 10192E`, MQ07a's `_00E_MQ07a_MageFrostME 10A6F4` /
+  `_00E_MQ07a_MageFrostStorm 10A6F8`; FS's `BarrierFrostConcAimed0 0101A2` (the NPC Wall of Frost); EGO's
+  `crFrostDamageConcAimedElemental 001DCE` (the Ice Elemental's cloak) and `crWispMelee 001F4D`.
+- **The player keeps full drain on the three shared effects.** `013CAA`/`01CEA2`/`01CEA3` are also the player's
+  `_01E_Frostbite`, `_01E_Eispfeil` and the Chaos Rune talent's (`_00E_A2_ChaosruneExplosionSP 0EEE75`), plus the Ice
+  Spike scroll `01E_RolleEispfeil 01D18D` and the frost staff enchantments (`StaffEnchFrostbite 029B5B`,
+  `StaffEnchIceSpike 04DED7`, `StaffEnchIceSpike40 001CF1:EGO`, `StaffEnchIceStorm 029B5A`, `StaffEnchIceStorm2
+  001F47:EGO`). Each effect gets a verbatim full-weight copy (`ZMP_*_Player`, **`0x800`–`0x802`**, this plugin's first
+  new records) and those nine records (EGO's winners, the Chaos Rune Skyrim's) are re-pointed at it. A frost staff in an
+  enemy's hand keeps the full drain.
+- **Five player-rank spells NPCs also cast are gated by caster.** `_10E_Eispfeil`, `_32E_Frostbite`, `_34E_Frostwind`,
+  `_38E_Eispfeil` and `_28E_SpellWallOfFrost` sit on eight NPC records (MQ07a's battlemage, MQ12b's harbor arcanist,
+  MQ16's Echo boss, Bentelor, Sabat Dunkelhand, Kata's summonable lich) and EGO's `XionElementalSpell_30` /
+  `_50none` lists (every level-30 elemental mage gets the Wall of Frost). The same record serves both sides, so each
+  override carries its damage effect twice: the original with `GetIsID Player 000007 == 1` run on **Target** (in a
+  spell's effect conditions Target is the caster - the Prophecy gun hit spell's gates proved it) and a `HideInUI` copy at
+  ×0.25 (`ZMP_*_NPC`, **`0x803`–`0x807`**) with `== 0`. A follower or summon casting the player's own rank would get the
+  reduced drain; none in the list does.
+
+Left alone, deliberately: Apocalypse's `_NPC` frost spells (no NPC record or leveled list in the load order hands them
+out - Apocalypse's distribution is dead in Enderal, as `porting-from-skyrim.md` warns); Kata's frost spells (no NPC
+carries one); the frost **hazards** (`HazardFrostDamageFFContact 03E07B` serves the player's Wall of Frost and Diamond
+Wall as much as an enemy's); **weapon enchantments** (`EnchFrostDamageFFContact 04605B` at weight 2 is every frost
+weapon's, the player's included - a follow-up if enemy frost blades turn out to be the complaint); the trap Ice Spike
+`TrapFrostDamageFFAimed 10192F` (shared with the Owl Bow's ice rain); the dragon frost breath `0549B4` (no NPC in the
+scanned plugins carries it; Prophecy's Centurion does); and every player-only effect (Frostbite/Ice Spike/Frostwind
+ranks II+, runes, cloaks, the Theriantrophist claws, the Druid affinity).
+
+The generator reads the winners from `reference/` and writes only files no other step writes (`MagicEffects/`,
+`Spells/`, `Scrolls/`, `ObjectEffects/`), so it is independent of the other steps' order; it asserts exactly one
+weight line per record (the reference YAML is CRLF: `$` alone never matches, `?$` does), that every effect its
+spells name exists, and refuses to overwrite a file it did not write. Round-tripped through Spriggit (conditions, flags
+and weights read back as written). Deployed to Patch Collection. **Unverified in game** - the check is an Ice Elemental
+or a Frostbite mage against a full Stamina bar, and the player's own Frostbite still emptying an enemy's.
+
+## Spells wear the player's resistance down (2026-12-08)
+
+Curator: "make it so resistances deplete but a small percentage per hit from said element / magic ... if you have 75%
+fire resistance and you get hit by a firebolt, your resistance is dropped to 70, let it drop in 5% for single cast
+spells. for channeled spells have it drop by 1% per second they hit you." Same day as Prophecy's crit cap (Rage DLL
+1.19.0, 75%).
+
+**The player only.** Quest `ZMP_ResistDepletion` **`0x808`** (start-game enabled, so it starts on an existing save) has a
+player alias running `ZMP_ResistDepletionScript`, generated and compiled by `tools/33-resist-depletion.py` (which asserts
+the `.pex` holds this script's strings). Papyrus, no DLL. Its `OnMagicEffectApply` reads, for every effect landing on
+the player:
+
+- **the effect's own resistance** (SKSE `MagicEffect.GetResistance`): `FireResist`, `FrostResist`, `ElectricResist` or
+  `MagicResist` is worn down; poison and disease are left alone. A fire spell wears fire resistance only, not magic
+  resistance as well.
+- **hostile or detrimental only, never the player's own effects** (`akCaster == PlayerRef`), never constant effects.
+- **not contact delivery.** Enchanted weapons, creature claws and bites (the atronachs', wisps', Ice Wraiths' and
+  gargoyles' attack spells) and ground hazards (walls of fire/frost/shock, Kitty's and Dark Hierophant's storm fields,
+  oil traps) all use contact delivery; the magic dataset of 2026-12-08 shows them sharing it, and nothing at runtime
+  tells them apart without a hand-kept list. So standing in fire does not wear resistance; casting a wall of fire at the
+  player does (the wall spells are concentration, aimed).
+- **fire-and-forget = 5 points a cast.** One caster's effects of one element landing within 0.3 s are one cast (a
+  Frostbite's damage and its slow both carry `FrostResist`). The same effect from the same caster landing again within
+  1.25 s is not a new cast but a channel tick (multi-projectile volleys, re-applying effects).
+- **concentration = 1 point a second of contact**, counted from the time between contacts (gaps over 1.5 s start a new
+  channel), so two effects of one spell or two channellers never charge twice. The 1 s tick also checks
+  `HasMagicEffect` on the channel's effect, in case the engine sends no further apply events while a beam holds.
+- **counted from the resistance as it works**: above `fPlayerMaxResistance` (85, no plugin changes it) counts as 85, so
+  a player at 120 goes to 80 on the first cast, not 115. Never below 0 (only what the player has is worn down).
+- **it comes back** 6 s after the last hit of that element, 2 points a second (`RecoverDelay` / `RecoverRate`, both
+  `AutoReadOnly`, so a change reaches existing saves). Depletion is `ModActorValue` (the permanent modifier: certain to
+  apply to every actor value), and the script gives back exactly what it took (`Taken[]`), so gear changes in between
+  are kept. After a load every element waits 6 s, then recovers (real time restarts at 0 each launch).
+
+Interplay: EGO's frost slow (below) is conditioned on `FrostResist < 50`, so a frost resistance worn under 50 brings the
+slow back.
+
+Logs `[ZMP resist] FireResist 75.0 -> 70.0 (cast)` / `(channel)` and `... back in full` to the Papyrus log. Deployed to
+Patch Collection (plugin + `ZMP_ResistDepletionScript.pex`). **Unverified in game**: check that a Firebolt takes fire
+resistance 75 -> 70 (`player.getav fireresist`), a Frostbite channel about 1 a second, and that it returns 6 s later.
+Open if the curator wants it: NPCs too (an SPID ability), hazards as a channel.
+
+### The frost slow already stops at 50% (finding, 2026-12-08)
+
+Asked at the same time: "remove the slow from Frost spells IF the player has over 60% frost resistance". The slow is
+Skyrim's `FrostSlowConcAimed 0B729D`, `FrostSlowFFAimed 0B729F` and `FrostSlowFFContact 0B72A0` (script effects running
+SureAI's `FrostSlowFix`, which halves SpeedMult; ~160 spells, scrolls, staffs and frost weapon enchantments), won by EGO
+in the list. **EGO's records already carry `GetActorValue FrostResist < 50` and `GetActorValue MagicResist < 50`** (plus
+`XionImmuneSlow` and the dragon/dwarven/undead/ghost keywords), for every actor: at 50% frost or magic resistance
+nobody is slowed. A 60% rule for the player would make the slow apply between 50 and 60, so nothing was changed.
+**Curator's decision (2026-12-08): keep EGO's 50%.** No Zenderal plugin overrides these three records.
+
+## Psionics on undead: Apocalypse's perk twins point at Enderal's perk (2026-12-09)
+
+Tester report: Harrowing Dirge does nothing to undead, even with the perk that makes Psionic spells affect undead.
+
+Apocalypse ships each Illusion spell that refuses undead, Daedra and automatons as a **pair** of effects on the spell.
+Harrowing Dirge (`0C74EA`) = `WB_Ill_PassthroughDmg5_Effect_HarrowingDirge 0C74E6` (conditions `IsUndead == 0` and
+`HasKeyword` ActorTypeUndead/Daedra/Dwarven/Ghost `== 0`) + its `_Perk` twin `0C74E9`, which lands on exactly those
+creatures (OR'd keywords + `IsUndead == 1`) when the **caster** has `HasPerk 059B76:Skyrim.esm` (Run On Target): vanilla
+Skyrim's Master of the Mind. **Enderal's Skyrim.esm has no record `059B76`** (in our references only Ordinator's
+`ORD_Ill60_MasterOfTheMind…`, which cannot be installed), so the twin never landed.
+
+Enderal's rule is `_00E_Class_Sinistrope_P08_C_Abyss 069E5D:Skyrim.esm` (EGO: "Psionikzauber wirken nun auch auf Untote,
+Elementarwesen und mechanische Kreaturen"; base Enderal's Illusionist), and Enderal's own effects gate on it the same
+way, `HasPerk 069E5D` Run On Target (29 FS effects, e.g. `_00E_FS_Dreameater_ExtraDamage_ME_Illusionist 02F3D7`; EGO
+repoints vanilla's `PerkMasterMind*` effects at it too).
+
+`tools/34-psionic-undead-perk.py` overrides the eight effects that name `059B76`, each the live winner verbatim with
+only the perk swapped to `069E5D`: Apocalypse's seven twins (Compelling Whispers `05865D`, Enslave the Weak `0791A0`,
+Shared Trauma `0CD2D9`, Empathic Agony `0321BF`, Harrowing Dirge `0C74E9`, Scream of Pain `0321C0`, Mind Vision
+`042189`) and Triumvirate's Traitorous Shadow `3727BE` (its automaton gate). It asserts that these are every `059B76`
+use in the two plugins and that each has one Run On Target perk condition.
+
+**Read from the live winners, not the old references:** the plugins that win in MO2 are the same-named rebuilds in
+*Zenderal - Apocalypse NAVI Fix* and *Zenderal - Triumvirate Tome Fix*, serialized 2026-12-09 into
+`reference/mods/Zenderal - Apocalypse NAVI Fix` and `reference/mods/Zenderal - Triumvirate Tome Fix`. They differ from
+`reference/mods/Apocalypse - Magic of Skyrim` / `Triumvirate` (an Update.esm keyword in four twins; Triumvirate's
+Dawnguard condition dropped). No other plugin overrides these eight (magic dataset provenance 2026-12-08; no other
+`src/` plugin carries them). Independent of the other steps' order (writes only these eight `MagicEffects/` files).
+
+Built, round-tripped (the new build = the deployed copy plus exactly these eight records) and deployed to Patch
+Collection; previous copy in `E:/Zenderal-backups/2026-12-09-magic-patches-psionic`. **Unverified in game**: with the
+Sinistrope Abyss talent, Harrowing Dirge must curse a Lost One (its hit shader) and a cursed undead's death must hurt
+the other cursed ones.
+
+The Blessing of Life stagger in the same report was not a magic record: see
+[`ChocolatePoiseFortifyFix`](ChocolatePoiseFortifyFix.md).
+
+## Local work merged onto the 1.0 magic branch (2026-12-29)
+
+The three sections above come from the curator's checkout and were never pushed. Their steps are renumbered because the
+branch already used 16-18: enemy frost Stamina is `tools/32`, resistance depletion `tools/33`, the Psionic undead perk
+`tools/34`. All three write only their own files, so they run at any point in the order.
+
+- **30 weapon enchantments restored.** Commit `1bff9dcb` deleted every `08` override from `ObjectEffects/` and kept only
+  the five frost staff enchantments of step `32`. The commit message does not mention it and the installed plugin has
+  all 35, so it is treated as an accident. The 30 files are the curator's, identical to the installed plugin's records.
+- **Psionic undead perk rebuilt on the new versions.** `34` now reads `reference/mods/Apocalypse` (Apocalypse - Enderal
+  Patch 2.1.0 without the NAVI) and `reference/mods/Triumvirate` (Enderal Conversion 2.0.1). 2.1.0 changed one of the
+  eight: Empathic Agony's twin has 0.4 where 1.2.0 had 0.75.
+- **Frost and resistance records unchanged.** The records imported on 2026-12-28 are the installed plugin's, so `32`
+  and `33` were not rerun. Rerunning `32` rewrites its files with the Chinese and Korean strings the import dropped.
+- **Checked:** every record file of the installed plugin (9 December) is in this build.
