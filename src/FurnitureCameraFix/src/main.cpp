@@ -1,17 +1,17 @@
 #include "pch.h"
 
-// Mining ore, sitting or climbing from first person could leave the player stuck: the body plays the furniture
-// animation while the engine camera stays first person, and Improved Camera steps aside (its Gathering state, mode 3).
-// Traced 2026-12-29 (ZenICSheatheFix.log 22:34:23.677: cam=0, ic=Gathering(19), icMode=3, tp=1).
+// Mining ore, sitting or climbing from first person left the player stuck: the body plays the furniture animation
+// while the camera stays first person, and Improved Camera steps aside (its Gathering state, mode 3).
 //
-// The engine's PlayerCamera::EnterFurniture (ID 50813; not in CommonLib) normally pushes the furniture camera and
-// remembers first person for the way out. When the player is in furniture and the camera is still first person a few
-// frames later, this plugin calls it again. The engine ignores the call if the furniture camera is already in its
-// return stack; then plain third person is forced and first person given back once the player has left the furniture.
-// What keeps the camera in first person in the first place is not known.
+// Cause: CINEMACAM 3.0.2 never lets Skyrim's furniture camera (state 5) run and has no setting for it. It puts back the
+// camera the player came from one frame later, which from first person is first person. 1.0.0 called the engine's
+// furniture camera switch again and was undone the same way, 8 times out of 8 (logs 2026-12-29 22:49:43-48).
+//
+// CINEMACAM leaves plain third person alone (crafting stations use it and work), so this plugin forces that, and gives
+// first person back once the player has left the furniture.
 
 SKSEPluginInfo(
-	.Version = REL::Version{ 1, 0, 0, 0 },
+	.Version = REL::Version{ 1, 1, 0, 0 },
 	.Name = "ZenFurnitureCameraFix"sv,
 	.Author = "Zenderal"sv,
 	.StructCompatibility = SKSE::StructCompatibility::Independent,
@@ -19,19 +19,11 @@ SKSEPluginInfo(
 
 namespace
 {
-	constexpr int kGraceFrames = 3;    // the engine's own switch comes first
+	constexpr int kGraceFrames = 3;    // let the furniture start first
 	constexpr int kRetryFrames = 30;   // the player pressed the POV key inside the furniture
-
-	using EnterFurniture_t = void (*)(RE::PlayerCamera*, RE::TESFurniture*);
-	EnterFurniture_t g_enterFurniture{ nullptr };
 
 	int  g_stuckFrames{ 0 };
 	bool g_restoreFirstPerson{ false };
-
-	// push rbp ; push rdi ; sub rsp,28h ; mov rbp,rdx ; mov rdi,rcx
-	constexpr std::array<std::uint8_t, 13> kEnterFurniturePrologue{
-		0x40, 0x55, 0x57, 0x48, 0x83, 0xEC, 0x28, 0x48, 0x8B, 0xEA, 0x48, 0x8B, 0xF9
-	};
 
 	bool InFurniture(RE::SIT_SLEEP_STATE a_state)
 	{
@@ -81,17 +73,10 @@ namespace
 		}
 		g_stuckFrames = kGraceFrames - kRetryFrames;
 
-		if (g_enterFurniture) {
-			g_enterFurniture(camera, furniture);
-		}
-		const bool engine = !camera->IsInFirstPerson();
-		if (!engine) {
-			camera->ForceThirdPerson();
-			g_restoreFirstPerson = true;
-		}
-		SKSE::log::info("Camera was still first person in furniture {:08X} (base {:08X}, sit state {}): {}, camera state now {}",
+		camera->ForceThirdPerson();
+		g_restoreFirstPerson = true;
+		SKSE::log::info("First person in furniture {:08X} (base {:08X}, sit state {}): third person forced, camera state now {}",
 			ref->GetFormID(), furniture->GetFormID(), static_cast<std::uint32_t>(sitState),
-			engine ? "engine furniture camera" : "engine refused, third person forced",
 			static_cast<std::uint32_t>(camera->currentState->id));
 	}
 
@@ -118,19 +103,7 @@ namespace
 SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse);
-	SKSE::log::info("ZenFurnitureCameraFix 1.0.0 loading, runtime {}", REL::Module::get().version().string());
-	if (!REL::Module::IsAE()) {
-		SKSE::log::warn("Only the AE address IDs are known - fix DISABLED");
-		return true;
-	}
-
-	const auto address = REL::ID(50813).address();
-	if (std::memcmp(reinterpret_cast<const void*>(address), kEnterFurniturePrologue.data(), kEnterFurniturePrologue.size()) == 0) {
-		g_enterFurniture = reinterpret_cast<EnterFurniture_t>(address);
-	} else {
-		SKSE::log::warn("PlayerCamera::EnterFurniture has unexpected bytes - only the forced third person is used");
-	}
-
+	SKSE::log::info("ZenFurnitureCameraFix 1.1.0 loading, runtime {}", REL::Module::get().version().string());
 	REL::Relocation<std::uintptr_t> vtbl{ RE::VTABLE_PlayerCharacter[0] };
 	PlayerUpdate::func = vtbl.write_vfunc(0xAD, PlayerUpdate::thunk);
 	SKSE::GetMessagingInterface()->RegisterListener(MessageHandler);

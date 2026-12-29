@@ -590,7 +590,7 @@
       ]
     },
     {
-      "$comment": "No plugin - one SKSE DLL. Starting furniture (ore, chairs, ladders) in first person could leave the engine camera in first person while Improved Camera steps aside (Gathering state, mode 3): body locked in the animation, view stuck. After 3 such frames it calls the engine's own PlayerCamera::EnterFurniture (ID 50813, prologue bytes checked), or forces third person if the engine refuses and restores first person on the way out. Hooks PlayerCharacter::Update (vfunc 0xAD). AE runtimes only. Build with src/FurnitureCameraFix/build.cmd (shares the CommonLibSSE-NG clone in the repo-root lib/); compiled DLL committed because CI cannot build it.",
+      "$comment": "No plugin - one SKSE DLL. CINEMACAM 3.0.2 cancels Skyrim's furniture camera (no setting for it), so starting furniture (ore, chairs, ladders) in first person left the camera there and the body locked in the animation. After 3 such frames it forces plain third person, which CINEMACAM leaves alone, and restores first person on the way out. Hooks PlayerCharacter::Update (vfunc 0xAD). Build with src/FurnitureCameraFix/build.cmd (shares the CommonLibSSE-NG clone in the repo-root lib/); compiled DLL committed because CI cannot build it.",
       "name": "Zenderal - Furniture Camera Fix",
       "archiveName": "Zenderal - Furniture Camera Fix",
       "fomod": false,
