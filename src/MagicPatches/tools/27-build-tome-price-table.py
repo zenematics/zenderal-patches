@@ -14,7 +14,7 @@ three tiers that a leveled list or container holds, plus EXTRA (placed, dropped,
   - PAID: the spell packs with their own injector quests; their authors price them at or above these tiers;
   - spells SureAI/EGO retired (EditorID "unused") and tomes only SureAI's test container holds.
 
-Writes tome-prices.json, which 28 applies. "was" keeps the value from before this step (a rerun reads our own values).
+Writes tome-prices.json, which 28 applies. "was" and "winner" keep the tome as it was before this step (a rerun sees our own override).
 Rerun after a change to spell costs, tiers or what is sold; install the new Magic Patches first, then run 27 and 28.
 """
 import json
@@ -32,6 +32,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 OUT = os.path.join(HERE, 'tome-prices.json')
 TIER = {'Adept': 200, 'Expert': 370, 'Master': 1200}
 CLAMP = (0.8, 1.3)
+ME = 'Zenderal - Magic Patches.esp'
 PAID = {'aero.esl', 'kittyspellpack01.esl', 'kittyspellpack02.esl', 'supernova.esl', 'shatterveil.esp', 'ghostlight.esl'}
 TEST_CONTAINER = '0465ae:skyrim.esm'            # _00E_Test_Container_Book
 TVR = 'triumvirate - mage archetypes.esp'
@@ -156,9 +157,10 @@ for k, v in lines.items():
             hi['value'] = lo['value']
 
 if os.path.exists(OUT):
-    old = {t['fk']: t['was'] for t in json.load(open(OUT, encoding='utf-8'))['tomes']}
-    for r in rows:
-        r['was'] = old.get(r['fk'], r['was'])
+    old = {t['fk']: t for t in json.load(open(OUT, encoding='utf-8'))['tomes']}
+    for r in rows:                                # once installed, our own override wins: keep what it was built from
+        if r['fk'] in old and r['winner'] == ME:
+            r['was'], r['winner'] = old[r['fk']]['was'], old[r['fk']]['winner']
 rows.sort(key=lambda r: (list(TIER).index(r['tier']), r['school'], -r['value'], r['name'], r['fk']))
 for a, b in (('Adept', 'Expert'), ('Expert', 'Master')):
     assert max(r['value'] for r in rows if r['tier'] == a) < min(r['value'] for r in rows if r['tier'] == b)

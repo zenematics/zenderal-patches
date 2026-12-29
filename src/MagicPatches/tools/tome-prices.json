@@ -1977,6 +1977,18 @@
    "value": 300
   },
   {
+   "fk": "12e14b:skyrim.esm",
+   "edid": "_38E_SpellBookFireBolt",
+   "name": "Spell Tome: Firebolt (Rank V)",
+   "tier": "Expert",
+   "school": "Elementalism",
+   "cost": 57,
+   "cast": "ff",
+   "was": 250,
+   "winner": "Skyrim.esm",
+   "value": 300
+  },
+  {
    "fk": "00615e:katapumbspellpack.esp",
    "edid": "Kata_B_Elementalism_75_FrostNova_C",
    "name": "Spell Tome: Frost Nova (Rank III)",
@@ -2046,18 +2058,6 @@
    "cast": "ff",
    "was": 230,
    "winner": "EGO - KataPUMB Spell Package.esp",
-   "value": 300
-  },
-  {
-   "fk": "12e14b:skyrim.esm",
-   "edid": "_38E_SpellBookFireBolt",
-   "name": "Œ`",
-   "tier": "Expert",
-   "school": "Elementalism",
-   "cost": 57,
-   "cast": "ff",
-   "was": 250,
-   "winner": "Skyrim.esm",
    "value": 300
   },
   {
@@ -3801,18 +3801,6 @@
    "value": 950
   },
   {
-   "fk": "1379e6:skyrim.esm",
-   "edid": "_50E_SpellBookDeathStorm",
-   "name": "\u0010`",
-   "tier": "Master",
-   "school": "Entropy",
-   "cost": 94,
-   "cast": "conc",
-   "was": 600,
-   "winner": "Skyrim.esm",
-   "value": 1550
-  },
-  {
    "fk": "03d5b7:apocalypse - magic of skyrim.esp",
    "edid": "WB_C100_BanishLiving_Book",
    "name": "Spell Tome: Banish Living",
@@ -3894,6 +3882,18 @@
    "cast": "ff",
    "was": 405,
    "winner": "Apocalypse - Magic of Skyrim.esp",
+   "value": 1550
+  },
+  {
+   "fk": "1379e6:skyrim.esm",
+   "edid": "_50E_SpellBookDeathStorm",
+   "name": "Spell Tome: Death Storm",
+   "tier": "Master",
+   "school": "Entropy",
+   "cost": 94,
+   "cast": "conc",
+   "was": 600,
+   "winner": "Skyrim.esm",
    "value": 1550
   },
   {

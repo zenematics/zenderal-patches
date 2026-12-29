@@ -11,7 +11,7 @@ The one home for magic balance and compatibility in the list. History and reason
 - **Load after:** Apocalypse, Triumvirate, Gargoyles in Enderal and the Kata/EGO plugins it masters. **Load before:** Reversal Shadow, Prophecy, Unresolved References Cleanup. It does *not* master
   Legendary Enemies Enhanced ([LegendaryEnemiesTomeFix](LegendaryEnemiesTomeFix.md) owns those lists) or Sunfire's Light
   ([MasterTomesPatch](MasterTomesPatch.md) owns Sunwright's).
-- **Status:** generated, except the resistance depletion records (below). Nothing since 2026-11-19 is verified in game.
+- **Status:** generated, except the resistance depletion records (below). Since 2026-11-19 only the tome prices have been looked at in game.
 
 | Area | State | Tools |
 |---|---|---|
@@ -747,4 +747,5 @@ the tier and cast type), clamped to 80–130%, rounded to 25. `tools/28` writes 
 - **Found by the scan:** SureAI's Death Storm `1379E6`, which EGO retired, is still in Legendary Enemies' level 40
   reward list. It is priced, not removed.
 - **Checked:** all 414 tomes equal the live winner except for the value, no plugin after this one touches them, and the
-  rest of the plugin is unchanged. **Unverified in game.**
+  rest of the plugin is unchanged. Installed 2026-12-28; the curator booted the game with it and the prices look good
+  (2026-12-29).
