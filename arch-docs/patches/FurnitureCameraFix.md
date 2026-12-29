@@ -7,7 +7,8 @@
 
 Mining ore, sitting or climbing from first person no longer leaves the player stuck. CINEMACAM cancels Skyrim's furniture
 camera, which strands a first-person player in first person. The plugin forces plain third person there and restores first
-person afterwards. **1.1.0 (2026-12-29): built, live copy in Patch Collection, unverified in game.** 1.0.0 did not work.
+person afterwards. **1.1.0 (2026-12-29): built, live copy in Patch Collection, mining from first
+person confirmed in game.** Sitting, ladders and dirt mounds are untested. 1.0.0 did not work.
 
 - **Source:** `src/FurnitureCameraFix/` (C++ in `src/`, build with `build.cmd`, which finds Visual Studio by vswhere)
 - **Ships:** **no plugin**: `SKSE/Plugins/ZenFurnitureCameraFix.dll`
@@ -49,8 +50,14 @@ It is a separate DLL because the deployed ZenICSheatheFix is 1.13.2 while the re
 
 After a CINEMACAM update, check whether it handles first person itself; then this plugin can go.
 
-## To test
+## Test 2026-12-29 (1.1.0)
 
-Each from first person: mine ore, dig a dirt mound, sit, climb a ladder, use a crafting station. Then press the POV key
-while mining. `ZenFurnitureCameraFix.log` (My Games\Skyrim Special Edition\SKSE) should have one `third person forced` and
-one `first person restored` line per use. Repeated `forced` lines mean something still undoes it.
+Mining from first person works (curator). Log: forced to state 9 at 22:53:51.216, once, and it held for 16 s; Improved
+Camera then ran its head camera (mode 2). The camera was back in first person at 22:54:07.165 without this plugin's
+`first person restored` line, so something else switched it back first. Mining started in third person (22:54:16) needed no repair.
+
+## Still to test
+
+Each from first person: dig a dirt mound, sit, climb a ladder, use a crafting station. Then press the POV key
+while mining. `ZenFurnitureCameraFix.log` (My Games\Skyrim Special Edition\SKSE) should have one `third person forced` line
+per use, and `first person restored` if nothing else switched back first. Repeated `forced` lines mean something still undoes it.
