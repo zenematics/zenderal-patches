@@ -1,0 +1,23 @@
+FormKey: 000E17:[FB] Dread Sovereign Armor.esp
+EditorID: 000_Recipe_Soulbinder_Sword
+Items:
+- Item:
+    Item: 05ACE4:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 05AD9F:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 05ADA0:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 0800E4:Skyrim.esm
+    Count: 1
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 0CB40F:Skyrim.esm
+  ComparisonValue: 1
+CreatedObject: 000E16:[FB] Dread Sovereign Armor.esp
+CreatedObjectCount: 1
