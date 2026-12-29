@@ -85,6 +85,7 @@ summary* at the top of each doc is the short version, the rest is mechanism, his
 | [`EnderalPairedAnims`](EnderalPairedAnims.md) | Enderal's 6 FNIS `pa`/`km` scenes (Calia MQ07b, hugs, kisses) re-added to Pandora's 0_master | Pandora-native patch `Pandora_Engine/mod/zpaired` | none |
 | [`DBVOPlayerLipSync`](DBVOPlayerLipSync.md) | Player's mouth plays each DBVO line's real lip file; face reset after dialogue | `ZenDBVOLipSync.dll` + CCC `SD_user.ini` | none |
 | [`DBVOSexDefaults`](DBVOSexDefaults.md) | Player voice silent until character creation, then male or female default | `ZenDBVOSexDefaults.dll` + male/female JSON | none |
+| [`DBVOTopicListGuard`](DBVOTopicListGuard.md) | Player voice line no longer plays twice: topic list stays away while DBVO speaks | `ZenDBVOTopicListGuard.dll` | none |
 | [`CCCStandDown`](CCCStandDown.md) | CCC stays out of memory scenes and the prologue; prologue first person, race menu spot | `ZenCCCStandDown.dll` | none |
 | [`GamepadCombos`](GamepadCombos.md) | Gamepad combo modifiers work | `ZenGamepadCombos.dll` | none |
 | [`Fuse00ArmorRaces`](Fuse00ArmorRaces.md) | Adventurer armor on the 2.0 playable races (redundant on 2.1) | `Zenderal - Fuse00 Armor Races.esp` | none |
