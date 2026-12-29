@@ -1,0 +1,16 @@
+FormKey: 000BDC:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_JuggernautChassis
+Description:
+  TargetLanguage: English
+  Value: 'Your Utility Droid is built three times as large, with three times the Health, 150 more armor, 50% resistance to lightning and a shock cloak that strikes nearby enemies in combat. In combat it also bursts in a Shock Nova every 10 seconds while enemies are close, and hurls chain lightning at its foe every 6 seconds, each dealing 40 shock damage, and it heals you every 2 seconds: a tank that holds the front line for you. You can learn only one of Juggernaut Chassis and Silent Mender.'
+Name:
+  TargetLanguage: English
+  Value: 'Juggernaut Chassis'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 00081C:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

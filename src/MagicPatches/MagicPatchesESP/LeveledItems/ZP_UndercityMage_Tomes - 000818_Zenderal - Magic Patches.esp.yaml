@@ -1,0 +1,86 @@
+FormKey: 000818:Zenderal - Magic Patches.esp
+EditorID: ZP_UndercityMage_Tomes
+Flags:
+- CalculateFromAllLevelsLessThanOrEqualPlayer
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 0083FF:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 008400:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1379DE:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1377A9:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13744B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13793D:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13744A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13793C:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 11C387:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13793B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1376C7:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13793E:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13793A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0E426C:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00081B:EGO - KataPUMB Spell Package.esp
+    Count: 1
+- Data:
+    Level: 20
+    Reference: 001DFD:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 20
+    Reference: 01EC4F:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 20
+    Reference: 001DFB:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 20
+    Reference: 001DFC:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 20
+    Reference: 01EC51:Enderal - Forgotten Stories.esm
+    Count: 1

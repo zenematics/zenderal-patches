@@ -1,0 +1,16 @@
+FormKey: 000AAC:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Frostwind
+Description:
+  TargetLanguage: English
+  Value: 'The frost-attuned bladestaff learns its first combo: three light attacks and three power attacks in a chain. The third power attack scatters wisps of frost.'
+Name:
+  TargetLanguage: English
+  Value: 'Frostwind'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000B9F:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

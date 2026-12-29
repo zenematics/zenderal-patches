@@ -11,6 +11,7 @@ Description:
 BaseCost: 67
 Flags:
 - ManualCostCalc
+ChargeTime: 0.5
 CastType: FireAndForget
 HalfCostPerk: 0C44B8:Skyrim.esm
 Effects:
@@ -25,21 +26,6 @@ Effects:
   - MutagenObjectType: ConditionFloat
     Data:
       MutagenObjectType: IsInCombatConditionData
-  - MutagenObjectType: ConditionFloat
-    Data:
-      MutagenObjectType: IsRunningConditionData
-    ComparisonValue: 1
-  - MutagenObjectType: ConditionFloat
-    Flags:
-    - OR
-    Data:
-      MutagenObjectType: IsSprintingConditionData
-    ComparisonValue: 1
-  - MutagenObjectType: ConditionFloat
-    Data:
-      MutagenObjectType: HasKeywordConditionData
-      Keyword: 29DA0D:Triumvirate - Mage Archetypes.esp
-    ComparisonValue: 1
   - MutagenObjectType: ConditionFloat
     Flags:
     - OR

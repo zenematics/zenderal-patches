@@ -2,11 +2,11 @@ Scriptname PH_HideoutQuest extends Quest
 {Zenderal - Pathless Hand: The Honest Penny's housekeeping (quest PH00_Hideout).
  - Odo's and Tilda's stock is thrown out and restocked once a game day (Odo: lockpicks, scrolls, ammo, thief potions
    and books, the guild's armor; Tilda: food, drink, restoratives; since 2026-11-28).
- - The two doors (the drinks stall's back door, Halfcrown's) stay locked until the player is in the guild faction or
+ - The two doors (the way in from the Old Marketplace, Halfcrown's) stay locked until the player is in the guild faction or
    has an appointment (PH_Appointment, set by the intro while Ostric's visit and the trial job are on).
  - Saves from earlier builds keep the cast where those builds stood them (SureAI's Apothecarii wing, the Bee copy,
-   Brakk inside); Migrate() sends each one home (the Penny, a copy of The False Dog since 2026-11-21; Brakk's is the
-   Marketplace).
+   Brakk inside or at the drinks stall); Migrate() sends each one home (the Penny, a copy of The False Dog since
+   2026-11-21; Brakk's is the Old Marketplace since 2026-12-27, when the way in moved there).
  - Logs ([PH hideout]) each conversation opened with the cast and their state while the player is in the Penny: the
    first test found Tilda, Odo and Benno with no dialogue at all.
  - Starts the Penny Ring (PH08_Ring) if it is not running: its first test (2026-11-30) found it silent.
@@ -32,21 +32,25 @@ Int[] Property ExtraShops Auto                  ; 0 Odo, 1 Tilda
 Int Property StockBuild = 3 AutoReadOnly        ; raise to restock every save once at its next tick
 Cell Property PennyCell Auto                    ; The Honest Penny (PH_HonestPenny)
 Actor[] Property Cast Auto                      ; Halfcrown, Odo, Benno, Brakk, Bram, Tilda
-Cell[] Property CastCells Auto                  ; each one's home cell (Brakk's: the Marketplace, outside the door)
+; the way in moved on 2026-12-27, from a drinks stall in the Marketplace to the Old Marketplace (Undercity Cut Content).
+; New property names, because a save keeps an Auto property's value (were CastCells, BrakkPost, MarketCell, MarketDoor)
+Cell[] Property HomeCells Auto                  ; each one's home cell (Brakk's: the Old Marketplace, outside the door)
 Actor Property BrakkRef Auto
-ObjectReference Property BrakkPost Auto         ; his aside marker (0x8A6), on the stall's navmesh island
-Cell Property MarketCell Auto                   ; the Undercity Marketplace
-ObjectReference Property MarketDoor Auto        ; 0CC545: the way in, locked until the player is a member or expected
+ObjectReference Property BrakkSpot Auto         ; his marker beside the archway (0x8EB)
+Cell Property OldMarketCell Auto                ; Undercity, Old Marketplace
+ObjectReference Property PennyEntrance Auto     ; 002C83: the way in, locked until the player is a member or expected
 ObjectReference Property BoothDoor Auto         ; Halfcrown's door, locked the same way (Bram stands before it)
 
 Float LastRestockDay = -1.0
 Int StockVersion
+Bool EntranceMoved                              ; this save has been taken over to the Old Marketplace (MoveEntrance)
 Int RingRestart                                 ; 1 once EnsureRing restarted PH08_Ring by script (2026-11-30)
 Bool Ticking = False
 Bool InTick = False
 Cell LastCell
 
 Event OnInit()
+	EntranceMoved = PennyEntrance != None ; a new game: nothing to take over
 	RegisterForSingleUpdateGameTime(1.0)
 	UpdateGates()
 	StartTicking()
@@ -105,7 +109,7 @@ Function StartTicking()
 	EndIf
 EndFunction
 
-; every 3 s while the player is in the Penny or the Marketplace: send any cast member still elsewhere home (on arrival
+; every 3 s while the player is in the Penny or the Old Marketplace: send any cast member still elsewhere home (on arrival
 ; everyone; afterwards anyone not in the player's own cell) and, on arriving in the Penny, log their state.
 ; 2026-11-21: only on arrival before, so a save made in the Marketplace kept Brakk inside the Penny, where an earlier
 ; build had stood him, until the player walked in (log: "Brakk Ironjaw was not at home" at the Penny's door)
@@ -118,8 +122,11 @@ Event OnUpdate()
 	If StockVersion < StockBuild
 		RestockShops()                    ; an existing save: the new stock now, not at the next game day
 	EndIf
+	If !EntranceMoved && !PlayerRef.IsInCombat()
+		MoveEntrance()
+	EndIf
 	Cell here = PlayerRef.GetParentCell()
-	If here != None && (here == PennyCell || here == MarketCell)
+	If here != None && (here == PennyCell || here == OldMarketCell)
 		If here == PennyCell
 			EnsureRing()
 		EndIf
@@ -136,14 +143,39 @@ Event OnUpdate()
 	InTick = False
 EndEvent
 
+; once per save made before 2026-12-27. The old way in was the back door (0CC545) of a drinks stall in the Marketplace
+; whose counter this mod had taken away; the stall is closed again, so a player who saved behind its counter (every walk
+; out of the Penny autosaved there) is set down in front of it. The new door gets its lock state now, and a player who
+; knows the Penny is told where it is.
+Function MoveEntrance()
+	EntranceMoved = True
+	UpdateGates()
+	ObjectReference old = Game.GetFormFromFile(0x0CC545, "Skyrim.esm") as ObjectReference
+	If old == None
+		Return
+	EndIf
+	If old.IsLocked()
+		old.Lock(False)                   ; it was locked by script; the game's own dead door is not
+	EndIf
+	If PlayerRef.GetParentCell() == old.GetParentCell() && PlayerRef.GetDistance(old) < 240.0
+		Float h = old.GetAngleZ()
+		PlayerRef.MoveTo(old, 400.0 * Math.Sin(h), 400.0 * Math.Cos(h), 0.0)
+		Debug.Trace("[PH hideout] the player was behind the old stall's counter: set down in front of it")
+	EndIf
+	Debug.Trace("[PH hideout] the way in is in the Old Marketplace now: " + PennyEntrance)
+	If PlayerRef.IsInFaction(GuildFaction) || (Appointment != None && Appointment.GetValue() > 0)
+		Debug.MessageBox("The Honest Penny has a new door. It is in the Undercity's Old Marketplace, down the steps behind the archway where Brakk stands. The Old Marketplace lies beyond the Town Hall Square, whose door is near The False Dog.")
+	EndIf
+EndFunction
+
 ; akSkip: leave alone whoever stands in this cell (the player's), so nobody vanishes in front of them
 Function Migrate(Cell akSkip = None)
 	Int i = 0
 	While i < Cast.Length
 		Actor a = Cast[i]
 		Cell home = PennyCell
-		If CastCells && i < CastCells.Length && CastCells[i] != None
-			home = CastCells[i]
+		If HomeCells && i < HomeCells.Length && HomeCells[i] != None
+			home = HomeCells[i]
 		EndIf
 		Cell at = None
 		If a != None
@@ -151,20 +183,15 @@ Function Migrate(Cell akSkip = None)
 		EndIf
 		If a != None && !a.IsDead() && at != home && (akSkip == None || at != akSkip)
 			Debug.Trace("[PH hideout] " + a.GetDisplayName() + " was not at home: moved to their place")
-			a.MoveToMyEditorLocation()
+			If a == BrakkRef && BrakkSpot != None
+				a.MoveTo(BrakkSpot)           ; an old save may still hold the stall as his editor location
+			Else
+				a.MoveToMyEditorLocation()
+			EndIf
 			a.EvaluatePackage()
 		EndIf
 		i += 1
 	EndWhile
-	; Brakk stands on a navmesh island in the stall (since 2026-11-21), not linked to SureAI's mesh: a save from an
-	; earlier build keeps him out in the Marketplace, where he can never walk back onto it. Set him home.
-	If BrakkRef != None && BrakkPost != None && BrakkRef.Is3DLoaded() && !BrakkRef.IsDead() && !BrakkRef.IsInCombat()
-		If BrakkRef.GetParentCell() == BrakkPost.GetParentCell() && BrakkRef.GetDistance(BrakkPost) > 300.0
-			Debug.Trace("[PH hideout] Brakk was " + BrakkRef.GetDistance(BrakkPost) + " from his post: moved to it")
-			BrakkRef.MoveToMyEditorLocation()
-			BrakkRef.EvaluatePackage()
-		EndIf
-	EndIf
 EndFunction
 
 Function TraceCast()
@@ -227,7 +254,7 @@ EndFunction
 ; invisible walls are gone (the GateMarker no longer parents anything)
 Function UpdateGates()
 	Bool open = PlayerRef.IsInFaction(GuildFaction) || (Appointment != None && Appointment.GetValue() > 0)
-	SetDoor(MarketDoor, open)
+	SetDoor(PennyEntrance, open)
 	SetDoor(BoothDoor, open)
 	If GateMarker != None && open && GateMarker.IsEnabled()
 		GateMarker.Disable()

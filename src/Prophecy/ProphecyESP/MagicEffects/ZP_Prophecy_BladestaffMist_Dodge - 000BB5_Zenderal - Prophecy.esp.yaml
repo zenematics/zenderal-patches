@@ -1,0 +1,29 @@
+FormKey: 000BB5:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_BladestaffMist_Dodge
+Name:
+  TargetLanguage: English
+  Value: Dodge
+Flags:
+- Recover
+- NoArea
+- FXPersist
+- HideInUI
+- NoRecast
+- NoDeathDispel
+BaseCost: 10
+MagicSkill: Alteration
+TaperWeight: 1
+HitShader: 000BB4:Zenderal - Prophecy.esp
+MinimumSkillLevel: 1
+TaperDuration: 0.58
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Invisibility
+  Type: Invisibility
+CastType: FireAndForget
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''

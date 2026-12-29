@@ -17,4 +17,4 @@ HalfCostPerk: 0C44C5:Skyrim.esm
 Effects:
 - BaseEffect: 000F09:Shatterveil.esp
   Data:
-    Duration: 50
+    Duration: 100

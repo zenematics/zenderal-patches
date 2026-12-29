@@ -1,0 +1,27 @@
+FormKey: 00082F:Ghostlight.esl
+EditorID: _BL_SpellTome75C
+Name:
+  TargetLanguage: English
+  Value: 'Spell Tome: Absolution'
+Model:
+  File: DLC01\Clutter\Books\DLC01DwemerBookLowPoly.nif
+  Data: 0x020000000000000000000000
+BookText:
+  TargetLanguage: English
+  Value: >-
+    <font face'$HandwrittenFont'><font size='40'><p align='center'>
+
+    Absolution
+Keywords:
+- 0937A2:Skyrim.esm
+- 0937A5:Skyrim.esm
+Flags:
+- 0x4
+Teaches:
+  MutagenObjectType: BookSpell
+  Spell: 000822:Ghostlight.esl
+Value: 100
+Weight: 1
+Description:
+  TargetLanguage: English
+  Value: ''

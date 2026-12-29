@@ -203,6 +203,9 @@ Event OnUpdate()
 		Leftover = None
 	EndIf
 	Bool talking = UI.IsMenuOpen("Dialogue Menu")
+	If JobStateOf(1) == 2 && !talking
+		ProtectHeirloom()
+	EndIf
 	If PendingRankLine != None && !talking
 		HalfcrownRef.Say(PendingRankLine)
 		PendingRankLine = None
@@ -397,7 +400,10 @@ Function Tick(Int t)
 		EndIf
 	EndIf
 	If t == 1
-		If PlayerRef.GetItemCount(TItem[1]) > 0
+		If TItem[1] == None
+			TItem[1] = HeldHeirloom()
+		EndIf
+		If TItem[1] != None && PlayerRef.GetItemCount(TItem[1]) > 0
 			Done(t)
 		EndIf
 	ElseIf t == 2
@@ -516,6 +522,65 @@ Function Failed(Int t)
 	Debug.Trace("[PH jobs] type " + t + " failed")
 EndFunction
 
+; ------------------------------------------------------------------ the heirloom as a quest item (2026-12-26)
+; A player sold it by mistake and was stuck: the job was already "done", so Halfcrown only took the heirloom, and giving
+; up was only offered before it was found (now it is whenever the player has none: tools/phase4_jobs.py). Once the player
+; holds it, the plain item is exchanged for a reference in the job's alias 2 (Quest Object): the game refuses to sell,
+; drop or store it. Runs every tick while the job waits for its report, so a save made before this is covered too.
+Function ProtectHeirloom()
+	ReferenceAlias slot = JobQuests[1].GetAlias(2) as ReferenceAlias
+	If slot == None || slot.GetReference() != None
+		Return
+	EndIf
+	If TItem[1] == None
+		TItem[1] = HeldHeirloom()
+	EndIf
+	If TItem[1] == None || PlayerRef.GetItemCount(TItem[1]) < 1
+		Return
+	EndIf
+	ObjectReference one = PennyMark.PlaceAtMe(TItem[1], 1, True)
+	If one == None
+		Return
+	EndIf
+	slot.ForceRefTo(one)
+	PlayerRef.RemoveItem(TItem[1], 1, True)
+	PlayerRef.AddItem(one, 1, True)
+	If PlayerRef.GetItemCount(TItem[1]) < 1
+		slot.Clear()
+		PlayerRef.AddItem(TItem[1], 1, True)
+		Debug.Trace("[PH jobs] the heirloom could not be made a quest item, the plain one is back")
+	Else
+		Debug.Trace("[PH jobs] the heirloom is a quest item now: " + slot.GetReference())
+	EndIf
+EndFunction
+
+MiscObject Function HeldHeirloom()
+	Int i = 0
+	While i < Heirlooms.Length
+		If PlayerRef.GetItemCount(Heirlooms[i]) > 0
+			Return Heirlooms[i]
+		EndIf
+		i += 1
+	EndWhile
+	Return None
+EndFunction
+
+; out of the player's inventory, quest item or not
+Function TakeHeirloom()
+	ReferenceAlias slot = JobQuests[1].GetAlias(2) as ReferenceAlias
+	If slot != None
+		ObjectReference one = slot.GetReference()
+		If one != None && PlayerRef.GetItemCount(TItem[1]) > 0
+			PlayerRef.RemoveItem(one, 1, True)
+		EndIf
+		slot.Clear()
+	EndIf
+	Int n = PlayerRef.GetItemCount(TItem[1])
+	If n > 0
+		PlayerRef.RemoveItem(TItem[1], n, True)
+	EndIf
+EndFunction
+
 ; ------------------------------------------------------------------ the jail break
 Function FreeClient()
 	Quest q = JobQuests[5]
@@ -628,7 +693,12 @@ Function Report(Int t, Bool ok)
 			pay = pay / 2
 		EndIf
 		If t == 1
-			PlayerRef.RemoveItem(TItem[1], 1, True)
+			If TItem[1] == None
+				TItem[1] = HeldHeirloom()
+			EndIf
+			If TItem[1] != None
+				TakeHeirloom()
+			EndIf
 		EndIf
 		PlayerRef.AddItem(Gold, pay)
 		JobsDone.Mod(1)
@@ -652,7 +722,7 @@ Function Cleanup(Int t, Bool ok)
 	If t == 1 && TItem[1] != None
 		HeirloomChests[TIndex[1]].RemoveItem(TItem[1], 1, True)
 		If !ok
-			PlayerRef.RemoveItem(TItem[1], PlayerRef.GetItemCount(TItem[1]), True)
+			TakeHeirloom()
 		EndIf
 	ElseIf t == 2 && !ok && TItem[2] != None
 		PlayerRef.RemoveItem(TItem[2], PlayerRef.GetItemCount(TItem[2]), True)

@@ -9,7 +9,7 @@ Model:
 BookText:
   TargetLanguage: English
   Value: >-
-    <font face'$HandwrittenFont'><font size='40'><p align='center'>
+    <font face='$HandwrittenFont'><font size='40'><p align='center'>
 
     Entomb
 Keywords:
@@ -20,7 +20,7 @@ Flags:
 Teaches:
   MutagenObjectType: BookSpell
   Spell: 04581C:Apocalypse - Magic of Skyrim.esp
-Value: 290
+Value: 400
 Weight: 1
 InventoryArt: 02FBB5:Skyrim.esm
 Description:

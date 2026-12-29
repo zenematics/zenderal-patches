@@ -6,7 +6,6 @@ Unknown: 136
 InteruptFlags:
 - HellosToPlayer
 - RandomConversations
-- ObserveCombatBehavior
 - GreetCorpseBehavior
 - ReactionToPlayerActions
 - FriendlyFireComments
@@ -33,7 +32,7 @@ Data:
     Location:
       Target:
         MutagenObjectType: LocationTarget
-        Link: 0008A6:Zenderal - Pathless Hand.esp
+        Link: 0008EB:Zenderal - Pathless Hand.esp
       Radius: 16
 - Key: 9
   Value:
@@ -48,7 +47,7 @@ Data:
     Type: SingleRef
     Target:
       MutagenObjectType: PackageTargetSpecificReference
-      Reference: 0008A6:Zenderal - Pathless Hand.esp
+      Reference: 0008EB:Zenderal - Pathless Hand.esp
 XnamMarker: 0x0D
 OnBegin:
   Topics:

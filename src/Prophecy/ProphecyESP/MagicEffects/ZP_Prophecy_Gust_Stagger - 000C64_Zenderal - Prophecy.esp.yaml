@@ -1,0 +1,41 @@
+FormKey: 000C64:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Gust_Stagger
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZP_GustStaggerEffect
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BossKeyword
+      Object: 090CA9:Skyrim.esm
+    - MutagenObjectType: ScriptFloatProperty
+      Name: Every
+      Data: 5.0
+    - MutagenObjectType: ScriptFloatProperty
+      Name: Chance
+      Data: 50.0
+    - MutagenObjectType: ScriptFloatProperty
+      Name: Magnitude
+      Data: 0.5
+Name:
+  TargetLanguage: English
+  Value: Gust
+MenuDisplayObject: 000879:Aero.esl
+Flags:
+- Hostile
+- Detrimental
+- NoMagnitude
+- NoArea
+- NoRecast
+- Painless
+- HideInUI
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: Concentration
+TargetType: Aimed
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: 'Every 5 seconds the wind has a 50% chance to stagger the enemy.'

@@ -12,15 +12,8 @@ Flags:
 - AreaEffectIgnoresLOS
 - IgnoreResistance
 - NoAbsorbOrReflect
-Type: Power
+Type: LesserPower
 CastType: FireAndForget
 Effects:
-- BaseEffect: 0008A0:Zenderal - Prophecy.esp
-  Data:
-    Magnitude: 100
-    Duration: 180
-- BaseEffect: 00092E:Zenderal - Prophecy.esp
+- BaseEffect: 000BD2:Zenderal - Prophecy.esp
   Data: {}
-- BaseEffect: 01EA6A:Skyrim.esm
-  Data:
-    Duration: 10

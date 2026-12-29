@@ -16,8 +16,15 @@ VirtualMachineAdapter:
       Name: PlayerRef
       Object: 000014:Skyrim.esm
     - MutagenObjectType: ScriptObjectProperty
-      Name: MarketDoor
-      Object: 0CC545:Skyrim.esm
+      Name: PennyEntrance
+      Object: 002C83:UndercityCutContent.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DoorAlias
+      Object: 000987:Zenderal - Pathless Hand.esp
+      Alias: 2
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PennyFront
+      Object: 0008EA:Zenderal - Pathless Hand.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: HalfcrownRef
       Object: 0008A0:Zenderal - Pathless Hand.esp
@@ -52,8 +59,8 @@ VirtualMachineAdapter:
       Name: MainCavernCell
       Object: 0813CB:Skyrim.esm
     - MutagenObjectType: ScriptObjectProperty
-      Name: MarketCell
-      Object: 0813CC:Skyrim.esm
+      Name: OldMarketCell
+      Object: 0029C9:UndercityCutContent.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: HonestPennyCell
       Object: 000806:Zenderal - Pathless Hand.esp
@@ -61,17 +68,17 @@ VirtualMachineAdapter:
       Name: ThugBase
       Object: 000982:Zenderal - Pathless Hand.esp
     - MutagenObjectType: ScriptObjectProperty
-      Name: AmbushMarker
-      Object: 0008A8:Zenderal - Pathless Hand.esp
+      Name: AmbushSpot
+      Object: 0008EC:Zenderal - Pathless Hand.esp
     - MutagenObjectType: ScriptObjectListProperty
-      Name: AmbushGang
+      Name: OldMarketGang
       Objects:
       - Name: ''
-        Object: 0008C8:Zenderal - Pathless Hand.esp
+        Object: 0008ED:Zenderal - Pathless Hand.esp
       - Name: ''
-        Object: 0008C9:Zenderal - Pathless Hand.esp
+        Object: 0008EE:Zenderal - Pathless Hand.esp
       - Name: ''
-        Object: 0008CA:Zenderal - Pathless Hand.esp
+        Object: 0008EF:Zenderal - Pathless Hand.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: DoorScene
       Object: 000991:Zenderal - Pathless Hand.esp
@@ -157,19 +164,19 @@ Stages:
   - Flags: []
     Entry:
       TargetLanguage: English
-      Value: 'Mysir Ostric Dal''Penn, a jumpy Sublime in The Fat Leoran, has hired me to walk him down to the Undercity Marketplace. Fifty now, fifty when we arrive.'
+      Value: 'Mysir Ostric Dal''Penn, a jumpy Sublime in The Fat Leoran, has hired me to walk him down to the Undercity''s Old Marketplace. It lies beyond the Town Hall Square, whose door is near The False Dog. Fifty now, fifty when we arrive.'
 - Index: 22
   LogEntries:
   - Flags: []
     Entry:
       TargetLanguage: English
-      Value: 'A thug stepped out of the dark in the Undercity Marketplace. Ostric said something I was not meant to hear.'
+      Value: 'A thug stepped out of the dark in the Old Marketplace. Ostric said something I was not meant to hear.'
 - Index: 25
   LogEntries:
   - Flags: []
     Entry:
       TargetLanguage: English
-      Value: 'Ostric wants to go through the door behind the drinks stall in the Undercity Marketplace.'
+      Value: 'Ostric wants to go through the archway in the Old Marketplace, to the door at the bottom of the steps.'
 - Index: 30
   LogEntries:
   - Flags: []
@@ -202,7 +209,7 @@ Objectives:
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Escort Ostric Dal''Penn to the Undercity Marketplace'
+    Value: 'Escort Ostric Dal''Penn to the Undercity''s Old Marketplace'
   Targets:
   - AliasID: 2
     Flags: []
@@ -210,7 +217,7 @@ Objectives:
   Flags: []
   DisplayText:
     TargetLanguage: English
-    Value: 'Take Ostric through the door behind the drinks stall'
+    Value: 'Take Ostric to the door below the archway'
   Targets:
   - AliasID: 2
     Flags: []
@@ -259,7 +266,7 @@ Aliases:
 - ID: 2
   Name: MarketDoor
   Flags: []
-  ForcedReference: 0CC545:Skyrim.esm
+  ForcedReference: 002C83:UndercityCutContent.esp
   VoiceTypes: Null
 - ID: 3
   Name: Brakk

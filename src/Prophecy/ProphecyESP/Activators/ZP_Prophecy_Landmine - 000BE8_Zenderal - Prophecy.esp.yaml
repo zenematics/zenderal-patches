@@ -1,0 +1,51 @@
+FormKey: 000BE8:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Landmine
+Version2: 3
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZP_LandmineScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Blast
+      Object: 000913:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Bleed
+      Object: 000933:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Sunder
+      Object: 000BF4:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MineList
+      Object: 000BE9:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BlastDamage
+      Object: 000BF7:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptFloatProperty
+      Name: DamagePerLevel
+      Data: 6.0
+    - MutagenObjectType: ScriptFloatProperty
+      Name: TriggerRadius
+      Data: 192.0
+    - MutagenObjectType: ScriptFloatProperty
+      Name: BlastRadius
+      Data: 300.0
+    - MutagenObjectType: ScriptFloatProperty
+      Name: ArmSeconds
+      Data: 1.0
+    - MutagenObjectType: ScriptFloatProperty
+      Name: KnockForce
+      Data: 4.0
+    - MutagenObjectType: ScriptFloatProperty
+      Name: Poll
+      Data: 0.4
+    - MutagenObjectType: ScriptIntProperty
+      Name: MaxMines
+      Data: 3
+ObjectBounds:
+  First: -15, -15, 0
+  Second: 15, 15, 15
+Model:
+  File: Zenderal\Prophecy\Landmine.nif
+  Data: 0x020000000000000000000000
+MarkerColor: '#00CC4C33'
+Flags: []

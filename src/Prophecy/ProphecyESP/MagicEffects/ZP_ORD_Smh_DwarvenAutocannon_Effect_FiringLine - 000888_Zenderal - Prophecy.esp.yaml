@@ -103,9 +103,3 @@ Conditions:
     MutagenObjectType: HasPerkConditionData
     Perk: 00081E:Zenderal - Prophecy.esp
   ComparisonValue: 1
-- MutagenObjectType: ConditionFloat
-  CompareOperator: GreaterThanOrEqualTo
-  Data:
-    MutagenObjectType: GetItemCountConditionData
-    ItemOrList: 000884:Zenderal - Prophecy.esp
-  ComparisonValue: 1

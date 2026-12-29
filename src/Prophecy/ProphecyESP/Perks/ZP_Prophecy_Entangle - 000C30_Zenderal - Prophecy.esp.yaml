@@ -1,0 +1,19 @@
+FormKey: 000C30:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Entangle
+Description:
+  TargetLanguage: English
+  Value: 'Your weapon hits and harmful spells entangle the enemy: vines wrap around it, slow it by 50% for 5 seconds and poison it for 3 damage a second over 6 seconds.'
+Name:
+  TargetLanguage: English
+  Value: 'Entangle'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000A87:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True
+Effects:
+- MutagenObjectType: PerkAbilityEffect
+  Ability: 000C31:Zenderal - Prophecy.esp

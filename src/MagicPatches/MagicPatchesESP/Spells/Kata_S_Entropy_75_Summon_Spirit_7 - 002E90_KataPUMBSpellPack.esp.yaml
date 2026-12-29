@@ -1,0 +1,24 @@
+FormKey: 002E90:KataPUMBSpellPack.esp
+EditorID: Kata_S_Entropy_75_Summon_Spirit_7
+Name:
+  TargetLanguage: English
+  Value: Summon Ghostly Vatyr
+MenuDisplayObject: 0A6459:Skyrim.esm
+EquipmentType: 013F45:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+BaseCost: 185
+Flags:
+- ManualCostCalc
+- NoAbsorbOrReflect
+- NoDualCastModification
+ChargeTime: 3
+CastType: FireAndForget
+TargetType: TargetLocation
+Range: 26
+HalfCostPerk: 0C44BD:Skyrim.esm
+Effects:
+- BaseEffect: 002E62:KataPUMBSpellPack.esp
+  Data:
+    Duration: 90

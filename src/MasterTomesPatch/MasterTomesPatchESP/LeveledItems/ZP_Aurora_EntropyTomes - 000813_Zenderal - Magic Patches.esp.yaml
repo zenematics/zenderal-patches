@@ -1,0 +1,198 @@
+FormKey: 000813:Zenderal - Magic Patches.esp
+EditorID: ZP_Aurora_EntropyTomes
+Flags:
+- CalculateFromAllLevelsLessThanOrEqualPlayer
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 00614D:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 11C38E:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1377AF:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00616A:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00616B:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137987:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137982:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 043259:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0E426D:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00616E:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 11C390:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1377B4:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00616C:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00616D:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006170:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137988:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137983:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 04325A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13797E:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006171:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 02F2A3:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006172:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1379E1:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00617B:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 02F28A:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1377B3:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006174:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137989:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137984:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 04325B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13797F:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006175:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006176:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 02F2A4:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006178:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1379E2:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1379E3:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00617C:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 02F288:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1377B2:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006181:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00617F:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13798A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137985:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 04325C:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137980:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137939:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006180:KataPUMBSpellPack.esp
+    Count: 1

@@ -21,6 +21,8 @@ ModHeader:
     FileSize: 0
   - Master: Dragonborn.esm
     FileSize: 0
+  - Master: Enderal - Forgotten Stories.esm
+    FileSize: 0
   - Master: High Poly Head.esm
     FileSize: 0
   - Master: EVGAnimatedTraversal.esl
@@ -33,11 +35,15 @@ ModHeader:
     FileSize: 0
   - Master: KittySpellPack02.esl
     FileSize: 0
-  - Master: PGPatcher.esp
-    FileSize: 0
   - Master: Supernova.esl
     FileSize: 0
+  - Master: PGPatcher.esp
+    FileSize: 0
+  - Master: Ghostlight.esl
+    FileSize: 0
   - Master: Enderal SE - Gameplay Overhaul.esp
+    FileSize: 0
+  - Master: '[FB] Dread Sovereign Armor.esp'
     FileSize: 0
   - Master: EAM SE - Enderal Apothecarii Monastery.esp
     FileSize: 0

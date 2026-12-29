@@ -7,7 +7,6 @@ PreferredSpeed: FastWalk
 InteruptFlags:
 - HellosToPlayer
 - RandomConversations
-- ObserveCombatBehavior
 - GreetCorpseBehavior
 - ReactionToPlayerActions
 - FriendlyFireComments

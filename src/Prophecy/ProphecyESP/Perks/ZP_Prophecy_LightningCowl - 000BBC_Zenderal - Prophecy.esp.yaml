@@ -1,0 +1,16 @@
+FormKey: 000BBC:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_LightningCowl
+Description:
+  TargetLanguage: English
+  Value: 'The storm-attuned bladestaff learns its full combo of five light attacks and five power attacks: the fifth light attack casts a second, heavier spark, the fourth power attack bursts with sparks, the fifth cowls you in lightning and calls a storm of chain lightning.'
+Name:
+  TargetLanguage: English
+  Value: 'Lightning Cowl'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000BBB:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

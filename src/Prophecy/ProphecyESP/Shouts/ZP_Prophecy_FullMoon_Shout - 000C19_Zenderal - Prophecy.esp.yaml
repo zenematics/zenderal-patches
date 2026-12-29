@@ -1,0 +1,13 @@
+FormKey: 000C19:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_FullMoon_Shout
+Name:
+  TargetLanguage: English
+  Value: Full Moon
+MenuDisplayObject: 14F4DC:Triumvirate - Mage Archetypes.esp
+Description:
+  TargetLanguage: English
+  Value: '3 werewolves answer your howl and fight for you for 60 seconds.'
+WordsOfPower:
+- Word: 000C18:Zenderal - Prophecy.esp
+  Spell: 000C12:Zenderal - Prophecy.esp
+  RecoveryTime: 3

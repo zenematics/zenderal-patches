@@ -1,0 +1,16 @@
+FormKey: 000C5A:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_StormCloud
+Description:
+  TargetLanguage: English
+  Value: 'Grants the "Storm Cloud" spell (124 Mana): a storm cloud gathers over you and follows you for 20 seconds; every 1.5 seconds its lightning strikes an enemy beneath it for 35 shock damage and half as much Mana.'
+Name:
+  TargetLanguage: English
+  Value: 'Storm Cloud'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000C40:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

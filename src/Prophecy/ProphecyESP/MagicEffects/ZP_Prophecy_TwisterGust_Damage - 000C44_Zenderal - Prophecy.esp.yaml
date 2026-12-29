@@ -1,0 +1,37 @@
+FormKey: 000C44:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_TwisterGust_Damage
+Name:
+  TargetLanguage: English
+  Value: Twister
+MenuDisplayObject: 000879:Aero.esl
+Keywords:
+- 000C6A:Zenderal - Prophecy.esp
+MagicSkill: Destruction
+MinimumSkillLevel: 25
+ResistValue: DamageResist
+CastingArt: 000C2C:Zenderal - Prophecy.esp
+CastingLight: 19124F:Triumvirate - Mage Archetypes.esp
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- NoRecast
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: Aimed
+Projectile: 000C46:Zenderal - Prophecy.esp
+DualCastScale: 1
+CastingSoundLevel: Normal
+Sounds:
+- Sound: 03F269:Skyrim.esm
+- Type: Charge
+  Sound: 000C69:Zenderal - Prophecy.esp
+- Type: Ready
+  Sound: 03C8FA:Skyrim.esm
+- Type: Release
+  Sound: 000C58:Zenderal - Prophecy.esp
+Description:
+  TargetLanguage: English
+  Value: '<mag> physical damage, thrown back.'

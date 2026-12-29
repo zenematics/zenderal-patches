@@ -41,6 +41,7 @@ BaseCost: 60
 MagicSkill: Illusion
 CastingLight: 01CC8D:Apocalypse - Magic of Skyrim.esp
 HitShader: 08A1D9:Apocalypse - Magic of Skyrim.esp
+MinimumSkillLevel: 75
 SpellmakingCastingTime: 0.2
 Archetype:
   MutagenObjectType: MagicEffectArchetype

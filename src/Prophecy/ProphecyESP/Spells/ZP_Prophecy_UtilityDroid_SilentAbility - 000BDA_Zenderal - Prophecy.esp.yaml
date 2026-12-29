@@ -1,0 +1,15 @@
+FormKey: 000BDA:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_UtilityDroid_SilentAbility
+Name:
+  TargetLanguage: English
+  Value: Silent Mender
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Type: Ability
+CastType: ConstantEffect
+Effects:
+- BaseEffect: 000BDB:Zenderal - Prophecy.esp
+  Data:
+    Magnitude: 1

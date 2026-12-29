@@ -1,0 +1,41 @@
+FormKey: 000C63:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Gust_Damage
+Name:
+  TargetLanguage: English
+  Value: Gust
+MenuDisplayObject: 000879:Aero.esl
+Keywords:
+- 015C2E:Skyrim.esm
+- 000C6A:Zenderal - Prophecy.esp
+MagicSkill: Destruction
+ResistValue: DamageResist
+TaperWeight: 0.3
+TaperCurve: 2
+TaperDuration: 0.1
+Projectile: 000C65:Zenderal - Prophecy.esp
+SkillUsageMultiplier: 1.4
+CastingArt: 000C2C:Zenderal - Prophecy.esp
+CastingLight: 19124F:Triumvirate - Mage Archetypes.esp
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- PowerAffectsMagnitude
+- NoDeathDispel
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: Concentration
+TargetType: Aimed
+DualCastScale: 1
+CastingSoundLevel: Normal
+Sounds:
+- Sound: 03F269:Skyrim.esm
+- Type: Charge
+  Sound: 000C69:Zenderal - Prophecy.esp
+- Type: ConcentrationCastLoop
+  Sound: 000C66:Zenderal - Prophecy.esp
+Description:
+  TargetLanguage: English
+  Value: 'A stream of wind and stones deals <mag> physical damage a second.'

@@ -1,0 +1,73 @@
+FormKey: 000BA6:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_BladestaffVeilFx
+Version2: 3
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _00E_A1_InvisibilitySC
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_A1_InvisibilityPerk
+      Object: 07B903:Skyrim.esm
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: Psionic Veil
+  - Language: German
+    String: Schlüssel zu Svens Haus
+  - Language: Spanish
+    String: Llave de la casa de Sven
+  - Language: Italian
+    String: Chiave della casa di Sven
+  - Language: Polish
+    String: Klucz do domu Svena
+  - Language: Russian
+    String: Ключ от дома Свена
+  - Language: French
+    String: Clé de la maison de Sven
+  - Language: Japanese
+    String: スヴェンの家の鍵
+  - Language: Chinese
+    String: 灵能面纱
+  - Language: Korean
+    String: 사이오닉 장막
+MenuDisplayObject: 109AC3:Skyrim.esm
+Keywords:
+- 01EA6F:Skyrim.esm
+Flags:
+- Recover
+- NoMagnitude
+- NoArea
+- FXPersist
+- PowerAffectsDuration
+BaseCost: 100
+MagicSkill: Illusion
+CastingLight: 028530:Skyrim.esm
+SpellmakingCastingTime: 0.5
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Invisibility
+  Type: Invisibility
+CastType: FireAndForget
+CastingArt: 028531:Skyrim.esm
+HitEffectArt: 147204:Skyrim.esm
+SkillUsageMultiplier: 0.25
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds:
+- Sound: 07BBAB:Skyrim.esm
+- Type: Charge
+  Sound: 07C71F:Skyrim.esm
+- Type: Ready
+  Sound: 07C720:Skyrim.esm
+- Type: Release
+  Sound: 058E0E:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: Wraps yourself for <dur> seconds in a psionic veil, which makes you invisible for your enemies.
+  - Language: Chinese
+    String: <dur>秒内将自己包裹在灵能面纱后，使敌人看不见自己的存在。
+  - Language: Korean
+    String: 자기자신을 <dur> 초 동안 사이오닉 장막으로 감싸, 적이 자신을 보지 못하게 합니다.

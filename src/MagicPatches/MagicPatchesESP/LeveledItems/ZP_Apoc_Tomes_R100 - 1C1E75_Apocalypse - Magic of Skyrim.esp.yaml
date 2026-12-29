@@ -1,0 +1,11 @@
+FormKey: 1C1E75:Apocalypse - Magic of Skyrim.esp
+EditorID: ZP_Apoc_Tomes_R100
+Version2: 1
+Flags:
+- CalculateFromAllLevelsLessThanOrEqualPlayer
+- CalculateForEachItemInCount
+Entries:
+- Data:
+    Level: 1
+    Reference: 08970E:Apocalypse - Magic of Skyrim.esp
+    Count: 1

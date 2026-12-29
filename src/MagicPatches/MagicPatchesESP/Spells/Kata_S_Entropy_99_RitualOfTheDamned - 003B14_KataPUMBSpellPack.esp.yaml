@@ -1,0 +1,24 @@
+FormKey: 003B14:KataPUMBSpellPack.esp
+EditorID: Kata_S_Entropy_99_RitualOfTheDamned
+Name:
+  TargetLanguage: English
+  Value: Ritual of the damned
+MenuDisplayObject: 1097CD:Skyrim.esm
+EquipmentType: 013F45:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+BaseCost: 150
+Flags:
+- ManualCostCalc
+- IgnoreResistance
+- NoAbsorbOrReflect
+- NoDualCastModification
+ChargeTime: 3
+CastType: FireAndForget
+HalfCostPerk: 0C44BE:Skyrim.esm
+Effects:
+- BaseEffect: 003B0B:KataPUMBSpellPack.esp
+  Data:
+    Magnitude: 1
+    Duration: 2

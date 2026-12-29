@@ -5,5 +5,7 @@ Name:
   Value: 'Mother''s Locket'
 Model:
   File: Armor\AmuletsandRings\SilverAmuletGemsGO.nif
+Keywords:
+- 0FF9FB:Skyrim.esm
 Value: 0
 Weight: 0.5

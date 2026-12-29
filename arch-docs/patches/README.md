@@ -12,7 +12,8 @@ summary* at the top of each doc is the short version, the rest is mechanism, his
 | Patch | What it does | Ships | Block |
 |---|---|---|---|
 | [`RelentlessSwordPatreon`](RelentlessSwordPatreon.md) | Relentless, Zen's silver boss sword (1H and 2H, reforgeable); consecrates corpses it hits, empowers Smite | `Zenderal - Relentless Sword.esp` | `0x800–0x835` |
-| [`MagicPatches`](MagicPatches.md) | All magic balance: cost ladders and fever, weapon enchants, Gargoyles, Kata shields, Healing Aura | `Zenderal - Magic Patches.esp` | none |
+| [`MagicPatches`](MagicPatches.md) | All magic balance: costs and fever, schools, duplicates as ranks, which merchant sells what, weapon enchants, Healing Aura | `Zenderal - Magic Patches.esp` + 3 `.pex` + SPID ini | `0x800–0x819` |
+| [`MasterTomesPatch`](MasterTomesPatch.md) | Fits the three Master Tomes quest mods to the list: shops, rewards, Isra's market door | `Zenderal - Master Tomes Patch.esp` | none |
 | [`KataFixes`](KataFixes.md) | Merges the contested vendor chests; dedupes Kata spell packs | `Zenderal - Kata Fixes.esp` + `.pex` | none |
 | [`SkipPrologue`](SkipPrologue.md) | One `MQ01.SetStage(130)` lands the player at Jespar's camp | `Zenderal - Skip The Prologue.esp` | `0x800–0x802` |
 | [`FasterSprint`](FasterSprint.md) | Sprint +92%, drain -50% | `Zenderal - Faster Sprint.esp` | none |
@@ -235,7 +236,7 @@ summary* at the top of each doc is the short version, the rest is mechanism, his
 | [`BloodSpurtFreezeFix`](BloodSpurtFreezeFix.md) | Zero-length blood spurts that froze the game removed | recompiled `zbloodnpc` (Enhanced Blood Textures, DF patch copy) | none |
 | [`UndercityWaterFix`](UndercityWaterFix.md) | Undercity murky water no longer draws as grey sheets | `Zenderal - Undercity Water Fix.esp` | none |
 | [`AltStartTomeFix`](AltStartTomeFix.md) | Alt Start chest gives EGO's Psionic Push tome | `Zenderal - Alt Start Tome Fix.esp` | none |
-| [`LegendaryEnemiesTomeFix`](LegendaryEnemiesTomeFix.md) | Legendary enemies no longer drop retired tomes | `Zenderal - Legendary Enemies Tome Fix.esp` | none |
+| [`LegendaryEnemiesTomeFix`](LegendaryEnemiesTomeFix.md) | Legendary enemies no longer drop retired or merchant-exclusive tomes | `Zenderal - Legendary Enemies Tome Fix.esp` | none |
 | [`NightEyeShaderFix`](NightEyeShaderFix.md) | Night Eye brightens under Bottled Shaders | `Zenderal - Night Eye Shader Fix.esp` | none |
 | [`PrettyFineBootsFix`](PrettyFineBootsFix.md) | Men's Fine Clothes 02 boots cover the shins | `Zenderal - Pretty Fine Boots Fix.esp` | none |
 | [`ScarlettNightHoodFix`](ScarlettNightHoodFix.md) | The Eye of the Scarlett Night is Enderal's set hood again | `Zenderal - Scarlett Night Hood Fix.esp` | none |

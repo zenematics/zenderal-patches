@@ -2523,9 +2523,9 @@ Persistent:
     NavMesh: 000807:Zenderal - Pathless Hand.esp
     TeleportMarkerTriangle: 118
   TeleportDestination:
-    Door: 0CC545:Skyrim.esm
-    Position: 2451.4751, 1469.6288, -370.4423
-    Rotation: 0, 0, 4.285401
+    Door: 002C83:UndercityCutContent.esp
+    Position: -1759.4209, -4735.0897, -1104.4109
+    Rotation: 0, 0, 0.700000
   Placement:
     Position: -555.5451, 341.91385, -5.362915
     Rotation: 0, -0, 1.5707964
@@ -5103,45 +5103,6 @@ Temporary:
     Position: 1624.2479, -961.9513, -7.101452
     Rotation: 0, -0, 4.583192
 - MutagenObjectType: PlacedObject
-  FormKey: 000D79:Zenderal - Pathless Hand.esp
-  Base: 05C8D0:Skyrim.esm
-  Scale: 0.99
-  Placement:
-    Position: 1558.4302, -830.3149, -115.05898
-    Rotation: 0, -0, 3.1415927
-- MutagenObjectType: PlacedObject
-  FormKey: 000D7A:Zenderal - Pathless Hand.esp
-  Base: 05C8D0:Skyrim.esm
-  Scale: 0.99
-  Placement:
-    Position: 1558.4302, -830.3149, -62.779926
-    Rotation: 0, -0, 3.1415927
-- MutagenObjectType: PlacedObject
-  FormKey: 000D7B:Zenderal - Pathless Hand.esp
-  Base: 056505:Skyrim.esm
-  RagdollData: 0x000200008039054100004039C0D195BFDE0FC9BFF03C49B4C276484000000000003B0541000080B9E0D195BFDE0FC9BF00000080C276484000000000003A054100000000E0D195BFDB0FC9BF2A630EB4C276484000000000803B054100000039E0D195BFDD0FC9BF00000080C2764840
-  Placement:
-    Position: 1519.3871, -846.695, -58.523678
-    Rotation: 0, -0, 1.0853982
-- MutagenObjectType: PlacedObject
-  FormKey: 000D7C:Zenderal - Pathless Hand.esp
-  Base: 05650B:Skyrim.esm
-  Placement:
-    Position: 1562.1427, -853.3316, -128.60568
-- MutagenObjectType: PlacedObject
-  FormKey: 000D7D:Zenderal - Pathless Hand.esp
-  Base: 05650C:Skyrim.esm
-  Placement:
-    Position: 1569.9797, -844.2675, -76.27119
-    Rotation: 0, -0, 3.1415927
-- MutagenObjectType: PlacedObject
-  FormKey: 000D7E:Zenderal - Pathless Hand.esp
-  Base: 0981DE:Skyrim.esm
-  Scale: 1.27
-  Placement:
-    Position: 1542.4896, -847.49945, -113.17163
-    Rotation: 0, -0, 5.183195
-- MutagenObjectType: PlacedObject
   FormKey: 000D7F:Zenderal - Pathless Hand.esp
   Base: 06C75D:Skyrim.esm
   Scale: 0.83
@@ -5357,6 +5318,44 @@ Temporary:
   Base: 131594:Skyrim.esm
   Placement:
     Position: 1002.2167, -298.66797, 14.301147
+- MutagenObjectType: PlacedObject
+  FormKey: 0008F5:Zenderal - Pathless Hand.esp
+  Base: 05C8D0:Skyrim.esm
+  Scale: 0.99
+  Placement:
+    Position: 1448.4302, -830.3149, -115.05898
+    Rotation: 0, -0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0008F6:Zenderal - Pathless Hand.esp
+  Base: 05C8D0:Skyrim.esm
+  Scale: 0.99
+  Placement:
+    Position: 1448.4302, -830.3149, -62.779926
+    Rotation: 0, -0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0008F7:Zenderal - Pathless Hand.esp
+  Base: 056505:Skyrim.esm
+  Placement:
+    Position: 1409.3871, -846.695, -58.523678
+    Rotation: 0, -0, 1.0853982
+- MutagenObjectType: PlacedObject
+  FormKey: 0008F8:Zenderal - Pathless Hand.esp
+  Base: 05650B:Skyrim.esm
+  Placement:
+    Position: 1452.1427, -853.3316, -128.60568
+- MutagenObjectType: PlacedObject
+  FormKey: 0008F9:Zenderal - Pathless Hand.esp
+  Base: 05650C:Skyrim.esm
+  Placement:
+    Position: 1459.9797, -844.2675, -76.27119
+    Rotation: 0, -0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0008FA:Zenderal - Pathless Hand.esp
+  Base: 0981DE:Skyrim.esm
+  Scale: 1.27
+  Placement:
+    Position: 1432.4896, -847.49945, -113.17163
+    Rotation: 0, -0, 5.183195
 - MutagenObjectType: PlacedObject
   FormKey: 000F00:Zenderal - Pathless Hand.esp
   Base: 0CB910:Skyrim.esm

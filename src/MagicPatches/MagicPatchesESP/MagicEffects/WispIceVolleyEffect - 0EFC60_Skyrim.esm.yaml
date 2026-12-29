@@ -1,0 +1,53 @@
+FormKey: 0EFC60:Skyrim.esm
+EditorID: WispIceVolleyEffect
+Version2: 5
+Name:
+  TargetLanguage: English
+  Value: Ice Volley
+MenuDisplayObject: 09DB72:Skyrim.esm
+Keywords:
+- 01CEAE:Skyrim.esm
+Flags:
+- Hostile
+- Detrimental
+- NoDuration
+- NoArea
+- NoRecast
+- PowerAffectsMagnitude
+BaseCost: 7.5
+MagicSkill: Destruction
+ResistValue: ResistFrost
+CastingLight: 032DAA:Skyrim.esm
+TaperWeight: 0.3
+HitShader: 01F03A:Skyrim.esm
+SpellmakingArea: 1
+SpellmakingCastingTime: 1
+TaperCurve: 2
+TaperDuration: 5
+SecondActorValueWeight: 0.5
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+  Type: DualValueModifier
+Projectile: 0D6C65:Skyrim.esm
+Explosion: 0D6C63:Skyrim.esm
+CastType: FireAndForget
+TargetType: Aimed
+SecondActorValue: Stamina
+CastingArt: 0334B9:Skyrim.esm
+ImpactData: 0D6C64:Skyrim.esm
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Sounds:
+- Type: Release
+  Sound: 03EAC6:Skyrim.esm
+- Type: ConcentrationCastLoop
+  Sound: 03F2EB:Skyrim.esm
+- Sound: 03E5E3:Skyrim.esm
+- Type: Charge
+  Sound: 03EDD5:Skyrim.esm
+- Type: Ready
+  Sound: 03F1F0:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: A volley of frozen shards that do <mag> points of damage, and twice as much Stamina damage.

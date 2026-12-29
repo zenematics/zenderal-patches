@@ -1,0 +1,20 @@
+FormKey: 029B5B:Skyrim.esm
+EditorID: StaffEnchFrostbite
+Name:
+  TargetLanguage: English
+  Value: Frostbite
+EnchantmentCost: 9
+CastType: Concentration
+EnchantmentAmount: 9
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.5
+Effects:
+- BaseEffect: 000800:Zenderal - Magic Patches.esp
+  Data:
+    Magnitude: 4
+    Duration: 1
+- BaseEffect: 0B729D:Skyrim.esm
+  Data:
+    Magnitude: 50
+    Duration: 2

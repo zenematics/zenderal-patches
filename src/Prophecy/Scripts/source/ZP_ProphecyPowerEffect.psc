@@ -17,10 +17,14 @@ Int[] Property TreeStart Auto
 Int[] Property GiftPerk Auto
 Form[] Property GiftItem Auto
 Int[] Property LevelReq Auto
+Int[] Property Rival Auto           ; the pick-one pairs (2026-12-11), passed apart from Refresh
 
 Event OnEffectStart(Actor akTarget, Actor akCaster)
 	If Perks && TreeStart
 		MenuQuest.Refresh(Perks, Descriptions, Images, ParentA, ParentB, PowerPerk, PowerSpell, TreeStart, GiftPerk, GiftItem, LevelReq)
+		If Rival
+			MenuQuest.SetRivals(Rival)
+		EndIf
 	EndIf
 	MenuQuest.RequestOpen()
 EndEvent

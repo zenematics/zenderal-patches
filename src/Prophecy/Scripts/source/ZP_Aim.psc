@@ -18,3 +18,8 @@ Float[] Function GroundBelow(ObjectReference akRef, Float afUp, Float afDown) Gl
 ; (its own spin kept, at most 35 degrees) with its centre afLift above it. Runs on the main thread a moment later; its
 ; 3D must be loaded (Is3DLoaded). False when it cannot start. Logged in ZenProphecyRage.log.
 Bool Function LayOnGround(ObjectReference akRef, Float afRadius, Float afLift) Global Native
+
+; 1.46.0: the code of the gadget-throw clip that fits akActor's pose now (tools/14, OAR on iGPMAAnimationType): its hips
+; against the crosshair, its first-person spine against the camera, the hand asked for. 0 with no table or no DLL.
+; Logged in ZenProphecyRage.log.
+Int Function ThrowVariant(Actor akActor, Bool abLeft) Global Native

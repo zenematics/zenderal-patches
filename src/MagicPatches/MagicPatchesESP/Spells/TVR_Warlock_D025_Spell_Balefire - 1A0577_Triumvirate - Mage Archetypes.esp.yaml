@@ -11,6 +11,7 @@ Description:
 BaseCost: 31
 Flags:
 - ManualCostCalc
+ChargeTime: 0.5
 CastType: FireAndForget
 TargetType: TargetActor
 Range: 20

@@ -28,4 +28,4 @@ Effects:
     Duration: 10
 - BaseEffect: 0153D3:Skyrim.esm
   Data:
-    Magnitude: 25
+    Magnitude: 0.25

@@ -1,0 +1,59 @@
+FormKey: 002DD6:KataPUMBSpellPack.esp
+EditorID: Kata_S_Mentalism_50_MaximizeMagic_3
+Name:
+  TargetLanguage: English
+  Value: Empower Magic (Rank II)
+MenuDisplayObject: 109AC2:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+BaseCost: 50
+Flags:
+- ManualCostCalc
+- IgnoreResistance
+- NoAbsorbOrReflect
+ChargeTime: 1.6
+CastType: FireAndForget
+HalfCostPerk: 0C44B8:Skyrim.esm
+Effects:
+- BaseEffect: 002DCF:KataPUMBSpellPack.esp
+  Data:
+    Duration: 90
+- BaseEffect: 11A4B6:Skyrim.esm
+  Data:
+    Magnitude: 0.5
+    Duration: 1
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      Perk: 069CFE:Skyrim.esm
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      Perk: 085638:Skyrim.esm
+- BaseEffect: 0083D0:Enderal SE - Gameplay Overhaul.esp
+  Data:
+    Magnitude: 0.4386
+    Duration: 1
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      Perk: 069CFE:Skyrim.esm
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      Perk: 085638:Skyrim.esm
+- BaseEffect: 0083D0:Enderal SE - Gameplay Overhaul.esp
+  Data:
+    Magnitude: 0.3968
+    Duration: 1
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      Perk: 085638:Skyrim.esm
+    ComparisonValue: 1

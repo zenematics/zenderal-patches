@@ -1,0 +1,47 @@
+FormKey: 14479B:Skyrim.esm
+EditorID: _00ETraderSpellBooksLevelD
+ChanceNone: 0.15
+Flags:
+- CalculateFromAllLevelsLessThanOrEqualPlayer
+- CalculateForEachItemInCount
+Entries:
+- Data:
+    Level: 15
+    Reference: 0F7698:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 12E14B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 12E14F:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 12E154:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 12E16A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 12E17C:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 135725:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 01EFD7:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 01FEBD:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 008404:Enderal SE - Gameplay Overhaul.esp
+    Count: 1

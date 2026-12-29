@@ -1,0 +1,25 @@
+FormKey: 000BA7:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_BladestaffTrail_FireBarrierHazard
+Version2: 9
+ObjectBounds:
+  First: -100, -86, -16
+  Second: 99, 145, 51
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: Fire
+  - Language: Chinese
+    String: 火焰
+  - Language: Korean
+    String: 불
+Model:
+  File: Magic\FireWallFX01.nif
+  Data: 0x0200000005000000020000006C6AC81F6464730038973CEA5BA4486E64647300582C5533A4BB0FE86464730038973CEA671520AE64647300582C5533ED8386016464730038973CEA0400000003000000
+Limit: 10
+Radius: 3
+Lifetime: 3
+TargetInterval: 0.3
+Flags:
+- AlignToImpactNormal
+Sound: 03E764:Skyrim.esm

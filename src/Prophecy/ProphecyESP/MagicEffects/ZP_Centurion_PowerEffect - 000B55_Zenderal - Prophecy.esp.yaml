@@ -19,15 +19,12 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: ActivateSound
       Object: 000B75:Zenderal - Prophecy.esp
-    - MutagenObjectType: ScriptObjectProperty
-      Name: Destroyed
-      Object: 000B91:Zenderal - Prophecy.esp
-    - MutagenObjectType: ScriptObjectProperty
-      Name: SpareParts
-      Object: 0773ED:Skyrim.esm
-    - MutagenObjectType: ScriptIntProperty
-      Name: RebuildCost
-      Data: 30
+    - MutagenObjectType: ScriptFloatProperty
+      Name: BatteryCost
+      Data: 100
+    - MutagenObjectType: ScriptFloatProperty
+      Name: BatterySeconds
+      Data: 300
 Name:
   TargetLanguage: English
   Value: Starling Power Armor

@@ -20,18 +20,10 @@ Effects:
   Conditions:
   - MutagenObjectType: ConditionFloat
     CompareOperator: GreaterThanOrEqualTo
-    Flags:
-    - OR
     Data:
       MutagenObjectType: GetActorValueConditionData
       ActorValue: Magicka
     ComparisonValue: 35
-  - MutagenObjectType: ConditionFloat
-    CompareOperator: GreaterThanOrEqualTo
-    Data:
-      MutagenObjectType: GetGlobalValueConditionData
-      Global: 000B84:Zenderal - Prophecy.esp
-    ComparisonValue: 4
 - BaseEffect: 000AE1:Zenderal - Prophecy.esp
   Data:
     Magnitude: 35
@@ -42,43 +34,21 @@ Effects:
       MutagenObjectType: GetActorValueConditionData
       ActorValue: Magicka
     ComparisonValue: 35
-  - MutagenObjectType: ConditionFloat
-    CompareOperator: LessThan
-    Data:
-      MutagenObjectType: GetGlobalValueConditionData
-      Global: 000B84:Zenderal - Prophecy.esp
-    ComparisonValue: 4
 - BaseEffect: 000AE5:Zenderal - Prophecy.esp
   Data: {}
   Conditions:
   - MutagenObjectType: ConditionFloat
     CompareOperator: GreaterThanOrEqualTo
-    Flags:
-    - OR
     Data:
       MutagenObjectType: GetActorValueConditionData
       ActorValue: Magicka
     ComparisonValue: 35
-  - MutagenObjectType: ConditionFloat
-    CompareOperator: GreaterThanOrEqualTo
-    Data:
-      MutagenObjectType: GetGlobalValueConditionData
-      Global: 000B84:Zenderal - Prophecy.esp
-    ComparisonValue: 4
 - BaseEffect: 000B05:Zenderal - Prophecy.esp
   Data: {}
   Conditions:
   - MutagenObjectType: ConditionFloat
     CompareOperator: GreaterThanOrEqualTo
-    Flags:
-    - OR
     Data:
       MutagenObjectType: GetActorValueConditionData
       ActorValue: Magicka
     ComparisonValue: 35
-  - MutagenObjectType: ConditionFloat
-    CompareOperator: GreaterThanOrEqualTo
-    Data:
-      MutagenObjectType: GetGlobalValueConditionData
-      Global: 000B84:Zenderal - Prophecy.esp
-    ComparisonValue: 4

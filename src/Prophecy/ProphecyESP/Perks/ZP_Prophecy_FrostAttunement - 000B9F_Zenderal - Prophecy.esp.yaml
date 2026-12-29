@@ -1,0 +1,16 @@
+FormKey: 000B9F:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_FrostAttunement
+Description:
+  TargetLanguage: English
+  Value: 'You can attune the Arcane Bladestaff to frost (the Attune power, or the Mid stance): its first two light attacks cast ice spikes and its power attack a heavier one, repeated. The talents of the frost, one after another, open the rest of its moveset.'
+Name:
+  TargetLanguage: English
+  Value: 'Frost Attunement'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000B9D:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

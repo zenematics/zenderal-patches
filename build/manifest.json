@@ -14,7 +14,7 @@
       ]
     },
     {
-      "$comment": "All magic compatibility/balance patches for the list in ONE plugin. Currently: Apocalypse cost-ladder repricing (175 player-spell overrides, ManualCostCalc + hand BaseCost onto the EGO ladder); weapon-enchantment x2 (30 ENCH overrides, regenerate with src/MagicPatches/tools/08-scale-weapon-enchants.py). Regenerate the overrides with src/MagicPatches/tools/01-apocalypse-cost-ladder.ps1; the pricing table it applies is committed next to it.",
+      "$comment": "All magic compatibility/balance patches for the list in ONE plugin. What it covers, the load order and the regeneration order: arch-docs/patches/MagicPatches.md, Current summary.",
       "name": "Zenderal - Magic Patches",
       "archiveName": "Zenderal - Magic Patches",
       "fomod": false,
@@ -26,6 +26,24 @@
         {
           "yamlSource": "src/MagicPatches/MagicPatchesESP",
           "dest": "Zenderal - Magic Patches.esp"
+        }
+      ],
+      "files": [
+        {
+          "from": "src/MagicPatches/spid/Zenderal - Myths and Legends Tomes_DISTR.ini",
+          "to": ""
+        }
+      ]
+    },
+    {
+      "$comment": "Fits the three Master Tomes quest mods to the list: shops, rewards, Isra's door in the Undercity market. Load after Zenderal - Pathless Hand.esp. See arch-docs/patches/MasterTomesPatch.md.",
+      "name": "Zenderal - Master Tomes Patch",
+      "archiveName": "Zenderal - Master Tomes Patch",
+      "fomod": false,
+      "plugins": [
+        {
+          "yamlSource": "src/MasterTomesPatch/MasterTomesPatchESP",
+          "dest": "Zenderal - Master Tomes Patch.esp"
         }
       ]
     },

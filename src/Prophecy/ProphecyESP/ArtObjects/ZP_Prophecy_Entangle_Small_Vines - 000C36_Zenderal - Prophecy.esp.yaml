@@ -1,0 +1,10 @@
+FormKey: 000C36:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Entangle_Small_Vines
+ObjectBounds:
+  First: -27, -29, -6
+  Second: 28, 29, 48
+Model:
+  File: Zenderal\Prophecy\EntangleS.nif
+  Data: 0x020000000000000000000000
+Type:
+- MagicCasting

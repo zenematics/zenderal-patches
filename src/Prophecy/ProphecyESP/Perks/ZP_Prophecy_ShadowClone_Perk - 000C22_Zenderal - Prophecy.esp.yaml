@@ -1,0 +1,23 @@
+FormKey: 000C22:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_ShadowClone_Perk
+SkyrimMajorRecordFlags:
+- NotPlayable
+Name:
+  TargetLanguage: English
+  Value: Shadow Clone
+Description:
+  TargetLanguage: English
+  Value: A shadow clone's own blows are smoke.
+NumRanks: 1
+Hidden: True
+Effects:
+- MutagenObjectType: PerkEntryPointModifyValue
+  EntryPoint: ModAttackDamage
+  PerkConditionTabCount: 3
+  Modification: Multiply
+  Value: 0.0
+- MutagenObjectType: PerkEntryPointModifyValue
+  EntryPoint: ModSpellMagnitude
+  PerkConditionTabCount: 3
+  Modification: Multiply
+  Value: 0.0

@@ -39,7 +39,7 @@ AIData:
   Attack: 800
 Packages:
 - 000808:Zenderal - Pathless Hand.esp
-- 09361E:Skyrim.esm
+- 0009DE:Zenderal - Pathless Hand.esp
 Class: 042DC6:Skyrim.esm
 Name:
   TargetLanguage: English

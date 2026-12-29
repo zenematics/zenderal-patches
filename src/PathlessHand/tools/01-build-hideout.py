@@ -6,9 +6,10 @@ Writes src/PathlessHand/PathlessHandESP/ from scratch (every record folder it ow
     every object and its navmesh, tools/penny.py), re-dressed for the guild: Halfcrown's booth, two vendor chests,
     the gates and the cast are added (curator 2026-11-20: the first build, SureAI's unused Apothecarii wing
     0D8E1B dressed by hand, "makes no sense"; that wing is untouched again).
-  - the way in: the dead load door 0CC545 in the Undercity Marketplace (RAO's header, the winner) and the Penny's
-    copy of the Bee's door get teleports to each other. The drinks stall in front of 0CC545 is opened (its counter,
-    front planks and two "Closed!" signs disabled: the door could not be reached without collision off).
+  - the way in (curator 2026-12-27): the dead load door 002C83 in Undercity Cut Content's Old Marketplace, at the
+    bottom of the steps behind its archway, and the Penny's copy of the Bee's door get teleports to each other. Brakk
+    stands in the archway. Until then it was the Marketplace's 0CC545, the back door of a drinks stall this plugin
+    opened; that cell is no longer touched.
   - the guild faction (ranks), the fence's and the bar's vendor factions, the Penny's location, quest PH00_Hideout
     (daily fence restock, gates, the standing dialogue from dialogue/lines.csv rows PH00), six NPCs (Traits templates
     on Enderal NPCs as placeholder faces), and their outfits: our own records on Master Thief Armor's files (FafnyB,
@@ -40,7 +41,8 @@ BASE = os.path.join(REPO, 'reference', 'base-2.1.4.4')
 MODS = os.path.join(REPO, 'reference', 'mods')
 PLUGIN = 'Zenderal - Pathless Hand.esp'
 RAO = 'Reverb and Ambiance Overhaul - Enderal.esp'
-MASTERS = ['Skyrim.esm', 'Update.esm', 'Enderal - Forgotten Stories.esm', RAO]
+UCC = 'UndercityCutContent.esp'             # Undercity Cut Content (Enderal Nexus 542, dnn00): the Old Marketplace
+MASTERS = ['Skyrim.esm', 'Update.esm', 'Enderal - Forgotten Stories.esm', RAO, UCC]
 GENERATED = ['SoundMarkers', 'Cells', 'DialogBranches', 'DialogTopics', 'Factions', 'Globals', 'Locations', 'Npcs', 'Outfits', 'Quests',
              'Packages', 'Scenes', 'MiscItems', 'FormLists', 'Spells', 'MagicEffects', 'NavigationMeshInfoMaps',
              'ArmorAddons', 'Armors', 'TextureSets', 'Containers', 'Keys', 'Scrolls', 'ObjectEffects', 'LeveledItems',
@@ -54,16 +56,22 @@ ID = {
     'GuildFaction': 0x800, 'FenceVendor': 0x801, 'BarVendor': 0x802, 'Location': 0x803, 'Quest': 0x804,
     'TrialDone': 0x805,
     'PennyCell': 0x806, 'PennyNavmesh': 0x807, 'PkgTilda': 0x808, 'PkgGuard': 0x809,
-    'PkgBrakkAside': 0x80A,     # 2026-11-21: Brakk holds beside the door once the player is expected or a member
-    'BrakkAside': 0x8A6,        # its XMarkerHeading in the Marketplace
-    'StallNavmesh': 0x8A7,      # the navmesh island on the stall floor Brakk walks on (SureAI's mesh stops at the stall)
+    'PkgBrakkAside': 0x80A,     # 2026-11-21: Brakk holds beside the way in once the player is expected or a member
+    # 2026-12-27, the way in moved to the Old Marketplace: everything placed there has new IDs (a save keeps a placed ref
+    # where an earlier build had it). Retired, never reuse: 0x8A6 (his old aside marker), 0x8A7 (the stall's navmesh),
+    # 0x8A8 (the old ambush marker), 0x8C8-0x8CA (the old gang)
+    'PkgBrakkFront': 0x8F4,     # he holds at BrakkFront (a marker: his "editor location" in an old save is the stall)
+    'BrakkFront': 0x8EA, 'BrakkAside': 0x8EB,          # XMarkerHeadings: in the archway, and beside it
+    'DoorLantern': 0x8F0, 'DoorLight': 0x8F1, 'StepsLantern': 0x8F2, 'StepsLight': 0x8F3,
     'OdoChest': 0x8CB, 'TildaChest': 0x8CC,   # 2026-11-28: the shops' own containers (PH_MerchantOdo / Tilda)
     'OdoStockList': 0x8E6, 'TildaStockList': 0x8E7,   # and their daily restock, use-all leveled lists
-    'AmbushMarker': 0x8A8,      # 2026-11-21: XMarkerHeading where the thug steps out (the curator's spot)
-    # the gang waiting there (initially disabled). Moved to the second spot under new IDs (0x8A9-0x8AB retired, never
-    # reuse): they had been enabled and had walked about in test saves, which keep an actor where it last stood
-    'ThugRef1': 0x8C8, 'ThugRef2': 0x8C9, 'ThugRef3': 0x8CA,
+    'AmbushMarker': 0x8EC,      # XMarkerHeading where the thug steps out
+    # the gang waiting there (initially disabled); every move of the spot takes new IDs (0x8A9-0x8AB, 0x8C8-0x8CA
+    # retired, never reuse): they had been enabled and had walked about in saves, which keep an actor where it last stood
+    'ThugRef1': 0x8ED, 'ThugRef2': 0x8EE, 'ThugRef3': 0x8EF,
     'Appointment': 0x985,       # written by phase3_intro (the intro's visit opens the gates)
+    # 2026-12-08: the cast's sit and sandbox packages without ObserveCombatBehavior (see no_spectate)
+    'PkgCastSit': 0x9DD, 'PkgCastSandbox': 0x9DE,
 }
 # the copied objects of the Penny (The False Dog: 0xC00-0xDC1 on 2026-11-21); 0xE00-0xE7F is the Penny Ring's
 # (tools/fightclub.py, 2026-11-30), 0xE80+ phase 5's, 0xF00-0xF7F the Penny Ring's room (tools/ringroom.py and
@@ -158,6 +166,24 @@ SET_BONUS = [  # (SPEL, description, effects), held while 2, 3, 4, 5 pieces are 
     (0x8E2, 'You move more quietly. Prices are <10>% better.', [(MUFFLE, 0.5), (PRICES, 10)]),
 ]
 SET_LIST, SET_BONUS_LIST, SET_COUNT = 0x8E3, 0x8E4, 0x8E5
+# What Odo asks per piece (curator 2026-12-08: "250 per piece"). An enchanted item's gold value is its own Value plus
+# its enchantment's cost (SkyrimSE.exe 1.7.104, InventoryEntryData::GetValue ID 15995: constant-effect enchantments
+# add MagicItem::CalculateCost ID 11321, which returns the stored cost when NoAutoCalc is set and the effects' summed
+# cost otherwise). So the enchantments carry NoAutoCalc at cost 0 and each piece's Value is the price divided by the
+# barter factor fBarterMax - (fBarterMax - fBarterMin) * Speech / 100 (EGO's GMSTs) at the player's starting Speech
+# (5, EGO's Player 000007): the asking price at the start, lower with Speech, barter perks and the set's own bonuses.
+SHOP_PRICE, START_SPEECH = 250, 5
+
+
+def shop_value():
+    def gmst(edid, local):
+        s = read(os.path.join(MODS, 'EGO', 'GameSettings', f'{edid} - {local}_Skyrim.esm.yaml'))
+        return float(re.search(r'^Data: ([0-9.]+)', s, re.M).group(1))
+    hi, lo = gmst('fBarterMax', '0C27BF'), gmst('fBarterMin', '0C27C0')
+    factor = hi - (hi - lo) * START_SPEECH / 100
+    value = round(SHOP_PRICE / factor)
+    assert abs(value * factor - SHOP_PRICE) < factor, (value, factor)
+    return value
 PKG_SIT = '0DD723' + SK                    # _DefaultSitLinkedRef
 # Ambient packages only. Until 2026-11-20 the cast stood on _DefaultHoldPositionEditorLoc128 0B8178, a combat
 # override package (Weapon Drawn, no interrupt flags: no hellos, no idle chatter); Tilda, Odo and Benno offered no
@@ -169,23 +195,21 @@ TILDA_PKG_SRC = '_00E_UC0_SaamuLeaning10x23 - 10D2F9_Skyrim.esm.yaml'
 # sandbox's interrupt flags), so they stay on their spot and still greet and talk
 GUARD_PKG_SRC = '_DefaultHoldPositionEditorLoc128 - 0B8178_Skyrim.esm.yaml'
 
-MARKET = 'UndercityBarracks2'                       # 0813CC, Undercity Marketplace
-MARKET_FK = '0813CC' + SK
-MARKET_DOOR = '0CC545' + SK                         # dead load door A (north stalls); B is 0CC546
-# the drinks stall in front of 0CC545: its counter (BarRight01/BarLeft01 + 5 BarStraight01), the two vertical
-# scaffold planks forming its front below the counter, and its two "Closed!" signs. Disabled: the stall stands open.
-STALL_REFS = ['0CC03C', '0CC03D', '0CC03E', '0CC03F', '0CC040', '0CC041', '0CC042', '0CC52C', '0CC52D', '0EEDA4', '0EEDA5']
+MARKET = 'dnnUndercityMarket'                       # 0029C9, Undercity Cut Content's Undercity, Old Marketplace
+MARKET_FK = '0029C9:' + UCC
+MARKET_ROOT = os.path.join(MODS, 'UndercityCutContent')
+MARKET_DOOR = '002C83:' + UCC                       # RiftenRWDoorLoad01 without a teleport, flagged Inaccessible
 ARRIVAL = 64                                        # units in front of a load door (Enderal's: 40-55, local +Y)
 
 # placeholder faces (Traits templates), voice types come with them; replaced by RaceMenu presets later
 CAST = {
     # name: (template, display name, rank, outfit, packages, AI confidence, vendor faction)
-    'Halfcrown': ('095DA9' + SK, 'Maren Vosk', 4, 'leader', [PKG_SIT, PKG_SANDBOX], 'Brave', None),
-    'Odo': ('0DD714' + SK, 'Odo Scales', 2, 'member', [PKG_SIT, PKG_SANDBOX], 'Cowardly', 'FenceVendor'),
-    'Benno': ('0E03EF' + SK, 'Old Benno Greywick', 3, 'member', [PKG_SIT, PKG_SANDBOX], 'Cautious', None),
-    'Brakk': ('0A1552' + SK, 'Brakk Ironjaw', 1, 'twins', ['PkgBrakkAside', 'PkgGuard'], 'Foolhardy', None),
+    'Halfcrown': ('095DA9' + SK, 'Maren Vosk', 4, 'leader', ['PkgCastSit', 'PkgCastSandbox'], 'Brave', None),
+    'Odo': ('0DD714' + SK, 'Odo Scales', 2, 'member', ['PkgCastSit', 'PkgCastSandbox'], 'Cowardly', 'FenceVendor'),
+    'Benno': ('0E03EF' + SK, 'Old Benno Greywick', 3, 'member', ['PkgCastSit', 'PkgCastSandbox'], 'Cautious', None),
+    'Brakk': ('0A1552' + SK, 'Brakk Ironjaw', 1, 'twins', ['PkgBrakkAside', 'PkgBrakkFront'], 'Foolhardy', None),
     'Bram': ('0A1552' + SK, 'Bram Ironjaw', 1, 'twins', ['PkgGuard'], 'Foolhardy', None),
-    'Tilda': ('103256' + SK, 'Tilda Tapwell', 2, 'member', ['PkgTilda', PKG_SANDBOX], 'Cautious', 'BarVendor'),
+    'Tilda': ('103256' + SK, 'Tilda Tapwell', 2, 'member', ['PkgTilda', 'PkgCastSandbox'], 'Cautious', 'BarVendor'),
 }
 RANKS = ['Footpad', 'Cutpurse', 'Shadow', 'Fingers', 'Ghost']
 
@@ -241,6 +265,21 @@ BOOTH = (1680.0, -975.0)
 # the lantern on her table, at the table's south end (curator 2026-11-28: it stood in the middle). CommonTable02 turned
 # 90 degrees runs 85 each way along Y; the lantern is 9 wide, so 68 leaves it 8 from the edge. Its light moves with it.
 BOOTH_LANTERN_Y = -68.0
+# Getting up from the booth (curator 2026-12-27: "he struggles to walk out without getting stuck on the chair"). His
+# chair, CommonChair01L, only opens on the sitter's left (its record disables Front and Right), and Chair_LeftExit's root
+# motion puts him 52 to that side: at y -873, between the chair (its edge at y -906) and the False Dog's wall shelf, whose
+# board and books stand out to y -864 at chest height. 44 units, and a character is 44 wide (skeleton BBX 22). So the
+# two shelves and what is on them stand SHELF_SHIFT along the same wall, by the door: 68 clear to the wall there.
+# (base EditorID, exact source position); order = new FormIDs SHELF_REFS + index, never reorder.
+SHELF_SHIFT = -110.0
+SHELF_REFS = 0x8F5          # 0x8F5-0x8FA
+SHELF = [('RTWallShelf01', (1558.4302, -830.3149, -115.05898)), ('RTWallShelf01', (1558.4302, -830.3149, -62.779926)),
+         ('_00E_BookStackTowerSmall', (1519.3871, -846.695, -58.523678)),
+         ('_00E_BookStack13', (1562.1427, -853.3316, -128.60568)),
+         ('_00E_BookStack12', (1569.9797, -844.2675, -76.27119)),
+         ('_00E_BitterbrandWine', (1542.4896, -847.49945, -113.17163))]
+SHELF_HALF, SHELF_FRONT, WALL_FACE = 65.0, -864.0, -838.0       # measured on the winning meshes at body height
+CHAIR_EXIT, CHAIR_HALF, BODY_HALF = 52.09, 19.0, 22.0
 PENNY_SETDOWN = (40.0, -45.0)        # (forward, right) from the Penny arrival, on the landing: where Ostric is set down
 # The show (ninth round, curator: a bard and dancing girls). The False Dog's dance floor is still fenced by its four
 # avoid walls (collision layer 34, x 168-414, y -404 to -241, so others walk round it): the two dancers take its own
@@ -275,8 +314,8 @@ BEE_ROLES = {
     'boothdoor': '0E5E3E' + SK,     # the inner room's door: locked by script (its Adept lock dropped)
 }
 
-# cast positions: (x, y, z, facing degrees, linked ref key). Brakk stands OUTSIDE, at the Marketplace door
-# (curator 2026-11-21): placed by cells() next to the open stall, in the Marketplace.
+# cast positions: (x, y, z, facing degrees, linked ref key). Brakk stands OUTSIDE (curator 2026-11-21): placed by
+# cells() in the Old Marketplace's archway.
 CAST_AT = {
     'Bram': (1270, -930, FLOOR, 0, None),              # the antechamber, before Halfcrown's door; faces the corridor
     'Halfcrown': (BOOTH[0] + 50, BOOTH[1], FLOOR, 270, 'halfchair'),
@@ -284,18 +323,27 @@ CAST_AT = {
     'Tilda': (917.5, -3.1, FLOOR, 0, None),            # at Samuu's marker by the bar
     'Odo': (396.7, -63.4, FLOOR, 90, 'odolean'),       # the fence's corner
 }
-# Brakk inside the stall, in door coordinates (a = out from the door along its facing, b = across, + toward the stall's
-# north wall): he blocks the door at BRAKK_AT, steps to BRAKK_ASIDE once the player is expected. The stall is open
-# floor at the door's height, 245 deep to the (disabled) counter, its side walls at b -193 / +184; the door is 138
-# wide. SureAI's navmesh starts 304 out, so the stall gets its own island, STALL_NAV (a, b corners; two triangles).
-BRAKK_AT = (50.0, 0.0)
-BRAKK_ASIDE = (60.0, -115.0)
-STALL_NAV = (20.0, 110.0, -150.0, 40.0)        # a min, a max, b min, b max
-# the thugs' spot, the curator's pick read with player.getpos in game (ninth round, second pick; the first was 1792.59,
-# -180.69 near Zorkban and Sons): on SureAI's navmesh 3842 units south-west of the Penny's door, about 1220 in from the
-# Marketplace's entrance from the Barracks (0CF102), on the way to the door. The gang's leader stands on it;
-# PH_IntroQuest starts his scene once the player is within 700 of him
-AMBUSH_SPOT = (-532.56, -850.68, -568.22)
+# The way in, in door coordinates (a = out from door 002C83 along its facing, b = across, + to the left of someone
+# walking in). Measured on the winning meshes (RTMausoleum01, RTSouthGate01) and the mod's navmesh, which runs unbroken
+# from the market through the archway and down to the door: a landing at the door (z -1107, a 30-180, walls at b -150
+# and +150), steps up to z -775 (a 180-500), a dark room (a 500-640, b -230 to +200), and the archway's alcove
+# (a 700-910) with a candle table (777, -120), a Rhalaim leaning at (840, -177) and a Dust Pit poster (794, 134).
+# Brakk (curator 2026-12-27: "stand out front here") blocks the archway's mouth, then steps out beside its pillar on
+# the poster's side once the player is expected.
+BRAKK_AT = (900.0, 0.0)
+BRAKK_ASIDE = (980.0, 150.0)
+# a lantern on the floor by the door and one at the head of the steps, off the navmesh, against the wall: everything
+# behind the archway was black in the curator's screenshot. (key, light key, a, b, floor z, the light's a, b)
+LANTERN, LANTERN_LIGHT = '02D847' + SK, '07B8C5' + SK          # CandleLanternwithCandle01, _00E_CandleWarmFlickerNS (r 256)
+LANTERNS = [('DoorLantern', 'DoorLight', 85.0, -134.0, -1103.6, 95.0, -95.0),
+            ('StepsLantern', 'StepsLight', 600.0, -140.0, -775.0, 590.0, -100.0)]
+LANTERN_LIGHT_UP = 75.0
+# the thugs' spot on the way from the Town Hall Square's door (arriving at -1725, -2024) to the archway: the open floor
+# before the slope down to it, 171 clear on all sides, 1040 from the arrival and 1100 from the archway, so the leader's
+# scene (within 700) starts neither at the load door nor under Brakk's nose. (Until 2026-12-27 the curator's spot in the
+# Marketplace, -532.56, -850.68.) The gang's leader stands on it; they face the way the player comes.
+AMBUSH_SPOT = (-1451.0, -3024.0, -551.0)
+AMBUSH_FACING = (-1724.8, -2023.6)
 # the gang (ninth round, curator: "make him already be there", and more than one): placed, initially disabled, enabled by
 # PH_IntroQuest when the escort starts. (forward, right) from AMBUSH_SPOT along the marker's facing: the clear spots
 # nearest the leader (navmesh all round within 40)
@@ -423,8 +471,7 @@ def arrival(door_text, nav, require_nav=True):
     """Where the player appears when coming out of this door: ARRIVAL units along its local +Y, facing the same way,
     at the navmesh's height there (a door's origin need not be at floor level: the False Dog's is 23 units under its
     landing, and an arrival at the door's height left Ostric below the navmesh, unable to walk, 2026-11-21).
-    require_nav=False for door 0CC545: it is the back door of a covered drinks stall, and SureAI's navmesh stops at the
-    stall's counter 245 units in front of it (measured 2026-11-20), so its arrival lies behind the counter, off-mesh."""
+    require_nav=False: a door with no navmesh in front of it (none now; the old way in, a stall's back door, was one)."""
     pos = vec(re.search(r'^    Position: (.*)$', door_text, re.M).group(1))
     rot = re.search(r'^    Rotation: (.*)$', door_text, re.M)
     rz = vec(rot.group(1))[2] if rot else 0.0
@@ -501,7 +548,75 @@ def armor_sets(ids, defined):
     copied = {}                                   # source FormKey -> ours, shared across outfits of one mod
     for outfit, (mod, pieces) in ARMOR_SETS.items():
         outfits[outfit] = armor_set(ids, defined, mod, pieces, copied, playable=outfit in SHOP_SETS)
+    print(f'  Outfits: {len(SWAPS["moved"])} texture swaps moved onto the part they name, {len(SWAPS["dropped"])} dropped '
+          f'({", ".join(sorted({n for _, n in SWAPS["dropped"]})) or "-"}: not in the installed mesh)')
     return outfits
+
+
+# the installed mods the outfits' meshes come from (MO2 folder names)
+ARMOR_MODS = ['Master Thief Armor', 'Gorm HDT-SMP Armor', 'Wayrest Sellsword Set']
+_PARTS, SWAPS = {}, {'moved': [], 'dropped': []}
+
+
+def mesh_parts(rel):
+    """The part names of an installed mesh in the order a texture swap counts them, or None if no list mod ships it.
+    Asserts that scene order and block order agree (then there is no doubt about the count)."""
+    if rel not in _PARTS:
+        with open(os.path.join(REPO, '.claude', 'config', 'tools.json'), encoding='utf-8') as f:
+            list_mods = json.load(f)['modsDir']
+        sys.path.insert(0, os.path.join(REPO, 'src', 'StingAndRise', 'tools'))
+        import nifse
+        hits = [p for p in (os.path.join(list_mods, m, 'meshes', *rel.split('\\')) for m in ARMOR_MODS) if os.path.exists(p)]
+        assert len(hits) < 2, hits
+        if not hits:
+            _PARTS[rel] = None
+            return None
+        with open(hits[0], 'rb') as f:
+            n = nifse.Nif(f.read())
+        shapes = ('BSTriShape', 'BSDynamicTriShape', 'BSSubIndexTriShape')
+        scene = []
+
+        def walk(i):
+            t = n.btype(i)
+            if t in shapes:
+                scene.append(i)
+            elif 'Node' in t and not t.startswith('bhk'):
+                for c in nifse.node_children(n.blocks[i])[1]:
+                    if c >= 0:
+                        walk(c)
+        walk(0)
+        assert scene == [i for i in range(len(n.blocks)) if n.btype(i) in shapes], rel
+        _PARTS[rel] = [n.string(struct.unpack_from('<I', n.blocks[i], 0)[0]) for i in scene]
+        assert len({p.lower() for p in _PARTS[rel]}) == len(_PARTS[rel]), rel
+    return _PARTS[rel]
+
+
+def number_swaps(text, what):
+    """Every texture swap of the record on the part it NAMES in the installed mesh. The engine goes by the number, and
+    Master Thief's plugin counts for a build of its male jacket with one more part ("Bag Belt"): sleeves and trousers
+    stayed black, the leg knife and a buckle got the leather (found by FatLeoranSignFix's tools/00, 2026-12-27). A swap
+    whose part the mesh does not have is dropped."""
+    def model(m):
+        ind, rel, body = m.group(1), m.group(2), m.group(3)
+        if 'AlternateTextures:' not in body:
+            return m.group(0)
+        parts = mesh_parts(rel)
+        assert parts, (what, rel, 'texture swaps on a mesh that is not installed')
+        lower = [p.lower() for p in parts]             # the plugin writes "boots", the mesh "Boots"
+
+        def swap(q):
+            name, tex, old = q.group(1).strip(), q.group(2), int(q.group(3) or 0)
+            if name.lower() not in lower:
+                SWAPS['dropped'].append((what, name))
+                return ''
+            at = lower.index(name.lower())
+            if at != old:
+                SWAPS['moved'].append((what, name, old, at))
+            return f'{ind}- Name: {name}\n{ind}  NewTexture: {tex}\n' + (f'{ind}  Index: {at}\n' if at else '')
+        items = re.compile(rf'^{ind}- Name: (.+)\n{ind}  NewTexture: (.+)\n(?:{ind}  Index: (\d+)\n)?', re.M)
+        assert len(items.findall(body)) == body.count(f'{ind}- Name: '), (what, rel)
+        return f'{ind}File: {rel}\n' + items.sub(swap, body)
+    return re.sub(r'^( +)File: (.+?\.nif)\n((?:\1.*\n)*)', model, text, flags=re.M | re.I)
 
 
 def thief_piece(local):
@@ -555,7 +670,7 @@ def armor_set(ids, defined, mod, pieces, new, playable=False):
             keep = [ln for ln in blk.splitlines()[1:] if ln[2:] in defined]
             t = t.replace(blk, ('AdditionalRaces:\n' + ''.join(ln + '\n' for ln in keep)) if keep else '')
         new[src_key] = fk(local)
-        write(f'{kind}/{fname(edid, fk(local))}.yaml', t)
+        write(f'{kind}/{fname(edid, fk(local))}.yaml', number_swaps(t, edid))
         return fk(local)
 
     items = []
@@ -582,7 +697,8 @@ def armor_set(ids, defined, mod, pieces, new, playable=False):
                     + f'ObjectEffect: {fk(SET_ENCH[piece][0])}\n' + top_block(s, 'WorldModel')
                     + body + top_block(s, 'Race') + stats['Keywords']
                     + 'Armature:\n' + ''.join(f'- {a}\n' for a in arms)
-                    + stats['Value'] + stats['Weight'] + stats['ArmorRating'])
+                    + f'Value: {shop_value()}\n' + stats['Weight'] + stats['ArmorRating'])     # SHOP_PRICE at Odo's
+            assert stats['Value'].startswith('Value: ')
             assert 'NonPlayable' not in text and 'Clothing' not in text and stats['Keywords'], (src_edid, text)
         else:
             text = (f'FormKey: {fk(local)}\nEditorID: {edid}\nMajorFlags:\n- NonPlayable\n'
@@ -591,7 +707,7 @@ def armor_set(ids, defined, mod, pieces, new, playable=False):
                     + 'Armature:\n' + ''.join(f'- {a}\n' for a in arms)
                     + top_block(s, 'Value') + top_block(s, 'Weight') + top_block(s, 'ArmorRating'))
         assert own not in text, (src_edid, 'still references', own)
-        write(f'Armors/{fname(edid, fk(local))}.yaml', text)
+        write(f'Armors/{fname(edid, fk(local))}.yaml', number_swaps(text, edid))
         items.append(fk(local))
     return items
 
@@ -629,6 +745,9 @@ def shop_set(pieces):
         t = swap(t, 'Name', name_block('The Pathless Hand'))
         cost = 772 * len(fx) // 4                       # the Tracker's 772 for four effects
         t = re.sub(r'^Enchantment(Cost|Amount): \d+$', lambda m: f'Enchantment{m.group(1)}: {cost}', t, flags=re.M)
+        # 2026-12-08: no gold value of its own (SHOP_PRICE): cost fixed at 0, so the piece's Value is its whole value
+        t, n = re.subn(r'^EnchantmentCost: \d+\n', 'Flags:\n- NoAutoCalc\n', t, flags=re.M)     # cost 0 = omitted
+        assert n == 1 and 'Flags:' not in t.replace('Flags:\n- NoAutoCalc', ''), edid
         t = swap(t, 'Effects', effects(fx))
         assert t.count('BaseEffect') == len(fx)
         write(f'ObjectEffects/{fname(edid, fk(local))}.yaml', t)
@@ -736,20 +855,6 @@ def cell_header(text):
     return out.rstrip('\n') + '\n'
 
 
-def disabled(block):
-    """A ref's YAML item with Initially Disabled added."""
-    m = re.search(r'^  MajorRecordFlagsRaw: (\d+)$', block, re.M)
-    if m:
-        block = block.replace(m.group(0), f'  MajorRecordFlagsRaw: {int(m.group(1)) | 0x800}')
-    else:
-        block = re.sub(r'^(  FormKey: .*\n)', r'\1  MajorRecordFlagsRaw: 2048\n', block, count=1, flags=re.M)
-    if '  SkyrimMajorRecordFlags:\n' in block:
-        block = block.replace('  SkyrimMajorRecordFlags:\n', '  SkyrimMajorRecordFlags:\n  - InitiallyDisabled\n', 1)
-    else:
-        block = re.sub(r'^(  Base: )', '  SkyrimMajorRecordFlags:\n  - InitiallyDisabled\n' + r'\1', block, count=1, flags=re.M)
-    return block
-
-
 def with_teleport(block, door, pos, rot):
     tele = f'  TeleportDestination:\n    Door: {door}\n    Position: {pos}\n    Rotation: {rot}\n'
     assert 'TeleportDestination' not in block
@@ -769,21 +874,46 @@ def cell_block_dirs(local):
     return str(local % 10), str((local // 10) % 10)
 
 
+def move_shelf(p, place):
+    """The wall shelves beside Ostric's booth seat, SHELF_SHIFT along their wall (see SHELF). Takes them out of
+    penny.build()'s pulled pieces, so ringroom.apply() sees only its own."""
+    for n, (edid, at) in enumerate(SHELF):
+        hit = [q for q in p['pulled'] if q[0] == edid and math.dist(q[1], at) < 0.5]
+        assert len(hit) == 1, ('shelf piece', edid, at, len(hit))
+        p['pulled'].remove(hit[0])
+        _, (x, y, z), lst, b = hit[0]
+        b = re.sub(r'^  RagdollData: .*\n', '', b, flags=re.M)     # the settled pose of the old place
+        (p['persistent'] if lst == 'Persistent' else p['temporary']).append(
+            place(b, fk(SHELF_REFS + n), (x + SHELF_SHIFT, y, z)))
+    # his way out: from where the chair sets him down, straight to the door, with his body's half width to spare from
+    # the chair, the wall and the shelves' new place
+    chair = next(q for q in PLACED if q[0] == 'guestchair1')
+    door = (1372.0, -952.0)
+    ex, ey = chair[2], chair[3] + CHAIR_EXIT
+    assert ey - (chair[3] + CHAIR_HALF) > BODY_HALF + 8 and WALL_FACE - ey > BODY_HALF + 8, (ex, ey)
+    end = SHELF[0][1][0] + SHELF_SHIFT + SHELF_HALF
+    dx, dy = door[0] - ex, door[1] - ey
+    off = abs(dx * (SHELF_FRONT - ey) - dy * (end - ex)) / math.hypot(dx, dy)
+    assert end < ex - BODY_HALF and off > BODY_HALF + 5, ('the shelf is in his way', end, off)
+    print(f'  Booth: Ostric gets up at {ex:.0f}, {ey:.0f}, {ey - chair[3] - CHAIR_HALF:.0f} from his chair, '
+          f'{WALL_FACE - ey:.0f} from the wall; passes the shelves {off:.0f} off (body {BODY_HALF:.0f})')
+
+
 def cells(npc_keys):
-    """The Penny (a copy of The False Dog), the Marketplace's door and Brakk outside it. Returns (refs, npc_refs,
+    """The Penny (a copy of The False Dog), the Old Marketplace's door and Brakk outside it. Returns (refs, npc_refs,
     arrivals)."""
     global PENNY_CELL_FK, PENNY_DOOR
     ids = Ids(COPY_BASE, COPY_LIMIT)
     import ringroom                                   # the Penny Ring's room east of the back room (2026-12-04)
-    p = penny.build(read, cell_file, BASE, fk, ids.take, ID['PennyCell'], ID['PennyNavmesh'], pull=ringroom.PULL)
+    p = penny.build(read, cell_file, BASE, fk, ids.take, ID['PennyCell'], ID['PennyNavmesh'],
+                    pull=ringroom.PULL + SHELF)
+    move_shelf(p, ringroom.place)
     ringroom.apply(p, fk)
     PENNY_CELL_FK, PENNY_DOOR = fk(ID['PennyCell']), p['door']
     nav = navmesh('NavigationMeshes:\n' + p['navmesh'])
-    base_market_sk = read(cell_file(os.path.join(BASE, 'Skyrim'), MARKET))
-    market_nav = navmesh(base_market_sk)
-    market_hdr_text, market_src = winner_cell_text(MARKET, [os.path.join(BASE, 'Skyrim'), os.path.join(BASE, 'EnderalFS'),
-                                                            os.path.join(MODS, 'KataHiddenPowers'), os.path.join(MODS, 'RAO')])
-    assert os.sep + 'RAO' + os.sep in market_src, market_src
+    market_src = cell_file(MARKET_ROOT, MARKET)          # no other plugin of the list masters Undercity Cut Content
+    market_text = read(market_src)
+    market_nav = navmesh(market_text)
 
     refs = {k: fk(v) for k, v in REF_IDS.items()}
     for role, bee in BEE_ROLES.items():
@@ -791,13 +921,12 @@ def cells(npc_keys):
     refs['penny_door'] = p['door']
     npc_refs = {k: fk(NPC_REF_IDS[k]) for k in npc_keys}
 
-    # the doors: the Marketplace's dead door <-> the Penny's copy of the Bee's door
-    market_door = ref_block(base_market_sk, MARKET_DOOR)
-    for root in (os.path.join(BASE, 'EnderalFS'), os.path.join(MODS, 'KataHiddenPowers'), os.path.join(MODS, 'RAO')):
-        f = cell_file(root, MARKET)
-        assert not f or MARKET_DOOR not in read(f), ('a later plugin overrides the Marketplace door', f)
-        for k in STALL_REFS:
-            assert not f or f'{k}{SK}' not in read(f), ('a later plugin overrides a stall ref', f, k)
+    # the doors: the Old Marketplace's dead door <-> the Penny's copy of the Bee's door
+    market_door = ref_block(market_text, MARKET_DOOR)
+    # a temporary ref flagged Inaccessible (0x100): a load door is persistent (0x400) and can be used
+    market_door, n = re.subn(r'^  MajorRecordFlagsRaw: 256\n  SkyrimMajorRecordFlags:\n  - 0x100\n',
+                             '  MajorRecordFlagsRaw: 1024\n  SkyrimMajorRecordFlags:\n  - 0x400\n', market_door, flags=re.M)
+    assert n == 1, market_door
     door_block = re.sub(r'^  TeleportDestination:\n(?:    .*\n)+', '', p['door_block'], count=1, flags=re.M)
     p_pos, p_rot = penny.SRC_ARRIVAL                                           # arriving in the Penny: Enderal's spot
     px, py, pz = vec(p_pos)
@@ -805,7 +934,7 @@ def cells(npc_keys):
     assert h is not None and abs(h - pz) < 2.0, ('the Penny arrival is not on its navmesh', p_pos, h)
     calc, _ = arrival(door_block, nav)
     assert math.dist(vec(calc), (px, py, pz)) < 32.0, ('the computed arrival strays from Enderal\'s', calc, p_pos)
-    m_pos, m_rot = arrival(market_door, market_nav, require_nav=False)         # arriving in the Marketplace (the open stall)
+    m_pos, m_rot = arrival(market_door, market_nav)                            # arriving in the Old Marketplace
     penny_door_out = with_teleport(door_block, MARKET_DOOR, m_pos, m_rot)
     market_door_out = with_teleport(market_door, p['door'], p_pos, p_rot)
 
@@ -862,7 +991,7 @@ def cells(npc_keys):
     door_xy = vec(p_pos)
     for key in npc_keys:
         if key == 'Brakk':
-            continue                                   # outside, in the Marketplace (below)
+            continue                                   # outside, in the Old Marketplace (below)
         x, y, z, face, link = CAST_AT[key]
         assert on_navmesh(nav, x, y, z, dz=40), ('NPC off the navmesh', key)
         if face is None:
@@ -904,76 +1033,52 @@ def cells(npc_keys):
           header + 'NavigationMeshes:\n' + p['navmesh'] + 'Persistent:\n' + ''.join(pers) + 'Temporary:\n' + ''.join(temp))
     navi_text = penny.navi(FS, p['navm'], p['door'], PENNY_CELL_FK, p['centre'])
 
-    # Brakk blocks the door (curator 2026-11-21: "if looking at the entrance door, he should be stood in front of it
-    # and then move to the side once Ostric's dialog with him is finished"): BRAKK_AT inside the stall, facing the
-    # market, then BRAKK_ASIDE, an XMarkerHeading his PH_BrakkAside package holds him at. Both stand on our own navmesh
-    # island over the stall floor (STALL_NAV): an actor off the navmesh does not walk, and SureAI's starts at the
-    # stall's front, 304 units out (the first build put Brakk there, which read as nowhere near the door).
+    write(f'NavigationMeshInfoMaps/000802_{FS}.yaml', navi_text)
+
+    # Brakk in the archway: BRAKK_AT, facing the market, then BRAKK_ASIDE (PH_BrakkFront / PH_BrakkAside hold him at the
+    # two markers). All of it on the mod's own navmesh, so he walks back to his post after a fight or a shove
     mpos = vec(re.search(r'^    Position: (.*)$', market_door, re.M).group(1))
     mrz = vec(re.search(r'^    Rotation: (.*)$', market_door, re.M).group(1))[2]
     dfx, dfy = math.sin(mrz), math.cos(mrz)
 
-    def stall_xy(a, b):                                # door coordinates -> world; +b toward the stall's north wall
+    def door_xy_of(a, b):                              # door coordinates -> world
         return mpos[0] + a * dfx + b * dfy, mpos[1] + a * dfy - b * dfx
 
-    a0, a1, b0, b1 = STALL_NAV
-    corners = [stall_xy(a, b) for a, b in ((a0, b0), (a1, b0), (a1, b1), (a0, b1))]
-    for k in range(5):                                 # nowhere over SureAI's mesh (it would be a second floor there)
-        for j in range(5):
-            x, y = stall_xy(a0 + (a1 - a0) * k / 4, b0 + (b1 - b0) * j / 4)
-            assert nav_height(market_nav, x, y, mpos[2], dz=200) is None, ('stall navmesh over SureAI\'s', x, y)
-    cross = ((corners[1][0] - corners[0][0]) * (corners[2][1] - corners[0][1])
-             - (corners[1][1] - corners[0][1]) * (corners[2][0] - corners[0][0]))
-    tris = [(0, 1, 2), (0, 2, 3)] if cross > 0 else [(0, 2, 1), (0, 3, 2)]     # counter-clockwise, as SureAI's
-    shared = {}
-    for ti, t in enumerate(tris):
-        for e in range(3):
-            shared.setdefault(frozenset((t[e], t[(e + 1) % 3])), []).append(ti)
-    nav_lines = [f'- FormKey: {fk(ID["StallNavmesh"])}', '  Version2: 5', '  Data:', '    Parent:',
-                 '      MutagenObjectType: CellNavmeshParent', f'      Parent: {MARKET_FK}', '    Vertices:']
-    nav_lines += [f'    - {x:.4f}, {y:.4f}, {mpos[2]:.4f}' for x, y in corners]
-    nav_lines.append('    Triangles:')
-    for ti, t in enumerate(tris):
-        nav_lines.append('    - Vertices: %d, %d, %d' % t)
-        for e, name in enumerate(('EdgeLink_0_1', 'EdgeLink_1_2', 'EdgeLink_2_0')):
-            other = [o for o in shared[frozenset((t[e], t[(e + 1) % 3]))] if o != ti]
-            nav_lines.append(f'      {name}: {other[0] if other else -1}')
-        nav_lines += ['      Flags:', '      - Found']
-    xs, ys = [c[0] for c in corners], [c[1] for c in corners]
-    nav_lines += ['    NavmeshGridDivisor: 1', f'    MaxDistanceX: {max(xs) - min(xs):.4f}',
-                  f'    MaxDistanceY: {max(ys) - min(ys):.4f}', f'    Min: {min(xs):.4f}, {min(ys):.4f}, {mpos[2]:.4f}',
-                  f'    Max: {max(xs):.4f}, {max(ys):.4f}, {mpos[2]:.4f}',
-                  '    NavmeshGrid: 0x02000000' + '0000' + '0100']    # one grid cell: 2 triangles, 0 and 1
-    stall_nav = '\n'.join(nav_lines) + '\n'
-    centre = (sum(xs) / 4, sum(ys) / 4, mpos[2])
-    navi_text += '\n'.join([f'- NavigationMesh: {fk(ID["StallNavmesh"])}',
-                            '  Point: ' + ', '.join(f'{v:.4f}' for v in centre),
-                            f'  Unknown2: {penny.NVMI_UNKNOWN2}', '  Parent:',
-                            '    MutagenObjectType: NavigationMapInfoCellParent', f'    ParentCell: {MARKET_FK}']) + '\n'
-    write(f'NavigationMeshInfoMaps/000802_{FS}.yaml', navi_text)
+    def clear_spot(x, y, z, r, what):
+        h = nav_height(market_nav, x, y, z)
+        assert h is not None, (what, 'off the navmesh', x, y)
+        for i in range(8):
+            t = i * math.pi / 4
+            assert nav_height(market_nav, x + r * math.cos(t), y + r * math.sin(t), h, dz=40) is not None, \
+                (what, 'at the navmesh\'s edge', x, y)
+        return h
 
-    def on_stall_nav(a, b):
-        return a0 < a < a1 and b0 < b < b1
-
-    assert on_stall_nav(*BRAKK_AT) and on_stall_nav(*BRAKK_ASIDE)
-    bx, by = stall_xy(*BRAKK_AT)
-    sx, sy = stall_xy(*BRAKK_ASIDE)
-    bz = sz = mpos[2]
+    bx, by = door_xy_of(*BRAKK_AT)
+    sx, sy = door_xy_of(*BRAKK_ASIDE)
+    bz, sz = clear_spot(bx, by, -774.0, 60, 'Brakk'), clear_spot(sx, sy, -774.0, 40, 'Brakk aside')
     brakk = (f'- MutagenObjectType: PlacedNpc\n  FormKey: {npc_refs["Brakk"]}\n  MajorRecordFlagsRaw: 1024\n'
              f'  SkyrimMajorRecordFlags:\n  - 0x400\n  Base: {fk(NPC_IDS["Brakk"])}\n'
              f'  Placement:\n    Position: {bx:.4f}, {by:.4f}, {bz:.4f}\n    Rotation: 0, 0, {mrz:.6f}\n')
-    brakk += (f'- MutagenObjectType: PlacedObject\n  FormKey: {fk(ID["BrakkAside"])}\n  MajorRecordFlagsRaw: 1024\n'
-              f'  SkyrimMajorRecordFlags:\n  - 0x400\n  Base: 000034:Skyrim.esm\n'
-              f'  Placement:\n    Position: {sx:.4f}, {sy:.4f}, {sz:.4f}\n    Rotation: 0, 0, {mrz:.6f}\n')
-    print(f'  Brakk: {BRAKK_AT[0]:.0f} in front of the door at {bx:.1f}, {by:.1f}; aside at {sx:.1f}, {sy:.1f}; '
-          f'stall navmesh {len(tris)} triangles')
+    for key, x, y, z in (('BrakkFront', bx, by, bz), ('BrakkAside', sx, sy, sz)):
+        brakk += placed(ID[key], '000034' + SK, f'{x:.4f}', f'{y:.4f}', f'{z:.4f}', math.degrees(mrz), True)
+    print(f'  Brakk: in the archway at {bx:.1f}, {by:.1f}, {bz:.1f}, {BRAKK_AT[0]:.0f} from the door; aside at '
+          f'{sx:.1f}, {sy:.1f}, {sz:.1f}')
 
-    # the thug's marker, at the navmesh's height, facing away from the door (toward a player coming to it)
+    lanterns = ''
+    for key, light, a, b, z, la, lb in LANTERNS:
+        x, y = door_xy_of(a, b)
+        assert nav_height(market_nav, x, y, z) is None, (key, 'stands on the walkway')
+        lx, ly = door_xy_of(la, lb)
+        lanterns += placed(ID[key], LANTERN, f'{x:.4f}', f'{y:.4f}', f'{z + 1.0:.4f}', 0, False)
+        lanterns += placed(ID[light], LANTERN_LIGHT, f'{lx:.4f}', f'{ly:.4f}', f'{z + LANTERN_LIGHT_UP:.4f}', 0, False)
+
+    # the thug's marker, at the navmesh's height, facing the way a player comes from the Town Hall Square
     ax, ay, az0 = AMBUSH_SPOT
     az = nav_height(market_nav, ax, ay, az0)
-    assert az is not None and abs(az - az0) < 10.0, ('the thug\'s spot is off SureAI\'s navmesh', AMBUSH_SPOT, az)
-    assert math.dist((ax, ay), mpos[:2]) > 900.0, 'the thug\'s spot inside the door trigger: the two would race'
-    arz = math.atan2(ax - mpos[0], ay - mpos[1]) % (2 * math.pi)
+    assert az is not None and abs(az - az0) < 10.0, ('the thug\'s spot is off the navmesh', AMBUSH_SPOT, az)
+    assert math.dist((ax, ay), (bx, by)) > 1000.0, 'the thug\'s spot inside the archway\'s trigger: the two would race'
+    assert math.dist((ax, ay), AMBUSH_FACING) > 900.0, 'the thug\'s scene would start at the load door'
+    arz = math.atan2(AMBUSH_FACING[0] - ax, AMBUSH_FACING[1] - ay) % (2 * math.pi)
     ambush = (f'- MutagenObjectType: PlacedObject\n  FormKey: {fk(ID["AmbushMarker"])}\n  MajorRecordFlagsRaw: 1024\n'
               f'  SkyrimMajorRecordFlags:\n  - 0x400\n  Base: 000034:Skyrim.esm\n'
               f'  Placement:\n    Position: {ax:.4f}, {ay:.4f}, {az:.4f}\n    Rotation: 0, 0, {arz:.6f}\n')
@@ -982,7 +1087,7 @@ def cells(npc_keys):
     for ref_key, npc_key, (f, r) in THUG_SPOTS:
         tx, ty = ax + f * fwd[0] + r * right[0], ay + f * fwd[1] + r * right[1]
         tz = nav_height(market_nav, tx, ty, az0)
-        assert tz is not None, ('a thug off SureAI\'s navmesh', ref_key, tx, ty)
+        assert tz is not None, ('a thug off the navmesh', ref_key, tx, ty)
         for i in range(8):
             a = i * math.pi / 4
             assert nav_height(market_nav, tx + 40 * math.cos(a), ty + 40 * math.sin(a), tz, dz=40) is not None, \
@@ -991,17 +1096,15 @@ def cells(npc_keys):
                    f'  SkyrimMajorRecordFlags:\n  - 0x400\n  - InitiallyDisabled\n'
                    f'  Base: {fk(phase3_intro.ID[npc_key])}\n'
                    f'  Placement:\n    Position: {tx:.4f}, {ty:.4f}, {tz:.4f}\n    Rotation: 0, 0, {arz:.6f}\n')
-    print(f'  Thugs: {len(THUG_SPOTS)} wait at {ax:.1f}, {ay:.1f}, {az:.1f} ({math.dist((ax, ay), mpos[:2]):.0f} from '
-          f'the door)')
+    print(f'  Thugs: {len(THUG_SPOTS)} wait at {ax:.1f}, {ay:.1f}, {az:.1f} ({math.dist((ax, ay), (bx, by)):.0f} from '
+          f'Brakk)')
 
-    # the Marketplace: RAO's header, the dead door with its teleport, Brakk, the thug's spot, the stall opened
-    mh = cell_header(market_hdr_text)
-    stall = [disabled(ref_block(base_market_sk, k + SK)) for k in STALL_REFS]
+    # the Old Marketplace: the mod's own header, the door with its teleport, Brakk, the thugs' spot, the two lanterns
+    mh = cell_header(market_text)
     m = re.search(r'Cells[\\/](\d+)[\\/](\d+)[\\/]', market_src)
     group_files(m.group(1), m.group(2))
     write(f'Cells/{m.group(1)}/{m.group(2)}/{fname(MARKET, MARKET_FK)}/RecordData.yaml',
-          mh + 'NavigationMeshes:\n' + stall_nav + 'Persistent:\n' + market_door_out + brakk + ambush + 'Temporary:\n'
-          + ''.join(stall))
+          mh + 'Persistent:\n' + market_door_out + brakk + ambush + 'Temporary:\n' + lanterns)
     print(f'  The Honest Penny: {p["copied"]} objects copied from {penny.SRC} ({len(p["dropped"])} left out), '
           f'FormIDs 0x{COPY_BASE:X}-0x{ids.n - 1:X}')
     return refs, npc_refs, (p_pos, m_pos)
@@ -1190,6 +1293,31 @@ def dialogue(ids):
     return manifest
 
 
+def no_spectate(s):
+    """Drop ObserveCombatBehavior from a package's interrupt flags. With it, a nearby fight between others (the Penny
+    Ring's bouts, real combat since its fifteenth build) pulls the NPC off the package to stand and watch: Ostric and
+    Halfcrown got up out of the booth mid-dialogue (curator 2026-12-08). Fog Wood's Dakeyras sit package, same fix."""
+    s, n = re.subn(r'^- ObserveCombatBehavior\n', '', s, flags=re.M)
+    assert n <= 1 and 'ObserveCombatBehavior' not in s
+    return s
+
+
+def cast_packages():
+    """The cast's own copies of Skyrim's default sit (_DefaultSitLinkedRef) and sandbox
+    (_DefaultSandboxEditorLocation256) packages, minus ObserveCombatBehavior (no_spectate), so the Penny Ring's bouts
+    leave them in their seats."""
+    for key, edid, src in (('PkgCastSit', 'PH_CastSit', '_DefaultSitLinkedRef - 0DD723_Skyrim.esm.yaml'),
+                           ('PkgCastSandbox', 'PH_CastSandbox', '_DefaultSandboxEditorLocation256 - 09361E_Skyrim.esm.yaml')):
+        s = read(os.path.join(BASE, 'Skyrim', 'Packages', src))
+        assert 'ObserveCombatBehavior' in s, src
+        s = re.sub(r'^FormKey: .*$', f'FormKey: {fk(ID[key])}', s, count=1, flags=re.M)
+        s = re.sub(r'^EditorID: .*$', f'EditorID: {edid}', s, count=1, flags=re.M)
+        s = re.sub(r'^Version2: .*\n', '', s, flags=re.M)
+        s = no_spectate(s)
+        assert 'HellosToPlayer' in s
+        write(f'Packages/{fname(edid, fk(ID[key]))}.yaml', s)
+
+
 def tilda_package(refs):
     """Tilda works the bar as The False Dog's innkeeper does: Samuu's own package (_00E_UC0_SaamuLeaning10x23) on our
     copy of his marker, all day instead of 10:00-23:00. Enderal's tavern package carries the full interrupt-flag set."""
@@ -1203,7 +1331,7 @@ def tilda_package(refs):
     assert n == 1
     s, n = re.subn(r'^ScheduleDurationInMinutes: 780\n', '', s, flags=re.M)
     assert n == 1
-    write(f'Packages/{fname("PH_TildaWork", fk(ID["PkgTilda"]))}.yaml', s)
+    write(f'Packages/{fname("PH_TildaWork", fk(ID["PkgTilda"]))}.yaml', no_spectate(s))
 
 
 def guard_package():
@@ -1221,18 +1349,22 @@ def guard_package():
         s, n = re.subn(pat, rep, s, count=1, flags=re.M)
         assert n == 1, pat
     assert 'WeaponDrawn' not in s and 'HellosToPlayer' in s
-    write(f'Packages/{fname("PH_GuardStand", fk(ID["PkgGuard"]))}.yaml', s)
+    write(f'Packages/{fname("PH_GuardStand", fk(ID["PkgGuard"]))}.yaml', no_spectate(s))
     # Brakk steps aside (curator 2026-11-21: in front of the door, "then move to the side once Ostric's dialog with
     # him is finished"), once the player is expected or a member
     conds = ['- MutagenObjectType: ConditionFloat', '  CompareOperator: GreaterThanOrEqualTo', '  Flags:', '  - OR',
              '  Data:', '    MutagenObjectType: GetGlobalValueConditionData', f'    Global: {fk(ID["Appointment"])}',
              '  ComparisonValue: 1'] + cond_member(1)
     write(f'Packages/{fname("PH_BrakkAside", fk(ID["PkgBrakkAside"]))}.yaml',
-          hold_at_package(fk(ID['PkgBrakkAside']), 'PH_BrakkAside', fk(ID['BrakkAside']), conds))
+          no_spectate(hold_at_package(fk(ID['PkgBrakkAside']), 'PH_BrakkAside', fk(ID['BrakkAside']), conds)))
+    # and until then he holds in the archway, at a marker instead of PH_GuardStand's "near editor location": a save made
+    # when he stood at the drinks stall may still hold that as his editor location
+    write(f'Packages/{fname("PH_BrakkFront", fk(ID["PkgBrakkFront"]))}.yaml',
+          no_spectate(hold_at_package(fk(ID['PkgBrakkFront']), 'PH_BrakkFront', fk(ID['BrakkFront']), [])))
 
 
 def hold_at_package(form_key, edid, marker, conds):
-    """Walk to `marker` and stay there, while `conds` (YAML condition lines) hold. Skyrim's
+    """Walk to `marker` and stay there, while `conds` (YAML condition lines, may be none) hold. Skyrim's
     _DefaultHoldPositionLinkedRef512WithTravel retargeted from a linked ref to the marker and onto the 16-unit
     template (a Travel procedure while more than 16 away, then HoldPosition), at walking speed, no Combat override.
     Ninth round: Brakk's first step-aside copied the guard's plain HoldPosition template, whose only procedure holds the
@@ -1250,15 +1382,16 @@ def hold_at_package(form_key, edid, marker, conds):
         a, n = re.subn(pat, rep, a, count=1, flags=re.M)
         assert n == 1, pat
     assert 'HellosToPlayer' in a and 'LinkedReference' not in a and '\nConditions:' not in a
-    return a.rstrip('\n') + '\nConditions:\n' + '\n'.join(conds) + '\n'
+    return a.rstrip('\n') + '\n' + ('Conditions:\n' + '\n'.join(conds) + '\n' if conds else '')
 
 
 def quest(refs, npc_refs, stock):
     props = [('PlayerRef', PLAYER_REF), ('GuildFaction', fk(ID['GuildFaction'])), ('GateMarker', refs['gatemarker']),
              ('Appointment', fk(ID['Appointment'])),
              ('FenceChest', refs['fencechest']), ('BarChest', refs['barchest']), ('PennyCell', fk(ID['PennyCell'])),
-             ('MarketCell', MARKET_FK), ('MarketDoor', MARKET_DOOR), ('BoothDoor', refs['boothdoor']),
-             ('BrakkRef', npc_refs['Brakk']), ('BrakkPost', fk(ID['BrakkAside']))]
+             # the way in under new names since it moved (2026-12-27): a save keeps an Auto property's value
+             ('OldMarketCell', MARKET_FK), ('PennyEntrance', MARKET_DOOR), ('BoothDoor', refs['boothdoor']),
+             ('BrakkRef', npc_refs['Brakk']), ('BrakkSpot', fk(ID['BrakkAside']))]
     t = [f'FormKey: {fk(ID["Quest"])}', 'EditorID: PH00_Hideout', 'VirtualMachineAdapter:', '  Scripts:',
          '  - Name: PH_HideoutQuest', '    Properties:']
     for n, o in props:
@@ -1277,8 +1410,8 @@ def quest(refs, npc_refs, stock):
     t += ['    - MutagenObjectType: ScriptObjectListProperty', '      Name: Cast', '      Objects:']
     for k in CAST:
         t += ["      - Name: ''", f'        Object: {npc_refs[k]}']
-    # each cast member's home cell (Brakk's is the Marketplace, outside the door), for Migrate()
-    t += ['    - MutagenObjectType: ScriptObjectListProperty', '      Name: CastCells', '      Objects:']
+    # each cast member's home cell (Brakk's is the Old Marketplace, outside the door), for Migrate()
+    t += ['    - MutagenObjectType: ScriptObjectListProperty', '      Name: HomeCells', '      Objects:']
     for k in CAST:
         t += ["      - Name: ''", f'        Object: {MARKET_FK if k == "Brakk" else fk(ID["PennyCell"])}']
     # a start-up stage like the intro's (the first build had none; harmless, and the quest's own tick restarts it
@@ -1341,12 +1474,13 @@ def shop_stock(shop_armor, extra=()):
 # ---------------------------------------------------------------- validation
 def defined_forms(extra_cells=()):
     out = set()
-    for edid in (MARKET, 'CapitalCityBar01', 'CapitalCityGaborsWarenhaus') + tuple(extra_cells):   # placed refs of the cells we touch
+    out |= set(re.findall(r'^\s*-? ?FormKey: ([0-9A-F]{6}:\S+?\.es[mp])$', read(cell_file(MARKET_ROOT, MARKET)), re.M))
+    for edid in ('CapitalCityBar01', 'CapitalCityGaborsWarenhaus') + tuple(extra_cells):   # placed refs of the cells we touch
         for root in (os.path.join(BASE, 'Skyrim'), os.path.join(BASE, 'EnderalFS')):
             f = cell_file(root, edid)
             if f:
                 out |= set(re.findall(r'^\s*-? ?FormKey: ([0-9A-F]{6}:\S+?\.es[mp])$', read(f), re.M))
-    for root in [os.path.join(BASE, t) for t in ('Skyrim', 'Update', 'EnderalFS')] + [os.path.join(MODS, 'RAO')]:
+    for root in [os.path.join(BASE, t) for t in ('Skyrim', 'Update', 'EnderalFS')] + [os.path.join(MODS, 'RAO'), MARKET_ROOT]:
         for f in glob.glob(os.path.join(root, '**', '*.yaml'), recursive=True):
             m = re.search(r' - ([0-9A-F]{6})_(.+?)\.yaml$', os.path.basename(f))
             if m:
@@ -1402,6 +1536,7 @@ def main():
     os.makedirs(ESP, exist_ok=True)
     header()
     refs, npc_refs, arrivals = cells(list(CAST))
+    cast_packages()
     tilda_package(refs)
     guard_package()
     factions(refs)
@@ -1429,7 +1564,7 @@ def main():
     n_emitted, n_own = check(defined)
     write_seq()
     print(f'wrote {ESP}')
-    print(f'  arrival in the Penny {arrivals[0]}, in the Marketplace {arrivals[1]}')
+    print(f'  arrival in the Penny {arrivals[0]}, in the Old Marketplace {arrivals[1]}')
     print(f'  {len(refs) + len(npc_refs)} placed refs, {len(CAST)} NPCs, {len(manifest)} voiced lines wired, '
           f'{n_own} own records, {n_emitted} FormKeys resolved')
 

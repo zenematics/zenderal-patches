@@ -1,0 +1,10 @@
+FormKey: 000C59:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_TornadoWindLoop
+Type: Standard
+Category: 0172A1:Skyrim.esm
+SoundFiles:
+- Data\Sound\FX\ZenProphecy\ZP_TornadoWindLoop.wav
+OutputModel: 0B6463:Skyrim.esm
+LoopAndRumble:
+  Loop: EnvelopeFast
+Priority: 128

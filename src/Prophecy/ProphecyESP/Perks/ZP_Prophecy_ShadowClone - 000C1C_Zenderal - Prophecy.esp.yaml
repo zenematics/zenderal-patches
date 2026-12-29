@@ -1,0 +1,19 @@
+FormKey: 000C1C:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_ShadowClone
+Description:
+  TargetLanguage: English
+  Value: 'Each time a Nightblade dash lands a blow, a faceless shadow with a dagger rises beside the enemy and strikes it with you for your weapon''s damage, then fights at your side for 20 seconds. Up to 3 shadows at once. A blow that kills returns half your Darkness instead; a shadow an enemy destroys returns 2.'
+Name:
+  TargetLanguage: English
+  Value: 'Shadow Clone'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000A78:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True
+Effects:
+- MutagenObjectType: PerkAbilityEffect
+  Ability: 000C27:Zenderal - Prophecy.esp

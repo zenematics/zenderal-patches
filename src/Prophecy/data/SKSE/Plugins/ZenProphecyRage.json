@@ -19,6 +19,7 @@
  "sprintGrace": 1.0,
  "hitDedupe": 0.25,
  "swingWindow": 0.5,
+ "whiffDelay": 0.45,
  "powerAttackTypes": {
   "standing": "0914E5",
   "forward": "0914E6",
@@ -115,7 +116,132 @@
  },
  "centurion": {
   "armGlobal": "000B78",
-  "chainSpell": "000AFC"
+  "chainSpell": "000AFC",
+  "race": "000B4E",
+  "shockwave": "000BDE",
+  "swingSeconds": 0.5
+ },
+ "bladestaffDodge": {
+  "keyword": "000B95",
+  "global": "000B97",
+  "spell": "000BA2",
+  "perk": "000BC6",
+  "scaledSpells": [
+   {
+    "name": "Fire Cloak aura",
+    "id": "000BC1"
+   },
+   {
+    "name": "Frost Cloak aura",
+    "id": "000BC2"
+   },
+   {
+    "name": "Lightning Cowl aura",
+    "id": "000BC3"
+   },
+   {
+    "name": "Blizzard hazard",
+    "id": "000BC5"
+   }
+  ],
+  "veil": "000BB7",
+  "veilDelay": 0.15,
+  "veilSeconds": 0.4,
+  "reformDelay": 0.6,
+  "events": [
+   "TKDodge"
+  ],
+  "watchEffects": [
+   "000BBE",
+   "000BBF"
+  ],
+  "elements": {
+   "1": {},
+   "2": {},
+   "3": {},
+   "4": {}
+  },
+  "stances": {
+   "plugin": "Stances - Dynamic Weapon Movesets SE.esp",
+   "perks": {
+    "042518": 1,
+    "042519": 2,
+    "04251A": 3
+   },
+   "none": 0,
+   "attunePerks": {
+    "1": "000B9E",
+    "2": "000B9F",
+    "3": "000BA0"
+   }
+  },
+  "cloakSeconds": 1.0,
+  "hideStaffSeconds": 0.7,
+  "trailDelay": 0.7,
+  "trailCount": 8,
+  "trailSpacing": 90,
+  "trailSeconds": 3.0,
+  "holdInHand": true
+ },
+ "allies": {
+  "faction": "000BF3",
+  "noDamage": true
+ },
+ "throw": {
+  "powers": [
+   "000BE1",
+   "000BEA"
+  ],
+  "code": 7000,
+  "hips": [
+   -120,
+   -85,
+   -55,
+   -25,
+   5,
+   30,
+   60,
+   90,
+   120
+  ],
+  "views": [
+   [
+    0.0,
+    -5.9,
+    -34.0,
+    0
+   ],
+   [
+    0.0,
+    -5.9,
+    -27.3,
+    0
+   ],
+   [
+    -9.0,
+    1.0,
+    -39.0,
+    2
+   ],
+   [
+    -0.9,
+    -5.7,
+    -27.1,
+    -23
+   ],
+   [
+    0.0,
+    -5.9,
+    -34.0,
+    21
+   ],
+   [
+    -3.0,
+    -5.8,
+    -30.0,
+    -68
+   ]
+  ]
  },
  "effigies": {
   "plugin": "Shatterveil.esp",
@@ -130,7 +256,10 @@
   "castEvery": 6.0,
   "range": 2048.0,
   "spawnWindow": 3.0,
-  "castSpell": "000B86"
+  "castSpell": "000B86",
+  "staff": "000B96",
+  "follow": "000BCE",
+  "style": "000B94"
  },
  "sets": {
   "rage": {
@@ -148,6 +277,72 @@
    "pieces": 3,
    "invokerEvery": 5
   }
+ },
+ "batteryCharge": {
+  "global": "000BD0",
+  "perKill": 5,
+  "window": 3.0,
+  "perHit": 1,
+  "hitGap": 0.25,
+  "streamGap": 1.0,
+  "forms": [
+   {
+    "plugin": "Zenderal - Clockwork Thunder.esp",
+    "id": "000800"
+   }
+  ],
+  "plugins": [
+   "Zenderal - Clockwork Thunder.esp"
+  ]
+ },
+ "retiredTalents": {
+  "points": "000802",
+  "perks": [
+   {
+    "name": "sor1",
+    "id": "000A9F"
+   },
+   {
+    "name": "sor2",
+    "id": "000AA2"
+   },
+   {
+    "name": "sor10",
+    "id": "000AA6"
+   },
+   {
+    "name": "sor7",
+    "id": "000AAB"
+   },
+   {
+    "name": "sor9",
+    "id": "000AAE"
+   }
+  ],
+  "spells": [
+   {
+    "name": "Blink Step",
+    "plugin": "Shatterveil.esp",
+    "id": "000E52"
+   },
+   {
+    "name": "Water Globe (Drowning Orb)",
+    "plugin": "KittySpellPack01.esl",
+    "id": "000829"
+   },
+   {
+    "name": "Celestial Vortex (Gravity Well)",
+    "plugin": "KittySpellPack01.esl",
+    "id": "000827"
+   }
+  ],
+  "shouts": [
+   {
+    "name": "Veil Wyrm",
+    "plugin": "Shatterveil.esp",
+    "id": "000E6A"
+   }
+  ]
  },
  "actions": [
   {

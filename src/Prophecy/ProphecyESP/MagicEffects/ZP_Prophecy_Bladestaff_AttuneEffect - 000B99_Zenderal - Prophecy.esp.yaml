@@ -1,0 +1,43 @@
+FormKey: 000B99:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Bladestaff_AttuneEffect
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZP_AttuneBladestaffEffect
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Menu
+      Object: 000B9A:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Attunement
+      Object: 000B97:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NoStaminaPerk
+      Object: 000B9B:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FlamePerk
+      Object: 000B9E:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FrostPerk
+      Object: 000B9F:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: StormPerk
+      Object: 000BA0:Zenderal - Prophecy.esp
+Name:
+  TargetLanguage: English
+  Value: Attune Bladestaff
+Flags:
+- NoMagnitude
+- NoArea
+- NoDuration
+- HideInUI
+- Painless
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''

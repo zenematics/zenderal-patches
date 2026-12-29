@@ -1,0 +1,24 @@
+FormKey: 000BB6:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_BladestaffMist_DodgeEffect
+Name:
+  TargetLanguage: English
+  Value: DodgeEffect
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- DispelWithKeywords
+- NoArea
+- FXPersist
+- HideInUI
+- PowerAffectsMagnitude
+HitShader: 10FDF9:Skyrim.esm
+MinimumSkillLevel: 1
+TaperDuration: 0.58
+Archetype:
+  MutagenObjectType: MagicEffectLightArchetype
+HitEffectArt: 04BB4A:Skyrim.esm
+DualCastScale: 1
+CastingSoundLevel: Normal
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''

@@ -12,6 +12,7 @@ BaseCost: 215
 Flags:
 - ManualCostCalc
 - AreaEffectIgnoresLOS
+- NoDualCastModification
 ChargeTime: 3
 CastType: FireAndForget
 TargetType: TargetLocation

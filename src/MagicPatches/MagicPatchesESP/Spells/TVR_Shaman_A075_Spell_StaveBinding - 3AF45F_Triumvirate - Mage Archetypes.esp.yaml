@@ -14,6 +14,7 @@ Flags:
 - AreaEffectIgnoresLOS
 - IgnoreResistance
 - NoAbsorbOrReflect
+ChargeTime: 0.5
 CastType: FireAndForget
 HalfCostPerk: 0C44B9:Skyrim.esm
 Effects:

@@ -6,7 +6,6 @@ PreferredSpeed: Run
 InteruptFlags:
 - HellosToPlayer
 - RandomConversations
-- ObserveCombatBehavior
 - GreetCorpseBehavior
 - ReactionToPlayerActions
 - FriendlyFireComments

@@ -1,0 +1,27 @@
+FormKey: 00082D:Ghostlight.esl
+EditorID: _BL_SpellTome75A
+Name:
+  TargetLanguage: English
+  Value: 'Spell Tome: Grand Cross'
+Model:
+  File: DLC01\Clutter\Books\DLC01DwemerBookLowPoly.nif
+  Data: 0x020000000000000000000000
+BookText:
+  TargetLanguage: English
+  Value: >-
+    <font face'$HandwrittenFont'><font size='40'><p align='center'>
+
+    Grand Cross
+Keywords:
+- 0937A2:Skyrim.esm
+- 0937A5:Skyrim.esm
+Flags:
+- 0x4
+Teaches:
+  MutagenObjectType: BookSpell
+  Spell: 000820:Ghostlight.esl
+Value: 100
+Weight: 1
+Description:
+  TargetLanguage: English
+  Value: ''

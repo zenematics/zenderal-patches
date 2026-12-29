@@ -1,0 +1,636 @@
+FormKey: 01C82F:Enderal - Forgotten Stories.esm
+EditorID: FS_NQ05
+Version2: 2
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _00E_FS_NQ05_Functions
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_FS_NQ05_FemaleMumblingM
+      Object: 02E175:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_FS_NQ05_GarlicCountGlobal
+      Object: 02E80B:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_FS_NQ05_MothWingMonarchCountGlobal
+      Object: 02E80C:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_FS_NQ05_Rezept
+      Object: 01C84E:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_FS_NQ05_SkeeverTailCountGlobal
+      Object: 02E80D:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_FS_NQ05_VynrootCountGlobal
+      Object: 02E80E:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_AlchemyMessagebox
+      Object: 01C83D:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_Amulett
+      Object: 01C84F:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_Blutspray1
+      Object: 01C7C4:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_Blutspray2
+      Object: 01C7C8:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_Blutspray3
+      Object: 01C7C7:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_CollisionsBox
+      Object: 01C821:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_Elixier
+      Object: 01C83B:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_Grabstein
+      Object: 01C82A:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_GrabsteinMarker
+      Object: 01C829:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_Haustuer
+      Object: 0099C8:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_Posting01REF
+      Object: 01C825:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_Posting02REF
+      Object: 01C826:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_Ratte
+      Object: 01C7CD:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_SceneGoAway
+      Object: 02F370:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_SceneKeller
+      Object: 01C7BF:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05_SceneTochter
+      Object: 02E176:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05AushangStatic
+      Object: 01C827:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05Jaildoor
+      Object: 01C7CB:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05MirellGrabMarker
+      Object: 01C828:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05MirellKuratoriumMarker
+      Object: 01C7C0:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05MirellStandbyMarker
+      Object: 01C7CA:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05MirellTodMarker
+      Object: 01C7C6:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05MirellWohnzimmerMarker
+      Object: 01C81E:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05TochterKuratoriumMarker
+      Object: 01C7C1:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05TochterTodMarker
+      Object: 01C7C5:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FS_NQ05Trapdoor
+      Object: 01C820:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: GameDaysPassed
+      Object: 000039:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Garlic
+      Object: 034D22:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Levelsystem
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Mirell
+      Object: 01C824:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MothWingMonarch
+      Object: 0727E0:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerRef
+      Object: 000014:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkeeverTail
+      Object: 03AD6F:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Tochter
+      Object: 01C7CE:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vynroot
+      Object: 059B86:Skyrim.esm
+  - Name: QF_FS_NQ05_0101C82F
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_AchievementsEnabled
+      Object: 046F83:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_FS_NQ05_CraftPotionPerk
+      Object: 014CF6:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_Elixier
+      Object: 01C82F:Enderal - Forgotten Stories.esm
+      Alias: 8
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_Marker1
+      Object: 01C82F:Enderal - Forgotten Stories.esm
+      Alias: 1
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_Marker2
+      Object: 01C82F:Enderal - Forgotten Stories.esm
+      Alias: 3
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_Mirell
+      Object: 01C82F:Enderal - Forgotten Stories.esm
+      Alias: 0
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_Player
+      Object: 01C82F:Enderal - Forgotten Stories.esm
+      Alias: 6
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_Rezept
+      Object: 01C82F:Enderal - Forgotten Stories.esm
+      Alias: 7
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_Stuhl
+      Object: 01C82F:Enderal - Forgotten Stories.esm
+      Alias: 4
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_Tochter
+      Object: 01C82F:Enderal - Forgotten Stories.esm
+      Alias: 2
+  FileName: QF_FS_NQ05_0101C82F
+  Fragments:
+  - Stage: 5
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_2
+  - Stage: 20
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_3
+  - Stage: 30
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_12
+  - Stage: 35
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_14
+  - Stage: 36
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_21
+  - Stage: 40
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_15
+  - Stage: 50
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_16
+  - Stage: 55
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_32
+  - Stage: 60
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_17
+  - Stage: 65
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_33
+  - Stage: 70
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_35
+  - Stage: 75
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_34
+  - Stage: 80
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_19
+  - Stage: 90
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_20
+  - Stage: 100
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_22
+  - Stage: 110
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_23
+  - Stage: 120
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_24
+  - Stage: 130
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_36
+  - Stage: 140
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_37
+  - Stage: 150
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_38
+  - Stage: 160
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_39
+  - Stage: 170
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_40
+  - Stage: 180
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_41
+  - Stage: 190
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_42
+  - Stage: 200
+    Unknown2: 1
+    ScriptName: QF_FS_NQ05_0101C82F
+    FragmentName: Fragment_43
+  Aliases:
+  - Property:
+      Name: ''
+      Object: 01C82F:Enderal - Forgotten Stories.esm
+      Alias: 6
+    Scripts:
+    - Name: _00e_fs_nq05_playeralias
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: _00E_EmptyFormlist
+        Object: 0493B7:Skyrim.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: _00E_FS_NQ05_GarlicCountGlobal
+        Object: 02E80B:Enderal - Forgotten Stories.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: _00E_FS_NQ05_MothWingMonarchCountGlobal
+        Object: 02E80C:Enderal - Forgotten Stories.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: _00E_FS_NQ05_SkeeverTailCountGlobal
+        Object: 02E80D:Enderal - Forgotten Stories.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: _00E_FS_NQ05_VynrootCountGlobal
+        Object: 02E80E:Enderal - Forgotten Stories.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: FS_NQ05
+        Object: 01C82F:Enderal - Forgotten Stories.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Garlic
+        Object: 034D22:Skyrim.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: MothWingMonarch
+        Object: 0727E0:Skyrim.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: PlayerRef
+        Object: 000014:Skyrim.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: SkeeverTail
+        Object: 03AD6F:Skyrim.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Vynroot
+        Object: 059B86:Skyrim.esm
+Name:
+  TargetLanguage: English
+  Value: The Elixir
+Priority: 20
+Type: SideQuest
+TextDisplayGlobals:
+- 02E80B:Enderal - Forgotten Stories.esm
+- 02E80C:Enderal - Forgotten Stories.esm
+- 02E80D:Enderal - Forgotten Stories.esm
+- 02E80E:Enderal - Forgotten Stories.esm
+Filter: Nebenquest\
+Stages:
+- Index: 1
+  Flags:
+  - StartUpStage
+- Index: 5
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Value: I noticed a posting in which Mirell Hoofbeat searches for help for a loved one. I am supposed to meet him at his farm in the Farmers Coast or in the Red Ox.
+- Index: 10
+- Index: 20
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Value: The farmer Mirell Hoofbeat searches for help for his ill daughter Bea. An apothecarius gave him the recipe of an elixir which is supposed to heal her, but its ingredients are hard to gather. I should read the recipe.
+- Index: 30
+  LogEntries:
+  - Flags: []
+- Index: 35
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Value: I spoke with Mirell and learned that his daughter Bea is very ill. A traveling healer told him that Bea fell victim to intestinal worms from Qyra and gave him a recipe for a cure. Mirell wants me to gather the needed ingredients and to brew the elixir.
+- Index: 36
+  LogEntries:
+  - Flags: []
+- Index: 40
+  LogEntries:
+  - Flags: []
+- Index: 50
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Value: I brewed the elixir and wanted to give it to Mirell but he was not at home. I should wait for a bit, perhaps he will return soon.
+- Index: 55
+  LogEntries:
+  - Flags: []
+- Index: 60
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Value: While I was sitting next to the fireplace I heared strange noises from below. I should go and search for its source.
+- Index: 65
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Value: The strange noises come from Mirell's daughter Bea who is kept imprisoned in the basement and who isn't responsive anymore. She shows all signs of the Red Madness. I should return to the fireplace and wait for Mirell.
+- Index: 70
+  LogEntries:
+  - Flags: []
+- Index: 75
+  LogEntries:
+  - Flags: []
+- Index: 80
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Value: I gave Mirell the elixir despite my concerns and got an old amulet of Mirell's family. Perhaps I should return some time in the future and see if the elixir had any effect.
+- Index: 90
+  LogEntries:
+  - Flags: []
+- Index: 100
+  LogEntries:
+  - Flags:
+    - CompleteQuest
+    Entry:
+      TargetLanguage: English
+      Value: "I returned to Mirell's farm to check on his daughter Bea - as I couldn't meet either Mirell nor his daughter I went back into the basement. A terrible sight greeted me: It seems that Mirell wanted to give the elixir to his daughter but she put up a fight - a fight which none of them survived."
+- Index: 110
+  LogEntries:
+  - Flags: []
+- Index: 120
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Value: I didn't give the elixir to Mirell and confronted him with the fact that his daughter fell ill with the Red Madness. A reasonable discussion wasn't possible with him and he started to attack me. Now I have to decide what to do with Bea.
+- Index: 130
+  LogEntries:
+  - Flags:
+    - CompleteQuest
+    Entry:
+      TargetLanguage: English
+      Value: I didn't give the elixir to Mirell and confronted him with the fact that his daughter fell ill with the Red Madness. A reasonable discussion wasn't possible with him and he started to attack me. I locked Bea into the basement and left the house.
+- Index: 140
+  LogEntries:
+  - Flags:
+    - CompleteQuest
+    Entry:
+      TargetLanguage: English
+      Value: I didn't give the elixir to Mirell and confronted him with the fact that his daughter fell ill with the Red Madness. A reasonable discussion wasn't possible with him and he started to attack me. I put and end to the tragedy and killed her as well.
+- Index: 150
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Value: I gave the elixir to Mirell, but I also confronted him with the fact that his daughter fell ill with the Red Madness. I managed to convince him that the elixir won't help Bea and that a peaceful death would be a better gift for her. Perhaps I should return some time in the future to see what transpired after I left.
+- Index: 160
+  LogEntries:
+  - Flags: []
+- Index: 170
+  LogEntries:
+  - Flags:
+    - CompleteQuest
+    Entry:
+      TargetLanguage: English
+      Value: Mirell kept his promise and gave his daughter a peaceful death. I hope that he regains his courage to face life in the future.
+- Index: 180
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Value: I gave the elixir to Mirell, but I also confronted him with the fact that his daughter fell ill with the Red Madness. I managed to convince him that the elixir won't help Bea and that he should seek help from the apothecarii in the Sun Temple. Perhaps I should return some time in the future to see what transpired after I left.
+- Index: 190
+  LogEntries:
+  - Flags: []
+- Index: 200
+  LogEntries:
+  - Flags:
+    - CompleteQuest
+    Entry:
+      TargetLanguage: English
+      Value: Mirell kept his promise and had his sick daughter brought to the Sun Temple. The apothecarii will examine her to try to understand the Red Madness better. I hope that he regains his courage to face life in the future.
+Objectives:
+- Index: 10
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: Find Mirell and offer him your support
+  Targets:
+  - {}
+- Index: 20
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: Read the recipe for the elixir
+- Index: 30
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: Talk with Mirell about the recipe
+  Targets:
+  - {}
+- Index: 35
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: Gather the ingredients for the recipe and brew the elixir (*)
+- Index: 36
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: Gather a rat tail for the elixir (<Global=_00E_FS_NQ05_SkeeverTailCountGlobal>/1)
+- Index: 37
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: Gather garlic for the elixir (<Global=_00E_FS_NQ05_GarlicCountGlobal>/1)
+- Index: 38
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: Gather yellow butterfly wings for the elixir (<Global=_00E_FS_NQ05_MothWingMonarchCountGlobal>/1)
+- Index: 39
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: Gather Vynroot for the elixir (<Global=_00E_FS_NQ05_VynrootCountGlobal>/1)
+- Index: 40
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: Meet Mirell in his house at the Farmers Coast (*)
+  Targets:
+  - AliasID: 1
+- Index: 50
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: Wait for Mirell
+  Targets:
+  - AliasID: 4
+- Index: 55
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: Find the source of that noise
+- Index: 60
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: Wait for Mirell's return
+  Targets:
+  - AliasID: 4
+- Index: 65
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: Await the course of events
+- Index: 70
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: Take a look whether the elixir had an effect
+  Targets:
+  - AliasID: 3
+- Index: 80
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: Leave the house
+- Index: 90
+  Flags:
+  - OrWithPrevious
+  DisplayText:
+    TargetLanguage: English
+    Value: Kill Mirell's daughter
+- Index: 100
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: Look for Mirell
+  Targets:
+  - {}
+- Index: 110
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: Visit Mirell and Bea in the Curatorium
+  Targets:
+  - {}
+NextAliasID: 9
+Aliases:
+- Name: Mirell
+  Flags:
+  - Optional
+  - AllowDead
+  - AllowDisabled
+  - AllowReserved
+  - AllowDestroyed
+  ForcedReference: 01C824:Enderal - Forgotten Stories.esm
+  PackageData:
+  - 02EDA7:Enderal - Forgotten Stories.esm
+  VoiceTypes: Null
+- ID: 1
+  Name: Marker1
+  Flags: []
+  ForcedReference: 01C81F:Enderal - Forgotten Stories.esm
+  VoiceTypes: Null
+- ID: 2
+  Name: Tochter
+  Flags:
+  - Optional
+  - AllowDead
+  - AllowDisabled
+  - AllowReserved
+  - AllowDestroyed
+  ForcedReference: 01C7CE:Enderal - Forgotten Stories.esm
+  VoiceTypes: Null
+- ID: 3
+  Name: Marker2
+  Flags: []
+  ForcedReference: 01C7C9:Enderal - Forgotten Stories.esm
+  VoiceTypes: Null
+- ID: 4
+  Name: Stuhl
+  Flags: []
+  ForcedReference: 00F928:Skyrim.esm
+  VoiceTypes: Null
+- ID: 6
+  Name: Player
+  Flags:
+  - Optional
+  ForcedReference: 000014:Skyrim.esm
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetStageConditionData
+      Quest: 01C82F:Enderal - Forgotten Stories.esm
+    ComparisonValue: 35
+  VoiceTypes: Null
+- ID: 7
+  Name: Rezept
+  Flags:
+  - Optional
+  - QuestObject
+  - AllowDead
+  - AllowDisabled
+  CreateReferenceToObject:
+    Object: 01C84E:Enderal - Forgotten Stories.esm
+    Create: In
+  VoiceTypes: Null
+- ID: 8
+  Name: Elixier
+  Flags:
+  - Optional
+  - QuestObject
+  - AllowDead
+  - AllowDisabled
+  - AllowReserved
+  - AllowDestroyed
+  CreateReferenceToObject:
+    Object: 01C83B:Enderal - Forgotten Stories.esm
+    AliasID: 2
+    Create: In
+  VoiceTypes: Null

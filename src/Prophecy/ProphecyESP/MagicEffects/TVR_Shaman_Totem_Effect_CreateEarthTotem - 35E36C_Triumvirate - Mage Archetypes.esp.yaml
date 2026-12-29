@@ -15,7 +15,7 @@ Flags:
 - NoHitEffect
 BaseCost: 0.2
 MagicSkill: Destruction
-CastingLight: 35E37F:Triumvirate - Mage Archetypes.esp
+CastingLight: 19124F:Triumvirate - Mage Archetypes.esp
 MinimumSkillLevel: 75
 SpellmakingCastingTime: 0.5
 Archetype:
@@ -23,7 +23,7 @@ Archetype:
   Association: 35E36D:Triumvirate - Mage Archetypes.esp
 CastType: FireAndForget
 TargetType: TargetLocation
-CastingArt: 35E380:Triumvirate - Mage Archetypes.esp
+CastingArt: 000C2C:Zenderal - Prophecy.esp
 HitEffectArt: 35E381:Triumvirate - Mage Archetypes.esp
 ImpactData: 03A1E9:Skyrim.esm
 SkillUsageMultiplier: 1

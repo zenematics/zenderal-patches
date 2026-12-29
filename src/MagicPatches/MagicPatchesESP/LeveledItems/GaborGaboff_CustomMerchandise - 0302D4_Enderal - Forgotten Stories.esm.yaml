@@ -1,0 +1,9 @@
+FormKey: 0302D4:Enderal - Forgotten Stories.esm
+EditorID: GaborGaboff_CustomMerchandise
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 000819:Zenderal - Magic Patches.esp
+    Count: 1

@@ -1,0 +1,26 @@
+FormKey: 000BEE:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_CryoGrenade_Proj
+Version2: 3
+ObjectBounds:
+  First: -15, -16, -8
+  Second: 15, 17, 14
+Name:
+  TargetLanguage: English
+  Value: Cryo Grenade
+Model:
+  File: Zenderal\Prophecy\CryoGrenade.nif
+  Data: 0x020000000000000000000000
+Flags:
+- Explosion
+Type: Missile
+Gravity: 0.7
+Speed: 1000
+Light: 020BF4:Skyrim.esm
+Range: 60000
+Explosion: 000BEF:Zenderal - Prophecy.esp
+FadeDuration: 5
+ImpactForce: 1
+CollisionRadius: 0.5
+RelaunchInterval: 0.25
+MuzzleFlashModel: ''
+SoundLevel: 2

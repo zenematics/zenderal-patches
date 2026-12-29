@@ -1,0 +1,9 @@
+FormKey: 0302D5:Enderal - Forgotten Stories.esm
+EditorID: GabrielleFunkenfrst_CustomMerchandise
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 000811:Zenderal - Magic Patches.esp
+    Count: 1

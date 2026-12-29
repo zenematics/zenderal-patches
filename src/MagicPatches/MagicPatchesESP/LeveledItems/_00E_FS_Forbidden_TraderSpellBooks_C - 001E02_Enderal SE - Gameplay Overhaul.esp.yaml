@@ -1,0 +1,179 @@
+FormKey: 001E02:Enderal SE - Gameplay Overhaul.esp
+EditorID: _00E_FS_Forbidden_TraderSpellBooks_C
+ChanceNone: 0.05
+Flags:
+- CalculateFromAllLevelsLessThanOrEqualPlayer
+- CalculateForEachItemInCount
+Entries:
+- Data:
+    Level: 1
+    Reference: 04325B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 04325C:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137457:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137458:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1376C7:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137795:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13779F:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1377A0:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1377B3:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137939:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13793A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13797F:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137980:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137984:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137985:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137989:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13798A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1379DE:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1379E1:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1379E2:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 01E8DA:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 01E8DB:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 01E8E2:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 01E8F0:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 01EFDF:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 01FE1E:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 01FE1F:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 02F288:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 02F28A:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 02F2A3:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 02F2A4:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006172:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006178:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00617C:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006181:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0061E1:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0061E2:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 001CE6:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 001CE7:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0083FF:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00081B:EGO - KataPUMB Spell Package.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00617F:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006180:KataPUMBSpellPack.esp
+    Count: 1

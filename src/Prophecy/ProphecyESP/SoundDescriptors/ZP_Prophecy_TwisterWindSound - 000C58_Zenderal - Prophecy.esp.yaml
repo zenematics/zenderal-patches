@@ -1,0 +1,13 @@
+FormKey: 000C58:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_TwisterWindSound
+Type: Standard
+Category: 01A0BD:Skyrim.esm
+SoundFiles:
+- Data\Sound\FX\ZenProphecy\ZP_TwisterWind1.wav
+- Data\Sound\FX\ZenProphecy\ZP_TwisterWind2.wav
+- Data\Sound\FX\ZenProphecy\ZP_TwisterWind3.wav
+- Data\Sound\FX\ZenProphecy\ZP_TwisterWind4.wav
+- Data\Sound\FX\ZenProphecy\ZP_TwisterWind5.wav
+OutputModel: 0B6463:Skyrim.esm
+LoopAndRumble: {}
+Priority: 128

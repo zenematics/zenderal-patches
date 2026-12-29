@@ -26,11 +26,11 @@ VirtualMachineAdapter:
       Name: PennyCell
       Object: 000806:Zenderal - Pathless Hand.esp
     - MutagenObjectType: ScriptObjectProperty
-      Name: MarketCell
-      Object: 0813CC:Skyrim.esm
+      Name: OldMarketCell
+      Object: 0029C9:UndercityCutContent.esp
     - MutagenObjectType: ScriptObjectProperty
-      Name: MarketDoor
-      Object: 0CC545:Skyrim.esm
+      Name: PennyEntrance
+      Object: 002C83:UndercityCutContent.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: BoothDoor
       Object: 000C11:Zenderal - Pathless Hand.esp
@@ -38,8 +38,8 @@ VirtualMachineAdapter:
       Name: BrakkRef
       Object: 0008A3:Zenderal - Pathless Hand.esp
     - MutagenObjectType: ScriptObjectProperty
-      Name: BrakkPost
-      Object: 0008A6:Zenderal - Pathless Hand.esp
+      Name: BrakkSpot
+      Object: 0008EB:Zenderal - Pathless Hand.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: OdoStockList
       Object: 0008E6:Zenderal - Pathless Hand.esp
@@ -122,7 +122,7 @@ VirtualMachineAdapter:
       - Name: ''
         Object: 0008A5:Zenderal - Pathless Hand.esp
     - MutagenObjectType: ScriptObjectListProperty
-      Name: CastCells
+      Name: HomeCells
       Objects:
       - Name: ''
         Object: 000806:Zenderal - Pathless Hand.esp
@@ -131,7 +131,7 @@ VirtualMachineAdapter:
       - Name: ''
         Object: 000806:Zenderal - Pathless Hand.esp
       - Name: ''
-        Object: 0813CC:Skyrim.esm
+        Object: 0029C9:UndercityCutContent.esp
       - Name: ''
         Object: 000806:Zenderal - Pathless Hand.esp
       - Name: ''

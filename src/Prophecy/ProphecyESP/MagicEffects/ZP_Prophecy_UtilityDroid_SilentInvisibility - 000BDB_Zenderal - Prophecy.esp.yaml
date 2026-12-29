@@ -1,0 +1,18 @@
+FormKey: 000BDB:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_UtilityDroid_SilentInvisibility
+Name:
+  TargetLanguage: English
+  Value: Silent Mender
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- Recover
+- NoDuration
+- HideInUI
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Invisibility
+DualCastScale: 1
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''

@@ -10,6 +10,15 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: LastBlast
       Object: 000915:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BlastDamage
+      Object: 000BF7:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptFloatProperty
+      Name: DamagePerLevel
+      Data: 6.0
+    - MutagenObjectType: ScriptFloatProperty
+      Name: Radius
+      Data: 300.0
 Name:
   TargetLanguage: English
   Value: Tripwire Blast

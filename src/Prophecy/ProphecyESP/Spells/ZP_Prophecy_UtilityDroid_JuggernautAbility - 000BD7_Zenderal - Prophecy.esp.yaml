@@ -1,0 +1,26 @@
+FormKey: 000BD7:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_UtilityDroid_JuggernautAbility
+Name:
+  TargetLanguage: English
+  Value: Juggernaut Chassis
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Type: Ability
+CastType: ConstantEffect
+Effects:
+- BaseEffect: 000BD8:Zenderal - Prophecy.esp
+  Data:
+    Magnitude: 12.5
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: IsInCombatConditionData
+    ComparisonValue: 1
+- BaseEffect: 0CAB90:Skyrim.esm
+  Data:
+    Magnitude: 150
+- BaseEffect: 024318:Skyrim.esm
+  Data:
+    Magnitude: 50

@@ -12,6 +12,7 @@ BaseCost: 43
 Flags:
 - ManualCostCalc
 - NoDualCastModification
+ChargeTime: 1.5
 CastType: Concentration
 TargetType: Aimed
 HalfCostPerk: 0C44C2:Skyrim.esm

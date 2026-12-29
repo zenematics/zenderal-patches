@@ -5,5 +5,7 @@ Name:
   Value: 'Family Signet Ring'
 Model:
   File: Armor\AmuletsandRings\GoldRingGO.nif
+Keywords:
+- 0FF9FB:Skyrim.esm
 Value: 0
 Weight: 0.5

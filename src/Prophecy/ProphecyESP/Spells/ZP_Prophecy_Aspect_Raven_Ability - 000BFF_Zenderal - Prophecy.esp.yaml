@@ -1,0 +1,15 @@
+FormKey: 000BFF:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Aspect_Raven_Ability
+Name:
+  TargetLanguage: English
+  Value: Aspect of the Raven
+MenuDisplayObject: 14F4DC:Triumvirate - Mage Archetypes.esp
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Type: Ability
+CastType: ConstantEffect
+Effects:
+- BaseEffect: 000C00:Zenderal - Prophecy.esp
+  Data: {}
