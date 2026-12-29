@@ -590,6 +590,19 @@
       ]
     },
     {
+      "$comment": "No plugin - one SKSE DLL. Starting furniture (ore, chairs, ladders) in first person could leave the engine camera in first person while Improved Camera steps aside (Gathering state, mode 3): body locked in the animation, view stuck. After 3 such frames it calls the engine's own PlayerCamera::EnterFurniture (ID 50813, prologue bytes checked), or forces third person if the engine refuses and restores first person on the way out. Hooks PlayerCharacter::Update (vfunc 0xAD). AE runtimes only. Build with src/FurnitureCameraFix/build.cmd (shares the CommonLibSSE-NG clone in the repo-root lib/); compiled DLL committed because CI cannot build it.",
+      "name": "Zenderal - Furniture Camera Fix",
+      "archiveName": "Zenderal - Furniture Camera Fix",
+      "fomod": false,
+      "plugins": [],
+      "files": [
+        {
+          "from": "src/FurnitureCameraFix/compiled/ZenFurnitureCameraFix.dll",
+          "to": "SKSE/Plugins"
+        }
+      ]
+    },
+    {
       "$comment": "No plugin - one SKSE DLL. Dual Wield Parrying SKSE 1.7.0 only sends blockStop on a key-up it accepts, and drops key-ups that arrive while the weapon is not fully drawn, knocked down, controls/attack-block input are disabled, a menu is open, or IsBlocking briefly reads false (block-hit/timed-block/counter clips) - the player then blocks until the key is tapped again. Tracks DWP's ParryKey/ParryKey2 (read from DWP's own ini) and the vanilla Left/Right Attack/Block controls itself; once none has been held for GraceMs it clears wantBlocking and sends blockStop. Hooks PlayerCharacter::Update (vfunc 0xAD). Build with src/BlockReleaseFix/build.cmd (shares the CommonLibSSE-NG clone in the repo-root lib/); compiled DLL committed because CI cannot build it.",
       "name": "Zenderal - Block Release Fix",
       "archiveName": "Zenderal - Block Release Fix",

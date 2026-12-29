@@ -66,6 +66,7 @@ summary* at the top of each doc is the short version, the rest is mechanism, his
 | [`ProphecyV3`](ProphecyV3.md) | A/B test: Prophecy as an SKSE Menu Framework constellation window | same `Zenderal - Prophecy.esp` (third archive) + `ZenProphecyUI.dll` | none (v1's) |
 | [`MenuFrameworkFutura`](MenuFrameworkFutura.md) | SKSE Menu Framework windows in Futura | generated `SKSE/Plugins/Fonts/MainFont.ttf` (not committed) | none |
 | [`ImprovedCameraSheatheFix`](ImprovedCameraSheatheFix.md) | Improved Camera byte patches: FOV, sheathe drop, head camera, prologue first person | `ZenICSheatheFix.dll` + ini | none |
+| [`FurnitureCameraFix`](FurnitureCameraFix.md) | Mining, sitting or climbing from first person no longer leaves the player stuck | `ZenFurnitureCameraFix.dll` | none |
 | [`BlockReleaseFix`](BlockReleaseFix.md) | Ends stuck blocks; re-sends a weapon equip made in the inventory in first person | `ZenBlockReleaseFix.dll` | none |
 | [`OCPASecondKey`](OCPASecondKey.md) | A second One Click Power Attack key (default RT 281) next to OCPA's own (Mouse 4) | `ZenOCPASecondKey.dll` + ini | none |
 | [`CrossbowSprintSwap`](CrossbowSprintSwap.md) | Crossbows/muskets: Tactical Crossbow Movement's sprint only, Zodd's idle | OAR `user.json` + two copied clips | none |
