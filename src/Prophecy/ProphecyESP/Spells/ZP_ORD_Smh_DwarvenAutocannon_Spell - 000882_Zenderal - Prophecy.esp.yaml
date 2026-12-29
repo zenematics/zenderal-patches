@@ -15,13 +15,7 @@ Type: LesserPower
 ChargeTime: 0.5
 CastType: FireAndForget
 Effects:
-- BaseEffect: 00089E:Zenderal - Prophecy.esp
-  Data:
-    Duration: 30
-- BaseEffect: 000888:Zenderal - Prophecy.esp
-  Data:
-    Duration: 30
-- BaseEffect: 000886:Zenderal - Prophecy.esp
+- BaseEffect: 000BD3:Zenderal - Prophecy.esp
   Data: {}
-- BaseEffect: 000883:Zenderal - Prophecy.esp
+- BaseEffect: 000886:Zenderal - Prophecy.esp
   Data: {}

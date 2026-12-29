@@ -1,15 +1,20 @@
 Scriptname PH_IntroQuest extends Quest
 {Zenderal - Pathless Hand: "A Nervous Patron" (quest PH01_Intro). Polls once a second until the job is taken.
- 0 Ostric waits in The Fat Leoran (calls out once); 20 the escort; 22 the ambush in the Marketplace;
+ 0 Ostric waits in The Fat Leoran (calls out once); 20 the escort; 22 the ambush in the Old Marketplace;
  35 Ostric stands behind his chair through Halfcrown's greeting; 36 "Sit, both of you": he sits, and the business
  waits for the player to sit at her table;
- 25 to the stall's back door (Brakk's scene outside opens it); 30 inside The Honest Penny; 33 a word with Bram;
+ 25 to Brakk in the archway (his scene opens the door below); 30 inside The Honest Penny; 33 a word with Bram;
  35 to the booth; 40 Halfcrown's offer; 50 taken.}
 
 ReferenceAlias Property OstricAlias Auto
 ReferenceAlias Property ThugAlias Auto
 Actor Property PlayerRef Auto
-ObjectReference Property MarketDoor Auto         ; 0CC545: the drinks stall's back door
+; 2026-12-27: the way in moved from the Marketplace to the Old Marketplace (Undercity Cut Content). Everything about it
+; has a new property name, because a save keeps an Auto property's value (were MarketDoor, MarketCell, AmbushMarker,
+; AmbushGang and the variable gangReady)
+ObjectReference Property PennyEntrance Auto      ; 002C83: the door below the archway
+ObjectReference Property PennyFront Auto         ; Brakk's marker in the archway (0x8EA), 900 out from the door
+ReferenceAlias Property DoorAlias Auto           ; the objective's target: old saves hold the old door in it
 ObjectReference Property HalfcrownRef Auto
 ObjectReference Property BrakkRef Auto
 ; ninth round: the booth moved 120 further back under new FormIDs, so his chair is a new property (BoothSeat held
@@ -23,7 +28,7 @@ ObjectReference Property BramMeet Auto         ; the marker in front of Bram (0x
 Scene Property BramScene Auto
 Cell Property FatLeoranCell Auto
 Cell Property MainCavernCell Auto
-Cell Property MarketCell Auto
+Cell Property OldMarketCell Auto
 ; renamed 2026-11-20 (was PennyCell): a save keeps an Auto property's value, so saves from the first build held the
 ; old wing here, never saw the player arrive and never opened the gates
 Cell Property HonestPennyCell Auto
@@ -46,14 +51,11 @@ MiscObject Property Gold Auto
 Quest Property TrialQuest Auto
 Quest Property HideoutQuest Auto
 
-; 2026-11-21: the ambush is at the curator's spot in the Marketplace (marker 0x8A8; second pick, 3842 units from the
-; door, on the way in from the Barracks). Ninth round: a gang of three already waits there (placed, initially disabled,
-; leader first), enabled when Ostric is hired (the player is in The Fat Leoran then); spawning one in sight read as
-; jarring. The gang moved to new refs with the second pick, so the property and its flag are new too (AmbushGang,
-; gangReady; were AmbushThugs, thugsReady): a save keeps a property's and a variable's old value. ThugBase (the
-; spawned thug's NPC) is no longer used.
-ObjectReference Property AmbushMarker Auto
-Actor[] Property AmbushGang Auto
+; The ambush: a gang of three waits in the Old Marketplace, on the way from the Town Hall Square to the archway (marker
+; 0x8EC; placed, initially disabled, leader first), enabled when Ostric is hired (the player is in The Fat Leoran then);
+; spawning one in sight read as jarring. ThugBase (the spawned thug's NPC) is no longer used.
+ObjectReference Property AmbushSpot Auto
+Actor[] Property OldMarketGang Auto
 
 Bool greeted
 Bool leftTavern
@@ -67,7 +69,7 @@ Float awaySince
 Bool fightStarted
 Float ambushAt
 Bool thugDead
-Bool gangReady
+Bool oldMarketReady
 Actor lastThugKiller
 Bool stuckNudged
 Bool seatedSceneStarted
@@ -162,6 +164,10 @@ Event OnUpdate()
 	If ostric == None
 		Return
 	EndIf
+	If DoorAlias != None && PennyEntrance != None && DoorAlias.GetReference() != PennyEntrance
+		DoorAlias.ForceRefTo(PennyEntrance)
+		Debug.Trace("[PH intro] the objective points at the Old Marketplace's door now")
+	EndIf
 	If s < 20
 		TickTavern(ostric)
 	ElseIf s < 30
@@ -186,7 +192,7 @@ Function Hire()
 	Actor ostric = OstricAlias.GetActorRef()
 	PlayerRef.AddItem(Gold, 50)
 	ostric.SetPlayerTeammate(True, False)
-	ReadyThugs()                            ; the gang takes its place in the Marketplace, far from the player
+	ReadyThugs()                            ; the gang takes its place in the Old Marketplace, far from the player
 	SetStage(20)
 	SetObjectiveDisplayed(20)
 	nextStreetBark = Clock() + 30.0
@@ -201,7 +207,7 @@ Function TickEscort(Actor ostric, Int s)
 		Return
 	EndIf
 	; a save made after the hiring by an earlier build: set the gang out of the player's sight
-	If s == 20 && !gangReady && (here != MarketCell || AmbushMarker == None || PlayerRef.GetDistance(AmbushMarker) > 1500.0)
+	If s == 20 && !oldMarketReady && (here != OldMarketCell || AmbushSpot == None || PlayerRef.GetDistance(AmbushSpot) > 1500.0)
 		ReadyThugs()
 	EndIf
 	If s == 22
@@ -225,19 +231,18 @@ Function TickEscort(Actor ostric, Int s)
 		If !fightStarted && !AmbushScene.IsPlaying() && now - ambushAt > 2.0
 			fightStarted = True
 			Int i = 0
-			While i < AmbushGang.Length
-				Actor t = AmbushGang[i]
+			While i < OldMarketGang.Length
+				Actor t = OldMarketGang[i]
 				If t != None && !t.IsDisabled() && !t.IsDead()
 					t.StartCombat(PlayerRef)
 				EndIf
 				i += 1
 			EndWhile
 			Actor spawned = ThugAlias.GetActorRef()      ; a save from before the ninth round: the thug it spawned
-			If spawned != None && !spawned.IsDead() && AmbushGang.Find(spawned) < 0
+			If spawned != None && !spawned.IsDead() && OldMarketGang.Find(spawned) < 0
 				spawned.StartCombat(PlayerRef)
 			EndIf
-			; Brakk holds the door (since the eighth round he stands inside the stall, on a navmesh island of ours that
-			; is not linked to SureAI's, so he could not reach the thugs: no StartCombat on him)
+			; Brakk holds the archway, 1100 away: no StartCombat on him
 		EndIf
 		Return
 	EndIf
@@ -258,8 +263,8 @@ Function TickEscort(Actor ostric, Int s)
 		Return
 	EndIf
 	; the leader's scene once the player is within 700 of him; straight to the fight if the player struck first, or
-	; reached the door without passing them (they come to him)
-	If s == 20 && here == MarketCell
+	; reached the archway without passing them (they come to him)
+	If s == 20 && here == OldMarketCell
 		Actor leader = Leader()
 		If leader != None && GangInCombat()
 			StartAmbush(ostric, True)
@@ -267,7 +272,7 @@ Function TickEscort(Actor ostric, Int s)
 		ElseIf leader != None && PlayerRef.GetDistance(leader) < 700.0
 			StartAmbush(ostric, False)
 			Return
-		ElseIf PlayerRef.GetDistance(MarketDoor) < 900.0
+		ElseIf PlayerRef.GetDistance(PennyFront) < 600.0
 			StartAmbush(ostric, True)
 			Return
 		EndIf
@@ -288,15 +293,21 @@ Function TickEscort(Actor ostric, Int s)
 	EndIf
 EndFunction
 
-; stage 25 at the Marketplace door: Ostric knocks, Brakk's scene plays outside (since 2026-11-21 Brakk stands at the
-; entrance), and his "Inside." opens the door for the visit (PH_Appointment). If the scene cannot run (Brakk not
-; loaded), the door opens 30 s after the knock anyway.
+; stage 25 at the archway: Ostric's "Here we are", Brakk's scene where he stands (in the archway, 900 out from the
+; door), and his "Inside." unlocks the door for the visit (PH_Appointment). If the scene cannot run (Brakk not loaded),
+; the door opens 30 s after Ostric's line anyway.
 Function TickDoor(Actor ostric, Float now)
 	If doorOpen
 		Return
 	EndIf
+	If PlayerRef.GetParentCell() != OldMarketCell
+		If knocked && !doorSceneStarted
+			knocked = False                  ; a save made at the old door: he says it again at the new one
+		EndIf
+		Return
+	EndIf
 	If !knocked
-		If PlayerRef.GetDistance(MarketDoor) < 350.0
+		If PlayerRef.GetDistance(PennyFront) < 350.0
 			knocked = True
 			knockAt = now
 			ostric.Say(BarkKnock)
@@ -323,7 +334,7 @@ Function OpenDoor(String why)
 	(HideoutQuest as PH_HideoutQuest).UpdateGates()
 	Actor brakk = BrakkRef as Actor
 	If brakk != None
-		brakk.EvaluatePackage()                 ; PH_BrakkAside (Appointment 1): he steps aside from the door now
+		brakk.EvaluatePackage()                 ; PH_BrakkAside (Appointment 1): he steps out beside the archway now
 	EndIf
 	Debug.Trace("[PH intro] the door opens: " + why)
 EndFunction
@@ -347,27 +358,27 @@ EndFunction
 
 ; the gang takes its place: enabled where the plugin stands them (the player is elsewhere: see Hire / TickEscort)
 Function ReadyThugs()
-	If gangReady
+	If oldMarketReady
 		Return
 	EndIf
-	gangReady = True
+	oldMarketReady = True
 	Int i = 0
-	While i < AmbushGang.Length
-		Actor t = AmbushGang[i]
+	While i < OldMarketGang.Length
+		Actor t = OldMarketGang[i]
 		If t != None && t.IsDisabled() && !t.IsDead()
 			t.Enable()
 			t.EvaluatePackage()
 		EndIf
 		i += 1
 	EndWhile
-	Debug.Trace("[PH intro] the gang waits in the Marketplace (" + AmbushGang.Length + "), the player in " + PlayerRef.GetParentCell())
+	Debug.Trace("[PH intro] the gang waits in the Old Marketplace (" + OldMarketGang.Length + "), the player in " + PlayerRef.GetParentCell())
 EndFunction
 
 ; the first of the gang still standing (the leader speaks the scene: his alias is the scene's thug)
 Actor Function Leader()
 	Int i = 0
-	While i < AmbushGang.Length
-		Actor t = AmbushGang[i]
+	While i < OldMarketGang.Length
+		Actor t = OldMarketGang[i]
 		If t != None && !t.IsDisabled() && !t.IsDead()
 			Return t
 		EndIf
@@ -378,8 +389,8 @@ EndFunction
 
 Bool Function GangInCombat()
 	Int i = 0
-	While i < AmbushGang.Length
-		Actor t = AmbushGang[i]
+	While i < OldMarketGang.Length
+		Actor t = OldMarketGang[i]
 		If t != None && !t.IsDisabled() && !t.IsDead() && t.IsInCombat()
 			Return True
 		EndIf
@@ -391,21 +402,21 @@ EndFunction
 Int Function ThugsAlive()
 	Int n = 0
 	Int i = 0
-	While i < AmbushGang.Length
-		Actor t = AmbushGang[i]
+	While i < OldMarketGang.Length
+		Actor t = OldMarketGang[i]
 		If t != None && !t.IsDisabled() && !t.IsDead()
 			n += 1
 		EndIf
 		i += 1
 	EndWhile
 	Actor spawned = ThugAlias.GetActorRef()
-	If spawned != None && !spawned.IsDead() && AmbushGang.Find(spawned) < 0
+	If spawned != None && !spawned.IsDead() && OldMarketGang.Find(spawned) < 0
 		n += 1
 	EndIf
 	Return n
 EndFunction
 
-; abNoScene: the player reached the door without passing the gang, or struck first: no scene, they come to the fight
+; abNoScene: the player reached the archway without passing the gang, or struck first: no scene, they come to the fight
 Function StartAmbush(Actor ostric, Bool abNoScene)
 	ReadyThugs()
 	Actor leader = Leader()
@@ -451,11 +462,11 @@ Function CheckThugs()
 	SetObjectiveDisplayed(25)
 EndFunction
 
-; once the player is inside the Penny, the gang (dead or not) is taken out of the Marketplace
+; once the player is inside the Penny, the gang (dead or not) is taken out of the Old Marketplace
 Function TidyThugs()
 	Int i = 0
-	While i < AmbushGang.Length
-		Actor t = AmbushGang[i]
+	While i < OldMarketGang.Length
+		Actor t = OldMarketGang[i]
 		If t != None && !t.IsDisabled()
 			t.Disable()
 		EndIf

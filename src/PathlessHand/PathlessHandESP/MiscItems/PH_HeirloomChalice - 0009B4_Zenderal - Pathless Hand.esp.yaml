@@ -5,5 +5,7 @@ Name:
   Value: 'Jewelled Silver Chalice'
 Model:
   File: LilaMue\Clutter\Dishes\Silver\LMSilverGoblet03.nif
+Keywords:
+- 0FF9FB:Skyrim.esm
 Value: 0
 Weight: 0.5

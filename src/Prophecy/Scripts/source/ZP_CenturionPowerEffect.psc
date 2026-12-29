@@ -1,23 +1,23 @@
 Scriptname ZP_CenturionPowerEffect extends ActiveMagicEffect
-{Prophecy Gadgets - Centurion Armor (lesser power, the tree's second capstone, curator 2026-11-13). One Centurion at a
+{Prophecy Gadgets - Starling Power Armor (lesser power, the tree's second capstone, curator 2026-11-13). One armor at a
 time, remembered in CenturionList:
   - while the player pilots it (RideEffect running): climb out (dispel the ride; ZP_CenturionRideOn puts the armor back
     beside the player);
-  - a living, enabled Centurion: recalled to the player's side;
-  - otherwise a new one is placed in front of the player: a teammate on SureAI's follow package that fights for the
-    player, and that the player can board by activating it (ZP_CenturionActor). Once the armor has been destroyed
-    (Destroyed global = 1, set by its OnDeath or found here), rebuilding it costs RebuildCost Spare Parts (curator
-    2026-12-07); a dismissed armor comes back free.
-The Centurion is Ashihito Power Armor's Steam Centurion mech (Nexus 50659) on Enderal's Starling Centurion record.}
+  - a living, enabled armor: recalled to the player's side;
+  - otherwise a new one is placed in front of the player, on a full battery (curator 2026-12-11:
+    ZP_GadgetBattery.TryUse: BatteryCost spent at once, BatterySeconds of uptime - 5 minutes). For those 5 minutes it is
+    a teammate on SureAI's follow package that fights for the player, and the player can climb in and out of it at
+    will (ZP_CenturionActor); when its uptime runs out it comes apart (ZP_GadgetBattery.ArmorComesApart). The battery
+    replaced the ride's 3 minutes, its 5-minute cooldown and the 30 Spare Parts a destroyed armor cost to rebuild.
+The armor is Ashihito Power Armor's Steam Centurion mech (Nexus 50659) on Enderal's Starling Centurion record.}
 
 ActorBase Property CompanionBase Auto
 FormList Property CenturionList Auto
 Spell Property RideSpell Auto
 MagicEffect Property RideEffect Auto
 Sound Property ActivateSound Auto
-GlobalVariable Property Destroyed Auto     ; 1 once the armor has been killed; the next summon rebuilds it for Spare Parts
-MiscObject Property SpareParts Auto        ; _00E_CraftingPieces
-Int Property RebuildCost = 30 Auto
+Float Property BatteryCost = 100.0 Auto
+Float Property BatterySeconds = 300.0 Auto
 
 Event OnEffectStart(Actor akTarget, Actor akCaster)
 	Actor player = akCaster
@@ -33,18 +33,14 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 		Debug.Notification("The Starling Power Armor returns to your side.")
 		Return
 	EndIf
-	If Destroyed && Destroyed.GetValue() >= 1.0
-		If player.GetItemCount(SpareParts) < RebuildCost
-			Debug.Notification("Your Starling Power Armor was destroyed. Rebuilding it takes " + RebuildCost + " Spare Parts.")
-			Return
-		EndIf
-		player.RemoveItem(SpareParts, RebuildCost)
-		Destroyed.SetValue(0.0)
-		Debug.Notification("You rebuild your Starling Power Armor for " + RebuildCost + " Spare Parts.")
+	ZP_GadgetBattery battery = ZP_GadgetBattery.Get()
+	If !battery || !battery.TryUse(battery.kArmor, BatteryCost, BatterySeconds, "Starling Power Armor")
+		Return
 	EndIf
 	ObjectReference placed = player.PlaceAtMe(CompanionBase, 1, False, False)
 	Actor mech = placed as Actor
 	If !mech
+		battery.Refund(battery.kArmor, BatteryCost)
 		Return
 	EndIf
 	mech.MoveTo(player, 200.0 * Math.Sin(angle), 200.0 * Math.Cos(angle), 0.0)
@@ -55,10 +51,10 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 	If ActivateSound
 		ActivateSound.Play(mech)
 	EndIf
-	Debug.Notification("Your Starling Power Armor arrives. Activate it to climb in; sneak and activate to dismiss it.")
+	Debug.Notification("Your Starling Power Armor arrives for " + ((BatterySeconds / 60.0) as Int) + " minutes. Activate it to climb in; sneak and activate to dismiss it.")
 EndEvent
 
-; the remembered Centurion if it still lives and stands (not disabled: that is the one the player is inside)
+; the remembered armor if it still lives and stands (not disabled: that is the one the player is inside)
 Actor Function Current()
 	If CenturionList.GetSize() == 0
 		Return None
@@ -66,9 +62,6 @@ Actor Function Current()
 	Actor a = CenturionList.GetAt(0) as Actor
 	If a && !a.IsDead() && !a.IsDisabled() && !a.IsDeleted()
 		Return a
-	EndIf
-	If a && a.IsDead() && Destroyed
-		Destroyed.SetValue(1.0)      ; its OnDeath should have said so; a corpse left in the list says it too
 	EndIf
 	Return None
 EndFunction

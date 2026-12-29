@@ -1,0 +1,16 @@
+FormKey: 000BA0:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_StormAttunement
+Description:
+  TargetLanguage: English
+  Value: 'You can attune the Arcane Bladestaff to storm (the Attune power, or the Low stance): its first two light attacks cast sparks and its power attack chain lightning, repeated. The talents of the storm, one after another, open the rest of its moveset.'
+Name:
+  TargetLanguage: English
+  Value: 'Storm Attunement'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000B9D:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

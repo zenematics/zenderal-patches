@@ -1,0 +1,37 @@
+FormKey: 000BEB:Zenderal - Prophecy.esp
+EditorID: ZP_GadgetGate_CryoGrenade
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZP_GadgetGateEffect
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Deploy
+      Object: 000BEC:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptIntProperty
+      Name: Gadget
+      Data: 7
+    - MutagenObjectType: ScriptFloatProperty
+      Name: Cost
+      Data: 25
+    - MutagenObjectType: ScriptStringProperty
+      Name: Label
+      Data: Cryo Grenade
+Name:
+  TargetLanguage: English
+  Value: Cryo Grenade
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- NoMagnitude
+- NoArea
+- NoDuration
+- Painless
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: 'For 25% of the Gadget Battery, throws a grenade of frost. Everyone it touches loses half their armor and 25% Shock Resistance for 120 seconds and takes 25 frost damage. Enemies no higher than your level freeze for 6 seconds and shatter at your next hit, but never bosses or unique enemies. Costs 25% of the battery.'

@@ -1,0 +1,152 @@
+FormKey: 0029C9:UndercityCutContent.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
+EditorID: dnnUndercityMarket
+SkyrimMajorRecordFlags:
+- Compressed
+Name:
+  TargetLanguage: English
+  Value: Undercity, Old Marketplace
+Flags:
+- IsInteriorCell
+Lighting:
+  AmbientColor: '#00171820'
+  DirectionalColor: '#00141416'
+  FogNearColor: '#00111617'
+  FogFar: 25000
+  FogClipDistance: 30000
+  FogPower: 0.8
+  AmbientColors:
+    DirectionalXPlus: '#00191821'
+    DirectionalXMinus: '#0014181E'
+    DirectionalYPlus: '#00171920'
+    DirectionalYMinus: '#00171620'
+    DirectionalZPlus: '#000A0B0E'
+    DirectionalZMinus: '#00232431'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#000E1516'
+  FogMax: 1
+  Inherits:
+  - AmbientColor
+  - DirectionalColor
+  - FogColor
+  - FogNear
+  - FogFar
+  - ClipDistance
+  - FogPower
+  - FogMax
+  - LightFadeDistances
+WaterHeight: 0
+Location: 103392:Skyrim.esm
+AcousticSpace: 02B961:Skyrim.esm
+Music: 02899B:UndercityCutContent.esp
+ImageSpace: 06C034:Skyrim.esm
+MajorFlags:
+- 0x40000
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 002C83:UndercityCutContent.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 06F267:Skyrim.esm
+  Scale: 1.4
+  TeleportDestination:
+    Door: 000C12:Zenderal - Pathless Hand.esp
+    Position: -500.39505, 331.46027, 17.620731
+    Rotation: 0, 0, 1.570796
+  Placement:
+    Position: -1800.6508, -4784.0396, -1095.6218
+    Rotation: 0, -0, 0.7
+- MutagenObjectType: PlacedNpc
+  FormKey: 0008A3:Zenderal - Pathless Hand.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000813:Zenderal - Pathless Hand.esp
+  Placement:
+    Position: -1220.8549, -4095.6816, -773.2685
+    Rotation: 0, 0, 0.700000
+- MutagenObjectType: PlacedObject
+  FormKey: 0008EA:Zenderal - Pathless Hand.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: -1220.8549, -4095.6816, -773.2685
+    Rotation: 0, 0, 0.700000
+- MutagenObjectType: PlacedObject
+  FormKey: 0008EB:Zenderal - Pathless Hand.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: -1054.5911, -4131.1269, -775.6257
+    Rotation: 0, 0, 0.700000
+- MutagenObjectType: PlacedObject
+  FormKey: 0008EC:Zenderal - Pathless Hand.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: -1451.0000, -3024.0000, -550.6647
+    Rotation: 0, 0, 6.016037
+- MutagenObjectType: PlacedNpc
+  FormKey: 0008ED:Zenderal - Pathless Hand.esp
+  MajorRecordFlagsRaw: 3072
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000982:Zenderal - Pathless Hand.esp
+  Placement:
+    Position: -1451.0000, -3024.0000, -550.6647
+    Rotation: 0, 0, 6.016037
+- MutagenObjectType: PlacedNpc
+  FormKey: 0008EE:Zenderal - Pathless Hand.esp
+  MajorRecordFlagsRaw: 3072
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00098E:Zenderal - Pathless Hand.esp
+  Placement:
+    Position: -1527.2482, -3086.3395, -550.3229
+    Rotation: 0, 0, 6.016037
+- MutagenObjectType: PlacedNpc
+  FormKey: 0008EF:Zenderal - Pathless Hand.esp
+  MajorRecordFlagsRaw: 3072
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00098F:Zenderal - Pathless Hand.esp
+  Placement:
+    Position: -1374.7518, -2961.6605, -551.0064
+    Rotation: 0, 0, 6.016037
+Temporary:
+- MutagenObjectType: PlacedObject
+  FormKey: 0008F0:Zenderal - Pathless Hand.esp
+  Base: 02D847:Skyrim.esm
+  Placement:
+    Position: -1848.3811, -4632.7028, -1102.6000
+    Rotation: 0, 0, 0.000000
+- MutagenObjectType: PlacedObject
+  FormKey: 0008F1:Zenderal - Pathless Hand.esp
+  Base: 07B8C5:Skyrim.esm
+  Placement:
+    Position: -1812.1101, -4650.1789, -1028.6000
+    Rotation: 0, 0, 0.000000
+- MutagenObjectType: PlacedObject
+  FormKey: 0008F2:Zenderal - Pathless Hand.esp
+  Base: 02D847:Skyrim.esm
+  Placement:
+    Position: -1521.1981, -4234.9438, -774.0000
+    Rotation: 0, 0, 0.000000
+- MutagenObjectType: PlacedObject
+  FormKey: 0008F3:Zenderal - Pathless Hand.esp
+  Base: 07B8C5:Skyrim.esm
+  Placement:
+    Position: -1497.0466, -4268.3609, -700.0000
+    Rotation: 0, 0, 0.000000

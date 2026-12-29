@@ -1,0 +1,22 @@
+FormKey: 000BC3:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Bladestaff_CloakLightningDmg
+Name:
+  TargetLanguage: English
+  Value: Lightning Cowl
+MenuDisplayObject: 09FA64:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+BaseCost: 22
+CastType: Concentration
+TargetType: Aimed
+Effects:
+- BaseEffect: 10CBDF:Skyrim.esm
+  Data:
+    Magnitude: 22.8
+    Duration: 1
+- BaseEffect: 0F3F0C:Skyrim.esm
+  Data:
+    Magnitude: 200
+    Duration: 1

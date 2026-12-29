@@ -14,11 +14,5 @@ Flags:
 Type: LesserPower
 CastType: FireAndForget
 Effects:
-- BaseEffect: 0008AC:Zenderal - Prophecy.esp
-  Data:
-    Duration: 120
-- BaseEffect: 0008AB:Zenderal - Prophecy.esp
-  Data:
-    Duration: 5
-- BaseEffect: 00092B:Zenderal - Prophecy.esp
+- BaseEffect: 000BD1:Zenderal - Prophecy.esp
   Data: {}

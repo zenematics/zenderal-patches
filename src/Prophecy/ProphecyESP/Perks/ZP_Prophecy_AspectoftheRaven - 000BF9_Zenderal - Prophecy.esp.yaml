@@ -1,0 +1,19 @@
+FormKey: 000BF9:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_AspectoftheRaven
+Description:
+  TargetLanguage: English
+  Value: 'While you fight near your Tree Totem, two ravens come to your aid for 45 seconds, hunting the enemies who shoot or cast at you from afar.'
+Name:
+  TargetLanguage: English
+  Value: 'Aspect of the Raven'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000A88:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True
+Effects:
+- MutagenObjectType: PerkAbilityEffect
+  Ability: 000BFF:Zenderal - Prophecy.esp

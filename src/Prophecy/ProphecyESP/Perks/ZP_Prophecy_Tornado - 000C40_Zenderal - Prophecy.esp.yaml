@@ -1,0 +1,16 @@
+FormKey: 000C40:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Tornado
+Description:
+  TargetLanguage: English
+  Value: 'Grants the "Tornado" spell (97 Mana): one great twister rises before you and hunts your enemies for 12 seconds, dealing 24 physical damage a second and hurling those it catches into the air. Cast a fire, frost or shock spell at it to lend it that element.'
+Name:
+  TargetLanguage: English
+  Value: 'Tornado'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000A9E:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

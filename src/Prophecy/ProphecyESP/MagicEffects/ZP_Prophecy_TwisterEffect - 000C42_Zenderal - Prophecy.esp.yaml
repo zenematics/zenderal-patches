@@ -1,0 +1,51 @@
+FormKey: 000C42:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_TwisterEffect
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZP_TwisterCastEffect
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Gust
+      Object: 000C43:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Marker
+      Object: 0B79FF:Skyrim.esm
+    - MutagenObjectType: ScriptIntProperty
+      Name: Gusts
+      Data: 1
+    - MutagenObjectType: ScriptFloatProperty
+      Name: Spread
+      Data: 14.0
+    - MutagenObjectType: ScriptFloatProperty
+      Name: Far
+      Data: 1100.0
+Name:
+  TargetLanguage: English
+  Value: Twister
+MenuDisplayObject: 000879:Aero.esl
+MagicSkill: Destruction
+MinimumSkillLevel: 25
+CastingArt: 000C2C:Zenderal - Prophecy.esp
+CastingLight: 19124F:Triumvirate - Mage Archetypes.esp
+Flags:
+- NoMagnitude
+- NoArea
+- Painless
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+TargetType: Self
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds:
+- Sound: 03F269:Skyrim.esm
+- Type: Charge
+  Sound: 000C69:Zenderal - Prophecy.esp
+- Type: Ready
+  Sound: 03C8FA:Skyrim.esm
+- Type: Release
+  Sound: 000C58:Zenderal - Prophecy.esp
+Description:
+  TargetLanguage: English
+  Value: 'A small twister tears out from you along your aim, throwing back the enemies in its path.'

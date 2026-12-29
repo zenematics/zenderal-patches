@@ -4,16 +4,19 @@ is remembered in Gear, the player climbs in (the pull-chain idle, a fade), and t
 = the Duration global) switches the player to the armor race; the companion itself is disabled meanwhile and put back
 beside the player when the ride ends. Sneak-activate dismisses it. Boarding is refused while the cooldown effect runs.
 Adapted from Ashihito Power Armor's aaaCenturionFurnitureActivateScript (a placed furniture in the mod; here the mech
-is the companion itself), minus its reactor chest and the humanoid suit check.}
+is the companion itself), minus its reactor chest and the humanoid suit check.
+Since the battery (curator 2026-12-11) the ride lasts what is left of the armor's uptime (ZP_GadgetBattery.SecondsLeft),
+so the player can climb in and out at will for the 5 minutes; the cooldown is gone. Dismissing or destroying the armor
+ends its uptime.}
 
 Spell Property RideSpell Auto
 MagicEffect Property CoolEffect Auto
 Message Property CoolMsg Auto
 FormList Property Gear Auto
-GlobalVariable Property Duration Auto
+GlobalVariable Property Duration Auto      ; the ride's length only if the armor is out with no uptime running (never, normally)
 Sound Property EquipSound Auto
 FormList Property CenturionList Auto
-GlobalVariable Property Destroyed Auto     ; set at death: the next summon costs Spare Parts (ZP_CenturionPowerEffect)
+GlobalVariable Property Destroyed Auto     ; unused since 2026-12-11 (the battery replaced the rebuild cost)
 
 Bool busy
 
@@ -22,13 +25,25 @@ Event OnActivate(ObjectReference akActionRef)
 	If akActionRef != player || busy || IsDead()
 		Return
 	EndIf
+	ZP_GadgetBattery battery = ZP_GadgetBattery.Get()
 	If player.IsSneaking()
 		busy = True
 		Debug.Notification("The Starling Power Armor powers down.")
+		If battery
+			battery.EndUptime(battery.kArmor)
+		EndIf
 		CenturionList.Revert()
 		Disable()
 		Delete()
 		Return
+	EndIf
+	Float rideSeconds = Duration.GetValue()
+	If battery && battery.IsOut(battery.kArmor)
+		rideSeconds = battery.SecondsLeft(battery.kArmor) + 2.0     ; the uptime's end climbs the player out first
+		If rideSeconds < 5.0
+			Debug.Notification("The Starling Power Armor is about to come apart.")
+			Return
+		EndIf
 	EndIf
 	If player.HasMagicEffect(CoolEffect)
 		CoolMsg.Show()
@@ -62,7 +77,7 @@ Event OnActivate(ObjectReference akActionRef)
 	Utility.Wait(0.9)
 	Game.FadeOutGame(False, True, 30.0, 0.1)    ; stays dark until the ride's own fade-in
 	player.UnequipAll()
-	RideSpell.SetNthEffectDuration(0, Duration.GetValueInt())
+	RideSpell.SetNthEffectDuration(0, rideSeconds as Int)
 	; the mech steps aside: the player IS the armor until the ride ends (ZP_CenturionRideOn re-enables it)
 	Disable()
 	player.SetGhost(False)
@@ -72,9 +87,10 @@ Event OnActivate(ObjectReference akActionRef)
 EndEvent
 
 Event OnDeath(Actor akKiller)
-	; a destroyed armor can be called again, for Spare Parts (curator 2026-12-07)
-	If Destroyed
-		Destroyed.SetValue(1.0)
+	; its uptime ends (curator 2026-12-11)
+	ZP_GadgetBattery battery = ZP_GadgetBattery.Get()
+	If battery
+		battery.EndUptime(battery.kArmor)
 	EndIf
 	Debug.Trace("[ZP Centurion] destroyed by " + akKiller)
 	If CenturionList.GetSize() > 0 && CenturionList.GetAt(0) == self

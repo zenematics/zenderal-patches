@@ -1,0 +1,21 @@
+FormKey: 000B9A:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Bladestaff_Menu
+Description:
+  TargetLanguage: English
+  Value: Attune the bladestaff to which element?
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Flame
+- Text:
+    TargetLanguage: English
+    Value: Frost
+- Text:
+    TargetLanguage: English
+    Value: Storm
+- Text:
+    TargetLanguage: English
+    Value: None

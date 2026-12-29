@@ -1,0 +1,19 @@
+FormKey: 000C65:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_GustProj
+ObjectBounds:
+  First: -8, 0, -8
+  Second: 8, 0, 8
+Model:
+  File: Zenderal\Prophecy\GustProjectile.nif
+  Data: 0x020000000000000000000000
+Flags:
+- PassThroughSmallTransparent
+Type: Flame
+Speed: 1000
+Range: 900
+FadeDuration: 2
+ImpactForce: 5
+CollisionRadius: 10
+RelaunchInterval: 0.175
+MuzzleFlashModel: ''
+SoundLevel: 1

@@ -19,6 +19,18 @@ Effects:
   Data:
     Magnitude: 10
     Duration: 1
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: IsInCombatConditionData
+      RunOnType: Target
+    ComparisonValue: 1
 - BaseEffect: 381AE5:Triumvirate - Mage Archetypes.esp
   Data:
     Duration: 1
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: IsInCombatConditionData
+      RunOnType: Target
+    ComparisonValue: 1

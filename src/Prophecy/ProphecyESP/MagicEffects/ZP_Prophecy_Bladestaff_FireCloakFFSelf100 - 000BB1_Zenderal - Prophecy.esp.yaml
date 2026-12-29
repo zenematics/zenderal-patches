@@ -1,0 +1,76 @@
+FormKey: 000BB1:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Bladestaff_FireCloakFFSelf100
+Version2: 3
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: Flame Cloak
+  - Language: German
+    String: Vulkanglasschwert der Verzweiflung
+  - Language: Spanish
+    String: Espada de cristal de desesperación
+  - Language: Italian
+    String: Spada di vetro della disperazione
+  - Language: Polish
+    String: Szklany miecz rozpaczy
+  - Language: Russian
+    String: Стеклянный меч отчаяния
+  - Language: French
+    String: Épée d'angoisse en verre
+  - Language: Japanese
+    String: 碧水晶の剣(絶望)
+  - Language: Chinese
+    String: 烈焰斗篷
+  - Language: Korean
+    String: 화염 망토
+MenuDisplayObject: 0435A5:Skyrim.esm
+Keywords:
+- 0B62E4:Skyrim.esm
+- 0A9B1F:Skyrim.esm
+- 015C2E:Skyrim.esm
+- 01CEAD:Skyrim.esm
+Flags:
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsDuration
+- NoDeathDispel
+BaseCost: 3.2
+MagicSkill: Destruction
+ResistValue: ResistFire
+CastingLight: 0140EC:Skyrim.esm
+TaperWeight: 0.3
+MinimumSkillLevel: 100
+SpellmakingCastingTime: 0.5
+TaperCurve: 2
+TaperDuration: 2
+Archetype:
+  MutagenObjectType: MagicEffectCloakArchetype
+  Association: 000BC1:Zenderal - Prophecy.esp
+CastType: FireAndForget
+CastingArt: 036342:Skyrim.esm
+HitEffectArt: 000BAB:Zenderal - Prophecy.esp
+DualCastScale: 1
+Sounds:
+- Sound: 03F2C1:Skyrim.esm
+- Type: Charge
+  Sound: 03C8F9:Skyrim.esm
+- Type: Ready
+  Sound: 03C8FA:Skyrim.esm
+- Type: Release
+  Sound: 03EDD4:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: For <dur> seconds, opponents in melee range take <mag> points fire damage per second.
+  - Language: Chinese
+    String: 近身的敌人每秒受到<mag>点火焰伤害，持续<dur>秒。
+  - Language: Korean
+    String: <dur>초 동안, 근접한 적들에게 매 초 <mag>의 화염 피해를 줌.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: SameFactionAsPCConditionData
+  ComparisonValue: 1

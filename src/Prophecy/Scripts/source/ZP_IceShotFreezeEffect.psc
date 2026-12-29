@@ -33,7 +33,9 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 	EndIf
 	; weak enemies only (curator 2026-10-29: "people are 2 shotting bosses" - the shatter is a kill): no higher level
 	; than the player, and never a unique actor (bosses, named enemies). The others keep the frost damage only
-	If target.GetLevel() > player.GetLevel() || target.GetLeveledActorBase().IsUnique()
+	; ActorTypeBoss by its form (2026-12-26): 67 of Enderal's 91 bosses are not flagged Unique
+	Keyword bossKeyword = Game.GetFormFromFile(0x090CA9, "Skyrim.esm") as Keyword
+	If target.GetLevel() > player.GetLevel() || target.HasKeyword(bossKeyword) || target.GetLeveledActorBase().IsUnique()
 		Return
 	EndIf
 	frozen = True

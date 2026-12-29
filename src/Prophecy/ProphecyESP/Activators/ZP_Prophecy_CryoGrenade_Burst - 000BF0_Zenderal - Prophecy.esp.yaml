@@ -1,0 +1,21 @@
+FormKey: 000BF0:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_CryoGrenade_Burst
+Version2: 3
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZP_CryoBurstScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Freeze
+      Object: 000BF1:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptFloatProperty
+      Name: Radius
+      Data: 250.0
+ObjectBounds:
+  First: -7, -6, 0
+  Second: 6, 7, 27
+Model:
+  File: Effects\FXEmptyObject.nif
+  Data: 0x020000000000000000000000
+MarkerColor: '#00CC4C33'
+Flags: []

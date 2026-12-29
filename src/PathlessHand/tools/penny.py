@@ -36,12 +36,12 @@ import re
 SK = ':Skyrim.esm'
 SRC = 'UndercityBarracks0FalseDogTavern'
 SRC_FK = '0E4959' + SK
-SRC_DOOR = '0E5E4B' + SK                 # RiftenDoorLoad01 to the Main Cavern: becomes the Penny's door to the Marketplace
+SRC_DOOR = '0E5E4B' + SK                 # RiftenDoorLoad01 to the Main Cavern: becomes the Penny's door to the Old Marketplace
 SRC_NAVM = '0E5E44' + SK
 FLOOR = -200.0
 # Where Enderal puts whoever comes through SRC_DOOR: the TeleportDestination of the Main Cavern's door into the False
 # Dog (0E5AA1, UndercityBarracks0Entrance 0813CB), on the stair landing's navmesh (z 17.62). The Penny's door is the
-# same door at the same place, so the Marketplace door sends people here. The first False Dog build computed 64 units
+# same door at the same place, so the Old Marketplace door sends people here. The first False Dog build computed 64 units
 # in front of the door at the DOOR's height, -5.36: 23 units under the landing. The player was pushed up through it,
 # Ostric stayed below the navmesh and never walked down the stairs (2026-11-21).
 SRC_ARRIVAL = ('-500.39505, 331.46027, 17.620731', '0, 0, 1.570796')

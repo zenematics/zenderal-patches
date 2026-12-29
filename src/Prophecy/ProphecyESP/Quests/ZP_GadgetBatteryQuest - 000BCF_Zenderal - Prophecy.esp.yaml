@@ -1,0 +1,60 @@
+FormKey: 000BCF:Zenderal - Prophecy.esp
+EditorID: ZP_GadgetBatteryQuest
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZP_GadgetBattery
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Charge
+      Object: 000BD0:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DroidList
+      Object: 000946:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CenturionList
+      Object: 000B52:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: RideEffect
+      Object: 000B57:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: RideSpell
+      Object: 000B56:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ComeApartExplosion
+      Object: 0EEFB1:Skyrim.esm
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: GadgetPerks
+      Objects:
+      - Name: ''
+        Object: 00081A:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 00081B:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 00081C:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 00081D:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000B4D:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000BDF:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000BE0:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerRef
+      Object: 000014:Skyrim.esm
+  FileName: ''
+  Aliases:
+  - Property:
+      Name: ''
+      Object: 000BCF:Zenderal - Prophecy.esp
+      Alias: 0
+    Scripts:
+    - Name: SKI_PlayerLoadGameAlias
+Flags:
+- StartGameEnabled
+NextAliasID: 1
+Aliases:
+- Name: PlayerAlias
+  Flags: []
+  ForcedReference: 000014:Skyrim.esm
+  VoiceTypes: Null

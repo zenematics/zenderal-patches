@@ -333,13 +333,15 @@ class Phase4(p3.Phase3):
                               [('PH03_HAL_005', hal + self.state(t, 1), 'PH_TIF_Jobs', 40 + t)], top=False)
             drops.append(edid)
         self.link('PH3About', drops)                  # curator 2026-11-21: dropping is offered once you ask about it
-        # the reports, per type
+        # the reports, per type. Giving the heirloom job up is offered whenever the player has none, found before or not:
+        # until 2026-12-26 only before it was found, so a player who then sold it was stuck with the job for good
         has_heirloom = self.player_has(self.F('HeirloomList'))
         self.player_topic('Jobs', 'PH3HeirDone', self.rows['PH03_HAL_012'][0]['prompt'], [
             ('PH03_HAL_012', hal + self.state(1, 2) + has_heirloom + self.seen(1, 0), 'PH_TIF_Jobs', 31),
             ('PH03_HAL_013', hal + self.state(1, 2) + has_heirloom + self.seen(1, 1), 'PH_TIF_Jobs', 31)])
         self.player_topic('Jobs', 'PH3HeirFail', self.rows['PH03_HAL_014'][0]['prompt'], [
-            ('PH03_HAL_014', hal + self.state(1, 1) + self.player_has(self.F('HeirloomList'), '<', 1),
+            ('PH03_HAL_014', hal + self.any_of([self.state(1, 1), self.state(1, 2)])
+             + self.player_has(self.F('HeirloomList'), '<', 1),
              'PH_TIF_Jobs', 41)])
         self.player_topic('Jobs', 'PH3EvDone', self.rows['PH03_HAL_022'][0]['prompt'],
                           [('PH03_HAL_022', hal + self.state(2, 2), 'PH_TIF_Jobs', 32)])
@@ -398,7 +400,7 @@ class Phase4(p3.Phase3):
         for local, edid, name, model in items:
             g.write(f'MiscItems/{g.fname(edid, self.fk(local))}.yaml', '\n'.join([
                 f'FormKey: {self.fk(local)}', f'EditorID: {edid}', g.name_block(name).rstrip('\n'), 'Model:',
-                f'  File: {model}', 'Value: 0', 'Weight: 0.5']))
+                f'  File: {model}', *p3.NO_SALE, 'Value: 0', 'Weight: 0.5']))
         g.write(f'FormLists/{g.fname("PH_Heirlooms", self.F("HeirloomList"))}.yaml', '\n'.join(
             [f'FormKey: {self.F("HeirloomList")}', 'EditorID: PH_Heirlooms', 'Items:']
             + [f'- {self.fk(i)}' for i in HEIRLOOM_IDS]))
@@ -600,7 +602,9 @@ class Phase4(p3.Phase3):
         aliases = [self.alias(0, 'Prisoner' if key == 'Jail' else 'Target', optional=True,
                               packages=[self.F('PkgClientFollow'), self.F('PkgClientPenny')] if key == 'Jail' else ()),
                    self.alias(1, 'Halfcrown', forced=self.npc_refs['Halfcrown'])]
-        tt += ['NextAliasID: 2', 'Aliases:'] + [ln for a in aliases for ln in a]
+        if key == 'Heirloom':
+            aliases.append(self.alias(2, 'Heirloom', quest_object=True))   # PH_JobsQuest.ProtectHeirloom fills it
+        tt += [f'NextAliasID: {len(aliases)}', 'Aliases:'] + [ln for a in aliases for ln in a]
         self.g.write(f'Quests/{self.g.fname(edid, q)}.yaml', '\n'.join(tt))
 
     def props_int(self, name, values):

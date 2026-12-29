@@ -1,0 +1,26 @@
+FormKey: 000C1F:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_ShadowClone_StrikeEffect
+Name:
+  TargetLanguage: English
+  Value: Shadow Clone
+MenuDisplayObject: 0435A5:Skyrim.esm
+Keywords:
+- 05BD16:Skyrim.esm
+- 1076F4:Skyrim.esm
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- NoDuration
+HitShader: 08A1D9:Triumvirate - Mage Archetypes.esp
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: TargetActor
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''

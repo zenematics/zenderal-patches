@@ -68,7 +68,7 @@ NEC = {'FeverStep': 25, 'EffigyCost': 100, 'EffigySeconds': 60, 'EffigyHeal': 2,
        'LegionFever': 50, 'LegionSeconds': 300, 'LegionHealth': 80, 'LegionHealthPerLevel': 8}
 # Rage (curator 2026-10-27). Seconds are wall-clock seconds of unpaused game, counted by ZenProphecyRage.dll.
 RAGE = {'Max': 10, 'MaxUntempered': 15, 'DamagePerStack': 2, 'FadeAfter': 6, 'FadeEvery': 3, 'CombatGrace': 3,
-        'SprintGrace': 1.0, 'HitDedupe': 0.25, 'SwingWindow': 0.5, 'VehemenceSeconds': 15,
+        'SprintGrace': 1.0, 'HitDedupe': 0.25, 'SwingWindow': 0.5, 'WhiffDelay': 0.45, 'VehemenceSeconds': 15,
         # the meter (Oxygen Meter 2's movie, our menu): where the casting bar sits, between the compass and the health bar
         # (curator 2026-10-27) - Casting Bar 4.0's CenterSlot fPositionY 90.7 and fScale 56 (Aspect Layout's CastingBar.ini);
         # X 50 is the screen's centre line in Oxygen Meter's movie. Bold orange-red (curator)
@@ -145,12 +145,92 @@ DRAGONS_BREATH = {'Every': 7, 'Damage': 60}
 # usable with credit) boardable Steam Centurion as a Prophecy power. The mod's plugin never loads in Enderal (Skyrim
 # cells, Tamriel = MQP01Home, NAVI 012FB4, DLC masters); its Centurion closure is copied here under our IDs with the
 # three scripts rewritten (ZP_Centurion*). Duration / cooldown = the mod's defaults.
-CENTURION = {'Duration': 180, 'Cooldown': 300, 'RebuildCost': 30}   # 5 -> 7 in the Martial Arts balance pass (curator 2026-11-12); RebuildCost in Spare Parts after the armor is destroyed (curator 2026-12-07)
+CENTURION = {'Duration': 180, 'Cooldown': 0}   # Cooldown 300 -> 0 and RebuildCost (30 Spare Parts) gone with the Gadget Battery (curator 2026-12-11);
+                                                # Duration is only the ride's fallback now: a ride lasts what is left of the armor's uptime
+# The armor's melee (curator 2026-12-11: "increase the melee damage it does by 100% it feels too weak currently for a
+# capstone", "add melee shockwaves similar to the martial arts tree"): every attack's DamageMult on the armor race x2
+# (the player piloting it and the companion both fight on that race), and ZenProphecyRage.dll 1.41.0 casts a
+# hostile-only copy of Hissing Dragon's lightning cone (its effect 0x874, Magnitude = Shockwave) from the armor at the
+# enemy each swing that lands (SwingSeconds apart at most). The shockwave's damage is mine (the armor's nova/chain 40).
+CENTURION_MELEE = {'DamageMult': 2.0, 'Shockwave': 40, 'SwingSeconds': 0.5}
+HISSING_SHOCK = (0x873, 0x874)        # ZP_ORD_Lia_HissingDragon_Spell_Proc_Shock / _Effect_Proc_Shock (asserted below)
+# The Gadget Battery (curator 2026-12-11; ZP_GadgetBattery): gadget -> (cost in % of a full battery, uptime in seconds;
+# 0 = until tripped). Every gadget needs a FULL battery and spends its cost the moment it is used; the battery starts
+# recharging at once (curator, same day: "the charge mechanic should start as soon as you use a skill" - until then the
+# cost drained over the uptime and recharging waited for it). The droid and the armor come apart when their uptime is
+# up (the battery's timers); the turret and Smokescreen end with their own effects. The ids are ZP_GadgetBattery's
+# kTripwire..kArmor.
+BATTERY = {'RechargeSeconds': 180, 'MaxWires': 5,
+           'Tripwire': (25, 0), 'Smokescreen': (50, 30), 'Turret': (100, 30), 'Droid': (100, 300), 'Armor': (100, 300)}
+GADGET_IDS = {'Tripwire': 1, 'Smokescreen': 2, 'Turret': 3, 'Droid': 4, 'Armor': 5, 'Mines': 6, 'Cryo': 7}
+BATTERY.update({'Mines': (25, 0), 'Cryo': (25, 0)})   # 25% a mine / a grenade, usable from 25% charge like the tripwire (curator, later 2026-12-11; the first
+                                                       # build wanted a full battery for 3 mines / one grenade). ZP_GadgetBattery.TryUse: a cost under 100 needs its share
+QUARTER_GADGETS = ('Tripwire', 'Mines', 'Cryo')
+assert all(BATTERY[g][0] == 25 for g in QUARTER_GADGETS)
+# Lightning kills charge the battery (curator, later 2026-12-11): a kill within LIGHTNING_KILL['Window'] s of the player's lightning hit
+# (effects resisted by Shock; Clockwork Thunder's rifle and every form of its plugin) adds LIGHTNING_KILL['PerKill'] % (Rage DLL 1.42.0)
+LIGHTNING_KILL = {'PerKill': 5, 'Window': 3.0, 'Forms': [('Zenderal - Clockwork Thunder.esp', '000800')], 'Plugins': ['Zenderal - Clockwork Thunder.esp']}
+# Lightning hits charge it too (curator 2026-12-26: "lets have Lightning damage hits also charge a small % of battery"; Rage DLL
+# 1.43.0): PerHit % for every enemy a lightning hit lands on, the same lightning as above. One enemy counts once per HitGap s (a
+# weapon's blow and its enchantment are two hit events), a channelled spell once per StreamGap s. The numbers are mine
+LIGHTNING_HIT = {'PerHit': 1, 'HitGap': 0.25, 'StreamGap': 1.0}
+# Landmines + Cryo Grenade (Artificer, off Explosive Tripwire; curator 2026-12-11; write_gadget_mines, ZP_Landmine*/ZP_Cryo* scripts):
+# mines are thrown like the Utility Droid and arm where they land, up to MaxMines at once; an enemy within TriggerRadius sets one
+# off: Explosive Tripwire's blast + Seismic Stomp's bleed on everyone caught, a knockdown for enemies no higher than the player's
+# level. The grenade's burst freezes enemies below the player's level (Ice Shot's freeze; any player hit shatters), the rest take frost.
+# DamagePerLevel (curator 2026-12-26: "landmine still seems pretty weak, its damage needs scaling up"): the blast's flat 40
+# (TRIPWIRE_DAMAGE, shared with the tripwire) was 8% of an ordinary enemy's Health at level 30 (EGO's NPCs: median ~200 at
+# 10-19, ~440 at 20-29, ~530 at 30-39, ~925 at 40-49); 40 + 6 a level = 100 at 10, 226 at 31, 340 at 50, with the bleed's 50
+# about half an ordinary enemy of the player's level. The tripwire's blast gets the same (spell 0xBF7, ZP_TripwireBlastEffect;
+# curator, same night: "Scale both"). The Cryo Grenade scaled for an hour (25 + 3 a level) and killed the goblins it should have
+# frozen: "should not do much damage, only freeze lesser enemies (never bosses)", so its frost is a flat 25 again
+MINES = {'MaxMines': 3, 'TriggerRadius': 192.0, 'BlastRadius': 300.0, 'ArmSeconds': 1.0, 'KnockForce': 4.0, 'Poll': 0.4, 'DamagePerLevel': 6.0}
+CRYO = {'Radius': 250.0, 'FreezeSeconds': 6, 'FrostDamage': 25, 'ArmDelay': 0.5}
+# Both strip a resistance (curator 2026-12-26): a landmine's blast takes 50 points of Magic Resistance off everyone caught for
+# 120 s; the grenade's frost takes 25 points of Shock Resistance off everyone it touches, frozen or not, for the same 120 s
+# (ValueModifier effects on their own spells; the mine casts its spell beside the bleed, the grenade's freeze spell carries its effect)
+# The grenade's effect also halves the target's armor for as long (curator, same night: "it also should prime enemies by reducing
+# armor and lightning resistance"): ZP_CryoSunderEffect on the same effect, Smite's sunder's half
+SUNDER = {'MineMagicResist': 50, 'MineSeconds': 120, 'CryoShockResist': 25, 'CryoSeconds': 120, 'CryoArmor': 0.5}
+FEET = lambda units: int(round(units / 21.3))   # game units -> feet for the talent texts
+MINES_DAMAGE_TEXT = f'40 damage plus {MINES["DamagePerLevel"]:g} for each of your levels'   # 40 = TRIPWIRE_DAMAGE, asserted in write_gadget_mines; the tripwire's too
+CRYO_SUNDER_TEXT = f'half their armor and {SUNDER["CryoShockResist"]}% Shock Resistance for {SUNDER["CryoSeconds"]} seconds'
+assert SUNDER['CryoArmor'] == 0.5, 'the texts say half'
+TRIPWIRE_PLACE_SECONDS = 8      # the placing effect only needs to outlive ORD_SpawnDelay (5 s); the wire stays until tripped
+# The Utility Droid's two talents (curator 2026-12-11; ZP_UtilityDroidEffect): Juggernaut Chassis "big health" tank,
+# Silent Mender the undetected healer. Scale/Health/heal multipliers are the script's properties. The Juggernaut is 3x
+# the size and, in combat, bursts in Flow State's Shock Nova (0x93D, JUG_NOVA_ID) when an enemy is within NovaRadius
+# and hurls Twin Effigies' chain lightning (EFFIGY_CHAIN_ID) at its foe (curator, same day); both records only harm
+# actors hostile to the player, both deal FLOW_NOVA['Damage'] (ShockDamage, asserted).
+TIMES = {2: 'twice', 3: 'three times', 4: 'four times'}     # the talent texts' words for a multiplier
+DROID_VARIANT = {'JuggernautScale': 3.0, 'JuggernautHealthMult': 3.0, 'JuggernautArmor': 150, 'JuggernautResistShock': 50,
+                 'JuggernautCloak': 12.5, 'JuggernautCloakDamage': 12, 'SilentHealMult': 2.0,
+                 'VariantHealInterval': 2,   # both talents heal every 2 s instead of the plain droid's DROID HealInterval 4 (curator 2026-12-11: "increase the frequency of the heal")
+                 'NovaEvery': 10, 'NovaRadius': 300.0, 'ChainEvery': 6, 'ChainRange': 2000.0, 'ShockDamage': 40}
+JUG_NOVA_ID = 0x93D                  # Flow State's Shock Nova explosion (FLOW_NOVA_RECORDS 'novaexp', asserted in main)
 SHADE_VEIL_DETECT = 50   # Shade Veil: ModDetectionSneakSkill Add, SureAI's "percent" (Infiltrator: Devious 15)
 NIGHTFALL_FEVER = 50     # Shadow's capstone power: Arcane Fever per use; refused at this much or more (as Wrath)
 # Druid's numbers (curator 2026-10-27). Force of Nature's 60 s are Triumvirate's own (its spell 28E6EB); the familiars
 # last FamiliarSeconds unless the form ends first.
 TWISTER_COST = 97       # Abyssal Wind's Twister (tier 75, FireAndForget) on EGO's ladder: 409 Mana on Skyrim's scale
+# 2026-12-27 (curator): the old Twister split in two (write_tornado). Twister = a cone of small twisters; Tornado = one large
+# twister that hunts the nearest enemy, empowered by the player's fire / frost / shock casts at it.
+TWISTER_CONE_COST = 53          # the ladder's apprentice rung (53.5): Twister hangs off the tree's first node
+TORNADO_COST = TWISTER_COST     # the old Twister's expert rung
+TWISTER_CONE = {'Gusts': 1, 'Spread': 14.0, 'Damage': 25, 'Force': 3.0, 'Range': 1100, 'Speed': 1000}   # gusts (ONE since 18:05, curator: "just 1 (smaller than what we have now)"; tools/17 GUST_SCALE 0.08), degrees apart, physical, PushActorAway, units
+TORNADO = {'Seconds': 12, 'Damage': 12, 'Element': 12, 'Burn': (4, 4), 'Slow': (30, 4),   # per 0.5 s tick: physical, + the element's; fire's burn /s x s; frost's slow % x s
+           'Radius': 190.0, 'Speed': 350.0, 'Seek': 2500.0, 'KnockEvery': 3.0, 'Lift': 90.0, 'Scale': 0.6}
+# 20:45 (curator: "these new druid spells should scale with Elementalism"): Enderal's spells scale only through the Elementalist
+# perks, whose ModSpellMagnitude entries key on MagicDamageFire/Frost/Shock (069D0B/069D0E/069D10) and whose cost entries key on
+# the spell's HalfCostPerk tier (SpellHasCastingPerk DestructionNovice00..Master100). Wind damage is physical, so the Gust node's
+# perk carries its own entry: every wind spell (keyword windkw) x (1 + WIND_SCALING x Elementalism), and each spell names its
+# tier's half-cost perk so Elemental Apprentice / Adept / Expert / Unleashed Might discount it like any other elemental spell
+WIND_SCALING = 0.005            # +0.5% magnitude per Elementalism point: +12% at Twister's 25, +50% at 100
+HALF_COST = {'novice': '0F2CA8:Skyrim.esm', 'apprentice': '0C44BF:Skyrim.esm', 'adept': '0C44C0:Skyrim.esm', 'expert': '0C44C1:Skyrim.esm', 'master': '0C44C2:Skyrim.esm'}
+GUST_COST = 8                   # Gust (curator 18:45): the novice channel rung, EGO's _01E_FlameBite (8 Mana/s, 4.6 fire/s, 0.75 s charge)
+GUST = {'Damage': 5, 'Every': 5.0, 'Chance': 50, 'Magnitude': 0.5, 'Range': 900}   # physical /s; a stagger roll every Every s at Chance %, staggerMagnitude; stream range
+STORM_COST = 124                # the master rung: the line's third spell (curator 18:10)
+STORM = {'Seconds': 20, 'Bolt': 35, 'Radius': 1100.0, 'Every': 1.5, 'Scale': 1.0, 'Height': 330.0}   # 19:25: tools/18 draws the cloud itself at scale 1, Height over the feet (curator: "right above the players head, not in the sky"); strike radius 1800 -> 1100   # Storm Cloud: life, shock a bolt (+ half as Mana), strike radius round the player, seconds a strike, the cloud mesh's ref scale
 # Drowning Orb (Water Globe) drains OrbDrain Mana per second from each enemy inside it into the caster, and restores
 # OrbRegen per second to the player standing in it. Mana Burn (the capstone power of 2026-10-27, replaced by
 # Shatterveil's Veil Wyrm shout on 2026-10-28) lives on as the shout's buff (curator, same day): every word casts its
@@ -186,13 +266,11 @@ WYRM_COOLDOWN = 600      # now one 10-minute cooldown of its own (curator), any 
 # Frost Spires 80 per spire up to four, Wildfire 80 on impact plus a homing hazard of 32 every 0.6 s for 10 s,
 # Starlance 120 (its sub-spell _SS_CelestialRaysDamageSpell), Drowning Orb 30 Stamina + Mana per hazard tick (60/s).
 # Falling Star (60, area 18 - Fireball III's) and Gravity Well (20 + 20 absorbed) already sit on the ladder.
-SORC_MAG = {'Spires': 30, 'WildfireHit': 40, 'WildfireBurn': 12, 'Starlance': 80, 'OrbSap': 15, 'OrbSapPerSecond': 30}
+SORC_MAG = {'Spires': 30, 'WildfireHit': 40, 'WildfireBurn': 12, 'OrbSap': 15, 'OrbSapPerSecond': 30}
 # record -> [(effect, nth occurrence, magnitude)]: the packs' spells (and sub-spells) at Enderal's ladder
 SORC_TUNE = {'000825:KittySpellPack02.esl': [('000817:KittySpellPack02.esl', 0, SORC_MAG['Spires'])],     # Frost Spires
              '000829:KittySpellPack02.esl': [('00081E:KittySpellPack02.esl', 0, SORC_MAG['WildfireHit'])],  # Wildfire
              '000827:KittySpellPack02.esl': [('000819:KittySpellPack02.esl', 0, SORC_MAG['WildfireBurn'])],  # its hazard
-             '000814:Supernova.esl': [('000809:Supernova.esl', 0, SORC_MAG['Starlance'])],                   # Starlance (shown)
-             '000816:Supernova.esl': [('00080C:Supernova.esl', 0, SORC_MAG['Starlance'])],                   # its beam
              '000828:KittySpellPack01.esl': [('000813:KittySpellPack01.esl', 0, SORC_MAG['OrbSap'])]}        # Drowning Orb
 EFFIGY_EVERY = 6.0   # Twin Effigies' chain lightning (curator 2026-10-29 "balance"): 3 s was 2 x 40 every 3 s for 30-60 s
 SORC = {'OrbDrain': 10, 'OrbRegen': 10, 'BurnSeconds': 20, 'CostMult': 0.5, 'RegenPerSecond': 10}
@@ -228,6 +306,40 @@ PISTOL = {'PointBlankRange': 256, 'PointBlankFeet': 12, 'PointBlankBonus': 0.5,
           'FanSeconds': 6, 'FanSlow': 0.3, 'FanFever': 50}
 # The Hunt (2026-10-29): Goodberries spent per call; the wolves' summon lasts HUNT['Seconds'] - "until killed"
 HUNT = {'Berries': 5, 'Seconds': 100000}
+# The Aspects (curator 2026-12-26): a standing totem of the player's within Radius units of them, in combat, calls the
+# Aspect's creatures for Seconds; Full Moon: Count werewolves for Seconds, its own Cooldown, Health + HealthPerLevel each
+ASPECT = {'Radius': 512.0, 'Seconds': 45, 'Poll': 1.0}
+ENTANGLE = {'Slow': 50, 'Seconds': 5, 'Poison': (3, 6)}      # Druidic's Entangle (curator 2026-12-27; 25% "didn't seem to do anything", 50 since the evening)
+FULL_MOON = {'Count': 3, 'Seconds': 60, 'Cooldown': 300, 'Health': 200.0, 'HealthPerLevel': 10.0}
+# Shadow Clone (curator 2026-12-26): Count clones, the first dashes FirstDelay s after the player's, Gap s apart, each
+# strike = the player's weapon damage x DamageMult (Unarmed when no weapon); a target already dead returns Refund Darkness
+# Round 2 (curator, same night: 'faceless shadow entity ... spawn on nightblades activation and strike the target with the
+# player as the nightblade lands. They are armed with a dagger'): own NPC record in Triumvirate's Shadowform silhouette
+# shader, placed beside the enemy as the proc lands, both strike StrikeDelay s later (the player's landing), gone LifeSeconds after
+# Round 3 (curator, later that night: 'have the clones linger, if they get destroyed by enemies who are aggroed on them, they
+# refund Darkness back to the player'): after the strike the shadows stay Linger s as the player's teammates fighting the
+# enemy (real actors, Health + HealthPerLevel x level, their own blows still x0: decoys); a shadow an enemy kills returns
+# DeathRefund Darkness (ZP_ShadowCloneAbilityEffect on the NPC's own ability); one that fades at its time returns nothing
+# Round 4 (curator: "don't make the clones naked, give them the Veilwalker armor (keep them shrouded in black still) ... give them
+# small health pools. the aim is to have them be easily destroyed as distractions and then refund darkness"): Health 30 flat;
+# the shadows wear the Set of the Veilwalker (Prophecy Armor Sets' 8 pieces, equipped by GetFormFromFile in ZP_ShadowCloneEffect:
+# that plugin masters Prophecy, so Prophecy cannot master it; the set script is player-only, a clone wearing it counts nothing)
+# 2026-12-27 (curator: "they triggered even though my nightblade skill failed due to distance", then "the conditions for them
+# spawning: A) Nightblade + Melee hit lands"): the proc lands on the enemy whether or not the dash carries the player there,
+# so the mark's script waits for the PLAYER'S WEAPON HIT on the enemy (ActiveMagicEffect.OnHit on the marked enemy: a Weapon
+# source, not a bash, not blocked) within HitWindow s of the proc; no hit = nothing (no shadows, no refund)
+# 00:20 (curator: "have 1 clone spawn, per time a crouched Nightblade melee is hit, up to a limit of 3 clones. the damage they
+# deal is equal to the players current weapon"): Count 1 a hit, Max 3 living (a 4th rises only once one is gone), crouched =
+# IsSneaking alone, DamageMult 1.0 (the weapon's base damage); Refund (a blade kill) kept
+# 01:00 (curator: "the shadow clones are inconsistent on if they trigger / spawn or not", "often, nightblade triggers from
+# crouch / stealth and nothing happens"; the logs: the proc is cast on EVERY attack start (light attacks too), and each cast
+# re-applies the proc's effects, so the mark instance that was armed at the dash was replaced by a fresh 'not crouched' one
+# before the blow landed): the trigger moved into the Darkness DLL (1.8.0), which already knows the real, spent dash: a weapon
+# hit on the dashed-to enemy within HitWindow s of a crouched dash (sneaking at the dash, or within the last 1.5 s) sends the
+# mod event ZP_ShadowCloneHit (sender = the enemy, numArg 1 = already dead) to ZP_ShadowClonePlayerEffect, the perk's
+# constant ability on the player. The proc's 7th effect ('clonemark' 0xC1D) is no longer written: a retired ID.
+CLONE = {'Count': 1, 'Max': 3, 'DamageMult': 1.0, 'Unarmed': 15.0, 'Refund': 5, 'Linger': 20.0,
+         'DeathRefund': 2, 'Health': 30.0, 'HealthPerLevel': 0.0, 'HitWindow': 3.0}
 DRUID = {'CraftBerries': 1, 'CraftHeal': 20, 'FormFever': 50, 'FormSeconds': 60, 'FamiliarSeconds': 65, 'ExtraSummons': 4}
 
 # id, name, description, source seed, perks folded INTO this node (their FormKeys alias to it), parents
@@ -240,7 +352,7 @@ TREES = [
   ('Faith', 'Holy light, sacred wards and smiting.', [
     ('faith1', 'Consecrate Dead', 'Grants the "Consecrate Dead" spell: cast it on a corpse to burn it to ash with holy light and restore 30 Health, Mana and Stamina. Undead it strikes take 15 damage and stagger.', o('01435F'), [], []),
     ('faith2', 'Righteous Path', 'While you block with a spell or nothing in your left hand, a ward of sunlight surrounds you: you gain 25% resistance to magic and immunity to disease, and each attacker you block is struck by a beam of light that leaps between enemies for 20 damage, for 10 Mana (with less, you simply block).', '0581F9:Skyrim.esm', [], ['faith1']),
-    ('faith3', 'Smite', 'Your hits with silver weapons have a 15% chance to call down a pillar of holy light on the target: 40 damage, while beams of light strike the enemies around it for 10 each. Undead take double damage.', '0581F8:Skyrim.esm', [], ['faith1']),
+    ('faith3', 'Smite', 'Your hits with silver weapons have a 15% chance to call down a pillar of holy light on the target: 40 damage, while beams of light strike the enemies around it for 10 each. Undead take double damage. Enemies the light strikes lose half their armor and 25 points of magic resistance for 10 seconds.', '0581F8:Skyrim.esm', [], ['faith1']),
     ('faith4', 'Wrath of the Lightborn', f'Grants the "Wrath of the Lightborn" talent ({LONG_COOLDOWN // 60} minutes cooldown, {LONG_FEVER}% Arcane Fever): for 60 seconds, bolts of sunlight strike enemies within 20 feet of you for 40 damage each. Undead take double damage.', s('000820'), [], ['faith5']),
     ('faith5', 'Templar', 'Once every 90 seconds, dropping below 25% Health makes you immune to damage for 6 seconds, then heals you for 100 Health.', s('000849'), [], ['faith2', 'faith3']),
   ]),
@@ -262,26 +374,37 @@ TREES = [
     ('gun5', 'Deadeye', "A musket shot at a target you haven't shot in the last 10 seconds is a critical strike that deals triple critical damage, and its weapon enchantments are twice as strong.", o('0064C0'), [], ['gun4']),
   ]),
   ('Gadgets', 'Traps, smoke and clockwork.', [
-    ('gad1', 'Explosive Tripwire', 'Grants the "Explosive Tripwire" power: at will, set a tripwire in front of you that lasts 120 seconds. When tripped, it snaps and knocks everyone it hits to the ground, and an enemy who trips it sets off an explosion that deals 40 damage.', o('0379AA'), [], []),
-    ('gad2', 'Smokescreen', f'Grants the "Smokescreen" power: once a day, create a 35-foot cloud of smoke for 180 seconds and turn invisible for {SMOKE_INVISIBLE_SECONDS} seconds. Those inside the cloud are blinded and cannot see sneaking targets, and your sneak attacks against them deal 50% more damage.', o('037419'), [], ['gad1']),
+    # The Gadget Battery (curator 2026-12-11, BATTERY): every gadget needs a full battery and spends its cost the moment
+    # it is used; the battery recharges at once, from empty in BATTERY['RechargeSeconds'].
+    ('gad1', 'Explosive Tripwire', f'Grants the "Explosive Tripwire" power: set a tripwire in front of you that stays until something trips it ({BATTERY["MaxWires"]} at most; another replaces the oldest). When tripped, it snaps and knocks everyone it hits to the ground, and an enemy who trips it sets off an explosion that deals {MINES_DAMAGE_TEXT}. Your gadgets run on a Gadget Battery: the tripwire, Landmines and Cryo Grenade each take {BATTERY["Tripwire"][0]}% of it and work from {BATTERY["Tripwire"][0]}% charge; the rest need it full. The charge is spent the moment you use a gadget and starts coming back at once, from empty in {BATTERY["RechargeSeconds"] // 60} minutes. Every hit you land with lightning damage puts {LIGHTNING_HIT["PerHit"]}% back (channelled lightning {LIGHTNING_HIT["PerHit"]}% a second), and every enemy you kill with it another {LIGHTNING_KILL["PerKill"]}%.', o('0379AA'), [], []),
+    ('gad2', 'Smokescreen', f'Grants the "Smokescreen" power: on a full Gadget Battery, create a 35-foot cloud of smoke for {BATTERY["Smokescreen"][1]} seconds and turn invisible for {SMOKE_INVISIBLE_SECONDS} seconds, for half the battery. Those inside the cloud are blinded and cannot see sneaking targets, and your sneak attacks against them deal 50% more damage.', o('037419'), [], ['gad1']),
     # Chaff (curator 2026-10-26): a side talent off Smokescreen. No effect of its own - fix_smoke_blind lets the cloud's
     # blindness take automatons when the player has it. Allocated last (LATE_NODES), so no older ID moved.
     ('gad6', 'Chaff', 'Your Smokescreen cloud also blinds automatons: mechanical spiders, spheres and centurions inside it can no longer see you.', None, [], ['gad2']),
     # gad3 was Bear Traps (Ordinator 0306CB + Lockjaw 030C45). Utility Droid replaced it 2026-10-23; the seed and the
     # folded perk stay so the copy closure, and every ID after it, is unchanged. The perk itself is rewritten (DROID_NODE).
-    ('gad3', 'Utility Droid', 'Grants the "Utility Droid" power: throw out a mechanical spider that follows you, heals you, staggers enemies around it and now and then finds a Spare Part for you (at most one every 3 hours). It lasts until destroyed, and using the power again calls it back to you. Your first droid is free; each new one costs 10 Spare Parts.', o('0306CB'), [o('030C45')], ['gad1']),
-    ('gad4', 'Clockwork Turret', 'You can build Clockwork Turrets at a forge, and you receive one when you learn this. The "Clockwork Turret" power deploys it for 30 seconds: it turns and fires at your target, or the nearest enemy in combat, dealing damage equal to 30% of your Handicraft skill.', o('056C92'), [], ['gad2', 'gad3']),
+    ('gad3', 'Utility Droid', f'Grants the "Utility Droid" power: on a full Gadget Battery, throw out a mechanical spider that follows you, heals you, staggers enemies around it and now and then finds a Spare Part for you (at most one every 3 hours). It costs the whole battery and lasts {BATTERY["Droid"][1] // 60} minutes, then comes apart. Using the power again calls it back to you.', o('0306CB'), [o('030C45')], ['gad1']),
+    # The droid's two talents (curator 2026-12-11): learn one or the other (RIVALS; Respec frees the choice). Allocated
+    # after everything else (GADGETS_LATE_NODES_3, the battery block). Numbers = DROID_VARIANT, defined below
+    ('gad8', 'Juggernaut Chassis', f'Your Utility Droid is built {TIMES[DROID_VARIANT["JuggernautScale"]]} as large, with {TIMES[DROID_VARIANT["JuggernautHealthMult"]]} the Health, {DROID_VARIANT["JuggernautArmor"]} more armor, {DROID_VARIANT["JuggernautResistShock"]}% resistance to lightning and a shock cloak that strikes nearby enemies in combat. In combat it also bursts in a Shock Nova every {DROID_VARIANT["NovaEvery"]} seconds while enemies are close, and hurls chain lightning at its foe every {DROID_VARIANT["ChainEvery"]} seconds, each dealing {DROID_VARIANT["ShockDamage"]} shock damage, and it heals you every {DROID_VARIANT["VariantHealInterval"]} seconds: a tank that holds the front line for you. You can learn only one of Juggernaut Chassis and Silent Mender.', None, [], ['gad3']),
+    ('gad9', 'Silent Mender', f'Your Utility Droid never fights: it does not attack or stagger enemies, and they never detect it. It heals you {TIMES[DROID_VARIANT["SilentHealMult"]]} as much, every {DROID_VARIANT["VariantHealInterval"]} seconds. You can learn only one of Silent Mender and Juggernaut Chassis.', None, [], ['gad3']),
+    # Landmines and the Cryo Grenade (curator 2026-12-11), off Explosive Tripwire (via Tinkerer, like every branch: weave_stats wants
+    # the root's two children only); allocated in the mines block (GADGETS_LATE_NODES_4)
+    ('gad10', 'Landmines', f'Grants the "Landmines" power: for {BATTERY["Mines"][0]}% of the Gadget Battery, throw a landmine wherever you aim ({MINES["MaxMines"]} laid at most; another replaces the oldest). An enemy that comes within {FEET(MINES["TriggerRadius"])} feet of one sets it off: a blast that deals {MINES_DAMAGE_TEXT}, makes everyone caught in it bleed, and throws enemies no higher than your level off their feet. Everyone caught loses {SUNDER["MineMagicResist"]}% Magic Resistance for {SUNDER["MineSeconds"]} seconds.', None, [], ['dst1']),   # off Tripwire through Tinkerer, the woven W1, as Smokescreen and the droid are
+    ('gad11', 'Cryo Grenade', f'Grants the "Cryo Grenade" power: for {BATTERY["Cryo"][0]}% of the Gadget Battery, throw a grenade of frost that primes your enemies for what follows: everyone it touches loses {CRYO_SUNDER_TEXT}. Lesser enemies, those no higher than your level and never bosses or unique enemies, also freeze solid for {CRYO["FreezeSeconds"]} seconds, and your next hit on a frozen enemy shatters it. The frost itself deals only {CRYO["FrostDamage"]} damage.', None, [], ['dst1']),   # off Tripwire through Tinkerer
+    ('gad4', 'Clockwork Turret', f'Grants the "Clockwork Turret" power: on a full Gadget Battery, deploy a Clockwork Turret for {BATTERY["Turret"][1]} seconds, for the whole battery. It turns and fires at your target, or the nearest enemy in combat, dealing damage equal to 30% of your Handicraft skill.', o('056C92'), [], ['gad2', 'gad3']),
     ('gad5', 'Overclock', 'Your Clockwork Turret power deploys two turrets side by side, and they fire 2% faster with every shot, up to 200%.', None, [o('056C9F'), o('056CA7')], ['gad4']),
     # Centurion Armor (2026-11-13): a second capstone off Overclock (EXTRA_CAPSTONES), allocated after everything
-    # else (GADGETS_LATE_NODES_2) so no older ID moved. Numbers = CENTURION, defined above
-    ('gad7', 'Starling Power Armor', f'Grants the "Starling Power Armor" power: call a gilded Starling war machine to your side. It follows you and fights for you, and activating it lets you climb in and pilot it for 3 minutes: attack with either arm, hold Activate to put your weight behind every blow - the left arm then bursts in a shock nova, and lightning chains from whoever the right arm strikes - hold Shout to breathe steam or an element chosen with the Favorites key, and hold the Tween Menu key to fly. Afterwards it needs 5 minutes to cool. Use the power again to recall the armor, or to climb out; sneak and activate it to dismiss it. If the armor is destroyed, rebuilding it costs {CENTURION["RebuildCost"]} Spare Parts.', None, [], ['gad5']),
+    # else (GADGETS_LATE_NODES_2) so no older ID moved. The battery (2026-12-11) replaced its 3-minute ride, cooldown
+    # and rebuild cost
+    ('gad7', 'Starling Power Armor', f'Grants the "Starling Power Armor" power: on a full Gadget Battery, call a gilded Starling war machine to your side for {BATTERY["Armor"][1] // 60} minutes, for the whole battery; then it comes apart. Meanwhile it follows you and fights for you, and activating it lets you climb in and pilot it, as often as you like. Its blows strike twice as hard as a Starling Centurion\'s, and every blow it lands sends a shockwave of lightning through the enemies in front of it for {CENTURION_MELEE["Shockwave"]} damage. Attack with either arm, hold Activate to put your weight behind every blow - the left arm then bursts in a shock nova, and lightning chains from whoever the right arm strikes - hold Shout to breathe steam or an element chosen with the Favorites key, and hold the Tween Menu key to fly. Use the power again to recall the armor, or to climb out; sneak and activate it to dismiss it.', None, [], ['gad5']),
   ]),
   # Shadow (2026-10-27, curator's design): Triumvirate's Shadow Mage spells, granted by the menu (SHADOW_GRANTS; Magic
   # Patches prices them), and Nightfall as a fever-priced power (write_shadow). Allocated after every older block
   # (SHADOW_FIRST_ID), so sitting between Gadgets and Martial Arts renumbered nothing.
   ('Shadow', 'Darkness, stealth and stolen strength.', [
     ('shd1', 'Gather Shadows', f'Darkness gathers in you while you stand in shadow, up to {DARKNESS["Max"]}: the darker it is, the faster. In light it slowly fades. Your Shadow talents spend Darkness instead of Mana. Grants the "Gather Shadows" spell ({DARKNESS["Cost"]["shd1"]} Darkness): for 60 seconds, your melee attacks and Shadow spells are up to 50% stronger in darkness.', None, [], []),
-    ('shd2', 'Draining Shroud', f'Grants the "Draining Shroud" spell ({DARKNESS["Cost"]["shd2"]} Darkness): for 60 seconds, you absorb 10 Health per second from nearby enemies, and every {SHROUD_DARKNESS["TicksPerPoint"]} seconds of draining an enemy builds 1 Darkness.', None, [], ['shd1']),
+    ('shd2', 'Draining Shroud', f'Grants the "Draining Shroud" spell ({DARKNESS["Cost"]["shd2"]} Darkness): for 60 seconds, you absorb 10 Health per second from nearby enemies once you are in combat (never while still hidden), and every {SHROUD_DARKNESS["TicksPerPoint"]} seconds of draining an enemy builds 1 Darkness.', None, [], ['shd1']),
     ('shd3', 'Nightblade', f'While your Darkness meter is full, your power attacks reach targets up to 50 feet away, dashing you to them and spending the meter. The dash does no damage of its own; kill the enemy you dashed to within {NIGHTBLADE["Window"]:.0f} seconds and you regain {NIGHTBLADE["Refund"]} Darkness.', None, [], ['shd1']),
     # Shade Veil (2026-10-28): off Silent Step, a dead end; added after the tree's first build, so allocated last
     # (SHADOW_LATE_NODES). The menu holds two parents at most, so it does not join the merge below
@@ -290,6 +413,9 @@ TREES = [
     ('shd7', 'Darkness', f'Grants the "Darkness" spell ({DARKNESS["Cost"]["shd7"]} Darkness): a bolt that leaves a pool of black mist and darkness where it strikes for 30 seconds.', None, [], ['shd6']),
     ('shd4', 'Pull Through Shadows', f'Grants the "Pull Through Shadows" spell ({DARKNESS["Cost"]["shd4"]} Darkness): pull a target up to 150 feet away to you, lowering its armor by 100 for 10 seconds.', None, [], ['shd2', 'shd3']),
     ('shd5', 'Nightfall', f'Grants the "Nightfall" power (a full Darkness meter): for 60 seconds, a pool of darkness follows you and every Shadow spell you know is cast on you at once.', None, [], ['shd4']),
+    # Shadow Clone (curator 2026-12-26): a second capstone off Nightfall (EXTRA_CAPSTONES; Nightfall stays the woven one:
+    # FAITH_CAPSTONE['Shadow']), fixed IDs in the clone block (SHADOW_LATE_NODES_3, write_shadow_clone)
+    ('shd8', 'Shadow Clone', f'Each time a Nightblade dash lands a blow, a faceless shadow with a dagger rises beside the enemy and strikes it with you for your weapon\'s damage, then fights at your side for {int(CLONE["Linger"])} seconds. Up to {CLONE["Max"]} shadows at once. A blow that kills returns half your Darkness instead; a shadow an enemy destroys returns {CLONE["DeathRefund"]}.', None, [], ['shd5']),
   ]),
   ('Martial Arts', 'Fists, footwork and timing.', [
     ('ma1', 'Iron Fist', 'Your unarmed attacks deal extra damage equal to 10% of your current Stamina. Requires both hands to be empty.', '058F6E:Skyrim.esm', [], []),
@@ -352,7 +478,12 @@ TREES = [
     ('dru3', 'Bramble Growth', 'Grants the "Bramble Growth" spell: aim it at the ground and a bed of brambles grows there, dealing 10 bleed and poison damage for 15 seconds to all who stand in it. A target that dies on it sprouts a Goodberry. Aimed straight at a body it only pricks.', None, [], ['dru2']),
     # Twister (2026-10-27): the third branch, Abyssal Wind Magic's spell (Aero.esl, which Prophecy masters). Added after
     # the tree's first build, so allocated last (DRUID_LATE_NODES). A dead end: the menu holds two parents at most.
-    ('dru8', 'Twister', f'Grants the "Twister" spell ({TWISTER_COST} Mana): aim it at the ground and a column of deadly wind rises there, dealing 40 damage per second for 10 seconds and staggering those caught in it. Aimed straight at a body it only strikes once.', None, [], ['vst1']),
+        ('dru19', 'Gust', f'Grants the "Gust" spell ({GUST_COST} Mana a second): channel a stream of wind, leaves and stones that deals {GUST["Damage"]} physical damage a second; every {GUST["Every"]:.0f} seconds it has a {GUST["Chance"]}% chance to stagger the enemy. Every point of Elementalism makes your wind spells {WIND_SCALING * 100:g}% stronger.', None, [], ['vst1']),
+('dru8', 'Twister', f'Grants the "Twister" spell ({TWISTER_CONE_COST} Mana): a small twister tears out from you along your aim, throwing back the enemies in its path and dealing {TWISTER_CONE["Damage"]} physical damage.', None, [], ['dru19']),
+    # Tornado (curator 2026-12-27, the old Twister's other half): one great twister, off Twister; fixed IDs (TORNADO_RECORDS, write_tornado)
+    ('dru17', 'Tornado', f'Grants the "Tornado" spell ({TORNADO_COST} Mana): one great twister rises before you and hunts your enemies for {TORNADO["Seconds"]} seconds, dealing {TORNADO["Damage"] * 2} physical damage a second and hurling those it catches into the air. Cast a fire, frost or shock spell at it to lend it that element.', None, [], ['dru8']),
+    # Storm Cloud (curator 2026-12-27 18:10, the line's third spell): off Tornado, fixed IDs in the same block
+    ('dru18', 'Storm Cloud', f'Grants the "Storm Cloud" spell ({STORM_COST} Mana): a storm cloud gathers over you and follows you for {STORM["Seconds"]} seconds; every {STORM["Every"]} seconds its lightning strikes an enemy beneath it for {STORM["Bolt"]} shock damage and half as much Mana.', None, [], ['dru17']),
     ('dru4', 'Water Totem', 'Grants the "Create Water Totem" spell: a totem stands for 60 seconds, heals 5 Health and Mana per second and cures disease. An Elementalism spell.', None, [], ['vst1']),
     ('vst4', 'Deep Roots', None, None, [], ['dru4']),
     ('dru5', 'Tree Totem', 'Grants the "Create Tree Totem" spell: a totem stands for 60 seconds and deals 10 poison damage per second to nearby enemies in combat. An Elementalism spell.', None, [], ['dru4']),
@@ -361,7 +492,18 @@ TREES = [
     ('dru10', "Nature's Way", 'You can have one more totem standing at a time.', None, [], ['dru5']),
     ('dru6', 'Earth Totem', 'Grants the "Create Earth Totem" spell: a totem stands for 60 seconds and casts tremors that deal 120 damage every 7 seconds in combat. An Elementalism spell.', None, [], ['dru5']),
     ('vst6', 'Heart of the Grove', None, None, [], ['dru3', 'dru6']),
-    ('dru7', 'Force of Nature', f'Grants the "Force of Nature" talent ({SHOUT_COOLDOWN} seconds cooldown): for {DRUID["FormSeconds"]} seconds you take the form of a Horned Lord, whose power attacks steal Mana, and a raven, a snow leopard and two rattlesnakes fight at your side until they are killed or the form ends.', None, [], ['vst6']),
+    # Entangle (curator 2026-12-27): a passive off Bramble Growth, in its own fixed block (ENTANGLE_RECORDS, write_entangle)
+    ('dru16', 'Entangle', f'Your weapon hits and harmful spells entangle the enemy: vines wrap around it, slow it by {ENTANGLE["Slow"]}% for {ENTANGLE["Seconds"]} seconds and poison it for {ENTANGLE["Poison"][0]} damage a second over {ENTANGLE["Poison"][1]} seconds.', None, [], ['dru3']),
+    ('dru7', 'Force of Nature', f'Grants the "Force of Nature" talent ({SHOUT_COOLDOWN} seconds cooldown): for {DRUID["FormSeconds"]} seconds you take the form of a Horned Lord, whose power attacks steal Mana, and a raven, a snow leopard and two rattlesnakes fight at your side until they are killed or the form ends.', None, [], ['dru3']),
+    # Aspects + Full Moon (curator 2026-12-26): fixed IDs in the aspects block (DRUID_LATE_NODES_3, write_aspects). Force of
+    # Nature moved off W2 the same day (parents ['dru3']): the talent after vst6 is the capstone, and that is Full Moon now
+    # 2026-12-27 (curator: "all spawn on every totem ... instead of them only spawning depending on the totem"): one totem each -
+    # the Tree Totem calls the ravens, the Water Totem the serpents, the Earth Totem the snow leopard and the bear (ASPECT_TOTEM)
+    ('dru11', 'Aspect of the Raven', f'While you fight near your Tree Totem, two ravens come to your aid for {ASPECT["Seconds"]} seconds, hunting the enemies who shoot or cast at you from afar.', None, [], ['dru4']),
+    ('dru12', 'Aspect of the Serpent', f'While you fight near your Water Totem, two rattlesnakes come to your aid for {ASPECT["Seconds"]} seconds, biting the people and animals you fight.', None, [], ['dru5']),
+    ('dru13', 'Aspect of the Cat', f'While you fight near your Earth Totem, a snow leopard comes to your aid for {ASPECT["Seconds"]} seconds, hunting the enemies who fight you up close.', None, [], ['dru6']),
+    ('dru14', 'Aspect of the Bear', f'While you fight near your Earth Totem, a brown bear comes to your aid for {ASPECT["Seconds"]} seconds, mauling the enemies who fight you up close.', None, [], ['dru6']),
+    ('dru15', 'Full Moon', f'Grants the "Full Moon" talent ({FULL_MOON["Cooldown"]} seconds cooldown): {FULL_MOON["Count"]} werewolves answer your howl and fight for you for {FULL_MOON["Seconds"]} seconds.', None, [], ['vst6', 'dru9']),
   ]),
   # Arcane Archery (2026-10-23, curator's design): hand-built but Lion's Arrow (Ordinator's, its own description).
   # Every record of this tree - its perks, write_arcane's records and Lion's Arrow's copied closure - is allocated
@@ -389,23 +531,35 @@ TREES = [
   # Twin Effigies) rises while the player casts (ORBIT_WARD), Blink Step (sor6, was Star Prison) and the Veil Wyrm
   # shout as the capstone (sor9, was Mana Burn). Shaped by
   # hand (HAND_STATS); allocated after Druid (SORC_FIRST_ID). Between Necromancy and Faith on the map.
-  ('Sorcery', 'Elements, stars and raw arcane might.', [
-    ('sor1', 'Blink Step', f'Grants the "Blink Step" lesser power ({BLINK_MANA} Mana): you shatter like glass and re-form up to 33 feet ahead.', None, [], []),
-    ('cst1', 'Arcane Study', None, None, [], ['sor1']),
-    ('cst2', 'Mana Font', None, None, [], ['sor1']),
-    ('sor2', 'Orbit Ward', f'While you cast a spell, a ward surrounds you: the next {ORBIT_SHIELD["Hits"]} weapon, arrow or claw hits deal {int(round((1 - ORBIT_SHIELD["Fraction"]) * 100))}% damage, then it breaks. It falls away when you stop casting.', None, [], ['cst1']),
-    ('cst3', 'Ember Ward', None, None, [], ['sor2']),
-    ('sor3', 'Frost Spires', f'Grants the "Frost Spires" spell: spires of ice burst from the ground, dealing {SORC_MAG['Spires']} damage to Health and Stamina - up to four times that the more spires strike - and staggering.', None, [], ['sor2']),
-    ('cst4', 'Rime Ward', None, None, [], ['sor3']),
-    ('sor10', 'Drowning Orb', f'Grants the "Drowning Orb" spell: a 15-foot sphere of water slows everyone inside it and drains {SORC_MAG['OrbSapPerSecond']} Stamina and Mana per second. Each enemy inside it gives you {SORC["OrbDrain"]} of its Mana per second, and you restore {SORC["OrbRegen"]} Mana per second while you stand in it. An Elementalism spell: water is frost, so Elementalist talents strengthen it.', None, [], ['sor3']),
-    ('sor4', 'Wildfire', f'Grants the "Wildfire" spell: a bolt of flame strikes for {SORC_MAG["WildfireHit"]} damage and leaves a fire that chases your targets for 10 seconds, burning {SORC_MAG["WildfireBurn"]} damage each time it catches them.', None, [], ['sor2']),
-    ('sor5', 'Starlance', f'Grants the "Starlance" spell: beams of pure Mana fall from the night sky on a single target for {SORC_MAG["Starlance"]} damage.', None, [], ['cst1']),
-    ('cst5', 'Storm Ward', None, None, [], ['sor5']),
-    ('sor6', 'Twin Effigies', f'Grants the "Twin Effigies" spell: two copies of you, one on each side, draw your enemies\' attacks for 30 seconds and hurl chain lightning at them every {EFFIGY_EVERY:g} seconds, 40 damage a bolt. Each shatters after taking a third of your Health in damage. They grow with your Psionics: at 50 they last 40 seconds and take almost half your Health, at 75 50 seconds and two thirds, at 100 a full minute and more than your whole Health.', None, [], ['sor5']),
-    ('sor7', 'Gravity Well', f'Grants the "Gravity Well" spell: a well of gravity pulls nearby enemies into it and staggers them, and drains {GW_ABSORB} Health from each into you.', None, [], ['sor5']),
-    ('sor8', 'Falling Star', 'Grants the "Falling Star" spell: a falling star strikes for 60 damage and staggers; a target with more Mana than Health also loses Mana.', None, [], ['sor3', 'sor6']),
-    ('cst6', 'Arcane Tide', None, None, [], ['sor8']),
-    ('sor9', 'Veil Wyrm', f'Grants the "Veil Wyrm" shout, all three words: a wyrm of glass forms over your shoulder and roars. Its shockwaves cut and stagger every enemy around you and slow time; two words bring a Veilblade - a copy of you with your weapons - out of the burst to fight for you, three words two of them and throw your enemies back, and you vanish in the shards for 10 seconds. Then blue flames of Mana burn around you for {SORC["BurnSeconds"]} seconds: your spells cost half as much Mana and you restore {SORC["RegenPerSecond"]} Mana per second. Any word starts its {WYRM_COOLDOWN // 60} minute cooldown.', None, [], ['cst6']),
+  # Rewritten 2026-12-10 around the Arcane Bladestaff (src/SorceryBladestaff): the root grants the staff and the attune
+  # power, four attunement talents open the staff's elements, the old spell talents hang off their element. The old
+  # nodes keep their IDs (SORC_FROZEN_ORDER), the five new ones are allocated last (SORC_LATE_NODES, 0xB9D+).
+  # 2026-12-11 (curator: "the non bladestaff related talents from Sorcery. Drowning Orb, the Star spells, Veil Wyrm etc.
+  # leave the resistance nodes and mana / mana regen nodes"): Blink Step (sor1), Orbit Ward (sor2), Frost Spires' Drowning
+  # Orb (sor10), Gravity Well (sor7) and the Veil Wyrm shout (sor9) are RETIRED (SORC_RETIRED: their perk IDs stay
+  # allocated and their records stay in the plugin; the Rage DLL takes the perks, spells and shout off a save at load
+  # and refunds the points). The three end talents of the element lines are the tree's capstones (level 30).
+  ('Sorcery', 'The Arcane Bladestaff: elements, stars and raw arcane might.', [
+    ('sor11', 'Arcane Bladestaff', 'Grants the Arcane Bladestaff and the "Attune Bladestaff" power. Wielded like a warhammer, the staff casts the element it is attuned to with every swing: bolts on light hits; fireballs, storms, a cloak and a summon on its seven power attacks - paid in Mana, never Stamina. Learn an attunement to give it an element.', None, [], []),
+    ('cst2', 'Mana Font', None, None, [], ['sor11']),
+    ('sor19', 'Misty Step', 'With the attuned Arcane Bladestaff drawn, every dodge turns you to mist: unseen for the roll, re-formed where it lands. You can also dodge out of a sprint.', None, [], ['sor11']),
+    ('cst1', 'Arcane Study', None, None, [], ['sor11']),
+    ('sor12', 'Flame Attunement', 'You can attune the Arcane Bladestaff to flame (the Attune power, or the High stance): its first two light attacks cast firebolts and its power attack a fireball, repeated. The talents of the flame, one after another, open the rest of its moveset.', None, [], ['sor11']),
+    ('sor4', 'Wildfire', f'Grants the "Wildfire" spell: a bolt of flame strikes for {SORC_MAG["WildfireHit"]} damage and leaves a fire that chases your targets for 10 seconds, burning {SORC_MAG["WildfireBurn"]} damage each time it catches them. The bladestaff\'s last two power attacks open with it: Wildfire itself after the first light attack, a Fire Elemental after the third.', None, [], ['sor5']),
+    ('cst3', 'Ember Ward', None, None, [], ['sor12']),
+    ('sor13', 'Frost Attunement', 'You can attune the Arcane Bladestaff to frost (the Attune power, or the Mid stance): its first two light attacks cast ice spikes and its power attack a heavier one, repeated. The talents of the frost, one after another, open the rest of its moveset.', None, [], ['sor11']),
+    ('cst4', 'Rime Ward', None, None, [], ['sor13']),
+    ('sor3', 'Frost Spires', f'Grants the "Frost Spires" spell: spires of ice burst from the ground, dealing {SORC_MAG['Spires']} damage to Health and Stamina - up to four times that the more spires strike - and staggering. The bladestaff\'s last two power attacks open with it: Ice Form after the first light attack, an Ice Elemental after the third.', None, [], ['sor16']),
+    ('sor14', 'Storm Attunement', 'You can attune the Arcane Bladestaff to storm (the Attune power, or the Low stance): its first two light attacks cast sparks and its power attack chain lightning, repeated. The talents of the storm, one after another, open the rest of its moveset.', None, [], ['sor11']),
+    ('sor6', 'Twin Effigies', f'Grants the "Twin Effigies" spell: two copies of you, one on each side, draw your enemies\' attacks for 30 seconds and hurl chain lightning at them every {EFFIGY_EVERY:g} seconds, 40 damage a bolt. Each shatters after taking a third of your Health in damage. They grow with your Psionics: at 50 they last 40 seconds and take almost half your Health, at 75 50 seconds and two thirds, at 100 a full minute and more than your whole Health. The bladestaff\'s last two power attacks open with it: a wall of lightning after the first light attack, the effigies after the third. Your effigies carry storm-attuned bladestaffs of their own, fight with its full moveset, and follow you between fights.', None, [], ['sor18']),
+    ('cst5', 'Storm Ward', None, None, [], ['sor14']),
+    ('sor15', 'Breath of Flame', 'The flame-attuned bladestaff learns its first combo: three light attacks and three power attacks in a chain. The third power attack breathes fire.', None, [], ['sor12']),
+    ('sor5', 'Mantle of Flame', 'The flame-attuned bladestaff learns its full combo of five light attacks and five power attacks: the fifth light attack casts a second, heavier bolt, the fourth power attack throws a volley of firebolts, the fifth wraps you in a cloak of flames and calls a storm of fire.', None, [], ['sor15']),
+    ('sor8', 'Frostwind', 'The frost-attuned bladestaff learns its first combo: three light attacks and three power attacks in a chain. The third power attack scatters wisps of frost.', None, [], ['sor13']),
+    ('sor16', 'Winter Skin', 'The frost-attuned bladestaff learns its full combo of five light attacks and five power attacks: the fifth light attack casts a second, heavier spike, the fourth power attack raises a frostwind, the fifth skins you in winter and calls a blizzard around you.', None, [], ['sor8']),
+    ('sor17', 'Storm Call', 'The storm-attuned bladestaff learns its first combo: three light attacks and three power attacks in a chain. The third power attack calls a bolt from the sky.', None, [], ['sor14']),
+    ('sor18', 'Lightning Cowl', 'The storm-attuned bladestaff learns its full combo of five light attacks and five power attacks: the fifth light attack casts a second, heavier spark, the fourth power attack bursts with sparks, the fifth cowls you in lightning and calls a storm of chain lightning.', None, [], ['sor17']),
+    ('cst6', 'Arcane Tide', None, None, [], ['sor19']),   # off Misty Step since 2026-12-11 (Gravity Well, its parent, retired)
   ]),
 ]
 
@@ -489,18 +643,25 @@ HAND_STATS = {'Druidic': {'vst1': ('manarate', 10), 'vst2': ('armor', 40), 'vst3
                            'cst4': ('resfrost', 15), 'cst5': ('resshock', 15), 'cst6': ('manarate', 10)},
               'Rage': {'yst1': ('health', 25), 'yst2': ('stamina', 25), 'yst3': ('melee', 10),
                        'yst4': ('armor', 40), 'yst5': ('healrate', 25), 'yst6': ('staminarate', 25)}}
-HAND_W2 = {'vst6', 'cst6', 'yst6'}
+HAND_W2 = {'vst6', 'yst6'}            # Sorcery's cst6 is a plain stat talent since 2026-12-11: its three capstones are EXTRA_CAPSTONES
 STAT_FIRST_ID = 0x9C4
-FAITH_CAPSTONE = {'Faith': 'faith4', 'Gadgets': 'gad5'}   # Gadgets: Overclock stays the woven capstone; Centurion Armor (gad7, last in the list) is the extra one     # the 2026-10-25 rework: Templar (faith5) is the merge talent now
+FAITH_CAPSTONE = {'Faith': 'faith4', 'Gadgets': 'gad5', 'Shadow': 'shd5'}   # Gadgets: Overclock stays the woven capstone; Centurion Armor (gad7, last in the list) is the extra one     # the 2026-10-25 rework: Templar (faith5) is the merge talent now
 CAPSTONE_LEVEL = 30
+# the name a tree shows in game where it differs from its internal key (TREES, HAND_STATS, set counters, shapes, the
+# ZP_SetCount_<key> EditorIDs all keep the key): the tree-choice box and the v3 constellation map read this
+TREE_DISPLAY = {'Gadgets': 'Artificer'}   # curator 2026-12-11
 SHADOW_LATE_NODES = ('shd6',)            # Shade Veil (2026-10-28): allocated after Shatterveil's records
 SHADOW_LATE_NODES_2 = ('shd7',)          # Darkness (2026-10-28): allocated after the Darkness meter's records
-SHADOW_LATE = SHADOW_LATE_NODES + SHADOW_LATE_NODES_2
+SHADOW_LATE_NODES_3 = ('shd8',)          # Shadow Clone (2026-12-26): fixed IDs in the clone block (write_shadow_clone)
+SHADOW_LATE = SHADOW_LATE_NODES + SHADOW_LATE_NODES_2 + SHADOW_LATE_NODES_3
 MARTIAL_LATE_NODES = ('ma6',)
 FIREARMS_LATE_NODES = ('gun6',)          # Ricochet Rounds (2026-10-29): allocated after The Hunt's records
 FIREARMS_LATE_NODES_2 = ('gun7', 'gun8', 'gun9', 'gun10', 'gun11')   # the pistol branch (2026-11-01): after The Hunt's summon art
-EXTRA_CAPSTONES = {'gun11', 'gad7'}      # capstones not after a W2 stat talent (Fan the Hammer: the pistol branch's; Centurion Armor)
+EXTRA_CAPSTONES = {'gun11', 'gad7', 'sor4', 'sor3', 'sor6', 'shd8'}      # capstones not after a W2 stat talent (Fan the Hammer: the pistol branch's; Centurion Armor; Sorcery's three end-of-line talents Wildfire / Frost Spires / Twin Effigies, curator 2026-12-11)
+NO_WOVEN_CAPSTONE = {'Sorcery'}          # trees whose capstones are all EXTRA_CAPSTONES
 GADGETS_LATE_NODES_2 = ('gad7',)          # Centurion Armor (2026-11-13): allocated after Enemy Threat's stagger keyword
+GADGETS_LATE_NODES_3 = ('gad8', 'gad9')   # the droid's pick-one talents (2026-12-11): fixed IDs in the battery block (GADGET_BATTERY_FIRST_ID)
+GADGETS_LATE_NODES_4 = ('gad10', 'gad11')   # Landmines, Cryo Grenade (2026-12-11): fixed IDs in the mines block (GADGET_MINES_FIRST_ID)
 LATE_NODES = ('gad6',)                   # talents added after the stat talents: allocated after the Faith records                      # every capstone needs this player level (curator 2026-10-25; ZP_ProphecyMenu.LevelReq)
 STAT = {}                          # node id -> (kind, magnitude)
 
@@ -533,7 +694,7 @@ def weave_stats():
             at = next(i for i, n in enumerate(ns) if n[0] == after)
             ns.insert(at + 1, stat(s, [s[4]]))
         for s in [w1, w2] + sides: STAT[s[0]] = (s[2], s[3])
-        assert len(ns) == 11 + sum(1 for n in ns if n[0] in LATE_NODES + SHADOW_LATE + MARTIAL_LATE_NODES + FIREARMS_LATE_NODES + FIREARMS_LATE_NODES_2 + GADGETS_LATE_NODES_2), (tree, len(ns))
+        assert len(ns) == 11 + sum(1 for n in ns if n[0] in LATE_NODES + SHADOW_LATE + MARTIAL_LATE_NODES + FIREARMS_LATE_NODES + FIREARMS_LATE_NODES_2 + GADGETS_LATE_NODES_2 + GADGETS_LATE_NODES_3 + GADGETS_LATE_NODES_4), (tree, len(ns))
         TREES[k] = (tree, desc, ns)
 
 
@@ -650,12 +811,20 @@ IRON_FIST_SET = '0.05'   # Dust Pit Brawler set: Iron Fist adds 15% of Stamina i
 # cooldown. The script is dropped from the ability (the ability is now inert) and ZenProphecyRage.dll 1.7.0 casts
 # the chosen cone (FormList 00087D's first form) once per punch that LANDS, from the same hit path as Invoker, not
 # while sneaking. The cones' damage is halved: 50 -> 25, Sun 80/40 -> 40/20 (poison / disease untouched).
+TURRET_ITEM_COND = (r'^- MutagenObjectType: ConditionFloat\n  CompareOperator: GreaterThanOrEqualTo\n  Data:\n'
+                    r'    MutagenObjectType: GetItemCountConditionData\n    ItemOrList: [^\n]+\n  ComparisonValue: 1\n')
 COPY_EDITS = {
     'ZP_ORD_Lia_IronFist_Effect_Ab': ((r'^VirtualMachineAdapter:\n(?:  .*\n)+', '', 1),),
     'ZP_ORD_Lia_HissingDragon_Spell_Proc_Fire': ((r'^    Magnitude: 50$', '    Magnitude: 25', 1),),
     'ZP_ORD_Lia_HissingDragon_Spell_Proc_Frost': ((r'^    Magnitude: 50$', '    Magnitude: 25', 1),),
     'ZP_ORD_Lia_HissingDragon_Spell_Proc_Shock': ((r'^    Magnitude: 50$', '    Magnitude: 25', 1),),
     'ZP_ORD_Lia_HissingDragon_Spell_Proc_Sun': ((r'^    Magnitude: 40$', '    Magnitude: 20', 1), (r'^    Magnitude: 80$', '    Magnitude: 40', 1)),   # the 40 first, or the lowered 80 counts twice
+    # The Gadget Battery (curator 2026-12-11): the battery pays for the turret, so its item is neither needed nor taken
+    # (TURRET_ITEM_COND off the deploy and blocked-fail effects), and a wire stays until tripped
+    'ZP_ORD_Smh_DwarvenAutocannon_Effect': ((TURRET_ITEM_COND, '', 1), (r'Deploy a Clockwork Turret from your inventory\. ', 'Deploy a Clockwork Turret. ', 1)),
+    'ZP_ORD_Smh_DwarvenAutocannon_Effect_FiringLine': ((TURRET_ITEM_COND, '', 1),),
+    'ZP_ORD_Smh_DwarvenAutocannon_Effect_Fail_Blocked': ((TURRET_ITEM_COND, '', 1),),
+    'ZP_ORD_Sne_Tripwire_Effect': ((r'in front of you for <dur> seconds\. It snaps when tripped', 'in front of you that stays until something trips it. Then it snaps', 1),),
 }
 HISSING_LIST = f'00087D:{MOD}'     # ORD_Lia_HissingDragon_FormList: the chosen cone, filled by ORD_HissingDragon_Script
 # Skyrim forms a copied record names that Enderal lacks (or has at that ID as something else). A target
@@ -683,7 +852,10 @@ RENAME = {'Tripwire': 'Explosive Tripwire'}
 # A copied record's script replaced by one of ours, keeping its properties (EditorID -> ((from, to), ...)).
 # The wire: vanilla's Tripwire script takes the player as a trigger, and the wire lands inside its own volume's reach
 # of the kneeling player (GreaseLord 2026-11-04); ZP_TripwireTrigger extends it and refuses the player.
-SCRIPT_SWAP = {'ZP_ORD_Sne_Tripwire_Activator': (('Tripwire', 'ZP_TripwireTrigger'),)}
+# The Gadget Battery (2026-12-11): wires stay until tripped - ZP_TripwireSpawner no longer deletes the wire when its
+# effect ends, and ZP_TripwireWire deletes only itself once tripped (Ordinator's dispelled the power, taking every wire).
+SCRIPT_SWAP = {'ZP_ORD_Sne_Tripwire_Activator': (('Tripwire', 'ZP_TripwireTrigger'), ('ORD_Tripwire_Script', 'ZP_TripwireWire')),
+               'ZP_ORD_Sne_Tripwire_Effect': (('ORD_Tripwire_Spawner_Script', 'ZP_TripwireSpawner'),)}
 
 
 def perk_edid(node):
@@ -721,7 +893,7 @@ def main():
     arc_nids = [n[0] for t, _, ns in TREES if t == ARCANE for n in ns if n[0] not in STAT]
     nec_nids = [n[0] for t, _, ns in TREES if t == NECRO for n in ns if n[0] not in STAT]
     shadow_all = [n[0] for t, _, ns in TREES if t == SHADOW for n in ns if n[0] not in SHADOW_LATE]   # its stat talents too: its own block
-    druid_all = [n[0] for t, _, ns in TREES if t == DRUID_TREE for n in ns if n[0] not in DRUID_LATE_NODES + DRUID_LATE_NODES_2]   # likewise
+    druid_all = [n[0] for t, _, ns in TREES if t == DRUID_TREE for n in ns if n[0] not in DRUID_LATE_NODES + DRUID_LATE_NODES_2 + DRUID_LATE_NODES_3 + DRUID_LATE_NODES_4 + DRUID_LATE_NODES_5]   # likewise
     sorc_all = [n[0] for t, _, ns in TREES if t == SORC_TREE for n in ns]
     rage_all = [n[0] for t, _, ns in TREES if t == RAGE_TREE for n in ns]
     picked = {n[3]: n[0] for n in nodes.values() if n[3]}
@@ -785,7 +957,7 @@ def main():
     glory_all = [n[0] for t, _, ns in TREES if t == GLORY for n in ns if n[0] not in STAT]
     glory_nodes = [nid for nid in glory_all if nid not in GLORY_LATE_NODES]
     for nid, n in nodes.items():                         # perks first, in tree order, for readable IDs
-        if nid in glory_all or nid in arc_nids or nid in nec_nids or nid in STAT or nid in LATE_NODES or nid in shadow_all or nid in druid_all or nid in DRUID_LATE_NODES or nid in DRUID_LATE_NODES_2 or nid in sorc_all or nid in rage_all or nid in SHADOW_LATE or nid in MARTIAL_LATE_NODES or nid in FIREARMS_LATE_NODES or nid in FIREARMS_LATE_NODES_2 or nid in GADGETS_LATE_NODES_2: continue
+        if nid in glory_all or nid in arc_nids or nid in nec_nids or nid in STAT or nid in LATE_NODES or nid in shadow_all or nid in druid_all or nid in DRUID_LATE_NODES or nid in DRUID_LATE_NODES_2 or nid in sorc_all or nid in rage_all or nid in SHADOW_LATE or nid in MARTIAL_LATE_NODES or nid in FIREARMS_LATE_NODES or nid in FIREARMS_LATE_NODES_2 or nid in GADGETS_LATE_NODES_2 or nid in GADGETS_LATE_NODES_3 or nid in GADGETS_LATE_NODES_4 or nid in DRUID_LATE_NODES_3 or nid in DRUID_LATE_NODES_4 or nid in DRUID_LATE_NODES_5: continue
         if n[3]: newid[n[3]] = f'{nxt:06X}:{MOD}'
         nodeperk[nid] = f'{nxt:06X}:{MOD}'; nxt += 1
     for a, nid in alias.items(): newid[a] = nodeperk[nid]
@@ -814,6 +986,7 @@ def main():
     assert nodeperk['glo5'] == f'00093A:{MOD}', nodeperk['glo5']
     glory.update({k: f'{nxt + i:06X}:{MOD}' for i, k in enumerate(GLORY_RECORDS_6)}); nxt += len(GLORY_RECORDS_6)
     nova = {k: f'{nxt + i:06X}:{MOD}' for i, k in enumerate(FLOW_NOVA_RECORDS)}; nxt += len(FLOW_NOVA_RECORDS)
+    assert nova['novaexp'] == f'{JUG_NOVA_ID:06X}:{MOD}', nova['novaexp']     # the Juggernaut's nova (DROID_VARIANT)
     droid = {k: f'{nxt + i:06X}:{MOD}' for i, k in enumerate(DROID_RECORDS)}; nxt += len(DROID_RECORDS)
     deadeye = {k: f'{nxt + i:06X}:{MOD}' for i, k in enumerate(('sound', 'marker', 'mgef'))}; nxt += 3
     bleedsnd = {k: f'{nxt + i:06X}:{MOD}' for i, k in enumerate(('sound', 'marker', 'mgef'))}; nxt += 3
@@ -886,10 +1059,29 @@ def main():
         nodeperk[nid] = f'{nxt:06X}:{MOD}'; nxt += 1
     # Sorcerer (2026-10-27): the same layout
     assert nxt == SORC_FIRST_ID, f'Sorcerer would not start at 0x{SORC_FIRST_ID:03X} (0x{nxt:03X})'
-    for nid in sorc_all:
+    assert (set(SORC_FROZEN_ORDER) - set(SORC_RETIRED)) | set(SORC_LATE_NODES) | set(SORC_LATE_NODES_2) | set(SORC_LATE_NODES_3) == set(sorc_all) and len(sorc_all) == len(SORC_FROZEN_ORDER) - len(SORC_RETIRED) + len(SORC_LATE_NODES) + len(SORC_LATE_NODES_2) + len(SORC_LATE_NODES_3), 'Sorcery: frozen order vs TREES'
+    for nid in SORC_FROZEN_ORDER:                      # the 2026-10-27 order: IDs that saves hold
         nodeperk[nid] = f'{nxt:06X}:{MOD}'; nxt += 1
-    for nid in sorc_all:
+    for nid in SORC_FROZEN_ORDER:
         if nid in STAT: statab[nid] = f'{nxt:06X}:{MOD}'; nxt += 1
+    for i, nid in enumerate(SORC_LATE_NODES):          # the Bladestaff talents (2026-12-10), fixed IDs after the staff's records
+        nodeperk[nid] = f'{BLADESTAFF_NODES_FIRST_ID + i:06X}:{MOD}'
+    for i, nid in enumerate(SORC_LATE_NODES_2):        # the staff's unlock talents (2026-12-11), after the dodge block
+        nodeperk[nid] = f'{BLADESTAFF_NODES_2_FIRST_ID + i:06X}:{MOD}'
+    for i, nid in enumerate(SORC_LATE_NODES_3):        # Shatter Step as a talent (2026-12-11), after the scaled-spell block
+        nodeperk[nid] = f'{BLADESTAFF_NODES_3_FIRST_ID + i:06X}:{MOD}'
+    for nid in GADGETS_LATE_NODES_3:                   # the droid's pick-one talents (2026-12-11), in the battery block
+        nodeperk[nid] = gadget_battery(nid)
+    for nid in GADGETS_LATE_NODES_4:                   # Landmines, Cryo Grenade (2026-12-11), in the mines block
+        nodeperk[nid] = gadget_mines(nid)
+    for nid in DRUID_LATE_NODES_3:                     # the Aspects + Full Moon (2026-12-26), in the aspects block
+        nodeperk[nid] = aspect(nid)
+    for nid in DRUID_LATE_NODES_4:                     # Entangle (2026-12-27), in its own block
+        nodeperk[nid] = entangle(nid)
+    for nid in DRUID_LATE_NODES_5:                     # Tornado (2026-12-27), in its own block
+        nodeperk[nid] = tornado(nid)
+    for nid in SHADOW_LATE_NODES_3:                    # Shadow Clone (2026-12-26), in the clone block
+        nodeperk[nid] = shadow_clone(nid)
     sorc = {k: f'{nxt + i:06X}:{MOD}' for i, k in enumerate(SORC_RECORDS)}; nxt += len(SORC_RECORDS)
     # Rage (2026-10-27): the same layout
     assert nxt == RAGE_FIRST_ID, f'Rage would not start at 0x{RAGE_FIRST_ID:03X} (0x{nxt:03X})'
@@ -905,6 +1097,7 @@ def main():
     arc.update({k: f'{nxt + i:06X}:{MOD}' for i, k in enumerate(ICE_LATE_RECORDS)}); nxt += len(ICE_LATE_RECORDS)
     # Sorcery, later (2026-10-28): Shatterveil's tier abilities. Append new ones LAST
     sorc.update({k: f'{nxt + i:06X}:{MOD}' for i, k in enumerate(SHVL_LATE_RECORDS)}); nxt += len(SHVL_LATE_RECORDS)
+    sorc.update({k: bladestaff_dodge(k) for k in ('tierveil', 'tierveilme')})   # Veilstep's tier ability (2026-12-11), in the bladestaff block
     # Shadow, later (2026-10-28): Shade Veil's perk, then its records. Append new ones LAST
     assert nxt == 0xAE6, f'Shade Veil would not start at 0xAE6 (0x{nxt:03X})'
     for nid in SHADOW_LATE_NODES:
@@ -1073,6 +1266,10 @@ def main():
         if ty == 'ConstructibleObjects':
             # Bear Traps' forge recipes stay copied (IDs) but can no longer unlock: Utility Droid owns that perk now
             t = t.replace(nodeperk[DROID_NODE], NEVER)
+            if ed(t).startswith('ZP_ORD_Smh_DwarvenAutocannon_Recipe'):
+                # the Clockwork Turret's forge recipe neither (2026-12-11): the battery deploys the turret, no item
+                assert nodeperk['gad4'] in t, ed(t)
+                t = t.replace(nodeperk['gad4'], NEVER)
         if '- Name: ORD_DwarvenAutocannon_Script\n' in t:
             # Clockwork Turret aims itself (curator 2026-10-23): our rebuild of Ordinator's script, same properties
             # (both turrets: the main effect and Overclock's Firing Line one)
@@ -1198,8 +1395,22 @@ def main():
             t = t.rstrip('\n') + '\n' + summon_room('HasMagicEffectConditionData', 'MagicEffect', druid['wolfme1'])
         if nid == 'dru10':     # Nature's Way: one more summon while a totem stands (totems are summons)
             t = t.rstrip('\n') + '\n' + summon_room('HasMagicEffectKeywordConditionData', 'Keyword', TOTEM_KEYWORD)
+        if nid in ASPECT_NODES:   # an Aspect: its constant ability (ZP_AspectEffect)
+            t = t.rstrip('\n') + '\nEffects:\n- MutagenObjectType: PerkAbilityEffect\n  Ability: ' + aspect(ASPECT_NODES[nid] + 'ab') + '\n'
+        if nid == 'shd8':      # Shadow Clone: its constant ability on the player (ZP_ShadowClonePlayerEffect, 01:00)
+            t = t.rstrip('\n') + '\nEffects:\n- MutagenObjectType: PerkAbilityEffect\n  Ability: ' + shadow_clone('cloneplab') + '\n'
+        if nid == 'dru16':     # Entangle: the ability that hears the player's hits (ZP_EntangleEffect)
+            t = t.rstrip('\n') + '\nEffects:\n- MutagenObjectType: PerkAbilityEffect\n  Ability: ' + entangle('vineab') + '\n'
+        if nid == 'dru15':     # Full Moon: the power (a shout after convert_powers_to_shouts)
+            t = t.rstrip('\n') + '\nEffects:\n- MutagenObjectType: PerkAbilityEffect\n  Ability: ' + aspect('moonpower') + '\n'
         if nid == 'dru7':      # Force of Nature: the power, and room for the familiars while the form lasts
             t = t.rstrip('\n') + '\n' + druid_perk(druid)
+        if nid == 'sor11':     # Arcane Bladestaff: the attune power (the menu AddSpells perk abilities)
+            t = t.rstrip('\n') + '\nEffects:\n- MutagenObjectType: PerkAbilityEffect\n  Ability: ' + bladestaff('power') + '\n'
+        if nid == 'gad10':     # Landmines: the power (menu-granted, as every gadget power)
+            t = t.rstrip('\n') + '\nEffects:\n- MutagenObjectType: PerkAbilityEffect\n  Ability: ' + gadget_mines('minepower') + '\n'
+        if nid == 'gad11':     # Cryo Grenade: the power
+            t = t.rstrip('\n') + '\nEffects:\n- MutagenObjectType: PerkAbilityEffect\n  Ability: ' + gadget_mines('cryopower') + '\n'
         if nid == 'sor10':     # Drowning Orb: the ability that restores the player's Mana inside the orb
             t = t.rstrip('\n') + '\nEffects:\n- MutagenObjectType: PerkAbilityEffect\n  Ability: ' + sorc['orbwatch'] + '\n'
         if nid == 'sor9':      # Veil Wyrm: Mana Burn's half-cost spells while the shout's marker is on
@@ -1221,6 +1432,11 @@ def main():
                   '  PerkConditionTabCount: 2\n  Value: 1\n')
         if nid in ('gun9', 'gun11'):
             t = t.rstrip('\n') + '\n' + pistol_perk(nid, pistol, glory)
+        if nid == 'dru19':     # 20:45: every wind spell x (1 + WIND_SCALING x Elementalism), Arcane Might's entry shape with the AV multiplier
+            t = (t.rstrip('\n') + '\nEffects:\n- MutagenObjectType: PerkEntryPointModifyActorValue\n  Conditions:\n  - RunOnTabIndex: 1\n    Conditions:\n'
+                 '    - MutagenObjectType: ConditionFloat\n      Data:\n        MutagenObjectType: EPMagic_SpellHasKeywordConditionData\n'
+                 f"        Keyword: {tornado('windkw')}\n      ComparisonValue: 1\n  EntryPoint: ModSpellMagnitude\n  PerkConditionTabCount: 3\n"
+                 f'  ActorValue: Destruction\n  Value: {WIND_SCALING}\n  Modification: MultiplyOnePlusAVMult\n')
         write('Perks', t)
 
     # --- hand-built records
@@ -1268,18 +1484,27 @@ Priority: 128
         add_power_sound(newid, write, psound[key], key, spell_src, name, wav)
     add_smoke_invisibility(newid)
     fix_smoke_blind(nodeperk['gad6'])
+    write_gadget_battery(write, nodeperk, droid, cent)    # after the power sounds and the smoke's invisibility: it moves those effects
+    write_gadget_mines(write, blast, glory, arc, sharp)   # after write_arcane (its explosion is read back) and write_gadget_battery
+    write_gadget_sunder(write)
     write_stats(nodes, statab, ratemgef, write)
     write_holy(hidx, hcopy, remap, write, faith)
     write_faith(faith, newid, write)
     write_shadow(shadow, write, nodeperk)
+    write_shadow_clone(write, shadow, nodeperk)      # after write_shadow: it adds an effect to the written Nightblade proc
     write_druid(druid, write)
     write_hunt(druid, write, nodeperk)
+    write_aspects(write, druid)
+    write_entangle(write)
+    write_tornado(write)
     write_sorcerer(sorc, write)
     write_unsold_tomes(write)
     write_dragons_breath(dragon, write, sharp, arc)
     write_pistols(pistol, nodeperk, write, glory)
     write_rage(rage, nodeperk, write, dragon, flowchain, pistol, droid['stg'], arc, sorc, cent)
     shout_grants = convert_powers_to_shouts(shouts, nodeperk, write, {'faith4': newid[htm('000829')]})
+    shouts['dru15'] = {'word': aspect('moonword'), 'shout': aspect('moonshout'), 'cdspell': aspect('mooncd'), 'cdme': aspect('mooncdme')}
+    shout_grants.update(convert_powers_to_shouts(shouts, nodeperk, write, {}, entries=FULL_MOON_SHOUT))
     add_talent_cooldown('ZP_Prophecy_IceShot', 'Ice Shot', arc['icepower'], ARC['IceCooldown'], shouts['arc3'], write)
     for key, name, wav in NEW_POWER_SOUNDS:
         add_sound_to_spell(write, psound2[key], key, {'Fan the Hammer': pistol['fanpower'],
@@ -1291,6 +1516,7 @@ Priority: 128
     copy_assets(models, scripts)
     copy_holy_assets(hidx, hcopy)
     copy_centurion_assets()
+    write_bladestaff(write, nodeperk)                 # before the menu: the staff is the root's gift (GIFTS)
     write_menu(nodes, nodeperk, write, {'nec2': nec['effspell'],      # spells: AddPerk would not teach them
                                         'faith1': newid[htm('000826')], 'faith4': newid[htm('000829')],
                                         **SHADOW_GRANTS, 'shd7': shadow['dspell'], **DRUID_GRANTS, 'dru1': druid['craftspell'],
@@ -1300,10 +1526,16 @@ Priority: 128
                                         **shout_grants})                        # the 50%-fever powers, as shouts (replaces faith4's spell)
     guard_staggers(write)
     write_set_counters(write)
+    write_smite_sunder(write, faith)
     write_smite_empowered(write, faith)
+    write_effigy_ai(write)
+    write_player_allies(write)
     # the fixed IDs sit after everything allocated in sequence: a new record appended above must start past them
     assert nxt <= SET_COUNTER_FIRST, f'allocated records reach 0x{nxt:03X}, into the set counters at 0x{SET_COUNTER_FIRST:03X}'
-    nxt = CENTURION_DESTROYED_ID + 1
+    nxt = TORNADO_FIRST_ID + len(TORNADO_RECORDS)
+    assert TORNADO_FIRST_ID == ENTANGLE_FIRST_ID + len(ENTANGLE_RECORDS), 'Tornado sits right after the Entangle block (now closed)'
+    assert ENTANGLE_FIRST_ID == ASPECT_TOTEM_FIRST_ID + len(ASPECT_TOTEM_RECORDS), 'Entangle sits right after the totem block (now closed)'
+    assert ASPECT_TOTEM_FIRST_ID == SHADOW_CLONE_FIRST_ID + len(SHADOW_CLONE_RECORDS), 'the totem lists sit right after the Shadow Clone block'
     print(f'records copied {len(copy)}, perks {len(nodes)}, next free ID 0x{nxt:03X}, models {len(models)}, scripts {len(scripts)}')
 
 
@@ -1999,10 +2231,11 @@ def write_centurion(c, write, nova):
     """Starling Power Armor (Gadgets' second capstone; "Centurion Armor" until 2026-11-15, EditorIDs kept). The power (ZP_CenturionPowerEffect) summons a Centurion of our copy of
     the mod's armor race, a teammate on SureAI's follow package (one at a time; cast again = recall; while boarded =
     climb out). Activating it (ZP_CenturionActor) puts the player inside: gear remembered in a FormList, race switched to
-    the armor race in its steam suit for CENTURION['Duration'] seconds (ZP_CenturionRideOn), the mod's key-driven control
-    effect added (ZP_CenturionControl: both arms, power-attack hold, breath spells, flight), the companion disabled
-    meanwhile and re-enabled beside the player when the ride ends; then CENTURION['Cooldown'] seconds of cooling.
-    Sneak-activate dismisses. Every record is the mod's, under our ID, with English names; see APA_MAP."""
+    the armor race in its steam suit (ZP_CenturionRideOn), the mod's key-driven control effect added (ZP_CenturionControl:
+    both arms, power-attack hold, breath spells, flight), the companion disabled meanwhile and re-enabled beside the
+    player when the ride ends. Since the Gadget Battery (2026-12-11) the armor costs a full battery and lasts
+    BATTERY['Armor'] (5 minutes; then it comes apart), a ride lasts what is left of that, and no cooldown follows
+    (CENTURION['Cooldown'] = 0; the cooldown records stay). Sneak-activate dismisses. Every record is the mod's, under our ID, with English names; see APA_MAP."""
     def name(txt, value):
         value = value.replace("'", "''")
         return re.sub(r'^Name:\n(?:  .*\n|\n)*', f"Name:\n  TargetLanguage: English\n  Value: '{value}'\n", txt, count=1, flags=re.M)
@@ -2044,6 +2277,9 @@ def write_centurion(c, write, nova):
     assert n == 1, 'race HeadData'
     t = t.replace(f"ActorEffect:\n- {c['control']}\n- {c['abarmor']}\n", f"ActorEffect:\n- {c['abarmor']}\n")
     assert t.count(c['control']) == 0 and 'HeadData' not in t
+    # melee x2 (CENTURION_MELEE, curator 2026-12-11): every attack's damage multiplier, piloted or as an ally
+    t, n = re.subn(r'^(    DamageMult: )([0-9.]+)$', lambda m: f"{m.group(1)}{float(m.group(2)) * CENTURION_MELEE['DamageMult']:g}", t, flags=re.M)
+    assert n == 11, f'armor race attacks: {n}'
     write('Races', t)
     write('Armors', take('skin', A, ''))
     write('ArmorAddons', take('aa'))
@@ -2084,7 +2320,7 @@ def write_centurion(c, write, nova):
     assert t.count('- Text:') == 5
     write('Messages', t)
     write('Messages', take('coolmsg', A, 'The Starling Power Armor is still cooling down. It cannot be boarded yet.'))
-    write('Messages', take('runoutmsg', A, "The Starling Power Armor's core is running low. It will shut down soon."))
+    write('Messages', take('runoutmsg', A, "The Starling Power Armor is winding down. It will come apart soon."))
     t = take('duration'); t = re.sub(r'^Data: .*$', f"Data: {CENTURION['Duration']}", t, count=1, flags=re.M); write('Globals', t)
     t = take('cooldown'); t = re.sub(r'^Data: .*$', f"Data: {CENTURION['Cooldown']}", t, count=1, flags=re.M); write('Globals', t)
     write('VisualEffects', take('jetvfx'))
@@ -2098,7 +2334,7 @@ def write_centurion(c, write, nova):
     write('FormLists', f"FormKey: {c['gear']}\nEditorID: ZP_Centurion_Gear\nItems: []\n")
     # the right arm's power swing (2026-11-15): 1 from the swing until its hit (the Rage DLL clears it) or 2 s
     write('Globals', f"MutagenObjectType: GlobalShort\nFormKey: {c['arm']}\nEditorID: ZP_Centurion_RightArm\nData: 0\n")
-    # destroyed (2026-12-07): set by ZP_CenturionActor.OnDeath (or by the power finding a dead one); the next summon costs Spare Parts
+    # destroyed (2026-12-07): the rebuild cost's flag; unused since the Gadget Battery (2026-12-11), kept for its ID
     write('Globals', f"MutagenObjectType: GlobalShort\nFormKey: {CENTURION_DESTROYED}\nEditorID: ZP_Centurion_Destroyed\nData: 0\n")
     # the companion: Enderal's Starling Centurion (EGO's record: its stats, combat style, sounds, steam-breath ability)
     # on our armor race, a teammate on SureAI's follow package; no template, no EP on death, no loot
@@ -2161,15 +2397,12 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: ActivateSound
       Object: {c['actmark']}
-    - MutagenObjectType: ScriptObjectProperty
-      Name: Destroyed
-      Object: {CENTURION_DESTROYED}
-    - MutagenObjectType: ScriptObjectProperty
-      Name: SpareParts
-      Object: {SPARE_PARTS}
-    - MutagenObjectType: ScriptIntProperty
-      Name: RebuildCost
-      Data: {CENTURION['RebuildCost']}
+    - MutagenObjectType: ScriptFloatProperty
+      Name: BatteryCost
+      Data: {BATTERY['Armor'][0]}
+    - MutagenObjectType: ScriptFloatProperty
+      Name: BatterySeconds
+      Data: {BATTERY['Armor'][1]}
 Name:
   TargetLanguage: English
   Value: {A}
@@ -2210,8 +2443,10 @@ def write_droid(d, write):
     """Utility Droid (Gadgets node 3, curator 2026-10-23; replaced Bear Traps). A lesser power deploys a mechanical
     spider - Enderal's own Starling Spider (the friendly Starship-cave spider, DwarvenSpiderRace) - that follows the
     player on SureAI's _DefaultFollowPlayer package, heals them and staggers enemies around it, until it is destroyed.
-    The first droid is free (once per save, flag d['free']); each later one costs DROID['Cost'] Spare Parts. One droid
-    at a time: casting while it lives calls it back. The live droid is remembered in FormList d['list']."""
+    Since 2026-12-11 the Gadget Battery pays (BATTERY['Droid']: a full battery at once; the droid lasts 5 minutes, then
+    comes apart); the Spare Parts cost and the free first droid are gone (d['free'] stays, unused). One droid at a
+    time: casting while it lives calls it back. The live droid is remembered in FormList d['list']. Its ability turns
+    it into the Juggernaut Chassis or the Silent Mender when the player has that talent (DROID_VARIANT)."""
     # --- the droid: the Starling Spider record, re-purposed
     t = open(DROID_BASE_NPC, encoding='utf-8').read().replace('\r\n', '\n')
     t = re.sub(r'^FormKey: .*$', f"FormKey: {d['npc']}", t, count=1, flags=re.M)
@@ -2287,6 +2522,51 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptIntProperty
       Name: ScavengeCount
       Data: {DROID['ScavengeCount']}
+    - MutagenObjectType: ScriptObjectProperty
+      Name: JuggernautPerk
+      Object: {gadget_battery('gad8')}
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SilentPerk
+      Object: {gadget_battery('gad9')}
+    - MutagenObjectType: ScriptObjectProperty
+      Name: JuggernautAbility
+      Object: {gadget_battery('jugab')}
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SilentAbility
+      Object: {gadget_battery('silentab')}
+    - MutagenObjectType: ScriptFloatProperty
+      Name: JuggernautScale
+      Data: {DROID_VARIANT['JuggernautScale']}
+    - MutagenObjectType: ScriptFloatProperty
+      Name: JuggernautHealthMult
+      Data: {DROID_VARIANT['JuggernautHealthMult']}
+    - MutagenObjectType: ScriptFloatProperty
+      Name: SilentHealMult
+      Data: {DROID_VARIANT['SilentHealMult']}
+    - MutagenObjectType: ScriptIntProperty
+      Name: VariantHealInterval
+      Data: {DROID_VARIANT['VariantHealInterval']}
+    - MutagenObjectType: ScriptObjectProperty
+      Name: JuggernautNova
+      Object: {JUG_NOVA_ID:06X}:{MOD}
+    - MutagenObjectType: ScriptObjectProperty
+      Name: JuggernautChain
+      Object: {EFFIGY_CHAIN_ID:06X}:{MOD}
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ChainSource
+      Object: 0B79FF:Skyrim.esm
+    - MutagenObjectType: ScriptIntProperty
+      Name: NovaEvery
+      Data: {DROID_VARIANT['NovaEvery']}
+    - MutagenObjectType: ScriptFloatProperty
+      Name: NovaRadius
+      Data: {DROID_VARIANT['NovaRadius']}
+    - MutagenObjectType: ScriptIntProperty
+      Name: ChainEvery
+      Data: {DROID_VARIANT['ChainEvery']}
+    - MutagenObjectType: ScriptFloatProperty
+      Name: ChainRange
+      Data: {DROID_VARIANT['ChainRange']}
 Name:
   TargetLanguage: English
   Value: Utility Droid
@@ -2339,7 +2619,7 @@ Effects:
     Magnitude: {DROID['StaggerMagnitude']}
 """)
 
-    # --- the power: deploy (free once, then Spare Parts) or call the living droid back
+    # --- the power: deploy (on a full Gadget Battery) or call the living droid back
     write('Spells', f"""FormKey: {d['power']}
 EditorID: ZP_Prophecy_UtilityDroid_Power
 Name:
@@ -2373,17 +2653,14 @@ VirtualMachineAdapter:
       Name: SwingSound
       Object: 07BB93:Skyrim.esm
     - MutagenObjectType: ScriptObjectProperty
-      Name: SpareParts
-      Object: {SPARE_PARTS}
-    - MutagenObjectType: ScriptObjectProperty
       Name: DroidList
       Object: {d['list']}
-    - MutagenObjectType: ScriptObjectProperty
-      Name: FreeUsed
-      Object: {d['free']}
-    - MutagenObjectType: ScriptIntProperty
-      Name: Cost
-      Data: {DROID['Cost']}
+    - MutagenObjectType: ScriptFloatProperty
+      Name: BatteryCost
+      Data: {BATTERY['Droid'][0]}
+    - MutagenObjectType: ScriptFloatProperty
+      Name: BatterySeconds
+      Data: {BATTERY['Droid'][1]}
 Name:
   TargetLanguage: English
   Value: Utility Droid
@@ -2523,6 +2800,15 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: LastBlast
       Object: {blast['glob']}
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BlastDamage
+      Object: {gadget_sunder('minedmg')}
+    - MutagenObjectType: ScriptFloatProperty
+      Name: DamagePerLevel
+      Data: {MINES['DamagePerLevel']}
+    - MutagenObjectType: ScriptFloatProperty
+      Name: Radius
+      Data: {MINES['BlastRadius']}
 Name:
   TargetLanguage: English
   Value: Tripwire Blast
@@ -3676,11 +3962,25 @@ def write_shadow_no_mana(write):
     y = tvr_record('Spells', SHROUD_CLOAK)
     entry = f'- BaseEffect: {SHROUD_ABSORB_MAGICKA}:{TRIUMVIRATE}\n  Data:\n    Magnitude: 10\n    Duration: 1\n'
     assert y.count(entry) == 1, 'Draining Shroud cloak: Magicka absorb entry'
-    write('Spells', y.replace(entry, ''))
+    y = y.replace(entry, '')
+    # 2026-12-09 (tester: the shroud "pulls aggro" and spoils sneak attacks, Nightfall's too): the proc's Absorb Health
+    # 31C5BC is Hostile, and the cloak lands it on every enemy in reach while the player is still hidden, so they
+    # detect the player before the blade arrives. Nightfall's TVR_CastAllTheThings_Script casts every known Shadow
+    # spell, Draining Shroud 31C5C1 among them: the same cause. Both proc effects (absorb + its keyword holder) now ask
+    # the caster (Run on Target = the caster) to be in combat; out of combat nothing lands, so no hit event either and
+    # no Darkness tick (the DLL counts the proc's hit events).
+    combat = ('  Conditions:\n  - MutagenObjectType: ConditionFloat\n    Data:\n'
+              '      MutagenObjectType: IsInCombatConditionData\n      RunOnType: Target\n    ComparisonValue: 1\n')
+    entries = re.findall(r'^- BaseEffect: .*\n  Data:\n(?:    .*\n)+', y, flags=re.M)
+    assert len(entries) == 2 and 'Conditions:' not in y, 'Draining Shroud cloak: expected 2 effects, no conditions'
+    for e in entries:
+        y = y.replace(e, e + combat, 1)
+    assert y.count('IsInCombatConditionData') == 2, 'Draining Shroud cloak: combat gates'
+    write('Spells', y)
     me = tvr_record('MagicEffects', SHROUD_EFFECT)
     old = '  Value: Absorbs <mag> points of Health and Magicka per second from nearby enemies for <dur> seconds.\n'
     assert me.count(old) == 1, 'Draining Shroud: description'
-    write('MagicEffects', me.replace(old, '  Value: Absorbs <mag> points of Health per second from nearby enemies for <dur> '
+    write('MagicEffects', me.replace(old, '  Value: Absorbs <mag> points of Health per second from nearby enemies while you are in combat, for <dur> '
           f'seconds. Every <{SHROUD_DARKNESS["TicksPerPoint"]}> seconds of draining an enemy builds 1 Darkness.\n'))
     # Shadow Dance (Nightfall casts it): each of its 12 dash effects needs 10 Magicka and takes it (a Magicka value
     # modifier). Now a script effect without the Magicka condition: the dash script is the whole effect
@@ -3842,7 +4142,9 @@ Description:
         'max': DARKNESS['Max'], 'fill': [{'lightAtMost': l, 'secondsPerPoint': s} for l, s in DARKNESS['Fill']],
         'veilMult': DARKNESS['VeilMult'], 'drainEvery': DARKNESS['DrainEvery'],
         'refusal': 'Not enough Darkness.',
-        'retiredSpells': [{'name': 'Nightblade (spell)', 'plugin': TRIUMVIRATE, 'id': hexid(NIGHTBLADE_SPELL)}],   # 1.5.0: taken off the player at every load
+        'retiredSpells': [{'name': 'Nightblade (spell)', 'plugin': TRIUMVIRATE, 'id': hexid(NIGHTBLADE_SPELL)}]   # 1.5.0: taken off the player at every load
+                          + [{'name': n, 'plugin': fk.split(':')[1], 'id': hexid(fk)} for n, fk in RETIRED_SORC_SPELLS]   # Starlight's (2026-12-11)
+                          + [{'name': 'Twister (Abyssal Wind)', 'plugin': AERO, 'id': hexid(TWISTER)}],   # 2026-12-27: Twister is Prophecy's own spell now
         'spells': [{'name': next(n[1] for _, _, ns in TREES for n in ns if n[0] == nid), 'plugin': fk.split(':', 1)[1],
                     'id': hexid(fk), 'cost': DARKNESS['Cost'][nid],
                     'freeFollowUps': nid == 'shd5'} for nid, fk in spells],   # Nightfall's script casts the buffs (1.3.1)
@@ -3854,6 +4156,7 @@ Description:
                        'dashArtSeconds': NIGHTBLADE_DASH_FX['ArtSeconds'],
                        'dashSoundPlugin': TRIUMVIRATE, 'dashSound': NIGHTBLADE_DASH_FX['Sound'],
                        'refund': NIGHTBLADE['Refund'], 'window': NIGHTBLADE['Window'],   # the kill refund (1.4.0)
+                       'cloneWindow': CLONE['HitWindow'], 'cloneSneakOnly': False,           # 1.8.0: Shadow Clone's hit event; 20:45 (curator: "remove the requirement for stealth / crouch"): any dash's blow
                        # no damageSpell = the DLL never damages on a dash (2026-11-15)
                        **({'damageSpell': hexid(sh['nbspell']), 'perPoint': NIGHTBLADE['PerPoint']}
                           if NIGHTBLADE['Damage'] else {})},
@@ -4010,6 +4313,9 @@ DRUID_FIRST_ID = 0xA82
 DRUID_RECORDS = ('craftspell', 'crafthealme', 'power', 'powerme', 'familiars', 'raven', 'leopard', 'snake1', 'snake2')
 DRUID_LATE_NODES = ('dru8',)
 DRUID_LATE_NODES_2 = ('dru9', 'dru10')       # Wolf Pack, Nature's Way (2026-10-29): after Blink Step's swoosh
+DRUID_LATE_NODES_3 = ('dru11', 'dru12', 'dru13', 'dru14', 'dru15')   # the Aspects + Full Moon (2026-12-26): fixed IDs, write_aspects
+DRUID_LATE_NODES_4 = ('dru16',)              # Entangle (2026-12-27): fixed IDs, write_entangle
+DRUID_LATE_NODES_5 = ('dru17', 'dru18', 'dru19')   # Tornado, Storm Cloud, Gust (2026-12-27): fixed IDs, write_tornado
 HUNT_RECORDS = ('huntpower', 'huntme', 'wolfspell1', 'wolfme1', 'wolfspell2', 'wolfme2')
 # The Hunt's howl (curator 2026-10-29, "that wolf sound to the Gray Wolves as they spawn in"): Motion Array's wolf howl
 # (tools/07, converted only), played by ZP_TheHuntEffect on the player once the wolf is called. Allocated after
@@ -4026,8 +4332,31 @@ WOLF_EFFECT = 'TVR_Druid_Primal_Effect_CallWolf - 16391F'   # Triumvirate's Ende
 WOLF_ICON = f'14F4DC:{TRIUMVIRATE}'
 TOTEM_KEYWORD = f'3E706A:{TRIUMVIRATE}'              # TVR_Totem_Keyword_LevelScaling: on all three totem effects
 AERO = 'Aero.esl'                                    # Abyssal Wind Magic (Kittytails), installed with src/KittytailsPacksClean
-TWISTER = f'00086F:{AERO}'                           # _AV_PLAYER_WindBallSpawnTornado_75
-DRUID_GRANTS = {'dru8': TWISTER,
+TWISTER = f'00086F:{AERO}'                           # _AV_PLAYER_WindBallSpawnTornado_75: retired off saves by the Darkness DLL since 2026-12-27
+# Twister + Tornado (2026-12-27): fixed IDs right after the Entangle block (asserted in main). Append new keys LAST.
+TORNADO_RECORDS = ('dru17', 'twspell', 'twme', 'gustspell', 'gustme', 'gustkbme', 'gustproj',
+                   'tnspell', 'tnme', 'tnacti', 'tnhit', 'tnhitme', 'tnfire', 'tnfireme', 'tnburnme', 'tnfrost', 'tnfrostme',
+                   'tnshock', 'tnshockme', 'tnmagme', 'tnlightf', 'tnlighti', 'tnlights',
+                   'vinepoisonme',   # Entangle's poison (curator 2026-12-27 evening), appended here: the Entangle block is closed
+                   'windsnd', 'windloop',   # the curator's five severe-twister wind clips
+                   'dru18', 'stspell', 'stme', 'stacti', 'stbolt', 'stboltme',   # Storm Cloud (18:10)
+                   'thundersnd',   # Storm Cloud's release thunderclap (18:40, curator's clip, tools/07)
+                   'dru19', 'gcspell', 'gcme', 'gcstagme', 'gcproj', 'gcloopsnd',   # Gust (18:45)
+                   'stcloudart',   # Storm Cloud's cloud as hit-effect art on the player (19:50)
+                   'tnrelsnd',   # Tornado's release whoosh over the wind (20:20, curator's clip, tools/07)
+                   'windchargesnd',   # the wind spells' charge: flag flapping, looped while charging (20:25, curator's clip, tools/07)
+                   'windkw',   # ZP_WindMagic on every wind damage effect: the Gust node's Elementalism scaling and the tier half-cost perks key on it (20:45): the line's novice channel spell, see write_tornado: the third spell of the line, see write_tornado (17:55, tools/07): a random one on each cast's release, the first looping on the tornado
+                   'craftme', 'craftingr')   # Druidcraft's own corpse effect + the 24 ingredients its plants yielded (21:10): no fern pile, a bare ingredient drops
+TORNADO_FIRST_ID = 0xC40
+AERO_ICON = f'000879:{AERO}'                         # _AV_MAGINVWind, the old Twister's menu art
+GUST_MESH = 'Zenderal\\Prophecy\\TornadoGust.nif'     # tools/17: Aero's hazard funnel at 0.12, written into Patch Collection
+
+
+def tornado(key):
+    return f'{TORNADO_FIRST_ID + TORNADO_RECORDS.index(key):06X}:{MOD}'
+
+
+DRUID_GRANTS = {'dru8': tornado('twspell'), 'dru17': tornado('tnspell'), 'dru18': tornado('stspell'), 'dru19': tornado('gcspell'),   # 2026-12-27: Prophecy's own Twister, Tornado, Storm Cloud, Gust
                 'dru3': f'27F3B4:{TRIUMVIRATE}',     # TVR_Druid_R075_Spell_BrambleGrowth
                 'dru4': f'3BE79F:{TRIUMVIRATE}',     # TVR_Shaman_C000_Spell_CreateWaterTotem
                 'dru5': f'3C38C5:{TRIUMVIRATE}',     # TVR_Shaman_C025_Spell_CreateTreeTotem
@@ -4211,6 +4540,11 @@ def write_druid(d, write):
         t = open(src[0], encoding='utf-8').read().replace('\r\n', '\n')
         t, n = re.subn(r'^MagicSkill: Conjuration$', 'MagicSkill: Destruction', t, flags=re.M)
         assert n == 1, f'{eid}: school'
+        # 2026-12-27 (curator: the hands looked like standard conjuration): swirling leaves and a green hand light
+        t, n = re.subn(r'^CastingArt: .*$', f"CastingArt: {aspect_totem('totemhands')}", t, flags=re.M)
+        assert n == 1, f'{eid}: casting art'
+        t, n = re.subn(r'^CastingLight: .*$', f'CastingLight: {TOTEM_HANDS_LIGHT}', t, flags=re.M)
+        assert n == 1, f'{eid}: casting light'
         write('MagicEffects', t)
     # Twister priced for Enderal (an override of Aero.esl's record: Prophecy is its only patcher), and without its
     # Dragonborn menu art (Dragonborn.esm is an empty stub in Enderal)
@@ -4233,11 +4567,63 @@ def write_druid(d, write):
     t = open(src[0], encoding='utf-8').read().replace('\r\n', '\n')
     t = re.sub(r'^FormKey: .*$', f"FormKey: {d['craftspell']}", t, count=1, flags=re.M)
     t = re.sub(r'^EditorID: .*$', 'EditorID: ZP_Prophecy_Druidcraft_Spell', t, count=1, flags=re.M)
-    t, n = re.subn(r'^(Effects:\n- BaseEffect: ' + re.escape(DRUIDCRAFT_EFFECT) + r'\n  Data: \{\}\n)',
-                   lambda m: m.group(1) + f"- BaseEffect: {d['crafthealme']}\n  Data:\n    Magnitude: {DRUID['CraftHeal']}\n",
+    # 2026-12-27 21:10 (curator: the mushroom pile's ground mesh "never sits right on the floor"): the corpse effect is our
+    # own fork of Triumvirate's (ZP_DruidcraftEffect): same crumble, but no "Remains" fern pile and no plant - one bare
+    # ingredient drops where the ground hazard landed, picked from the ingredients Triumvirate's plants yield.
+    t, n = re.subn(r'^(Effects:\n)- BaseEffect: ' + re.escape(DRUIDCRAFT_EFFECT) + r'\n  Data: \{\}\n',
+                   lambda m: m.group(1) + f"- BaseEffect: {tornado('craftme')}\n  Data: {{}}\n"
+                             f"- BaseEffect: {d['crafthealme']}\n  Data:\n    Magnitude: {DRUID['CraftHeal']}\n",
                    t, flags=re.M)
     assert n == 1, 'Druidcraft effects'
     write('Spells', t)
+    # the corpse effect: Triumvirate's record verbatim (look, sounds, conditions) under our FormKey, with our script and
+    # its properties (the plant list and ash pile swapped for the ingredient list)
+    src = glob.glob(os.path.join(REF, 'mods', 'TriumvirateEnderalPatch', 'MagicEffects', '* - 2ACD21_Triumvirate - Mage Archetypes.esp.yaml'))
+    assert len(src) == 1, 'Triumvirate Druidcraft effect'
+    t = open(src[0], encoding='utf-8').read().replace('\r\n', '\n')
+    t = re.sub(r'^FormKey: .*$', f"FormKey: {tornado('craftme')}", t, count=1, flags=re.M)
+    t = re.sub(r'^EditorID: .*$', 'EditorID: ZP_Prophecy_Druidcraft_Effect', t, count=1, flags=re.M)
+    t, n = re.subn(r'^VirtualMachineAdapter:\n(?:  .*\n)+(?=Name:\n)', f'''VirtualMachineAdapter:
+  Scripts:
+  - Name: ZP_DruidcraftEffect
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DisintegrationMainImmunityList
+      Object: 0F6534:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_FXS
+      Object: 01E198:{TRIUMVIRATE}
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Imod
+      Object: 124ED9:{TRIUMVIRATE}
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Verdant_Explosion_Druidcraft
+      Object: 2ACD27:{TRIUMVIRATE}
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Verdant_Hazard_Druidcraft
+      Object: 2ACD24:{TRIUMVIRATE}
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Ingredients
+      Object: {tornado('craftingr')}
+''', t, flags=re.M)
+    assert n == 1 and 'TVR_Druidcraft_Script' not in t and 'AshPileObject' not in t, 'Druidcraft effect script'
+    write('MagicEffects', t)
+    # the ingredient list: each plant in Triumvirate - Enderal Patch's TVR_Verdant_FormList_Ingredients (TREE/FLOR records of
+    # Enderal's Skyrim.esm) mapped to the ingredient it is harvested for
+    src = glob.glob(os.path.join(REF, 'mods', 'TriumvirateEnderalPatch', 'FormLists', '* - 2ACD22_Triumvirate - Mage Archetypes.esp.yaml'))
+    assert len(src) == 1, 'Triumvirate plant list'
+    plants = re.findall(r'^- ([0-9A-F]{6}:Skyrim\.esm)$', open(src[0], encoding='utf-8').read(), re.M)
+    assert len(plants) == 24, f'Druidcraft plants: {len(plants)}'
+    ingrs = []
+    for fk in plants:
+        hit = glob.glob(os.path.join(REF, 'base', 'Skyrim', 'Trees', f'* - {fk[:6]}_Skyrim.esm.yaml')) + \
+              glob.glob(os.path.join(REF, 'base', 'Skyrim', 'Florae', f'* - {fk[:6]}_Skyrim.esm.yaml'))
+        assert len(hit) == 1, f'Druidcraft plant {fk}'
+        m = re.search(r'^Ingredient: (\S+)$', open(hit[0], encoding='utf-8').read(), re.M)
+        assert m, f'Druidcraft plant {fk}: no ingredient'
+        ingrs.append(m.group(1))
+    assert len(set(ingrs)) == 24, 'Druidcraft ingredients'
+    write('FormLists', f"FormKey: {tornado('craftingr')}\nEditorID: ZP_Druidcraft_Ingredients\nItems:\n" + ''.join(f'- {i}\n' for i in ingrs))
     write('MagicEffects', f"""FormKey: {d['crafthealme']}
 EditorID: ZP_Prophecy_Druidcraft_Heal
 VirtualMachineAdapter:
@@ -4356,22 +4742,31 @@ Description:
                     "Flags:\n- ManualCostCalc\n- IgnoreResistance\n- NoAbsorbOrReflect\nCastType: FireAndForget\nEffects:\n" +
                     ''.join(f"- BaseEffect: {d[k]}\n  Data:\n    Duration: {DRUID['FamiliarSeconds']}\n" for k, _, _ in FAMILIARS))
     for k, base, name in FAMILIARS:
-        p = glob.glob(os.path.join(_TVR_PATCH_MGEF, f'{base}_*.yaml'))
-        assert len(p) == 1, base
-        t = open(p[0], encoding='utf-8').read().replace('\r\n', '\n')
-        t = re.sub(r'^FormKey: .*$', f'FormKey: {d[k]}', t, count=1, flags=re.M)
-        t = re.sub(r'^EditorID: .*$', f'EditorID: ZP_Prophecy_ForceOfNature_{k.capitalize()}', t, count=1, flags=re.M)
-        t, n = re.subn(r'^VirtualMachineAdapter:\n(?:  .*\n)*', '', t, count=1, flags=re.M)
-        assert n == 1 and 'TVR_SummonCost_Script' not in t, f'{base}: summon cost script'
-        t = re.sub(r'^Name:\n(?:  .*\n)+', f'Name:\n  TargetLanguage: English\n  Value: {name}\n', t, count=1, flags=re.M)
-        t = re.sub(r'^Description:\n(?:  .*\n)+', "Description:\n  TargetLanguage: English\n  Value: ''\n", t, count=1, flags=re.M)
-        t, n = re.subn(r'^CastType: Concentration$', 'CastType: FireAndForget', t, flags=re.M)
-        assert n == 1, f'{base}: cast type'
-        t = re.sub(r'^- Type: ConcentrationCastLoop\n  Sound: .*\n', '', t, flags=re.M)
-        t = re.sub(r'^MinimumSkillLevel: .*\n', '', t, flags=re.M)
-        t = re.sub(r'^Conditions:\n(?:[- ].*\n)*', '', t, count=1, flags=re.M)     # Twin Souls / dual-cast gates
-        assert 'MagicEffectSummonCreatureArchetype' in t, base
-        write('MagicEffects', t)
+        write('MagicEffects', tame_summon_effect(base, d[k], f'ZP_Prophecy_ForceOfNature_{k.capitalize()}', name))
+
+
+def tame_summon_effect(base, fk, edid, name):
+    """One of Triumvirate's Call <creature> summon effects (the Enderal patch's copy, by file stem) as a plain
+    FireAndForget summon under our FormKey: no TVR_SummonCost_Script, no skill level, no Twin Souls / dual-cast gates.
+    Force of Nature's familiars (2026-10-27) and the Aspects' creatures (2026-12-26)."""
+    p = glob.glob(os.path.join(_TVR_PATCH_MGEF, f'{base}_*.yaml'))
+    assert len(p) == 1, base
+    t = open(p[0], encoding='utf-8').read().replace('\r\n', '\n')
+    t = re.sub(r'^FormKey: .*$', f'FormKey: {fk}', t, count=1, flags=re.M)
+    t = re.sub(r'^EditorID: .*$', f'EditorID: {edid}', t, count=1, flags=re.M)
+    t, n = re.subn(r'^VirtualMachineAdapter:\n(?:  .*\n)*', '', t, count=1, flags=re.M)
+    assert n == 1 and 'TVR_SummonCost_Script' not in t, f'{base}: summon cost script'
+    t = re.sub(r'^Name:\n(?:  .*\n)+', f'Name:\n  TargetLanguage: English\n  Value: {name}\n', t, count=1, flags=re.M)
+    t = re.sub(r'^Description:\n(?:  .*\n)+', "Description:\n  TargetLanguage: English\n  Value: ''\n", t, count=1, flags=re.M)
+    t, n = re.subn(r'^CastType: Concentration$', 'CastType: FireAndForget', t, flags=re.M)
+    assert n == 1, f'{base}: cast type'
+    t = re.sub(r'^- Type: ConcentrationCastLoop\n  Sound: .*\n', '', t, flags=re.M)
+    t = re.sub(r'^MinimumSkillLevel: .*\n', '', t, flags=re.M)
+    t = re.sub(r'^Conditions:\n(?:[- ].*\n)*', '', t, count=1, flags=re.M)     # Twin Souls / dual-cast gates
+    assert 'MagicEffectSummonCreatureArchetype' in t, base
+    if 'CallRaven' in base:      # our flying copy of the raven (write_aspects)
+        t = _sub1(t, r'^  Association: 14F4E2:Triumvirate - Mage Archetypes\.esp$', f"  Association: {aspect_totem('flyraven')}", 'raven summon')
+    return t
 
 
 # ------------------------------------------------------------------------------------------------ Sorcerer
@@ -4407,15 +4802,27 @@ SORC_REF = {K01: 'ObscureMagic', K02: 'ElementalMasteryMagic', SNV: 'Constellati
 SORC_SPELLS = {'sor3': ('Diamond Splash', f'000825:{K02}', 'Frost Spires', 97),
                'sor10': ('Water Globe', f'000829:{K01}', 'Drowning Orb', 39),      # half the tier-50 price (curator)
                'sor4': ('Flare Storm', f'000829:{K02}', 'Wildfire', 97),
-               'sor5': ('Celestial Rays', f'000814:{SNV}', 'Starlance', 97),
                'sor1': ('Blink Step', f'000E52:{SHVL}', 'Blink Step', 20),        # the root since 2026-10-28 (was sor6)
-               'sor7': ('Celestial Vortex', f'000827:{K01}', 'Gravity Well', 97),
-               'sor8': ('Stardust', f'000815:{SNV}', 'Falling Star', 97)}
+               'sor7': ('Celestial Vortex', f'000827:{K01}', 'Gravity Well', 97)}
+# 2026-12-11: the fourth attunement is gone (Starlight: Supernova's smoke under Bottled Shaders; then Shatterveil's Veil for
+# two hours: "not feeling it") and F4 / no stance is plain melee. Its spell talents are retired spells (the Darkness DLL
+# takes them off saves): Starlance / Falling Star (Supernova), Binding Cage and the four Veilstep tiers (Shatterveil).
+# sor15 / sor5 / sor8 (+ sor16-18) are now the staff's per-element UNLOCK talents (curator: "add the different spells from
+# the combos as additional talent unlocks"): the casts are gated by perk in ZenProphecyRage.bladestaff.json (overlay tool).
+# Supernova.esl stays a master (Gravity Well's tune, the retired starfire trail record)
+RETIRED_SORC_SPELLS = (('Starlance', f'000814:{SNV}'), ('Falling Star', f'000815:{SNV}'), ('Binding Cage', f'000E59:{SHVL}'),
+                       ('Veilstep', f'000E5F:{SHVL}'), ('Adept Veilstep', f'000E60:{SHVL}'), ('Expert Veilstep', f'000E61:{SHVL}'),
+                       ('Master Veilstep', f'000E62:{SHVL}'))
 # Shatterveil's tiered lines (curator 2026-10-28): the talent's ability (ZP_SpellTierWatch) gives the tier the player's
 # Psionics (Illusion) reaches and takes back the lower ones - the apprentice tier from the start, the mod's own
 # MinimumSkillLevel for the others. The menu grants nothing for these nodes. node -> (record key, [(spell, cost, skill)])
 SHVL_TIERS = {'sor6': ('tiertwin', [(f'000F10:{SHVL}', 53, 0), (f'000F11:{SHVL}', 76, 50),
                                     (f'000F12:{SHVL}', 97, 75), (f'000F13:{SHVL}', 124, 100)])}
+# tierveil / tierveilme (0xBB8-0xBB9) carried Veilstep's tiers for two hours on 2026-12-11: retired, never reuse
+# curator 2026-12-10: "the twin effigies die almost instantly, give them the same HP / duration as the Storm atronach would":
+# the elementals the other attunements call last 80 s (Fire) / 90 s (Ice), the effigies 30-60 s; now 80/90/100/120 s by tier.
+# Their Health is Shatterveil's ini (fHealth*TwinEffigies, % of the player's max Health): SorceryBladestaff tools/01 raises it
+SHVL_TIER_SECONDS = (80, 90, 100, 120)
 # tierburst/tierburstme: Bursting Effigy's tier ability (sor1 on 2026-10-28), retired - never reuse. tiertwin/tiertwinme
 # are Twin Effigies' again (sor2 first, then sor6, both 2026-10-28)
 SHVL_LATE_RECORDS = ('tierburst', 'tierburstme', 'tiertwin', 'tiertwinme', 'orbitab', 'orbitme',   # after Ice Shot's
@@ -4466,12 +4873,10 @@ def blink_power(t, s):
     cond = ('  Conditions:\n  - MutagenObjectType: ConditionFloat\n    CompareOperator: GreaterThanOrEqualTo\n'
             '    Data:\n      MutagenObjectType: GetActorValueConditionData\n      ActorValue: Magicka\n'
             f'    ComparisonValue: {BLINK_MANA}\n')
-    # Set of the Eclipse (2026-11-19): with it worn in full Blink Step is free - the blink and its sounds need
-    # [Mana >= cost OR the set], the cost effect [Mana >= cost AND not the set]
-    free = cond.replace('    CompareOperator: GreaterThanOrEqualTo\n', '    CompareOperator: GreaterThanOrEqualTo\n    Flags:\n    - OR\n', 1)
-    assert free != cond, 'Blink Step: OR flag'
-    free += set_cond('Sorcery')
-    pay = cond + set_cond('Sorcery', worn=False)
+    # The Set of the Eclipse made Blink Step free (2026-11-19 to 2026-12-11: blink and sounds [Mana >= cost OR the
+    # set], cost [Mana >= cost AND not the set]); the curator dropped that for its Bladestaff ward (2026-12-11:
+    # "fever discount is fine, remove the blink step"), so every effect needs Mana >= cost again
+    free = pay = cond
     t, n = re.subn(r'^(- BaseEffect: 000E51:Shatterveil\.esp\n  Data: \{\}\n)', lambda m: m.group(1) + free, t, flags=re.M)
     assert n == 1, 'Blink Step: effect'
     return (t.rstrip('\n') + f"\n- BaseEffect: {s['blinkme']}\n  Data:\n    Magnitude: {BLINK_MANA}\n" + pay +
@@ -4586,8 +4991,8 @@ def write_sorcerer(s, write):
     for e in ORB_EFFECTS[1:]:
         ty, et = sorc_record(e)
         write(ty, elementalism(et, e))
-    # the sub-spells that carry the damage (balance pass 2026-10-29): Wildfire's homing fire, Starlance's beam
-    for fk in ('000827:KittySpellPack02.esl', '000816:Supernova.esl'):
+    # the sub-spell that carries the damage (balance pass 2026-10-29): Wildfire's homing fire (Starlance's beam until 2026-12-11)
+    for fk in ('000827:KittySpellPack02.esl',):
         ty, t = sorc_record(fk)
         write(ty, no_dlc(sorc_tune(fk, t), fk))
     write('MagicEffects', f"""FormKey: {s['orbdrain']}
@@ -4675,10 +5080,13 @@ Description:
 """)
     # Shatterveil's tiered lines: each spell on EGO's ladder, and the talent's ability that gives the tier
     for nid, (key, tiers) in SHVL_TIERS.items():
-        for fk, cost, _ in tiers:
+        for (fk, cost, _), secs in zip(tiers, SHVL_TIER_SECONDS):
             ty, st = sorc_record(fk)
             st, n = re.subn(r'^BaseCost: \d+$', f'BaseCost: {cost}', st, flags=re.M)
             assert n == 1 and '- ManualCostCalc' in st, f'{fk}: cost'
+            if nid == 'sor6':   # the effigies' lifetime; Veilstep's two durations are the mod's
+                st, n = re.subn(r'^    Duration: \d+$', f'    Duration: {secs}', st, flags=re.M)
+                assert n == 1, f'{fk}: duration'
             write(ty, st)
         name = re.search(r'^  Value: (.+)$', sorc_record(tiers[0][0])[1], re.M).group(1)
         write('Spells', f"""FormKey: {s[key]}
@@ -5533,7 +5941,7 @@ Description:
         'perks': {'root': hexid(nodeperk['rge1']), 'untempered': hexid(nodeperk['rge8']), 'vehemence': hexid(nodeperk['rge9'])},
         'max': RAGE['Max'], 'maxUntempered': RAGE['MaxUntempered'],
         'fadeAfter': RAGE['FadeAfter'], 'fadeEvery': RAGE['FadeEvery'], 'combatGrace': RAGE['CombatGrace'],
-        'sprintGrace': RAGE['SprintGrace'], 'hitDedupe': RAGE['HitDedupe'], 'swingWindow': RAGE['SwingWindow'],
+        'sprintGrace': RAGE['SprintGrace'], 'hitDedupe': RAGE['HitDedupe'], 'swingWindow': RAGE['SwingWindow'], 'whiffDelay': RAGE['WhiffDelay'],
         'powerAttackTypes': POWER_ATTACK_TYPES, 'meter': RAGE['Meter'],
         # Dragon's Breath (Martial Arts, 2026-10-28): counted here with the other hit events, Rage or not
         'dragonsBreath': {'perk': hexid(nodeperk['ma6']), 'every': DRAGONS_BREATH['Every'],
@@ -5576,11 +5984,61 @@ Description:
                        'perSecond': SURROUNDED['StaminaPerSecond']},
         # Starling Power Armor (Gadgets, 2026-11-15): while armGlobal is 1 (the control script's right-arm power swing),
         # the player's next hit on an enemy casts chainSpell (Dragon's Breath's chain lightning) at it and clears the global
-        'centurion': {'armGlobal': hexid(cent['arm']), 'chainSpell': hexid(dragon['Shockspell'])},
+        'centurion': {'armGlobal': hexid(cent['arm']), 'chainSpell': hexid(dragon['Shockspell']),
+                      # DLL 1.41.0 (2026-12-11): every melee blow an actor of this race lands casts the shockwave
+                      'race': hexid(cent['race']), 'shockwave': hexid(gadget_battery('armwave')),
+                      'swingSeconds': CENTURION_MELEE['SwingSeconds']},
+        # Arcane Bladestaff (Sorcery, DLL 1.22.0, 2026-12-10): a TK Dodge start (the TKDodge* graph inputs) with the
+        # keyworded staff in the right hand and an attunement casts Shatter Step on the player (the list's roll dodges
+        # are Dynamic Dodge's clips, not the moveset's $DASd ones)
+        'bladestaffDodge': {'keyword': hexid(bladestaff('kw')), 'global': hexid(bladestaff('glob')), 'spell': hexid(bladestaff_dodge('dodge')),
+                            'perk': hexid(nodeperk['sor19']),   # 1.35.0: the shatter, veil, hidden staff and sprint dodge need the Shatter Step talent
+                            # 1.33.0: placed damage the staff's casts cannot scale by effectiveness, scaled by the DLL's hook instead
+                            'scaledSpells': [{'name': n, 'id': hexid(bladestaff_spell(k))} for n, k in BLADESTAFF_SCALED],
+                            # the veil = the moveset's own dodge look since 2026-12-11 (was the plain veil 'veil')
+                            'veil': hexid(bladestaff_dodge('mistspell')), 'veilDelay': 0.15, 'veilSeconds': 0.4, 'reformDelay': 0.6, 'events': ['TKDodge'],
+                            # 1.38.2 diagnostic (2026-12-11 14:40, recording: the blizzard's storm gone ~6 s after a 30 s cast): the DLL logs
+                            # these effects' arrival, every 2 s their elapsed/duration/flags, and their disappearance from the player
+                            'watchEffects': [hexid(bladestaff_spell('blizzardhaz')), hexid(bladestaff_spell('blizzardfreeze'))],
+                            # DLL 1.23.2: the DLL also lays Shatterveil's shaders on the player itself (ApplyEffectShader): a
+                            # hit shader on a magic effect is stripped at load by Glow Be Gone Redone's RemoveActorFX unless
+                            # listed in its toml, and the listed ones still showed nothing (curator 2026-12-10)
+                            # DLL 1.25.0 (curator 2026-12-10 13:55, after Shatterveil's dash dodge 'lost all motion'): the TK roll
+                            # stays; at its start the player is veiled (1 s of Enderal's Invisibility, no shader) under the attuned
+                            # element's cloak shader for 1.2 s, and 0.45 s later the element's trail is laid on the ground from
+                            # where the roll began to where it ended: 5 placed, scaled, gone after 2.5 s
+                            # elements by attunement (global value). The cloaks (Xyn's arts) and the ground trails (wall hazards /
+                            # Supernova's burning ground) came and went 2026-12-10/11 (curator: "remove the fire / frost / shock
+                            # trails"); the records stay (0xBA7-0xBAD), an entry here with 'cloakArt' / 'trail' brings one back
+                            'elements': {'1': {}, '2': {}, '3': {}, '4': {}},
+                            # the four stances are the four attunements while the staff is in hand (curator 2026-12-10): F1 High =
+                            # Flame, F2 Mid = Frost, F3 Low = Storm, F4 (no stance perk) = Veil (Starlight until 2026-12-11); a change sets the global
+                            # if that attunement is learned (the Attune power still works too)
+                            'stances': {'plugin': 'Stances - Dynamic Weapon Movesets SE.esp',
+                                        'perks': {'042518': 1, '042519': 2, '04251A': 3}, 'none': 0,   # F4 / no stance = melee (curator 2026-12-11)
+                                        'attunePerks': {str(i): hexid(nodeperk[k]) for i, k in ((1, 'sor12'), (2, 'sor13'), (3, 'sor14'))}},
+                            # wall segments ~200 units wide, laid end to end (DLL: one per trailSpacing of the roll, 2 to trailCount)
+                            'cloakSeconds': 1.0, 'hideStaffSeconds': 0.7, 'trailDelay': 0.7, 'trailCount': 8, 'trailSpacing': 90, 'trailSeconds': 3.0,   # overlapping: one line, not patches
+                            # curator 2026-12-10: press -> shatter into invisibility -> travel -> shatter again as the body re-forms:
+                            # Shatter Step at the press, the veil (1 s of Enderal's Invisibility) veilDelay later, Shatter Step
+                            # once more reformDelay after the press, as the veil runs out
+                            # DLL 1.23.0: the keyworded staff's 3D is moved onto WEAPON at weaponDraw and back onto its
+                            # mesh's Prn node at the sheathe: on Pretty's staff mesh (Prn WeaponStaff, a two-handed record)
+                            # the engine left it on the back through every swing (traced 2026-12-10)
+                            'holdInHand': True},
         # Twin Effigies (Sorcery, 2026-10-29): Shatterveil's effigies cast the spells the player held when casting it
+        # 1.44.0 (2026-12-26): the player's allies join this faction, an ally of itself, and never fight each other
+        # and 1.45.0: their stray blows and spells take no Health off each other (curator, same day)
+        'allies': {'faction': f'{PLAYER_ALLIES_ID:06X}', 'noDamage': True},
+        # 1.46.0 (2026-12-26): these two powers are thrown (THROW): the DLL takes their shoutStart press, ZP_GadgetThrow plays the arm
+        'throw': {'powers': [gadget_mines('minepower').split(':')[0], gadget_mines('cryopower').split(':')[0]], **THROW},
         'effigies': {'plugin': SHVL, 'spells': list(EFFIGY_CAST['Spells']), 'faction': EFFIGY_CAST['Faction'],
                      'base': EFFIGY_CAST['Base'], 'castEvery': EFFIGY_CAST['CastEvery'], 'range': EFFIGY_CAST['Range'],
-                     'spawnWindow': EFFIGY_CAST['SpawnWindow'], 'castSpell': f'{EFFIGY_CHAIN_ID:06X}'},
+                     'spawnWindow': EFFIGY_CAST['SpawnWindow'], 'castSpell': f'{EFFIGY_CHAIN_ID:06X}',
+                     'staff': hexid(bladestaff('weap')),   # 1.36.0: equipped on every effigy; their staff swings cast the moveset's payloads
+                     # 1.38.0: Shatterveil builds each effigy on the PLAYER's base (00000007, log 13:23), never on its decoy record, so the
+                     # decoy override's package/style/items reach no effigy: the DLL hands each one the follow package and the melee style at runtime
+                     'follow': hexid(bladestaff_spark('effigyfollow')), 'style': hexid(effigy_ai('style'))},
         # Prophecy Armor Sets (2026-11-19, DLL 1.14.0): the sets' last tiers that live in the DLL (SET_DLL)
         'sets': {'rage': {'global': hexid(set_count('Rage')), 'pieces': SET_FULL_PIECES.get('Rage', 4),
                           'bonus': SET_DLL['RageBonus']},
@@ -5588,6 +6046,15 @@ Description:
                               'ricochetBonus': SET_DLL['RicochetBonus']},
                  'martialArts': {'global': hexid(set_count('MartialArts')), 'pieces': SET_FULL_PIECES.get('MartialArts', 4),
                                  'invokerEvery': SET_DLL['InvokerEvery']}},
+        # 1.40.0 (2026-12-11): the retired Sorcery talents come off a save at load, their points refunded (ZP_ProphecyPoints)
+        # 1.42.0 (2026-12-11): lightning kills charge the Gadget Battery (its global), Clockwork Thunder's rifle + plugin count as lightning
+        'batteryCharge': {'global': hexid(gadget_battery('glob')), 'perKill': LIGHTNING_KILL['PerKill'], 'window': LIGHTNING_KILL['Window'],
+                          'perHit': LIGHTNING_HIT['PerHit'], 'hitGap': LIGHTNING_HIT['HitGap'], 'streamGap': LIGHTNING_HIT['StreamGap'],   # 1.43.0
+                          'forms': [{'plugin': pl, 'id': fid} for pl, fid in LIGHTNING_KILL['Forms']], 'plugins': LIGHTNING_KILL['Plugins']},
+        'retiredTalents': {'points': '000802',
+                           'perks': [{'name': nid, 'id': hexid(nodeperk[nid])} for nid in SORC_RETIRED],
+                           'spells': [{'name': n, 'plugin': fk.split(':')[1], 'id': hexid(fk)} for n, fk in SORC_RETIRED_SPELLS.values()],
+                           'shouts': [{'name': 'Veil Wyrm', 'plugin': WYRM_SHOUT.split(':')[1], 'id': hexid(WYRM_SHOUT)}]},
         'actions': [{'name': nodes_name, 'perk': hexid(nodeperk[nid]), 'trigger': trig,
                      'cost': RAGE['Cost'][nodes_name], 'spells': spells}
                     for nid, (trig, spells) in RAGE_ACTIONS.items()
@@ -5614,16 +6081,19 @@ def perk_powers(esp, perk_fks):
 
 # Items handed out ONCE per save when a perk is owned (2026-10-22, curator: the turret power was useless until a
 # turret was crafted from rare scrap). (perk node, item EditorID); the forge recipe stays for replacements.
-GIFTS = [('gad4', 'ZP_ORD_Smh_DwarvenAutocannon_Misc')]
+# The turret's gift is retired (the Gadget Battery deploys it, 2026-12-11) but keeps its slot: ZP_ProphecyMenu's giftDone is
+# saved by position. A None node writes perk index -1, which GiveGifts skips.
+GIFTS = [(None, 'ZP_ORD_Smh_DwarvenAutocannon_Misc', 'MiscItems'),
+         ('sor11', 'ZP_Prophecy_ArcaneBladestaff', 'Weapons')]    # the Arcane Bladestaff (2026-12-10)
 
 
 def gift_props(esp, perk_index):
     """(GiftPerk ints, GiftItem FormKeys) for the menu quest; items found by EditorID so v2 can call it too."""
     idx, items = [], []
-    for nid, edid in GIFTS:
-        hit = [p for p in glob.glob(os.path.join(esp, 'MiscItems', '*.yaml')) if os.path.basename(p).startswith(edid + ' - ')]
+    for nid, edid, folder in GIFTS:
+        hit = [p for p in glob.glob(os.path.join(esp, folder, '*.yaml')) if os.path.basename(p).startswith(edid + ' - ')]
         assert len(hit) == 1, f'gift item {edid} not found'
-        idx.append(perk_index[nid])
+        idx.append(perk_index[nid] if nid else -1)
         items.append(re.search(r'^FormKey: (.+?)\s*$', open(hit[0], encoding='utf-8').read(), re.M).group(1))
     return idx, items
 
@@ -5650,7 +6120,7 @@ def add_talent_cooldown(edid, name, power, cooldown, ids, write):
     effect = re.search(r'^- BaseEffect: (.+?)\s*$', open(sp, encoding='utf-8').read(), re.M).group(1)
     mp = glob.glob(os.path.join(ESP, 'MagicEffects', f'* - {effect.split(":")[0]}_*'))[0]
     mt = open(mp, encoding='utf-8').read()
-    m = re.search(r'^  - Name: (ZP_WrathGate|ZP_LegionEffect|ZP_ForceOfNatureEffect|ZP_IceShotEffect)\n    Properties:\n', mt, re.M)
+    m = re.search(r'^  - Name: (ZP_WrathGate|ZP_LegionEffect|ZP_ForceOfNatureEffect|ZP_IceShotEffect|ZP_FullMoonEffect)\n    Properties:\n', mt, re.M)
     assert m, (edid, 'no cooldown-aware script on the effect')
     assert '      Name: CooldownSpell\n' not in mt, (edid, 'cooldown already set')
     props = (f"    - MutagenObjectType: ScriptObjectProperty\n      Name: CooldownSpell\n      Object: {ids['cdspell']}\n"
@@ -5660,7 +6130,7 @@ def add_talent_cooldown(edid, name, power, cooldown, ids, write):
     open(mp, 'w', encoding='utf-8', newline='\r\n').write(mt)
 
 
-def convert_powers_to_shouts(shouts, nodeperk, write, extra_powers):
+def convert_powers_to_shouts(shouts, nodeperk, write, extra_powers, entries=None):
     """POWER_SHOUTS: each lesser power becomes the one word of a shout with that cooldown (curator 2026-11-05), the way
     Enderal's own talents and Ice Shot are built (_00E_A1_Firearrow: a Voice spell on a word with RecoveryTime).
     On the written files: the perk loses its PerkAbilityEffect (perk_powers would AddSpell the Voice spell; the menu
@@ -5669,7 +6139,7 @@ def convert_powers_to_shouts(shouts, nodeperk, write, extra_powers):
     FeverCost 0 (Legion, Force of Nature; their scripts skip the fever at 0). Returns {node: shout FormKey}."""
     names = {n[0]: (n[1], n[2]) for _, _, ns in TREES for n in ns}
     grants = {}
-    for nid, edid, cooldown, fever in POWER_SHOUTS:
+    for nid, edid, cooldown, fever in (entries or POWER_SHOUTS):
         # the perk: its power, then no PerkAbilityEffect
         pp = glob.glob(os.path.join(ESP, 'Perks', f'* - {nodeperk[nid].split(":")[0]}_*'))[0]
         pt = open(pp, encoding='utf-8').read()
@@ -5714,7 +6184,7 @@ def convert_powers_to_shouts(shouts, nodeperk, write, extra_powers):
             mt, n = re.subn(r'(      Name: FeverCost\n      Data: )[\d.]+\n', rf'\g<1>{float(fever)}\n', mt)
             assert n == 1, (nid, 'FeverCost')
         else:
-            assert nid == 'glo1', (nid, 'no fever property found')      # Seismic Stomp never cost fever
+            assert nid in ('glo1', 'dru15'), (nid, 'no fever property found')      # Seismic Stomp, Full Moon never cost fever
         open(mp, 'w', encoding='utf-8', newline='\r\n').write(mt)
         # the word and the shout
         name, text = names[nid]
@@ -5767,6 +6237,1668 @@ def owl_cooldown(key):
 # the Starling Power Armor's "destroyed" flag (2026-12-07): 1 once the companion has died, cleared when it is rebuilt for Spare Parts
 CENTURION_DESTROYED_ID = OWL_COOLDOWN_FIRST_ID + len(OWL_COOLDOWN)                                     # 0xB91
 CENTURION_DESTROYED = f'{CENTURION_DESTROYED_ID:06X}:{MOD}'
+# Smite's sunder (2026-12-08, curator: "add to Smites, Reduce enemy armor by 50% and magic resistance by 25% when they
+# hit enemies"): a script effect (ZP_SmiteSunderEffect) on the pillar hazard's spell and on the beams' spell - one effect
+# each, since an effect's delivery must match its spell's (Touch / Aimed); each names the other so a target under both
+# is cut once. Relentless's empowered copies inherit it (write_smite_empowered copies the spells after this runs).
+SMITE_SUNDER_FIRST_ID = CENTURION_DESTROYED_ID + 1                                                     # 0xB92-0xB93
+SMITE_SUNDER = ('pillar', 'beams')
+SMITE_SUNDER_SECONDS = 10
+
+
+def smite_sunder(key):
+    return f'{SMITE_SUNDER_FIRST_ID + SMITE_SUNDER.index(key):06X}:{MOD}'
+
+
+def write_smite_sunder(write, faith):
+    """The two sunder effects, and both Smite damage spells on disk given one each (appended, Duration only: the
+    empowered copy's damage-scaling regex counts Magnitude lines). Run before write_smite_empowered."""
+    def read(fk):
+        h = fk.split(':', 1)[0]
+        ps = glob.glob(os.path.join(ESP, '*', f'* - {h}_{MOD}.yaml'))
+        assert len(ps) == 1, (fk, ps)
+        return os.path.basename(os.path.dirname(ps[0])), open(ps[0], encoding='utf-8').read().replace('\r\n', '\n')
+
+    def field(t, pat, what):
+        m = re.search(pat, t, re.M)
+        assert m, f'Smite sunder: no {what}'
+        return m.group(1)
+
+    _, efft = read(faith['smiteme'])
+    expl = field(efft, r'Name: ExplosionRef\n      Object: (.+?)\s*$', 'ExplosionRef on the Smite effect')
+    _, explt = read(expl)
+    acti = field(explt, r'^PlacedObject: (.+?)\s*$', "PlacedObject on Smite's explosion")
+    _, actit = read(acti)
+    hazd = field(actit, r'Name: DamageEffect\n      Object: (.+?)\s*$', 'DamageEffect on the sky-bolt')
+    beams = field(actit, r'Name: LightshaftSpell\n      Object: (.+?)\s*$', 'LightshaftSpell on the sky-bolt')
+    _, hazdt = read(hazd)
+    pillar = field(hazdt, r'^Spell: (.+?)\s*$', 'Spell on the pillar hazard')
+    for key, spell, target in (('pillar', pillar, 'Touch'), ('beams', beams, 'Aimed')):
+        other = smite_sunder('beams' if key == 'pillar' else 'pillar')
+        write('MagicEffects', f"""FormKey: {smite_sunder(key)}
+EditorID: ZP_Prophecy_SmiteSunder_{key.capitalize()}
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZP_SmiteSunderEffect
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Other
+      Object: {other}
+Name:
+  TargetLanguage: English
+  Value: Sundered
+Flags:
+- NoMagnitude
+- NoArea
+- Painless
+- HideInUI
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+TargetType: {target}
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''
+""")
+        ty, st = read(spell)
+        assert st.count('- BaseEffect: ') >= 2 and smite_sunder(key) not in st, (spell, 'sunder already there')
+        st = st.rstrip('\n') + f'\n- BaseEffect: {smite_sunder(key)}\n  Data:\n    Duration: {SMITE_SUNDER_SECONDS}\n'
+        write(ty, st)
+    print(f'Smite sunder: 2 effects 0x{SMITE_SUNDER_FIRST_ID:03X}+, armor x0.5 and magic resistance -25 for {SMITE_SUNDER_SECONDS} s on the pillar + beams')
+
+
+# Twin Effigies fight with spells (2026-12-10, curator: "stop the effigies from using hand to hand combat and give them
+# full spell priority"): Shatterveil's decoy base shvl_DecoyBase 000F01 has no combat style and no spells, and its DLL
+# dresses each effigy in the player's weapons only, so a caster's effigies boxed between the Rage DLL's 6 s chain
+# lightning. Prophecy overrides the base (it masters Shatterveil): a magic-only combat style (Enderal's Phasmalist style
+# with the melee, unarmed, ranged and staff equipment scores at 0 and magic at 10, no Dueling) and the effigy bolt
+# EFFIGY_CHAIN_ID as an AI spell (ManualCostCalc with no base cost: nothing to pay), so the combat AI casts between the
+# DLL's own casts and never closes to punch. The DLL's loop (EffigyTick) is unchanged. After Smite's sunder.
+EFFIGY_AI_FIRST_ID = SMITE_SUNDER_FIRST_ID + len(SMITE_SUNDER)                                         # 0xB94
+EFFIGY_AI = ('style',)
+EFFIGY_BASE = f'000F01:{SHVL}'
+EFFIGY_STYLE_SCORES = {'Melee': 10, 'Magic': 2, 'Ranged': 0, 'Shout': 1, 'Unarmed': 0, 'Staff': 0}   # 2026-12-11: melee first, the Arcane Bladestaff in hand (its swings are the storm spells)
+# 2026-12-11 (curator: "make them also use shock attuned bladestaffs ... and make the effigies follow the player when not
+# fighting"): the decoy base carries the Arcane Bladestaff (the Rage DLL 1.36.0 equips it on every effigy it sees and casts
+# the moveset's storm payloads from the effigy's right hand, blamed on the player; the overlay's storm folder plays the
+# clips for the decoy base), and a copy of Enderal's Phasmalist apparition follow package minus its conditions
+EFFIGY_FOLLOW_SRC = os.path.join(REF, 'base', 'EnderalFS', 'Packages', 'Phasmalist_ApparationFollowPackage - 01E94C_Enderal - Forgotten Stories.esm.yaml')
+
+
+def effigy_ai(key):
+    return f'{EFFIGY_AI_FIRST_ID + EFFIGY_AI.index(key):06X}:{MOD}'
+
+
+def write_effigy_ai(write):
+    """ZP_Prophecy_EffigyMagicStyle + the override of Shatterveil's decoy base carrying it and the effigy bolt."""
+    ref = os.path.join(REF, 'mods', 'Shatterveil', 'Npcs', 'shvl_DecoyBase - 000F01_Shatterveil.esp.yaml')
+    src = open(ref, encoding='utf-8').read().replace('\r\n', '\n')
+    assert src.startswith(f'FormKey: {EFFIGY_BASE}\n'), ref
+    assert 'CombatStyle:' not in src and 'ActorEffect:' not in src, 'the decoy base already fights by itself: re-read it'
+    scores = ''.join(f'EquipmentScoreMult{k}: {v}\n' for k, v in EFFIGY_STYLE_SCORES.items())
+    write('CombatStyles', f"""FormKey: {effigy_ai('style')}
+EditorID: ZP_Prophecy_EffigyMagicStyle
+Version2: 2
+OffensiveMult: 1
+DefensiveMult: 0.3
+GroupOffensiveMult: 1
+{scores}AvoidThreatChance: 0.2
+Melee:
+  AttackStaggeredMult: 1
+  PowerAttackStaggeredMult: 1
+  PowerAttackBlockingMult: 1
+  BashMult: 1
+  BashRecoilMult: 1
+  BashAttackMult: 1
+  BashPowerAttackMult: 1
+  SpecialAttackMult: 0.1
+CloseRange:
+  CircleMult: 0.3
+  FallbackMult: 0.5
+  FlankDistance: 0.2
+  StalkTime: 0.2
+LongRangeStrafeMult: 0.2
+Flight:
+  HoverChance: 0.33
+  DiveBombChance: 1
+  GroundAttackChance: 0.5
+  HoverTime: 0.5
+  GroundAttackTime: 0.5
+  PerchAttackChance: 0.5
+  PerchAttackTime: 0.5
+  FlyingAttackChance: 0.75
+""")
+    npc, n = re.subn(r'^(Race: .*\n)', lambda m: m.group(1) + f'ActorEffect:\n- {EFFIGY_CHAIN_ID:06X}:{MOD}\n', src, count=1, flags=re.M)
+    assert n == 1, 'decoy base: Race line'
+    npc, n = re.subn(r'^(Height: .*\n)', lambda m: f"CombatStyle: {effigy_ai('style')}\n" + m.group(1), npc, count=1, flags=re.M)
+    assert n == 1, 'decoy base: Height line'
+    follow = bladestaff_spark('effigyfollow')
+    npc, n = re.subn(r'^(ActorEffect:\n- .*\n)', lambda m: m.group(1) + f"Items:\n- Item:\n    Item: {bladestaff('weap')}\n    Count: 1\n", npc, count=1, flags=re.M)
+    assert n == 1, 'decoy base: ActorEffect block'
+    npc, n = re.subn(r'^(Class: .*\n)', lambda m: f'Packages:\n- {follow}\n' + m.group(1), npc, count=1, flags=re.M)
+    assert n == 1, 'decoy base: Class line'
+    write('Npcs', npc)
+    pk = open(EFFIGY_FOLLOW_SRC, encoding='utf-8').read().replace('\r\n', '\n')
+    pk = re.sub(r'^FormKey: .*$', f'FormKey: {follow}', pk, count=1, flags=re.M)
+    pk = re.sub(r'^EditorID: .*$', 'EditorID: ZP_Prophecy_EffigyFollowPlayer', pk, count=1, flags=re.M)
+    pk, n = re.subn(r'^Conditions:\n(?:[- ] .*\n)*?(?=DataInputVersion:)', '', pk, count=1, flags=re.M)   # the apparition's Variable01 / teammate gates
+    assert n == 1 and pk.count('Conditions:') == 3 and 'GetPlayerTeammate' not in pk, 'effigy follow: conditions'   # the 3 left are the procedure tree's
+    write('Packages', pk)
+    print(f"Twin Effigies' AI: style 0x{EFFIGY_AI_FIRST_ID:03X} (melee 10, magic 2) + bolt 0x{EFFIGY_CHAIN_ID:03X} + the Arcane Bladestaff + follow package {follow} on {EFFIGY_BASE}")
+
+
+# ------------------------------------------------------------------------------------------------ Sorcery Bladestaff
+# The Arcane Bladestaff (curator 2026-12-10): Sorcery's main talents become Surge101ex's Dragon Age Staff Moveset
+# (Nexus 115496) on Shepiao's Ebony Bladestaff (Nexus 94750), both installed as their own MO2 mods with their plugins
+# unticked. src/SorceryBladestaff/tools/01 writes the OAR overlay (one user.json per moveset folder, gated on the
+# keyword and the attunement global) and the Payload Interpreter ini that maps the clips' $DAS* tags onto Enderal's
+# spells, Mana paid per cast through the ini. These records: the staff (a warhammer on Shepiao's mesh BY PATH, never
+# copied: the Bladestaff mod must stay installed), its first-person static, its keyword, the attunement global
+# (0 none, 1 flame, 2 frost, 3 storm, 4 veil), the lesser power whose message box sets it, and a hidden perk making
+# the staff's power attacks cost no Stamina (given by the power's script). Talent gating comes with the tree rewrite.
+BLADESTAFF_FIRST_ID = EFFIGY_AI_FIRST_ID + len(EFFIGY_AI)                                             # 0xB95
+BLADESTAFF = ('kw', 'weap', 'glob', 'power', 'powerme', 'msg', 'perk', 'stat')                       # 0xB95-0xB9C
+# 2026-12-27 (curator: "reduce the melee damage of the Bladestaff for sorcery its still a little strong in the early game"):
+# 8 at speed 0.8 out-hit Enderal's Iron Warhammer (12 x 0.6); 5 x 0.8 = the Iron Sword's pace (4 x 1.0). The staff's point
+# is its spells; the swing is the delivery
+BLADESTAFF_DAMAGE = 5
+# Pretty Enderal Armory's Staff of Ice Spikes (Praedyth's 'alteration' concept staff: dark wedge head, blue orb), the
+# curator's pick 2026-12-10 over Shepiao's Ebony Bladestaff; referenced by path, never copied (Pretty's loose files)
+# ...as our own copies with the root `Prn` on WeaponBack (src/SorceryBladestaff/tools/02: on the staff node a warhammer-type
+# weapon stayed on the back while the player swung, first test)
+# Shepiao's Elven bladestaff (Bladestaff of Skyrim, Nexus 94750; the MO2 mod stays ticked, its plugin never loads):
+# the curator's fallback 2026-12-10 13:15 after Pretty's Staff of Ice Spikes (Prn WeaponStaff) stayed on the back
+# through every swing on this record; the DLL's hold-in-hand (1.23.0) is kept and is a no-op on a WeaponBack mesh
+BLADESTAFF_MESH = 'Weapons' + chr(92) + 'Bladestaff' + chr(92) + 'Elven.nif'
+BLADESTAFF_MESH_1ST = BLADESTAFF_MESH
+BLADESTAFF_ELEMENTS = ('Flame', 'Frost', 'Storm')      # global 1..3 = the message box's buttons 0..2 (4 = Starlight, then Veil, both dropped 2026-12-11: F4 = melee)
+BLADESTAFF_BOUNDS = ('-6, -69, -2', '6, 64, 2')                       # the Staff of Ice Spikes record's OBND (07C9AC)
+BLADESTAFF_NODES_FIRST_ID = BLADESTAFF_FIRST_ID + len(BLADESTAFF)                             # 0xB9D
+SORC_LATE_NODES = ('sor11', 'sor12', 'sor13', 'sor14', 'sor15')                            # 0xB9D-0xBA1, in order; append new ones last
+BLADESTAFF_DASH_KEY = 118   # F24: Shatterveil's dash-dodge key the DLL presses (SorceryBladestaff tools/01 sets iDashKey)
+BLADESTAFF_DODGE_FIRST_ID = BLADESTAFF_NODES_FIRST_ID + len(SORC_LATE_NODES)            # 0xBA2
+SORC_LATE_NODES_2 = ('sor16', 'sor17', 'sor18')                                         # 0xBBA-0xBBC (Winter Skin, Storm Call, Lightning Cowl); append new ones last
+BLADESTAFF_DODGE = ('dodge', 'shatter', 'glass', 'veil', 'veilfx', 'trailfire', 'trailfrost', 'trailshock', 'trailstar',
+                    'cloakfire', 'cloakfrost', 'cloakshock',
+                    'spellfire', 'spellfrost', 'spellshock', 'mgeffire', 'mgeffrost', 'mgefshock',
+                    'mistshader', 'mistinvis', 'mistlight', 'mistspell',   # 0xBA2-0xBB7
+                    'tierveil', 'tierveilme')     # 0xBB8-0xBB9: Veilstep's tier ability for two hours on 2026-12-11, retired
+BLADESTAFF_NODES_2_FIRST_ID = BLADESTAFF_DODGE_FIRST_ID + len(BLADESTAFF_DODGE)          # 0xBBA
+# the staff's own spell copies (2026-12-11): Winter Skin's blizzard without its camera shake / frost blur / white mist on the caster
+BLADESTAFF_SPELLS = ('blizzard', 'blizzardhaz', 'blizzardfreeze', 'blizzardexp',         # 0xBBD-0xBC0
+                     'aurafire', 'aurafrost', 'aurashock', 'blizzardhazd', 'blizzardhazspell')   # 0xBC1-0xBC5: the cloaks' aura spells and the blizzard's hazard + its spell, our own so the DLL can scale them by Elementalism
+# the staff's damage that is dealt by a record the staff's cast only PLACES (cloak auras, the blizzard's hazard ticks): the Rage
+# DLL (1.33.0) scales these spells' hostile value changes from the player by the same Elementalism curve as the casts
+BLADESTAFF_SCALED = (('Fire Cloak aura', 'aurafire'), ('Frost Cloak aura', 'aurafrost'), ('Lightning Cowl aura', 'aurashock'),
+                     ('Blizzard hazard', 'blizzardhazspell'))
+BLADESTAFF_SPELLS_FIRST_ID = BLADESTAFF_NODES_2_FIRST_ID + len(SORC_LATE_NODES_2)          # 0xBBD
+
+
+def bladestaff_spell(key):
+    return f'{BLADESTAFF_SPELLS_FIRST_ID + BLADESTAFF_SPELLS.index(key):06X}:{MOD}'
+
+
+SORC_LATE_NODES_3 = ('sor19',)                                                           # 0xBC6 (Misty Step, the magical dodge as its own talent off the root; curator 2026-12-11)
+BLADESTAFF_NODES_3_FIRST_ID = BLADESTAFF_SPELLS_FIRST_ID + len(BLADESTAFF_SPELLS)         # 0xBC6
+# the storm line's summon slot (curator 2026-12-11: "the twin effigies summon for the shock attunement breaks it, change it back
+# to a storm atronach"): Enderal has no storm atronach summon, but its Soil Elemental IS the storm atronach (AtronachStormRace,
+# SkinAtronachStorm, AbStormAtronach's shock cloak, the atronach's own lightning spells), so the slot casts a copy of the
+# Fire Elemental summon (EGO's winning spell + effect) whose creature is a copy of EGO's summonable Soil Elemental named
+# Storm Atronach, on the base game's two storm-atronach lightning spells (EGO's own is in a plugin Prophecy does not master)
+BLADESTAFF_SPELLS_2 = ('stormsummon', 'stormsummonme', 'stormatronach')                  # 0xBC7-0xBC9 RETIRED, never reuse: a Storm Atronach
+BLADESTAFF_SPELLS_2_FIRST_ID = BLADESTAFF_NODES_3_FIRST_ID + len(SORC_LATE_NODES_3)       # summon held the slot for 20 minutes on 2026-12-11 (the curator: Twin Effigies back)
+# the storm bolts (2026-12-11, curator: "shock attunement doesn't work properly ... nothing casts while spamming light attacks"):
+# every cast of a Blazing Spark (_18E/_28E/_48E_SpellBlazingSpark_NPC, all on ShockDamageFFAimed 01CEA8 -> beam ShockBoltAim
+# 058E9C) launched NO projectile from the right-hand caster (log: player projectiles 1 -> 1, in every log since 1.23.0), while
+# Chain Lightning (ShockDamageFFAimedArea -> ShockBoltAimChain 0A9D92, a record identical but for its explosion) and the Storm
+# Call bolt launched every time. No plugin overrides either record; the cause is not in the data. Copies: the effect on the
+# chain's beam, the three spells on the copy. EFFIGY follow: the effigies' follow-the-player package (write_effigy_ai)
+BLADESTAFF_SPARKS = ('sparkme', 'spark1', 'spark2', 'spark5', 'effigyfollow')             # 0xBCA-0xBCE; then the Gadget Battery (GADGET_BATTERY_RECORDS)
+BLADESTAFF_SPARKS_FIRST_ID = BLADESTAFF_SPELLS_2_FIRST_ID + len(BLADESTAFF_SPELLS_2)      # 0xBCA
+FS_ESM = 'Enderal - Forgotten Stories.esm'
+
+
+def bladestaff_spark(key):
+    return f'{BLADESTAFF_SPARKS_FIRST_ID + BLADESTAFF_SPARKS.index(key):06X}:{MOD}'
+
+
+# ------------------------------------------------------------------------------------------------ the Gadget Battery
+# (curator 2026-12-11) One battery pays for every gadget (BATTERY): ZP_GadgetBattery on its own quest takes each gadget's cost,
+# recharges it at once, times the droid's and the armor's uptime and draws the HUD gauge (src/Prophecy/widget/batterycharge.as, tools/11). Explosive Tripwire, Smokescreen and Clockwork
+# Turret keep Ordinator's effects, moved onto a deploy spell that a gate effect casts on a full battery; the Utility Droid
+# and the Starling Power Armor ask the battery in their own power scripts. Also the droid's two pick-one talents
+# (GADGETS_LATE_NODES_3) and their abilities. Fixed IDs after the Bladestaff sparks; append new keys LAST.
+GADGET_BATTERY_RECORDS = ('quest', 'glob', 'gatetrip', 'gatesmoke', 'gateturret', 'deploytrip', 'deploysmoke', 'deployturret',
+                          'jugab', 'jugcloak', 'jugcloakdmg', 'silentab', 'silentinvis') + GADGETS_LATE_NODES_3 + (
+                          'armwave',)   # 0xBCF-0xBDE (the armor's shockwave 0xBDE, appended later the same day); next free 0xBDF
+GADGET_BATTERY_FIRST_ID = BLADESTAFF_SPARKS_FIRST_ID + len(BLADESTAFF_SPARKS)                   # 0xBCF
+RIVALS = {'gad8': 'gad9', 'gad9': 'gad8'}     # learn one or the other (ZP_ProphecyMenu.Rival, the v3 window's "excludes")
+GADGET_PERKS_SHOWN = ('gad1', 'gad2', 'gad3', 'gad4', 'gad7', 'gad10', 'gad11')   # the gauge shows once any of these powers is learned
+DUST_EXPLOSION = '0EEFB1:Skyrim.esm'          # _00E_FXDustExplosion: the droid lands in it; a spent gadget comes apart in it
+AB_RESIST_DAMAGE, AB_RESIST_SHOCK = '0CAB90:Skyrim.esm', '024318:Skyrim.esm'
+CLOAK_SRC = os.path.join(REF, 'base', 'Skyrim', 'MagicEffects', 'AbAtronachCloakShock - 06D51E_Skyrim.esm.yaml')
+CLOAK_DAMAGE_MGEF = '10FDD2:Skyrim.esm'       # crShockDamageConcAimed, the Storm Atronach cloak's damage (base 06445D)
+
+
+def gadget_battery(key):
+    return f'{GADGET_BATTERY_FIRST_ID + GADGET_BATTERY_RECORDS.index(key):06X}:{MOD}'
+
+
+# Landmines + Cryo Grenade (2026-12-11), right after the battery block: 0xBDF-0xBF2; next free 0xBF3. Append new keys LAST.
+GADGET_MINES_RECORDS = ('gad10', 'gad11', 'minepower', 'minegate', 'minecharges', 'minethrow', 'minethrowme', 'mineproj', 'mineexp',
+                        'mine', 'minelist', 'cryopower', 'cryogate', 'cryothrow', 'cryothrowme', 'cryoproj', 'cryoexp', 'cryoburst',
+                        'cryofrz', 'cryofrzme')
+GADGET_MINES_FIRST_ID = GADGET_BATTERY_FIRST_ID + len(GADGET_BATTERY_RECORDS)
+
+
+def gadget_mines(key):
+    return f'{GADGET_MINES_FIRST_ID + GADGET_MINES_RECORDS.index(key):06X}:{MOD}'
+
+
+# The Landmines / Cryo Grenade throw (curator 2026-12-26: "I don't see any throw animation", "it needs to be done even with a weapon
+# in hand"): an arm overlay, one clip per throwing hand and per pose the body can be in, picked as the throw starts by
+# ZP_Aim.ThrowVariant (ZenProphecyRage.dll 1.46.0). Read by the DLL and by tools/14, which builds one clip per entry.
+#  hips:  how far the hips are turned from the crosshair (degrees, + = to the left); a sword stance turns them 60-85 to the
+#         right, running sideways under True Directional Movement up to all the way round
+#  views: the first-person Spine2 (the arms hang off it) in the camera's frame: right, forward, up, turn. Measured over the 188
+#         first-person idles of the list: SIGMA's stances, vanilla's, the muskets, crossbow, greatsword, bow
+#  code:  iGPMAAnimationType = code + 100 * (left hand) + 10 * hips index + views index (Helmet Toggle 2 uses 1-12)
+THROW = {'code': 7000, 'hips': [-120, -85, -55, -25, 5, 30, 60, 90, 120],
+         'views': [[0.0, -5.9, -34.0, 0], [0.0, -5.9, -27.3, 0], [-9.0, 1.0, -39.0, 2], [-0.9, -5.7, -27.1, -23],
+                   [0.0, -5.9, -34.0, 21], [-3.0, -5.8, -30.0, -68]]}
+
+
+# Everyone on the player's side (curator 2026-12-26: "the utility droid and power armor started fighting each other. stop this from
+# happening to any allied creatures"): a faction allied with itself, which PlayerFaction is not. ZenProphecyRage.dll 1.44.0 (AllyTick)
+# puts every teammate, summon and effigy in it and takes them out when they leave the player's side
+PLAYER_ALLIES_ID = 0xBF3
+assert PLAYER_ALLIES_ID == GADGET_MINES_FIRST_ID + len(GADGET_MINES_RECORDS), 'ZP_PlayerAllies sits right after the mines block'
+
+
+def write_player_allies(write):
+    fk = f'{PLAYER_ALLIES_ID:06X}:{MOD}'
+    write('Factions', f"FormKey: {fk}\nEditorID: ZP_PlayerAllies\nRelations:\n- Target: {fk}\n  Reaction: Ally\nFlags: []\n")
+
+
+# The gadgets' resistance strips (2026-12-26), right after ZP_PlayerAllies: 0xBF4-0xBF6; and the mine's
+# scaled damage (MINES DamagePerLevel) 0xBF7-0xBF8; next free 0xBF9. Append new keys LAST.
+GADGET_SUNDER_RECORDS = ('minespell', 'mineme', 'cryome', 'minedmg', 'minedmgme')
+GADGET_SUNDER_FIRST_ID = PLAYER_ALLIES_ID + 1
+assert GADGET_SUNDER_FIRST_ID == 0xBF4
+
+
+def gadget_sunder(key):
+    return f'{GADGET_SUNDER_FIRST_ID + GADGET_SUNDER_RECORDS.index(key):06X}:{MOD}'
+
+
+def write_gadget_sunder(write):
+    """ZP_Prophecy_Landmine_Sunder(Spell): -SUNDER['MineMagicResist'] Magic Resistance for MineSeconds (Whisper's Soul Rupture
+    shape: a Recover + Detrimental ValueModifier on ResistMagic, hostile to the player only), cast by ZP_LandmineScript on
+    everyone in the blast; ZP_Prophecy_CryoGrenade_Sunder: the same on ResistShock, an effect of the grenade's freeze spell,
+    whose script ZP_CryoSunderEffect also takes half the armor."""
+    for key, edid, av, what in (('mineme', 'Landmine', 'ResistMagic', 'Magic'), ('cryome', 'CryoGrenade', 'ResistShock', 'Shock')):
+        # the grenade's also halves the armor (ZP_CryoSunderEffect: a percentage, which no value modifier can take)
+        vmad = '' if key != 'cryome' else ('VirtualMachineAdapter:\n  Scripts:\n  - Name: ZP_CryoSunderEffect\n    Properties:\n'
+               f"    - MutagenObjectType: ScriptFloatProperty\n      Name: ArmorFraction\n      Data: {SUNDER['CryoArmor']}\n")
+        write('MagicEffects', f"FormKey: {gadget_sunder(key)}\nEditorID: ZP_Prophecy_{edid}_Sunder\n{vmad}Name:\n  TargetLanguage: English\n"
+                              f"  Value: {what} Resistance Stripped\nMenuDisplayObject: 0435A5:Skyrim.esm\nFlags:\n- Hostile\n- Recover\n- Detrimental\n- NoArea\n"
+                              f"BaseCost: 1\nMagicSkill: Alteration\nArchetype:\n  MutagenObjectType: MagicEffectArchetype\n  ActorValue: {av}\n"
+                              "CastType: FireAndForget\nTargetType: TargetActor\nSkillUsageMultiplier: 1\nDualCastScale: 1\nCastingSoundLevel: Silent\nSounds: []\n"
+                              f"Description:\n  TargetLanguage: English\n  Value: {what} resistance reduced by <mag>% for <dur> seconds.\n"
+                              "Conditions:\n- MutagenObjectType: ConditionFloat\n  Data:\n    MutagenObjectType: IsHostileToActorConditionData\n"
+                              "    TargetNpc: 000014:Skyrim.esm\n  ComparisonValue: 1\n")
+    write('Spells', f"FormKey: {gadget_sunder('minespell')}\nEditorID: ZP_Prophecy_Landmine_SunderSpell\nName:\n  TargetLanguage: English\n  Value: Landmine\n"
+                    "MenuDisplayObject: 0435A5:Skyrim.esm\nEquipmentType: 013F44:Skyrim.esm\nDescription:\n  TargetLanguage: English\n  Value: ''\n"
+                    "Flags:\n- NoAbsorbOrReflect\nCastType: FireAndForget\nTargetType: TargetActor\nEffects:\n"
+                    f"- BaseEffect: {gadget_sunder('mineme')}\n  Data:\n    Magnitude: {SUNDER['MineMagicResist']}\n    Duration: {SUNDER['MineSeconds']}\n")
+    # the mine's scaled damage, on top of the blast's own: A Willing Sacrifice's blast effect without its look (no resistance, as
+    # the blast), its magnitude set by ZP_LandmineScript before each cast (DamagePerLevel x the player's level; level 1 here)
+    write('MagicEffects', f"FormKey: {gadget_sunder('minedmgme')}\nEditorID: ZP_Prophecy_Landmine_DamageEffect\nName:\n  TargetLanguage: English\n"
+                          "  Value: Landmine\nMenuDisplayObject: 0435A5:Skyrim.esm\nFlags:\n- Hostile\n- Detrimental\n- NoArea\n- NoDuration\n"
+                          "Archetype:\n  MutagenObjectType: MagicEffectArchetype\n  ActorValue: Health\nCastType: FireAndForget\nTargetType: TargetActor\n"
+                          "DualCastScale: 1\nCastingSoundLevel: Silent\nSounds: []\nDescription:\n  TargetLanguage: English\n  Value: ''\n")
+    write('Spells', f"FormKey: {gadget_sunder('minedmg')}\nEditorID: ZP_Prophecy_Landmine_DamageSpell\nName:\n  TargetLanguage: English\n  Value: Landmine\n"
+                    "MenuDisplayObject: 0435A5:Skyrim.esm\nEquipmentType: 013F44:Skyrim.esm\nDescription:\n  TargetLanguage: English\n  Value: ''\n"
+                    "Flags:\n- NoAbsorbOrReflect\nCastType: FireAndForget\nTargetType: TargetActor\nEffects:\n"
+                    f"- BaseEffect: {gadget_sunder('minedmgme')}\n  Data:\n    Magnitude: {MINES['DamagePerLevel']:g}\n")
+
+
+# ------------------------------------------------------------------------------------------------ Druid: Aspects + Full Moon
+# (curator 2026-12-26: "Have the Triumvirate Ravens, Snakes, Snow leopard and a Bear passively come to the players aid when
+# fighting in the radius of totems. Ravens target ranged enemies, Snakes attack humanoids and animals, Snow leopard melee
+# enemies, Bear Attacks melee enemies. The player has to be in the radius of a Totem, have each of these be Talent nodes you
+# pick 'Aspect of the Bear' etc. Keep the Wolf pack nodes, have a new capstone called Full Moon, which summons 3 Werewolves to
+# fight for you. Make it have its own cooldown.")
+# An Aspect is a constant ability on the player (ZP_AspectEffect): while the player is in combat within ASPECT['Radius'] of one
+# of their standing totems (TOTEM_ACTORS, Triumvirate's three totem summons, a FormList) and none of the Aspect's creatures is
+# commanded by them, it casts the Aspect's summon spell on the player (a scripted cast ignores the summon limit: The Hunt's
+# lesson), and every poll points each creature at the enemy its rule prefers (StartCombat). The creatures are Force of Nature's
+# familiar effects again (tame_summon_effect); the bear is our summonable copy of EGO's Brown Bear on Triumvirate's Call Gray
+# Wolf effect. Full Moon is a shout talent like the other power shouts (Word + Shout + its own cooldown spell: FULL_MOON_SHOUT
+# through convert_powers_to_shouts), whose effect (ZP_FullMoonEffect, Legion of the Damned's pattern) places FULL_MOON['Count']
+# werewolves - the Fog Wood's record shape, Enderal's Snow Wolf on Skyrim's WerewolfBeastRace - as teammates for
+# FULL_MOON['Seconds'], crumbled by ZP_LegionSkeletonEffect on their own ability. Fixed IDs right after the sunder block.
+# They cross 0xC00, where Prophecy v2's sanctum records start (src/ProphecyV2, dormant since 2026-10-25): move v2's block
+# before any v2 rebuild. Append new keys LAST.
+ASPECT_NODES = {'dru11': 'raven', 'dru12': 'snake', 'dru13': 'leop', 'dru14': 'bear'}
+ASPECT_RECORDS = DRUID_LATE_NODES_3 + ('totems',
+                                       'ravenab', 'ravenabme', 'ravenspell', 'ravenme1', 'ravenme2',
+                                       'snakeab', 'snakeabme', 'snakespell', 'snakeme1', 'snakeme2',
+                                       'leopab', 'leopabme', 'leopspell', 'leopme',
+                                       'bearab', 'bearabme', 'bearspell', 'bearme', 'bearnpc',
+                                       'moonpower', 'moonme', 'moonww', 'moonab', 'moonabme', 'moonlist',
+                                       'moonword', 'moonshout', 'mooncd', 'mooncdme')
+ASPECT_FIRST_ID = GADGET_SUNDER_FIRST_ID + len(GADGET_SUNDER_RECORDS)
+assert ASPECT_FIRST_ID == 0xBF9, hex(ASPECT_FIRST_ID)
+FULL_MOON_SHOUT = [('dru15', 'ZP_Prophecy_FullMoon', FULL_MOON['Cooldown'], 0)]
+TOTEM_ACTORS = ('3BE79D', '3C89CE', '35E36D')        # TVR_Totem_Actor_CreateWaterTotem / TreeTotem / EarthTotem
+# kind (ZP_AspectEffect.Kind), the creature's race (a summon's base is generated, its race is not: The Hunt), its summon
+# effects: (key, Triumvirate effect file stem or None for the bear, shown name)
+ASPECTS = {'raven': (0, f'00084F:{TRIUMVIRATE}', [('ravenme1', 'TVR_Druid_Primal_Effect_CallRaven - 15460C', 'Raven'),
+                                                   ('ravenme2', 'TVR_Druid_Primal_Effect_CallRaven - 15460C', 'Raven')], 'Aspect of the Raven'),
+           'snake': (1, f'14520F:{TRIUMVIRATE}', [('snakeme1', 'TVR_Druid_Primal_Effect_CallSnakes - 02A226', 'Rattlesnake'),
+                                                   ('snakeme2', 'TVR_Druid_Primal_Effect_CallSnakes - 02A226', 'Rattlesnake')], 'Aspect of the Serpent'),
+           'leop': (2, f'000804:{TRIUMVIRATE}', [('leopme', 'TVR_Druid_Primal_Effect_CallSnowLeopard - 168A21', 'Snow Leopard')], 'Aspect of the Cat'),
+           'bear': (3, '0131E7:Skyrim.esm', [('bearme', None, 'Brown Bear')], 'Aspect of the Bear')}
+BEAR_SRC = os.path.join(REF, 'mods', 'EGO', 'Npcs', '_26E_Braunbaer - 11C3BC_Skyrim.esm.yaml')          # EGO's winning record
+SNOW_WOLF_SRC = os.path.join(REF, 'base-2.1.4.4', 'Skyrim', 'Npcs', '_35E_Schneewolf - 15017E_Skyrim.esm.yaml')   # the Fog Wood's werewolf base
+WW_RACE, WW_VOICE, WW_STYLE, WW_CLASS, WW_ABILITY = ('0CDD84:Skyrim.esm', '01F2E6:Skyrim.esm', '0A199D:Skyrim.esm',
+                                                      '0A1993:Skyrim.esm', '0A1A3E:Skyrim.esm')   # WerewolfBeastRace, CrWerewolfVoice, csWerewolf, EncClassWerewolf, AbWerewolf
+
+
+def aspect(key):
+    return f'{ASPECT_FIRST_ID + ASPECT_RECORDS.index(key):06X}:{MOD}'
+
+
+def _script_yaml(name, props):
+    out = f'VirtualMachineAdapter:\n  Scripts:\n  - Name: {name}\n    Properties:\n'
+    for pn, kind, val in props:
+        key = 'Object' if kind == 'Object' else 'Data'
+        out += f'    - MutagenObjectType: Script{kind}Property\n      Name: {pn}\n      {key}: {val}\n'
+    return out
+
+
+def _mgef_yaml(fk, edid, name, desc, flags, archetype, cast='FireAndForget', vmad='', extra=''):
+    return (f'FormKey: {fk}\nEditorID: {edid}\n' + vmad + f"Name:\n  TargetLanguage: English\n  Value: {name}\n" + extra +
+            'Flags:\n' + ''.join(f'- {x}\n' for x in flags) + f'Archetype:\n  MutagenObjectType: MagicEffectArchetype\n{archetype}' +
+            f'CastType: {cast}\nDualCastScale: 1\nCastingSoundLevel: Silent\nSounds: []\n'
+            f"Description:\n  TargetLanguage: English\n  Value: '{desc}'\n")
+
+
+def _spell_yaml(fk, edid, name, typ, cast, effects, equip='013F44:Skyrim.esm', extra='', icon=WOLF_ICON):
+    t = (f'FormKey: {fk}\nEditorID: {edid}\nName:\n  TargetLanguage: English\n  Value: {name}\n'
+         f'MenuDisplayObject: {icon}\nEquipmentType: {equip}\n' + "Description:\n  TargetLanguage: English\n  Value: ''\n" + extra)
+    if typ: t += f'Type: {typ}\n'
+    return t + f'CastType: {cast}\nEffects:\n' + effects
+
+
+def _sub1(t, pat, rep, what):
+    t2, k = re.subn(pat, rep, t, count=1, flags=re.M)
+    assert k == 1, f'{what}: {pat}'
+    return t2
+
+
+# 2026-12-27: one totem per Aspect (curator: "all spawn on every totem"). TOTEM_ACTORS = Water 3BE79D, Tree 3C89CE, Earth
+# 35E36D (TVR_Totem_Actor_Create*Totem); one FLST each, fixed IDs after the Shadow Clone block (the aspects block is
+# closed: SHADOW_CLONE_FIRST_ID sits right after it). The shared list 'totems' 0xC00 stays written, unused.
+ASPECT_TOTEM_RECORDS = ('totemwater', 'totemtree', 'totemearth',
+                        'totemhands',   # 2026-12-27: the totems' hand art, swirling leaves (tools/15 builds the mesh into Patch Collection)
+                        'flyraven', 'flyab', 'flyabme')   # 2026-12-27: the ravens fly by script like Andrasta's Owl (ZP_AspectRavenFlightEffect)
+TOTEM_HANDS_MESH = 'Zenderal\\Prophecy\\TotemLeafHands.nif'
+TOTEM_HANDS_LIGHT = f'19124F:{TRIUMVIRATE}'     # TVR_Verdant_Light_Hand, green (the totems' own 35E37F is conjuration blue)
+ASPECT_TOTEM_FIRST_ID = 0xC29
+ASPECT_TOTEM = {'raven': 'totemtree', 'snake': 'totemwater', 'leop': 'totemearth', 'bear': 'totemearth'}
+
+
+def aspect_totem(key):
+    return f'{ASPECT_TOTEM_FIRST_ID + ASPECT_TOTEM_RECORDS.index(key):06X}:{MOD}'
+
+
+# ------------------------------------------------------------------------------------------------ Druidic: Entangle
+# (curator 2026-12-27: "lets add another Talent for Druid \"Entangle\" - Vines slow your enemies. Have vines wrap around
+# enemies, slowing them by 25% for 5 seconds.") A passive: the perk's constant ability (ZP_EntangleEffect) hears the player's
+# weapon hits and spells (PO3) and casts one of four vine spells on the enemy, which differ only in the size of their hit art
+# (tools/16 builds the meshes into Patch Collection). The slow is Sting's venom's (Peak Value Modifier on SpeedMult, Recover);
+# the shared keyword as its Association keeps two from adding up. Fixed IDs after the totem block. Append new keys LAST.
+ENTANGLE_RECORDS = ('dru16', 'vineab', 'vineabme', 'vinekw') + tuple(k + s for s in 'SMWL' for k in ('vinespell', 'vineme', 'vineart'))
+ENTANGLE_FIRST_ID = 0xC30
+ENTANGLE_ICON = f'27F3AB:{TRIUMVIRATE}'                # Bramble Growth's
+ENTANGLE_SIZES = {'S': ('Small', 'VinesSmall', (-27, -29, -6), (28, 29, 48)), 'M': ('Person', 'VinesPerson', (-43, -45, -10), (44, 46, 105)),
+                  'W': ('Wide', 'VinesWide', (-68, -72, -9), (70, 72, 66)), 'L': ('Large', 'VinesLarge', (-80, -83, -19), (82, 84, 210))}
+
+
+def entangle(key):
+    return f'{ENTANGLE_FIRST_ID + ENTANGLE_RECORDS.index(key):06X}:{MOD}'
+
+
+def write_entangle(write):
+    write('Keywords', f"FormKey: {entangle('vinekw')}\nEditorID: ZP_Entangled\nColor: '#00000000'\n")
+    write('Spells', _spell_yaml(entangle('vineab'), 'ZP_Prophecy_Entangle_Ability', 'Entangle', 'Ability', 'ConstantEffect',
+                                f"- BaseEffect: {entangle('vineabme')}\n  Data: {{}}\n", icon=ENTANGLE_ICON))
+    write('MagicEffects', _mgef_yaml(entangle('vineabme'), 'ZP_Prophecy_Entangle_AbilityEffect', 'Entangle', '',
+                                     ['NoMagnitude', 'NoArea', 'NoDuration', 'HideInUI', 'Painless'], '  Type: Script\n', cast='ConstantEffect',
+                                     vmad=_script_yaml('ZP_EntangleEffect', [(ENTANGLE_SIZES[s][1], 'Object', entangle('vinespell' + s)) for s in 'SMWL'] +
+                                                       [('Entangled', 'Object', entangle('vinekw'))])))
+    write('MagicEffects', _mgef_yaml(tornado('vinepoisonme'), 'ZP_Prophecy_Entangle_Poison', 'Entangled', 'Poisoned for <mag> damage a second over <dur> seconds.',
+                                     ['Hostile', 'Detrimental', 'NoArea', 'FXPersist', 'NoRecast'], '  ActorValue: Health\n',
+                                     extra=f'MenuDisplayObject: {ENTANGLE_ICON}\nResistValue: PoisonResist\nHitShader: 10CC64:Skyrim.esm\n')   # ChaurusPoisonFXShader
+          .replace('CastType: FireAndForget\n', 'CastType: FireAndForget\nTargetType: TargetActor\n', 1))
+    for s, (stem, _, lo, hi) in ENTANGLE_SIZES.items():
+        write('Spells', _spell_yaml(entangle('vinespell' + s), f'ZP_Prophecy_Entangle_{stem}_Spell', 'Entangle', None, 'FireAndForget',
+                                    f"- BaseEffect: {entangle('vineme' + s)}\n  Data:\n    Magnitude: {ENTANGLE['Slow']}\n    Duration: {ENTANGLE['Seconds']}\n"
+                                    f"- BaseEffect: {tornado('vinepoisonme')}\n  Data:\n    Magnitude: {ENTANGLE['Poison'][0]}\n    Duration: {ENTANGLE['Poison'][1]}\n",
+                                    extra='Flags:\n- NoAbsorbOrReflect\n', icon=ENTANGLE_ICON)
+              .replace('CastType: FireAndForget\n', 'CastType: FireAndForget\nTargetType: TargetActor\n', 1))
+        write('MagicEffects', _mgef_yaml(entangle('vineme' + s), f'ZP_Prophecy_Entangle_{stem}_Effect', 'Entangled', 'Slowed by <mag>% for <dur> seconds.',
+                                         ['Hostile', 'Recover', 'Detrimental', 'NoArea', 'FXPersist'], '  Type: Script\n',   # 19:20: PeakValueMod on SpeedMult never took (curator: "doesn't seem to actually apply"): the engine's own FrostSlowFix trick instead
+                                         vmad=_script_yaml('ZP_EntangleSlowEffect', [('Slow', 'Float', float(ENTANGLE['Slow']))]),
+                                         extra=f"MenuDisplayObject: {ENTANGLE_ICON}\nKeywords:\n- {entangle('vinekw')}\n")
+              .replace('CastType: FireAndForget\n', f"CastType: FireAndForget\nTargetType: TargetActor\nHitEffectArt: {entangle('vineart' + s)}\n", 1))
+        write('ArtObjects', f"FormKey: {entangle('vineart' + s)}\nEditorID: ZP_Prophecy_Entangle_{stem}_Vines\nObjectBounds:\n"
+                            f"  First: {lo[0]}, {lo[1]}, {lo[2]}\n  Second: {hi[0]}, {hi[1]}, {hi[2]}\n"
+                            f"Model:\n  File: Zenderal\\Prophecy\\Entangle{s}.nif\n  Data: 0x020000000000000000000000\nType:\n- MagicCasting\n")
+
+
+def write_tornado(write):
+    """Twister (a cone of gusts) and Tornado (one tracking twister, empowered by the player's fire / frost / shock casts):
+    2026-12-27, the curator's split of the old Twister. Gusts and the tornado's blows are physical (DamageResist);
+    the tornado's strike spells are cast by the player at each actor in its radius (TargetActor, no projectile: the
+    Entangle pattern), so the kills are the player's."""
+    icon = AERO_ICON
+    marker = '0B79FF:Skyrim.esm'        # FXEmptyActivator
+    boss = '090CA9:Skyrim.esm'          # ActorTypeBoss: never thrown
+    kw = {'fire': '01CEAD:Skyrim.esm', 'frost': '01CEAE:Skyrim.esm', 'shock': '01CEAF:Skyrim.esm'}            # MagicDamage*
+    shader = {'fire': '01B212:Skyrim.esm', 'frost': '01F03A:Skyrim.esm', 'shock': '057C67:Skyrim.esm'}        # Fire/Frost/ShockFXShader
+
+    # the totems' hands, light and casting sounds (curator 17:50: "the hand art should be like the totem spells, there's no
+    # casting sound either"): the leaf hands ARTO, Triumvirate's green hand light, the Water Totem effect's sound set
+    hands = (f"CastingArt: {aspect_totem('totemhands')}\nCastingLight: {TOTEM_HANDS_LIGHT}\n")
+    sounds = ('Sounds:\n- Sound: 03F269:Skyrim.esm\n' + f"- Type: Charge\n  Sound: {tornado('windchargesnd')}\n" + '- Type: Ready\n  Sound: 03C8FA:Skyrim.esm\n'
+              f"- Type: Release\n  Sound: {tornado('windsnd')}\n")   # release = the wind (curator's clips)
+    write('SoundDescriptors', f"FormKey: {tornado('windsnd')}\nEditorID: ZP_Prophecy_TwisterWindSound\nType: Standard\nCategory: 01A0BD:Skyrim.esm\nSoundFiles:\n"
+                              + ''.join(f'- Data\\Sound\\FX\\ZenProphecy\\ZP_TwisterWind{i}.wav\n' for i in range(1, 6))
+                              + 'OutputModel: 0B6463:Skyrim.esm\nLoopAndRumble: {}\nPriority: 128\n')
+    write('Keywords', f"FormKey: {tornado('windkw')}\nEditorID: ZP_WindMagic\nColor: '#00000000'\n")   # 20:45: on every wind damage effect
+    write('SoundDescriptors', f"FormKey: {tornado('windchargesnd')}\nEditorID: ZP_Prophecy_WindChargeLoop\nType: Standard\nCategory: 01A0BD:Skyrim.esm\nSoundFiles:\n"
+                              '- Data\\Sound\\FX\\ZenProphecy\\ZP_WindCharge.wav\nOutputModel: 0B6463:Skyrim.esm\nLoopAndRumble:\n  Loop: EnvelopeFast\nPriority: 128\n')   # 20:25: flag flapping under every wind spell's charge, stopped by the release
+    write('SoundDescriptors', f"FormKey: {tornado('windloop')}\nEditorID: ZP_Prophecy_TornadoWindLoop\nType: Standard\nCategory: 0172A1:Skyrim.esm\nSoundFiles:\n"
+                              '- Data\\Sound\\FX\\ZenProphecy\\ZP_TornadoWindLoop.wav\nOutputModel: 0B6463:Skyrim.esm\nLoopAndRumble:\n  Loop: EnvelopeFast\nPriority: 128\n')   # Aero's StormLPMSD shape
+
+    def self_spell(key, edid, name, cost, me, dur, charge, tier):
+        return (_spell_yaml(tornado(key), edid, name, None, 'FireAndForget', f"- BaseEffect: {tornado(me)}\n  Data:\n    Duration: {dur}\n",
+                            extra=f'BaseCost: {cost}\nHalfCostPerk: {HALF_COST[tier]}\nFlags:\n- ManualCostCalc\nChargeTime: {charge}\n', icon=icon)
+                .replace('CastType: FireAndForget\n', 'CastType: FireAndForget\nTargetType: Self\n', 1))
+
+    def on_actor(key, edid, effects):
+        return (_spell_yaml(tornado(key), edid, 'Tornado', None, 'FireAndForget', effects, extra='Flags:\n- NoAbsorbOrReflect\n', icon=icon)
+                .replace('CastType: FireAndForget\n', 'CastType: FireAndForget\nTargetType: TargetActor\n', 1))
+
+    def dmg(key, edid, resist, desc, extra='', flags=None, av='Health'):
+        extra = extra.replace('Keywords:\n', f"Keywords:\n- {tornado('windkw')}\n", 1) if extra.startswith('Keywords:\n') else f"Keywords:\n- {tornado('windkw')}\n" + extra   # wind: the scaling keyword
+        return (_mgef_yaml(tornado(key), edid, 'Tornado', desc, flags or ['Hostile', 'Detrimental', 'NoArea'], f'  ActorValue: {av}\n',
+                           extra=f'MenuDisplayObject: {icon}\nResistValue: {resist}\n' + extra)
+                .replace('CastType: FireAndForget\n', 'CastType: FireAndForget\nTargetType: TargetActor\n', 1))
+
+    # --- Twister: the cast effect fans the gusts (ZP_TwisterCastEffect); each gust is a Cone projectile that passes through
+    # 19:50 (curator: "Twister doesn't fire where you aim"): Twister IS the aimed gust now, fired by the player's own aim; the
+    # marker-fanning cast effect (twme / ZP_TwisterCastEffect, written below) is no longer on any spell
+    write('Spells', _spell_yaml(tornado('twspell'), 'ZP_Prophecy_Twister', 'Twister', None, 'FireAndForget',
+                                f"- BaseEffect: {tornado('gustme')}\n  Data:\n    Magnitude: {TWISTER_CONE['Damage']}\n    Duration: 1\n"
+                                f"- BaseEffect: {tornado('gustkbme')}\n  Data:\n    Duration: 2\n",
+                                extra=f"BaseCost: {TWISTER_CONE_COST}\nHalfCostPerk: {HALF_COST['apprentice']}\nFlags:\n- ManualCostCalc\nChargeTime: 0.5\n", icon=icon)
+          .replace('CastType: FireAndForget\n', 'CastType: FireAndForget\nTargetType: Aimed\n', 1))
+    write('MagicEffects', _mgef_yaml(tornado('twme'), 'ZP_Prophecy_TwisterEffect', 'Twister',
+                                     "A small twister tears out from you along your aim, throwing back the enemies in its path.",
+                                     ['NoMagnitude', 'NoArea', 'Painless'], '  Type: Script\n',   # no HideInUI: a spell whose only effect is hidden never shows in the magic menu (curator 2026-12-27)
+                                     vmad=_script_yaml('ZP_TwisterCastEffect', [('Gust', 'Object', tornado('gustspell')), ('Marker', 'Object', marker),
+                                                                                 ('Gusts', 'Int', TWISTER_CONE['Gusts']), ('Spread', 'Float', TWISTER_CONE['Spread']),
+                                                                                 ('Far', 'Float', float(TWISTER_CONE['Range']))]),
+                                     extra=f'MenuDisplayObject: {icon}\nMagicSkill: Destruction\nMinimumSkillLevel: 25\n' + hands)
+          .replace('CastType: FireAndForget\n', 'CastType: FireAndForget\nTargetType: Self\n', 1).replace('Sounds: []\n', sounds, 1))
+    write('Spells', _spell_yaml(tornado('gustspell'), 'ZP_Prophecy_TwisterGust', 'Twister', None, 'FireAndForget',
+                                f"- BaseEffect: {tornado('gustme')}\n  Data:\n    Magnitude: {TWISTER_CONE['Damage']}\n    Duration: 1\n"
+                                f"- BaseEffect: {tornado('gustkbme')}\n  Data:\n    Duration: 2\n",
+                                extra='Flags:\n- NoAbsorbOrReflect\n', icon=icon)
+          .replace('CastType: FireAndForget\n', 'CastType: FireAndForget\nTargetType: Aimed\n', 1))
+    aimed = f"CastType: FireAndForget\nTargetType: Aimed\nProjectile: {tornado('gustproj')}\n"
+    write('MagicEffects', _mgef_yaml(tornado('gustme'), 'ZP_Prophecy_TwisterGust_Damage', 'Twister', '<mag> physical damage, thrown back.',
+                                     ['Hostile', 'Detrimental', 'NoArea', 'NoRecast'], '  ActorValue: Health\n',
+                                     extra=f"MenuDisplayObject: {icon}\nKeywords:\n- {tornado('windkw')}\nMagicSkill: Destruction\nMinimumSkillLevel: 25\nResistValue: DamageResist\n" + hands)   # the spell's shown effect: school, hands, sounds
+          .replace('CastType: FireAndForget\n', aimed, 1).replace('Sounds: []\n', sounds, 1).replace('CastingSoundLevel: Silent\n', 'CastingSoundLevel: Normal\n', 1))
+    write('MagicEffects', _mgef_yaml(tornado('gustkbme'), 'ZP_Prophecy_TwisterGust_Throw', 'Twister', '',
+                                     ['NoMagnitude', 'NoArea', 'HideInUI', 'NoRecast'], '  Type: Script\n',
+                                     vmad=_script_yaml('ZP_TwisterGustEffect', [('BossKeyword', 'Object', boss), ('Force', 'Float', TWISTER_CONE['Force'])]))
+          .replace('CastType: FireAndForget\n', aimed, 1))
+    write('Projectiles', f"FormKey: {tornado('gustproj')}\nEditorID: ZP_Prophecy_TwisterGustProj\nObjectBounds:\n  First: -60, -10, -60\n  Second: 60, 130, 60\n"
+                         f"Model:\n  File: {GUST_MESH}\n  Data: 0x020000000000000000000000\nFlags:\n- Supersonic\n- PassThroughSmallTransparent\nType: Cone\n"
+                         f"Speed: {TWISTER_CONE['Speed']}\nRange: {TWISTER_CONE['Range']}\nFadeDuration: 0.5\nImpactForce: 2\nConeSpread: 8\n"
+                         f"CollisionRadius: 64\nRelaunchInterval: 0.125\nMuzzleFlashModel: ''\nSoundLevel: 1\n")
+
+    # --- Tornado: the effect on the player runs the twister (ZP_TornadoEffect)
+    write('Spells', self_spell('tnspell', 'ZP_Prophecy_Tornado', 'Tornado', TORNADO_COST, 'tnme', TORNADO['Seconds'], 1.0, 'expert'))
+    props = [('TornadoBase', 'Object', tornado('tnacti')), ('Marker', 'Object', marker), ('Hit', 'Object', tornado('tnhit')),
+             ('HitFire', 'Object', tornado('tnfire')), ('HitFrost', 'Object', tornado('tnfrost')), ('HitShock', 'Object', tornado('tnshock')),
+             ('LightFire', 'Object', tornado('tnlightf')), ('LightFrost', 'Object', tornado('tnlighti')), ('LightShock', 'Object', tornado('tnlights')),
+             ('FireKeyword', 'Object', kw['fire']), ('FrostKeyword', 'Object', kw['frost']), ('ShockKeyword', 'Object', kw['shock']),
+             ('BossKeyword', 'Object', boss),
+             ('Radius', 'Float', TORNADO['Radius']), ('Speed', 'Float', TORNADO['Speed']), ('SeekRange', 'Float', TORNADO['Seek']),
+             ('KnockEvery', 'Float', TORNADO['KnockEvery']), ('Lift', 'Float', TORNADO['Lift']), ('Scale', 'Float', TORNADO['Scale'])]
+    write('MagicEffects', _mgef_yaml(tornado('tnme'), 'ZP_Prophecy_TornadoEffect', 'Tornado', 'A great twister hunts your enemies for <dur> seconds.',
+                                     ['NoMagnitude', 'NoArea', 'Painless'], '  Type: Script\n', vmad=_script_yaml('ZP_TornadoEffect', props),
+                                     extra=f'MenuDisplayObject: {icon}\nMagicSkill: Destruction\nMinimumSkillLevel: 75\n' + hands)
+          .replace('CastType: FireAndForget\n', 'CastType: FireAndForget\nTargetType: Self\n', 1)
+          .replace('Sounds: []\n', sounds.replace(f"Sound: {tornado('windsnd')}", f"Sound: {tornado('tnrelsnd')}"), 1))   # release = the deep whoosh over one wind clip (20:20)
+    write('SoundDescriptors', f"FormKey: {tornado('tnrelsnd')}\nEditorID: ZP_Prophecy_TornadoReleaseSound\nType: Standard\nCategory: 01A0BD:Skyrim.esm\nSoundFiles:\n"
+                              '- Data\\Sound\\FX\\ZenProphecy\\ZP_TornadoRelease.wav\nOutputModel: 0B6463:Skyrim.esm\nLoopAndRumble: {}\nPriority: 128\n')
+    write('Activators', f"FormKey: {tornado('tnacti')}\nEditorID: ZP_Prophecy_Tornado\nObjectBounds:\n  First: -712, -667, -26\n  Second: 712, 667, 3201\n"
+                        f"Model:\n  File: Aero\\TornadoHazard.nif\n  Data: 0x020000000000000000000000\nLoopingSound: {tornado('windloop')}\n")   # the curator's wind, looping (17:50: it had none; Aero's roar for one build)
+    d, e = TORNADO['Damage'], TORNADO['Element']
+    phys = f"- BaseEffect: {tornado('tnhitme')}\n  Data:\n    Magnitude: {d}\n"
+    write('Spells', on_actor('tnhit', 'ZP_Prophecy_Tornado_Hit', phys))
+    write('MagicEffects', dmg('tnhitme', 'ZP_Prophecy_Tornado_Damage', 'DamageResist', '<mag> physical damage.'))
+    write('Spells', on_actor('tnfire', 'ZP_Prophecy_Tornado_HitFire', phys + f"- BaseEffect: {tornado('tnfireme')}\n  Data:\n    Magnitude: {e}\n"
+                             f"- BaseEffect: {tornado('tnburnme')}\n  Data:\n    Magnitude: {TORNADO['Burn'][0]}\n    Duration: {TORNADO['Burn'][1]}\n"))
+    write('MagicEffects', dmg('tnfireme', 'ZP_Prophecy_Tornado_Fire', 'ResistFire', '<mag> fire damage.', f"Keywords:\n- {kw['fire']}\nHitShader: {shader['fire']}\n"))
+    write('MagicEffects', dmg('tnburnme', 'ZP_Prophecy_Tornado_Burn', 'ResistFire', 'Burns for <mag> a second for <dur> seconds.',
+                              f"Keywords:\n- {kw['fire']}\nHitShader: {shader['fire']}\n", ['Hostile', 'Detrimental', 'NoArea', 'FXPersist', 'NoRecast']))
+    write('Spells', on_actor('tnfrost', 'ZP_Prophecy_Tornado_HitFrost', phys + f"- BaseEffect: {tornado('tnfrostme')}\n  Data:\n    Magnitude: {e}\n"
+                             f"- BaseEffect: 0B729F:Skyrim.esm\n  Data:\n    Magnitude: {TORNADO['Slow'][0]}\n    Duration: {TORNADO['Slow'][1]}\n"))   # FrostSlowFFAimed
+    write('MagicEffects', dmg('tnfrostme', 'ZP_Prophecy_Tornado_Frost', 'ResistFrost', '<mag> frost damage.', f"Keywords:\n- {kw['frost']}\nHitShader: {shader['frost']}\n"))
+    write('Spells', on_actor('tnshock', 'ZP_Prophecy_Tornado_HitShock', phys + f"- BaseEffect: {tornado('tnshockme')}\n  Data:\n    Magnitude: {e}\n"
+                             f"- BaseEffect: {tornado('tnmagme')}\n  Data:\n    Magnitude: {e}\n"))
+    write('MagicEffects', dmg('tnshockme', 'ZP_Prophecy_Tornado_Shock', 'ResistShock', '<mag> shock damage.', f"Keywords:\n- {kw['shock']}\nHitShader: {shader['shock']}\n"))
+    write('MagicEffects', dmg('tnmagme', 'ZP_Prophecy_Tornado_ShockMagicka', 'ResistShock', 'Drains <mag> Mana.', f"Keywords:\n- {kw['shock']}\n", av='Magicka'))
+    for key, edid, colour in (('tnlightf', 'ZP_Prophecy_Tornado_LightFire', '#00FF8C32'), ('tnlighti', 'ZP_Prophecy_Tornado_LightFrost', '#0078C8FF'),
+                              ('tnlights', 'ZP_Prophecy_Tornado_LightShock', '#00DCC8FF')):
+        write('Lights', f"FormKey: {tornado(key)}\nEditorID: {edid}\nObjectBounds:\n  First: -38, -40, -74\n  Second: 38, 40, 48\nTime: -1\nRadius: 700\n"
+                        f"Color: '{colour}'\nFlags:\n- Dynamic\n- Flicker\nFalloffExponent: 1\nFOV: 90\nNearClip: 1\nFlickerPeriod: 1\nFadeValue: 2\n")
+
+    # --- Storm Cloud (18:10): Storm Call's own cloud mesh follows the player (ZP_StormCloudEffect), and Storm Call's sky bolt
+    # (a Beam from a marker 900 up, blamed on the player) strikes a random hostile within Radius every StrikeEvery seconds
+    write('Spells', self_spell('stspell', 'ZP_Prophecy_StormCloud', 'Storm Cloud', STORM_COST, 'stme', STORM['Seconds'], 1.5, 'master'))
+    write('MagicEffects', _mgef_yaml(tornado('stme'), 'ZP_Prophecy_StormCloudEffect', 'Storm Cloud', 'A storm cloud follows you for <dur> seconds; its lightning strikes the enemies beneath it.',
+                                     ['NoMagnitude', 'NoArea', 'Painless', 'FXPersist'], '  Type: Script\n',   # FXPersist: the cloud art lives the whole 20 s
+                                     vmad=_script_yaml('ZP_StormCloudEffect', [('CloudBase', 'Object', tornado('stacti')), ('Marker', 'Object', marker), ('Bolt', 'Object', tornado('stbolt')),
+                                                                               ('StrikeLight', 'Object', tornado('tnlights')), ('Radius', 'Float', STORM['Radius']),
+                                                                               ('Scale', 'Float', STORM['Scale']), ('StrikeEvery', 'Float', STORM['Every']), ('BoltHeight', 'Float', STORM['Height'])]),
+                                     extra=f'MenuDisplayObject: {icon}\nMagicSkill: Destruction\nMinimumSkillLevel: 100\nHitEffectArt: {tornado("stcloudart")}\n' + hands)   # 19:50: the cloud rides the player as hit-effect art (the TranslateTo'd activator lagged and jittered)
+          .replace('CastType: FireAndForget\n', 'CastType: FireAndForget\nTargetType: Self\n', 1)
+          .replace('Sounds: []\n', sounds.replace(f"Sound: {tornado('windsnd')}", f"Sound: {tornado('thundersnd')}"), 1))   # release = the thunderclap, not the wind
+    write('SoundDescriptors', f"FormKey: {tornado('thundersnd')}\nEditorID: ZP_Prophecy_StormThunderSound\nType: Standard\nCategory: 01A0BD:Skyrim.esm\nSoundFiles:\n"
+                              '- Data\\Sound\\FX\\ZenProphecy\\ZP_StormThunder.wav\nOutputModel: 0B6463:Skyrim.esm\nLoopAndRumble: {}\nPriority: 128\n')
+    write('Activators', f"FormKey: {tornado('stacti')}\nEditorID: ZP_Prophecy_StormCloud\nObjectBounds:\n  First: -700, -700, 0\n  Second: 700, 700, 420\n"
+                        f"Model:\n  File: Effects\\FXEmptyObject.nif\n  Data: 0x020000000000000000000000\nLoopingSound: 101014:Skyrim.esm\n")   # Storm Call's cloud with its sheets' alpha baked visible (tools/18: PlaceAtMe never plays the hazard's mBegin), Alduin's storm ambience
+    write('ArtObjects', f"FormKey: {tornado('stcloudart')}\nEditorID: ZP_Prophecy_StormCloudArt\nObjectBounds:\n  First: -700, -700, 280\n  Second: 700, 700, 460\n"
+                        f"Model:\n  File: Zenderal\\Prophecy\\StormCloud.nif\n  Data: 0x020000000000000000000000\nType:\n- MagicHitEffect\n")   # the activator (now FXEmptyObject) only carries the storm's looping sound
+    write('Spells', _spell_yaml(tornado('stbolt'), 'ZP_Prophecy_StormBolt', 'Storm Cloud', None, 'FireAndForget',
+                                f"- BaseEffect: {tornado('stboltme')}\n  Data:\n    Magnitude: {STORM['Bolt']}\n", extra='Flags:\n- NoAbsorbOrReflect\n', icon=icon)
+          .replace('CastType: FireAndForget\n', 'CastType: FireAndForget\nTargetType: Aimed\n', 1))
+    write('MagicEffects', _mgef_yaml(tornado('stboltme'), 'ZP_Prophecy_StormBolt_Damage', 'Storm Cloud', 'Lightning: <mag> shock damage, and half as much Mana.',   # ShockDamageBoltStormAimed 0E4CB6's shape
+                                     ['Hostile', 'Detrimental', 'NoArea', 'FXPersist', 'PowerAffectsMagnitude', 'NoDeathDispel'], '  ActorValue: Health\n  Type: DualValueModifier\n',
+                                     extra=f"MenuDisplayObject: {icon}\nKeywords:\n- {kw['shock']}\n- 015C2E:Skyrim.esm\n- {tornado('windkw')}\nResistValue: ResistShock\nTaperWeight: 1\nHitShader: 03BF79:Skyrim.esm\n"
+                                           f"TaperCurve: 1\nTaperDuration: 1\nSecondActorValueWeight: 0.5\nProjectile: 0E4CB5:Skyrim.esm\nExplosion: 0EAFE3:Skyrim.esm\nSecondActorValue: Magicka\nImpactData: 025DAB:Skyrim.esm\n")
+          .replace('CastType: FireAndForget\n', 'CastType: FireAndForget\nTargetType: Aimed\n', 1)
+          .replace('Sounds: []\n', 'Sounds:\n- Sound: 03F208:Skyrim.esm\n- Type: Charge\n  Sound: 03F20C:Skyrim.esm\n- Type: Ready\n  Sound: 03F1F0:Skyrim.esm\n- Type: Release\n  Sound: 03F206:Skyrim.esm\n', 1))
+
+    # --- Gust (18:45): the line's novice channel spell. A Flame-type stream (tools/19: the spriggan spray's leaves in autumn
+    # colours, Unrelenting Force's dirt, rocks and dust spawning along it) deals physical damage a second; a NoRecast script
+    # effect rides the target and rolls a stagger every GUST['Every'] s. Balanced on EGO's novice FlameBite (8 Mana/s, 4.6/s).
+    write('Spells', _spell_yaml(tornado('gcspell'), 'ZP_Prophecy_Gust', 'Gust', None, 'Concentration',
+                                f"- BaseEffect: {tornado('gcme')}\n  Data:\n    Magnitude: {GUST['Damage']}\n    Duration: 1\n- BaseEffect: {tornado('gcstagme')}\n  Data:\n    Duration: 1\n",
+                                extra=f"BaseCost: {GUST_COST}\nHalfCostPerk: {HALF_COST['novice']}\nFlags:\n- ManualCostCalc\nChargeTime: 0.75\n", icon=icon)
+          .replace('CastType: Concentration\n', 'CastType: Concentration\nTargetType: Aimed\n', 1))
+    write('MagicEffects', _mgef_yaml(tornado('gcme'), 'ZP_Prophecy_Gust_Damage', 'Gust', 'A stream of wind and stones deals <mag> physical damage a second.',
+                                     ['Hostile', 'Detrimental', 'NoArea', 'FXPersist', 'PowerAffectsMagnitude', 'NoDeathDispel'], '  ActorValue: Health\n', cast='Concentration',
+                                     extra=f"MenuDisplayObject: {icon}\nKeywords:\n- 015C2E:Skyrim.esm\n- {tornado('windkw')}\nMagicSkill: Destruction\nResistValue: DamageResist\nTaperWeight: 0.3\nTaperCurve: 2\nTaperDuration: 0.1\n"
+                                           f"Projectile: {tornado('gcproj')}\nSkillUsageMultiplier: 1.4\n" + hands)
+          .replace('CastType: Concentration\n', 'CastType: Concentration\nTargetType: Aimed\n', 1)
+          .replace('CastingSoundLevel: Silent\n', 'CastingSoundLevel: Normal\n', 1)
+          .replace('Sounds: []\n', f"Sounds:\n- Sound: 03F269:Skyrim.esm\n- Type: Charge\n  Sound: {tornado('windchargesnd')}\n- Type: ConcentrationCastLoop\n  Sound: {tornado('gcloopsnd')}\n", 1))   # the totems' draw; the curator's wind-and-whoosh looping while held
+    write('MagicEffects', _mgef_yaml(tornado('gcstagme'), 'ZP_Prophecy_Gust_Stagger', 'Gust', f"Every {GUST['Every']:.0f} seconds the wind has a {GUST['Chance']}% chance to stagger the enemy.",
+                                     ['Hostile', 'Detrimental', 'NoMagnitude', 'NoArea', 'NoRecast', 'Painless', 'HideInUI'], '  Type: Script\n', cast='Concentration',
+                                     vmad=_script_yaml('ZP_GustStaggerEffect', [('BossKeyword', 'Object', '090CA9:Skyrim.esm'), ('Every', 'Float', GUST['Every']),
+                                                                                ('Chance', 'Float', float(GUST['Chance'])), ('Magnitude', 'Float', GUST['Magnitude'])]),
+                                     extra=f'MenuDisplayObject: {icon}\n')
+          .replace('CastType: Concentration\n', 'CastType: Concentration\nTargetType: Aimed\n', 1))
+    write('Projectiles', f"FormKey: {tornado('gcproj')}\nEditorID: ZP_Prophecy_GustProj\nObjectBounds:\n  First: -8, 0, -8\n  Second: 8, 0, 8\n"   # SprigganConcProjectile 0A852A's shape, no green light
+                         f"Model:\n  File: Zenderal\\Prophecy\\GustProjectile.nif\n  Data: 0x020000000000000000000000\nFlags:\n- PassThroughSmallTransparent\nType: Flame\n"
+                         f"Speed: 1000\nRange: {GUST['Range']}\nFadeDuration: 2\nImpactForce: 5\nCollisionRadius: 10\nRelaunchInterval: 0.175\nMuzzleFlashModel: ''\nSoundLevel: 1\n")
+    write('SoundDescriptors', f"FormKey: {tornado('gcloopsnd')}\nEditorID: ZP_Prophecy_GustWindLoop\nType: Standard\nCategory: 01A0BD:Skyrim.esm\nSoundFiles:\n"
+                              '- Data\\Sound\\FX\\ZenProphecy\\ZP_GustWind.wav\nOutputModel: 0B6463:Skyrim.esm\nLoopAndRumble:\n  Loop: EnvelopeFast\nPriority: 128\n')
+
+
+def write_aspects(write, druid):
+    hidden = ['NoMagnitude', 'NoArea', 'NoDuration', 'HideInUI', 'Painless']
+    # the raven of the Aspect and of Force of Nature (curator 2026-12-27: "the ravens don't move still, try applying the same
+    # logic and tech as you did with Andrastas owl"): Triumvirate's creature never moves on its own in Enderal, so our copy of
+    # it carries the flight as an ability. Same race (CreatureRace finds it), look, voice and strike.
+    t = open(RAVEN_SRC, encoding='utf-8').read().replace('\r\n', '\n')
+    assert 'ActorEffect:' not in t and f'Race: 00084F:{TVR}' in t, 'the raven record changed'
+    t = _sub1(t, r'^FormKey: .*$', f"FormKey: {aspect_totem('flyraven')}", 'raven')
+    t = _sub1(t, r'^EditorID: .*$', 'EditorID: ZP_Prophecy_Aspect_Raven', 'raven')
+    t = _sub1(t, r'^(Race: .*)$', f"\\1\nActorEffect:\n- {aspect_totem('flyab')}", 'raven ability')
+    t = re.sub(r'^(?:IsCompressed|MajorRecordFlagsRaw): .*\n', '', t, flags=re.M)
+    t = re.sub(r'^SkyrimMajorRecordFlags:\n- Compressed\n', '', t, flags=re.M)
+    assert f'\nRace: 00084F:{TVR}\nActorEffect:\n- ' in t, 'raven: race and ability lines'
+    write('Npcs', t)
+    write('Spells', _spell_yaml(aspect_totem('flyab'), 'ZP_Prophecy_Aspect_RavenFlight_Ability', 'Raven', 'Ability', 'ConstantEffect',
+                                f"- BaseEffect: {aspect_totem('flyabme')}\n  Data: {{}}\n"))
+    write('MagicEffects', _mgef_yaml(aspect_totem('flyabme'), 'ZP_Prophecy_Aspect_RavenFlight_Effect', 'Raven', '', hidden, '  Type: Script\n',
+                                     cast='ConstantEffect',
+                                     vmad=_script_yaml('ZP_AspectRavenFlightEffect', [('Strike', 'Object', f'163919:{TRIUMVIRATE}')])))   # Go for the Eyes!
+    write('FormLists', f"FormKey: {aspect('totems')}\nEditorID: ZP_Prophecy_Aspect_Totems\nItems:\n" +
+          ''.join(f'- {x}:{TRIUMVIRATE}\n' for x in TOTEM_ACTORS))
+    for key, totem, edid in (('totemwater', TOTEM_ACTORS[0], 'Water'), ('totemtree', TOTEM_ACTORS[1], 'Tree'), ('totemearth', TOTEM_ACTORS[2], 'Earth')):
+        write('FormLists', f"FormKey: {aspect_totem(key)}\nEditorID: ZP_Prophecy_Aspect_{edid}Totem\nItems:\n- {totem}:{TRIUMVIRATE}\n")
+    # the totems' hand art (curator 2026-12-27: "swirling leaves around the hands"): tools/15's mesh, bounds of the vanilla hand glow
+    write('ArtObjects', f"FormKey: {aspect_totem('totemhands')}\nEditorID: ZP_Prophecy_TotemLeafHands\nObjectBounds:\n  First: -26, -26, -11\n  Second: 26, 26, 14\n"
+                        f"Model:\n  File: {TOTEM_HANDS_MESH}\n  Data: 0x020000000000000000000000\nType:\n- MagicCasting\n")
+    for key, (kind, race, effects, name) in ASPECTS.items():
+        stem = {'raven': 'Raven', 'snake': 'Serpent', 'leop': 'SnowLeopard', 'bear': 'Bear'}[key]
+        # the constant ability: the perk grants it; its script does everything
+        write('Spells', _spell_yaml(aspect(key + 'ab'), f'ZP_Prophecy_Aspect_{stem}_Ability', name, 'Ability', 'ConstantEffect',
+                                    f"- BaseEffect: {aspect(key + 'abme')}\n  Data: {{}}\n"))
+        write('MagicEffects', _mgef_yaml(aspect(key + 'abme'), f'ZP_Prophecy_Aspect_{stem}_Effect', name, '', hidden, '  Type: Script\n',
+                                         cast='ConstantEffect',
+                                         vmad=_script_yaml('ZP_AspectEffect', [
+                                             ('AspectSpell', 'Object', aspect(key + 'spell')),
+                                             ('CreatureRace', 'Object', race),
+                                             ('TotemBases', 'Object', aspect_totem(ASPECT_TOTEM[key])),
+                                             ('NPCKeyword', 'Object', '013794:Skyrim.esm'),      # ActorTypeNPC
+                                             ('AnimalKeyword', 'Object', '013798:Skyrim.esm'),   # ActorTypeAnimal
+                                             ('Kind', 'Int', kind),
+                                             ('Radius', 'Float', ASPECT['Radius']),
+                                             ('PollSeconds', 'Float', ASPECT['Poll']),
+                                             ('AspectName', 'String', name)])))
+        # the summon spell the script casts on the player: one summon effect per creature, ASPECT['Seconds'] each
+        write('Spells', _spell_yaml(aspect(key + 'spell'), f'ZP_Prophecy_Aspect_{stem}_Spell', name, None, 'FireAndForget',
+                                    ''.join(f"- BaseEffect: {aspect(k)}\n  Data:\n    Duration: {ASPECT['Seconds']}\n" for k, _, _ in effects),
+                                    extra='Flags:\n- ManualCostCalc\n- IgnoreResistance\n- NoAbsorbOrReflect\n'))
+        for k, base, cname in effects:
+            if base is None:          # the bear: Call Gray Wolf's effect on our bear
+                t = tame_summon_effect(WOLF_EFFECT, aspect(k), f'ZP_Prophecy_Aspect_{stem}_Summon', cname)
+                t = _sub1(t, r'^  Association: 17CE35:Triumvirate - Mage Archetypes\.esp$', f"  Association: {aspect('bearnpc')}", 'bear summon')
+                t = _sub1(t, r'^  Value: Concentrate to summon a Gray Wolf.*$', "  Value: ''", 'bear summon text') if 'Concentrate to summon' in t else t
+                write('MagicEffects', t)
+            else:
+                write('MagicEffects', tame_summon_effect(base, aspect(k), f'ZP_Prophecy_Aspect_{stem}_Summon{k[-1] if k[-1].isdigit() else ""}', cname))
+    # the bear: EGO's Brown Bear made summonable (a summon's factions, levelled with the player, no loot, no EP script)
+    t = open(BEAR_SRC, encoding='utf-8').read().replace('\r\n', '\n')
+    t = _sub1(t, r'^FormKey: .*$', f"FormKey: {aspect('bearnpc')}", 'bear')
+    t = _sub1(t, r'^EditorID: .*$', 'EditorID: ZP_Prophecy_Aspect_BrownBear', 'bear')
+    t = _sub1(t, r'^VirtualMachineAdapter:\n(?:  .*\n)+', '', 'bear scripts')
+    t = _sub1(t, r'^  Flags:\n  - Respawn\n', '  Flags:\n  - Summonable\n', 'bear flags')
+    t = _sub1(t, r'^  Level:\n    MutagenObjectType: NpcLevel\n    Level: 26\n',
+              '  Level:\n    MutagenObjectType: PcLevelMult\n    LevelMult: 1\n  CalcMinLevel: 16\n  CalcMaxLevel: 45\n', 'bear level')
+    t = _sub1(t, r'^Factions:\n(?:- .*\n|  .*\n)+', 'Factions:\n- Faction: 000013:Skyrim.esm\n  Fluff: 0x000000\n'
+                                                       '- Faction: 046E6B:Skyrim.esm\n  Fluff: 0x000000\n', 'bear factions')   # CreatureFaction, Creature__SummonableFaction
+    t = _sub1(t, r'^DeathItem: .*\n', '', 'bear loot')
+    assert '_00E_EPOnDeath' not in t and 'Respawn' not in t and '  Value: Brown Bear\n' in t and t.count('- Faction:') == 2, 'bear record'
+    write('Npcs', t)
+    # Full Moon: the power (a Voice spell after convert_powers_to_shouts), its effect, the werewolves' timed ability, their list
+    write('Spells', _spell_yaml(aspect('moonpower'), 'ZP_Prophecy_FullMoon_Power', 'Full Moon', 'LesserPower', 'FireAndForget',
+                                f"- BaseEffect: {aspect('moonme')}\n  Data:\n    Duration: 6\n", equip='025BEE:Skyrim.esm',
+                                extra='Flags:\n- IgnoreResistance\n- NoAbsorbOrReflect\n'))
+    write('MagicEffects', _mgef_yaml(aspect('moonme'), 'ZP_Prophecy_FullMoon_Effect', 'Full Moon', '',
+                                     ['NoMagnitude', 'NoArea', 'HideInUI', 'Painless'], '  Type: Script\n',
+                                     vmad=_script_yaml('ZP_FullMoonEffect', [
+                                         ('Werewolf', 'Object', aspect('moonww')),
+                                         ('Count', 'Int', FULL_MOON['Count']),
+                                         ('PackList', 'Object', aspect('moonlist')),
+                                         ('SummonArt', 'Object', '107D96:Skyrim.esm'),        # DA07SummonTargetFX (the Legion's portal art)
+                                         ('Howl', 'Object', druid['howlmarker']),                # The Hunt's howl marker
+                                         ('BaseHealth', 'Float', FULL_MOON['Health']),
+                                         ('HealthPerLevel', 'Float', FULL_MOON['HealthPerLevel'])])))
+    write('Spells', _spell_yaml(aspect('moonab'), 'ZP_Prophecy_FullMoon_Ability', 'Full Moon', 'Ability', 'ConstantEffect',
+                                f"- BaseEffect: {aspect('moonabme')}\n  Data: {{}}\n"))
+    write('MagicEffects', _mgef_yaml(aspect('moonabme'), 'ZP_Prophecy_FullMoon_WerewolfEffect', 'Full Moon', '', hidden, '  Type: Script\n',
+                                     cast='ConstantEffect',
+                                     vmad=_script_yaml('ZP_LegionSkeletonEffect', [('LegionList', 'Object', aspect('moonlist')),
+                                                                                   ('LifeSeconds', 'Float', FULL_MOON['Seconds'])])))
+    write('FormLists', f"FormKey: {aspect('moonlist')}\nEditorID: ZP_Prophecy_FullMoon_Current\n")
+    # the werewolf: the Fog Wood's record shape (Enderal's Snow Wolf with every wolf field replaced by the werewolf race's),
+    # levelled with the player, a teammate following the player, no loot
+    s = open(SNOW_WOLF_SRC, encoding='utf-8').read().replace('\r\n', '\n')
+    s = _sub1(s, r'^FormKey: .*$', f"FormKey: {aspect('moonww')}", 'werewolf')
+    s = _sub1(s, r'^EditorID: .*$', 'EditorID: ZP_Prophecy_FullMoon_Werewolf', 'werewolf')
+    s = _sub1(s, r'^VirtualMachineAdapter:\n(?:  .*\n)+', '', 'werewolf scripts')
+    s = _sub1(s, r'^ObjectBounds:\n  First: .*\n  Second: .*$', 'ObjectBounds:\n  First: -37, -37, 0\n  Second: 37, 37, 135', 'werewolf bounds')
+    s = _sub1(s, r'^  Flags:\n  - Respawn\n', '  Flags: []\n', 'werewolf flags')
+    s = _sub1(s, r'^  Level:\n    MutagenObjectType: NpcLevel\n    Level: 35\n',
+              '  Level:\n    MutagenObjectType: PcLevelMult\n    LevelMult: 1\n  CalcMinLevel: 20\n  CalcMaxLevel: 60\n', 'werewolf level')
+    s = _sub1(s, r'^  HealthOffset: 400\n', '', 'werewolf health')          # the script sets each one's Health
+    s = _sub1(s, r'^Factions:\n(?:- .*\n|  .*\n)+', f'Factions:\n- Faction: {PLAYER_FACTION}\n  Fluff: 0x000000\n', 'werewolf factions')
+    s = _sub1(s, r'^DeathItem: .*\n', '', 'werewolf loot')
+    s = _sub1(s, r'^Voice: .*$', f'Voice: {WW_VOICE}', 'werewolf voice')
+    s = _sub1(s, r'^Race: .*$', f'Race: {WW_RACE}\nActorEffect:\n- {WW_ABILITY}\n- {aspect("moonab")}', 'werewolf race')
+    s = _sub1(s, r'^WornArmor: .*\n', '', 'werewolf skin')                   # the race's
+    s = _sub1(s, r'^AttackRace: .*$', f'AttackRace: {WW_RACE}', 'werewolf attack race')
+    s = _sub1(s, r'^Attacks:\n(?:- .*\n|  .*\n)+', '', 'werewolf attacks')  # the race carries the werewolf ones
+    s = _sub1(s, r'^AIData:\n(?:  .*\n)*', 'AIData:\n  Aggression: Aggressive\n  Confidence: Foolhardy\n  EnergyLevel: 50\n'
+                                             '  Responsibility: NoCrime\n  Assistance: HelpsFriendsAndAllies\n', 'werewolf AI')
+    s = _sub1(s, r'^Packages:\n(?:- .*\n)+', f'Packages:\n- {FOLLOW_PLAYER}\n', 'werewolf packages')
+    s = _sub1(s, r'^Class: .*$', f'Class: {WW_CLASS}', 'werewolf class')
+    s = _sub1(s, r'^Name:\n  TargetLanguage: English\n  Values:\n(?:  - .*\n|    .*\n)+', 'Name:\n  TargetLanguage: English\n  Value: Werewolf\n', 'werewolf name')
+    s = _sub1(s, r'^CombatStyle: .*$', f'CombatStyle: {WW_STYLE}', 'werewolf style')
+    s = _sub1(s, r'^Height: .*$', 'Height: 1.0', 'werewolf height')
+    assert 'Schneewolf' not in s and '01320A' not in s and '\n  Values:' not in s and s.count('Packages:') == 1 and s.count('- Faction:') == 1, 'wolf data left in the werewolf'
+    write('Npcs', s)
+
+
+# ------------------------------------------------------------------------------------------------ Shadow: Shadow Clone
+# (curator 2026-12-26: "add a 'Shadow Clone' mechanic to Shadow as a Capstone. When you attack from stealth with Nightblade 2
+# Shadow Clones also spawn and do the same attack seconds later ... 2 shadowy black mist covered clones of the player also
+# Nightblade to the target (if not killed) if the target is killed instantly they replenish half your darkness and disappear.")
+# The trigger is an effect of ours on the Nightblade proc 335B4F (which Prophecy owns): TargetActor like the dashes, the same
+# full-meter + power-attack gate, plus HasPerk Shadow Clone on the player, Duration CLONE_MARK_SECONDS so its script lives
+# through the sequence. ZP_ShadowCloneEffect (on the enemy): a sneaking player only; CLONE['Count'] copies of the player
+# (PlaceActorAtMe of the Player base, SureAI's own A Drop in an Ocean copy, dressed in the player's worn gear and weapons)
+# behind the player, ghosts in Shadowmere's inky smoke, then one after the other the Rift art + release sound, a MoveTo
+# behind the enemy, a power attack and a strike spell blamed on the player (their own swings do nothing: a hidden perk,
+# Mod Attack Damage x0). A dead target at the first clone's turn: the clones fade and the mod event ZP_DarknessAdd
+# (Darkness DLL 1.7.0) returns CLONE['Refund'] Darkness. Fixed IDs after the aspects block. Append new keys LAST.
+SHADOW_CLONE_RECORDS = ('shd8', 'clonemark', 'clonestrike', 'clonestrikeme', 'clonerift', 'clonesnd', 'cloneperk', 'clonenpc',
+                        'cloneab', 'cloneabme',   # round 3: the shadow's own ability (linger, death refund)
+                        'clonelist',              # round 4 (curator: "only 2 clones can be present at once"): the living shadows
+                        'cloneplab', 'cloneplabme')   # 01:00: the perk's ability on the player (ZP_ShadowClonePlayerEffect), the trigger since
+SHADOW_CLONE_FIRST_ID = ASPECT_FIRST_ID + len(ASPECT_RECORDS)
+assert SHADOW_CLONE_FIRST_ID == 0xC1C, hex(SHADOW_CLONE_FIRST_ID)
+CLONE_MARK_SECONDS = 20
+CLONE_MIST = f'08A1D9:{TRIUMVIRATE}'       # TVR_Walk_FXS_Shadowform: a black silhouette with a violet edge (Shadow Walk's Shadowform)
+CLONE_DAGGER = '0028D2:Skyrim.esm'        # _01E_02_IronDagger
+CLONE_SMOKE = '0EBB73:Skyrim.esm'         # FXDragonPriestSmallExplosion: a puff of black smoke, no damage (curator 01:40: they appear and die in one)
+CLONE_NPC_SRC = os.path.join(REPO, 'reference', 'base', 'Skyrim', 'Npcs', 'MQ16_SC09_FleeingCivilian - 14859D_Skyrim.esm.yaml')
+
+
+def shadow_clone(key):
+    return f'{SHADOW_CLONE_FIRST_ID + SHADOW_CLONE_RECORDS.index(key):06X}:{MOD}'
+
+
+def write_shadow_clone(write, sh, nodeperk):
+    hidden = ['NoMagnitude', 'NoArea', 'HideInUI', 'Painless']
+    # the perk's constant ability on the player (01:00): ZP_ShadowClonePlayerEffect hears the DLL's ZP_ShadowCloneHit
+    write('Spells', _spell_yaml(shadow_clone('cloneplab'), 'ZP_Prophecy_ShadowClone_PlayerAbility', 'Shadow Clone', 'Ability', 'ConstantEffect',
+                                f"- BaseEffect: {shadow_clone('cloneplabme')}\n  Data: {{}}\n"))
+    write('MagicEffects', _mgef_yaml(shadow_clone('cloneplabme'), 'ZP_Prophecy_ShadowClone_PlayerEffect', 'Shadow Clone', '', hidden, '  Type: Script\n',
+                                     cast='ConstantEffect',
+                                     vmad=_script_yaml('ZP_ShadowClonePlayerEffect', [
+                                         ('ShadowBase', 'Object', shadow_clone('clonenpc')),
+                                         ('Dagger', 'Object', CLONE_DAGGER),
+                                         ('Strike', 'Object', shadow_clone('clonestrike')),
+                                         ('Mist', 'Object', CLONE_MIST),
+                                         ('Smoke', 'Object', CLONE_SMOKE),
+                                         ('Rift', 'Object', shadow_clone('clonerift')),
+                                         ('DashSound', 'Object', shadow_clone('clonesnd')),
+                                         ('ClonePerk', 'Object', shadow_clone('cloneperk')),
+                                         ('CloneList', 'Object', shadow_clone('clonelist')),
+                                         ('Count', 'Int', CLONE['Count']),
+                                         ('Max', 'Int', CLONE['Max']),
+                                         ('DamageMult', 'Float', CLONE['DamageMult']),
+                                         ('UnarmedDamage', 'Float', CLONE['Unarmed']),
+                                         ('Refund', 'Float', float(CLONE['Refund'])),
+                                         ('Health', 'Float', CLONE['Health']),
+                                         ('HealthPerLevel', 'Float', CLONE['HealthPerLevel'])])))
+    # the proc 335B4F carries no effect of ours any more (the 7th effect of 2026-12-26 was replaced by the DLL's hit event)
+    pp = glob.glob(os.path.join(ESP, 'Spells', f'* - {NIGHTBLADE_PROC}_*'))
+    assert len(pp) == 1 and 'ZP_Prophecy_ShadowClone' not in open(pp[0], encoding='utf-8').read(), 'the Nightblade proc: no clone effect'
+    # the strike: Health damage blamed on the player (Enderal's BlameSpellKeyword: a kill pays EP), magnitude set by the script
+    write('Spells', _spell_yaml(shadow_clone('clonestrike'), 'ZP_Prophecy_ShadowClone_Strike', 'Shadow Clone', None, 'FireAndForget',
+                                f"- BaseEffect: {shadow_clone('clonestrikeme')}\n  Data:\n    Magnitude: 1\n",
+                                extra='Flags:\n- NoAbsorbOrReflect\n', icon='0435A5:Skyrim.esm')
+          .replace('CastType: FireAndForget\n', 'CastType: FireAndForget\nTargetType: TargetActor\n', 1))
+    write('MagicEffects', _mgef_yaml(shadow_clone('clonestrikeme'), 'ZP_Prophecy_ShadowClone_StrikeEffect', 'Shadow Clone', '',
+                                     ['Hostile', 'Detrimental', 'NoArea', 'NoDuration'], '  ActorValue: Health\n',
+                                     extra='MenuDisplayObject: 0435A5:Skyrim.esm\nKeywords:\n- 05BD16:Skyrim.esm\n- 1076F4:Skyrim.esm\n')
+          .replace('Archetype:\n', f'HitShader: {CLONE_MIST}\nArchetype:\n', 1)
+          .replace('CastType: FireAndForget\n', 'CastType: FireAndForget\nTargetType: TargetActor\n', 1))
+    # the Rift art as a VisualEffect (Papyrus plays RFCTs, not ARTOs), the release sound as a marker (a SNDR cast to Sound is None)
+    write('VisualEffects', f"FormKey: {shadow_clone('clonerift')}\nEditorID: ZP_Prophecy_ShadowClone_Rift\nVersion2: 1\n"
+                           f"EffectArt: {NIGHTBLADE_DASH_FX['Art']}:{TRIUMVIRATE}\n")
+    write('SoundMarkers', f"FormKey: {shadow_clone('clonesnd')}\nEditorID: ZP_Prophecy_ShadowClone_DashSound\n"
+                          f"SoundDescriptor: {NIGHTBLADE_DASH_FX['Sound']}:{TRIUMVIRATE}\n")
+    # the clones' own swings and spells do nothing: the strike spell is the attack
+    write('Perks', f"FormKey: {shadow_clone('cloneperk')}\nEditorID: ZP_Prophecy_ShadowClone_Perk\nSkyrimMajorRecordFlags:\n- NotPlayable\n"
+                   "Name:\n  TargetLanguage: English\n  Value: Shadow Clone\n"
+                   "Description:\n  TargetLanguage: English\n  Value: A shadow clone's own blows are smoke.\nNumRanks: 1\nHidden: True\nEffects:\n" +
+          ''.join(f'- MutagenObjectType: PerkEntryPointModifyValue\n  EntryPoint: {ep}\n  PerkConditionTabCount: {tabs}\n'
+                  '  Modification: Multiply\n  Value: 0.0\n' for ep, tabs in (('ModAttackDamage', 3), ('ModSpellMagnitude', 3))))
+    # the shadow: a NordRace ghost (SureAI's fleeing civilian's record shape: no template, no head parts = the race's
+    # default head, unseen under the silhouette shader), an iron dagger, nothing else; its blows are the perk's x0
+    n = open(CLONE_NPC_SRC, encoding='utf-8').read().replace('\r\n', '\n')
+    for pat, sub, what in ((r'^FormKey: .*$', f"FormKey: {shadow_clone('clonenpc')}", 'formkey'),
+                           (r'^EditorID: .*$', 'EditorID: ZP_Prophecy_ShadowClone_Shadow', 'editorid'),
+                           # 2026-12-27 (curator: "the clones are still naked"): SureAI's civilian is on the OLD NordRace 033899, which no
+                           # Veilwalker addon renders for (they list 2.1's playable races); the shadow is a 2.1 Half Arazealean 013746
+                           (r'^Race: 033899:Skyrim.esm$', 'Race: 013746:Skyrim.esm', 'race'),
+                           (r'^  Flags:\n  - Female\n  - IsGhost\n', '', 'ghost flags'),   # round 3: a real actor (killable decoy)
+                           (r'^Packages:\n(?:- .*\n)+', '', 'packages'),
+                           (r'^Name:\n  TargetLanguage: English\n  Values:\n(?:  - .*\n|    .*\n)+', 'Name:\n  TargetLanguage: English\n  Value: Shadow\n', 'name'),
+                           (r'^HairColor: .*\n', '', 'hair colour'),
+                           (r'^DefaultOutfit: .*\n', f'Items:\n- Item:\n    Item: {CLONE_DAGGER}\n    Count: 1\n', 'outfit'),
+                           (r'^  Mood: Fear\n', '  Mood: Neutral\n  Aggression: Aggressive\n', 'mood'),
+                           (r'^Class: ', f"Factions:\n- Faction: {PLAYER_FACTION}\n  Rank: 0\n- Faction: {PLAYER_ALLIES_ID:06X}:{MOD}\n  Rank: 0\n"
+                                         f"ActorEffect:\n- {shadow_clone('cloneab')}\nClass: ", 'factions + ability'),
+                           (r'^  Confidence: Average\n', '  Confidence: Foolhardy\n', 'confidence')):
+        n, k = re.subn(pat, sub, n, count=1, flags=re.M)
+        assert k == 1, f'Shadow Clone NPC: {what}'
+    assert 'Race: 013746:Skyrim.esm' in n and 'IsGhost' not in n and 'Template' not in n, 'Shadow Clone NPC: shape'
+    write('Npcs', n)
+    # round 3: the shadow's own ability - Health set at its rise, fades at Linger, an enemy's kill refunds Darkness
+    write('Spells', _spell_yaml(shadow_clone('cloneab'), 'ZP_Prophecy_ShadowClone_Ability', 'Shadow Clone', 'Ability', 'ConstantEffect',
+                                f"- BaseEffect: {shadow_clone('cloneabme')}\n  Data: {{}}\n"))
+    write('MagicEffects', _mgef_yaml(shadow_clone('cloneabme'), 'ZP_Prophecy_ShadowClone_ShadowEffect', 'Shadow Clone', '', hidden, '  Type: Script\n',
+                                     cast='ConstantEffect',
+                                     vmad=_script_yaml('ZP_ShadowCloneAbilityEffect', [('Mist', 'Object', CLONE_MIST),
+                                                                                       ('Smoke', 'Object', CLONE_SMOKE),
+                                                                                       ('CloneList', 'Object', shadow_clone('clonelist')),
+                                                                                       ('LifeSeconds', 'Float', CLONE['Linger']),
+                                                                                       ('DeathRefund', 'Float', float(CLONE['DeathRefund']))])))
+    write('FormLists', f"FormKey: {shadow_clone('clonelist')}\nEditorID: ZP_Prophecy_ShadowClone_Current\n")
+
+
+def check_battery_scripts():
+    """The scripts hold some of these numbers and IDs themselves (AutoReadOnly, so a save cannot keep stale ones)."""
+    src = os.path.join(PATCH, 'Scripts', 'source')
+    bat = open(os.path.join(src, 'ZP_GadgetBattery.psc'), encoding='utf-8').read()
+    num = lambda t, name: float(re.search(rf'^\w+ Property {name} = ([\d.x]+) AutoReadOnly', t, re.M).group(1))
+    assert num(bat, 'RechargeSeconds') == BATTERY['RechargeSeconds'], 'ZP_GadgetBattery.RechargeSeconds vs BATTERY'
+    assert num(bat, 'MaxWires') == BATTERY['MaxWires'] and f'new ObjectReference[{BATTERY["MaxWires"]}]' in bat, 'MaxWires'
+    assert num(bat, 'DroidSeconds') == BATTERY['Droid'][1] and num(bat, 'ArmorSeconds') == BATTERY['Armor'][1], 'uptimes'
+    for g, i in GADGET_IDS.items():
+        k = {'Tripwire': 'kTripwire', 'Smokescreen': 'kSmokescreen', 'Turret': 'kTurret', 'Droid': 'kDroid', 'Armor': 'kArmor', 'Mines': 'kMines', 'Cryo': 'kCryo'}[g]
+        assert num(bat, k) == i, (k, i)
+    assert f'GetFormFromFile(0x{gadget_battery("quest").split(":")[0]}, "{MOD}")' in bat, 'ZP_GadgetBattery.Get() ID'
+    eff = open(os.path.join(src, 'ZP_UtilityDroidEffect.psc'), encoding='utf-8').read()
+    for prop, key in (('kJuggernautPerk', 'gad8'), ('kSilentPerk', 'gad9'), ('kJuggernautAbility', 'jugab'), ('kSilentAbility', 'silentab')):
+        assert re.search(rf'Int Property {prop} = 0x{gadget_battery(key).split(":")[0]} AutoReadOnly', eff), (prop, key)
+    for prop, fid in (('kJuggernautNova', JUG_NOVA_ID), ('kJuggernautChain', EFFIGY_CHAIN_ID)):
+        assert re.search(rf'Int Property {prop} = 0x{fid:06X} AutoReadOnly', eff), (prop, hex(fid))
+    for prop in ('JuggernautScale', 'JuggernautHealthMult', 'SilentHealMult', 'NovaRadius', 'ChainRange'):
+        assert re.search(rf'Float Property {prop} = {DROID_VARIANT[prop]} Auto$', eff, re.M), (prop, DROID_VARIANT[prop])
+    for prop in ('NovaEvery', 'ChainEvery', 'VariantHealInterval'):
+        assert re.search(rf'Int Property {prop} = {DROID_VARIANT[prop]} Auto$', eff, re.M), (prop, DROID_VARIANT[prop])
+    assert DROID_VARIANT['ShockDamage'] == FLOW_NOVA['Damage'], 'the nova and chain records deal FLOW_NOVA Damage'
+
+
+def write_gadget_mines(write, blast, glory, arc, late):
+    """Landmines and the Cryo Grenade (Artificer, curator 2026-12-11), both off Explosive Tripwire (gad10, gad11; MINES, CRYO).
+    Each is a lesser power whose only effect is a battery gate (ZP_GadgetGateEffect: 25% of the battery each, usable from 25%)
+    casting a Deploy spell = Enderal's Starling Dummy throw chain copied as the Utility Droid copies it (spell -> effect ->
+    projectile on our mesh -> landing explosion -> placed activator): the mine activator (ZP_LandmineScript, on Landmine.nif)
+    arms itself and watches for enemies; the grenade's explosion is Ice Shot's frost explosion placing an invisible burst
+    activator (ZP_CryoBurstScript) that casts the freeze spell (Ice Shot's frost damage + ZP_CryoFreezeEffect) on every enemy
+    in reach. Meshes: tools/13-build-gadget-meshes.py into Patch Collection. Blast = Explosive Tripwire's fireball blast,
+    Bleed = Seismic Stomp's target-delivered bleed; the freeze script's properties are Ice Shot's. Both strip a resistance
+    (SUNDER, write_gadget_sunder): the mine's blast Magic Resistance, the grenade's frost Shock Resistance."""
+    m = {k: gadget_mines(k) for k in GADGET_MINES_RECORDS}
+    assert MINES_DAMAGE_TEXT.startswith(f'{TRIPWIRE_DAMAGE} damage'), 'the mine text names the blast damage'
+    obj = lambda name, fk: f'    - MutagenObjectType: ScriptObjectProperty\n      Name: {name}\n      Object: {fk}\n'
+    num = lambda kind, name, v: f'    - MutagenObjectType: Script{kind}Property\n      Name: {name}\n      Data: {v}\n'
+    def sub1(t, pat, rep, what):
+        t2, k = re.subn(pat, rep, t, count=1, flags=re.M)
+        assert k == 1, f'{what}: {pat}'
+        return t2
+    def read(path):
+        return open(path, encoding='utf-8').read().replace('\r\n', '\n')
+    def english(t, name):
+        for block in ('Name', 'Description'):
+            t = re.sub(rf'^{block}:\n(?:  .*\n)*', f"{block}:\n  TargetLanguage: English\n  Value: {name if block == 'Name' else chr(39) * 2}\n",
+                       t, count=1, flags=re.M)
+        return t
+    def throw(prefix, label, spell_k, me_k, proj_k, exp_k, model, placed, exp_src=None, light=None):
+        """The dummy throw chain under our IDs: the spell, its effect, the projectile on `model`, the explosion placing `placed`."""
+        folder = {'throwspell': 'Spells', 'throwme': 'MagicEffects', 'throwproj': 'Projectiles', 'throwexp': 'Explosions'}
+        ours = {'throwspell': spell_k, 'throwme': me_k, 'throwproj': proj_k, 'throwexp': exp_k}
+        for key in ('throwspell', 'throwme', 'throwproj', 'throwexp'):
+            if key == 'throwexp' and exp_src:
+                t = read(exp_src)
+                t = sub1(t, r'^Radius: ', f'PlacedObject: {placed}\nRadius: ', key)
+            else:
+                t = read(STARLING_DUMMY[key])
+                t = english(t, label)
+            t = sub1(t, r'^FormKey: .*$', f'FormKey: {m[ours[key]]}', key)
+            t = sub1(t, r'^EditorID: .*$', f'EditorID: ZP_Prophecy_{prefix}_{key[5:].capitalize()}', key)
+            if key == 'throwspell':
+                t = sub1(t, r'^- BaseEffect: 0F64A6:Skyrim\.esm$', f"- BaseEffect: {m[me_k]}", key)
+            elif key == 'throwme':
+                t = sub1(t, r'^Projectile: 0697F1:Skyrim\.esm$', f"Projectile: {m[proj_k]}", key)
+            elif key == 'throwproj':
+                t = sub1(t, r'^Explosion: 069836:Skyrim\.esm$', f"Explosion: {m[exp_k]}", key)
+                t = sub1(t, r'^  File: Enderal\\Magic\\StarlingDummyProjectile\.nif$', lambda mm: f'  File: {model}', key)   # a lambda: the path's backslashes are no regex escapes
+                if light:
+                    t = sub1(t, r'^(Speed: .*\n)', lambda mm: mm.group(1) + f'Light: {light}\n', key)
+            elif key == 'throwexp' and not exp_src:
+                t = sub1(t, r'^PlacedObject: 06983E:Skyrim\.esm$', f"PlacedObject: {placed}", key)
+                t = sub1(t, r'^ImageSpaceModifier: .*\n', '', key)        # no screen flash (the list strips them)
+            assert not re.search(r'0F64A6|0697F1|069836|06983E|_00E_A2_', t), f'{prefix} {key} still links SureAI chain'
+            write(folder[key], t)
+    def acti(fk, edid, model, vmad):
+        t = read(STARLING_DUMMY['placer'])
+        t = sub1(t, r'^FormKey: .*$', f'FormKey: {fk}', edid)
+        t = sub1(t, r'^EditorID: .*$', f'EditorID: {edid}', edid)
+        t = sub1(t, r'^VirtualMachineAdapter:\n(?:  .*\n)*', vmad, edid)
+        if model:
+            t = sub1(t, r'^  File: Effects\\FXEmptyObject\.nif$', lambda mm: f'  File: {model}', edid)
+            t = sub1(t, r'^ObjectBounds:\n  First: .*\n  Second: .*\n', 'ObjectBounds:\n  First: -15, -15, 0\n  Second: 15, 15, 15\n', edid)   # the mine mesh's box, not the placer's
+        t = sub1(t, r'^Destructible:\n(?:  .*\n)*', '', edid)    # SureAI's self-destroying placer; ours delete themselves
+        assert '_00E_' not in t, edid
+        write('Activators', t)
+    def gate(power_k, gate_k, script_name, label, edid, desc, props):
+        write('MagicEffects', f"FormKey: {m[gate_k]}\nEditorID: ZP_GadgetGate_{edid}\nVirtualMachineAdapter:\n  Scripts:\n"
+                              f"  - Name: {script_name}\n    Properties:\n{props}Name:\n  TargetLanguage: English\n  Value: {label}\n"
+                              "MenuDisplayObject: 0435A5:Skyrim.esm\nFlags:\n- NoMagnitude\n- NoArea\n- NoDuration\n- Painless\n"
+                              "Archetype:\n  MutagenObjectType: MagicEffectArchetype\n  Type: Script\nCastType: FireAndForget\nDualCastScale: 1\n"
+                              f"CastingSoundLevel: Silent\nSounds: []\nDescription:\n  TargetLanguage: English\n  Value: '{desc}'\n")
+        write('Spells', f"FormKey: {m[power_k]}\nEditorID: ZP_Prophecy_{edid}_Power\nName:\n  TargetLanguage: English\n  Value: {label}\n"
+                        "MenuDisplayObject: 0435A5:Skyrim.esm\nEquipmentType: 025BEE:Skyrim.esm\nDescription:\n  TargetLanguage: English\n  Value: ''\n"
+                        "Flags:\n- IgnoreResistance\n- NoAbsorbOrReflect\nType: LesserPower\nCastType: FireAndForget\nEffects:\n"
+                        f"- BaseEffect: {m[gate_k]}\n  Data: {{}}\n")
+    MINE_NIF, CRYO_NIF = r'Zenderal\Prophecy\Landmine.nif', r'Zenderal\Prophecy\CryoGrenade.nif'
+    # --- Landmines
+    # ZP_GadgetMineCharges: the first build's charge counter (3 mines a full battery, ZP_LandmineGateEffect), retired the same day
+    # when every quarter gadget became usable from 25%; the record stays (never reuse the ID), nothing reads it
+    write('Globals', f"MutagenObjectType: GlobalFloat\nFormKey: {m['minecharges']}\nEditorID: ZP_GadgetMineCharges\nData: 0\n")
+    write('FormLists', f"FormKey: {m['minelist']}\nEditorID: ZP_Prophecy_Landmines\nItems: []\n")
+    throw('Landmine', 'Landmine', 'minethrow', 'minethrowme', 'mineproj', 'mineexp', MINE_NIF, m['mine'])
+    acti(m['mine'], 'ZP_Prophecy_Landmine', MINE_NIF,
+         'VirtualMachineAdapter:\n  Scripts:\n  - Name: ZP_LandmineScript\n    Properties:\n' +
+         obj('Blast', blast['exp']) + obj('Bleed', glory['bleedspell']) + obj('Sunder', gadget_sunder('minespell')) + obj('MineList', m['minelist']) +
+         obj('BlastDamage', gadget_sunder('minedmg')) + num('Float', 'DamagePerLevel', MINES['DamagePerLevel']) +
+         num('Float', 'TriggerRadius', MINES['TriggerRadius']) + num('Float', 'BlastRadius', MINES['BlastRadius']) +
+         num('Float', 'ArmSeconds', MINES['ArmSeconds']) + num('Float', 'KnockForce', MINES['KnockForce']) +
+         num('Float', 'Poll', MINES['Poll']) + num('Int', 'MaxMines', MINES['MaxMines']))
+    gate('minepower', 'minegate', 'ZP_GadgetGateEffect', 'Landmines', 'Landmines',
+         f'For {BATTERY["Mines"][0]}% of the Gadget Battery, throws a landmine. An enemy within {FEET(MINES["TriggerRadius"])} feet sets it off: a blast of {MINES_DAMAGE_TEXT}. Everyone caught bleeds, enemies no higher than your level are thrown down. Everyone caught loses {SUNDER["MineMagicResist"]}% Magic Resistance for {SUNDER["MineSeconds"]} seconds.',
+         obj('Deploy', m['minethrow']) + num('Int', 'Gadget', GADGET_IDS['Mines']) + num('Float', 'Cost', BATTERY['Mines'][0]) +
+         num('String', 'Label', 'Landmines'))
+    # --- Cryo Grenade
+    iceexp = glob.glob(os.path.join(ESP, 'Explosions', f"* - {arc['iceexp'].split(':')[0]}_*"))
+    assert len(iceexp) == 1 and os.path.basename(iceexp[0]).startswith('ZP_Prophecy_IceShot_Explosion - '), iceexp
+    throw('CryoGrenade', 'Cryo Grenade', 'cryothrow', 'cryothrowme', 'cryoproj', 'cryoexp', CRYO_NIF, m['cryoburst'],
+          exp_src=iceexp[0], light='020BF4:Skyrim.esm')
+    acti(m['cryoburst'], 'ZP_Prophecy_CryoGrenade_Burst', None,
+         'VirtualMachineAdapter:\n  Scripts:\n  - Name: ZP_CryoBurstScript\n    Properties:\n' +
+         obj('Freeze', m['cryofrz']) + num('Float', 'Radius', CRYO['Radius']))
+    write('Spells', f"FormKey: {m['cryofrz']}\nEditorID: ZP_Prophecy_CryoGrenade_FreezeSpell\nName:\n  TargetLanguage: English\n  Value: Cryo Grenade\n"
+                    "MenuDisplayObject: 0435A5:Skyrim.esm\nEquipmentType: 013F44:Skyrim.esm\nDescription:\n  TargetLanguage: English\n  Value: ''\n"
+                    "Flags:\n- NoAbsorbOrReflect\nCastType: FireAndForget\nTargetType: TargetActor\nEffects:\n"
+                    f"- BaseEffect: {late['icefrost']}\n  Data:\n    Magnitude: {CRYO['FrostDamage']}\n"
+                    f"- BaseEffect: {m['cryofrzme']}\n  Data:\n    Duration: {CRYO['FreezeSeconds']}\n"
+                    f"- BaseEffect: {gadget_sunder('cryome')}\n  Data:\n    Magnitude: {SUNDER['CryoShockResist']}\n    Duration: {SUNDER['CryoSeconds']}\n")
+    write('MagicEffects', f"FormKey: {m['cryofrzme']}\nEditorID: ZP_Prophecy_CryoGrenade_FreezeEffect\nVirtualMachineAdapter:\n  Scripts:\n"
+                          "  - Name: ZP_CryoFreezeEffect\n    Properties:\n" +
+                          obj('MagicNoFreeze', '0EEE66:Skyrim.esm') + obj('ActorTypeBoss', '090CA9:Skyrim.esm') + obj('IceShader', '0DC20E:Skyrim.esm') +
+                          obj('FreezeSound', '10A6A0:Skyrim.esm') +
+                          obj('ActorTypeNPC', '013794:Skyrim.esm') + obj('DraugrRace', '000D53:Skyrim.esm') +
+                          obj('ShatterExplosion', late['iceshat1']) + obj('ShatterExplosion02', late['iceshat2']) +
+                          obj('IceGoreExplosion', '033468:Skyrim.esm') + obj('ShatteredPile', '0671F3:Skyrim.esm') + obj('ImpactIce', '02398B:Skyrim.esm') +
+                          num('Float', 'ArmDelay', CRYO['ArmDelay']) +
+                          "Name:\n  TargetLanguage: English\n  Value: Frozen\nFlags:\n- Hostile\n- Detrimental\n- NoMagnitude\n- NoArea\n- HideInUI\n"
+                          "Archetype:\n  MutagenObjectType: MagicEffectArchetype\n  Type: Script\nCastType: FireAndForget\nTargetType: TargetActor\n"
+                          "DualCastScale: 1\nCastingSoundLevel: Silent\nSounds: []\nDescription:\n  TargetLanguage: English\n  Value: ''\n")
+    gate('cryopower', 'cryogate', 'ZP_GadgetGateEffect', 'Cryo Grenade', 'CryoGrenade',
+         f'For {BATTERY["Cryo"][0]}% of the Gadget Battery, throws a grenade of frost. Everyone it touches loses {CRYO_SUNDER_TEXT} and takes {CRYO["FrostDamage"]} frost damage. Enemies no higher than your level freeze for {CRYO["FreezeSeconds"]} seconds and shatter at your next hit, but never bosses or unique enemies. Costs {BATTERY["Cryo"][0]}% of the battery.',
+         obj('Deploy', m['cryothrow']) + num('Int', 'Gadget', GADGET_IDS['Cryo']) + num('Float', 'Cost', BATTERY['Cryo'][0]) +
+         num('String', 'Label', 'Cryo Grenade'))
+
+
+def write_gadget_battery(write, nodeperk, droid, cent):
+    """The battery's quest and global, the three gadgets' gates and deploy spells, the droid talents' abilities."""
+    b = {k: gadget_battery(k) for k in GADGET_BATTERY_RECORDS}
+    check_battery_scripts()
+    obj = lambda name, fk: f'    - MutagenObjectType: ScriptObjectProperty\n      Name: {name}\n      Object: {fk}\n'
+    write('Globals', f"MutagenObjectType: GlobalFloat\nFormKey: {b['glob']}\nEditorID: ZP_GadgetBattery\nData: 100\n")
+    # the Starling Power Armor's shockwave (CENTURION_MELEE): Hissing Dragon's shock cone as written above, at the
+    # armor's damage, landing only on actors hostile to the player (the companion casts it too, the player in front)
+    src = glob.glob(os.path.join(ESP, 'Spells', f'* - {HISSING_SHOCK[0]:06X}_{MOD}.yaml'))
+    assert len(src) == 1 and os.path.basename(src[0]).startswith('ZP_ORD_Lia_HissingDragon_Spell_Proc_Shock - '), src
+    t = open(src[0], encoding='utf-8').read().replace('\r\n', '\n')
+    assert t.endswith(f"Effects:\n- BaseEffect: {HISSING_SHOCK[1]:06X}:{MOD}\n  Data:\n    Magnitude: 25\n"), 'Hissing Dragon shock cone shape'
+    t = re.sub(r'^FormKey: .*$', f"FormKey: {b['armwave']}", t, count=1, flags=re.M)
+    t = re.sub(r'^EditorID: .*$', 'EditorID: ZP_Centurion_Shockwave', t, count=1, flags=re.M)
+    t = t.replace('Name:\n  TargetLanguage: English\n  Value: Hissing Dragon\n', 'Name:\n  TargetLanguage: English\n  Value: Shockwave\n', 1)
+    assert 'Value: Shockwave' in t
+    t = t.replace('    Magnitude: 25\n', f"    Magnitude: {CENTURION_MELEE['Shockwave']}\n  Conditions:\n"
+                  '  - MutagenObjectType: ConditionFloat\n    Data:\n      MutagenObjectType: IsHostileToActorConditionData\n'
+                  '      TargetNpc: 000014:Skyrim.esm\n    ComparisonValue: 1\n')
+    write('Spells', t)
+    write('Quests', f"""FormKey: {b['quest']}
+EditorID: ZP_GadgetBatteryQuest
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZP_GadgetBattery
+    Properties:
+""" + obj('Charge', b['glob']) + obj('DroidList', droid['list']) + obj('CenturionList', cent['list']) +
+          obj('RideEffect', cent['rideme']) + obj('RideSpell', cent['ride']) + obj('ComeApartExplosion', DUST_EXPLOSION) +
+          '    - MutagenObjectType: ScriptObjectListProperty\n      Name: GadgetPerks\n      Objects:\n' +
+          ''.join(f"      - Name: ''\n        Object: {nodeperk[n]}\n" for n in GADGET_PERKS_SHOWN) +
+          obj('PlayerRef', '000014:Skyrim.esm') + f"""  FileName: ''
+  Aliases:
+  - Property:
+      Name: ''
+      Object: {b['quest']}
+      Alias: 0
+    Scripts:
+    - Name: SKI_PlayerLoadGameAlias
+Flags:
+- StartGameEnabled
+NextAliasID: 1
+Aliases:
+- Name: PlayerAlias
+  Flags: []
+  ForcedReference: 000014:Skyrim.esm
+  VoiceTypes: Null
+""")
+
+    # --- the three Ordinator gadgets: power = gate (+ the turret's "no room" message); deploy = the power's old effects
+    by = lambda ty, e: [x for x in glob.glob(os.path.join(ESP, ty, '*.yaml')) if os.path.basename(x).startswith(e + ' - ')]
+    gadgets = [  # (gadget, power EditorID, gate key, deploy key, label, description, edit of the old effects)
+        ('Tripwire', 'ZP_ORD_Sne_Tripwire_Spell', 'gatetrip', 'deploytrip', 'Explosive Tripwire',
+         f'Spends {BATTERY["Tripwire"][0]}% of a full Gadget Battery to set a tripwire in front of you that stays until something trips it. It snaps when tripped, knocking down everyone around it.',
+         lambda e: sub_once(e, r'^    Duration: 120$', f'    Duration: {TRIPWIRE_PLACE_SECONDS}', 'tripwire placing effect')),
+        ('Smokescreen', 'ZP_ORD_Sne_SmokeCurtain_Spell', 'gatesmoke', 'deploysmoke', 'Smokescreen',
+         f'On a full Gadget Battery, creates a 35-foot cloud of smoke for {BATTERY["Smokescreen"][1]} seconds that blinds those inside, and turns you invisible for {SMOKE_INVISIBLE_SECONDS} seconds. Costs half the battery.',
+         lambda e: sub_once(e, r'^    Duration: 180$', f'    Duration: {BATTERY["Smokescreen"][1]}', 'smoke cloud duration')),
+        ('Turret', 'ZP_ORD_Smh_DwarvenAutocannon_Spell', 'gateturret', 'deployturret', 'Clockwork Turret',
+         f'On a full Gadget Battery, deploys a Clockwork Turret for {BATTERY["Turret"][1]} seconds that shoots the nearest enemy. Costs the whole battery.',
+         None)]
+    for g, edid, gk, dk, label, desc, edit in gadgets:
+        p = by('Spells', edid)
+        assert len(p) == 1, edid
+        t = open(p[0], encoding='utf-8').read().replace('\r\n', '\n')
+        m = re.search(r'^Effects:\n((?:[- ].*\n)+)\Z', t, re.M)
+        assert m, f'{edid}: Effects is not the last block'
+        effects = m.group(1)
+        entries = re.findall(r'^- BaseEffect: .*\n(?:  .*\n)*', effects, re.M)
+        assert ''.join(entries) == effects, edid
+        keep_on_power = []
+        if g == 'Turret':
+            # [deploy, Overclock's second turret, blocked (no room in front), no cannon (no turret item)] - the last goes
+            ids = [re.match(r'- BaseEffect: (\S+)', e).group(1) for e in entries]
+            eds = [ed(open(by_fk('MagicEffects', fk), encoding='utf-8').read()) for fk in ids]
+            assert eds == ['ZP_ORD_Smh_DwarvenAutocannon_Effect', 'ZP_ORD_Smh_DwarvenAutocannon_Effect_FiringLine',
+                           'ZP_ORD_Smh_DwarvenAutocannon_Effect_Fail_Blocked', 'ZP_ORD_Smh_DwarvenAutocannon_Effect_Fail_NoCannon'], eds
+            assert all(f'    Duration: {BATTERY["Turret"][1]}\n' in e for e in entries[:2]), 'turret durations'
+            deploy, keep_on_power = entries[:2], [entries[2]]
+        else:
+            deploy = entries
+        deploy = ''.join(deploy)
+        if edit: deploy = edit(deploy)
+        head = t[:m.start()]
+        if g == 'Smokescreen':          # no longer once a day: the battery's half charge is the limit
+            assert head.count('Type: Power\n') == 1, 'Smokescreen is no longer a once-a-day power'
+            head = head.replace('Type: Power\n', 'Type: LesserPower\n', 1)
+        flags = re.search(r'^Flags:\n(?:- .*\n)+', head, re.M)
+        mdo = re.search(r'^MenuDisplayObject: .*\n', head, re.M)
+        write('Spells', f"FormKey: {b[dk]}\nEditorID: ZP_GadgetDeploy_{g}\nName:\n  TargetLanguage: English\n  Value: {label}\n" +
+                        (mdo.group(0) if mdo else '') + "EquipmentType: 013F44:Skyrim.esm\nDescription:\n  TargetLanguage: English\n"
+                        "  Value: ''\n" + (flags.group(0) if flags else '') + 'CastType: FireAndForget\nEffects:\n' + deploy)
+        cost = BATTERY[g][0]       # spent at once; the uptime (BATTERY[g][1]) is the deploy spell's own effects'
+        props = (obj('Deploy', b[dk]) + f'    - MutagenObjectType: ScriptIntProperty\n      Name: Gadget\n      Data: {GADGET_IDS[g]}\n'
+                 f'    - MutagenObjectType: ScriptFloatProperty\n      Name: Cost\n      Data: {cost}\n'
+                 f'    - MutagenObjectType: ScriptStringProperty\n      Name: Label\n      Data: {label}\n')
+        cond = ''
+        if g == 'Turret':     # no room in front: the blocked message (kept on the power), and no battery spent
+            cond = ('Conditions:\n- MutagenObjectType: ConditionFloat\n  CompareOperator: GreaterThanOrEqualTo\n  Data:\n'
+                    '    MutagenObjectType: GetVATSFrontAreaFreeConditionData\n  ComparisonValue: 48\n')
+        write('MagicEffects', f"FormKey: {b[gk]}\nEditorID: ZP_GadgetGate_{g}\nVirtualMachineAdapter:\n  Scripts:\n"
+                              f"  - Name: ZP_GadgetGateEffect\n    Properties:\n{props}Name:\n  TargetLanguage: English\n  Value: {label}\n" +
+                              (mdo.group(0) if mdo else '') +
+                              "Flags:\n- NoMagnitude\n- NoArea\n- NoDuration\n- Painless\nArchetype:\n  MutagenObjectType: MagicEffectArchetype\n"
+                              "  Type: Script\nCastType: FireAndForget\nDualCastScale: 1\nCastingSoundLevel: Silent\nSounds: []\n"
+                              f"Description:\n  TargetLanguage: English\n  Value: '{desc}'\n" + cond)
+        t = head + 'Effects:\n' + f"- BaseEffect: {b[gk]}\n  Data: {{}}\n" + ''.join(keep_on_power)
+        open(p[0], 'w', encoding='utf-8', newline='\r\n').write(t)
+
+    # --- Juggernaut Chassis: the Storm Atronach's shock cloak (in combat), harming only the player's enemies, with the
+    # player's Lightning Cloak look; armor and shock resistance. Size and Health: ZP_UtilityDroidEffect.
+    write('Spells', f"""FormKey: {b['jugcloakdmg']}
+EditorID: ZP_Prophecy_UtilityDroid_JuggernautCloakDamage
+Name:
+  TargetLanguage: English
+  Value: Juggernaut Chassis
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+CastType: Concentration
+TargetType: Aimed
+Effects:
+- BaseEffect: {CLOAK_DAMAGE_MGEF}
+  Data:
+    Magnitude: {DROID_VARIANT['JuggernautCloakDamage']}
+    Duration: 1
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: IsHostileToActorConditionData
+      TargetNpc: 000014:Skyrim.esm
+    ComparisonValue: 1
+""")
+    t = open(CLOAK_SRC, encoding='utf-8').read().replace('\r\n', '\n')
+    t = sub_once(t, r'^FormKey: .*$', f"FormKey: {b['jugcloak']}", 'cloak FormKey')
+    t = sub_once(t, r'^EditorID: .*$', 'EditorID: ZP_Prophecy_UtilityDroid_JuggernautCloak', 'cloak EditorID')
+    t = re.sub(r'^Version2: .*\n', '', t, flags=re.M)
+    t = sub_once(t, r'^  Association: 06445D:Skyrim\.esm$', f"  Association: {b['jugcloakdmg']}", 'cloak association')
+    t = sub_once(t, r'^(TaperWeight: .*\n)', r'\1HitShader: 10F9A6:Skyrim.esm\n', 'cloak hit shader')   # Lightning Cloak's look
+    t = sub_once(t, r'^(DualCastScale: .*\n)', r'HitEffectArt: 05B1BC:Skyrim.esm\n\1', 'cloak hit art')
+    t = sub_once(t, r'^Description:\n(?:  .*\n)*', "Description:\n  TargetLanguage: English\n  Value: ''\n", 'cloak description')
+    t = sub_once(t, r'^Name:\n(?:  .*\n)*', 'Name:\n  TargetLanguage: English\n  Value: Juggernaut Chassis\n', 'cloak name')
+    write('MagicEffects', t)
+    in_combat = ('  Conditions:\n  - MutagenObjectType: ConditionFloat\n    Data:\n      MutagenObjectType: IsInCombatConditionData\n'
+                 '    ComparisonValue: 1\n')
+    ability = lambda key, edid, name, effects: write('Spells', f"""FormKey: {b[key]}
+EditorID: {edid}
+Name:
+  TargetLanguage: English
+  Value: {name}
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Type: Ability
+CastType: ConstantEffect
+Effects:
+""" + effects)
+    ability('jugab', 'ZP_Prophecy_UtilityDroid_JuggernautAbility', 'Juggernaut Chassis',
+            f"- BaseEffect: {b['jugcloak']}\n  Data:\n    Magnitude: {DROID_VARIANT['JuggernautCloak']}\n" + in_combat +
+            f"- BaseEffect: {AB_RESIST_DAMAGE}\n  Data:\n    Magnitude: {DROID_VARIANT['JuggernautArmor']}\n"
+            f"- BaseEffect: {AB_RESIST_SHOCK}\n  Data:\n    Magnitude: {DROID_VARIANT['JuggernautResistShock']}\n")
+    # --- Silent Mender: enemies never detect it (the Invisibility actor value, held by a constant effect: no attack or
+    # activation breaks it as they break the Invisibility archetype). It does not fight: ZP_UtilityDroidEffect.
+    write('MagicEffects', f"""FormKey: {b['silentinvis']}
+EditorID: ZP_Prophecy_UtilityDroid_SilentInvisibility
+Name:
+  TargetLanguage: English
+  Value: Silent Mender
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- Recover
+- NoDuration
+- HideInUI
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Invisibility
+DualCastScale: 1
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''
+""")
+    ability('silentab', 'ZP_Prophecy_UtilityDroid_SilentAbility', 'Silent Mender',
+            f"- BaseEffect: {b['silentinvis']}\n  Data:\n    Magnitude: 1\n")
+    return b
+
+
+def sub_once(t, pat, rep, what):
+    t2, n = re.subn(pat, rep, t, count=1, flags=re.M)
+    assert n == 1, f'{what}: {pat}'
+    return t2
+
+
+def by_fk(ty, fk):
+    hit = glob.glob(os.path.join(ESP, ty, f'* - {fk.split(":")[0]}_*'))
+    assert len(hit) == 1, (ty, fk)
+    return hit[0]
+
+
+DAS_REF = os.path.join(REF, 'mods', 'DAStaffAnimation')   # the moveset's own plugin, serialized for reading (never loaded)
+XYN_RAW = os.path.join(REF, 'mods', '_raw', 'XynCloaks', 'Data')   # Xyn's Reworked Elemental Cloak Spells (Nexus 59946), extracted
+XYN_CLOAKS = {'cloakfire': 'fxfirecloak01.nif', 'cloakfrost': 'fxicecloak01.nif', 'cloakshock': 'FxShockCloak01.nif'}
+SORC_FROZEN_ORDER = ('sor1', 'cst1', 'cst2', 'sor2', 'cst3', 'sor3', 'cst4', 'sor10', 'sor4', 'sor5', 'cst5', 'sor6',
+                     'sor7', 'sor8', 'cst6', 'sor9')                                       # TREES order of 2026-10-27, never change
+SORC_RETIRED = ('sor1', 'sor2', 'sor10', 'sor7', 'sor9')   # 2026-12-11: out of the tree, IDs kept (never reuse), see Sorcery in TREES
+SORC_RETIRED_SPELLS = {'sor1': ('Blink Step', f'000E52:{SHVL}'), 'sor10': ('Water Globe (Drowning Orb)', f'000829:{K01}'),
+                       'sor7': ('Celestial Vortex (Gravity Well)', f'000827:{K01}')}   # what the retired talents granted (SORC_SPELLS)
+
+
+def bladestaff_dodge(key):
+    return f'{BLADESTAFF_DODGE_FIRST_ID + BLADESTAFF_DODGE.index(key):06X}:{MOD}'
+
+
+def bladestaff(key):
+    return f'{BLADESTAFF_FIRST_ID + BLADESTAFF.index(key):06X}:{MOD}'
+
+
+def write_bladestaff(write, nodeperk):
+    b = {k: bladestaff(k) for k in BLADESTAFF}
+    write('Keywords', f"FormKey: {b['kw']}\nEditorID: ZP_Bladestaff\nColor: '#00000000'\n")
+    write('Statics', f"""FormKey: {b['stat']}
+EditorID: ZP_Prophecy_ArcaneBladestaff1st
+ObjectBounds:
+  First: {BLADESTAFF_BOUNDS[0]}
+  Second: {BLADESTAFF_BOUNDS[1]}
+Model:
+  File: {BLADESTAFF_MESH_1ST}
+  Data: 0x020000000000000000000000
+MaxAngle: 50
+Unused: 0x000000
+""")
+    # Enderal's Steel Warhammer 019E7D (the warhammer the moveset wants: AnimationType TwoHandAxe) with the staff's
+    # mesh, bounds, name and keywords; Ebony material (the mesh's textures), WeapTypeWarhammer, VendorItemWeapon,
+    # WeapTypeMelee, ZP_Bladestaff
+    write('Weapons', f"""FormKey: {b['weap']}
+EditorID: ZP_Prophecy_ArcaneBladestaff
+ObjectBounds:
+  First: {BLADESTAFF_BOUNDS[0]}
+  Second: {BLADESTAFF_BOUNDS[1]}
+Name:
+  TargetLanguage: English
+  Value: Arcane Bladestaff
+Model:
+  File: {BLADESTAFF_MESH}
+  Data: 0x020000000000000000000000
+EquipmentType: 013F45:Skyrim.esm
+BlockBashImpact: 0193C7:Skyrim.esm
+AlternateBlockMaterial: 0E64A9:Skyrim.esm
+Keywords:
+- 01E71E:Skyrim.esm
+- 06D930:Skyrim.esm
+- 08F958:Skyrim.esm
+- 06727B:Skyrim.esm
+- {b['kw']}
+Description:
+  TargetLanguage: English
+  Value: A sorcerer's staff edged in ebony. Its blows carry the element it is attuned to.
+ImpactDataSet: 0E4CB0:Skyrim.esm
+FirstPersonModel: {b['stat']}
+AttackFailSound: 0E4CAC:Skyrim.esm
+EquipSound: 0E4F10:Skyrim.esm
+UnequipSound: 0E4F11:Skyrim.esm
+BasicStats:
+  Value: 600
+  Weight: 10
+  Damage: {BLADESTAFF_DAMAGE}
+Data:
+  AnimationType: TwoHandAxe
+  Unused: 0x000000
+  Speed: 0.8
+  Reach: 1.3
+  NumProjectiles: 1
+  AnimationAttackMult: 1
+  Unknown2: 1069547520
+  RumbleLeftMotorStrength: 0.5
+  RumbleRightMotorStrength: 1
+  RumbleDuration: 0.33
+  Unknown3: 0x000000000000000000000000
+  Skill: TwoHanded
+  Stagger: 1
+Critical:
+  Damage: 3
+  PercentMult: 1
+  Flags:
+  - OnDeath
+  Unused2: 0x000000
+DetectionSoundLevel: Loud
+""")
+    write('Globals', f"MutagenObjectType: GlobalShort\nFormKey: {b['glob']}\nEditorID: ZP_Prophecy_Bladestaff_Attunement\nData: 0\n")
+    btn = lambda s: f'- Text:\n    TargetLanguage: English\n    Value: {s}\n'
+    write('Messages', f"FormKey: {b['msg']}\nEditorID: ZP_Prophecy_Bladestaff_Menu\nDescription:\n  TargetLanguage: English\n"
+                      '  Value: Attune the bladestaff to which element?\nINAM: 0x00000000\nFlags:\n- MessageBox\nMenuButtons:\n' +
+                      ''.join(btn(e) for e in BLADESTAFF_ELEMENTS) + btn('None'))
+    write('Spells', f"""FormKey: {b['power']}
+EditorID: ZP_Prophecy_Bladestaff_AttunePower
+Name:
+  TargetLanguage: English
+  Value: Attune Bladestaff
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 025BEE:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Choose the element your Arcane Bladestaff carries.
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: LesserPower
+CastType: FireAndForget
+Effects:
+- BaseEffect: {b['powerme']}
+  Data: {{}}
+""")
+    write('MagicEffects', f"""FormKey: {b['powerme']}
+EditorID: ZP_Prophecy_Bladestaff_AttuneEffect
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZP_AttuneBladestaffEffect
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Menu
+      Object: {b['msg']}
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Attunement
+      Object: {b['glob']}
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NoStaminaPerk
+      Object: {b['perk']}
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FlamePerk
+      Object: {nodeperk['sor12']}
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FrostPerk
+      Object: {nodeperk['sor13']}
+    - MutagenObjectType: ScriptObjectProperty
+      Name: StormPerk
+      Object: {nodeperk['sor14']}
+Name:
+  TargetLanguage: English
+  Value: Attune Bladestaff
+Flags:
+- NoMagnitude
+- NoArea
+- NoDuration
+- HideInUI
+- Painless
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''
+""")
+    write('Perks', f"""FormKey: {b['perk']}
+EditorID: ZP_Prophecy_Bladestaff_NoStamina
+Name:
+  TargetLanguage: English
+  Value: Arcane Bladestaff
+NumRanks: 1
+Hidden: True
+Effects:
+- MutagenObjectType: PerkEntryPointModifyValue
+  Priority: 100
+  Conditions:
+  - RunOnTabIndex: 1
+    Conditions:
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: HasKeywordConditionData
+        Keyword: {b['kw']}
+      ComparisonValue: 1
+  EntryPoint: ModPowerAttackStamina
+  PerkConditionTabCount: 2
+  Modification: Multiply
+  Value: 0
+""")
+    print(f'Arcane Bladestaff: {len(BLADESTAFF)} records 0x{BLADESTAFF_FIRST_ID:03X}-0x{BLADESTAFF_FIRST_ID + len(BLADESTAFF) - 1:03X}')
+    write_bladestaff_dodge(write)
+
+
+XYN_DETACH = {'pstripshiteffects01'}   # the swirling ribbons (curator 2026-12-11: "remove the swirling strips from them")
+
+
+def xyn_without_strips(data, key):
+    """Xyn's cloak mesh with its strip particle system detached from its parent node (the block stays in the file, nothing
+    points at it: the tools/10 pattern); flash, sparks, fireball glow kept."""
+    sys.path.insert(0, os.path.join(REPO, 'src', 'StingAndRise', 'tools'))
+    import nifse
+    n = nifse.Nif(data)
+    assert n.tobytes() == data, (key, 'round trip')
+    node_types = ('NiNode', 'BSFadeNode', 'NiBillboardNode', 'BSValueNode', 'BSOrderedNode', 'NiSwitchNode')
+    gone = 0
+    for k in range(len(n.blocks)):
+        if n.btype(k) != 'BSStripParticleSystem':
+            continue
+        name = (n.string(struct.unpack_from('<i', n.blocks[k], 0)[0]) or '').lower()
+        if name not in XYN_DETACH:
+            continue
+        for p in range(len(n.blocks)):
+            if n.btype(p) in node_types:
+                o, kids = nifse.node_children(n.blocks[p])
+                if k in kids:
+                    n.blocks[p] = nifse.set_children(n.blocks[p], [-1 if c == k else c for c in kids])
+                    gone += 1
+    assert gone == len(XYN_DETACH), (key, gone)
+    return n.tobytes()
+
+
+def write_bladestaff_dodge(write):
+    """Shatter and reform (curator 2026-12-10): the moveset's step dodges carry $DASd, which its own ini cast as a
+    Dawnguard Mist Form copy (absent in Enderal). Ours: a self spell with Shatterveil's blue shatter shader (the glass
+    burst of Blink Step), its clear glass-body shader and Enderal's own Invisibility effect (_00E_A1_InvisibilityME 067239; Shatterveil's Dash Etherealize 000F39 is its DLL's dash) for 1 s, so the dodge reads
+    as the body bursting and re-forming where the step lands. Copies of the two Script-archetype effects (Shatterveil's
+    DLL keys on its own IDs; ours only carry the shaders); mapped by src/SorceryBladestaff/tools/01 at 0 Mana."""
+    d = {k: bladestaff_dodge(k) for k in BLADESTAFF_DODGE}
+    for key, edid, name, flags, shader in (('shatter', 'ZP_Prophecy_BladestaffDodgeShatter', 'Shatter', '- NoMagnitude\n- NoArea\n- HideInUI\n', '000E04:Shatterveil.esp'),
+                                           ('glass', 'ZP_Prophecy_BladestaffDodgeGlass', 'Glass', '- NoMagnitude\n- NoArea\n- FXPersist\n- HideInUI\n', '000E91:Shatterveil.esp')):
+        write('MagicEffects', f"""FormKey: {d[key]}
+EditorID: {edid}
+Name:
+  TargetLanguage: English
+  Value: {name}
+Flags:
+{flags}HitShader: {shader}
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+TargetType: Self
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''
+""")
+    write('Spells', f"""FormKey: {d['dodge']}
+EditorID: ZP_Prophecy_BladestaffDodge
+Name:
+  TargetLanguage: English
+  Value: Shatter Step
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+Type: Spell
+CastType: FireAndForget
+TargetType: Self
+CastDuration: 0
+Effects:
+- BaseEffect: {d['shatter']}
+  Data:
+    Duration: 1
+- BaseEffect: {d['glass']}
+  Data:
+    Duration: 1
+""")
+    # the vanishing: Enderal's own Invisibility (_00E_A1_InvisibilityME 067239) as our own copy WITHOUT its hit shader
+    # (InvisFXShaderRed 147203: a red cloud on every dodge, curator 2026-12-10), as its own spell the DLL casts after the
+    # shatter and again as the body re-forms
+    src = glob.glob(os.path.join(REF, 'base', 'Skyrim', 'MagicEffects', '* - 067239_Skyrim.esm.yaml'))
+    assert len(src) == 1, src
+    y = open(src[0], encoding='utf-8').read().replace('\r\n', '\n')
+    assert 'HitShader: 147203:Skyrim.esm\n' in y and 'EditorID: _00E_A1_InvisibilityME\n' in y
+    y = y.replace('FormKey: 067239:Skyrim.esm', f"FormKey: {d['veilfx']}", 1).replace('EditorID: _00E_A1_InvisibilityME', 'EditorID: ZP_Prophecy_BladestaffVeilFx', 1)
+    y = y.replace('HitShader: 147203:Skyrim.esm\n', '')
+    write('MagicEffects', y)
+    write('Spells', f"""FormKey: {d['veil']}
+EditorID: ZP_Prophecy_BladestaffVeil
+Name:
+  TargetLanguage: English
+  Value: Shatter Step Veil
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+Type: Spell
+CastType: FireAndForget
+TargetType: Self
+CastDuration: 0
+Effects:
+- BaseEffect: {d['veilfx']}
+  Data:
+    Duration: 1
+""")
+    # the trail (curator 2026-12-10: "a line of fire, like wall of fire / shock / frost"): the three wall hazards of the
+    # wall spells, copied without their damage spell, 3 s; the DLL lays them end to end along the roll
+    for key, fid, edid in (('trailfire', '08F3EE', 'FireBarrierHazard'), ('trailfrost', '08F3F4', 'FrostBarrierHazard01'),
+                           ('trailshock', '0591A5', 'ShockBarrierHazard')):
+        src = glob.glob(os.path.join(REF, 'base', 'Skyrim', 'Hazards', f'{edid} - {fid}_Skyrim.esm.yaml'))
+        assert len(src) == 1, src
+        y = open(src[0], encoding='utf-8').read().replace('\r\n', '\n')
+        assert re.search(r'^Spell: [0-9A-F]{6}:Skyrim\.esm\n', y, re.M) and 'Lifetime: 30\n' in y, src
+        y = y.replace(f'FormKey: {fid}:Skyrim.esm', f"FormKey: {d[key]}", 1).replace(f'EditorID: {edid}', f'EditorID: ZP_Prophecy_BladestaffTrail_{edid}', 1)
+        y = re.sub(r'^Spell: [0-9A-F]{6}:Skyrim\.esm\n', '', y, flags=re.M).replace('Lifetime: 30\n', 'Lifetime: 3\n')
+        write('Hazards', y)
+    # Starlight's own trail (curator 2026-12-10): Kittytail's Supernova ground fire (the nuke's burning star-fire hazard,
+    # _SS_FireHazardMegaExp, Supernova.esl is a master) without its damage spell, 3 s
+    src = glob.glob(os.path.join(REF, 'mods', 'ConstellationMagic', 'Hazards', '_SS_FireHazardMegaExp - 00082E_Supernova.esl.yaml'))
+    assert len(src) == 1, src
+    y = open(src[0], encoding='utf-8').read().replace('\r\n', '\n')
+    assert 'Spell: 08F3F1:Skyrim.esm\n' in y and 'Lifetime: 30\n' in y
+    y = y.replace('FormKey: 00082E:Supernova.esl', f"FormKey: {d['trailstar']}", 1).replace('EditorID: _SS_FireHazardMegaExp', 'EditorID: ZP_Prophecy_BladestaffTrail_Starfire', 1)
+    y = y.replace('Spell: 08F3F1:Skyrim.esm\n', '').replace('Lifetime: 30\n', 'Lifetime: 3\n')
+    write('Hazards', y)
+    # the cloak at the press (curator 2026-12-10 15:20, 'make the effects this'): Xyn's reworked cloak meshes as our own art
+    # objects on our own paths (the list's Flame/Frost/Lightning VFX Edit own the vanilla cloak paths), its textures on
+    # Xyn's own names; PERMISSIONS UNREAD (Nexus refused the fetch): check before shipping
+    for key, nif in XYN_CLOAKS.items():
+        src = os.path.join(XYN_RAW, 'meshes', 'magic', nif)
+        assert os.path.isfile(src), src
+        rel = os.path.join('meshes', 'zenderal', 'prophecy', 'bladestaff', key + '.nif')
+        dst = os.path.join(PATCH, 'assets', rel); os.makedirs(os.path.dirname(dst), exist_ok=True)
+        with open(dst, 'wb') as fh:
+            fh.write(xyn_without_strips(open(src, 'rb').read(), key))
+        write('ArtObjects', f"FormKey: {d[key]}\nEditorID: ZP_Prophecy_Bladestaff_{key.capitalize()}Art\nFormVersion: 44\nObjectBounds:\n"
+                            f"  First: -8, -8, -8\n  Second: 8, 8, 8\nModel:\n  File: {rel.replace(os.sep, chr(92))}\nType:\n- MagicHitEffect\n")
+    for root, _, files in os.walk(os.path.join(XYN_RAW, 'textures')):
+        for f in files:
+            src = os.path.join(root, f)
+            dst = os.path.join(PATCH, 'assets', os.path.relpath(src, XYN_RAW).lower())
+            os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copyfile(src, dst)
+    # the staff's own cloak spells (curator 15:30: 'it didn't change the staff effect cloaks'): the combos' power attack 5
+    # cast Enderal's cloak spells (EGO's winning records), whose effects wear the vanilla cloak art + the cloak hit SHADER (the
+    # screen-filling mist); copies of EGO's spell + the cloak effect with Xyn's art and no shader, cast by the overlay instead
+    for el, sid, mid in (('fire', '03AE9F', '1447E5'), ('frost', '03AEA2', '046235'), ('shock', '03AEA3', '03AEA1')):
+        for sub, fid, key in (('Spells', sid, 'spell' + el), ('MagicEffects', mid, 'mgef' + el)):
+            src = glob.glob(os.path.join(REF, 'mods', 'EGO', sub, f'* - {fid}_Skyrim.esm.yaml')) or \
+                  glob.glob(os.path.join(REF, 'base', 'Skyrim', sub, f'* - {fid}_Skyrim.esm.yaml'))
+            assert len(src) == 1, (fid, src)
+            y = open(src[0], encoding='utf-8').read().replace('\r\n', '\n')
+            y = re.sub(r'^FormKey: .*$', f'FormKey: {d[key]}', y, count=1, flags=re.M)
+            y = re.sub(r'^EditorID: (.*)$', lambda m: f'EditorID: ZP_Prophecy_Bladestaff_{m.group(1)}', y, count=1, flags=re.M)
+            if sub == 'Spells':
+                assert y.count(f'BaseEffect: {mid}:Skyrim.esm') == 1, fid
+                y = y.replace(f'BaseEffect: {mid}:Skyrim.esm', f"BaseEffect: {d['mgef' + el]}")
+            else:
+                assert re.search(r'^HitShader: .*\n', y, re.M) and re.search(r'^HitEffectArt: .*$', y, re.M), fid
+                y = re.sub(r'^HitShader: .*\n', '', y, flags=re.M)
+                y = re.sub(r'^HitEffectArt: .*$', f"HitEffectArt: {d['cloak' + el]}", y, flags=re.M)
+                # the cloak's aura spell (Association) is our own copy (2026-12-11: scaled by Elementalism in the DLL)
+                m = re.search(r'^  Association: ([0-9A-F]{6}):Skyrim\.esm$', y, re.M); assert m, (fid, 'no aura spell')
+                aura = bladestaff_spell('aura' + el)
+                y = y.replace(m.group(0), f'  Association: {aura}')
+                asrc = glob.glob(os.path.join(REF, 'mods', 'EGO', 'Spells', f'* - {m.group(1)}_Skyrim.esm.yaml')) or \
+                       glob.glob(os.path.join(REF, 'base', 'Skyrim', 'Spells', f'* - {m.group(1)}_Skyrim.esm.yaml'))
+                assert len(asrc) == 1, (m.group(1), asrc)
+                ay = open(asrc[0], encoding='utf-8').read().replace('\r\n', '\n')
+                ay = re.sub(r'^FormKey: .*$', f'FormKey: {aura}', ay, count=1, flags=re.M)
+                ay = re.sub(r'^EditorID: (.*)$', lambda mm: f'EditorID: ZP_Prophecy_Bladestaff_{mm.group(1)}', ay, count=1, flags=re.M)
+                write('Spells', ay)
+            write(sub, y)
+    # the moveset's own dodge look (curator 2026-12-11: "get the bladestaff's original dodge effects"): its plugin's Dodge
+    # lesser power = Invisibility under a copy of Dawnguard's vampire Mist Form shader (inky smoke; every texture it names
+    # is in Enderal's archives) + a Light effect with the steam shader and the dwarven-sphere art; copied verbatim as our
+    # records, the DLL casts the spell at each TK roll (the 'veil'). Its effects carry no duration: 1 s here
+    das = {'mistshader': ('EffectShaders', 'DLC1VampireMistformDUPLICATE001 - 00081F'), 'mistinvis': ('MagicEffects', 'Dodge - 000821'),
+           'mistlight': ('MagicEffects', 'DodgeEffect - 000820'), 'mistspell': ('Spells', 'Dodge - 000822')}
+    for key, (sub, stem) in das.items():
+        src = os.path.join(DAS_REF, sub, f'{stem}_DAstaffAnimation.esp.yaml')
+        assert os.path.isfile(src), src
+        y = open(src, encoding='utf-8').read().replace('\r\n', '\n')
+        y = re.sub(r'^FormKey: .*$', f'FormKey: {d[key]}', y, count=1, flags=re.M)
+        y = re.sub(r'^EditorID: (.*)$', lambda m: f'EditorID: ZP_Prophecy_BladestaffMist_{m.group(1)}', y, count=1, flags=re.M)
+        y = y.replace('00081F:DAstaffAnimation.esp', d['mistshader']).replace('000821:DAstaffAnimation.esp', d['mistinvis'])
+        y = y.replace('000820:DAstaffAnimation.esp', d['mistlight'])
+        assert 'DAstaffAnimation.esp' not in y, (key, 'a reference into the moveset plugin survived')
+        if sub == 'Spells':
+            assert y.count('  Data: {}') == 2, key
+            # Duration is an integer (Mutagen refuses 0.5): 1 s here, the DLL dispels it after `veilSeconds` 0.5 (with the 0.15 s
+            # veil delay and the engine's fade back in, a full second left the body unseen ~0.5 s past the roll; curator 2026-12-11)
+            y = y.replace('  Data: {}', '  Data:\n    Duration: 1').replace('Type: LesserPower\n', '')
+            y = re.sub(r'^EquipmentType: .*\n', '', y, flags=re.M)
+        write(sub, y)
+    # Winter Skin's blizzard (curator 2026-12-11: "remove the camera shake from the Blizzard spell"): _60E_FS_Mystical_Blizzard's
+    # hazard effect fires BlizzardForceExplosion (Force 100, an image-space modifier within 1760 units = the shake) every tick
+    # and puts MAGFrostExpImod's radial blur on the caster; its freeze effect coats the caster in the frost-cloak white mist
+    # shader. Copies: the explosion without modifier / force / IS radius, the effects without the modifier and the shader
+    b = {k: bladestaff_spell(k) for k in BLADESTAFF_SPELLS}
+    for key, sub, fid in (('blizzard', 'Spells', '07E8E4'), ('blizzardhaz', 'MagicEffects', '0B79FE'),
+                          ('blizzardfreeze', 'MagicEffects', '0F3936'), ('blizzardexp', 'Explosions', '0B7A05'),
+                          ('blizzardhazd', 'Hazards', '0B7A04'), ('blizzardhazspell', 'Spells', '0B7A02')):
+        src = glob.glob(os.path.join(REF, 'mods', 'EGO', sub, f'* - {fid}_Skyrim.esm.yaml')) or \
+              glob.glob(os.path.join(REF, 'base', 'Skyrim', sub, f'* - {fid}_Skyrim.esm.yaml'))
+        assert len(src) == 1, (fid, src)
+        y = open(src[0], encoding='utf-8').read().replace('\r\n', '\n')
+        y = re.sub(r'^FormKey: .*$', f'FormKey: {b[key]}', y, count=1, flags=re.M)
+        y = re.sub(r'^EditorID: (.*)$', lambda m: f'EditorID: ZP_Prophecy_Bladestaff_{m.group(1)}', y, count=1, flags=re.M)
+        if key == 'blizzard':
+            assert y.count('BaseEffect: 0B79FE:Skyrim.esm') == 1 and y.count('BaseEffect: 0F3936:Skyrim.esm') == 1, fid
+            y = y.replace('BaseEffect: 0B79FE:Skyrim.esm', f"BaseEffect: {b['blizzardhaz']}").replace('BaseEffect: 0F3936:Skyrim.esm', f"BaseEffect: {b['blizzardfreeze']}")
+        elif key == 'blizzardhaz':
+            y, n = re.subn(r'^ImageSpaceModifier: .*\n', '', y, flags=re.M); assert n == 1, fid
+            # 2026-12-11 14:20 (curator, full Mana: "the animation plays as though it casts it, but it doesn't"): the effect is
+            # NoRecast with a 30 s duration, so a second blizzard inside the first's 30 s is dropped by the engine (4 of the
+            # 8 casts in the 14:05 log) and the first storm stays where it was cast. Recastable: every finisher raises a storm
+            y, n = re.subn(r'^- NoRecast\n', '', y, flags=re.M); assert n == 1, fid
+            y, n = re.subn(r'^Explosion: .*$', f"Explosion: {b['blizzardexp']}", y, flags=re.M); assert n == 1, fid
+            # 2026-12-11 14:05 (recording 13:58: radial blur + shake every ~0.65 s, the first two fixes changed nothing): the
+            # effect's `magicPlaceActivatorScript` places ITS `ExplosionRef` property - the ORIGINAL BlizzardForceExplosion -
+            # every 0.65 s, never the record's Explosion field. The property goes to our copy too
+            y, n = re.subn(r'^(      Object: )0B7A05:Skyrim\.esm$', lambda m: m.group(1) + b['blizzardexp'], y, flags=re.M); assert n == 1, fid
+            assert '0B7A05:Skyrim.esm' not in y, fid
+            y, n = re.subn(r'^  Association: 0B7A04:Skyrim\.esm$', f"  Association: {b['blizzardhazd']}", y, flags=re.M); assert n == 1, fid
+        elif key == 'blizzardhazd':
+            y, n = re.subn(r'^Spell: 0B7A02:Skyrim\.esm$', f"Spell: {b['blizzardhazspell']}", y, flags=re.M); assert n == 1, fid
+        elif key == 'blizzardhazspell':
+            pass   # verbatim: the DLL scales its damage
+        elif key == 'blizzardfreeze':
+            y, n = re.subn(r'^HitShader: .*\n', '', y, flags=re.M); assert n == 1, fid
+        else:
+            y, n = re.subn(r'^ImageSpaceModifier: .*\n', '', y, flags=re.M); assert n == 1, fid
+            y, n = re.subn(r'^Force: .*$', 'Force: 0', y, flags=re.M); assert n == 1, fid
+            y, n = re.subn(r'^ISRadius: .*$', 'ISRadius: 0', y, flags=re.M); assert n == 1, fid
+            # 2026-12-11 13:50 (curator: blur + camera shake still there after the modifier/force went): the engine shakes the
+            # camera for ANY explosion that has a sound: SkyrimSE 1.7.104 function 43869 (the start step Explosion::Update
+            # 43836 runs once) plays Sound1/Sound2 and, if either handle is valid, calls ShakeCamera(17.18 x radius) - here
+            # 1000 - every hazard tick (disassembled). No sound on the copy = no shake; the hazard's own storm loop 01995C stays
+            y, n = re.subn(r'^Sound[12]: .*\n', '', y, flags=re.M); assert n == 1, fid
+        write(sub, y)
+    # the storm bolts on the chain's beam (BLADESTAFF_SPARKS)
+    sp = {k: bladestaff_spark(k) for k in BLADESTAFF_SPARKS}
+    # spark1 (every storm light swing) is Enderal's RANK-0 Blazing Spark NPC 02DD29 (21 + half to Magicka), the ID the moveset's own
+    # ini names for $DASs1, in step with the fire swing's Firebolt 20 and the frost swing's Ice Spike 15; the rank-1 spell (37) that
+    # stood here until 2026-12-11 14:30 made the storm swings hit twice as hard (curator). spark2 47 = the fire/frost fifth swings
+    for key, sub, fid, plugin in (('sparkme', 'MagicEffects', '01CEA8', 'Skyrim.esm'), ('spark1', 'Spells', '02DD29', 'Skyrim.esm'),
+                                  ('spark2', 'Spells', '00DB66', FS_ESM), ('spark5', 'Spells', '00DB6A', FS_ESM)):
+        src = glob.glob(os.path.join(REF, 'mods', 'EGO', sub, f'* - {fid}_{plugin}.yaml')) or \
+              glob.glob(os.path.join(REF, 'base', 'EnderalFS' if plugin == FS_ESM else 'Skyrim', sub, f'* - {fid}_{plugin}.yaml'))
+        assert len(src) == 1, (fid, src)
+        y = open(src[0], encoding='utf-8').read().replace('\r\n', '\n')
+        y = re.sub(r'^FormKey: .*$', f'FormKey: {sp[key]}', y, count=1, flags=re.M)
+        y = re.sub(r'^EditorID: (.*)$', lambda m: f'EditorID: ZP_Prophecy_Bladestaff_{m.group(1)}', y, count=1, flags=re.M)
+        if key == 'sparkme':
+            y, n = re.subn(r'^Projectile: 058E9C:Skyrim\.esm$', 'Projectile: 0A9D92:Skyrim.esm', y, flags=re.M); assert n == 1, fid
+        else:
+            y, n = re.subn(r'^- BaseEffect: 01CEA8:Skyrim\.esm$', f"- BaseEffect: {sp['sparkme']}", y, flags=re.M); assert n == 1, fid
+        write(sub, y)
+    # Starlight's Supernova explosions are the pack's own (curator 2026-12-11 07:25: "just restore Starlight to its intended
+    # effects"): the smoke-free mesh copies (tools/10) and an override of its four explosions without their 3 s screen blur
+    # (built 07:22) were both withdrawn the same morning. Nothing of ours touches the pack's impact chain now
+    print(f"Bladestaff dodge: 22 records 0x{BLADESTAFF_DODGE_FIRST_ID:03X}+ (Shatter Step, Veil, 4 trails, 3 Xyn cloak arts, 3 cloak spells, the moveset's mist dodge)")
+
 
 
 def smite_empowered(key):
@@ -5948,8 +8080,10 @@ def write_menu(nodes, nodeperk, write, grants):
     # capstones need level 30 (curator 2026-10-25): the talent after each tree's W2 stat talent
     caps = {n for n in order if nodes[n][5] and nodes[n][5][0] in {w2[0] for _, _, w2 in STAT_NODES.values()} | HAND_W2}
     caps |= EXTRA_CAPSTONES
-    assert len(caps) == len(TREES) + len(EXTRA_CAPSTONES), ('capstones', sorted(caps))
+    assert len(caps) == len(TREES) - len(NO_WOVEN_CAPSTONE) + len(EXTRA_CAPSTONES), ('capstones', sorted(caps))
     levelreq = [CAPSTONE_LEVEL if n in caps else 0 for n in order]
+    assert all(RIVALS.get(b) == a for a, b in RIVALS.items()), 'RIVALS must pair both ways'
+    rival = [pos[RIVALS[n]] if n in RIVALS else -1 for n in order]
     pa = [pos[nodes[n][5][0]] if nodes[n][5] else -1 for n in order]
     pb = [pos[nodes[n][5][1]] if len(nodes[n][5]) > 1 else -1 for n in order]
     objs = lambda fks: ''.join(f"      - Name: ''\n        Object: {fk}\n" for fk in fks)
@@ -5961,6 +8095,8 @@ def write_menu(nodes, nodeperk, write, grants):
     write('Globals', f'MutagenObjectType: GlobalShort\nFormKey: 000809:{MOD}\nEditorID: ZP_ProphecyPointsEarned\nData: 0\n')
     pw_i, pw_s = perk_powers(ESP, [nodeperk[n] for n in order])
     for nid, form in grants.items():             # extra forms granted like the powers (a Shout needs this; none today)
+        if nid not in pos:                           # a retired talent's grant (SORC_RETIRED): nothing to teach
+            continue
         pw_i.append(pos[nid]); pw_s.append(form)
     print('powers granted by the menu:', pw_s)
     gift_i, gift_s = gift_props(ESP, pos)
@@ -5974,7 +8110,7 @@ def write_menu(nodes, nodeperk, write, grants):
     # buttons: the trees, then Respec (index = number of trees), then Cancel (ZP_ProphecyMenu.OnUpdate reads them so)
     write('Messages', f'FormKey: 00080D:{MOD}\nEditorID: ZP_ProphecyMenu\nDescription:\n  TargetLanguage: English\n'
                       '  Value: Which prophecy will you read?\nINAM: 0x00000000\nFlags:\n- MessageBox\nMenuButtons:\n' +
-                      ''.join(btn(t) for t, _, _ in TREES) + btn('Respec') + btn('Cancel'))
+                      ''.join(btn(TREE_DISPLAY.get(t, t)) for t, _, _ in TREES) + btn('Respec') + btn('Cancel'))
     # the respec confirm box (curator 2026-11-09): button 0 = yes
     for p in glob.glob(os.path.join(ESP, 'Messages', f'* - {RESPEC_MSG:06X}_*')): os.remove(p)
     write('Messages', f'FormKey: {RESPEC_MSG:06X}:{MOD}\nEditorID: ZP_ProphecyRespecConfirm\nDescription:\n  TargetLanguage: English\n'
@@ -5993,7 +8129,8 @@ def write_menu(nodes, nodeperk, write, grants):
               '    - MutagenObjectType: ScriptIntListProperty\n      Name: TreeStart\n      Data:\n' + ints(starts) +
               '    - MutagenObjectType: ScriptIntListProperty\n      Name: GiftPerk\n      Data:\n' + ints(gift_i) +
               '    - MutagenObjectType: ScriptObjectListProperty\n      Name: GiftItem\n      Objects:\n' + objs(gift_s) +
-              '    - MutagenObjectType: ScriptIntListProperty\n      Name: LevelReq\n      Data:\n' + ints(levelreq))
+              '    - MutagenObjectType: ScriptIntListProperty\n      Name: LevelReq\n      Data:\n' + ints(levelreq) +
+              '    - MutagenObjectType: ScriptIntListProperty\n      Name: Rival\n      Data:\n' + ints(rival))
     write('Quests',
           f'FormKey: 000807:{MOD}\nEditorID: ZP_ProphecyInit\nVirtualMachineAdapter:\n  Scripts:\n'
           '  - Name: ZP_ProphecyInit\n    Properties:\n' + prop('ZP_ProphecyPower', f'000805:{MOD}') +

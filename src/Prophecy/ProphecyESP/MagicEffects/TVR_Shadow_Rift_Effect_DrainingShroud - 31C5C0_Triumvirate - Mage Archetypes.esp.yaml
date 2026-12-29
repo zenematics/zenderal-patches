@@ -33,4 +33,4 @@ Sounds:
   Sound: 025D9B:Triumvirate - Mage Archetypes.esp
 Description:
   TargetLanguage: English
-  Value: Absorbs <mag> points of Health per second from nearby enemies for <dur> seconds. Every <4> seconds of draining an enemy builds 1 Darkness.
+  Value: Absorbs <mag> points of Health per second from nearby enemies while you are in combat, for <dur> seconds. Every <4> seconds of draining an enemy builds 1 Darkness.

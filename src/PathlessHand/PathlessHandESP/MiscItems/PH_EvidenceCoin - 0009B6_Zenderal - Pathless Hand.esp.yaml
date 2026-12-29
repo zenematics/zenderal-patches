@@ -5,5 +5,7 @@ Name:
   Value: 'Rhalâta Blood Coin'
 Model:
   File: Enderal\TESA\ResourceKit\Clutter\Ayleid\AyleidCoin01.nif
+Keywords:
+- 0FF9FB:Skyrim.esm
 Value: 0
 Weight: 0.5

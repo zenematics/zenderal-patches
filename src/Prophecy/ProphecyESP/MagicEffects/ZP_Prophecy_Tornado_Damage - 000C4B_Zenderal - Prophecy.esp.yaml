@@ -1,0 +1,24 @@
+FormKey: 000C4B:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Tornado_Damage
+Name:
+  TargetLanguage: English
+  Value: Tornado
+MenuDisplayObject: 000879:Aero.esl
+ResistValue: DamageResist
+Keywords:
+- 000C6A:Zenderal - Prophecy.esp
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: TargetActor
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: '<mag> physical damage.'

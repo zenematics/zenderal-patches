@@ -1,0 +1,25 @@
+FormKey: 000BE6:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Landmine_Proj
+Version2: 3
+ObjectBounds:
+  First: -15, -16, -8
+  Second: 15, 17, 14
+Name:
+  TargetLanguage: English
+  Value: Landmine
+Model:
+  File: Zenderal\Prophecy\Landmine.nif
+  Data: 0x020000000000000000000000
+Flags:
+- Explosion
+Type: Missile
+Gravity: 0.7
+Speed: 1000
+Range: 60000
+Explosion: 000BE7:Zenderal - Prophecy.esp
+FadeDuration: 5
+ImpactForce: 1
+CollisionRadius: 0.5
+RelaunchInterval: 0.25
+MuzzleFlashModel: ''
+SoundLevel: 2

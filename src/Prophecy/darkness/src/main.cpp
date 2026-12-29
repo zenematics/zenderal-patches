@@ -58,6 +58,10 @@ namespace
 		double             nightbladeFraction{ 0.5 };
 		double             nightbladePerPoint{ 15.0 };
 		int                nightbladeRefund{ 0 };
+		// 1.8.0 (2026-12-27): Shadow Clone - the player's weapon hit on the dashed-to enemy within cloneWindow s of a crouched
+		// dash sends the mod event ZP_ShadowCloneHit (sender = the enemy) to the Shadow Clone ability's script (0 = off)
+		double             cloneWindow{ 0.0 };
+		bool               cloneSneakOnly{ true };
 		double             nightbladeWindow{ 8.0 };
 		bool               nightbladeFullOnly{ false };   // 1.4.2: a dash needs a full meter (the proc's effects are gated the same)
 		RE::BGSArtObject*  dashArt{ nullptr };            // 1.5.1: the buff's art on the player for dashArtSeconds on each dash
@@ -170,6 +174,9 @@ namespace
 			}
 			c.nightbladeRefund = nb.value("refund", 0);
 			c.nightbladeWindow = nb.value("window", 8.0);
+			c.cloneWindow = nb.value("cloneWindow", 0.0);   // 1.8.0
+			c.cloneSneakOnly = nb.value("cloneSneakOnly", true);
+			SKSE::log::info("Shadow Clone: {}", c.cloneWindow > 0.0 ? fmt::format("a weapon hit on the dashed-to enemy within {:.1f} s of a {}dash sends ZP_ShadowCloneHit", c.cloneWindow, c.cloneSneakOnly ? "crouched " : "") : "off");
 			c.nightbladeFullOnly = nb.value("fullOnly", false);
 			if (nb.contains("dashArt")) {
 				c.dashArt = Lookup<RE::BGSArtObject>(nb["dashArtPlugin"].get<std::string>(), nb["dashArt"], "Nightblade dash art");
@@ -398,6 +405,23 @@ namespace
 	// open it again, at most once a second, outside loading screens
 	Clock::time_point g_meterReopenAt{};
 
+	// Zenderal: Ultimate Immersion Toggle hides the HUD by setting "HUD Menu" _root._alpha to 0 (its Papyrus script names
+	// the menus it knows; ours is not one of them). Follow it, as CastingBarAE does.
+	bool HudHidden()
+	{
+		auto* ui = RE::UI::GetSingleton();
+		if (!ui) {
+			return false;
+		}
+		if (auto hud = ui->GetMenu(RE::HUDMenu::MENU_NAME); hud && hud->uiMovie) {
+			RE::GFxValue alpha;
+			if (hud->uiMovie->GetVariable(&alpha, "_root._alpha") && alpha.IsNumber() && alpha.GetNumber() <= 0.0) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	void MeterKeepOpen()
 	{
 		auto* ui = RE::UI::GetSingleton();
@@ -562,6 +586,12 @@ namespace
 	// 1.4.0: the enemy last dashed to and when (the kill refund)
 	RE::FormID        g_dashTarget{ 0 };
 	Clock::time_point g_dashAt{};
+	// 1.8.0: the Shadow Clone's dash (a real, spent dash), whether it was crouched, and whether its hit was sent
+	RE::FormID        g_cloneTarget{ 0 };
+	Clock::time_point g_cloneDashAt{};
+	bool              g_cloneSneak{ false };
+	bool              g_cloneSent{ true };
+	Clock::time_point g_lastSneakAt{};   // the tick's last sight of the player sneaking (a power attack may stand them up)
 
 	// Draining Shroud: its cloak re-applies the absorb about once a second per enemy - one tick per target per window
 	std::map<RE::FormID, Clock::time_point> g_shroudHits;
@@ -611,7 +641,28 @@ namespace
 				return RE::BSEventNotifyControl::kContinue;
 			}
 			auto* target = a_event->target->As<RE::Actor>();
-			if (!target || target->IsDead()) {
+			if (!target) {
+				return RE::BSEventNotifyControl::kContinue;
+			}
+			// 1.8.0: the Shadow Clone's trigger - the player's weapon blow on the enemy the (crouched) dash reached
+			if (c.cloneWindow > 0.0 && !g_cloneSent && g_cloneTarget && target->GetFormID() == g_cloneTarget) {
+				const double since = Seconds(Clock::now() - g_cloneDashAt);
+				auto* src = RE::TESForm::LookupByID(a_event->source);
+				const bool weapon = src && src->Is(RE::FormType::Weapon);
+				const bool bash = a_event->flags.any(RE::TESHitEvent::Flag::kBashAttack);
+				const bool blocked = a_event->flags.any(RE::TESHitEvent::Flag::kHitBlocked);
+				if (since > c.cloneWindow) {
+					g_cloneSent = true;
+					SKSE::log::info("Shadow Clone: hit on {:08X} {:.1f} s after the dash - past the window", target->GetFormID(), since);
+				} else if (weapon && !bash && !blocked) {
+					g_cloneSent = true;
+					SKSE::ModCallbackEvent ev{ "ZP_ShadowCloneHit", "", target->IsDead() ? 1.0f : 0.0f, target };
+					SKSE::GetModCallbackEventSource()->SendEvent(&ev);
+					SKSE::log::info("Shadow Clone: {} hit on {:08X} {:.1f} s after the dash{} - ZP_ShadowCloneHit sent",
+						src->GetName(), target->GetFormID(), since, target->IsDead() ? ", dead" : "");
+				}
+			}
+			if (target->IsDead()) {
 				return RE::BSEventNotifyControl::kContinue;
 			}
 			if (c.shroudProc && a_event->source == c.shroudProc) {
@@ -650,6 +701,15 @@ namespace
 			}
 			SetDarkness(g_dark - spend, "Nightblade");
 			DashFx();   // 1.5.1
+			if (c.cloneWindow > 0.0) {   // 1.8.0: a real dash - the Shadow Clone waits for the blow
+				auto* pl = Player();
+				const bool sneak = pl && (pl->IsSneaking() || Seconds(now - g_lastSneakAt) < 1.5);
+				g_cloneTarget = target->GetFormID();
+				g_cloneDashAt = now;
+				g_cloneSneak = sneak;
+				g_cloneSent = c.cloneSneakOnly && !sneak;   // not crouched: nothing to send
+				SKSE::log::info("Shadow Clone: dash on {:08X} {}", target->GetFormID(), g_cloneSent ? "not crouched - no shadow" : "crouched - waiting for the blow");
+			}
 			if (!c.nightbladeDamage) {
 				SKSE::log::info("Nightblade: dash on {:08X} spent {} Darkness", target->GetFormID(), spend);
 				return RE::BSEventNotifyControl::kContinue;
@@ -663,6 +723,36 @@ namespace
 	};
 
 	// 1.4.0: the dashed-to enemy dies by the player's hand within the window - Darkness back
+	// 1.7.0 (2026-12-26): Papyrus adds Darkness through the mod event "ZP_DarknessAdd" (numArg = points, negative takes):
+	// Shadow Clone's refund when the clones find the enemy already dead (ZP_ShadowCloneEffect)
+	class ModEventSink : public RE::BSTEventSink<SKSE::ModCallbackEvent>
+	{
+	public:
+		static ModEventSink* Get()
+		{
+			static ModEventSink sink;
+			return &sink;
+		}
+
+		RE::BSEventNotifyControl ProcessEvent(const SKSE::ModCallbackEvent* a_event, RE::BSTEventSource<SKSE::ModCallbackEvent>*) override
+		{
+			if (!a_event || !a_event->eventName.c_str() || std::string_view(a_event->eventName.c_str()) != "ZP_DarknessAdd") {
+				return RE::BSEventNotifyControl::kContinue;
+			}
+			const float arg = a_event->numArg;
+			const int add = static_cast<int>(arg + (arg >= 0.0f ? 0.5f : -0.5f));
+			if (add == 0 || !Active()) {
+				return RE::BSEventNotifyControl::kContinue;
+			}
+			const int before = g_dark;
+			SKSE::GetTaskInterface()->AddTask([add, before] {
+				SetDarkness(std::clamp(g_dark + add, 0, g_cfg.max), "ZP_DarknessAdd");
+				SKSE::log::info("ZP_DarknessAdd {:+d}: Darkness {} -> {}", add, before, g_dark);
+			});
+			return RE::BSEventNotifyControl::kContinue;
+		}
+	};
+
 	class DeathSink : public RE::BSTEventSink<RE::TESDeathEvent>
 	{
 	public:
@@ -818,6 +908,9 @@ namespace
 	void Tick()
 	{
 		auto* player = Player();
+		if (player && player->IsSneaking()) {
+			g_lastSneakAt = Clock::now();   // 1.8.0
+		}
 		const bool paused = RE::UI::GetSingleton()->GameIsPaused();
 		MeterKeepOpen();
 		if (auto view = MeterView()) {
@@ -829,7 +922,7 @@ namespace
 				MeterCall("main.doHide");
 				g_meterShown = false;
 			}
-			view->SetVisible(!paused);
+			view->SetVisible(!paused && !HudHidden());   // hidden with the HUD too (1.6.1, Ultimate Immersion Toggle)
 		}
 		const auto now = Clock::now();
 		const double dt = std::min(Seconds(now - g_lastTick), 1.0);
@@ -890,6 +983,7 @@ namespace
 			RE::ScriptEventSourceHolder::GetSingleton()->AddEventSink<RE::TESSpellCastEvent>(CastSink::Get());
 			RE::ScriptEventSourceHolder::GetSingleton()->AddEventSink<RE::TESHitEvent>(HitSink::Get());
 			RE::ScriptEventSourceHolder::GetSingleton()->AddEventSink<RE::TESDeathEvent>(DeathSink::Get());
+			SKSE::GetModCallbackEventSource()->AddEventSink(ModEventSink::Get());   // 1.7.0
 			if (std::filesystem::exists("Data/Interface/oxygenMeter2.swf")) {
 				RE::UI::GetSingleton()->Register(kMeterMenu, DarknessMeter::Create);
 				g_meterRegistered = true;
@@ -927,7 +1021,7 @@ namespace
 SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse);
-	SKSE::log::info("ZenProphecyDarkness 1.6.0 loading, runtime {}", REL::Module::get().version().string());
+	SKSE::log::info("ZenProphecyDarkness 1.8.0 loading, runtime {}", REL::Module::get().version().string());
 	REL::Relocation<std::uintptr_t> spellVtbl{ RE::VTABLE_SpellItem[0] };
 	AdjustCost::func = spellVtbl.write_vfunc(0x63, AdjustCost::thunk);
 	REL::Relocation<std::uintptr_t> casterVtbl{ RE::VTABLE_ActorMagicCaster[0] };

@@ -1,0 +1,17 @@
+FormKey: 000C1B:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_FullMoon_CooldownEffect
+Name:
+  TargetLanguage: English
+  Value: Full Moon
+Flags:
+- Recover
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: "Full Moon can be used again in <dur> seconds."

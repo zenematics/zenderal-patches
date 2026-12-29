@@ -40,6 +40,51 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptIntProperty
       Name: ScavengeCount
       Data: 1
+    - MutagenObjectType: ScriptObjectProperty
+      Name: JuggernautPerk
+      Object: 000BDC:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SilentPerk
+      Object: 000BDD:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: JuggernautAbility
+      Object: 000BD7:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SilentAbility
+      Object: 000BDA:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptFloatProperty
+      Name: JuggernautScale
+      Data: 3.0
+    - MutagenObjectType: ScriptFloatProperty
+      Name: JuggernautHealthMult
+      Data: 3.0
+    - MutagenObjectType: ScriptFloatProperty
+      Name: SilentHealMult
+      Data: 2.0
+    - MutagenObjectType: ScriptIntProperty
+      Name: VariantHealInterval
+      Data: 2
+    - MutagenObjectType: ScriptObjectProperty
+      Name: JuggernautNova
+      Object: 00093D:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: JuggernautChain
+      Object: 000B86:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ChainSource
+      Object: 0B79FF:Skyrim.esm
+    - MutagenObjectType: ScriptIntProperty
+      Name: NovaEvery
+      Data: 10
+    - MutagenObjectType: ScriptFloatProperty
+      Name: NovaRadius
+      Data: 300.0
+    - MutagenObjectType: ScriptIntProperty
+      Name: ChainEvery
+      Data: 6
+    - MutagenObjectType: ScriptFloatProperty
+      Name: ChainRange
+      Data: 2000.0
 Name:
   TargetLanguage: English
   Value: Utility Droid

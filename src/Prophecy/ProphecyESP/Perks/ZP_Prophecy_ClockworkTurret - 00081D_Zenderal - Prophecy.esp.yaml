@@ -5,7 +5,7 @@ Name:
   Value: 'Clockwork Turret'
 Description:
   TargetLanguage: English
-  Value: 'You can build Clockwork Turrets at a forge, and you receive one when you learn this. The "Clockwork Turret" power deploys it for 30 seconds: it turns and fires at your target, or the nearest enemy in combat, dealing damage equal to 30% of your Handicraft skill.'
+  Value: 'Grants the "Clockwork Turret" power: on a full Gadget Battery, deploy a Clockwork Turret for 30 seconds, for the whole battery. It turns and fires at your target, or the nearest enemy in combat, dealing damage equal to 30% of your Handicraft skill.'
 Conditions:
 - MutagenObjectType: ConditionFloat
   Flags:

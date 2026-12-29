@@ -23,6 +23,7 @@ Int[] Property TreeStart Auto       ; one entry per tree + a final total
 Int[] Property GiftPerk Auto        ; perk index -> GiftItem, handed out once per save
 Form[] Property GiftItem Auto
 Int[] Property LevelReq Auto        ; per perk: the player level it needs (capstones: 30, curator 2026-10-25), 0 for none
+Int[] Property Rival Auto           ; per perk: the index of the talent it excludes (learn one or the other), -1 for none
 Bool[] giftDone
 Int Property LevelsPerPoint = 5 Auto
 Int Property MaxPoints = 30 Auto   ; unused: saves keep the value they started with (20), see PointsDueAt
@@ -57,6 +58,15 @@ Function Refresh(Perk[] akPerks, String[] asDescriptions, String[] asImages, Int
 		Debug.Trace("Prophecy: talent arrays truncated - Perks " + Perks.Length + ", Descriptions " + Descriptions.Length + ", ParentA " + ParentA.Length + ", LevelReq " + LevelReq.Length + ", expected " + total, 2)
 		Debug.MessageBox("Prophecy: the talent list was cut short (" + Perks.Length + " of " + total + "). Please report this.")
 	EndIf
+EndFunction
+
+; The pick-one pairs (2026-12-11: the Utility Droid's Juggernaut Chassis / Silent Mender), passed by the Prophecy power
+; after Refresh like the other arrays, so existing saves get them. Kept out of Refresh's signature on purpose.
+Function SetRivals(Int[] aiRival)
+	If busy
+		Return
+	EndIf
+	Rival = aiRival
 EndFunction
 
 ; New saves listen for level-ups from the start. Saves older than the prompts are hooked by ZP_ProphecyLevelWatch
@@ -329,6 +339,8 @@ Function ShowTree(Int tree)
 			String title = Perks[idx].GetName()
 			If player.HasPerk(Perks[idx])
 				title = title + " - Learned"
+			ElseIf RivalLearned(idx) >= 0
+				title = title + " - Not chosen"
 			ElseIf player.GetLevel() < LevelNeeded(idx)
 				title = title + " - Level " + LevelNeeded(idx)
 			EndIf
@@ -364,6 +376,8 @@ Function ShowTree(Int tree)
 				Int idx = start + i
 				If !player.HasPerk(Perks[idx]) && !Unlocked(idx)
 					refused = refused + Perks[idx].GetName() + ": learn " + RequirementText(idx) + " first.\n"
+				ElseIf !player.HasPerk(Perks[idx]) && RivalLearned(idx) >= 0
+					refused = refused + Perks[idx].GetName() + ": you chose " + Perks[RivalLearned(idx)].GetName() + " instead.\n"
 				ElseIf !player.HasPerk(Perks[idx]) && player.GetLevel() < LevelNeeded(idx)
 					refused = refused + Perks[idx].GetName() + ": reach level " + LevelNeeded(idx) + " first.\n"
 				Else
@@ -403,6 +417,8 @@ Function TryLearn(Int idx)
 		Return
 	ElseIf !Unlocked(idx)
 		Debug.Notification(Perks[idx].GetName() + " requires " + RequirementText(idx) + ".")
+	ElseIf RivalLearned(idx) >= 0
+		Debug.Notification("You chose " + Perks[RivalLearned(idx)].GetName() + " instead of " + Perks[idx].GetName() + ".")
 	ElseIf player.GetLevel() < LevelNeeded(idx)
 		Debug.Notification(Perks[idx].GetName() + " requires level " + LevelNeeded(idx) + ".")
 	ElseIf ZP_ProphecyPoints.GetValueInt() < 1
@@ -425,6 +441,17 @@ Bool Function Unlocked(Int idx)
 		Return True
 	EndIf
 	Return ParentB[idx] >= 0 && player.HasPerk(Perks[ParentB[idx]])
+EndFunction
+
+; the index of idx's rival when the player has learned it (then idx cannot be learned), else -1
+Int Function RivalLearned(Int idx)
+	If !Rival || idx >= Rival.Length || Rival[idx] < 0 || Rival[idx] >= Perks.Length
+		Return -1
+	EndIf
+	If Game.GetPlayer().HasPerk(Perks[Rival[idx]])
+		Return Rival[idx]
+	EndIf
+	Return -1
 EndFunction
 
 ; LevelReq is None on a save until the Prophecy power's first Refresh after the 2026-10-25 update - then nothing is gated
@@ -502,7 +529,9 @@ Function GiveGifts(Bool abVerbose)
 	EndIf
 	Int k = 0
 	While k < GiftPerk.Length
-		If !giftDone[k] && Game.GetPlayer().HasPerk(Perks[GiftPerk[k]])
+		; a retired gift keeps its slot (giftDone is saved by position) with perk index -1: the Clockwork Turret's
+		; turret since the battery (2026-12-11)
+		If GiftPerk[k] >= 0 && !giftDone[k] && Game.GetPlayer().HasPerk(Perks[GiftPerk[k]])
 			giftDone[k] = True
 			Game.GetPlayer().AddItem(GiftItem[k], 1, !abVerbose)
 		EndIf

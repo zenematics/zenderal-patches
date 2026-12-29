@@ -1,0 +1,22 @@
+FormKey: 000B9B:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Bladestaff_NoStamina
+Name:
+  TargetLanguage: English
+  Value: Arcane Bladestaff
+NumRanks: 1
+Hidden: True
+Effects:
+- MutagenObjectType: PerkEntryPointModifyValue
+  Priority: 100
+  Conditions:
+  - RunOnTabIndex: 1
+    Conditions:
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: HasKeywordConditionData
+        Keyword: 000B95:Zenderal - Prophecy.esp
+      ComparisonValue: 1
+  EntryPoint: ModPowerAttackStamina
+  PerkConditionTabCount: 2
+  Modification: Multiply
+  Value: 0

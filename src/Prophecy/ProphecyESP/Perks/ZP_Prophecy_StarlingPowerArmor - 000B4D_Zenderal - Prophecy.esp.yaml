@@ -2,7 +2,7 @@ FormKey: 000B4D:Zenderal - Prophecy.esp
 EditorID: ZP_Prophecy_StarlingPowerArmor
 Description:
   TargetLanguage: English
-  Value: 'Grants the "Starling Power Armor" power: call a gilded Starling war machine to your side. It follows you and fights for you, and activating it lets you climb in and pilot it for 3 minutes: attack with either arm, hold Activate to put your weight behind every blow - the left arm then bursts in a shock nova, and lightning chains from whoever the right arm strikes - hold Shout to breathe steam or an element chosen with the Favorites key, and hold the Tween Menu key to fly. Afterwards it needs 5 minutes to cool. Use the power again to recall the armor, or to climb out; sneak and activate it to dismiss it. If the armor is destroyed, rebuilding it costs 30 Spare Parts.'
+  Value: 'Grants the "Starling Power Armor" power: on a full Gadget Battery, call a gilded Starling war machine to your side for 5 minutes, for the whole battery; then it comes apart. Meanwhile it follows you and fights for you, and activating it lets you climb in and pilot it, as often as you like. Its blows strike twice as hard as a Starling Centurion''s, and every blow it lands sends a shockwave of lightning through the enemies in front of it for 40 damage. Attack with either arm, hold Activate to put your weight behind every blow - the left arm then bursts in a shock nova, and lightning chains from whoever the right arm strikes - hold Shout to breathe steam or an element chosen with the Favorites key, and hold the Tween Menu key to fly. Use the power again to recall the armor, or to climb out; sneak and activate it to dismiss it.'
 Name:
   TargetLanguage: English
   Value: 'Starling Power Armor'

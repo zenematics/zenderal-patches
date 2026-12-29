@@ -1,0 +1,25 @@
+FormKey: 000C57:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Entangle_Poison
+Name:
+  TargetLanguage: English
+  Value: Entangled
+MenuDisplayObject: 27F3AB:Triumvirate - Mage Archetypes.esp
+ResistValue: PoisonResist
+HitShader: 10CC64:Skyrim.esm
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: TargetActor
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: 'Poisoned for <mag> damage a second over <dur> seconds.'

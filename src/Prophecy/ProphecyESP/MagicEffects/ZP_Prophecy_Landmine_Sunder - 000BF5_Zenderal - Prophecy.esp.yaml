@@ -1,0 +1,31 @@
+FormKey: 000BF5:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Landmine_Sunder
+Name:
+  TargetLanguage: English
+  Value: Magic Resistance Stripped
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- Hostile
+- Recover
+- Detrimental
+- NoArea
+BaseCost: 1
+MagicSkill: Alteration
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: ResistMagic
+CastType: FireAndForget
+TargetType: TargetActor
+SkillUsageMultiplier: 1
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: Magic resistance reduced by <mag>% for <dur> seconds.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsHostileToActorConditionData
+    TargetNpc: 000014:Skyrim.esm
+  ComparisonValue: 1

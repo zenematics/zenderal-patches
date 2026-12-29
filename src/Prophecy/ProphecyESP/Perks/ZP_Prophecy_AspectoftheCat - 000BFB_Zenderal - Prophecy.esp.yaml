@@ -1,0 +1,19 @@
+FormKey: 000BFB:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_AspectoftheCat
+Description:
+  TargetLanguage: English
+  Value: 'While you fight near your Earth Totem, a snow leopard comes to your aid for 45 seconds, hunting the enemies who fight you up close.'
+Name:
+  TargetLanguage: English
+  Value: 'Aspect of the Cat'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000A8C:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True
+Effects:
+- MutagenObjectType: PerkAbilityEffect
+  Ability: 000C09:Zenderal - Prophecy.esp

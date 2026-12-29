@@ -2,7 +2,7 @@ FormKey: 000B6A:Zenderal - Prophecy.esp
 EditorID: ZP_Centurion_RunoutMsg
 Description:
   TargetLanguage: English
-  Value: 'The Starling Power Armor''s core is running low. It will shut down soon.'
+  Value: 'The Starling Power Armor is winding down. It will come apart soon.'
 Name:
   TargetLanguage: English
   Value: 'Starling Power Armor'

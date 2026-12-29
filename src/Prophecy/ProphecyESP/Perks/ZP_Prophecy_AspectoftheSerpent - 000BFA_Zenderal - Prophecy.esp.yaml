@@ -1,0 +1,19 @@
+FormKey: 000BFA:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_AspectoftheSerpent
+Description:
+  TargetLanguage: English
+  Value: 'While you fight near your Water Totem, two rattlesnakes come to your aid for 45 seconds, biting the people and animals you fight.'
+Name:
+  TargetLanguage: English
+  Value: 'Aspect of the Serpent'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000A8A:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True
+Effects:
+- MutagenObjectType: PerkAbilityEffect
+  Ability: 000C04:Zenderal - Prophecy.esp

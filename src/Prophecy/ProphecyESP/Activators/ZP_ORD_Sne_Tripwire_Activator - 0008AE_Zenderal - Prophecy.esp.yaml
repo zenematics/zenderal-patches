@@ -2,7 +2,7 @@ FormKey: 0008AE:Zenderal - Prophecy.esp
 EditorID: ZP_ORD_Sne_Tripwire_Activator
 VirtualMachineAdapter:
   Scripts:
-  - Name: ORD_Tripwire_Script
+  - Name: ZP_TripwireWire
     Properties:
     - MutagenObjectType: ScriptObjectProperty
       Name: ORD_Sne_Tripwire_Spell

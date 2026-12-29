@@ -6,7 +6,6 @@ Unknown: 130
 InteruptFlags:
 - HellosToPlayer
 - RandomConversations
-- ObserveCombatBehavior
 - GreetCorpseBehavior
 - ReactionToPlayerActions
 - FriendlyFireComments

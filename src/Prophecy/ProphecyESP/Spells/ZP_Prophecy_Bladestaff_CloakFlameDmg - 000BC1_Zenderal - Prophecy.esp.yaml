@@ -1,0 +1,22 @@
+FormKey: 000BC1:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Bladestaff_CloakFlameDmg
+Name:
+  TargetLanguage: English
+  Value: Fire Cloak
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+BaseCost: 14
+CastType: Concentration
+TargetType: Aimed
+Effects:
+- BaseEffect: 10CBDD:Skyrim.esm
+  Data:
+    Magnitude: 18
+    Duration: 1
+- BaseEffect: 0F392F:Skyrim.esm
+  Data:
+    Magnitude: 99
+    Duration: 10

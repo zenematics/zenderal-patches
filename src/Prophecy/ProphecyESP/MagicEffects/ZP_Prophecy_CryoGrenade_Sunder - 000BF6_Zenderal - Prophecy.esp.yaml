@@ -1,0 +1,38 @@
+FormKey: 000BF6:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_CryoGrenade_Sunder
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZP_CryoSunderEffect
+    Properties:
+    - MutagenObjectType: ScriptFloatProperty
+      Name: ArmorFraction
+      Data: 0.5
+Name:
+  TargetLanguage: English
+  Value: Shock Resistance Stripped
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- Hostile
+- Recover
+- Detrimental
+- NoArea
+BaseCost: 1
+MagicSkill: Alteration
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: ResistShock
+CastType: FireAndForget
+TargetType: TargetActor
+SkillUsageMultiplier: 1
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: Shock resistance reduced by <mag>% for <dur> seconds.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsHostileToActorConditionData
+    TargetNpc: 000014:Skyrim.esm
+  ComparisonValue: 1

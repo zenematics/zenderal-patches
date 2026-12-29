@@ -1,0 +1,16 @@
+FormKey: 000AA8:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_MantleofFlame
+Description:
+  TargetLanguage: English
+  Value: 'The flame-attuned bladestaff learns its full combo of five light attacks and five power attacks: the fifth light attack casts a second, heavier bolt, the fourth power attack throws a volley of firebolts, the fifth wraps you in a cloak of flames and calls a storm of fire.'
+Name:
+  TargetLanguage: English
+  Value: 'Mantle of Flame'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000BA1:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

@@ -1,0 +1,32 @@
+FormKey: 000BBD:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Bladestaff__60E_FS_Mystical_Blizzard
+Name:
+  TargetLanguage: English
+  Value: Blizzard (Mystical)
+MenuDisplayObject: 09DB72:Skyrim.esm
+EquipmentType: 013F45:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+BaseCost: 205
+Flags:
+- ManualCostCalc
+- AreaEffectIgnoresLOS
+- NoDualCastModification
+ChargeTime: 3
+CastType: FireAndForget
+HalfCostPerk: 0C44C2:Skyrim.esm
+Effects:
+- BaseEffect: 000BBE:Zenderal - Prophecy.esp
+  Data:
+    Magnitude: 30
+    Area: 40
+    Duration: 30
+- BaseEffect: 0B729D:Skyrim.esm
+  Data:
+    Area: 40
+    Duration: 2
+- BaseEffect: 000BBF:Zenderal - Prophecy.esp
+  Data:
+    Area: 40
+    Duration: 3

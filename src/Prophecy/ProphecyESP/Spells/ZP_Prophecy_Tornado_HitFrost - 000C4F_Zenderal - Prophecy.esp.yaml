@@ -1,0 +1,25 @@
+FormKey: 000C4F:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Tornado_HitFrost
+Name:
+  TargetLanguage: English
+  Value: Tornado
+MenuDisplayObject: 000879:Aero.esl
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- NoAbsorbOrReflect
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000C4B:Zenderal - Prophecy.esp
+  Data:
+    Magnitude: 12
+- BaseEffect: 000C50:Zenderal - Prophecy.esp
+  Data:
+    Magnitude: 12
+- BaseEffect: 0B729F:Skyrim.esm
+  Data:
+    Magnitude: 30
+    Duration: 4

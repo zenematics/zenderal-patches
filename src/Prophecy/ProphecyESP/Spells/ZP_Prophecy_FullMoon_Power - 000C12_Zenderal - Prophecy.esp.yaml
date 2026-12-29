@@ -1,0 +1,19 @@
+FormKey: 000C12:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_FullMoon_Power
+Name:
+  TargetLanguage: English
+  Value: Full Moon
+MenuDisplayObject: 14F4DC:Triumvirate - Mage Archetypes.esp
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Voice
+CastType: FireAndForget
+Effects:
+- BaseEffect: 000C13:Zenderal - Prophecy.esp
+  Data:
+    Duration: 6

@@ -2,7 +2,7 @@ FormKey: 0008AC:Zenderal - Prophecy.esp
 EditorID: ZP_ORD_Sne_Tripwire_Effect
 VirtualMachineAdapter:
   Scripts:
-  - Name: ORD_Tripwire_Spawner_Script
+  - Name: ZP_TripwireSpawner
     Properties:
     - MutagenObjectType: ScriptFloatProperty
       Name: ORD_DistanceInFront
@@ -41,7 +41,7 @@ CastingSoundLevel: Silent
 Sounds: []
 Description:
   TargetLanguage: English
-  Value: Places a tripwire in front of you for <dur> seconds. It snaps when tripped, knocking down all targets around it.
+  Value: Places a tripwire in front of you that stays until something trips it. Then it snaps, knocking down all targets around it.
 Conditions:
 - MutagenObjectType: ConditionFloat
   Data:

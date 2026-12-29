@@ -1,0 +1,40 @@
+FormKey: 000F01:Shatterveil.esp
+EditorID: shvl_DecoyBase
+ObjectBounds:
+  First: -22, -14, 0
+  Second: 22, 14, 128
+Configuration:
+  Flags:
+  - Unique
+  Level:
+    MutagenObjectType: PcLevelMult
+    LevelMult: 1
+  CalcMinLevel: 1
+  SpeedMultiplier: 100
+Factions:
+- Faction: 000800:Shatterveil.esp
+  Fluff: 0x000000
+Race: 013746:Skyrim.esm
+ActorEffect:
+- 000B86:Zenderal - Prophecy.esp
+Items:
+- Item:
+    Item: 000B96:Zenderal - Prophecy.esp
+    Count: 1
+AIData:
+  Aggression: Aggressive
+  Confidence: Foolhardy
+  EnergyLevel: 50
+  Assistance: HelpsFriendsAndAllies
+Keywords:
+- 000818:Shatterveil.esp
+Packages:
+- 000BCE:Zenderal - Prophecy.esp
+Class: 02F202:Skyrim.esm
+Name:
+  TargetLanguage: English
+  Value: ''
+CombatStyle: 000B94:Zenderal - Prophecy.esp
+Height: 1
+Weight: 50
+SoundLevel: Normal

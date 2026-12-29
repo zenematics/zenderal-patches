@@ -1,0 +1,18 @@
+FormKey: 000BC0:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Bladestaff_BlizzardForceExplosion
+Version2: 2
+Model:
+  File: Effects\FXEmptyObject.nif
+  Data: 0x020000000000000000000000
+Force: 0
+Damage: 1
+Radius: 1000
+ISRadius: 0
+VerticalOffsetMult: 0.5
+Flags:
+- 0x1
+- AlwaysUsesWorldOrientation
+- IgnoreLosCheck
+- IgnoreImageSpaceSwap
+- NoControllerVibration
+SoundLevel: Normal

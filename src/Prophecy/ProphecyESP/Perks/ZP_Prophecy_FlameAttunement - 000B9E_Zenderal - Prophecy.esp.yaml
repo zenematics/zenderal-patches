@@ -1,0 +1,16 @@
+FormKey: 000B9E:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_FlameAttunement
+Description:
+  TargetLanguage: English
+  Value: 'You can attune the Arcane Bladestaff to flame (the Attune power, or the High stance): its first two light attacks cast firebolts and its power attack a fireball, repeated. The talents of the flame, one after another, open the rest of its moveset.'
+Name:
+  TargetLanguage: English
+  Value: 'Flame Attunement'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000B9D:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True
