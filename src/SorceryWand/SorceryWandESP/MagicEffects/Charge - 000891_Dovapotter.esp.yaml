@@ -1,0 +1,28 @@
+FormKey: 000891:Dovapotter.esp
+EditorID: Charge
+Name:
+  TargetLanguage: English
+  Value: Charge_S
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- Recover
+- NoArea
+- FXPersist
+- HideInUI
+MagicSkill: Destruction
+TaperWeight: 0.2
+MinimumSkillLevel: 25
+TaperDuration: 5.06
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+HitShader: 094162:Skyrim.esm
+DualCastScale: 1
+CastingSoundLevel: VeryLoud
+Sounds:
+- Type: OnHit
+  Sound: 056B75:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''

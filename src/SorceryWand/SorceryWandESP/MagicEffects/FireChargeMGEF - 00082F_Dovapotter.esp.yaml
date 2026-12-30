@@ -1,0 +1,34 @@
+FormKey: 00082F:Dovapotter.esp
+EditorID: FireChargeMGEF
+Name:
+  TargetLanguage: English
+  Value: FireChargeMGEF
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- Recover
+- NoArea
+- FXPersist
+- HideInUI
+MagicSkill: Destruction
+CastingLight: 01CBB3:Skyrim.esm
+EnchantShader: 04E810:Skyrim.esm
+MinimumSkillLevel: 25
+TaperDuration: 2.99
+Archetype:
+  MutagenObjectType: MagicEffectEnhanceWeaponArchetype
+  ActorValue: WeaponSpeedMult
+  Association: 000830:Dovapotter.esp
+CastType: FireAndForget
+HitEffectArt: 000802:Zenderal - Sorcery Wand.esp
+DualCastScale: 1
+EnchantArt: 000831:Dovapotter.esp
+ImageSpaceModifier: 10FBEB:Skyrim.esm
+CastingSoundLevel: VeryLoud
+CounterEffects:
+- 000874:Dovapotter.esp
+Sounds:
+- Type: OnHit
+  Sound: 08F3F8:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''

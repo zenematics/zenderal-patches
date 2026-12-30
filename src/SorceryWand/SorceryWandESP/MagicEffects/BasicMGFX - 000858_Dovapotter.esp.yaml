@@ -1,0 +1,40 @@
+FormKey: 000858:Dovapotter.esp
+EditorID: BasicMGFX
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZP_WandBasicRegen
+    Properties:
+    - MutagenObjectType: ScriptFloatProperty
+      Name: Divisor
+      Data: 33.333
+Name:
+  TargetLanguage: English
+  Value: FlipendoMGFX
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- Hostile
+- Detrimental
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+MagicSkill: Destruction
+ResistValue: MeleeDamage
+CastingLight: 032DAA:Skyrim.esm
+TaperWeight: 0.3
+MinimumSkillLevel: 25
+TaperCurve: 2
+TaperDuration: 1
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+Projectile: 000800:Dovapotter.esp
+CastType: FireAndForget
+TargetType: Aimed
+ImpactData: 0ABF0B:Skyrim.esm
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''

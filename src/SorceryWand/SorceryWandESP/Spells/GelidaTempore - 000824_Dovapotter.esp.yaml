@@ -1,0 +1,27 @@
+FormKey: 000824:Dovapotter.esp
+EditorID: GelidaTempore
+Name:
+  TargetLanguage: English
+  Value: Gelida Tempore
+MenuDisplayObject: 09DB72:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+BaseCost: 10
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+CastType: FireAndForget
+HalfCostPerk: 0C44C2:Skyrim.esm
+Effects:
+- BaseEffect: 000827:Dovapotter.esp
+  Data:
+    Area: 30
+- BaseEffect: 00080F:Zenderal - Sorcery Wand.esp
+  Data:
+    Area: 30
+- BaseEffect: 000825:Dovapotter.esp
+  Data:
+    Magnitude: 0.25
+    Duration: 3

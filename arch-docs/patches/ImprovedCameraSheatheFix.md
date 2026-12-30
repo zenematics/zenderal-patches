@@ -8,7 +8,7 @@
 - **Ships:** `ZenICSheatheFix.dll` + ini
 - **Block:** none
 
-IC byte patches, gated per build: 1.1.2.4228's drawn-weapon camera drop NOPed; **2.0.0.2226 (1.2.0, 2026-11-08): `CAMERA::Manager::UpdateFOV` made hands-off in IC's ThirdPerson state** — it wrote the profile FOV over SmoothCam's offsets every frame (`[ImprovedCamera2] HandsOffFOVStates`, default ThirdPerson + Animation, more states without a rebuild; Debug=1 logs IC's own state); **1.5.0: IC acts only while the game's camera is really first person** — its camera states ask for "third-person body" through a Modifier byte (`manager+0x30`) and `SetMode` then takes the third-person camera and zooms it onto the head (mode 2: chairs, Immersive Interactions' *Force 3rd Person*, eating looked first person); `ThirdPersonBody=0` NOPs the Furniture/Animation entry zoom + force sites the head camera needs (chair verified in game; 1.5.2 dropped the `xor ebp,ebp` that also killed the scripted head camera after one frame). **1.5.4 `CameraFOV=0`: IC never writes `PlayerCamera::worldFOV`** — its first-person store wrote a lagging lerp every frame, hidden by the First Person FOV mod until the frame the camera left first person (chair / bite dropped 100 → 91; camera-FOV write watch); IC's FOV sliders are inert, the FOV mod owns first person, SmoothCam third. The base FOV outside first person was the **save game's** 90 (the engine saves `worldFOV`), so Settings' `FirstPersonFOV.ini` keeps the third-person override ON at 100. **1.5.5 `HoldSmoothCamInHeadCamera=1`**: SmoothCam's standing `fovOffset −15` applied to IC's head camera (a ThirdPersonState SmoothCam drives) read as a zoom from the eyes; the plugin holds SmoothCam's camera control (its API, as CCCStandDown does) exactly while IC's mode is 2 or its pending flag is up (1.5.6). **Verified in game 2026-11-08:** bench = vanilla furniture camera at FOV 100, bite = IC head camera at FOV 100 throughout. Shipped since the evening with `ThirdPersonBody=1` (curator's choice: IC's head camera on chairs and mounts too; 1.5.7 starts the SmoothCam hold on the actor's sit/sleep state — chair verified at FOV 100 from the first frame; a bite keeps SmoothCam's offset on its first frame only — 1.5.8's `PlayerCamera::Update` vtable hook is never called by the game, 1.5.9 is back on `PlayerCharacter::Update`). IC's transitions and Stabilization were tried for the chair jitter / eating height cut and reverted the same night: the curator rejects them as IC behaviour; final choice **vanilla chairs** (`ThirdPersonBody=0`), head camera for scripted animations only. 1.6.0 decides the SmoothCam hold in the late-frame `HUDMenu::AdvanceMovie` tick too (verified: no first-frame offset on a bite). The bite's remaining cut, measured with `[campos]`: one frame of the vanilla third-person camera (IC enters its ThirdPersonState a frame before it writes a position) + a ~10-unit forward jump (head camera = head anchor + (`Camera/Firstperson/forward` + 8) × body forward …, `Manager::BasePosition`); **1.7.0 `HoldCameraOnHeadCameraEntry=1`** holds the previous frame's camera root on that frame, and Zen.json's `Camera/Firstperson/forward = -10` (main + Combat) puts the head camera where the first-person camera was (`Body/Action/*` are body offsets, wrong lead). **Verified in game 2026-11-08 23:21 (5 bites):** held frame at the first-person transform, head camera then within 1.7 units of it. Left: the end of a bite cuts 4-11 units back (head leans forward; only an exit blend could hide it), and one bite fell to IC mode 3 (plain third person) for 0.6 s mid-animation (SetMode's zoom check; cause open). **1.8.0 (2026-11-09) `HeadCameraNearDistance=4`:** IC's `UpdateNearDistance` runs its first-person pitch rule in the head camera (near plane 15 looking level), which sliced the bread and the hand during a bite (recording); capped at 4 (IC's own minimum) while mode 2, plain first person untouched. Verified in game 2026-11-09. Found with a hardware write watch. **1.9.0 (2026-11-13) `[CreatureRace] ThirdPerson=1`: a player race without `ActorTypeNPC` (Prophecy's Centurion Armor ride) gets a vanilla third person** - forced third person each frame, IC's forced-third-person hook byte flipped for the ride, SmoothCam held (it anchors on `NPC Spine1`, which the Centurion skeleton lacks; the vanilla camera reads the skeleton's `Camera3rd`); first person back with the playable race. IC's first person had sat inside the mech (recording). Unverified. **1.10.0 (2026-12-05): Improved Camera 2.0.0.2326 supported as a third gated build** - IC was updated 2026-11-28 and 1.9.0 skipped every patch (third person at FOV 100 instead of SmoothCam's 85); sites re-found with the build's .pdb, one `Ic2Build` table per build, state enum has StatsMenu at 25 so `HandsOffFOVStates` runs to 35; **after any IC update read the log's first lines and port first**; **1.12.0 (2026-12-07): `ZeroFOVGuard` (a CCC handback left `worldFOV` 0 for a frame: zero frustum, white flash for seconds) and `HideBodyWhenNotInControl` (engine first person + IC mode 3 drew the body around the camera); 1.11.1 moved the debug trace onto PlayerCharacter::Update; unverified. **1.12.1**: the `Debug=1` write-watch byte dump crashed the game reading past a region (fixed: clamped to `VirtualQuery`); `[zoom]` trace for a 'third person further back' report (FOV is SmoothCam's 85: read `frustumW`, not `worldFOV`).** **1.11.0 (2026-12-07): IC's `FirstPersonState::OnUpdate` forced third person + head zoom whenever the player was AI/animation-driven (IC action state 1, `IsAnimationDriven`): Enderal's prologue wake-up and Rocio's scene went headless third person (write watch on `PlayerCamera::currentState`, `Debug=1`); fifth ThirdPersonBody site `+0x368A8` jne -> jmp, first person kept; unverified in game** (`tools/icdump.py`, `tools/verify-sites.py`, steps in the doc). Unverified in game. A *scripted* forced third person (Eating Animations, Immersive Interactions' *Force 3rd Person*) is IC's hook + pending-flag path and keeps IC's head camera by default (1.5.1: `TakeOverForcedThirdPerson=1`, `IgnorePendingThirdPerson=0`), since the 1P arms have no idle animations; 0/1 make those a real third person. Pairs with Settings' `FirstPersonFOV.ini` (3P override off), which counts only once First Person FOV and Tween Menu Fix sorts below Settings in MO2; sitting stays 1P while No Furniture Camera is ticked. Live copy in Patch Collection. Unverified in game
+IC byte patches, gated per build: 1.1.2.4228's drawn-weapon camera drop NOPed; **2.0.0.2226 (1.2.0, 2026-11-08): `CAMERA::Manager::UpdateFOV` made hands-off in IC's ThirdPerson state** — it wrote the profile FOV over SmoothCam's offsets every frame (`[ImprovedCamera2] HandsOffFOVStates`, default ThirdPerson + Animation, more states without a rebuild; Debug=1 logs IC's own state); **1.5.0: IC acts only while the game's camera is really first person** — its camera states ask for "third-person body" through a Modifier byte (`manager+0x30`) and `SetMode` then takes the third-person camera and zooms it onto the head (mode 2: chairs, Immersive Interactions' *Force 3rd Person*, eating looked first person); `ThirdPersonBody=0` NOPs the Furniture/Animation entry zoom + force sites the head camera needs (chair verified in game; 1.5.2 dropped the `xor ebp,ebp` that also killed the scripted head camera after one frame). **1.5.4 `CameraFOV=0`: IC never writes `PlayerCamera::worldFOV`** — its first-person store wrote a lagging lerp every frame, hidden by the First Person FOV mod until the frame the camera left first person (chair / bite dropped 100 → 91; camera-FOV write watch); IC's FOV sliders are inert, the FOV mod owns first person, SmoothCam third. The base FOV outside first person was the **save game's** 90 (the engine saves `worldFOV`), so Settings' `FirstPersonFOV.ini` keeps the third-person override ON at 100. **1.5.5 `HoldSmoothCamInHeadCamera=1`**: SmoothCam's standing `fovOffset −15` applied to IC's head camera (a ThirdPersonState SmoothCam drives) read as a zoom from the eyes; the plugin holds SmoothCam's camera control (its API, as CCCStandDown does) exactly while IC's mode is 2 or its pending flag is up (1.5.6). **Verified in game 2026-11-08:** bench = vanilla furniture camera at FOV 100, bite = IC head camera at FOV 100 throughout. Shipped since the evening with `ThirdPersonBody=1` (curator's choice: IC's head camera on chairs and mounts too; 1.5.7 starts the SmoothCam hold on the actor's sit/sleep state — chair verified at FOV 100 from the first frame; a bite keeps SmoothCam's offset on its first frame only — 1.5.8's `PlayerCamera::Update` vtable hook is never called by the game, 1.5.9 is back on `PlayerCharacter::Update`). IC's transitions and Stabilization were tried for the chair jitter / eating height cut and reverted the same night: the curator rejects them as IC behaviour; final choice **vanilla chairs** (`ThirdPersonBody=0`), head camera for scripted animations only. 1.6.0 decides the SmoothCam hold in the late-frame `HUDMenu::AdvanceMovie` tick too (verified: no first-frame offset on a bite). The bite's remaining cut, measured with `[campos]`: one frame of the vanilla third-person camera (IC enters its ThirdPersonState a frame before it writes a position) + a ~10-unit forward jump (head camera = head anchor + (`Camera/Firstperson/forward` + 8) × body forward …, `Manager::BasePosition`); **1.7.0 `HoldCameraOnHeadCameraEntry=1`** holds the previous frame's camera root on that frame, and Zen.json's `Camera/Firstperson/forward = -10` (main + Combat) puts the head camera where the first-person camera was (`Body/Action/*` are body offsets, wrong lead). **Verified in game 2026-11-08 23:21 (5 bites):** held frame at the first-person transform, head camera then within 1.7 units of it. Left: the end of a bite cuts 4-11 units back (head leans forward; only an exit blend could hide it), and one bite fell to IC mode 3 (plain third person) for 0.6 s mid-animation (SetMode's zoom check; cause open). **1.8.0 (2026-11-09) `HeadCameraNearDistance=4`:** IC's `UpdateNearDistance` runs its first-person pitch rule in the head camera (near plane 15 looking level), which sliced the bread and the hand during a bite (recording); capped at 4 (IC's own minimum) while mode 2, plain first person untouched. Verified in game 2026-11-09. Found with a hardware write watch. **1.9.0 (2026-11-13) `[CreatureRace] ThirdPerson=1`: a player race without `ActorTypeNPC` (Prophecy's Centurion Armor ride) gets a vanilla third person** - forced third person each frame, IC's forced-third-person hook byte flipped for the ride, SmoothCam held (it anchors on `NPC Spine1`, which the Centurion skeleton lacks; the vanilla camera reads the skeleton's `Camera3rd`); first person back with the playable race. IC's first person had sat inside the mech (recording). Unverified. **1.10.0 (2026-12-05): Improved Camera 2.0.0.2326 supported as a third gated build** - IC was updated 2026-11-28 and 1.9.0 skipped every patch (third person at FOV 100 instead of SmoothCam's 85); sites re-found with the build's .pdb, one `Ic2Build` table per build, state enum has StatsMenu at 25 so `HandsOffFOVStates` runs to 35; **after any IC update read the log's first lines and port first**; **1.12.0 (2026-12-07): `ZeroFOVGuard` (a CCC handback left `worldFOV` 0 for a frame: zero frustum, white flash for seconds) and `HideBodyWhenNotInControl` (engine first person + IC mode 3 drew the body around the camera); 1.11.1 moved the debug trace onto PlayerCharacter::Update; unverified. **1.12.1**: the `Debug=1` write-watch byte dump crashed the game reading past a region (fixed: clamped to `VirtualQuery`); `[zoom]` trace for a 'third person further back' report (FOV is SmoothCam's 85: read `frustumW`, not `worldFOV`).** **1.13.0 (2026-12-08) `HoldFrustumInMenus=1`: a pausing menu in third person (list menus, message boxes) reset the camera's projection to the plain worldFOV 85 (frustumW 1.5155 -> 2.4054) while SmoothCam, which narrows it by its preset's offsets, does not run: the last unpaused frame's frustum is kept while paused; 1.13.2 detours the perspective setter ID 70643 itself (render passes re-set the plain FOV every paused frame: 1.13.0 did nothing, 1.13.1 blinked) and re-runs it with the FOV of the remembered width; `Debug=1` watches `frustum.right` (DR3); unverified.** **1.11.0 (2026-12-07): IC's `FirstPersonState::OnUpdate` forced third person + head zoom whenever the player was AI/animation-driven (IC action state 1, `IsAnimationDriven`): Enderal's prologue wake-up and Rocio's scene went headless third person (write watch on `PlayerCamera::currentState`, `Debug=1`); fifth ThirdPersonBody site `+0x368A8` jne -> jmp, first person kept; unverified in game** (`tools/icdump.py`, `tools/verify-sites.py`, steps in the doc). Unverified in game. A *scripted* forced third person (Eating Animations, Immersive Interactions' *Force 3rd Person*) is IC's hook + pending-flag path and keeps IC's head camera by default (1.5.1: `TakeOverForcedThirdPerson=1`, `IgnorePendingThirdPerson=0`), since the 1P arms have no idle animations; 0/1 make those a real third person. **1.14.0 (2026-12-26): Cinemacam 3.0's `KeepOwnCamera` threw the player out of the game's furniture camera back into first person (mining, mounds, ladders, chairs hung; player reports); found by signature and patched in memory for the from-first-person case (`[Cinemacam] FurnitureFromFirstPerson=1`); after a Cinemacam update read the log; unverified in game.** **1.15.0 (2026-12-30) `[HeadCameraWeapons]`: the wand (Hogwarts in Skyrim, keyword `000892:Dovapotter.esp`) and the attuned Arcane Bladestaff (`000B95` + global `000B97`, Prophecy) drawn in first person bring up Improved Camera's head camera (the engine's forced third person, as Eating Animations calls it; IC's hook answers with mode 2), so the MCO movesets' combos, charges and payload casts play; first person is restored on sheathe while the head camera is still up; `WeaponN=<hex>:<plugin>[;<hex>:<plugin> global > 0]`, up to 16; **1.15.1**: also when the camera enters first person with the weapon already out (a save loaded with it drawn: 1.15.0 only watched the draw); **1.15.2**: the request is the Papyrus `Game.ForceThirdPerson` (VM dispatch), the native IC's hook sits on: the engine call made a plain third person that was back in first person 8 ms later (1.15.2 VERIFIED 11:06: hook fired, head camera up, combos play); **1.16.0 `AttacksOnly=1` / `AttackGrace=1.0`**: the head camera only from the attack input (melee attack state leaving None) until a second after the last attack, sprinting and idling stay the plain first person (curator: "the 3rd person combos only happen when inputing attacks"; VERIFIED 11:24 recording: "looking pretty good"); **1.17.0 `ArmsRaise=0.35` / `ArmsDrop=30`**: on the return to first person the first-person model starts 30 units low and eases up into place (the idle "snapped into existence" - a one-frame cut in the recording); unverified.** Pairs with Settings' `FirstPersonFOV.ini` (3P override off), which counts only once First Person FOV and Tween Menu Fix sorts below Settings in MO2; sitting stays 1P while No Furniture Camera is ticked. Live copy in Patch Collection. Unverified in game
 
 > Moved out of `CLAUDE.md` on 2026-10-13. Text is verbatim; `[verified]` marks and dates are as originally recorded.
 
@@ -791,3 +791,262 @@ unchecked; a stub at the end of its region put the dump into an unmapped page. T
 switch into third person shows one frame at 100 then SmoothCam's 85 (`fovOffset -15`). The distance is
 SmoothCam's preset `zoomOffset` on top of `ThirdPersonState`'s zoom offsets, which the trace did not record; 1.12.1
 logs `[zoom] target/current/saved/pitch` on change with the camera and IC state. Cause open.
+
+## 1.13.0 (2026-12-08): the third-person zoom-out in menus
+
+**Report** (curator, video 2026-12-08 23:18): in third person, opening a pausing menu over the game (the Prophecy
+list menu, a "Which element...?" message box, the journal) pulls the view back and wider; it snaps back when the menu
+closes.
+
+**Trace** (`Debug=1`, 23:18:24.889 and 23:18:30.861): at the menu's opening frame `frustumW` jumps 1.5155 -> 2.4054
+and stays there until 23:18:26.922 / 23:18:33.257 (menu closed). Camera state (9), `worldFOV` (85), IC's state and
+the `ThirdPersonState` zoom offsets do not change. 1.5155 is SmoothCam's combat-melee view (preset `fovOffset -25`
+in combat); 2.4054 is the plain worldFOV 85. So while the game is paused the camera's projection goes back to the
+game's own, and SmoothCam does not run to narrow it again. (The 2026-12-07 "further back" report is likely the same
+thing: worldFOV 85 against SmoothCam's 60-70.)
+
+**Fix**: `[General] HoldFrustumInMenus=1`. Every unpaused frame in the third-person state the world NiCamera's
+frustum is remembered; while `UI::GameIsPaused()` and the camera is still in the third-person state, its
+left/right/top/bottom are put back to that and `UpdateWorldData` recomputes `worldToCam`. Runs in both
+PlayerCharacter::Update and HUDMenu::AdvanceMovie. Log: `[MenuFrustum]` once per menu.
+
+**Watch**: `Debug=1` now also sets DR3 on `viewFrustum.fRight` and logs `[watch] frustum.right a -> b written just
+before ...`: if the hold does not show in game, that names the writer and when it runs in the frame.
+
+Unverified in game.
+
+**1.13.1 (same night): 1.13.0 changed nothing on screen.** Its restore ran (six `[MenuFrustum] ... kept` lines), but the
+new frustum watch showed the game setting the world camera's perspective again on every paused frame, after both
+hooks: `SkyrimSE.exe+0xEF18E4` = ID 70643 +0x144 (the perspective setter: camera, fov in xmm1, ...), called from ID
+107125 +0xE9 < 106592 < 106437 (the draw path). Unpaused, the game calls the same setter from 107127 and SmoothCam
+overwrites it. 1.13.1 hooks the call at 107125 +0xE9 (E8 rel32, checked before writing; AE only) and puts the held
+frustum back right after it, for the world camera of a paused third-person frame. The watch logs only its first 40
+frustum writes and never this plugin's own. Unverified in game.
+
+The SmoothCam API Bridge for Cinemacam (Nexus 197933 optional file; installed and removed again 2026-12-08) is for setups WITHOUT
+SmoothCam: with SmoothCam installed it does nothing by its own description, and it only hands the camera between
+mods; it does not touch the paused-menu projection.
+
+**1.13.2: one hook on the setter itself.** 1.13.1 left blinking in some menus and the full zoom-out in the Esc menu
+(video 23:34:46). The watch showed why: on every paused frame the setter ID 70643 is also called from
+`SkyrimSE.exe+0x15379EB` by four render passes (`+0x1520817`, `+0x151F121`, `+0x151F520`, `+0x151FB54`) and from
+107127, each with the plain FOV 85, so the passes disagreed (blink) or the later ones won (Esc). 1.13.2 detours 70643
+at its entry (prologue `push rbx; sub rsp,80h`, 9 bytes, checked before patching; stub runs them and jumps back).
+On the world camera of a paused third-person frame it calls the setter, reads right = C * tan(fov / 2)
+(C = 1.3126 on 3360x1440: 85 -> 1.2027), and calls it again with the FOV that gives the remembered width (60 for
+SmoothCam's combat view), so every pass builds the same projection, matrices included. The 1.13.0/1.13.1 direct
+frustum writes are gone; PlayerCharacter::Update / HUDMenu::AdvanceMovie only remember the running frame's frustum.
+Log: `[MenuFrustum] paused menu in third person: perspective fov 85.00 ... -> 60.00 ...`. Unverified in game.
+
+## 1.14.0 (2026-12-26): furniture used from first person hung (Cinemacam 3.0)
+
+**Reports** (Discord, 2026-12-13/14, two players): mining, dirt mounds, ladders and chairs used from first person: the
+camera does not go out, the animation hangs or never starts, sound stops, the terrain disappears, no movement.
+Third person works. Immersive Interactions' *Unstuck Me* (`ForceThirdPerson` + controls back on) frees them.
+
+**Cause, read from the DLL (not traced in game):** Cinemacam 3.0.2 (2.0.1 -> 3.0.2 on 2026-12-08) has a new
+`KeepOwnCamera` (`Cinemacam.dll+0x8F370`, `ViewBlendRuntime.h`), called on its camera updates. When
+`PlayerCamera::currentState` is Furniture (5), or 6 / 8 while furniture is in use, it calls `SetState` with the state
+the player came from: `cameraStates[0]` (+0xB8) from first person, `cameraStates[9]` (+0x100) from third. First person
+then runs over an animation only the third-person body has. No setting for it was found; 2.0.1 has no such code.
+No Furniture Camera is not the cause: with Improved Camera installed it lets the engine's call through unless the
+camera is third person (its source, `EnterFurniture`). Why sound and terrain go is not explained.
+
+**Fix:** `[Cinemacam] FurnitureFromFirstPerson=1`. At kPostLoad the site is found by signature (one hit in 3.0.2, none in
+2.0.1) and 13 bytes at `+0x8F4EA` make the "came from first person" case leave the function: the engine's furniture
+camera stays, as verified with 1.5.0 on 2026-11-08. Third person keeps Cinemacam's camera. After a Cinemacam update
+check the log: `[Cinemacam] patched Cinemacam.dll+8F4EA: ...`, or a warning that it was not found.
+
+Unverified in game. Backup of 1.13.2: `E:/Zenderal-backups/2026-12-26-icsheathefix-1.13.2/`.
+
+## 2026-12-30: 1.15.0 - the head camera while the wand or the attuned bladestaff is drawn
+
+Curator: "is there a way for us to get the wand and bladestaff combos working in first person?" / "what about forcing
+3rd person animations in first person instead?" / "lets try it". Both movesets (Hogwarts in Skyrim, 324 clips; DA Staff
+Moveset, 211) ship no first-person clip, so in first person the game plays SIGMA's plain sword / warhammer swing and no
+payload tag fires. The clip route (FHR First Person's twins + `hkx_annotate.py`) would cover light attacks only: the
+first-person power clip generators keep annotations from becoming events, and the first-person graph has no held
+charge. Improved Camera's head camera already shows the third-person body from the eyes for scripted eating, so:
+
+- `[HeadCameraWeapons] Enabled=1`, `Weapon1=000892:Dovapotter.esp` (`0_WarpTypeMagicWand`), `Weapon2=000B95:Zenderal -
+  Prophecy.esp;000B97:Zenderal - Prophecy.esp` (`ZP_Bladestaff` keyword, attunement global > 0). Forms resolved on the
+  first in-game frame (`LookupForm`), logged; an unresolved rule is inert.
+- Each `PlayerCharacter::Update` (`UpdateWeaponHeadCamera`, after the creature ride, which takes precedence): with the
+  weapon state WantToDraw / Drawing / Drawn and either hand holding a matching WEAP, and the camera first person, one
+  `PlayerCamera::ForceThirdPerson()` - IC's hook raises its pending flag (`TakeOverForcedThirdPerson=1`) and SetMode
+  enters mode 2 next frame; the existing SmoothCam hold, entry-frame hold and near-plane cap all key on mode 2 and apply.
+  When the weapon state leaves those three (WantToSheathe) or the weapon changes: `ForceFirstPerson()` only if we forced
+  it, the camera is not first person and IC's mode is still 2 (a wheel zoom out to a plain third person is kept).
+  A listed weapon drawn while already in third person changes nothing.
+- Expected trade-offs (told the curator): the camera rides the head bone through the wand flourishes and staff spins
+  (IC's Stabilization is off by the curator's choice and has no weapon state; smoothing would have to be ours), the
+  end-of-animation cut and the one-off drop to mode 3 seen on bites.
+
+Built and deployed into Patch Collection with the game closed (DLL + ini; backup `E:/Zenderal-backups/2026-12-30-icsheathe-1150/`).
+Unverified in game. To check in the log: `[HeadCameraWeapons] Enabled=1 (2 weapon rules)`, both keywords resolved, then
+`listed weapon drawn: third person requested` on the draw and `first person restored` on the sheathe.
+
+### 1.15.1 - the camera entering first person counts too
+
+First test (10:56): the save loaded with the wand drawn in third person (`listed weapon drawn: camera already third person,
+left as it is`), the curator switched to first person (`cam=0 ic=FirstPerson(0) icMode=0`) and nothing fired: 1.15.0 acted on
+the draw transition only. 1.15.1: each frame with a listed weapon out, the engine camera first person, IC mode 0 and no
+pending flag, one `ForceThirdPerson()` (at most every 30 frames). So first person with the wand or attuned staff out is
+always the head camera; the wheel or view key back to first person re-enters it. Deployed once the game closed; unverified.
+
+### 1.15.2 - the scripted call, not the engine one
+
+Second test (11:00): "it just forces me into 3rd person". Trace: our `PlayerCamera::ForceThirdPerson()` wrote `camera ->
+THIRD PERSON`, 8 ms later the camera was first person again (`cam=0 ic=FirstPerson(0) icMode=0 pend=0`), no `[IC hook]`
+line ever, and the request repeated every 0.5 s - a flicker of plain third person. As 1.4.1/1.4.2 found, IC's
+forced-third-person hook is on the Papyrus native (`Game.ForceThirdPerson`), not on the engine function ID 50796, so the
+direct call never raised its pending flag. 1.15.2 dispatches `Game.ForceThirdPerson` / `Game.ForceFirstPerson` through the
+Papyrus VM (`DispatchStaticCall`, as HighPolyPlayerHead's `CharGen.LoadPreset`), the path Eating Animations takes; the
+half-second cooldown covers the Papyrus latency and the pending flag stops repeats. Curator's words for the goal: "I want
+to be in first person using 3rd person animations, to use the wand / staff combos" - that is IC's head camera, which the
+engine call never produced. Deployed with the game closed; unverified.
+
+### 1.16.0 - attacks only
+
+1.15.2 verified 11:06-11:10 (`[IC hook] ForceThirdPerson #1`, SmoothCam held, head camera for the whole draw). Curator then:
+"is there a way we can first person sprint while holding a wand, or bladestaff, and first person idles with both too ...
+like the 3rd person combos only happen when inputing attacks". `AttacksOnly=1`: with the weapon out, `want` also needs the
+actor's melee attack state to have left `kNone` within `AttackGrace` seconds (the first-person graph sets it the frame the
+key goes down; the third-person graph runs the same attack in parallel, so the MCO clip is already playing when the head
+camera arrives two frames later). On the window's end: `Game.ForceFirstPerson` if the head camera is still up. Request
+cooldown 10 frames (was 30). Risk to watch: the MCO bookkeeping payloads at the very start of the third-person clip
+(`@SGVI|MCO_nextattack` ...) fire while the first-person graph is still the active one; if the first swing of a chain
+misbehaves, that is why. Deployed with the game closed; unverified.
+
+### 1.17.0 - the arms rise on the return
+
+1.16.0 verified by the curator's 11:24 recording ("its looking pretty good now"); the one blemish: "the First person idle
+just snaps into existance" on the return from the head camera - at 60 fps frame 4.583 s is the head camera with the arms
+out of frame, 4.600 s the first-person wand fully in place. `RaiseFirstPersonArms` (PlayerCharacter::Update, after the
+engine): armed by the `Game.ForceFirstPerson` restore, starts on the first frame the camera is first person with IC mode 0,
+then for `ArmsRaise` s sets the first-person root's (`Get3D(true)`) local z = base - `ArmsDrop` * (1 - t/T)^2 and propagates
+(`NiAVObject::Update`); the base is re-read when the engine rewrote the local transform, else recovered from the last set
+value, so nothing accumulates. If the engine places the first-person root after this hook the raise will not show: move it
+to the HUDMenu::AdvanceMovie tick then. Deployed once the game closed; unverified.
+
+### 1.17.1 / 1.17.2 - the raise never shows; finding the engine's writer
+
+1.17.0: the raise started (log) and nothing moved. 1.17.1 applied it in the HUDMenu::AdvanceMovie tick too with an `[arms]`
+trace: the first-person root has no parent (local = world); at PlayerCharacter::Update the engine has rewritten local.z to
+its value (6398.48 = the camera height), our write holds through the late tick and moves the right hand 30 units (hand
+115.6 -> 85.6), yet the rendered frame never shows it - the engine re-places the first-person model after the late tick
+and before the render, or the render path recomputes the first-person transforms itself. 1.17.2 (Debug=1): on a raise's
+start the second hardware write slot (DR1, was IC's queued FOV) moves onto `fp->local.translate.z` (`WatchArmsRoot`) and
+every writer is logged with its Address Library ID (`WhereWithID`, `REL::Offset2ID`), twelve callers deep; hit buffer
+1024. Next build hooks whatever that names (or applies the raise after it).
+
+### 1.17.3 / 1.18.0 - the writer found; the raise moves onto the clavicles
+
+1.17.2 crashed the game at the first flush: `REL::Offset2ID::operator()` aborts on an offset it does not hold (a writer
+mid-function); 1.17.3 takes the nearest ID at or below. The watch (11:45): every frame, on the animation job threads
+(stack ends in the task pool + KERNEL32 thread start), **ID 40751+0xCC** rewrites the first-person root's local: the
+function is `rdi = Get3D(true)` (vfunc 0x378), the player's heading as a Z rotation (sincos) into `local.rotate`,
+`[rbx+0x54..0x5C]` = the player's position into `local.translate`, then the same for `Get3D(false)`; caller 40522 right
+after a vfunc 0x8F8 call, caller 39089. So the first-person root sits at the player's feet (local = world, no parent)
+and is re-placed by the animation job after both main-thread hooks and before the frame is drawn: no main-thread write
+to it can show. The camera root and the skeleton's `Camera1st [Cam1]` coincide (trace), so a root offset would also
+have moved the camera. 1.18.0: `BSFadeNode::UpdateDownwardPass` (vtable 0x2C) post-hook; when `this` is the
+first-person root and a raise runs, the world z of `NPC L/R Clavicle` and every node under them (arms, hands, the
+weapon node) is shifted by the raise's offset (`ShiftWorldZ`), the camera bone on the neck chain untouched. The offset
+is computed on the main thread (`RaiseFirstPersonArms`, atomics) and the log counts the hook's applications per raise.
+If the root is not a BSFadeNode the hook never fires: the start line logs its RTTI name. Deployed with the game closed;
+unverified.
+
+### 1.19.0 - 1.20.0 - the return: draw replay (rejected), the full-time head camera measured, a blink
+
+1.18.0 ran (17-21 hook frames per return) and the arms did rise, but the return still read as a pop: the head camera
+ends with the body's arms out of shot and the next frame is the first-person camera with its arms up front - two
+renderings and a camera change in one frame, which no easing of the arms hides. **1.19.0 `ReturnDraw`**: 1 = `WeaponDraw`
+sent to the graph (REFUSED while the weapon counts as drawn, logged), 2 = weapon state reset to sheathed +
+`DrawWeaponMagicHands(true)` (plays; curator: "even worse" - the body redraws, the sound replays). Off (`ReturnDraw=0`).
+**1.19.1**: the camera-state watch logs the write back to first person too (`camera -> FIRST PERSON`), with the nearest
+Address Library ID; a 12:12 run had the head camera drop out four times in two seconds - the 12:16 run (1.19.1) was
+clean: every first-person write was this plugin's own restore on the sheathe (ID 33026+0x35 under the VM).
+**The full-time head camera (`AttacksOnly=0`) measured on the 12:17 recording**: idle vertical bob 17-40 px peak to peak
+at 1440p, moving 40-60 px, sprinting 120-185 px (phase correlation, 1-6 Hz band); IC head bob is already off for every
+state in the Zenderal profile, so that is the body animation itself. The real cost is elsewhere: **the third-person idle
+holds the wand and the staff low, so from the head the weapon is out of shot whenever the player is not attacking** -
+an empty first-person view (frames at 4 s and 16 s). No steadying changes that; only a different idle (an OAR override
+of ours with the weapon held in view) would. **1.20.0 `ReturnBlinkOut` / `ReturnBlinkIn`** (default 0 / 0.25): the
+engine's own black fade (`Game.FadeOutGame` through the VM) closes as the head camera ends and opens once first person
+is drawn, hiding the cut like a blink; applies to every return, the sheathe included. Deployed off; unverified.
+
+### 1.21.0 - `[FirstPersonCombo]`: the head camera route dropped, the combos move into the first-person graph
+
+Curator (12:20): a black fade in combat is "ridiculous ... the opposite of fluid" - `ReturnBlink` stays 0 and is not
+offered again. The full-time head camera shows no weapon in the idle (measured and recorded), so the route changed to
+first-person clips (SorceryWand.md, 02-build-first-person.py). This plugin now holds the graph-side glue:
+`[FirstPersonCombo]` keeps the combo step in a global for OAR, and sends power-attack payload tags to the graph at the
+clip's time, direction from Keytrace's held-key effects. Hooks: `PlayerCharacter::Update` (step timing) and the player's
+`IAnimationGraphManagerHolder::NotifyAnimationGraph` (`VTABLE_PlayerCharacter[3]`, vfunc 1: TESObjectREFR's bases are
+TESForm, BSHandleRefObject, BSTEventSink<BSAnimationGraphEvent>, IAnimationGraphManagerHolder). `[HeadCameraWeapons]
+Enabled=0`; its WeaponN list still names the weapons. Debug=1 logs every non-sound graph event sent while a listed
+weapon is out in first person. Unverified.
+
+### 1.21.1 - the step per `attackStart`, tags through the graph-event sink
+
+Tested 13:07-13:36 (SorceryWand.md has the full round). Two fixes: **(1)** the first-person graph re-sends `attackStart`
+every ~0.25 s of a held click without the attack state returning to None, so the step is now set on every `attackStart`
+seen by the `NotifyAnimationGraph` hook before it is forwarded (chain if the last attack was < Window ago and not a
+power: step+1, wrap Steps -> WrapTo; else 1), and the ini's Window / power reset run in `PlayerUpdate`. **(2)**
+`NotifyAnimationGraph("PIE.$Stupefy")` is refused by the graph (no transition of that name, 6/6), so a due tag is now
+delivered as a `BSAnimationGraphEvent{tag "PIE", holder player, payload "$Stupefy"}` straight to the player's own
+`BSTEventSink<BSAnimationGraphEvent>::ProcessEvent` (vtable [2]) with the active graph
+(`BSAnimationGraphManager::GetRuntimeData().activeGraph`, `graphs[active]` as the `BSTEventSource`) as the source -
+Payload Interpreter's and the Rage DLL's sinks on that vtable see it like a clip event. Verified 13:22: three
+"Bladestaff cast $Stupefy" lines in the Rage log. `main.cpp` is LF: a CRLF-anchored replace silently misses it.
+
+### 1.22.0 - the arms sit low from the return request, then rise (2026-12-30 17:50)
+
+Curator, after the matched-idle round: *"once a combo is finished / attack, the hands go out of camera view (they do this
+already); then first person idle hands raise from the bottom of the camera view into place."* That is 1.18.0's raise,
+which rose but one drawn frame late: it started the drop on the frame `RaiseFirstPersonArms` SAW first person, after the
+arms had already been drawn in place once. 1.22.0 applies the drop from the request: when the restore dispatches
+`Game.ForceFirstPerson`, `g_wcFpRoot` is set to the first-person model and `g_wcRaiseOffset` to `-ArmsDrop` at once, so
+the `BSFadeNode::UpdateDownwardPass` hook holds the clavicles and everything under them low while the head camera is
+still up (not drawn then), and the first first-person frame already has the arms below the view; the ease then runs
+from that value. If first person does not come within 2 s (the player zoomed out) the drop is released. Ini:
+`ArmsRaise=0.4 ArmsDrop=40` (40: SIGMA's idle hand sits 21 below the camera at 29 ahead, the screen's bottom is 34 deg;
+40 down puts hand, forearm and shoulder past 55 deg). Log: `first person requested: the arms sit 40 units low until it is
+drawn`, then `first person back (...): the arms rise ... held them low N times meanwhile`. Deployed with the game closed
+at 17:50 (`[HeadCameraWeapons] Enabled=1 AttacksOnly=1 AttackGrace=0.5`, `[FirstPersonCombo] Enabled=0`); unverified.
+
+### 1.23.0 - `CameraBack` / `CameraUp`: the head camera stands where the first-person camera stands
+
+1.22.0 verified by the curator ("this works great"); the one detail left: "the fov seems to change slightly between the
+first person idle and the 3rd person animations". The trace says the frustum does not change (`frustumW=3.1284`,
+worldFOV 100, fpFOV 100 in both states, `[cam]` tally over the run); what changes is the camera's place: `[campos]` on
+every head-camera entry put it at fwd 16-33 / up 111-123 against the first-person camera's fwd 0 / up 130 (this
+character; the Camera1st bone), i.e. IC stands the head camera at the eyes of a body leaning into its combat stance,
+and a camera stepping 20 units forward reads as a zoom. `OffsetWeaponHeadCamera` (PlayerCharacter::Update, after the
+entry-frame hold, before the near cap) moves the camera root `CameraBack` units back along the player's facing and
+`CameraUp` up every frame the head camera asked for by `[HeadCameraWeapons]` is up (`g_wcHeadCamOurs`, cleared when
+first person is seen), the entry-frame hold's own frame excepted. First pass `CameraBack=20 CameraUp=12` (ini only; no
+rebuild to tune). The `[campos]` trace samples before the offset, so its numbers stay the raw IC placement. Deployed
+with the game closed; unverified. Watch for: the player's own shoulders or hair entering the bottom of the view when
+looking down (the camera now sits 20 units behind the eyes; the near plane is 15, the 4-unit cap applies only when IC's
+rule leaves it above 4).
+
+### 1.24.0 - `ChargeSpell` / `ChargeAfterLight`: first-person power attacks can charge
+
+Curator on the 1.23.0 round: "the directional charge attacks aren't working" (and: "could it be our first person For
+Honor conditions are affecting it?" - no: FHR's twins replace first-person clips only, and the Rage log shows the body
+took the asked direction every time). Rage log 14:56-14:59: `$Charge_E` 17, tapped spells 54 (`$Bombarda` 42,
+`$Glacius` 6, `$Verdimillious` 6), charge tags 0. Hogwarts' held branch (the `* Maxima` / `Deprimo` 0.37 s clips with
+`MCO_ChargedAttack`, then the `Charge Loop *` folders) is gated on `HasMagicEffect Charge 0x871`, the self-effect
+`$Charge_E` (spell 0x870, duration 0, taper 0.33 s) casts on frame 0 of a light attack. Third-person MCO turns a held
+key into the power attack inside the light's window at once, so the effect is still there; the first-person graph
+accepts the next input only inside its own clip's `AttackWinStart` (0.83 s), by which time it is gone, so the tapped
+folder always won. `ChargeBeforePowerAttack` runs in the `NotifyAnimationGraph` hook (installed now whenever
+`ChargeSpell` is set, not only for `[FirstPersonCombo]`): `attackStart` with a listed weapon drawn in first person or
+under our head camera stamps the time; an `attackPowerStart*` within `ChargeAfterLight` s of it casts `ChargeSpell` on
+the player through the instant caster BEFORE the event reaches the graphs, and logs whether the effect is already on
+the player then. A power attack with no light attack before it stays the tapped spell, as in third person. Ini
+`ChargeSpell=000870:Dovapotter.esp ChargeAfterLight=1.6`. Deployed 15:08 with the game closed; unverified. Log lines:
+`attackPowerStart... 1.02 s after a light attack: the charge spell cast first (instant caster; its effect IS on the
+player ...)` - if it says `is NOT yet`, the cast is asynchronous and the spell must go on the light attack instead.

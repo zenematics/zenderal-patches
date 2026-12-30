@@ -1,0 +1,19 @@
+FormKey: 0008B8:Dovapotter.esp
+EditorID: DiabolicaStaggerArea
+Name:
+  TargetLanguage: English
+  Value: DiabolicaStaggerArea
+MenuDisplayObject: 1097CA:Skyrim.esm
+EquipmentType: 013F45:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+BaseCost: 10
+Flags:
+- NoDualCastModification
+CastType: FireAndForget
+Effects:
+- BaseEffect: 0008B9:Dovapotter.esp
+  Data:
+    Magnitude: 0.5
+    Area: 80

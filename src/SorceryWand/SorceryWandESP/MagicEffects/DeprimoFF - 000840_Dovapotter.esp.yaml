@@ -1,0 +1,32 @@
+FormKey: 000840:Dovapotter.esp
+EditorID: DeprimoFF
+Name:
+  TargetLanguage: English
+  Value: Deprimo
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- Hostile
+- Detrimental
+- NoDuration
+- PowerAffectsMagnitude
+BaseCost: 10
+MagicSkill: Destruction
+TaperWeight: 1
+SpellmakingArea: 8
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+Projectile: 000806:Dovapotter.esp
+Explosion: 000855:Dovapotter.esp
+CastType: FireAndForget
+TargetType: Aimed
+ImpactData: 0C4E32:Skyrim.esm
+DualCastScale: 1
+ImageSpaceModifier: 10FBF1:Skyrim.esm
+CastingSoundLevel: VeryLoud
+Sounds:
+- Type: Release
+  Sound: 000854:Dovapotter.esp
+Description:
+  TargetLanguage: English
+  Value: ''

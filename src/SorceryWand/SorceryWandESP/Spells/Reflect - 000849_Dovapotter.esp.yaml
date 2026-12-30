@@ -1,0 +1,15 @@
+FormKey: 000849:Dovapotter.esp
+EditorID: Reflect
+Name:
+  TargetLanguage: English
+  Value: Reflect
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+CastType: FireAndForget
+Effects:
+- BaseEffect: 000848:Dovapotter.esp
+  Data:
+    Magnitude: 10000000
+    Duration: 5

@@ -1,0 +1,10 @@
+FormKey: 000803:Zenderal - Sorcery Wand.esp
+EditorID: ZP_Wand_CloakfrostArt
+FormVersion: 44
+ObjectBounds:
+  First: -8, -8, -8
+  Second: 8, 8, 8
+Model:
+  File: meshes\zenderal\prophecy\bladestaff\cloakfrost.nif
+Type:
+- MagicHitEffect

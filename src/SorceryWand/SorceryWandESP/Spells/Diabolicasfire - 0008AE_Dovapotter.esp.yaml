@@ -1,0 +1,16 @@
+FormKey: 0008AE:Dovapotter.esp
+EditorID: Diabolicasfire
+Name:
+  TargetLanguage: English
+  Value: Diabolica's fire
+MenuDisplayObject: 1097CD:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+CastType: FireAndForget
+TargetType: Touch
+Effects:
+- BaseEffect: 0008B3:Dovapotter.esp
+  Data:
+    Magnitude: 36

@@ -1,0 +1,16 @@
+FormKey: 000810:Zenderal - Sorcery Wand.esp
+EditorID: ZP_Wand_FreezeSpell
+Name:
+  TargetLanguage: English
+  Value: Gelida Tempore
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- NoAbsorbOrReflect
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000811:Zenderal - Sorcery Wand.esp
+  Data:
+    Duration: 4

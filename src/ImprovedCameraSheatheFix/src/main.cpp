@@ -5,8 +5,13 @@
 #include "SmoothCamAPI.h"
 #include <atomic>
 #include <cmath>
+#include <chrono>
+#include <optional>
+#include <mutex>
 #include <span>
 #include <thread>
+
+extern "C" IMAGE_DOS_HEADER __ImageBase;  // this DLL's own base (1.13.1 watch filter)
 
 // ---------------------------------------------------------------------------------------------
 // Improved Camera SE 1.1.2.4228, ImprovedCameraSE::TranslateCamera():
@@ -162,7 +167,7 @@
 // plus entry loggers, a byte read-back and a hardware write watch on manager+30h / +235h.
 
 SKSEPluginInfo(
-	.Version = REL::Version{ 1, 12, 1, 0 },
+	.Version = REL::Version{ 1, 24, 0, 0 },
 	.Name = "ZenICSheatheFix"sv,
 	.Author = "Zenderal"sv,
 	.StructCompatibility = SKSE::StructCompatibility::Independent,
@@ -533,8 +538,19 @@ namespace
 	bool           g_debug{ false };
 	bool           g_fovGuard{ true };          // 1.12.0 ZeroFOVGuard
 	bool           g_hideNotInControl{ true };  // 1.12.0 HideBodyWhenNotInControl
+	bool           g_holdMenuFrustum{ true };   // 1.13.0 HoldFrustumInMenus
 	bool           g_thirdPersonBody{ false };  // ThirdPersonBody=1: IC's head camera on furniture / mounts too
 	std::uintptr_t g_ic2Module{ 0 };  // ImprovedCameraSE.dll base once a known 2.0 build matched (g_b names it)
+
+	// The world camera (the scene's NiCamera under PlayerCamera::cameraRoot).
+	RE::NiCamera* WorldNiCamera()
+	{
+		auto* camera = RE::PlayerCamera::GetSingleton();
+		if (!camera || !camera->cameraRoot || camera->cameraRoot->children.size() == 0) {
+			return nullptr;
+		}
+		return netimmerse_cast<RE::NiCamera*>(camera->cameraRoot->children[0].get());
+	}
 
 	const char* StateName(std::uint32_t a_state)
 	{
@@ -580,7 +596,8 @@ namespace
 		g_debug = ::GetPrivateProfileIntW(L"General", L"Debug", 0, kIniPath) != 0;
 		g_fovGuard = ::GetPrivateProfileIntW(L"General", L"ZeroFOVGuard", 1, kIniPath) != 0;
 		g_hideNotInControl = ::GetPrivateProfileIntW(L"ImprovedCamera2", L"HideBodyWhenNotInControl", 1, kIniPath) != 0;
-		SKSE::log::info("ZeroFOVGuard={} HideBodyWhenNotInControl={}", g_fovGuard, g_hideNotInControl);
+		g_holdMenuFrustum = ::GetPrivateProfileIntW(L"General", L"HoldFrustumInMenus", 1, kIniPath) != 0;
+		SKSE::log::info("ZeroFOVGuard={} HideBodyWhenNotInControl={} HoldFrustumInMenus={}", g_fovGuard, g_hideNotInControl, g_holdMenuFrustum);
 		SKSE::log::info("Mode={} Debug={}", mode == L"never" ? "never" : mode == L"off" ? "off" : "always", g_debug);
 
 		if (mode == L"off") {
@@ -859,6 +876,43 @@ namespace
 	bool                        g_holdEntryFrame{ true };  // HoldCameraOnHeadCameraEntry=1 (1.7.0)
 	float                       g_headCamNear{ 4.0f };     // HeadCameraNearDistance (1.8.0); 0 = leave IC's rule
 
+	// [HeadCameraWeapons] (1.15.0, 2026-12-30): the head camera while one of these weapons is drawn in first person.
+	struct WeaponRule
+	{
+		std::string   keyword;      // "<hex>:<plugin>" - a keyword on the equipped weapon
+		std::string   global;       // optional "<hex>:<plugin>" - a global that must be > 0 (the bladestaff's attunement)
+		RE::BGSKeyword* kw{ nullptr };
+		RE::TESGlobal*  glob{ nullptr };
+		bool            resolved{ false };
+	};
+	bool                    g_wcEnabled{ false };
+	std::vector<WeaponRule> g_wcRules;
+	bool                    g_wcActive{ false };   // a listed weapon is out (and, with AttacksOnly, an attack is on)
+	bool                    g_wcAttacksOnly{ true };   // 1.16.0: the head camera only from the attack input until the combo ends
+	float                   g_wcAttackGrace{ 1.0f };   // seconds the head camera outlives the last attack (the combo window)
+	std::optional<std::chrono::steady_clock::time_point> g_wcLastAttack;
+	float                   g_wcRaiseSeconds{ 0.35f };  // 1.17.0 ArmsRaise: the first-person arms rise into place on the return
+	float                   g_wcRaiseUnits{ 30.0f };    // ArmsDrop: how far below their place they start
+	bool                    g_wcRaiseArmed{ false };    // a return to first person was requested; start the raise when it lands
+	std::optional<std::chrono::steady_clock::time_point> g_wcRaiseStart;
+	std::optional<std::chrono::steady_clock::time_point> g_wcRaisePending;   // 1.22.0: the return was requested; the arms already sit low
+	float                   g_wcCamBack{ 0.0f };        // 1.23.0 CameraBack / CameraUp: the head camera moved toward the first-person camera's place
+	float                   g_wcCamUp{ 0.0f };
+	bool                    g_wcHeadCamOurs{ false };   // the head camera up now was asked for by [HeadCameraWeapons]
+	std::string             g_wcChargeSpec;             // 1.24.0 ChargeSpell: the self-spell the held (charge) branch of the moveset waits for
+	RE::SpellItem*          g_wcChargeSpell{ nullptr };
+	bool                    g_wcChargeResolved{ false };
+	float                   g_wcChargeAfterLight{ 1.6f };   // ChargeAfterLight: a power attack this long after a light attack is a charge
+	std::optional<std::chrono::steady_clock::time_point> g_wcLastLight;
+	bool                    g_entryFrameHeld{ false };  // this frame's camera root is the entry-frame hold's (no offset on top)
+	std::atomic<float>           g_wcRaiseOffset{ 0.0f };   // 1.18.0: the current drop (negative z), read by the node hook
+	std::atomic<RE::NiAVObject*> g_wcFpRoot{ nullptr };     // the first-person root the hook acts on
+	std::atomic<int>             g_wcHookHits{ 0 };
+	int                          g_wcReturnDraw{ 1 };
+	float                        g_wcBlinkOut{ 0.0f };   // 1.20.0 ReturnBlink: fade to black over this many seconds when the head camera ends...
+	float                        g_wcBlinkIn{ 0.0f };    // ...and back over this many once first person is drawn again (0 = no blink)   // 1.19.0 ReturnDraw: 0 off, 1 = "WeaponDraw" graph event, 2 = re-draw through the weapon state
+	bool                    g_wcForced{ false };   // and this plugin asked for the third person (the head camera)
+
 	void SmoothCamHold()
 	{
 		const auto result = g_scApi->RequestCameraControl(SKSE::GetPluginHandle());
@@ -972,6 +1026,559 @@ namespace
 		}
 	}
 
+	// ---------------------------------------------------------------- the head camera on a drawn weapon (1.15.0)
+	// The wand (Hogwarts in Skyrim) and the Arcane Bladestaff are MCO movesets: their combos, charges and payload
+	// tags live in third-person clips only, and in first person the game plays SIGMA's plain swing with no casts.
+	// Improved Camera's head camera (mode 2) shows the third-person body from the eyes with every third-person
+	// animation playing, and the list already uses it for scripted eating. So while a weapon carrying one of the
+	// listed keywords (with its global > 0 where one is given) is drawn in first person, the engine is asked for a
+	// forced third person - the same call Eating Animations makes - which Improved Camera's hook turns into its head
+	// camera (TakeOverForcedThirdPerson=1); first person is restored when the weapon is sheathed, if the head camera
+	// is still up (a player who zoomed out to a plain third person meanwhile keeps it). Main thread.
+	bool WeaponMatches(RE::TESForm* a_form, const WeaponRule& a_rule)
+	{
+		auto* weap = a_form ? a_form->As<RE::TESObjectWEAP>() : nullptr;
+		if (!weap || !a_rule.kw || !weap->HasKeyword(a_rule.kw)) {
+			return false;
+		}
+		return !a_rule.glob || a_rule.glob->value > 0.0f;
+	}
+
+	void ResolveWeaponRules()
+	{
+		auto* dh = RE::TESDataHandler::GetSingleton();
+		for (auto& r : g_wcRules) {
+			if (r.resolved) {
+				continue;
+			}
+			r.resolved = true;
+			auto split = [](const std::string& a_s) -> std::pair<std::uint32_t, std::string> {
+				const auto colon = a_s.find(':');
+				if (colon == std::string::npos) {
+					return { 0u, "" };
+				}
+				return { static_cast<std::uint32_t>(std::strtoul(a_s.substr(0, colon).c_str(), nullptr, 16)), a_s.substr(colon + 1) };
+			};
+			const auto [kid, kpl] = split(r.keyword);
+			r.kw = dh && kid ? dh->LookupForm<RE::BGSKeyword>(kid, kpl) : nullptr;
+			if (!r.global.empty()) {
+				const auto [gid, gpl] = split(r.global);
+				r.glob = dh && gid ? dh->LookupForm<RE::TESGlobal>(gid, gpl) : nullptr;
+			}
+			SKSE::log::info("[HeadCameraWeapons] keyword {} -> {}{}", r.keyword, r.kw ? std::format("{:08X} {}", r.kw->GetFormID(), r.kw->GetFormEditorID() ? r.kw->GetFormEditorID() : "") : std::string{ "NOT FOUND (rule inert)" },
+				r.global.empty() ? std::string{} : std::format(", global {} -> {}", r.global, r.glob ? std::format("{:08X}", r.glob->GetFormID()) : std::string{ "NOT FOUND (rule inert)" }));
+			if (!r.kw || (!r.global.empty() && !r.glob)) {
+				r.kw = nullptr;
+			}
+		}
+	}
+
+	// Game.ForceThirdPerson / Game.ForceFirstPerson through the Papyrus VM (1.15.2): Improved Camera's forced-third-person
+	// hook is on the Papyrus native, not on PlayerCamera::ForceThirdPerson (ID 50796) - 1.15.1's engine call made a plain
+	// third person that something put back to first person 8 ms later, and IC's pending flag never rose (log 11:00:54).
+	// The scripted call is the path Eating Animations takes, which IC answers with its head camera.
+	bool ScriptedCameraCall(const char* a_function)
+	{
+		auto* vm = RE::BSScript::Internal::VirtualMachine::GetSingleton();
+		if (!vm) {
+			return false;
+		}
+		RE::BSTSmartPointer<RE::BSScript::IStackCallbackFunctor> callback;
+		auto* args = RE::MakeFunctionArguments();
+		return vm->DispatchStaticCall("Game", a_function, args, callback);
+	}
+
+	// ---------------------------------------------------------------- first-person combo (1.21.0)
+	// The wand's and the bladestaff's MCO movesets exist only in third person. 02-build-first-person.py ships their attack
+	// clips as first-person clips (the first-person skeleton has the same 99 bones in the same order), but the first-person
+	// graph has no MCO: every light attack plays the one clip name, and the player's first-person power-attack generators
+	// never turn annotations into events (FLAG_DONT_CONVERT_ANNOTATIONS_TO_TRIGGERS, FHRFirstPerson.md). So this plugin
+	// supplies the two missing pieces: a combo step in a global the OAR submods compare (1 -> 2 -> ... -> Steps -> WrapTo,
+	// back to 1 when no attack follows within Window seconds, or after a power attack), and the power attack's payload tag,
+	// sent to the graph at the clip's own time (Payload Interpreter and the Rage DLL take sent events as they take clip
+	// events) with the direction read from Keytrace's held-key effects, as the mod's own OAR folders read it.
+	struct FpPowerTag
+	{
+		std::string        effect;   // "<hex>:<plugin>" of the Keytrace effect, empty = standing
+		RE::EffectSetting* mgef{ nullptr };
+		std::string        tag;
+		float              time{ 0.0f };
+	};
+	bool                     g_fpEnabled{ false };
+	std::string              g_fpGlobalSpec;
+	RE::TESGlobal*           g_fpGlobal{ nullptr };
+	bool                     g_fpResolved{ false };
+	int                      g_fpSteps{ 5 }, g_fpWrapTo{ 2 };
+	float                    g_fpWindow{ 1.5f };
+	std::vector<FpPowerTag>  g_fpPower;
+	int                      g_fpStep{ 1 };
+	bool                     g_fpLastPower{ false }, g_fpActive{ false };
+	std::optional<std::chrono::steady_clock::time_point> g_fpLastAttack;   // the last attackStart / power start sent
+	struct FpPending { std::string tag; std::chrono::steady_clock::time_point at; };
+	std::vector<FpPending>   g_fpPending;
+	std::mutex               g_fpMutex;
+
+	std::pair<std::uint32_t, std::string> SplitFormSpec(const std::string& a_s)
+	{
+		const auto colon = a_s.find(':');
+		if (colon == std::string::npos) {
+			return { 0u, "" };
+		}
+		return { static_cast<std::uint32_t>(std::strtoul(a_s.substr(0, colon).c_str(), nullptr, 16)), a_s.substr(colon + 1) };
+	}
+
+	void ResolveFirstPersonCombo()
+	{
+		if (g_fpResolved) {
+			return;
+		}
+		g_fpResolved = true;
+		auto* dh = RE::TESDataHandler::GetSingleton();
+		const auto [gid, gpl] = SplitFormSpec(g_fpGlobalSpec);
+		g_fpGlobal = dh && gid ? dh->LookupForm<RE::TESGlobal>(gid, gpl) : nullptr;
+		SKSE::log::info("[FirstPersonCombo] global {} -> {}", g_fpGlobalSpec, g_fpGlobal ? std::format("{:08X} {}", g_fpGlobal->GetFormID(), g_fpGlobal->GetFormEditorID() ? g_fpGlobal->GetFormEditorID() : "") : std::string{ "NOT FOUND: the combo stays on step 1" });
+		for (auto& p : g_fpPower) {
+			if (p.effect.empty()) {
+				continue;
+			}
+			const auto [eid, epl] = SplitFormSpec(p.effect);
+			p.mgef = dh && eid ? dh->LookupForm<RE::EffectSetting>(eid, epl) : nullptr;
+			SKSE::log::info("[FirstPersonCombo] power effect {} -> {} : {} at {:.2f} s", p.effect, p.mgef ? std::format("{:08X}", p.mgef->GetFormID()) : std::string{ "NOT FOUND (entry inert)" }, p.tag, p.time);
+		}
+	}
+
+	// a listed weapon drawn, the camera in plain first person (Improved Camera's head camera is not first person)
+	bool FirstPersonListedWeapon(RE::PlayerCharacter* a_player, RE::PlayerCamera* a_camera)
+	{
+		if (!a_camera->IsInFirstPerson()) {
+			return false;
+		}
+		if (g_scManager && *reinterpret_cast<std::uint32_t*>(g_scManager + kMgrMode) != 0) {
+			return false;
+		}
+		auto* state = a_player->AsActorState();
+		const auto ws = state ? state->GetWeaponState() : RE::WEAPON_STATE::kSheathed;
+		if (ws != RE::WEAPON_STATE::kDrawn && ws != RE::WEAPON_STATE::kDrawing && ws != RE::WEAPON_STATE::kWantToDraw) {
+			return false;
+		}
+		ResolveWeaponRules();
+		for (const auto& r : g_wcRules) {
+			if (r.kw && (WeaponMatches(a_player->GetEquippedObject(false), r) || WeaponMatches(a_player->GetEquippedObject(true), r))) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	void SetComboStep(int a_step, const char* a_why)
+	{
+		if (g_fpStep == a_step) {
+			return;
+		}
+		g_fpStep = a_step;
+		if (g_fpGlobal) {
+			g_fpGlobal->value = static_cast<float>(a_step);
+		}
+		if (g_debug) {
+			SKSE::log::info("[FirstPersonCombo] step -> {} ({})", a_step, a_why);
+		}
+	}
+
+	// every event the engine sends into the player's graph (attackStart, attackPowerStartInPlace, ...)
+	void OnPlayerGraphEvent(const char* a_event)
+	{
+		if (!g_fpActive || !a_event || std::strncmp(a_event, "PIE.", 4) == 0) {
+			return;
+		}
+		const std::string_view ev{ a_event };
+		if (ev == "attackStart") {
+			// 13:15 test: the first-person graph takes a new attackStart every ~0.25 s while the attack state never
+			// returns to None, so a step counted on the state's edge left every click of a flurry on the same clip
+			const auto now = std::chrono::steady_clock::now();
+			const bool chain = g_fpLastAttack && !g_fpLastPower && std::chrono::duration<float>(now - *g_fpLastAttack).count() <= g_fpWindow;
+			SetComboStep(chain ? (g_fpStep >= g_fpSteps ? g_fpWrapTo : g_fpStep + 1) : 1, chain ? "attackStart chains" : "attackStart opens");
+			g_fpLastAttack = now;
+			g_fpLastPower = false;
+			SKSE::log::info("[FirstPersonCombo] attackStart: combo step {}", g_fpStep);
+		} else if (ev.starts_with("attackPowerStart")) {
+			g_fpLastAttack = std::chrono::steady_clock::now();
+			g_fpLastPower = true;
+			auto* player = RE::PlayerCharacter::GetSingleton();
+			auto* target = player ? player->AsMagicTarget() : nullptr;
+			const FpPowerTag* standing = nullptr;
+			const FpPowerTag* chosen = nullptr;
+			for (const auto& p : g_fpPower) {
+				if (p.effect.empty()) {
+					standing = &p;
+				} else if (p.mgef && target && target->HasMagicEffect(p.mgef)) {
+					chosen = &p;
+					break;
+				}
+			}
+			if (!chosen) {
+				chosen = standing;
+			}
+			if (chosen) {
+				std::lock_guard lock{ g_fpMutex };
+				g_fpPending.push_back({ chosen->tag, std::chrono::steady_clock::now() + std::chrono::milliseconds(static_cast<int>(chosen->time * 1000.0f)) });
+			}
+			SKSE::log::info("[FirstPersonCombo] {}: {}", ev, chosen ? std::format("{} scheduled at {:.2f} s{}", chosen->tag, chosen->time, chosen->effect.empty() ? " (standing)" : " (" + chosen->effect + ")") : std::string{ "no power entry" });
+		} else if (g_debug && !ev.starts_with("SoundPlay") && ev != "weaponSwing" && ev != "HitFrame" && ev != "preHitFrame") {
+			SKSE::log::info("[FirstPersonCombo] graph event {}", ev);
+		}
+	}
+
+	// 1.24.0 (curator, 1.23.0 round: "the directional charge attacks aren't working"): Hogwarts' held (charge) branch of a
+	// power attack is the OAR folder that needs its Charge self-effect (Dovapotter 0x871, from the $Charge_E payload on
+	// frame 0 of a light attack; duration 0, taper 0.33 s) still on the player when mco_powerattack activates. In third
+	// person MCO turns the held key into the power attack inside the light attack's window at once, so it is; in first
+	// person the engine takes the next input only inside the first-person clip's own window (0.83 s in), so the effect is
+	// always gone and the tapped branch plays (Rage log 14:56-14:59: 17 $Charge_E, 54 tapped spells, 0 charge tags). Here
+	// the spell is cast on the player just before a power attack event is handed to the graphs, when a light attack
+	// started within ChargeAfterLight seconds, with a listed weapon in first person or under the head camera asked for.
+	bool ListedWeaponDrawn(RE::PlayerCharacter* a_player)
+	{
+		auto* state = a_player->AsActorState();
+		const auto ws = state ? state->GetWeaponState() : RE::WEAPON_STATE::kSheathed;
+		if (ws != RE::WEAPON_STATE::kDrawn && ws != RE::WEAPON_STATE::kDrawing && ws != RE::WEAPON_STATE::kWantToDraw) {
+			return false;
+		}
+		ResolveWeaponRules();
+		for (const auto& r : g_wcRules) {
+			if (r.kw && (WeaponMatches(a_player->GetEquippedObject(false), r) || WeaponMatches(a_player->GetEquippedObject(true), r))) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	void ChargeBeforePowerAttack(const char* a_event)
+	{
+		if (g_wcChargeSpec.empty() || !a_event) {
+			return;
+		}
+		const std::string_view ev{ a_event };
+		const bool light = ev == "attackStart";
+		const bool power = ev.starts_with("attackPowerStart");
+		if (!light && !power) {
+			return;
+		}
+		auto* player = RE::PlayerCharacter::GetSingleton();
+		auto* camera = RE::PlayerCamera::GetSingleton();
+		if (!player || !camera || !(camera->IsInFirstPerson() || g_wcForced) || !ListedWeaponDrawn(player)) {
+			return;
+		}
+		const auto now = std::chrono::steady_clock::now();
+		if (light) {
+			g_wcLastLight = now;
+			return;
+		}
+		if (!g_wcChargeResolved) {
+			g_wcChargeResolved = true;
+			auto* dh = RE::TESDataHandler::GetSingleton();
+			const auto [sid, spl] = SplitFormSpec(g_wcChargeSpec);
+			g_wcChargeSpell = dh && sid ? dh->LookupForm<RE::SpellItem>(sid, spl) : nullptr;
+			SKSE::log::info("[HeadCameraWeapons] ChargeSpell {} -> {}", g_wcChargeSpec, g_wcChargeSpell ? std::format("{:08X} {}", g_wcChargeSpell->GetFormID(), g_wcChargeSpell->GetName()) : std::string{ "NOT FOUND: first-person power attacks stay tapped" });
+		}
+		const float since = g_wcLastLight ? std::chrono::duration<float>(now - *g_wcLastLight).count() : -1.0f;
+		if (!g_wcChargeSpell || since < 0.0f || since > g_wcChargeAfterLight) {
+			SKSE::log::info("[HeadCameraWeapons] {} {:.2f} s after the last light attack: tapped (ChargeAfterLight {:.2f})", ev, since, g_wcChargeAfterLight);
+			return;
+		}
+		auto* caster = player->GetMagicCaster(RE::MagicSystem::CastingSource::kInstant);
+		if (caster) {
+			caster->CastSpellImmediate(g_wcChargeSpell, false, player, 1.0f, false, 0.0f, player);
+		}
+		auto* target = player->AsMagicTarget();
+		const bool on = target && !g_wcChargeSpell->effects.empty() && g_wcChargeSpell->effects[0] && target->HasMagicEffect(g_wcChargeSpell->effects[0]->baseEffect);
+		SKSE::log::info("[HeadCameraWeapons] {} {:.2f} s after a light attack: the charge spell cast first ({}; its effect {} on the player before the graph sees the event)", ev, since, caster ? "instant caster" : "NO CASTER", on ? "IS" : "is NOT yet");
+		g_wcLastLight.reset();
+	}
+
+	struct PlayerNotifyGraph
+	{
+		static bool thunk(RE::IAnimationGraphManagerHolder* a_this, const RE::BSFixedString& a_event)
+		{
+			ChargeBeforePowerAttack(a_event.c_str());
+			OnPlayerGraphEvent(a_event.c_str());   // before the graph sees it: the step must be in the global when the clip activates
+			return func(a_this, a_event);
+		}
+		static inline REL::Relocation<decltype(thunk)> func;
+	};
+
+	void UpdateFirstPersonCombo()
+	{
+		auto* player = RE::PlayerCharacter::GetSingleton();
+		auto* camera = RE::PlayerCamera::GetSingleton();
+		if (!player || !camera) {
+			return;
+		}
+		ResolveFirstPersonCombo();
+		const auto now = std::chrono::steady_clock::now();
+		g_fpActive = FirstPersonListedWeapon(player, camera);
+		if (!g_fpActive) {
+			SetComboStep(1, "no listed weapon in first person");
+			g_fpLastAttack.reset();
+			std::lock_guard lock{ g_fpMutex };
+			g_fpPending.clear();
+			return;
+		}
+		if (g_fpLastAttack && std::chrono::duration<float>(now - *g_fpLastAttack).count() > g_fpWindow) {
+			SetComboStep(1, "window passed");
+			g_fpLastAttack.reset();
+		}
+		std::vector<std::string> due;
+		{
+			std::lock_guard lock{ g_fpMutex };
+			for (auto it = g_fpPending.begin(); it != g_fpPending.end();) {
+				if (it->at <= now) {
+					due.push_back(it->tag);
+					it = g_fpPending.erase(it);
+				} else {
+					++it;
+				}
+			}
+		}
+		for (const auto& full : due) {
+			// a clip annotation "PIE.$Stupefy" reaches the sinks as tag "PIE", payload "$Stupefy": the same split here.
+			// NotifyAnimationGraph was refused for it six times out of six (13:16): the graph has no such transition,
+			// and a refused event is never raised to the sinks. So the event is delivered to the player's own
+			// BSTEventSink<BSAnimationGraphEvent> (VTABLE_PlayerCharacter[2]), the vtable Payload Interpreter and the
+			// Rage DLL hook, with the active graph as its source.
+			const auto dot = full.find('.');
+			const RE::BSFixedString tag{ dot == std::string::npos ? full : full.substr(0, dot) };
+			const RE::BSFixedString payload{ dot == std::string::npos ? std::string{} : full.substr(dot + 1) };
+			RE::BSAnimationGraphEvent ev{ tag, player, payload };
+			RE::BSTSmartPointer<RE::BSAnimationGraphManager> mgr;
+			RE::BSTEventSource<RE::BSAnimationGraphEvent>* source = nullptr;
+			if (player->GetAnimationGraphManager(mgr) && mgr) {
+				const auto active = mgr->GetRuntimeData().activeGraph;
+				if (active < mgr->graphs.size() && mgr->graphs[active]) {
+					source = static_cast<RE::BSTEventSource<RE::BSAnimationGraphEvent>*>(mgr->graphs[active].get());
+				}
+			}
+			auto* sink = static_cast<RE::BSTEventSink<RE::BSAnimationGraphEvent>*>(player);
+			sink->ProcessEvent(&ev, source);
+			SKSE::log::info("[FirstPersonCombo] {} delivered to the player's graph-event sink (tag {}, payload {})", full, tag.c_str(), payload.c_str());
+		}
+	}
+
+	// 1.20.0: Game.FadeOutGame through the VM, the engine's own black fade (no image-space record of our own needed).
+	bool ScriptedFade(bool a_out, float a_seconds)
+	{
+		auto* vm = RE::BSScript::Internal::VirtualMachine::GetSingleton();
+		if (!vm) {
+			return false;
+		}
+		RE::BSTSmartPointer<RE::BSScript::IStackCallbackFunctor> callback;
+		auto* args = RE::MakeFunctionArguments(static_cast<bool>(a_out), true, 0.0f, static_cast<float>(a_seconds));
+		return vm->DispatchStaticCall("Game", "FadeOutGame", args, callback);
+	}
+
+	void UpdateWeaponHeadCamera()
+	{
+		if (g_creatureRide) {
+			return;
+		}
+		auto* player = RE::PlayerCharacter::GetSingleton();
+		auto* camera = RE::PlayerCamera::GetSingleton();
+		if (!player || !camera) {
+			return;
+		}
+		ResolveWeaponRules();
+		auto* state = player->AsActorState();
+		const auto ws = state ? state->GetWeaponState() : RE::WEAPON_STATE::kSheathed;
+		const bool out = ws == RE::WEAPON_STATE::kWantToDraw || ws == RE::WEAPON_STATE::kDrawing || ws == RE::WEAPON_STATE::kDrawn;
+		bool want = false;
+		if (out) {
+			for (const auto& r : g_wcRules) {
+				if (WeaponMatches(player->GetEquippedObject(false), r) || WeaponMatches(player->GetEquippedObject(true), r)) {
+					want = true;
+					break;
+				}
+			}
+		}
+		// 1.16.0 (curator: "like the 3rd person combos only happen when inputing attacks"): sprinting and idling stay the
+		// plain first person; the head camera runs from the attack input (the actor's melee attack state leaving None -
+		// the first-person graph sets it the frame the key goes down, and the third-person graph starts the same attack
+		// in parallel) until AttackGrace seconds after the last attack ended, so a combo chain stays in one view.
+		if (want && g_wcAttacksOnly) {
+			const auto now = std::chrono::steady_clock::now();
+			if (state && state->GetAttackState() != RE::ATTACK_STATE_ENUM::kNone) {
+				g_wcLastAttack = now;
+			}
+			want = g_wcLastAttack && std::chrono::duration<float>(now - *g_wcLastAttack).count() <= g_wcAttackGrace;
+		} else if (!want) {
+			g_wcLastAttack.reset();
+		}
+		// 1.15.1: the camera entering first person while the weapon is already out (a save loaded with it drawn, the
+		// view key, the wheel) counts too - 1.15.0 only looked at the draw, so a wand drawn in third person stayed a
+		// plain first person after the switch (log 2026-12-30 10:57). One request per entry, half a second apart.
+		static std::uint32_t s_sinceRequest{ 1000 };
+		++s_sinceRequest;
+		if (want && g_wcActive && camera->IsInFirstPerson() && g_scManager && *reinterpret_cast<std::uint32_t*>(g_scManager + kMgrMode) == 0 &&
+			g_scManager[kMgrPending3P] == 0 && s_sinceRequest > 10) {
+			s_sinceRequest = 0;
+			g_wcForced = true;
+			const bool sent = ScriptedCameraCall("ForceThirdPerson");
+			SKSE::log::info("[HeadCameraWeapons] first person with a listed weapon out: Game.ForceThirdPerson {} (Improved Camera's head camera)", sent ? "dispatched" : "NOT dispatched (no VM)");
+			return;
+		}
+		if (want == g_wcActive) {
+			return;
+		}
+		g_wcActive = want;
+		if (want) {
+			g_wcForced = camera->IsInFirstPerson();
+			if (g_wcForced) {
+				s_sinceRequest = 0;
+				ScriptedCameraCall("ForceThirdPerson");
+				g_wcHeadCamOurs = true;
+			}
+			SKSE::log::info("[HeadCameraWeapons] {}: {}", g_wcAttacksOnly ? "attack with a listed weapon" : "listed weapon drawn", g_wcForced ? "Game.ForceThirdPerson dispatched (Improved Camera's head camera)" : "camera already third person, left as it is");
+		} else {
+			const bool headCamera = g_scManager && *reinterpret_cast<std::uint32_t*>(g_scManager + kMgrMode) == 2;
+			const bool restore = g_wcForced && !camera->IsInFirstPerson() && headCamera;
+			if (restore) {
+				if (g_wcBlinkOut > 0.0f) {
+					ScriptedFade(true, g_wcBlinkOut);   // the blink closes over the head camera's last frames
+				}
+				ScriptedCameraCall("ForceFirstPerson");
+				g_wcRaiseArmed = g_wcRaiseSeconds > 0.0f || g_wcReturnDraw != 0 || g_wcBlinkOut > 0.0f;
+				// 1.22.0 (curator: "once a combo is finished the hands go out of camera view (they do this already), then
+				// first person idle hands raise from the bottom of the camera view into place"): 1.18.0 started the drop
+				// on the frame it SAW first person, one drawn frame after the arms had already appeared in place. The
+				// drop is applied from the request on: the node hook moves the first-person arms ArmsDrop units down
+				// while the head camera is still up (they are not drawn then), so the first first-person frame already
+				// has them below the view, and the rise starts from there.
+				if (g_wcRaiseSeconds > 0.0f) {
+					if (auto* pc = RE::PlayerCharacter::GetSingleton()) {
+						g_wcFpRoot = pc->Get3D(true);
+					}
+					g_wcRaiseOffset = -g_wcRaiseUnits;
+					g_wcRaisePending = std::chrono::steady_clock::now();
+					g_wcHookHits = 0;
+					SKSE::log::info("[HeadCameraWeapons] first person requested: the arms sit {:.0f} units low until it is drawn", g_wcRaiseUnits);
+				}
+			}
+			SKSE::log::info("[HeadCameraWeapons] {}: {}", g_wcAttacksOnly ? "attacks over or weapon put away" : "listed weapon sheathed or put away", restore ? "first person restored" : g_wcForced ? "camera left where the player put it" : "nothing to restore");
+			g_wcForced = false;
+		}
+	}
+
+	// 1.17.0 (curator, recording 11:24: "the First person idle just snaps into existance ... have it appear to just raise
+	// back into position"): on the frame first person is back after the head camera, the first-person model starts
+	// ArmsDrop units below its place and eases up over ArmsRaise seconds (quadratic ease-out). Applied after the
+	// engine's update each frame on the first-person root's local transform, then propagated; the base is re-read
+	// each frame when the engine has rewritten it, or recovered from what was set when it has not.
+	void WatchArmsRoot(float* a_z);   // 1.17.2 (Debug=1): DR1 on the first-person root's local z for the raise
+
+	void RaiseFirstPersonArms(const char* a_where)
+	{
+		auto* player = RE::PlayerCharacter::GetSingleton();
+		auto* camera = RE::PlayerCamera::GetSingleton();
+		if (!player || !camera) {
+			return;
+		}
+		const auto now = std::chrono::steady_clock::now();
+		if (g_wcRaiseArmed) {
+			const bool firstPerson = camera->IsInFirstPerson() && (!g_scManager || *reinterpret_cast<std::uint32_t*>(g_scManager + kMgrMode) == 0);
+			if (!firstPerson) {
+				if (g_wcRaisePending && std::chrono::duration<float>(now - *g_wcRaisePending).count() > 2.0f) {
+					g_wcRaisePending.reset();   // first person never came (the player zoomed out): the arms go back up
+					g_wcRaiseOffset = 0.0f;
+					g_wcFpRoot = nullptr;
+					g_wcRaiseArmed = false;
+					SKSE::log::info("[HeadCameraWeapons] first person did not come within 2 s: the arms' drop released");
+				}
+				return;
+			}
+			g_wcRaiseArmed = false;
+			g_wcRaisePending.reset();
+			if (g_wcBlinkOut > 0.0f) {
+				const bool ok = ScriptedFade(false, g_wcBlinkIn);   // first person is drawn again: the blink opens on the idle
+				SKSE::log::info("[HeadCameraWeapons] first person back ({}): blink opens over {:.2f} s ({})", a_where, g_wcBlinkIn, ok ? "dispatched" : "VM refused");
+			}
+			// 1.19.0 (curator: "have it appear to just raise back into position", option 1): the first-person draw clip
+			// brings the weapon up from below into the idle, so the return replays it. 1 = the graph event alone (the
+			// equip state machine may ignore it while drawn: the log says); 2 = the actor's weapon state is put back to
+			// sheathed and DrawWeaponMagicHands(true) runs the engine's own draw (WantToDraw -> WeaponDraw -> Drawn), on
+			// both graphs - the third-person body redraws too, and the draw sound plays again.
+			if (g_wcReturnDraw == 1) {
+				const bool ok = player->NotifyAnimationGraph("WeaponDraw");
+				SKSE::log::info("[HeadCameraWeapons] first person back ({}): WeaponDraw sent to the graph, {}", a_where, ok ? "accepted" : "REFUSED (ReturnDraw=2 re-draws through the weapon state)");
+			} else if (g_wcReturnDraw == 2) {
+				if (auto* state = player->AsActorState()) {
+					state->actorState2.weaponState = RE::WEAPON_STATE::kSheathed;
+				}
+				player->DrawWeaponMagicHands(true);
+				SKSE::log::info("[HeadCameraWeapons] first person back ({}): weapon state reset and DrawWeaponMagicHands(true): the draw replays", a_where);
+			}
+			if (g_wcRaiseSeconds <= 0.0f) {
+				return;
+			}
+			g_wcRaiseStart = now;
+			auto* fp = player->Get3D(true);
+			g_wcFpRoot = fp;
+			g_wcRaiseOffset = -g_wcRaiseUnits;
+			SKSE::log::info("[HeadCameraWeapons] first person back ({}): the arms rise {:.0f} units over {:.2f} s (first-person root {} {}; the node hook held them low {} times meanwhile)", a_where, g_wcRaiseUnits, g_wcRaiseSeconds,
+				fp && fp->GetRTTI() ? fp->GetRTTI()->name : "?", fp && fp->name.c_str() ? fp->name.c_str() : "", g_wcHookHits.load());
+			g_wcHookHits = 0;
+		}
+		if (!g_wcRaiseStart) {
+			return;
+		}
+		auto* fp = player->Get3D(true);
+		const float t = std::chrono::duration<float>(now - *g_wcRaiseStart).count();
+		if (!fp || !camera->IsInFirstPerson() || t >= g_wcRaiseSeconds) {
+			g_wcRaiseStart.reset();
+			g_wcRaiseOffset = 0.0f;
+			g_wcFpRoot = nullptr;
+			SKSE::log::info("[HeadCameraWeapons] arms raise over: the node hook applied it {} times", g_wcHookHits.load());
+			return;
+		}
+		const float k = 1.0f - t / g_wcRaiseSeconds;
+		g_wcFpRoot = fp;
+		g_wcRaiseOffset = -g_wcRaiseUnits * k * k;
+	}
+
+	// 1.18.0: the engine places the first-person model's root at the player's position every frame on the animation
+	// job threads (ID 40751 from 40522, write watch 2026-12-30 11:45), after PlayerCharacter::Update and the HUD tick,
+	// so a root offset written from either never reached a drawn frame (1.17.0-1.17.3). The arms are moved where the
+	// world transforms are made instead: after BSFadeNode::UpdateDownwardPass on the first-person root, the two
+	// clavicles and everything under them (arms, hands, the weapon) get the raise's offset on their world z. The
+	// camera bone is on the neck chain and keeps its place, so only the arms sit low and rise.
+	void ShiftWorldZ(RE::NiAVObject* a_node, float a_off)
+	{
+		a_node->world.translate.z += a_off;
+		if (auto* node = a_node->AsNode()) {
+			for (auto& child : node->GetChildren()) {
+				if (child) {
+					ShiftWorldZ(child.get(), a_off);
+				}
+			}
+		}
+	}
+
+	struct FadeNodeDownwardPass
+	{
+		static void thunk(RE::BSFadeNode* a_this, RE::NiUpdateData& a_data, std::uint32_t a_arg2)
+		{
+			func(a_this, a_data, a_arg2);
+			const float off = g_wcRaiseOffset.load();
+			if (off == 0.0f || a_this != g_wcFpRoot.load()) {
+				return;
+			}
+			for (const auto name : { "NPC L Clavicle [LClv]"sv, "NPC R Clavicle [RClv]"sv }) {
+				if (auto* clav = a_this->GetObjectByName(name)) {
+					ShiftWorldZ(clav, off);
+				}
+			}
+			++g_wcHookHits;
+		}
+		static inline REL::Relocation<decltype(thunk)> func;
+	};
+
 	// ---------------------------------------------------------------- the head camera's entry frame (1.7.0)
 	// A scripted forced third person (a bite) takes three frames (traced 2026-11-08, `[campos]`): frame N - IC's hook
 	// raises the pending flag on the Papyrus thread after the camera update; the engine's state is already ThirdPerson
@@ -1002,9 +1609,47 @@ namespace
 			camera->cameraRoot->Update(updateData);
 			SKSE::log::info("Head camera entered: the camera root kept the previous frame's transform for this one frame");
 		}
+		g_entryFrameHeld = entry;
 		s_prev = camera->cameraRoot->local;
 		s_havePrev = true;
 		s_prevIcState = icState;
+	}
+
+	// ---------------------------------------------------------------- the head camera's place (1.23.0)
+	// Curator (2026-12-30, 1.22.0 verified "works great"): "the fov seems to change slightly between the first person
+	// idle and the 3rd person animations". The frustum is the same in both (frustumW 3.1284, FOV 100 / 100); what
+	// changes is where the camera stands: [campos] put the head camera 16-33 units AHEAD of and 7-19 units BELOW the
+	// first-person camera (fwd 0 / up 130 on this character) - IC places it at the eyes of a body leaning into a combat
+	// stance, the first-person camera sits at the skeleton's Camera1st bone - and a camera stepping forward reads as a
+	// zoom. While the head camera we asked for is up, the camera root is moved CameraBack units back along the
+	// player's facing and CameraUp units up, after the camera update each frame (the entry-frame hold's frame
+	// excepted), so its rest position lands near the first-person camera's; the swings still move it as the head moves.
+	void OffsetWeaponHeadCamera()
+	{
+		auto* camera = RE::PlayerCamera::GetSingleton();
+		auto* player = RE::PlayerCharacter::GetSingleton();
+		if (!g_wcHeadCamOurs || !g_scManager || !camera || !player || !camera->cameraRoot || !camera->currentState) {
+			return;
+		}
+		if (camera->IsInFirstPerson()) {
+			g_wcHeadCamOurs = false;
+			return;
+		}
+		if (g_entryFrameHeld || *reinterpret_cast<std::uint32_t*>(g_scManager + kMgrMode) != 2 ||
+		    static_cast<std::uint32_t>(camera->currentState->id) != 9) {
+			return;
+		}
+		const float yaw = player->GetAngleZ();
+		auto&       t = camera->cameraRoot->local.translate;
+		t.x -= g_wcCamBack * std::sin(yaw);
+		t.y -= g_wcCamBack * std::cos(yaw);
+		t.z += g_wcCamUp;
+		RE::NiUpdateData updateData{};
+		camera->cameraRoot->Update(updateData);
+		static bool s_logged = false;
+		if (!std::exchange(s_logged, true)) {
+			SKSE::log::info("[HeadCameraWeapons] head camera moved {:.0f} back and {:.0f} up each frame (CameraBack / CameraUp)", g_wcCamBack, g_wcCamUp);
+		}
 	}
 
 	// ---------------------------------------------------------------- the near plane in the head camera (1.8.0)
@@ -1133,12 +1778,125 @@ namespace
 		}
 	}
 
+	// 1.13.0: the third-person view widens while a menu pauses the game (curator 2026-12-08, video 23:18: the
+	// Prophecy list menu and a message box). SmoothCam narrows the third-person projection by its preset's FOV
+	// offset (combat melee -25 in the list's preset: frustum width 1.5155 at worldFOV 85); when a pausing menu
+	// opens, the camera's projection goes back to plain worldFOV 85 (width 2.4054) while camera state, worldFOV and
+	// zoom stay put (trace 23:18:24.889 / 23:18:30.861), and SmoothCam does not run until the menu closes. While the
+	// game is paused in the third-person state, the projection of the last unpaused frame is kept.
+	RE::NiFrustum g_menuFrustum{};
+	bool          g_menuFrustumValid{ false };
+	bool          g_menuHeld{ false };
+	std::uint32_t g_menuHolds{ 0 };
+
+	// Remembers the world camera's projection on every running third-person frame and notes when the game runs
+	// again. The paused frames themselves are handled inside the perspective setter (SetPerspective below).
+	void HoldFrustumInMenus(const char* a_where)
+	{
+		if (!g_holdMenuFrustum) {
+			return;
+		}
+		auto* camera = RE::PlayerCamera::GetSingleton();
+		auto* ui = RE::UI::GetSingleton();
+		auto* ni = WorldNiCamera();
+		if (!camera || !camera->currentState || !ui || !ni || ui->GameIsPaused()) {
+			return;
+		}
+		if (g_menuHeld) {
+			g_menuHeld = false;
+			if (g_menuHolds <= 50) {
+				SKSE::log::info("[MenuFrustum] game running again ({}): SmoothCam's projection back in charge", a_where);
+			}
+		}
+		const bool third = camera->currentState->id == RE::CameraState::kThirdPerson;
+		const auto& f = ni->GetRuntimeData2().viewFrustum;
+		g_menuFrustumValid = third && f.fRight > f.fLeft && f.fTop > f.fBottom;
+		if (g_menuFrustumValid) {
+			g_menuFrustum = f;
+		}
+	}
+
+	// 1.13.1 hooked one caller of the perspective setter (ID 107125 +0xE9) and wrote the held frustum after it: the
+	// curator saw blinking in some menus and the full zoom-out in the Esc menu (video 23:34:46). The watch named more
+	// callers on every paused frame - SkyrimSE.exe+0x15379EB from four render passes
+	// (+0x1520817, +0x151F121, +0x151F520, +0x151FB54) and 107127 - each re-setting the plain FOV 85. 1.13.2 detours
+	// the setter itself, ID 70643 (NiCamera, fov degrees in xmm1, ...): on the world camera of a paused
+	// third-person frame it runs once, measures right = C * tan(fov / 2) (C = 1.3126 on 3360x1440: fov 85 -> 1.2027,
+	// SmoothCam's 60 -> 0.7578), and runs again with the FOV that gives the remembered width, so every pass builds
+	// the same projection, its matrices included.
+	struct SetPerspective
+	{
+		using Fn = void(RE::NiCamera*, float, float, float, std::uint32_t, std::uint32_t, bool, bool, float);
+		static inline Fn* orig{ nullptr };
+
+		static void thunk(RE::NiCamera* a_camera, float a_fov, float a_near, float a_far, std::uint32_t a_w, std::uint32_t a_h,
+			bool a_b1, bool a_b2, float a_f)
+		{
+			orig(a_camera, a_fov, a_near, a_far, a_w, a_h, a_b1, a_b2, a_f);
+			if (!a_camera || !g_menuFrustumValid || a_fov <= 1.0f || a_fov >= 179.0f) {
+				return;
+			}
+			auto* camera = RE::PlayerCamera::GetSingleton();
+			auto* ui = RE::UI::GetSingleton();
+			if (!camera || !camera->currentState || camera->currentState->id != RE::CameraState::kThirdPerson || !ui ||
+				!ui->GameIsPaused() || a_camera != WorldNiCamera()) {
+				return;
+			}
+			constexpr float kDeg = 3.14159265f / 180.0f;
+			const float     right = a_camera->GetRuntimeData2().viewFrustum.fRight;
+			const float     want = g_menuFrustum.fRight;
+			if (right <= 0.0f || want <= 0.0f || std::fabs(right - want) < 1e-4f) {
+				return;
+			}
+			const float c = right / std::tan(a_fov * 0.5f * kDeg);
+			const float fov = 2.0f * std::atan(want / c) / kDeg;
+			orig(a_camera, fov, a_near, a_far, a_w, a_h, a_b1, a_b2, a_f);
+			if (!g_menuHeld) {
+				g_menuHeld = true;
+				if (++g_menuHolds <= 50) {
+					SKSE::log::info("[MenuFrustum] paused menu in third person: perspective fov {:.2f} (width {:.4f}) -> {:.2f} (width {:.4f}, kept {:.4f}) (#{})",
+						a_fov, right * 2.0f, fov, a_camera->GetRuntimeData2().viewFrustum.fRight * 2.0f, want * 2.0f, g_menuHolds);
+				}
+			}
+		}
+	};
+
+	void InstallSetPerspectiveHook()
+	{
+		if (!REL::Module::IsAE()) {
+			SKSE::log::info("[MenuFrustum] not an AE runtime: perspective hook skipped");
+			return;
+		}
+		const auto entry = REL::Relocation<std::uintptr_t>{ REL::ID(70643) }.address();
+		// push rbx ; sub rsp, 80h  - 9 bytes, nothing position-dependent
+		constexpr std::array<std::uint8_t, 9> kPrologue{ 0x40, 0x53, 0x48, 0x81, 0xEC, 0x80, 0x00, 0x00, 0x00 };
+		if (std::memcmp(reinterpret_cast<const void*>(entry), kPrologue.data(), kPrologue.size()) != 0) {
+			SKSE::log::warn("[MenuFrustum] ID 70643's prologue is not the expected one (hooked by another plugin?): perspective hook skipped");
+			return;
+		}
+		SKSE::AllocTrampoline(64);
+		auto& tramp = SKSE::GetTrampoline();
+		auto* stub = static_cast<std::uint8_t*>(tramp.allocate(kPrologue.size() + 14));
+		std::memcpy(stub, kPrologue.data(), kPrologue.size());
+		auto* jmp = stub + kPrologue.size();
+		jmp[0] = 0xFF;
+		jmp[1] = 0x25;
+		std::memset(jmp + 2, 0, 4);
+		const std::uintptr_t back = entry + kPrologue.size();
+		std::memcpy(jmp + 6, &back, 8);
+		SetPerspective::orig = reinterpret_cast<SetPerspective::Fn*>(stub);
+		tramp.write_branch<5>(entry, SetPerspective::thunk);
+		REL::safe_fill(entry + 5, 0x90, kPrologue.size() - 5);
+		SKSE::log::info("[MenuFrustum] perspective setter detoured (ID 70643): a paused third-person frame keeps the last running frame's projection in every pass");
+	}
+
 	struct PlayerUpdate
 	{
 		static void thunk(RE::PlayerCharacter* a_player, float a_delta)
 		{
 			func(a_player, a_delta);
 			GuardZeroFOV("PlayerCharacter::Update");
+			HoldFrustumInMenus("PlayerCharacter::Update");
 			if (g_ic2Module) {
 				HideBodyWhenNotInControl(a_player);
 			}
@@ -1152,11 +1910,21 @@ namespace
 			if (g_creatureEnabled) {
 				UpdateCreatureRide();
 			}
+			if (g_wcEnabled) {
+				UpdateWeaponHeadCamera();
+				RaiseFirstPersonArms("PlayerCharacter::Update");
+			}
+			if (g_fpEnabled) {
+				UpdateFirstPersonCombo();
+			}
 			if (g_scHoldEnabled) {
 				DecideSmoothCamHold();
 			}
 			if (g_holdEntryFrame) {
 				HoldHeadCameraEntryFrame();
+			}
+			if (g_wcEnabled && (g_wcCamBack != 0.0f || g_wcCamUp != 0.0f)) {
+				OffsetWeaponHeadCamera();
 			}
 			if (g_headCamNear > 0.0f) {
 				ApplyHeadCameraNearDistance();
@@ -1320,7 +2088,7 @@ namespace
 	// Same mechanism as ZenBoneTrace's node-flag watch.
 
 	constexpr int kWatchFrames = 16;
-	constexpr int kMaxWatchHits = 256;
+	constexpr int kMaxWatchHits = 1024;
 
 	// 1.5.3: the two slots are 4-byte floats now - DR0 = PlayerCamera::worldFOV, DR1 = manager+264h (IC's queued
 	// FOV). Writes that leave the value unchanged, IC's own first-person lerp store (+368FB) and the First Person
@@ -1342,7 +2110,11 @@ namespace
 	// 1.10.1 (2026-12-07): DR2 on PlayerCamera::currentState (8 bytes). Only a switch INTO the third-person state is
 	// recorded: the prologue's camera went to third person on the ship with no ForceThirdPerson call (Skycap).
 	std::uint8_t*                             g_watchedState{ nullptr };
+	// 1.13.0: DR3 on the world NiCamera's viewFrustum.fRight - names what widens the third-person view in a menu.
+	std::uint8_t*                             g_watchedFrustum{ nullptr };
+	std::atomic<std::uint32_t>                g_lastFrustum{ 0 };
 	void*                                     g_thirdPersonState{ nullptr };
+	void*                                     g_firstPersonState{ nullptr };   // 1.19.1: the write back to first person is logged too
 	std::array<std::atomic<std::uint32_t>, 2> g_lastValue{};
 	std::array<WatchHit, kMaxWatchHits>       g_hits{};
 	std::atomic<int>                          g_hitCount{ 0 };
@@ -1359,19 +2131,44 @@ namespace
 		}
 		auto*      ctx = a_info->ContextRecord;
 		const auto dr6 = ctx->Dr6;
-		if (!(dr6 & 0x7)) {
+		if (!(dr6 & 0xF)) {
 			return EXCEPTION_CONTINUE_SEARCH;
+		}
+		if ((dr6 & 0x8) && g_watchedFrustum) {
+			std::uint32_t afterBits{};
+			std::memcpy(&afterBits, g_watchedFrustum, 4);
+			const std::uint32_t beforeBits = g_lastFrustum.exchange(afterBits);
+			float before{}, after{};
+			std::memcpy(&before, &beforeBits, 4);
+			std::memcpy(&after, &afterBits, 4);
+			static std::atomic<int> s_frustumHits{ 0 };
+			// 1.13.1: only the first 40, and never this plugin's own restore (they filled all 256 slots in one menu).
+			const auto selfBase = reinterpret_cast<std::uintptr_t>(&__ImageBase);
+			const bool own = ctx->Rip >= selfBase && ctx->Rip < selfBase + 0x200000;
+			if (std::fabs(after - before) >= 0.01f && !own && s_frustumHits.fetch_add(1) < 40) {
+				const int slot = g_hitCount.fetch_add(1);
+				if (slot < kMaxWatchHits) {
+					auto& h = g_hits[slot];
+					h.slot = 3;
+					h.before = before;
+					h.after = after;
+					h.tid = GetCurrentThreadId();
+					h.rip = reinterpret_cast<void*>(ctx->Rip);
+					h.n = RtlCaptureStackBackTrace(0, kWatchFrames, h.frames, nullptr);
+					h.ready.store(true, std::memory_order_release);
+				}
+			}
 		}
 		if ((dr6 & 0x4) && g_watchedState) {
 			void* now{};
 			std::memcpy(&now, g_watchedState, 8);
-			if (now && now == g_thirdPersonState) {
+			if (now && (now == g_thirdPersonState || now == g_firstPersonState)) {
 				const int slot = g_hitCount.fetch_add(1);
 				if (slot < kMaxWatchHits) {
 					auto& h = g_hits[slot];
 					h.slot = 2;
 					h.before = 0;
-					h.after = 9;
+					h.after = now == g_thirdPersonState ? 9.0f : 0.0f;
 					h.tid = GetCurrentThreadId();
 					h.rip = reinterpret_cast<void*>(ctx->Rip);
 					h.n = RtlCaptureStackBackTrace(0, kWatchFrames, h.frames, nullptr);
@@ -1454,10 +2251,15 @@ namespace
 					CONTEXT ctx{};
 					ctx.ContextFlags = CONTEXT_DEBUG_REGISTERS;
 					if (::GetThreadContext(th, &ctx)) {
-						ctx.Dr7 &= ~0x0FFF003Full;  // L0-G2, RW0/LEN0 .. RW2/LEN2
+						ctx.Dr7 &= ~0xFFFF00FFull;  // L0-G3, RW0/LEN0 .. RW3/LEN3
 						ctx.Dr0 = 0;
 						ctx.Dr1 = 0;
 						ctx.Dr2 = 0;
+						ctx.Dr3 = 0;
+						if (a_on && g_watchedFrustum) {
+							ctx.Dr3 = reinterpret_cast<DWORD64>(g_watchedFrustum);
+							ctx.Dr7 |= 0x40ull | (0x1ull << 28) | (0x3ull << 30);  // L3, write, 4 bytes
+						}
 						if (a_on && g_watchedState) {
 							ctx.Dr2 = reinterpret_cast<DWORD64>(g_watchedState);
 							ctx.Dr7 |= 0x10ull | (0x1ull << 24) | (0x2ull << 26);  // L2, write, 8 bytes
@@ -1518,11 +2320,56 @@ namespace
 		}
 		g_watchedState = reinterpret_cast<std::uint8_t*>(std::addressof(camera->currentState));
 		g_thirdPersonState = camera->GetRuntimeData().cameraStates[RE::CameraState::kThirdPerson].get();
+		g_firstPersonState = camera->GetRuntimeData().cameraStates[RE::CameraState::kFirstPerson].get();
+		if (auto* ni = WorldNiCamera()) {
+			g_watchedFrustum = reinterpret_cast<std::uint8_t*>(std::addressof(ni->GetRuntimeData2().viewFrustum.fRight));
+			std::uint32_t bits{};
+			std::memcpy(&bits, g_watchedFrustum, 4);
+			g_lastFrustum = bits;
+		}
 		::AddVectoredExceptionHandler(1, WatchHandler);
 		SetWatch(true);
 		g_watchArmed = true;
 		SKSE::log::info("Debug: hardware write watch armed on PlayerCamera::worldFOV ({:X}) and manager+264 (queued FOV); skipping IC's 1P lerp store and FirstPersonFOV.dll {:X}-{:X}",
 			reinterpret_cast<std::uintptr_t>(g_watched[0]), g_skipModBegin, g_skipModEnd);
+	}
+
+	const char* g_slot1Name{ "manager+264" };
+
+	// 1.17.2: the second 4-byte slot moves from IC's queued FOV to the first-person root's local z while a raise runs,
+	// so the log names whatever re-places the first-person model after the late tick (the raise never showed).
+	void WatchArmsRoot(float* a_z)
+	{
+		if (!g_watchArmed || !a_z) {
+			return;
+		}
+		g_watched[1] = reinterpret_cast<std::uint8_t*>(a_z);
+		std::uint32_t bits{};
+		std::memcpy(&bits, g_watched[1], 4);
+		g_lastValue[1] = bits;
+		g_slot1Name = "fpRoot.local.z";
+		SetWatch(true);
+		SKSE::log::info("[arms] write watch moved to the first-person root's local z ({:X})", reinterpret_cast<std::uintptr_t>(a_z));
+	}
+
+	// "SkyrimSE.exe+0x1234 (ID 12345)" for the game module, Where() otherwise (debug only; the table loads once)
+	std::string WhereWithID(const void* a_addr)
+	{
+		auto where = Where(a_addr);
+		const std::uintptr_t base = REL::Module::get().base();
+		const std::uintptr_t addr = reinterpret_cast<std::uintptr_t>(a_addr);
+		if (where.rfind("SkyrimSE.exe+", 0) == 0 && addr >= base) {
+			// 1.17.3: a writer is mid-function, and Offset2ID::operator() aborts the game on an offset it does not hold
+			// (crash 11:43:03 "Failed to find the offset within the database"): take the nearest ID at or below it instead.
+			static const REL::Offset2ID s_o2i;
+			const std::uint64_t off = addr - base;
+			auto it = std::upper_bound(s_o2i.begin(), s_o2i.end(), off, [](std::uint64_t a_off, const REL::IDDB::mapping_t& a_m) { return a_off < a_m.offset; });
+			if (it != s_o2i.begin()) {
+				--it;
+				where += std::format(" (ID {}+0x{:X})", it->id, off - it->offset);
+			}
+		}
+		return where;
 	}
 
 	void FlushWatchHits()
@@ -1542,7 +2389,7 @@ namespace
 				for (USHORT i = 1; i < h.n; ++i) {
 					full += Where(h.frames[i]) + " < ";
 				}
-				SKSE::log::info("[watch] camera -> THIRD PERSON, written just before {} (tid {}) | callers: {}", Where(h.rip), h.tid, full);
+				SKSE::log::info("[watch] camera -> {}, written just before {} (tid {}) | callers: {}", h.after == 9.0f ? "THIRD PERSON" : "FIRST PERSON", WhereWithID(h.rip), h.tid, full);
 				// Every stack qword that points into a module or into executable non-module memory, and the code
 				// bytes around each non-module one (a hook stub: its jmp targets name the plugin).
 				MEMORY_BASIC_INFORMATION mbi{};
@@ -1570,8 +2417,16 @@ namespace
 				}
 				continue;
 			}
-			SKSE::log::info("[watch] {} {:.2f} -> {:.2f} written just before {} (tid {}) | callers: {}",
-				h.slot == 0 ? "worldFOV" : "manager+264", h.before, h.after, Where(h.rip), h.tid, stack);
+			if (h.slot == 1 && g_slot1Name[0] == 'f') {
+				std::string full;
+				for (USHORT i = 1; i < h.n && i < 12; ++i) {
+					full += WhereWithID(h.frames[i]) + " < ";
+				}
+				SKSE::log::info("[watch] {} {:.2f} -> {:.2f} written just before {} (tid {}) | callers: {}", g_slot1Name, h.before, h.after, WhereWithID(h.rip), h.tid, full);
+				continue;
+			}
+			SKSE::log::info("[watch] {} {:.4f} -> {:.4f} written just before {} (tid {}) | callers: {}",
+				h.slot == 0 ? "worldFOV" : h.slot == 3 ? "frustum.right" : g_slot1Name, h.before, h.after, Where(h.rip), h.tid, stack);
 		}
 	}
 
@@ -1737,6 +2592,7 @@ namespace
 		{
 			func(a_this, a_interval, a_currentTime);
 			GuardZeroFOV("HUDMenu::AdvanceMovie");
+			HoldFrustumInMenus("HUDMenu::AdvanceMovie");
 			if (g_scHoldEnabled) {
 				DecideSmoothCamHold();
 			}
@@ -1746,6 +2602,65 @@ namespace
 		}
 		static inline REL::Relocation<decltype(thunk)> func;
 	};
+
+	// ---------------------------------------------------------------- Cinemacam and furniture from first person (1.14.0)
+	// Cinemacam 3.0 (KeepOwnCamera, ViewBlendRuntime.h, runs on every camera update) throws the player out of the
+	// engine's furniture camera (state 5; also 6/8 while furniture is in use) into the camera they came from. From
+	// third person that is only a nicer view. From first person it puts first person back while the engine runs a
+	// furniture animation only the third-person body has: mining, dirt mounds, ladders and chairs hung (player
+	// reports 2026-12-13). The patch makes the "came from first person" case leave the engine's camera alone, as
+	// Cinemacam 2.0.1 did. Found by signature, so a Cinemacam update either still matches or is left untouched:
+	//   80 3D <rel32> 00   cmp  [cameFromFirstPerson],0
+	//   BA B8 00 00 00     mov  edx,0B8h   (cameraStates[kFirstPerson])    -> 0F 85 <rel32>  jne <the je's target>
+	//   B8 00 01 00 00     mov  eax,100h   (cameraStates[kThirdPerson])    -> B8 00 01 00 00 mov eax,100h
+	//   0F 45 C2           cmovne eax,edx                                  -> 66 90          nop
+	//   48 8B 14 08 48 85 D2 0F 84 <rel32>   mov rdx,[rax+rcx] ; test rdx,rdx ; je done
+	void PatchCinemacamFurniture()
+	{
+		if (::GetPrivateProfileIntW(L"Cinemacam", L"FurnitureFromFirstPerson", 1, kIniPath) == 0) {
+			SKSE::log::info("[Cinemacam] FurnitureFromFirstPerson=0 - left alone");
+			return;
+		}
+		auto* base = reinterpret_cast<std::uint8_t*>(::GetModuleHandleW(L"Cinemacam.dll"));
+		if (!base) {
+			SKSE::log::info("[Cinemacam] not loaded; nothing to patch");
+			return;
+		}
+		const auto* nt = reinterpret_cast<const IMAGE_NT_HEADERS*>(base + reinterpret_cast<const IMAGE_DOS_HEADER*>(base)->e_lfanew);
+		const auto* sec = IMAGE_FIRST_SECTION(nt);
+		constexpr std::array<std::uint8_t, 23> kTail{ 0x00, 0xBA, 0xB8, 0x00, 0x00, 0x00, 0xB8, 0x00, 0x01, 0x00, 0x00, 0x0F, 0x45, 0xC2,
+			0x48, 0x8B, 0x14, 0x08, 0x48, 0x85, 0xD2, 0x0F, 0x84 };
+		constexpr std::size_t kLen = 6 + kTail.size() + 4;
+		std::uint8_t* hit = nullptr;
+		int           count = 0;
+		for (WORD i = 0; i < nt->FileHeader.NumberOfSections; ++i, ++sec) {
+			if (!(sec->Characteristics & IMAGE_SCN_MEM_EXECUTE) || sec->Misc.VirtualSize < kLen) {
+				continue;
+			}
+			auto* p = base + sec->VirtualAddress;
+			for (auto* const end = p + sec->Misc.VirtualSize - kLen; p <= end; ++p) {
+				if (p[0] == 0x80 && p[1] == 0x3D && std::memcmp(p + 6, kTail.data(), kTail.size()) == 0) {
+					hit = p;
+					++count;
+				}
+			}
+		}
+		if (count != 1) {
+			SKSE::log::warn("[Cinemacam] furniture code found {} times (expected 1) - not patched; furniture used from first person may hang", count);
+			return;
+		}
+		std::int32_t rel;
+		std::memcpy(&rel, hit + 29, 4);
+		const auto* done = hit + kLen + rel;
+		auto*       site = hit + 7;
+		std::array<std::uint8_t, 13> code{ 0x0F, 0x85, 0, 0, 0, 0, 0xB8, 0x00, 0x01, 0x00, 0x00, 0x66, 0x90 };
+		const auto jne = static_cast<std::int32_t>(done - (site + 6));
+		std::memcpy(code.data() + 2, &jne, 4);
+		if (!Write(reinterpret_cast<std::uintptr_t>(site), code.data(), code.size())) {
+			return;
+		}
+		SKSE::log::info("[Cinemacam] patched Cinemacam.dll+{:X}: furniture used from first person keeps the game's furniture camera", static_cast<std::size_t>(site - base));
+	}
 
 	void MessageHandler(SKSE::MessagingInterface::Message* a_msg)
 	{
@@ -1757,6 +2672,7 @@ namespace
 		}
 		if (a_msg->type == SKSE::MessagingInterface::kPostLoad) {
 			Patch();
+			PatchCinemacamFurniture();
 			g_scHoldEnabled = ::GetPrivateProfileIntW(L"ImprovedCamera2", L"HoldSmoothCamInHeadCamera", 1, kIniPath) != 0;
 			g_holdEntryFrame = ::GetPrivateProfileIntW(L"ImprovedCamera2", L"HoldCameraOnHeadCameraEntry", 1, kIniPath) != 0;
 			wchar_t nearBuf[32]{};
@@ -1766,10 +2682,107 @@ namespace
 			if (g_ic2Module) {
 				g_scManager = Manager();
 			}
+			g_wcEnabled = g_ic2Module && ::GetPrivateProfileIntW(L"HeadCameraWeapons", L"Enabled", 1, kIniPath) != 0;
+			for (int i = 1; i <= 16; ++i) {
+				wchar_t buf[256]{};
+				::GetPrivateProfileStringW(L"HeadCameraWeapons", std::format(L"Weapon{}", i).c_str(), L"", buf, 256, kIniPath);
+				if (!buf[0]) {
+					continue;
+				}
+				std::wstring w{ buf };
+				std::string  entry(w.size(), '\0');
+				std::transform(w.begin(), w.end(), entry.begin(), [](wchar_t c) { return static_cast<char>(c); });
+				WeaponRule rule;
+				const auto semi = entry.find(';');
+				rule.keyword = entry.substr(0, semi);
+				if (semi != std::string::npos) {
+					rule.global = entry.substr(semi + 1);
+				}
+				g_wcRules.push_back(rule);
+			}
+			if (g_wcEnabled && g_wcRules.empty()) {
+				g_wcEnabled = false;
+			}
+			if (g_wcEnabled) {
+				REL::Relocation<std::uintptr_t> fadeVtbl{ RE::VTABLE_BSFadeNode[0] };
+				FadeNodeDownwardPass::func = fadeVtbl.write_vfunc(0x2C, FadeNodeDownwardPass::thunk);
+				SKSE::log::info("[HeadCameraWeapons] BSFadeNode::UpdateDownwardPass hooked: the first-person arms rise after the head camera");
+			}
+			g_wcAttacksOnly = ::GetPrivateProfileIntW(L"HeadCameraWeapons", L"AttacksOnly", 1, kIniPath) != 0;
+			wchar_t graceBuf[32]{};
+			::GetPrivateProfileStringW(L"HeadCameraWeapons", L"AttackGrace", L"1.0", graceBuf, 32, kIniPath);
+			g_wcAttackGrace = static_cast<float>(::_wtof(graceBuf));
+			wchar_t raiseBuf[32]{}, dropBuf[32]{};
+			::GetPrivateProfileStringW(L"HeadCameraWeapons", L"ArmsRaise", L"0.35", raiseBuf, 32, kIniPath);
+			::GetPrivateProfileStringW(L"HeadCameraWeapons", L"ArmsDrop", L"30", dropBuf, 32, kIniPath);
+			g_wcRaiseSeconds = static_cast<float>(::_wtof(raiseBuf));
+			g_wcRaiseUnits = static_cast<float>(::_wtof(dropBuf));
+			g_wcReturnDraw = ::GetPrivateProfileIntW(L"HeadCameraWeapons", L"ReturnDraw", 1, kIniPath);
+			wchar_t backBuf[32]{}, upBuf[32]{};
+			::GetPrivateProfileStringW(L"HeadCameraWeapons", L"CameraBack", L"0", backBuf, 32, kIniPath);
+			::GetPrivateProfileStringW(L"HeadCameraWeapons", L"CameraUp", L"0", upBuf, 32, kIniPath);
+			g_wcCamBack = static_cast<float>(::_wtof(backBuf));
+			g_wcCamUp = static_cast<float>(::_wtof(upBuf));
+			{
+				wchar_t chBuf[256]{}, afterBuf[32]{};
+				::GetPrivateProfileStringW(L"HeadCameraWeapons", L"ChargeSpell", L"", chBuf, 256, kIniPath);
+				::GetPrivateProfileStringW(L"HeadCameraWeapons", L"ChargeAfterLight", L"1.6", afterBuf, 32, kIniPath);
+				std::wstring w{ chBuf };
+				g_wcChargeSpec.assign(w.size(), '\0');
+				std::transform(w.begin(), w.end(), g_wcChargeSpec.begin(), [](wchar_t c) { return static_cast<char>(c); });
+				g_wcChargeAfterLight = static_cast<float>(::_wtof(afterBuf));
+			}
+			SKSE::log::info("[HeadCameraWeapons] CameraBack={:.1f} CameraUp={:.1f}", g_wcCamBack, g_wcCamUp);
+			wchar_t blinkOutBuf[32]{}, blinkInBuf[32]{};
+			::GetPrivateProfileStringW(L"HeadCameraWeapons", L"ReturnBlinkOut", L"0", blinkOutBuf, 32, kIniPath);
+			::GetPrivateProfileStringW(L"HeadCameraWeapons", L"ReturnBlinkIn", L"0.25", blinkInBuf, 32, kIniPath);
+			g_wcBlinkOut = static_cast<float>(::_wtof(blinkOutBuf));
+			g_wcBlinkIn = static_cast<float>(::_wtof(blinkInBuf));
+			SKSE::log::info("[HeadCameraWeapons] ArmsRaise={:.2f} ArmsDrop={:.0f} ReturnDraw={} ReturnBlinkOut={:.2f} ReturnBlinkIn={:.2f}", g_wcRaiseSeconds, g_wcRaiseUnits, g_wcReturnDraw, g_wcBlinkOut, g_wcBlinkIn);
+			{
+				auto readStr = [](const wchar_t* a_key, const wchar_t* a_def) {
+					wchar_t buf[256]{};
+					::GetPrivateProfileStringW(L"FirstPersonCombo", a_key, a_def, buf, 256, kIniPath);
+					std::wstring w{ buf };
+					std::string  out(w.size(), '\0');
+					std::transform(w.begin(), w.end(), out.begin(), [](wchar_t c) { return static_cast<char>(c); });
+					return out;
+				};
+				g_fpEnabled = ::GetPrivateProfileIntW(L"FirstPersonCombo", L"Enabled", 0, kIniPath) != 0 && !g_wcRules.empty();
+				g_fpGlobalSpec = readStr(L"Global", L"");
+				g_fpSteps = ::GetPrivateProfileIntW(L"FirstPersonCombo", L"Steps", 5, kIniPath);
+				g_fpWrapTo = ::GetPrivateProfileIntW(L"FirstPersonCombo", L"WrapTo", 2, kIniPath);
+				g_fpWindow = static_cast<float>(std::atof(readStr(L"Window", L"1.5").c_str()));
+				for (int i = 1; i <= 8; ++i) {
+					// Power<i>=<effect hex:plugin | ->=<tag>@<seconds>   ("-" = standing: no held direction)
+					const auto entry = readStr(std::format(L"Power{}", i).c_str(), L"");
+					const auto eq = entry.find('='), at = entry.rfind('@');
+					if (entry.empty() || eq == std::string::npos || at == std::string::npos || at < eq) {
+						continue;
+					}
+					FpPowerTag p;
+					p.effect = entry.substr(0, eq);
+					if (p.effect == "-") {
+						p.effect.clear();
+					}
+					p.tag = entry.substr(eq + 1, at - eq - 1);
+					p.time = static_cast<float>(std::atof(entry.substr(at + 1).c_str()));
+					g_fpPower.push_back(p);
+				}
+				if (g_fpEnabled || (g_wcEnabled && !g_wcChargeSpec.empty())) {
+					REL::Relocation<std::uintptr_t> holderVtbl{ RE::VTABLE_PlayerCharacter[3] };   // IAnimationGraphManagerHolder
+					PlayerNotifyGraph::func = holderVtbl.write_vfunc(0x1, PlayerNotifyGraph::thunk);
+					SKSE::log::info("[HeadCameraWeapons] the player's NotifyAnimationGraph is hooked (ChargeSpell={} ChargeAfterLight={:.2f})", g_wcChargeSpec, g_wcChargeAfterLight);
+				}
+				SKSE::log::info("[FirstPersonCombo] Enabled={} Global={} Steps={} WrapTo={} Window={:.2f} ({} power entries){}", g_fpEnabled, g_fpGlobalSpec, g_fpSteps, g_fpWrapTo, g_fpWindow, g_fpPower.size(),
+					g_fpEnabled ? ": the player's NotifyAnimationGraph is hooked" : "");
+			}
+			SKSE::log::info("[HeadCameraWeapons] Enabled={} ({} weapon rules) AttacksOnly={} AttackGrace={:.2f}: {}", g_wcEnabled, g_wcRules.size(), g_wcAttacksOnly, g_wcAttackGrace,
+				!g_wcEnabled ? "off" : g_wcAttacksOnly ? "an attack with a listed weapon in first person brings up Improved Camera's head camera until the combo ends" : "a listed weapon drawn in first person brings up Improved Camera's head camera");
 			if (!g_creatureEnabled) {
 				SKSE::log::info("[CreatureRace] ThirdPerson=0 - a creature race on the player (Centurion Armor) keeps whatever camera Improved Camera and SmoothCam give it");
 			}
-			if (g_ic2Module && (g_scHoldEnabled || g_holdEntryFrame || g_headCamNear > 0.0f || g_creatureEnabled || g_fovGuard || g_hideNotInControl)) {
+			if ((g_ic2Module && (g_scHoldEnabled || g_holdEntryFrame || g_headCamNear > 0.0f || g_creatureEnabled || g_fovGuard || g_hideNotInControl || g_holdMenuFrustum || g_wcEnabled)) || g_fpEnabled) {
 				REL::Relocation<std::uintptr_t> pcVtbl{ RE::VTABLE_PlayerCharacter[0] };
 				PlayerUpdate::func = pcVtbl.write_vfunc(0xAD, PlayerUpdate::thunk);
 				SKSE::log::info("PlayerCharacter::Update hooked:{}{}{}{}",
@@ -1787,13 +2800,16 @@ namespace
 			if (g_ic2Module && !g_holdEntryFrame) {
 				SKSE::log::info("HoldCameraOnHeadCameraEntry=0 - the head camera's first frame shows the vanilla third-person camera");
 			}
-			if (g_debug || g_fovGuard || (g_ic2Module && g_scHoldEnabled)) {
+			if (g_debug || g_fovGuard || g_holdMenuFrustum || g_wcEnabled || (g_ic2Module && g_scHoldEnabled)) {
 				REL::Relocation<std::uintptr_t> vtbl{ RE::VTABLE_HUDMenu[0] };
 				HUDAdvanceMovie::func = vtbl.write_vfunc(0x05, HUDAdvanceMovie::thunk);
 				SKSE::log::info("HUDMenu::AdvanceMovie hooked: SmoothCam hold decided late in the frame{}", g_debug ? ", debug trace on" : "");
 			}
 			if (g_debug && g_ic2Module) {
 				InstallEntryLoggers(g_ic2Module);
+			}
+			if (g_holdMenuFrustum) {
+				InstallSetPerspectiveHook();
 			}
 		}
 	}
@@ -1802,7 +2818,7 @@ namespace
 SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse);
-	SKSE::log::info("ZenICSheatheFix 1.12.1 loading, runtime {}", REL::Module::get().version().string());
+	SKSE::log::info("ZenICSheatheFix 1.24.0 loading, runtime {}", REL::Module::get().version().string());
 	const auto* messaging = SKSE::GetMessagingInterface();
 	if (!SmoothCamAPI::RegisterInterfaceLoaderCallback(messaging, [](void* a_instance, SmoothCamAPI::InterfaceVersion a_version) {
 			g_scApi = reinterpret_cast<SmoothCamAPI::IVSmoothCam1*>(a_instance);  // every version derives from IVSmoothCam1

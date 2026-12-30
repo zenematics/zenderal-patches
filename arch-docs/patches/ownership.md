@@ -11,6 +11,7 @@ When a patch takes ownership of a record, add it here and in the patch's own *Cu
 
 | Record | Owner |
 |---|---|
+| Hogwarts in Skyrim's 8 wand WEAPs `0x894-0x8A2:Dovapotter.esp`, its spells Glacius `0x80A`, Glacius Maxima `0x811`, Descendo `0x83E`, Deprimo `0x841`, Gelida Tempore `0x824`, WindStaggerArea `0x8CF`, DiabolicaStaggerArea `0x8B8`, Reflect `0x849`, the two full-charge damage spells `0x850`/`0x851`, and MGEFs DescendoFF `0x83F`, DeprimoFF `0x840`, LevicorpusDescendoFF `0x842` | [SorceryWand](SorceryWand.md) (load after `Dovapotter.esp`; the overlay mod sorts ABOVE `Hogwarts in Skyrim` for its shadow ini). Prophecy's wand gift resolves `Dovapotter.esp` at runtime: no master, no load-order rule between the two |
 | **Vendors, loot, recipes** | |
 | Vendor chests `102AD5`, `118050`, `05BCD6` (keep each `*_CustomMerchandise` hook) | [KataFixes](KataFixes.md) |
 | Sura's chest `05BCD7` | [SuraClaymoreFix](SuraClaymoreFix.md) |
@@ -64,6 +65,7 @@ When a patch takes ownership of a record, add it here and in the patch's own *Cu
 | Prophecy's `ZP_SetCount_* 0xB7B–0xB85` | Rage and Darkness DLLs, the turret script, ProphecySets |
 | Prophecy's `0xB21` | the Flintlock reload script (hardcoded) |
 | Prophecy's `ZP_SmiteEmpowered 0xB87` | Relentless Sword |
+| Prophecy's Bladestaff keyword / attunement `0xB95`, `0xB97`, `0xB9E–0xBA0` and wand talent `0xC6D` | ProphecySets' `ZPS_EclipseWardEffect` |
 | Fog Wood's and Pathless Hand's INFO IDs | voice file names carry them |
 
 Retired FormIDs are never reused; each patch doc lists its own.
