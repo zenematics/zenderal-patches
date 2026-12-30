@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.25)
 
 # Zenderal Furniture Camera Fix: CINEMACAM cancels Skyrim's furniture camera, so furniture (ore, chairs, ladders) used from
 # first person left the player stuck. Forces plain third person there and restores first person afterwards. SE + AE.
-project(ZenFurnitureCameraFix VERSION 1.1.0 LANGUAGES CXX)
+project(ZenFurnitureCameraFix VERSION 1.2.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

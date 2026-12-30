@@ -11,7 +11,7 @@
 // first person back once the player has left the furniture.
 
 SKSEPluginInfo(
-	.Version = REL::Version{ 1, 1, 0, 0 },
+	.Version = REL::Version{ 1, 2, 0, 0 },
 	.Name = "ZenFurnitureCameraFix"sv,
 	.Author = "Zenderal"sv,
 	.StructCompatibility = SKSE::StructCompatibility::Independent,
@@ -21,6 +21,8 @@ namespace
 {
 	constexpr int kGraceFrames = 3;    // let the furniture start first
 	constexpr int kRetryFrames = 30;   // the player pressed the POV key inside the furniture
+
+	constexpr int kTraceLines = 300;   // per game launch
 
 	int  g_stuckFrames{ 0 };
 	bool g_restoreFirstPerson{ false };
@@ -40,6 +42,40 @@ namespace
 		       ui && !ui->GameIsPaused() && !ui->IsMenuOpen(RE::DialogueMenu::MENU_NAME);
 	}
 
+	// Dirt mounds are no furniture: _00E_TreasureMarkerScript locks the controls, calls Game.ForceThirdPerson and plays
+	// IdleSmelterEnter. Players report the same hang there and the cause is not traced, so this only records what the
+	// camera does, one line per change, while the player is in furniture or animation-driven with the controls locked.
+	void Trace(RE::PlayerCharacter* a_player, std::uint32_t a_camera, std::uint32_t a_sitState)
+	{
+		static std::uint32_t last{ 0 };
+		static int           lines{ 0 };
+
+		const auto* controls = RE::ControlMap::GetSingleton();
+		if (!controls || lines >= kTraceLines) {
+			return;
+		}
+		const bool move = controls->IsMovementControlsEnabled();
+		const bool look = controls->IsLookingControlsEnabled();
+		const bool driven = a_player->IsAnimationDriven();
+		const bool watched = a_sitState != 0 || (driven && !move);
+
+		const std::uint32_t now = !watched ? 0u :
+			(1u | (move ? 2u : 0u) | (look ? 4u : 0u) | (driven ? 8u : 0u) | (a_sitState << 4) | (a_camera << 8));
+		if (now == last) {
+			return;
+		}
+		last = now;
+		++lines;
+		if (watched) {
+			SKSE::log::info("[trace] camera {} sit {} move {} look {} animation-driven {}", a_camera, a_sitState, move, look, driven);
+		} else {
+			SKSE::log::info("[trace] over: camera {} sit {} move {} look {}", a_camera, a_sitState, move, look);
+		}
+		if (lines == kTraceLines) {
+			SKSE::log::info("[trace] {} lines written, no more this session", kTraceLines);
+		}
+	}
+
 	void Check(RE::PlayerCharacter* a_player)
 	{
 		auto* camera = RE::PlayerCamera::GetSingleton();
@@ -48,8 +84,10 @@ namespace
 			return;
 		}
 		const auto sitState = state->GetSitSleepState();
+		Trace(a_player, static_cast<std::uint32_t>(camera->currentState->id), static_cast<std::uint32_t>(sitState));
 
-		if (g_restoreFirstPerson && sitState == RE::SIT_SLEEP_STATE::kNormal) {
+		// Not in the middle of a dialogue or a scene that began as the player got up: it waits until that is over.
+		if (g_restoreFirstPerson && sitState == RE::SIT_SLEEP_STATE::kNormal && PlayerInControl()) {
 			g_restoreFirstPerson = false;
 			if (camera->IsInThirdPerson()) {
 				camera->ForceFirstPerson();
@@ -103,7 +141,7 @@ namespace
 SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse);
-	SKSE::log::info("ZenFurnitureCameraFix 1.1.0 loading, runtime {}", REL::Module::get().version().string());
+	SKSE::log::info("ZenFurnitureCameraFix 1.2.0 loading, runtime {}", REL::Module::get().version().string());
 	REL::Relocation<std::uintptr_t> vtbl{ RE::VTABLE_PlayerCharacter[0] };
 	PlayerUpdate::func = vtbl.write_vfunc(0xAD, PlayerUpdate::thunk);
 	SKSE::GetMessagingInterface()->RegisterListener(MessageHandler);
