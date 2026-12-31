@@ -121,6 +121,11 @@ Thumbs.db
 
 /zenderal/
 
+# The Pathless Hand's journal knotwork: Vel'dun's arrow and right end are in the drawing, and the built movies are
+# Nithog's and Jelidity's files with our pieces added (src/PathlessHand/tools/05-build-knotwork.py)
+/src/PathlessHand/art/knotwork-veldun.svg
+/src/PathlessHand/knotwork/
+
 # Python bytecode from the src/*/tools generators.
 __pycache__/
 *.pyc
