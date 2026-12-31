@@ -1,0 +1,32 @@
+{
+  "Zenderal - Pathless Hand.esp": {
+    "PH01_Intro": {
+      "category": "guild",
+      "type": "PathlessHand"
+    },
+    "PH02_Trial": {
+      "category": "guild",
+      "type": "PathlessHand"
+    },
+    "PH03_Contract": {
+      "category": "guild",
+      "type": "PathlessHand"
+    },
+    "PH03_Evidence": {
+      "category": "guild",
+      "type": "PathlessHand"
+    },
+    "PH03_Heirloom": {
+      "category": "guild",
+      "type": "PathlessHand"
+    },
+    "PH03_JailBreak": {
+      "category": "guild",
+      "type": "PathlessHand"
+    },
+    "PH03_Panic": {
+      "category": "guild",
+      "type": "PathlessHand"
+    }
+  }
+}
