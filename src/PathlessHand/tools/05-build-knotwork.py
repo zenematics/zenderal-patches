@@ -10,9 +10,9 @@ SKSE/Plugins/Knotwork/zenderal-pathless-hand.ini gives the quests the ID.
 A third file, interface/questjournal.swf, is the quest page of Quest Journal Overhaul - Enderal Conversion's Vel'dun UI
 patch (enderal-mods' src/QuestJournalOverhaul/tools/07). That page stores where each piece starts, measured when it is
 built, and knows only a shorter placeholder on 46: the hand would sit 27 px too far left, its arrow cut off. So the
-page is built again here from the journal movie above. The Misc Objectives screen also moves from Q, which opens
-Wheeler in Zenderal (curator, 2026-12-31), to N, free in the list's binds. Nothing else in the page may differ. It
-replaces that patch's own.
+page is built again here from the journal movie above. The Misc Objectives screen also moves from Q and X, which
+open Wheeler over the journal in Zenderal (curator, 2026-12-31), to N and the left stick click. Nothing else in the page
+may differ. It replaces that patch's own.
 
 Source: art/knotwork-veldun.svg (gitignored: its arrow and right end are Vel'dun's art, by Nithog; keep a copy)
         <enderal-mods>/src/EnderalKnotworks/veldun/interface (gitignored there: run its 02 first), and
@@ -31,8 +31,12 @@ import sys
 import tempfile
 
 LABEL, ID = "PathlessHand", 46
-# the Misc Objectives key: Scaleform's code, and the scan code, which is the icon's frame in skyui/buttonArtDD.swf
-MISC_KEY, NEW_KEY = (81, 16), (78, 49)  # Q -> N
+# the Misc Objectives key and gamepad button: (old, new, how often) in the page's script. gotoAndStop's numbers are the
+# icons' frames in skyui/buttonArtDD.swf: scan code 16 = Q, 49 = N; 278 = X, 272 = left stick click
+MISC_KEY = [("details.code == 81 ", "details.code == 78 ", 2),
+            ("NavigationCode.GAMEPAD_X)", "NavigationCode.GAMEPAD_L3)", 2),
+            ("this.showMiscButton.gotoAndStop(16);", "this.showMiscButton.gotoAndStop(49);", 1),
+            ("this.showMiscButton.gotoAndStop(278);", "this.showMiscButton.gotoAndStop(272);", 1)]
 MOD = pathlib.Path(__file__).resolve().parents[1]
 REPO = MOD.parents[1]
 
@@ -54,8 +58,7 @@ def page_script(ek, cfg, swf, tmp):
 
 
 def move_misc_key(q, script):
-    for a, b, n in ((f"details.code == {MISC_KEY[0]} ", f"details.code == {NEW_KEY[0]} ", 2),
-                    (f"this.showMiscButton.gotoAndStop({MISC_KEY[1]});", f"this.showMiscButton.gotoAndStop({NEW_KEY[1]});", 1)):
+    for a, b, n in MISC_KEY:
         if script.count(a) != n or b in script:
             q.die(f"the Misc Objectives key is not where it was: {a}")
         script = script.replace(a, b)
@@ -79,14 +82,14 @@ def build_page(ek, enderal, journal, out):
     diff = [(k, x, y) for k in a for x, y in zip(a[k], b[k], strict=True) if x != y]
     keys = [d for d in diff if "details.code ==" in d[1] or "showMiscButton" in d[1]]
     rest = [d for d in diff if d not in keys]
-    if len(keys) != 3 or len(rest) != 1:
-        ek.die(f"{len(diff)} script lines differ from {stock}, expected the key's three and the positions: re-run QJO's 07?")
+    if len(keys) != 4 or len(rest) != 1:
+        ek.die(f"{len(diff)} script lines differ from {stock}, expected the key's four and the positions: re-run QJO's 07?")
     x, y = (re.search(r"\[(.+)\]", v)[1].split(",") for v in rest[0][1:])
     if [i + 1 for i, (m, n) in enumerate(zip(x, y, strict=True)) if m != n] != [ID]:
         ek.die(f"positions besides {ID}'s changed")
     print(f"    {ID} starts at x {y[ID - 1]} on the quest page (placeholder: {x[ID - 1]})")
     for _, old, new in keys:
-        print(f"    - {old.strip()[:70]}\n    + {new.strip()[:70]}")
+        print(f"    - {old.strip()[:100]}\n    + {new.strip()[:100]}")
 
 
 def main():

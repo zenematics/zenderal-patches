@@ -46,12 +46,13 @@ Curator's request (2026-11-20): thieves' guild *The Pathless Hand* in Ark's Unde
   every update of that mod**. Without them ID 46 is a placeholder banner. With Quest Journal
   Overhaul - Enderal Conversion (put in Zenderal 2026-12-31) the same script also builds that mod's Vel'dun quest page,
   `questjournal.swf`, because the page stores where each piece starts and would draw the hand 27 px too far left: it
-  replaces the file in `Quest Journal Overhaul - Veldun UI Patch`. That build also moves the page's Misc Objectives key
-  **from Q, which opens Wheeler, to N** (curator, 2026-12-31; Y, U and K were free too). The key is hard-coded in the
-  page, so it cannot be changed in an INI or MCM. `interface/quests/Zenderal - Pathless Hand.json` puts
+  replaces the file in `Quest Journal Overhaul - Veldun UI Patch`. That build also moves the page's Misc Objectives
+  screen **from Q and gamepad X, which open Wheeler over the journal (both seen in game), to N and the left stick
+  click** (curator, 2026-12-31). Y, U and K were free too; Wheeler itself uses N and the left stick click only while
+  editing wheels. Both are hard-coded in the page, so an INI or MCM cannot change them. `interface/quests/Zenderal - Pathless Hand.json` puts
   the quests under Guilds there; its Enderal logo only shows where Knotwork does not choose the piece, and is not
   `PathlessHand` because QJO flickers through every piece on a label it lacks. **A new quest with objectives needs a line
-  in both files.** The hand and the QJO page worked in game 2026-12-31; the N key is unverified.
+  in both files.** The hand and the QJO page worked in game 2026-12-31; N and the left stick click are unverified.
 - **Curator's brief (2026-11-20):** a thieves' guild in Ark's Undercity with repeatable (radiant) jobs, a
   Nobleman Benefactor who introduces the player and later betrays the guild to the city guard, a hideout bar with a
   guarded private booth, five job types, a purge after 20 jobs, a hunt for the Benefactor and a pardon quest. Fully
