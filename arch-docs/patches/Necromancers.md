@@ -587,6 +587,21 @@ Keepers burn the circles; the First walked that road and came back; whoever brea
   files, +6 dB speech (two short takes capped at x3.0, +5.6 / +5.8 dB), each line's male take identical in the five
   male folders, the female in the three female ones. Placeholders backed up in
   `E:/Zenderal-backups/2026-12-06-unsent-voice-placeholders`. Audio not committed.
+- **Re-voiced 2026-12-31** (curator: the first takes "just sound very robotic", Zen left alone): a cast of four AI
+  voices from Artlist's text-to-speech instead of one take per sex, each with an acting direction per line. The cast,
+  its voice types and settings are `dialogue/unsent-cast.json`; the directed texts `dialogue/unsent-directed.csv`:
+  **Shadow** (MaleBandit, VT_BanditMale02, VT_Male_Brigand01), **James** (VT_BanditMale01/03), **Schritt**
+  (VT_Female_Bandit_01, VT_Female_Brigand01), **Ava** (VT_Female_Bandit_02). A slight German accent was asked for;
+  ten takes were redone without it because it was too much (`noAccent`). Voices follow the face template, not the rank.
+  - Takes are named `ZNC_Unsent_Idle01_Shadow.wav`. Install: `14 --src <takes> --speech-db -11`. This levels each voice
+    to the first recordings' and Zen's -11 dBFS with one figure per voice, so a whisper stays under a shout; at most
+    8 dB of limiting (uncapped, the shouts lost 19 dB of peak).
+  - `14` now reads the voice types from the sheet (no Enderal decompile needed) and installs into
+    `Zenderal - Patch Collection`, where the plugin ships.
+  - Found on the way: the Patch Collection had no audio for `Death02` and `Death03` in any voice type; the new set has
+    all 36 lines.
+  - **State:** built into a scratch folder (288 files, each with lip sync and audio). Not installed in the list, not
+    heard in game. Audio not committed: Artlist has not confirmed that takes may be public.
 - **Documents.** Eight BOOKs, two per tier, on Enderal's own note and journal models: I *Letter, Never Sent*
   (bloodstained), *Rules of the Circle*; II *Notes on the Questioned Dead* (journal), *Transcript of a Questioning*
   (torn paper); III *Journal of a Soulspeaker* (tattered diary), *On the Light*; IV *Orders of the Second* (rule 4:
@@ -1313,7 +1328,7 @@ python src/Necromancers/tools/06-zen-face.py                  # Zen's head mesh 
 python src/Necromancers/tools/07-install-zen-voice.py --src <recordings> [--silent]
 python src/Necromancers/tools/10-build-night-mote.py          # the mote of night (black sun) -> the MO2 mod (numpy: no -I)
 python -I src/Necromancers/tools/13-build-lore.py             # the lore alone (01 + 02 write the same), chests re-based
-python src/Necromancers/tools/14-install-unsent-voice.py --src <takes> [--silent]    # numpy: no -I
+python src/Necromancers/tools/14-install-unsent-voice.py --src <takes> --speech-db -11 [--silent]    # numpy: no -I
 ```
 
 `01` writes the ritual and Zen records and the TrueHUD ini; `02` writes `zen.json` (and asserts nothing about the

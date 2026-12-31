@@ -96,8 +96,8 @@ def limited(data, gain, rate):
     return y, 20 * np.log10(float(g.min()))
 
 
-def louder(data, boost_db, rate):
-    """The gain (1 .. MAX_GAIN) whose limited result has speech RMS boost_db above the recording's.
+def louder(data, boost_db, rate, max_gain=MAX_GAIN):
+    """The gain (1 .. max_gain) whose limited result has speech RMS boost_db above the recording's.
     -> (audio float32, gain, raise in dB, deepest limiting in dB)."""
     d = data.astype(np.float64)
     speech = np.abs(d) > 0.01
@@ -108,7 +108,7 @@ def louder(data, boost_db, rate):
         y, deep = limited(d, gain, rate)
         return 10 * np.log10((y[speech] ** 2).mean() / base), y, deep
 
-    lo, hi = 1.0, MAX_GAIN
+    lo, hi = 1.0, max_gain
     if raise_db(hi)[0] <= boost_db:
         lo = hi
     else:

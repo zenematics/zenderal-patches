@@ -1,0 +1,38 @@
+{
+  "_help": "Who speaks for the Unsent (curator 2026-12-31). AI voices from Artlist's text-to-speech. unsent-directed.csv holds the exact text sent for each line; accentTag goes in front of it except on the noAccent lines. 14-install-unsent-voice.py installs a take named <line>_<voice> into that voice's voiceTypes.",
+  "stability": 0.3,
+  "voices": {
+    "Shadow": {
+      "sex": "male",
+      "model": "Eleven v3",
+      "artlistName": "Shadow",
+      "accentTag": "[slight German accent]",
+      "noAccent": ["Search01", "Search02", "Fight05"],
+      "voiceTypes": ["MaleBandit", "VT_BanditMale02", "VT_Male_Brigand01"]
+    },
+    "James": {
+      "sex": "male",
+      "model": "Eleven v3",
+      "artlistName": "James - Husky, Engaging and Bold",
+      "accentTag": "[slight German accent]",
+      "noAccent": ["Idle01", "Idle07", "Search02", "Hunt02", "Fight05", "Death04"],
+      "voiceTypes": ["VT_BanditMale01", "VT_BanditMale03"]
+    },
+    "Schritt": {
+      "sex": "female",
+      "model": "Eleven v4",
+      "artlistName": "Stride (Schritt in the German voice list)",
+      "accentTag": "[slight German accent]",
+      "noAccent": ["Idle07"],
+      "voiceTypes": ["VT_Female_Bandit_01", "VT_Female_Brigand01"]
+    },
+    "Ava": {
+      "sex": "female",
+      "model": "Eleven v4",
+      "artlistName": "Ava - Youthful, Authentic and Friendly",
+      "accentSetting": "German",
+      "noAccent": [],
+      "voiceTypes": ["VT_Female_Bandit_02"]
+    }
+  }
+}
