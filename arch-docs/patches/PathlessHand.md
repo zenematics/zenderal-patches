@@ -46,7 +46,7 @@ Curator's request (2026-11-20): thieves' guild *The Pathless Hand* in Ark's Unde
   every update of that mod**. Without them ID 46 is a placeholder banner. With Quest Journal
   Overhaul - Enderal Conversion (put in Zenderal 2026-12-31) the same script also builds that mod's Vel'dun quest page,
   `questjournal.swf`, because the page stores where each piece starts and would draw the hand 27 px too far left: it
-  replaces the file in `Quest Journal Overhaul - Veldun UI Patch`. That build also moves the page's Misc Objectives
+  goes in Patch Collection too, as an overwrite of that mod's Vel'dun UI patch (Nexus Enderal SE 1238, installed as downloaded). That build also moves the page's Misc Objectives
   screen **from Q and gamepad X, which open Wheeler over the journal (both seen in game), to N and the left stick
   click** (curator, 2026-12-31). Y, U and K were free too; Wheeler itself uses N and the left stick click only while
   editing wheels. Both are hard-coded in the page, so an INI or MCM cannot change them. `interface/quests/Zenderal - Pathless Hand.json` puts

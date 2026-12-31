@@ -12,14 +12,15 @@ patch (enderal-mods' src/QuestJournalOverhaul/tools/07). That page stores where 
 built, and knows only a shorter placeholder on 46: the hand would sit 27 px too far left, its arrow cut off. So the
 page is built again here from the journal movie above. The Misc Objectives screen also moves from Q and X, which
 open Wheeler over the journal in Zenderal (curator, 2026-12-31), to N and the left stick click. Nothing else in the page
-may differ. It replaces that patch's own.
+may differ. It
+is an overwrite: that patch stays as its Nexus download.
 
 Source: art/knotwork-veldun.svg (gitignored: its arrow and right end are Vel'dun's art, by Nithog; keep a copy)
         <enderal-mods>/src/EnderalKnotworks/veldun/interface (gitignored there: run its 02 first), and
         QJO's 02 and 07 there for the page
 Output: src/PathlessHand/knotwork/interface (gitignored: Nithog's and Jelidity's files with our pieces added).
-        Install it so that it wins over "Enderal Knotworks - Vel'dun UI Patch". The page
-        must win over "Quest Journal Overhaul - Veldun UI Patch". Rebuild after every update of either mod.
+        Install it in "Zenderal - Patch Collection", above Enderal Knotworks' and Quest Journal
+        Overhaul's Vel'dun UI patches (Nexus Enderal SE 1229 and 1238). Rebuild after every update of either mod.
 Run:    py -I src/PathlessHand/tools/05-build-knotwork.py [path to enderal-mods, default: beside this repo]
 Needs what enderal-mods' 02 needs: Java, its tools.json "ffdec", and the numpy, pillow, potracer, svgelements packages.
 """
