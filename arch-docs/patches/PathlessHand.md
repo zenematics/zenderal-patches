@@ -52,7 +52,7 @@ Curator's request (2026-11-20): thieves' guild *The Pathless Hand* in Ark's Unde
   editing wheels. Both are hard-coded in the page, so an INI or MCM cannot change them. `interface/quests/Zenderal - Pathless Hand.json` puts
   the quests under Guilds there; its Enderal logo only shows where Knotwork does not choose the piece, and is not
   `PathlessHand` because QJO flickers through every piece on a label it lacks. **A new quest with objectives needs a line
-  in both files.** The hand and the QJO page worked in game 2026-12-31; N and the left stick click are unverified.
+  in both files.** All of it worked in game 2026-12-31, keyboard and gamepad.
 - **Curator's brief (2026-11-20):** a thieves' guild in Ark's Undercity with repeatable (radiant) jobs, a
   Nobleman Benefactor who introduces the player and later betrays the guild to the city guard, a hideout bar with a
   guarded private booth, five job types, a purge after 20 jobs, a hunt for the Benefactor and a pardon quest. Fully
