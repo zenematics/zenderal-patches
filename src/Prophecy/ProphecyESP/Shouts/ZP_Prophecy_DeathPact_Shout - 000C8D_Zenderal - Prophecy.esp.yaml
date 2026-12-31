@@ -1,0 +1,13 @@
+FormKey: 000C8D:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_DeathPact_Shout
+Name:
+  TargetLanguage: English
+  Value: Death Pact
+MenuDisplayObject: 0435A5:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'For a while, the blow that would kill you does not. The souls take someone nearby instead.'
+WordsOfPower:
+- Word: 000C8C:Zenderal - Prophecy.esp
+  Spell: 000C90:Zenderal - Prophecy.esp
+  RecoveryTime: 3

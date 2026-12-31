@@ -1,0 +1,62 @@
+FormKey: 10DB57:Skyrim.esm
+EditorID: MineOreCorundum01_CaveGWall
+VirtualMachineAdapter:
+  Scripts:
+  - Name: MineOreEnderal
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_OreVeinsMined
+      Object: 046F9D:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DepletedMessage
+      Object: 0E2BC9:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DrScOreOpen
+      Object: 0195AE:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FailureMessage
+      Object: 0DDDAA:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: lItemGems10
+      Object: 10E992:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: mineOreToolsList
+      Object: 10ACC4:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Ore
+      Object: 05ACDB:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerRef
+      Object: 000014:Skyrim.esm
+Name:
+  TargetLanguage: English
+  Value: Corundum Ore
+Model:
+  File: Dungeons\Mines\Ore\MineOreCorundum01.nif
+  Data: 0x020000000B00000000000000BBC3E8FB646473005805E45A55127592646473005805E45A21BB313E64647300262C333B362F7A68646473005805E45AA140CC16646473005805E45A30D7E956646473005805E45AB7C91241646473005805E45ABD0E15DE646473005805E45A3770CB61646473005805E45A07BD2B57646473005805E45A4A28DF7564647300262C333B
+  AlternateTextures:
+  - Name: MineOreCorundum01:3
+    NewTexture: 10D131:Skyrim.esm
+    Index: 6
+Destructible:
+  Data:
+    Health: 100
+    DESTCount: 1
+  Stages:
+  - Data:
+      HealthPercent: 50
+      Flags:
+      - CapDamage
+      - IgnoreExternalDamage
+    Model:
+      File: Dungeons\Mines\Ore\MineOreDepleted01.nif
+      Data: 0x020000000000000000000000
+      AlternateTextures:
+      - Name: MineOreDepleted01:3
+        NewTexture: 10D131:Skyrim.esm
+        Index: 2
+MarkerColor: '#00CC4C33'
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: <font face="Iconographia">G</Font>
+Flags: []

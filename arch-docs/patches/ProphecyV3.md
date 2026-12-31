@@ -61,6 +61,10 @@ points left") and the description; clicking a gold star asks to confirm. Escape 
   tree's `background` in the JSON. The window draws it behind the tree, cropped to the canvas's aspect, dimmed to
   about 58%, with a light overall shade and dark gradients on all four edges. Over a background, labels get a dark
   drop shadow. A tree without art keeps the plain panel.
+- **Sorcery's second root (its spoke: every parentless node gets one from the centre, so a second root must sit beside the first's spoke, not on it - Sorcery, 2026-12-29) (2026-12-29).** The Sorcerer's Wand (`sor20`) is a root without parents beside Arcane Bladestaff; `place_radial`
+  takes the first parentless node as the tree's root, which is still the staff. Its crescent and the `via` routes that hide the
+  second-parent lines are in `SHAPES['Sorcery']`. **Forgotten once that evening: every Prophecy `tools/01` run that adds a node needs this
+  tool rerun + the JSON deployed, or the window shows nothing new.**
 - **Shaped trees (2026-10-25, curator's request).** `SHAPES` in `tools/01-build-layout.py` hand-places a tree's
   talents in square units (y up): Glory is a sword (pommel → crossguard ends → blade → tip), Faith a crucifix (foot
   → crossbar ends → above the crossing → top), Sharpshooter a long musket (butt → hammer / trigger guard → barrel →

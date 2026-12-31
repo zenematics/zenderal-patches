@@ -1,0 +1,9 @@
+FormKey: 000825:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_OilFireVial
+ObjectBounds:
+  First: -5, -5, 0
+  Second: 5, 5, 15
+Model:
+  File: Zenderal\PerkOverhaul\Oil_Fire.nif
+MaxAngle: 90
+Unused: 0x000000

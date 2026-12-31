@@ -43,10 +43,17 @@ Conditions:
     Faction: 000800:Zenderal - Pathless Hand.esp
   ComparisonValue: 1
 - MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
   Data:
     MutagenObjectType: GetGlobalValueConditionData
     Global: 0008D0:Zenderal - Pathless Hand.esp
   ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 0008D0:Zenderal - Pathless Hand.esp
+  ComparisonValue: 2
 - MutagenObjectType: ConditionFloat
   CompareOperator: LessThan
   Data:

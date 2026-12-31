@@ -1,0 +1,22 @@
+FormKey: 000800:Zenderal - Rage Effects.esp
+EditorID: ZP_BloodletterProj_Left
+ObjectBounds:
+  First: -133, -18, -45
+  Second: 133, 211, 75
+Model:
+  File: KittyClass_DarkWarrior\DarkWarriorSlashProj_Left.nif
+  Data: 0x020000000000000000000000
+Flags:
+- PassThroughSmallTransparent
+Type: Cone
+Speed: 10
+Range: 30
+Sound: 0008A6:KittyClass_DarkWarrior.esp
+MuzzleFlashDuration: 0.5
+FadeDuration: 0.5
+ImpactForce: 50
+ConeSpread: 8
+CollisionRadius: 10
+RelaunchInterval: 0.125
+MuzzleFlashModel: ''
+SoundLevel: 1

@@ -1,0 +1,17 @@
+FormKey: 000E0E:Zenderal - Necromancers.esp
+EditorID: ZNC_RitualPost
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZNC_RitualPostScript
+Name:
+  TargetLanguage: English
+  Value: "Crucified Corpse"
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: "Examine"
+ObjectBounds:
+  First: -64, -9, -63
+  Second: 71, 31, 205
+Model:
+  File: Enderal\Miscellaneous\crucified_corpse01_burnt.nif
+Flags: []

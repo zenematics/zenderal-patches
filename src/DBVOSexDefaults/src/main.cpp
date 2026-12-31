@@ -22,9 +22,15 @@
 //   0x2AC20 void(): builds the path (0x234E0), opens the file, parses it into the live settings (0x2BAD0)
 // Any other DBVO build: the file is still written (so the NEXT new game starts right) but nothing is
 // called, and the log says so.
+//
+// 1.5.0 (2026-12-31): DBVO's delayed work (start the line and show its subtitle, hide the subtitle, resume the
+// NPC) all goes through one routine, 0x6CCA0, which hands it to SKSE's AddTask. That queue is also drained on
+// worker threads, so the dialogue menu's SubtitleText could change while the main thread drew it: crash at
+// SkyrimSE.exe+0E49E52 (1.7.104), a character without a format. The routine is redirected to AddUITask, which
+// the main loop drains right before it draws the menus. The task object fits both queues (Run, Dispose).
 
 SKSEPluginInfo(
-	.Version = REL::Version{ 1, 4, 0, 0 },
+	.Version = REL::Version{ 1, 5, 0, 0 },
 	.Name = "ZenDBVOSexDefaults"sv,
 	.Author = "Zenderal"sv,
 	.StructCompatibility = SKSE::StructCompatibility::Independent,
@@ -43,6 +49,15 @@ namespace
 		0x55, 0x56, 0x57, 0x48, 0x81, 0xEC, 0xA0, 0x01, 0x00, 0x00, 0x48, 0x8D, 0xAC, 0x24, 0x80, 0x00, 0x00, 0x00
 	};
 
+	// In 0x6CCA0: mov rax,[rsi+10h] (SKSE's task interface) / mov sil,1 / mov rcx,rdi (the task) / call [rax+8]
+	constexpr std::uintptr_t kQueueTaskRva = 0x6CE7F;
+	constexpr std::array<std::uint8_t, 13> kQueueTaskBytes{
+		0x48, 0x8B, 0x46, 0x10, 0x40, 0xB6, 0x01, 0x48, 0x89, 0xF9, 0xFF, 0x50, 0x08
+	};
+	constexpr std::uint8_t kAddTaskSlot = 0x08;    // SKSETaskInterface: version, AddTask, AddUITask
+	constexpr std::uint8_t kAddUITaskSlot = 0x10;
+	static_assert(kQueueTaskBytes.back() == kAddTaskSlot);
+
 	using LoadDefaults_t = void (*)();
 	LoadDefaults_t g_loadDefaults{ nullptr };
 
@@ -56,6 +71,18 @@ namespace
 			return std::nullopt;
 		}
 		return std::string(std::istreambuf_iterator<char>(in), {});
+	}
+
+	// DBVO's tasks go to SKSE's UI queue instead of its general one. a_base is a checked 2.0.2.2 DBVO.dll.
+	void MoveDbvoTasksToUIQueue(std::uintptr_t a_base)
+	{
+		const auto site = a_base + kQueueTaskRva;
+		if (std::memcmp(reinterpret_cast<const void*>(site), kQueueTaskBytes.data(), kQueueTaskBytes.size()) != 0) {
+			SKSE::log::warn("DBVO's task call at +{:X} is not the expected code; its subtitle writes stay on SKSE's general task queue", kQueueTaskRva);
+			return;
+		}
+		REL::safe_write(site + kQueueTaskBytes.size() - 1, kAddUITaskSlot);
+		SKSE::log::info("DBVO's tasks (subtitle, voice line, NPC resume) moved to SKSE's UI queue at +{:X}", kQueueTaskRva);
 	}
 
 	void FindDbvo()
@@ -80,6 +107,7 @@ namespace
 		}
 		g_loadDefaults = reinterpret_cast<LoadDefaults_t>(base + kLoadDefaultsRva);
 		SKSE::log::info("DBVO.dll 2.0.2.2 found at {:X}; defaults loader at +{:X}", base, kLoadDefaultsRva);
+		MoveDbvoTasksToUIQueue(base);
 	}
 
 	// Writes a_profilePath over default_options.json and has DBVO reload it. False if nothing was applied.
@@ -184,7 +212,7 @@ namespace
 SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse);
-	SKSE::log::info("ZenDBVOSexDefaults 1.4.0 loading, runtime {}", REL::Module::get().version().string());
+	SKSE::log::info("ZenDBVOSexDefaults 1.5.0 loading, runtime {}", REL::Module::get().version().string());
 
 	SKSE::GetMessagingInterface()->RegisterListener([](SKSE::MessagingInterface::Message* a_msg) {
 		switch (a_msg->type) {

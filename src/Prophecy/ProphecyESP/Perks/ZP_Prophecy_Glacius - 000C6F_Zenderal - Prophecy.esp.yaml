@@ -1,0 +1,16 @@
+FormKey: 000C6F:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Glacius
+Description:
+  TargetLanguage: English
+  Value: 'The wand learns frost (hold RIGHT while power attacking): Glacius, a bolt that slows its target by half for four seconds; charged, Glacius Maxima slows a group; fully charged, Gelida Tempore slows the world around you for six seconds.'
+Name:
+  TargetLanguage: English
+  Value: 'Glacius'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000C6D:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

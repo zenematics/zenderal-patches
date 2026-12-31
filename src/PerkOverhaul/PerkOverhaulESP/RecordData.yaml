@@ -14,6 +14,7 @@ ModHeader:
     10 -> 25 and critical hits with swords/daggers restore 10 Health. Trickster: archery perk texts
     name muskets alongside bows (the perks already apply to them). Replica: bow/musket hits have a
     further 30% chance to leave one ammo on the target. Vagrant: four light armor perks get Ordinator ideas.
+    Vagrant: Experimenter also teaches Concoctions, oils to brew and throw (needs Prophecy).
     Infiltrator/Trickster: eleven thief ideas from Ordinator by Enai Siaion. Must load after Enderal SE -
     Gameplay Overhaul.esp. Requires powerofthree's Papyrus Extender.
   MasterReferences:

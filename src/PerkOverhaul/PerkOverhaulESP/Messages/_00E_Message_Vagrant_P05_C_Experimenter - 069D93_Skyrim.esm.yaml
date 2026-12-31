@@ -1,0 +1,115 @@
+FormKey: 069D93:Skyrim.esm
+EditorID: _00E_Message_Vagrant_P05_C_Experimenter
+Version2: 1
+Description:
+  TargetLanguage: English
+  Value: "Weapon poisons last twice as long. Ambrosia can be made at spectralizing tables.\r\n\r\nCONCOCTIONS\r\nBrew oils at any alchemy bench and throw them.\r\n\r\nFire: burns*\r\nIce: slows, freezes weaker enemies\r\nShock: damages*, stuns weaker enemies\r\nPoison: damage that keeps growing*\r\nCorrosive: strips all armor\r\nSilver: any weapon wounds the undead\r\n\r\n* Stronger with your Alchemy skill"
+Name:
+  TargetLanguage: English
+  Value: 'Vagrant: Experimenter'
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Values:
+    - Language: Chinese
+      String: 解锁该记忆(1个记忆点数)
+    - Language: Czech
+      String: Odemknout (1 bod vzpomínek)
+    - Language: English
+      String: Unlock memory (1 Memory Point)
+    - Language: French
+      String: Débloquer le souvenir (1 point de mémoire)
+    - Language: German
+      String: Erinnerung freischalten (1 Erinnerungspunkt)
+    - Language: Italian
+      String: Sblocca memoria (1 Punto Memoria)
+    - Language: Japanese
+      String: 記憶を解除（1メモリーポイント）
+    - Language: Korean
+      String: 기억 해제 (1 기억 점수)
+    - Language: Polish
+      String: Odblokuj Wspomnienie (1 Pkt Wspomnień)
+    - Language: Russian
+      String: Разблокировать воспоминание (1 ОВ)
+    - Language: Spanish
+      String: Desbloquear memoria (1 Punto de memoria)
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      Perk: 069D16:Skyrim.esm
+  - MutagenObjectType: ConditionFloat
+    CompareOperator: GreaterThanOrEqualTo
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 05BCFA:Skyrim.esm
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      Perk: 069CF6:Skyrim.esm
+    ComparisonValue: 1
+- Text:
+    TargetLanguage: English
+    Values:
+    - Language: Chinese
+      String: 你已经解锁了这个记忆！
+    - Language: Czech
+      String: Tuto vzpomínku už znáš!
+    - Language: English
+      String: You already unlocked this memory!
+    - Language: French
+      String: Vous avez déjà débloqué ce souvenir !
+    - Language: German
+      String: Ihr habt diese Erinnerung bereits freigeschaltet!
+    - Language: Italian
+      String: Hai già sbloccato questa memoria!
+    - Language: Japanese
+      String: この記憶は既に解除されている！
+    - Language: Korean
+      String: 이미 이 기억을 해제했습니다!
+    - Language: Polish
+      String: To wspomnienie już jest odblokowane!
+    - Language: Russian
+      String: Вы уже открыли это воспоминание!
+    - Language: Spanish
+      String: ¡Ya has desbloqueado esta memoria!
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      Perk: 069D16:Skyrim.esm
+    ComparisonValue: 1
+- Text:
+    TargetLanguage: English
+    Values:
+    - Language: Chinese
+      String: 后退
+    - Language: Czech
+      String: Zpět
+    - Language: English
+      String: Back
+    - Language: French
+      String: Retour
+    - Language: German
+      String: Zurück
+    - Language: Italian
+      String: Indietro
+    - Language: Japanese
+      String: 戻る
+    - Language: Korean
+      String: 뒤로
+    - Language: Polish
+      String: Wróć
+    - Language: Russian
+      String: Назад
+    - Language: Spanish
+      String: Atrás
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      Perk: 069D16:Skyrim.esm

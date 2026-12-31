@@ -7,7 +7,8 @@ base record
   * is placed exactly once in Skyrim.esm + Forgotten Stories (a death item rides on the base record: every placed
     copy would drop the set) and is no other NPC's template,
   * wins with EGO's record (00-scan-bosses.py checks the live load order): no Zenderal plugin owns it (Flintlock
-    Overhaul, UCR x EGO and Unresolved References Cleanup own nine of the others: one owner per record),
+    Overhaul, UCR x EGO and Unresolved References Cleanup own nine of the others; Sting and Rise owns Princess
+    Aisolon 1003C5 and Caldera the Dragon 127B47 for their own drops: one owner per record),
   * can die: the four bounty targets carry Essential in EGO's 2.0-era record (2.1's own is Protected), which the
     bounty target script `_00E_NQ_Bounty01_TargetScript` clears with SetEssential(false) when the quest enables them,
   * is no quest-spawned or scripted kill (Ryneus, the Avatar, the Ishyian ghost left out).

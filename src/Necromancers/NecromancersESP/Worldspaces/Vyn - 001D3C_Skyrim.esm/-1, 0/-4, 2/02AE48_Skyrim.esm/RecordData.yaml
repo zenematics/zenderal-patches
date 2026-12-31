@@ -47,7 +47,7 @@ Regions:
 Temporary:
 - MutagenObjectType: PlacedNpc
   FormKey: 000FC6:Zenderal - Necromancers.esp
-  Base: 000924:Zenderal - Necromancers.esp
+  Base: 000926:Zenderal - Necromancers.esp
   Placement:
     Position: -98318.1, 78458.5, 29197.7
     Rotation: 0, 0, 1.008
@@ -77,7 +77,7 @@ Temporary:
     Rotation: -0.1581, -0.0476, 1.3665
 - MutagenObjectType: PlacedObject
   FormKey: 000FE6:Zenderal - Necromancers.esp
-  Base: 0009D5:Zenderal - Necromancers.esp
+  Base: 0009D9:Zenderal - Necromancers.esp
   Placement:
     Position: -98374.1, 78516.7, 29191.2
     Rotation: 0.0328, -0.2324, 2.5201

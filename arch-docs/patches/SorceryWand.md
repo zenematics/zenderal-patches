@@ -127,7 +127,7 @@ Smooth's archive stays byte for byte. Three pieces, all ours:
    `ZP_Wand_FreezeGate`, which the curator found far too strong); BasicMGFX's Magicka return cut to 3% of base; DescendoFF and DeprimoFF lose their ragdoll scripts
    (Descendo = Stagger magnitude 1, never on a boss; Deprimo = 45 damage + a full `StaggerPushFFAimed` in 8 units);
    LevicorpusDescendoFF keeps his script but never on a boss (condition appended to his five); Gelida Tempore SlowTime
-   0.25 x 3 s (was 0.01 x 10); WindStaggerArea 50 -> 0.5; DiabolicaStaggerArea 1 -> 0.5; Reflect 12 s -> 5 s; the two
+   0.25 x 6 s (was 0.01 x 10; 3 s until 2026-12-30); WindStaggerArea 50 -> 0.5; DiabolicaStaggerArea 1 -> 0.5; Reflect 12 s -> 5 s; the two
    full-charge damage spells 125 -> 100.
 2. **The overlay** — a `user.json` per Hogwarts folder with its conditions kept, the Magicka gate raised to our price and the
    **priority lifted from 91000100+ to 2147470000+**: `Elden Sword Definitive (MCO - SCAR)` (139333100) and `Lothric Fighter`
@@ -150,7 +150,7 @@ is the `$Reflect` tag's cast, 60 Mana, 5 s).
 
 | Node | Talent | Gates (the wand json's `perk`) |
 |---|---|---|
-| `sor20` `0xC6D` | **Sorcerer's Wand** (second root beside `sor11` Arcane Bladestaff; **not exclusive** - it was a RIVALS pair for an hour, until the curator: "I don't want to limit players to one or the other"; gifts Smooth's Magic Wand `0008A0:Dovapotter.esp` through GIFTS as a `(plugin, id)` tuple: the menu's new `GiftFile` / `GiftFormID` arrays (`SetExternalGifts`, passed apart from `Refresh` like the rivals) resolve it by `GetFormFromFile` at hand-out, and the slot stays open while Hogwarts is not loaded - **no master**) | `$Flipendo`, `$Stupefy`, `$SprintFire` |
+| `sor20` `0xC6D` | **Sorcerer's Wand** (second root beside `sor11` Arcane Bladestaff; **not exclusive** - it was a RIVALS pair for an hour, until the curator: "I don't want to limit players to one or the other"; gifts Smooth's **Blue Wand `000894:Dovapotter.esp`** (the Magic Wand `0008A0` until 2026-12-30; the gift slot is remembered per save, so a save that already took the Magic Wand gets no second wand) through GIFTS as a `(plugin, id)` tuple: the menu's new `GiftFile` / `GiftFormID` arrays (`SetExternalGifts`, passed apart from `Refresh` like the rivals) resolve it by `GetFormFromFile` at hand-out, and the slot stays open while Hogwarts is not loaded - **no master**) | `$Flipendo`, `$Stupefy`, `$SprintFire` |
 | `sor21` `0xC6E` | Bombarda (hold LEFT) | `$Bombarda`, `$Bombarda_Maxima`, `$Incendio_Ardere` |
 | `sor22` `0xC6F` | Glacius (hold RIGHT) | `$Glacius`, `$Glacius_Maxima`, `$Gelida_Tempore` |
 | `sor23` `0xC70` | Verdimillious (hold BACK) | `$Verdimillious`, `$Verdimillious_Maxima`, `$Tonitrus_Canere` |
@@ -329,3 +329,11 @@ Charges never started in first person because the `Charge_E` effect (0.33 s) fro
 time the first-person graph lets the power attack through (0.83 s window); the DLL now casts spell 0x870 itself just
 before a power attack that follows a light attack within 1.6 s (its doc, 1.24.0). Input in first person is therefore
 the same as Smooth's third person: light attack, then hold the power attack with a direction. Unverified.
+
+### 2026-12-30 18:35: the gift is the Blue Wand
+
+Curator: "make the default wand the Sorcery tree grants is the Blue Wand". `GIFTS` in `src/Prophecy/tools/01-build-trees.py` now hands out `0x894` (`0_BlueWand`) instead of `0x8A0` (`0_MagicWand`); only `ZP_ProphecyInit`'s `GiftFormID` changed (2208 -> 2196). The Blue Wand is already one of the eight wands this patch rebalances, same keyword and stats, so every combo and Rage cast is unchanged. Esp + `ZenProphecyUI.json` deployed to Patch Collection; unverified. A save that already received the Magic Wand keeps it (`giftDone` by slot) and gets no Blue Wand.
+
+### 2026-12-30 23:40: Gelida Tempore's slow doubled
+
+Curator: "I don't think you increased the slow time of the full charged frost attack". The chain is `GelidaTemporestart 0x8B4` -> `IceUltimatestartMGEF 0x8B7` (Timestopscript: adds IceUltimatePerk `0x826`, casts `GelidaTempore 0x824`) -> `GelidaTemporeStopFF 0x825`, the engine's SlowTime archetype; the magnitude/duration live on OUR override of `0x824`, which wins (plugins.txt 504 Dovapotter, 505 ours). 3 s at 25% was too short to notice; `TIME_STOP` is now `(0.25, 6)`, Fan the Hammer's length (Seismic Stomp is 0.3 x 10). The Glacius node text in Prophecy's tools/01 says six seconds. Both plugins + `ZenProphecyUI.json` rebuilt; deploy waits for the game to close. Unverified.

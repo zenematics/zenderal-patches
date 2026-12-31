@@ -8,9 +8,16 @@ Name:
   Value: 'Storm Ward'
 Conditions:
 - MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
   Data:
     MutagenObjectType: HasPerkConditionData
-    Perk: 000AA8:Zenderal - Prophecy.esp
+    Perk: 000BA0:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000C70:Zenderal - Prophecy.esp
   ComparisonValue: 1
 NumRanks: 1
 Playable: True

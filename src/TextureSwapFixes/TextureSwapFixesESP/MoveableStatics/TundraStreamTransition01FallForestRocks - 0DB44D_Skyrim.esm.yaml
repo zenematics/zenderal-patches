@@ -1,0 +1,19 @@
+FormKey: 0DB44D:Skyrim.esm
+MajorRecordFlagsRaw: 65536
+EditorID: TundraStreamTransition01FallForestRocks
+Version2: 3
+SkyrimMajorRecordFlags:
+- 0x10000
+ObjectBounds:
+  First: -222, -281, -82
+  Second: 222, 281, 50
+Model:
+  File: Water\TundraStreamTransition01.nif
+  Data: 0x020000000800000000000000968A540264647300494699AF32485FBD64647300494699AFE10A3A9E6464730038973CEA4DB899306464730038973CEA5F9EBB056464730038973CEA20A6C72164647300582C5533DD0EDE9C646473003B114A874F070744646473003B114A87
+  AlternateTextures:
+  - Name: TundraStreamTransition01:0
+    NewTexture: 000AE1:Skyrim.esm
+    Index: 13
+LoopingSound: 03D6C5:Skyrim.esm
+MajorFlags:
+- RandomAnimStart

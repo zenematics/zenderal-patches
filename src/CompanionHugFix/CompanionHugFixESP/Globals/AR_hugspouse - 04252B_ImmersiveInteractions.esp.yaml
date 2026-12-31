@@ -1,4 +1,9 @@
 MutagenObjectType: GlobalShort
 FormKey: 04252B:ImmersiveInteractions.esp
+MajorRecordFlagsRaw: 64
 EditorID: AR_hugspouse
+SkyrimMajorRecordFlags:
+- 0x40
+MajorFlags:
+- Constant
 Data: 0

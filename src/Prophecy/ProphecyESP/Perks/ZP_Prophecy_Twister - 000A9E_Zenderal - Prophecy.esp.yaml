@@ -2,7 +2,7 @@ FormKey: 000A9E:Zenderal - Prophecy.esp
 EditorID: ZP_Prophecy_Twister
 Description:
   TargetLanguage: English
-  Value: 'Grants the "Twister" spell (97 Mana): aim it at the ground and a column of deadly wind rises there, dealing 40 damage per second for 10 seconds and staggering those caught in it. Aimed straight at a body it only strikes once.'
+  Value: 'Grants the "Twister" spell (53 Mana): a small twister tears out from you along your aim, throwing back the enemies in its path and dealing 25 physical damage.'
 Name:
   TargetLanguage: English
   Value: 'Twister'
@@ -10,7 +10,7 @@ Conditions:
 - MutagenObjectType: ConditionFloat
   Data:
     MutagenObjectType: HasPerkConditionData
-    Perk: 000A83:Zenderal - Prophecy.esp
+    Perk: 000C61:Zenderal - Prophecy.esp
   ComparisonValue: 1
 NumRanks: 1
 Playable: True

@@ -1,0 +1,48 @@
+FormKey: 00085B:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_OilPoisonME
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZEN_PO_OilRampSC
+    Properties:
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: Layers
+      Objects:
+      - Name: ''
+        Object: 000887:Zenderal - Perk Overhaul.esp
+      - Name: ''
+        Object: 000888:Zenderal - Perk Overhaul.esp
+      - Name: ''
+        Object: 000889:Zenderal - Perk Overhaul.esp
+    - MutagenObjectType: ScriptFloatProperty
+      Name: Interval
+      Data: 3
+Name:
+  TargetLanguage: English
+  Value: 'Poison Oil'
+MenuDisplayObject: 0435A5:Skyrim.esm
+Keywords:
+- 042509:Skyrim.esm
+- 05BD16:Skyrim.esm
+- 1093BB:Skyrim.esm
+- 001EA1:Enderal SE - Gameplay Overhaul.esp
+- 001F93:Enderal SE - Gameplay Overhaul.esp
+Flags:
+- Hostile
+- Detrimental
+- FXPersist
+- Painless
+- NoArea
+BaseCost: 1
+ResistValue: PoisonResist
+HitShader: 10CC64:Skyrim.esm
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: TargetActor
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''

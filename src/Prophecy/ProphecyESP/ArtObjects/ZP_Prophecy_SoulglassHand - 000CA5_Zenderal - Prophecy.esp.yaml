@@ -1,0 +1,9 @@
+FormKey: 000CA5:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_SoulglassHand
+ObjectBounds:
+  First: -5, -12, -5
+  Second: 5, -1, 5
+Model:
+  File: meshes\zenderal\prophecy\orb\soulglass_hand.nif
+  Data: 0x020000000000000000000000
+Type: []

@@ -1,0 +1,16 @@
+FormKey: 000C7A:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_WaveofSubjugation
+Description:
+  TargetLanguage: English
+  Value: 'Grants Wave of Subjugation, the orb''s crowning spell, for your right hand and cast only while Soulglass is in your left: hold it, and a tide of tormented souls seeks out the enemy you aim at and swallows it. The weaker the victim, the faster it is engulfed. Only lesser enemies can be held: anyone above your level, bosses, legendary enemies and the unique are refused by the souls.'
+Name:
+  TargetLanguage: English
+  Value: 'Wave of Subjugation'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000CB3:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

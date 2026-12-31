@@ -6,10 +6,10 @@ VirtualMachineAdapter:
 Flags:
 - StartGameEnabled
 Priority: 70
-Type: Misc
+Type: SideQuest
 Name:
   TargetLanguage: English
-  Value: "The Unsent's Rites"
+  Value: "The Unsent"
 TextDisplayGlobals:
 - 000E88:Zenderal - Necromancers.esp
 - 000E89:Zenderal - Necromancers.esp

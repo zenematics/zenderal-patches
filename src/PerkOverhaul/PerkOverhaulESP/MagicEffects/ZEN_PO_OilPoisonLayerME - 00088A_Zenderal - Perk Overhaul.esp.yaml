@@ -1,0 +1,32 @@
+FormKey: 00088A:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_OilPoisonLayerME
+Name:
+  TargetLanguage: English
+  Value: 'Poison Oil'
+MenuDisplayObject: 0435A5:Skyrim.esm
+Keywords:
+- 042509:Skyrim.esm
+- 05BD16:Skyrim.esm
+- 1093BB:Skyrim.esm
+- 001EA1:Enderal SE - Gameplay Overhaul.esp
+- 001F93:Enderal SE - Gameplay Overhaul.esp
+Flags:
+- Hostile
+- Detrimental
+- FXPersist
+- Painless
+- HideInUI
+- NoArea
+BaseCost: 1
+ResistValue: PoisonResist
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: TargetActor
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''

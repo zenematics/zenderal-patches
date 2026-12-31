@@ -67,7 +67,11 @@ Community Shaders' `BSLightingShaderProperty_LoadBinary` (`TruePBR.cpp:785`), st
   no material is made for 25, and the first material field read (the UV offset at material `+0xC`) is written
   through a null material.
 - **Who hits it:** every NPC on an MB female skin (50, Calia and Lishari among them) whose torso is bare: SureAI's
-  `UnequipAll()` scenes this mod was made for, corpses, and any outfit without a body piece.
+  `UnequipAll()` scenes this mod was made for, corpses, and any outfit without a body piece. **Also the Phasmalism
+  summon "Zar'Ah"** (`_38E_Phasmalist_Apparation_Warrior_Tier4 025312:FS`, a temporary `FF` copy per summon), whom
+  Malphas Fixes Merge gives MB skin `000831`: a second player (Ryzen 7800X3D, RX 9070 XT, 2026-12-07 19:10) crashed
+  three times fighting automatons in Agnod with her out (same stream, same type 25 at `RSP+218`). So every Phasmalist
+  who summons her can crash.
 - **Fix (build 2):** the type is CBBE's own for that shape (0, Default), the name -1 as CBBE's; the tool asserts
   both types against CBBE and MB and that every type is 0-19. Block diff against build 1: only the two types and
   one shape-name string index (one string fewer) changed; geometry identical.

@@ -83,7 +83,11 @@ ID_BARK_LAST = 0xE25                           # GLOB: the last combat line said
 BARK_SCRIPT = 'ZNC_ZenBarkInfo'                # the combat INFOs' Begin fragment: tells his script a line began
 BARK_KEYS = ('attack', 'power', 'hit')         # the engine's combat topics (curator 2026-12-05: "Is that all the Cycle
 #                                                gave you?" six times seconds apart): a shared gap, never the same twice
-ID_TOPIC0 = 0xE28                             # DIAL: one per TOPICS entry (0xE28-0xE36)
+ID_TOPIC0 = 0xE28                             # DIAL: one per TOPICS entry (0xE28-0xE3C)
+ID_NOSTAGGER_PERK = 0xE3D                     # PERK: Mod Incoming Stagger x0 (no Chocolate Poise break; 2026-12-08)
+ID_NOSTAGGER_MGEF = 0xE3E                     # MGEF: carries Prophecy's ZP_StaggerLockout, which its Stagger effects
+ID_NOSTAGGER_SPEL = 0xE3F                     #   and EGO's XionStagger refuse; SPEL: the ability holding it
+LOCKOUT_KW = '000B4C:Zenderal - Prophecy.esp'  # ZP_StaggerLockout (Fog Wood's Lightborn carry the same pair)
 ID_INFO0 = 0xE40                               # INFO: one per LINES entry (0xE40-ID_LAST)
 ID_LAST = 0xE6F
 ID_MUSIC0 = 0xE70                              # MUSC: one per MUSIC entry (0xE70-0xE74)
@@ -480,10 +484,14 @@ def zen_npc(donor_text, factions, race, shield_fk):
     extra = ['Items:', '- Item:', '    Item: ' + SWORD, '    Count: 1', '- Item:', '    Item: ' + shield_fk, '    Count: 1',
              '- Item:', '    Item: ' + GOLD, '    Count: 750',
              'Packages:', '- ' + PACKAGE, 'Perks:', '- Perk: ' + fk(ID_TEMPER), '  Rank: 1',
+             '- Perk: ' + fk(ID_NOSTAGGER_PERK), '  Rank: 1',
              'Keywords:', '- ' + BOSS_KYWD, '- ' + TYPE_HUMANOID, '- ' + IMMUNE_PARALYSIS, '- ' + IMMUNE_GRAB]
     anchor = r'^(AttackRace: .*\n)' if re.search(r'^AttackRace: ', t, re.M) else r'^(Race: .*\n)'
     t = re.sub(anchor, lambda m: m.group(1) + '\n'.join(extra) + '\n', t, count=1, flags=re.M)
     assert 'Items:\n' in t, 'AttackRace / Race'
+    t, k = re.subn(r'^(Race: .*\n)', lambda m: m.group(1) + 'ActorEffect:\n- ' + fk(ID_NOSTAGGER_SPEL) + '\n', t,
+                   count=1, flags=re.M)                               # his footing (no_stagger), the Echo's order
+    assert k == 1, 'ActorEffect'
     t = re.sub(r'^(Name:\n(?:  .*\n)+)', lambda m: m.group(1) + '\n'.join(skills(100)) + '\n', t, count=1, flags=re.M)
     t = re.sub(r'^  Health: \d+\n  Magicka: \d+\n  Stamina: \d+\n', '', t, flags=re.M)
     t = re.sub(r'^(  SkillOffsets:\n(?:  - .*\n    .*\n)+)',
@@ -560,7 +568,7 @@ def dialogue():
             fh.write('\n'.join(['FormKey: ' + fk(local), 'EditorID: ' + edid, 'Name:', '  TargetLanguage: English',
                                 '  Value: ' + edid, 'Quest: ' + fk(ID_QUEST), 'Category: ' + cat, 'Subtype: ' + sub,
                                 'SubtypeName: ' + subname]) + '\n')
-    assert ID_TOPIC0 + len(TOPICS) <= ID_INFO0
+    assert ID_TOPIC0 + len(TOPICS) <= ID_NOSTAGGER_PERK
     groups = {}
     for suffix, key, text, _, _ in LINES:
         groups.setdefault(key, []).append(suffix)
@@ -849,6 +857,31 @@ def check_script(path, names):
         assert m and int(m.group(1), 16) == value, (os.path.basename(path), name, m and m.group(1), hex(value))
 
 
+def no_stagger():
+    """Zen keeps his feet (curator 2026-12-08: "make Zen stagger immune"), the Lightborn's pair (FogWood.md): the perk
+    zeroes every hit's poise damage (Chocolate Poise Reforged reads the target's Mod Incoming Stagger: no hit, bash,
+    power attack or parry breaks his poise), the ability's effect carries Prophecy's ZP_StaggerLockout, which Prophecy's
+    Stagger effects and EGO's power-attack XionStagger (Enemy Threat's override) refuse. His Echoes keep staggering."""
+    text = "'Zen keeps his feet: no blow breaks his poise, no spell staggers him.'"
+    write('Perks', 'ZNC_ZenNoStagger', ID_NOSTAGGER_PERK, '\n'.join([
+        'FormKey: ' + fk(ID_NOSTAGGER_PERK), 'EditorID: ZNC_ZenNoStagger', 'SkyrimMajorRecordFlags:', '- NotPlayable',
+        'Name:', '  TargetLanguage: English', "  Value: 'Unbroken'", 'Description:', '  TargetLanguage: English',
+        '  Value: ' + text, 'NumRanks: 1', 'Hidden: True', 'Effects:',
+        '- MutagenObjectType: PerkEntryPointModifyValue', '  EntryPoint: ModIncomingStagger', '  PerkConditionTabCount: 2',
+        '  Modification: Multiply', '  Value: 0.0']))
+    write('MagicEffects', 'ZNC_ZenNoStaggerEffect', ID_NOSTAGGER_MGEF, '\n'.join([
+        'FormKey: ' + fk(ID_NOSTAGGER_MGEF), 'EditorID: ZNC_ZenNoStaggerEffect', 'Name:', '  TargetLanguage: English',
+        "  Value: 'Unbroken'", 'MenuDisplayObject: ' + MENU_OBJECT, 'Flags:', '- Recover', '- NoMagnitude', '- NoArea',
+        '- NoDuration', '- HideInUI', '- Painless', 'Keywords:', '- ' + LOCKOUT_KW, 'Archetype:',
+        '  MutagenObjectType: MagicEffectArchetype', '  Type: Script', 'SkillUsageMultiplier: 1', 'DualCastScale: 1',
+        'CastingSoundLevel: Silent', 'Sounds: []', 'Description:', '  TargetLanguage: English', '  Value: ' + text]))
+    write('Spells', 'ZNC_ZenAbNoStagger', ID_NOSTAGGER_SPEL, '\n'.join([
+        'FormKey: ' + fk(ID_NOSTAGGER_SPEL), 'EditorID: ZNC_ZenAbNoStagger', 'Name:', '  TargetLanguage: English',
+        "  Value: 'Unbroken'", 'MenuDisplayObject: ' + MENU_OBJECT, 'EquipmentType: ' + EQUIP_BOTH, 'Description:',
+        '  TargetLanguage: English', '  Value: ' + text, 'BaseCost: 0', 'Type: Ability', 'ChargeTime: 0.5',
+        'Effects:', '- BaseEffect: ' + fk(ID_NOSTAGGER_MGEF), '  Data:', '    Magnitude: 1.0']))
+
+
 def build(gear_fk, faction_fk, undead_fks, donor_text, defined, counts):
     """Every Zen record. gear_fk: gear.py key -> FormKey; undead_fks: the dead he raises (roster.ZEN_UNDEAD)."""
     factions = [faction_fk, '005104:' + S]
@@ -862,6 +895,7 @@ def build(gear_fk, faction_fk, undead_fks, donor_text, defined, counts):
     temper_perk()
     own_light_conditions()
     mgef_shock()
+    no_stagger()
     effect_shader()
     write('FormLists', 'ZNC_ZenSummons', ID_SUMMONS,
           '\n'.join(['FormKey: ' + fk(ID_SUMMONS), 'EditorID: ZNC_ZenSummons', 'Items:'] + ['- ' + u for u in undead_fks]))

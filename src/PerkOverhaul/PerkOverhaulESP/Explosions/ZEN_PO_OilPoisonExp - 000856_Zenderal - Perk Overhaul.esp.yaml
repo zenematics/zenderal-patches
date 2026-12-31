@@ -1,0 +1,16 @@
+FormKey: 000856:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_OilPoisonExp
+Model:
+  File: Zenderal\PerkOverhaul\Burst_Poison.nif
+Light: 000859:Zenderal - Perk Overhaul.esp
+Sound1: 05C236:Skyrim.esm
+Sound2: 06CB4D:Skyrim.esm
+PlacedObject: 000857:Zenderal - Perk Overhaul.esp
+Radius: 250
+Flags:
+- 0x1
+- AlwaysUsesWorldOrientation
+- IgnoreLosCheck
+- IgnoreImageSpaceSwap
+- NoControllerVibration
+SoundLevel: Normal

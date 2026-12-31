@@ -6,7 +6,8 @@ Loop meshes) or its ZP_FlintlockWeapons list change.
 
   800 WEAP ReversalShadow            <- PMDuelingPistol02 000817 (Flintlock Overhaul's winning copy); Damage 30 (top tier)
   801 STAT 1stPersonReversalShadow   <- 1stPersonPMDuelingPistol02 00080A
-  802 ENCH ZP_ReversalShadowShot     <- ZP_FlintlockShot_PriestsDuelingPistol 000805 + Witch Bolt's effects
+  802 ENCH ZP_ReversalShadowShot     <- ZP_FlintlockShot_PriestsDuelingPistol 000805 + Witch Bolt's effects,
+           6 s (curator 2026-12-08; was 60)
   803 MGEF ZP_ReversalShadowBullet   <- PMPistolShot 000802, BaseCost 1.2 -> 50
   804 retired (was COBJ ZP_RecipeReversalShadow, a forge recipe; removed 2026-11-03: the pistol is
            unique, found at Old Crosswatch only). Never reuse 804.
@@ -57,6 +58,9 @@ CRIT_DAMAGE = 20
 SHOT_MULT = 1.2
 # Curator 2026-10-18: Eldritch Blast does 20 more damage to a target under Witch Bolt.
 WITCHBOLT_BONUS = 20
+# Curator 2026-12-08: the shot's Witch Bolt lasts 6 s (was Triumvirate's staff value, 60 s). Both of its
+# effects (the burn and its bind-the-spirit-on-death mark) keep the same duration, as Triumvirate's own spell does.
+WITCHBOLT_DURATION = 6
 BONUS_ENTRY = '\r\n'.join([
     f'- BaseEffect: 000806:{ME}',
     '  Data:',
@@ -233,7 +237,8 @@ def main():
     sd = sub1(sd, r'^StaticAttenuation: 4\.85(?=\r?$)', 'StaticAttenuation: 3.64')
     write('SoundDescriptors', 'ZP_ReversalShadowShotSD', '000808', sd)
 
-    # 802 ENCH: Priest's shot (bullet swapped for 803) + Witch Bolt's two effects at Triumvirate's values
+    # 802 ENCH: Priest's shot (bullet swapped for 803) + Witch Bolt's two effects at Triumvirate's magnitudes,
+    # WITCHBOLT_DURATION long
     e = one(os.path.join(FO, 'ObjectEffects'), 'ZP_FlintlockShot_PriestsDuelingPistol - 000805')
     e = sub1(e, r'^FormKey: .*?(?=\r?$)', f'FormKey: 000802:{ME}')
     e = sub1(e, r'^EditorID: .*?(?=\r?$)', 'EditorID: ZP_ReversalShadowShot')
@@ -245,11 +250,11 @@ def main():
         f'- BaseEffect: {WITCHBOLT_DAMAGE}',
         '  Data:',
         '    Magnitude: 3',
-        '    Duration: 60',
+        f'    Duration: {WITCHBOLT_DURATION}',
         f'- BaseEffect: {BIND_SPIRIT}',
         '  Data:',
         '    Magnitude: 1000',
-        '    Duration: 60',
+        f'    Duration: {WITCHBOLT_DURATION}',
     ]) + '\r\n'
     write('ObjectEffects', 'ZP_ReversalShadowShot', '000802', e)
 

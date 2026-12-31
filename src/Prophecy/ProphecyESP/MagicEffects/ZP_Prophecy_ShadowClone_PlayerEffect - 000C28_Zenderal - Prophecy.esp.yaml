@@ -1,0 +1,72 @@
+FormKey: 000C28:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_ShadowClone_PlayerEffect
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZP_ShadowClonePlayerEffect
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ShadowBase
+      Object: 000C23:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Dagger
+      Object: 0028D2:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Strike
+      Object: 000C1E:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Mist
+      Object: 08A1D9:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Smoke
+      Object: 0EBB73:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Rift
+      Object: 000C20:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DashSound
+      Object: 000C21:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ClonePerk
+      Object: 000C22:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CloneList
+      Object: 000C26:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptIntProperty
+      Name: Count
+      Data: 1
+    - MutagenObjectType: ScriptIntProperty
+      Name: Max
+      Data: 3
+    - MutagenObjectType: ScriptFloatProperty
+      Name: DamageMult
+      Data: 1.0
+    - MutagenObjectType: ScriptFloatProperty
+      Name: UnarmedDamage
+      Data: 15.0
+    - MutagenObjectType: ScriptFloatProperty
+      Name: Refund
+      Data: 5.0
+    - MutagenObjectType: ScriptFloatProperty
+      Name: Health
+      Data: 30.0
+    - MutagenObjectType: ScriptFloatProperty
+      Name: HealthPerLevel
+      Data: 0.0
+Name:
+  TargetLanguage: English
+  Value: Shadow Clone
+Flags:
+- NoMagnitude
+- NoArea
+- HideInUI
+- Painless
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: ConstantEffect
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''

@@ -34,6 +34,10 @@ Effects:
         MutagenObjectType: GetItemCountConditionData
         ItemOrList: 000818:Zenderal - Perk Overhaul.esp
       ComparisonValue: 1
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: GetIsReferenceConditionData
+        Target: 000014:Skyrim.esm
   PerkConditionTabCount: 3
   Modification: Multiply
   Value: 2
@@ -47,6 +51,10 @@ Effects:
         MutagenObjectType: GetItemCountConditionData
         ItemOrList: 000818:Zenderal - Perk Overhaul.esp
       ComparisonValue: 1
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: GetIsReferenceConditionData
+        Target: 000014:Skyrim.esm
   EntryPoint: CalculateMyCriticalHitDamage
   PerkConditionTabCount: 3
   Modification: Multiply

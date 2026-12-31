@@ -1,0 +1,17 @@
+FormKey: 000845:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_OilShockExp
+Model:
+  File: Magic\ExplosionShock01.nif
+Light: 000848:Zenderal - Perk Overhaul.esp
+Sound1: 05C236:Skyrim.esm
+Sound2: 03F206:Skyrim.esm
+ImpactDataSet: 059ED9:Skyrim.esm
+PlacedObject: 000846:Zenderal - Perk Overhaul.esp
+Radius: 250
+Flags:
+- 0x1
+- AlwaysUsesWorldOrientation
+- IgnoreLosCheck
+- IgnoreImageSpaceSwap
+- NoControllerVibration
+SoundLevel: Normal

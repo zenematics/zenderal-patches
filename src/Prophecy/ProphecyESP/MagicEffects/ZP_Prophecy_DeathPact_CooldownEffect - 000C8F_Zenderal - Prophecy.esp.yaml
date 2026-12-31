@@ -1,0 +1,17 @@
+FormKey: 000C8F:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_DeathPact_CooldownEffect
+Name:
+  TargetLanguage: English
+  Value: Death Pact
+Flags:
+- Recover
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: "Death Pact can be used again in <dur> seconds."

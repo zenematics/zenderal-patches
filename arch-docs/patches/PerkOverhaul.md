@@ -8,7 +8,7 @@
 - **Ships:** `Zenderal - Perk Overhaul.esp` + `.pex`
 - **Block:** `0x800–0x8FF`
 
-Class perk rework on top of EGO, one class at a time. Blade Master `069D52`: crit +25 (EGO +10), sword/dagger crits heal 10 via PE `OnCriticalHit`. 13 Trickster archery MESGs name muskets (text only; generated `tools/01`). Replica `069CD6`: +30% per bow/musket hit to drop one ammo on the target (PE `OnWeaponHit`). Vagrant light armor (2026-11-13, `tools/02`): Wind Walker/Perfect Fit/Snakeblood/High Dexterity get As a Leaf / 10% cheaper spells / Into the Maelstrom / Wardancer (global `0x804`, ability `0x805`–`0x806`); live copy in Patch Collection. Infiltrator Pickpocket `069D39` (2026-11-20, `tools/03`): Ordinator's Thief's Eye + Crime Wave via start-game quest `0x807` (HasPerk check, PERK not overridden), jewel/gem FLSTs `0x808`–`0x80D` from EGO's loot lists; MESG `069D85`. Ten more Ordinator thief add-ons (`tools/04`, `0x80E`–`0x81B`, quest `ZEN_PO_Thief 0x81A`): **owns** Swindler, Silent Feet, Pickpocket, Warrior of the Shadows, Knife Thrust, Expert Locksmith, Master Thief PERKs + 10 Infiltrator/Trickster MESGs; run tools 01 → 02 → 03 → 04. **Owns** each reworked PERK and its Hero Menu MESG (change both). Needs powerofthree's Papyrus Extender; load after EGO. Unverified in game
+Class perk rework on top of EGO, one class at a time. Blade Master `069D52`: crit +25 (EGO +10), sword/dagger crits heal 10 via PE `OnCriticalHit`. 13 Trickster archery MESGs name muskets (text only; generated `tools/01`). Replica `069CD6`: +30% per bow/musket hit to drop one ammo on the target (PE `OnWeaponHit`). Vagrant light armor (2026-11-13, `tools/02`): Wind Walker/Perfect Fit/Snakeblood/High Dexterity get As a Leaf / 10% cheaper spells / Into the Maelstrom / Wardancer (global `0x804`, ability `0x805`–`0x806`); live copy in Patch Collection. Infiltrator Pickpocket `069D39` (2026-11-20, `tools/03`): Ordinator's Thief's Eye + Crime Wave via start-game quest `0x807` (HasPerk check, PERK not overridden), jewel/gem FLSTs `0x808`–`0x80D` from EGO's loot lists; MESG `069D85`. Ten more Ordinator thief add-ons (`tools/04`, `0x80E`–`0x81B`, quest `ZEN_PO_Thief 0x81A`): **owns** Swindler, Silent Feet, Pickpocket, Warrior of the Shadows, Knife Thrust, Expert Locksmith, Master Thief PERKs + 10 Infiltrator/Trickster MESGs; run tools 01 → 02 → 03 → 04 → 06. **Concoctions** (2026-12-27, `tools/05` meshes, `06` records, `0x81C`–`0x89D`, next free `0x89E`): the Vagrant memory Experimenter `069D16` also teaches six thrown oils (Fire/Ice/Shock/Poison/Corrosive/Silver), brewed at the alchemy bench through a second crafting menu (SureAI's smelter pattern: Activate choice + our bench in the ability cell) and thrown with the power *Throw Concoction* (hold = choose) via Prophecy's `ZP_GadgetThrow` (needs its `.pex`, no master); fire/shock/poison damage scales with Alchemy; the first build's six floating memory stars are retired IDs; unverified in game. **Owns** each reworked PERK and its Hero Menu MESG (change both). Needs powerofthree's Papyrus Extender; load after EGO. Unverified in game
 
 - **Source:** `src/PerkOverhaul/`
 - **Ships:** `Zenderal - Perk Overhaul.esp` (ESL; masters `Skyrim.esm`, `Update.esm`, FS, `Enderal SE - Gameplay Overhaul.esp`) + `ZEN_PO_BladeMasterCritHealSC.pex`
@@ -197,6 +197,60 @@ Records `0x80E`–`0x81B`. Generated: `python -I src/PerkOverhaul/tools/04-build
 Round trip identical bar defaults and property order. **Unverified in game.** Open questions for the first test:
 whether `tailSprint` fires for the sneak roll in Enderal's graphs, and whether Brotherhood Cocktail's placed poison
 applies (vanilla's Poisoned perk `105F28` is absent from Enderal, so nothing else sets this entry point).
+
+### First tester report (2026-12-09)
+
+- **Thief's Eye: no mark in two laps of the Ark.** The search only ran on `OnLocationChange`, and a town's streets
+  are one location (all of the Ark's outdoors is `CapitalCityLocation 0A1A12`): walking the districts never asked
+  for a mark. The player alias now also asks every 45 s (10 s after a load), and the quest logs
+  `[ZP Thief's Eye]` when it looks, fails and marks.
+- **Cursed Coin doubled the inventory's damage numbers** (the hits themselves were right). The inventory's damage
+  preview runs `ModAttackDamage`/`CalculateMyCriticalHitDamage` with the player as the target, and the player
+  carries the coin; both entries now also need `GetIsReference PlayerRef == 0` on the target tab.
+- Fog of War, Right Behind You and On the Run's sneak part could not be judged by the tester (sneak already strong);
+  On the Run's speed works, the coin's damage and gold work. Unverified: the new build.
+
+## Concoctions (2026-12-27)
+
+Six oils to throw: Fire, Ice, Shock, Poison, Corrosive, Silver, as vials of glowing liquid. The first build hung six memory
+stars in the meditation; the curator saw them **float in the air** and redesigned it the same day: "include Concoctions as
+an existing perk's additional benefit", recipes made at the alchemy bench, one power "Throw Concoction", damage scaling with
+Alchemy. **The host perk, the numbers and the recipes are Claude's.**
+
+**Host: Experimenter `069D16`** (+ MESG `069D93`), base Enderal's records, overridden by nothing else in the list. It already
+unlocks a recipe (Ambrosia). Now **owned** here.
+
+| Oil | Recipe (makes 3): 1 Lube Oil + 1 | Effect (radius 250, hostile enemies only; A = Alchemy) |
+|---|---|---|
+| Fire | Coal | 5 + A/5 a second, 8 s, fire |
+| Ice | Frost Salts | 40% slow 8 s; lesser enemies frozen 4 s |
+| Shock | Firefly | 4 + A/5 a second, 6 s, shock; lesser enemies paralysed 2 s |
+| Poison | Spider Egg | 1 + A/10 a second, one more layer every 3 s up to four, 12 s in all |
+| Corrosive | Salt | armor to 0 for 20 s |
+| Silver | Silver Ore | undead and ghosts, 20 s: the player's non-silver weapons get EGO's silver numbers, magic resistance to 0 |
+
+Lesser = no higher level than the player, not `ActorTypeBoss`, not unique. No cooldown: the vials are the limit.
+
+- **The bench.** The alchemy menu cannot show recipes, so this is SureAI's smelter pattern (`_00E_SE_DismantlePerk 014CFA`):
+  three Activate choices on any furniture with `isAlchemy 04F6E6` (Return / Brew concoctions / Brew potions). "Brew
+  concoctions" activates a markerless crafting furniture of ours (`0x890`, ref `0x891` in the ability cell `01A01A`, which only
+  Skyrim.esm and FS define) whose keyword `0x88F` lists the recipes. SureAI's conditions kept, plus: silent while his own
+  quest-potion perks (`014CF6`, `014CF7`) are on the player.
+- **The power** (`0x88C`) is given and taken by quest `ZEN_PO_ConcoctionsQuest 0x88B` (`HasPerk`), because a perk ability added
+  to a perk the save already has never applies. Tap = throw the readied oil, hold the shout key 0.4 s = choose (MESG `0x88E`,
+  only what is carried). The choice also opens when none is readied or it ran out and more than one kind is carried.
+- **Throw chain:** `ZP_GadgetThrow.Run` (Prophecy's script, in Patch Collection; no master) -> throw spell / effect / projectile
+  -> explosion -> placed `ZEN_PO_OilBurstSC`, which picks the enemies, sets the damage from Alchemy (SKSE) and casts the oil's
+  spell. Log: `[ZP Oils]`.
+- **Silver Oil** is perk entries on Experimenter (`silver_entries()`), for targets carrying the oil's effect: EGO's own
+  multipliers from `001D3F` / `001D26`, skipped for silver weapons and silver arrows. So only the player's weapons gain.
+- **Meshes:** `tools/05` (generated, not committed): lathed flasks over Enderal's `PoisonBottle.nif`, glow-map liquid, also the
+  items' models; two recoloured copies of the dummy's poison burst. `*\zenderal\perkoverhaul\*` is in PGPatcher's blocklist.
+
+IDs: `0x81C`-`0x88A` first build (its perks, powers, messages, stars and quest are **retired, never reuse**: `RETIRED` in
+`tools/06`), `0x88B`-`0x89D` this one; next free `0x89E`. A save that bought one of the old stars does not get that point back.
+Run 01 -> 02 -> 03 -> 04 -> 06. **Unverified in game.** First test: the choice at an alchemy bench, the recipe list opening,
+tap / hold on the power, each vial flying and bursting.
 
 ## Regenerating / checking overriders
 

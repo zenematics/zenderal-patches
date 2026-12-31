@@ -1,0 +1,16 @@
+FormKey: 000C7C:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_RestlessLegion
+Description:
+  TargetLanguage: English
+  Value: 'Grants the "Restless Legion" talent (200 seconds cooldown): souls crawl into every corpse nearby and raise them all at once to fight for you.'
+Name:
+  TargetLanguage: English
+  Value: 'Restless Legion'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000CB4:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

@@ -81,6 +81,9 @@ BEHIND = (cond('GetHeadingAngleConditionData', 'GreaterThanOrEqualTo', 135, True
                  extra='        Target: 000014:Skyrim.esm\n'))
 DAGGER = cond('HasKeywordConditionData', value=1, extra='        Keyword: 01E713:Skyrim.esm\n')
 HAS_COIN = cond('GetItemCountConditionData', 'GreaterThanOrEqualTo', 1, extra=f'        ItemOrList: {COIN}\n')
+# The inventory's damage preview runs these entries with the player as the target, and the player carries the coin:
+# without this the shown damage doubled (tester report 2026-12-09).
+NOT_PLAYER = cond('GetIsReferenceConditionData', extra='        Target: 000014:Skyrim.esm\n')
 
 PERK_ENTRIES = {
     # Cutpurse + Brotherhood Cocktail
@@ -101,8 +104,8 @@ PERK_ENTRIES = {
                       cond('IsInCombatConditionData', value=1)
                       + cond('GetCombatTargetHasKeywordConditionData', extra='        Keyword: 099306:Skyrim.esm\n'))),
     # Death's Emperor + Doomed to Plunder
-    '069D3C': entry(None, 3, 'Multiply', 2, tab(2, HAS_COIN))
-              + entry('CalculateMyCriticalHitDamage', 3, 'Multiply', 2, tab(2, HAS_COIN))
+    '069D3C': entry(None, 3, 'Multiply', 2, tab(2, HAS_COIN + NOT_PLAYER))
+              + entry('CalculateMyCriticalHitDamage', 3, 'Multiply', 2, tab(2, HAS_COIN + NOT_PLAYER))
               + ('- MutagenObjectType: PerkEntryPointAddLeveledItem\n  Conditions:\n' + tab(1, HAS_COIN)
                  + f'  EntryPoint: AddLeveledListOnDeath\n  PerkConditionTabCount: 2\n  Item: {PLUNDER}\n'),
     # Backstab

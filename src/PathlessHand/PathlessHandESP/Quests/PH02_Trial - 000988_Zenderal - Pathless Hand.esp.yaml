@@ -102,7 +102,7 @@ Objectives:
   Targets:
   - AliasID: 3
     Flags: []
-NextAliasID: 5
+NextAliasID: 6
 Aliases:
 - ID: 0
   Name: Ostric
@@ -131,4 +131,10 @@ Aliases:
   Name: Benno
   Flags: []
   ForcedReference: 0008A2:Zenderal - Pathless Hand.esp
+  VoiceTypes: Null
+- ID: 5
+  Name: Casket
+  Flags:
+  - Optional
+  - QuestObject
   VoiceTypes: Null

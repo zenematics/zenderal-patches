@@ -5,7 +5,7 @@ Name:
   Value: 'Explosive Tripwire'
 Description:
   TargetLanguage: English
-  Value: 'Grants the "Explosive Tripwire" power: at will, set a tripwire in front of you that lasts 120 seconds. When tripped, it snaps and knocks everyone it hits to the ground, and an enemy who trips it sets off an explosion that deals 40 damage.'
+  Value: 'Grants the "Explosive Tripwire" power: set a tripwire in front of you that stays until something trips it (5 at most; another replaces the oldest). When tripped, it snaps and knocks everyone it hits to the ground, and an enemy who trips it sets off an explosion that deals 40 damage plus 6 for each of your levels. Your gadgets run on a Gadget Battery: the tripwire, Landmines and Cryo Grenade each take 25% of it and work from 25% charge; the rest need it full. The charge is spent the moment you use a gadget and starts coming back at once, from empty in 3 minutes. Every hit you land with lightning damage puts 1% back (channelled lightning 1% a second), and every enemy you kill with it another 5%.'
 NumRanks: 1
 Playable: True
 Effects:

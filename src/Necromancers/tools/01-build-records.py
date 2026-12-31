@@ -19,7 +19,7 @@ import shutil
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import (BASE21, EGO, NAME, PLUGIN, REF, ROOT, index_defined, read)   # noqa: E402
+from common import (BASE21, EGO, NAME, PLUGIN, REF, ROOT, index_defined, read, write_seq)   # noqa: E402
 import build_gear                         # noqa: E402
 import build_npcs                         # noqa: E402
 import build_ritual                       # noqa: E402
@@ -153,6 +153,7 @@ def main():
         json.dump({'npcs': {f'{r}:{t}': v for (r, t), v in npcs.items()}, 'undead': undead, 'gear': gear_fk,
                    'zen': zen_fk}, fh, indent=1)
         fh.write('\n')
+    write_seq()                                        # start-game quests' dialogue on existing saves
 
 
 if __name__ == '__main__':

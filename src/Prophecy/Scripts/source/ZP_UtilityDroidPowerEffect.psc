@@ -1,20 +1,21 @@
 Scriptname ZP_UtilityDroidPowerEffect extends ActiveMagicEffect
 {Prophecy Gadgets - Utility Droid (lesser power, replaced Bear Traps 2026-10-23). One droid at a time:
   - the remembered droid (DroidList) still alive: it is called back to the player's side, free;
-  - otherwise a new one is deployed. The first ever is free (FreeUsed, once per save); every later one costs Cost
-    Spare Parts. Without them the power says so and does nothing.
+  - otherwise a new one is deployed, on a full battery (curator 2026-12-11: ZP_GadgetBattery.TryUse, BatteryCost
+    spent at once, BatterySeconds of uptime - 5 minutes; then the droid comes apart). The battery
+    replaced the Spare Parts a droid cost (10, the first one free) - the droid still finds Spare Parts.
 The droid is Enderal's Starling Spider re-purposed (ZP_Prophecy_UtilityDroid): it follows the player on SureAI's
-_DefaultFollowPlayer package, and its ability (ZP_UtilityDroidEffect) heals the player and staggers enemies.
+_DefaultFollowPlayer package, and its ability (ZP_UtilityDroidEffect) heals the player and staggers enemies, or turns it
+into the Juggernaut Chassis / Silent Mender when those talents are learned.
 A new droid is thrown (curator 2026-10-23), as Enderal's Starling Dummy talent throws its spider: ThrowSpell is a
 copy of _00E_A2_StarlingdummyProjSP, whose lobbed projectile's explosion places ZP_UtilityDroidPlacerScript's
 activator where it lands; that places the droid and sets its Health, teammate flag and DroidList.}
 
-MiscObject Property SpareParts Auto
 FormList Property DroidList Auto
-GlobalVariable Property FreeUsed Auto
-Int Property Cost = 10 Auto
 Spell Property ThrowSpell Auto
 Sound Property SwingSound Auto            ; WPNSwingUnarmedM - SureAI's throw sound
+Float Property BatteryCost = 100.0 Auto
+Float Property BatterySeconds = 300.0 Auto
 
 Event OnEffectStart(Actor akTarget, Actor akCaster)
 	Actor player = akCaster
@@ -35,12 +36,8 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 		Debug.Notification("Your Utility Droid returns to your side.")
 		Return
 	EndIf
-	If FreeUsed.GetValue() == 0
-		FreeUsed.SetValue(1)
-	ElseIf player.GetItemCount(SpareParts) >= Cost
-		player.RemoveItem(SpareParts, Cost)
-	Else
-		Debug.Notification("You need " + Cost + " Spare Parts to build a Utility Droid.")
+	ZP_GadgetBattery battery = ZP_GadgetBattery.Get()
+	If !battery || !battery.TryUse(battery.kDroid, BatteryCost, BatterySeconds, "Utility Droid")
 		Return
 	EndIf
 	ThrowSpell.Cast(player)

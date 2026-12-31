@@ -1,0 +1,13 @@
+FormKey: 000C76:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Soulglass
+Description:
+  TargetLanguage: English
+  Value: 'Grants Soulglass, a sigil stone of black glass - the Occult tree''s implement, learned beside its summons. Equip it like a spell and it floats over your left hand. Tap the left cast key to fire Eldritch Blast (20 Mana, no Health, one every 2 seconds): tormented souls twist into a bolt that runs through every enemy in its path. Hold the key instead and the orb charges its heavier casts. An enemy burning with Witch Bolt takes 20 more from every Blast, the same resonance the Warlock''s Eldritch Blast has. Every Soulglass spell but the Blast costs a little Health as well as Mana, and all of them grow with your Entropy. And the "Soul Offering" power: crush the smallest filled soul gem you carry to feed the souls. Leave them hungry and they drink from the only cup they can reach.'
+Name:
+  TargetLanguage: English
+  Value: 'Soulglass'
+NumRanks: 1
+Playable: True
+Effects:
+- MutagenObjectType: PerkAbilityEffect
+  Ability: 000C9E:Zenderal - Prophecy.esp

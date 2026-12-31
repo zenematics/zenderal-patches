@@ -3,7 +3,8 @@ EditorID: PH_SetPathlessHandBoots_Ench
 Name:
   TargetLanguage: English
   Value: 'The Pathless Hand'
-EnchantmentCost: 386
+Flags:
+- NoAutoCalc
 EnchantmentAmount: 386
 EnchantType: Enchantment
 Effects:

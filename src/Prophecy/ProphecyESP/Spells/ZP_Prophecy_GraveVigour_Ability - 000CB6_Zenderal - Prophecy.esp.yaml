@@ -1,0 +1,15 @@
+FormKey: 000CB6:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_GraveVigour_Ability
+Name:
+  TargetLanguage: English
+  Value: 'Grave Vigour'
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Type: Ability
+CastType: ConstantEffect
+Effects:
+- BaseEffect: 0A1A3F:Skyrim.esm
+  Data:
+    Magnitude: 25

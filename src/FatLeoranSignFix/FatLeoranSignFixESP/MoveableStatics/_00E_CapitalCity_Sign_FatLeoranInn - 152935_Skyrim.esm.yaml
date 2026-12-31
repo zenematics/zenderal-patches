@@ -1,0 +1,14 @@
+FormKey: 152935:Skyrim.esm
+EditorID: _00E_CapitalCity_Sign_FatLeoranInn
+Version2: 1
+ObjectBounds:
+  First: -8, 0, -91
+  Second: 8, 98, 8
+Model:
+  File: Zenderal\Signs\FatLeoranSign.nif
+  AlternateTextures:
+  - Name: SignBanneredMare:8
+    NewTexture: 000800:Zenderal - Fat Leoran Sign Fix.esp
+    Index: 1
+Flags:
+- OnLocalMap

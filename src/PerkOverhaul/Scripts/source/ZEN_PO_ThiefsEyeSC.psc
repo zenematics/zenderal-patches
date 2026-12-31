@@ -45,6 +45,7 @@ Function OnTownEntered(Location akLoc)
 	If Utility.GetCurrentGameTime() < NextAllowed || !IsTown(akLoc)
 		Return
 	EndIf
+	Debug.Trace("[ZP Thief's Eye] in town " + akLoc + ", looking for a mark")
 	SearchTries = 6
 	RegisterForSingleUpdate(4.0)
 EndFunction
@@ -90,6 +91,7 @@ Function Search()
 		Return
 	EndIf
 	SearchTries -= 1
+	Debug.Trace("[ZP Thief's Eye] no one fit to mark, " + SearchTries + " tries left")
 	If SearchTries > 0
 		RegisterForSingleUpdate(5.0)
 	EndIf
@@ -195,6 +197,7 @@ Function MarkActor(Actor a)
 	ChainedFromCurrent = False
 	MarkAlias.ForceRefTo(a)
 	MarkShader.Play(a, -1.0)
+	Debug.Trace("[ZP Thief's Eye] marked " + a + " (gold " + CurGold + ", jewel " + CurJewel + ", gem " + CurGem + "); next allowed day " + NextAllowed)
 	Debug.Notification(a.GetDisplayName() + " catches your eye. They carry something valuable.")
 EndFunction
 

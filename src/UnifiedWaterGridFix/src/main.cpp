@@ -19,9 +19,14 @@
 // hook only handles LOD4, so the coarse tiles stayed under the finer chunks' water and fought with the real water near
 // the player (trace 2026-10-29: LOD16 tiles drawn over loaded cells). Tiles of chunks built here now stay inside one
 // quarter, and a quarter's tiles are hidden while any finer chunk is attached in it.
+//
+// 1.5.3: a finer chunk counts as cover only once it has water of its own. The game attaches some Vyn chunks without a
+// water node (LOD4 at cell -17,-11 on the south-west coast, 2026-12-09): 1.5.0 still hid the coarse tiles of that
+// quarter, and the hole showed the seabed as a flat sand-coloured square over the sea (curator's recording). Such a
+// chunk now gets a plain node of this DLL's own under Unified Water's root with its tiles, removed again on detach.
 
 SKSEPluginInfo(
-	.Version = REL::Version{ 1, 5, 2, 0 },
+	.Version = REL::Version{ 1, 6, 1, 0 },
 	.Name = "ZenUnifiedWaterGrid"sv,
 	.Author = "Zenderal"sv,
 	.StructCompatibility = SKSE::StructCompatibility::Independent,
@@ -70,9 +75,13 @@ namespace
 	{
 		const RE::TESWorldSpace* ws;
 		int                      lod, bx, by;
-		RE::NiPointer<RE::BSMultiBoundNode> builtWater;  // set when this DLL built the chunk's tiles; held so it can't dangle
+		RE::NiPointer<RE::NiNode> builtWater;  // set when this DLL built the chunk's tiles; held so it can't dangle
+		RE::NiPointer<RE::NiNode> ownNode;     // 1.5.3: the node this DLL made for a chunk the game left without one
+		bool                      cover = false;  // 1.5.3: has water of its own (or no water cells): may hide coarse tiles
 	};
 	std::unordered_map<RE::BGSTerrainBlock*, Attached> g_attached;
+	std::recursive_mutex                               g_lock;          // 1.6.0: the hooks and the worldspace sync share g_attached
+	bool                                               g_tileDepth = false;  // 1.6.0: [Tiles] Depth in ZenUnifiedWaterGrid.ini
 
 	RE::NiPointer<RE::BSTriShape>              g_mesh;
 	std::unordered_map<std::string, WorldCache> g_caches;
@@ -233,7 +242,7 @@ namespace
 		a_entries.erase(it);
 	}
 
-	void DropChildren(RE::BSMultiBoundNode* a_water, bool a_unregister)
+	void DropChildren(RE::NiNode* a_water, bool a_unregister)
 	{
 		auto* ws = RE::TESWaterSystem::GetSingleton();
 		auto  count = a_water->GetChildren().size();
@@ -246,8 +255,68 @@ namespace
 		}
 	}
 
+	void DropOwnNode(Attached& a_entry);
+	void DropChildren(RE::NiNode* a_water, bool a_unregister);
+
+	// 1.5.4: a water node for a chunk the game attached without one: a clone of another chunk's (game-made) water
+	// node, its children dropped and its multibound box moved onto this chunk's cells
+	RE::NiPointer<RE::NiNode> CloneWaterNode(RE::BGSTerrainBlock* a_block, int a_lod)
+	{
+		RE::BSMultiBoundNode* donor = nullptr;
+		RE::BGSTerrainBlock*  donorBlock = nullptr;
+		for (auto& [blk, e] : g_attached) {
+			if (blk == a_block || e.ownNode || !e.builtWater) {
+				continue;
+			}
+			auto* mbn = e.builtWater->AsMultiBoundNode();
+			if (!mbn) {
+				continue;
+			}
+			const auto& mb = mbn->GetRuntimeData().multiBound;
+			if (mb && mb->data && mb->data->GetRTTI() && std::string_view(mb->data->GetRTTI()->GetName()) == "BSMultiBoundAABB"sv) {
+				donor = mbn;
+				donorBlock = blk;
+				break;
+			}
+		}
+		if (!donor || !donorBlock->node) {
+			return {};
+		}
+		RE::NiCloningProcess cloning;
+		auto*                obj = donor->CreateClone(cloning);
+		auto*                clone = obj ? static_cast<RE::NiAVObject*>(obj)->AsMultiBoundNode() : nullptr;
+		if (!clone) {
+			return {};
+		}
+		RE::NiPointer<RE::NiNode> out(clone);
+		DropChildren(clone, false);  // copies of the donor's tiles, never registered
+		const auto& mb = clone->GetRuntimeData().multiBound;
+		if (!mb || !mb->data || mb->data.get() == donor->GetRuntimeData().multiBound->data.get()) {
+			return {};  // the box must be the clone's own
+		}
+		auto*       box = static_cast<RE::BSMultiBoundAABB*>(mb->data.get());
+		const auto* dbox = static_cast<RE::BSMultiBoundAABB*>(donor->GetRuntimeData().multiBound->data.get());
+		// is the donor's box in world space or the node's own? whichever its centre sits closer to
+		const int   dlod = static_cast<int>(donorBlock->node->GetLODLevel());
+		const auto  dT = donor->local.translate;
+		const float dh = dlod * 2048.0f;
+		const float errWorld = std::abs(dbox->center.x - (dT.x + dh)) + std::abs(dbox->center.y - (dT.y + dh));
+		const float errLocal = std::abs(dbox->center.x - dh) + std::abs(dbox->center.y - dh);
+		const auto  T = a_block->chunk->local.translate;
+		const float h = a_lod * 2048.0f;
+		const bool  world = errWorld < errLocal;
+		box->center.x = (world ? T.x : 0.0f) + h;
+		box->center.y = (world ? T.y : 0.0f) + h;
+		box->size.x = h;
+		box->size.y = h;
+		clone->local.translate = T;
+		SKSE::log::info("own water node from LOD{} chunk at cell {},{}'s (box in {} space)", dlod, donorBlock->node->baseCellX,
+			donorBlock->node->baseCellY, world ? "world" : "node");
+		return out;
+	}
+
 	// UpdateWaterMeshSubVisibility's rule (UnifiedWater.cpp): a LOD4 tile over a loaded cell with water is hidden
-	void CullOverLoadedCells(RE::BSMultiBoundNode* a_water)
+	void CullOverLoadedCells(RE::NiNode* a_water)
 	{
 		auto* tes = RE::TES::GetSingleton();
 		if (!tes || !tes->gridCells) {
@@ -273,17 +342,31 @@ namespace
 		}
 	}
 
+	// 1.6.1: the worldspace whose LOD is on screen. A child worldspace that uses its parent's LOD data (the Sun Temple,
+	// CapitalCityUpperTemple, shows Vyn's) counts as that parent; Akropolis uses only Vyn's map data and stays itself.
+	// 1.6.0 compared the raw worldspace and hid all of Vyn's water in every such child.
+	const RE::TESWorldSpace* LodWorld(const RE::TESWorldSpace* a_ws)
+	{
+		while (a_ws && a_ws->parentWorld && a_ws->parentUseFlags.any(RE::TESWorldSpace::ParentUseFlag::kUseLODData)) {
+			a_ws = a_ws->parentWorld;
+		}
+		return a_ws;
+	}
+
 	// hide each built LOD8+ tile whose quarter of its chunk has a finer chunk attached (the quadtree shows a coarse
 	// chunk's quarter only while no finer chunk is displayed there)
 	void CullCoveredQuarters()
 	{
 		// a block that went away without a detach (worldspace change) must not count as cover
 		const auto* tes = RE::TES::GetSingleton();
-		const auto* current = tes ? tes->GetRuntimeData2().worldSpace : nullptr;
-		std::erase_if(g_attached, [&](const auto& a_entry) { return a_entry.second.ws != current; });
+		const auto* current = LodWorld(tes ? tes->GetRuntimeData2().worldSpace : nullptr);
+		// 1.6.0: entries of another worldspace are kept (SyncWorldspace hides their water and shows it again on return)
 		auto* root = WaterLODRoot();
 		int   hidden = 0, total = 0;
 		for (const auto& [block, a] : g_attached) {
+			if (LodWorld(a.ws) != current) {
+				continue;
+			}
 			if (!a.builtWater || a.lod <= 4 || a.builtWater->parent != root) {
 				continue;
 			}
@@ -299,7 +382,7 @@ namespace
 				const int   qy0 = a.by + (cy / q) * q;
 				bool        covered = false;
 				for (const auto& [other, b] : g_attached) {
-					if (b.ws == a.ws && b.lod < a.lod && b.bx < qx0 + q && qx0 < b.bx + b.lod && b.by < qy0 + q && qy0 < b.by + b.lod) {
+					if (b.ws == a.ws && b.cover && b.lod < a.lod && b.bx < qx0 + q && qx0 < b.bx + b.lod && b.by < qy0 + q && qy0 < b.by + b.lod) {
 						covered = true;
 						break;
 					}
@@ -318,9 +401,11 @@ namespace
 
 	void Rebuild(RE::BGSTerrainBlock* a_block)
 	{
-		auto* node = a_block->node;
-		auto* water = a_block->water;
-		if (!node || !water || !a_block->chunk || !g_mesh || !node->manager) {
+		auto*                     node = a_block->node;
+		RE::NiNode*               water = a_block->water;
+		const bool                makeOwn = !water;  // 1.5.3: the game gave this chunk no water node: build one of ours
+		RE::NiPointer<RE::NiNode> own;
+		if (!node || !a_block->chunk || !g_mesh || !node->manager) {
 			SKSE::log::info("skip: block without {}{}{}{}", node ? "" : "node ", water ? "" : "water-node ", a_block->chunk ? "" : "chunk ",
 				node ? std::format("(LOD{} chunk at cell {},{})", static_cast<int>(node->GetLODLevel()), node->baseCellX, node->baseCellY) : ""s);
 			return;
@@ -344,17 +429,38 @@ namespace
 			return;
 		}
 		const auto tiles = BuildTiles(*cache, bx, by, lod);
-		const bool owned = a_block->waterAttached;  // Unified Water took the node (it is under the LOD water root)
+		if (makeOwn) {
+			if (lod >= 32) {
+				return;  // LOD32 -5,9 is Enderal's world-map mesh, not terrain: no water is right (1.3.1); 1.5.3 crashed on it
+			}
+			if (tiles.empty()) {
+				g_attached[a_block].cover = true;  // no water cells here: nothing for a coarse tile to show either
+				return;
+			}
+			// 1.5.4: the game's AddWater reads the tile's parent as a BSMultiBoundNode with a multibound (1.5.3's plain
+			// NiNode: null read at SkyrimSE+52BEFF, ID 32179, crash 2026-12-09). Clone a water node another chunk has
+			// and move its box onto this chunk; with none to copy, build nothing (the coarse tiles then stay shown).
+			own = CloneWaterNode(a_block, lod);
+			if (!own) {
+				SKSE::log::info("LOD{} chunk at cell {},{}: no water node and none to copy yet; coarse tiles stay", lod, bx, by);
+				return;
+			}
+			water = own.get();
+		}
+		const bool owned = makeOwn || a_block->waterAttached;  // Unified Water took the node (it is under the LOD water root)
 		if (tiles.empty()) {
 			if (owned) {
 				DropChildren(water, false);  // its tiles were for another chunk; this one has no water
 			}
 			SKSE::log::info("LOD{} chunk at cell {},{}: no water cells{}", lod, bx, by, owned ? " (dropped Unified Water's tiles)" : "");
+			g_attached[a_block].cover = true;
 			return;
 		}
 
-		RE::NiPointer<RE::BSMultiBoundNode> keep(water);
-		if (owned) {
+		RE::NiPointer<RE::NiNode> keep(water);
+		if (makeOwn) {
+			// fresh node, nothing to drop
+		} else if (owned) {
 			DropChildren(water, false);  // Unified Water already took its tiles out of the water system
 		} else {
 			// Unified Water found nothing for the wrong chunk and left the node on the terrain chunk: take it the same way
@@ -413,7 +519,9 @@ namespace
 				// first drawn. With it, whole tiles read ~zero water thickness from the depth buffer and drew only the
 				// seabed behind them, coming and going with the view (verified in game 2026-10-28: patches gone without
 				// it). Why the depth read fails is not known. Cost: no depth-based shallows on distant LOD water.
-				REX::EnumSet<RE::BSWaterShaderProperty::WaterFlag, std::uint32_t> flags = static_cast<RE::BSWaterShaderProperty::WaterFlag>(0b10000000);
+				// 1.6.0: [Tiles] Depth=1 builds them with the flag again (test switch: soft shallows on distant water).
+				REX::EnumSet<RE::BSWaterShaderProperty::WaterFlag, std::uint32_t> flags =
+					static_cast<RE::BSWaterShaderProperty::WaterFlag>(g_tileDepth ? 0b10000100 : 0b10000000);
 				flags.set(RE::BSWaterShaderProperty::WaterFlag::kUseCubemapReflections, RE::BSWaterShaderProperty::WaterFlag::kUseReflections);
 				if (t.form->flags.any(RE::TESWaterForm::Flag::kEnableFlowmap)) {
 					flags.set(RE::BSWaterShaderProperty::WaterFlag::kEnableFlowmap);
@@ -440,10 +548,13 @@ namespace
 			}
 		}
 
-		if (!owned) {
+		if (makeOwn) {
+			root->AttachChild(water, true);  // ours alone: the game's waterAttached stays as it was
+		} else if (!owned) {
 			root->AttachChild(water, true);
 			a_block->waterAttached = true;
 		}
+		water->SetAppCulled(false);  // 1.6.0: SyncWorldspace may have hidden this node while another worldspace was current
 		RE::NiUpdateData update;
 		water->Update(update);
 		if (lod == 4) {
@@ -451,12 +562,53 @@ namespace
 		}
 		ws->Enable();
 
-		g_attached[a_block].builtWater = RE::NiPointer<RE::BSMultiBoundNode>(water);
+		g_attached[a_block].builtWater = RE::NiPointer<RE::NiNode>(water);
+		g_attached[a_block].ownNode = own;
+		g_attached[a_block].cover = true;
 		++g_rebuilt;
-		{
+		if (makeOwn) {
+			static std::set<std::tuple<int, int, int>> told;
+			if (told.insert({ lod, bx, by }).second) {
+				SKSE::log::info("LOD{} chunk at cell {},{}: the game gave it no water node; {} tiles built on a node of our own", lod, bx, by, built.size());
+			}
+		} else {
 			SKSE::log::info("LOD{} chunk at cell {},{}: {} tiles rebuilt on the real grid ({}), {} attaches so far", lod, bx, by, built.size(),
 				owned ? "replaced Unified Water's" : "Unified Water had none", g_rebuilt);
 		}
+	}
+
+	// 1.5.3: take a node of ours (a chunk the game attached without water) back off Unified Water's root
+	void DropOwnNode(Attached& a_entry)
+	{
+		if (!a_entry.ownNode) {
+			return;
+		}
+		if (auto* parent = a_entry.ownNode->parent) {
+			parent->DetachChild2(a_entry.ownNode.get());
+		}
+		DropChildren(a_entry.ownNode.get(), false);  // its tiles were taken off the water system's list when built
+		a_entry.ownNode.reset();
+		a_entry.builtWater.reset();
+	}
+
+	// 1.5.5: only Vyn. Its LOD grid origin (-69, -55, lodsettingsyn.lod) is the misalignment this DLL was built for.
+	// From 1.5.2 (the first build whose hook actually ran under Bottled Shaders 1.0.27) it also rebuilt the meditation
+	// worldspace Akropolis (cells from -2, -1, no LOD files): sand-coloured sheets floating among the ruins that
+	// vanished up close (curator 2026-12-09). Its 2026-11-09 fix was verified while this DLL's hook had failed.
+	bool IsVyn(const RE::BGSTerrainBlock* a_block)
+	{
+		const auto* node = a_block->node;
+		const auto* ws = node && node->manager ? node->manager->worldSpace : nullptr;
+		const bool  vyn = ws && ws->editorID == "Vyn";
+		if (!vyn) {
+			static std::unordered_set<const RE::TESWorldSpace*> logged;
+			static std::mutex                                   lock;
+			const std::scoped_lock                              guard(lock);
+			if (logged.insert(ws).second) {
+				SKSE::log::info("{}: not Vyn, left to Unified Water", ws ? ws->editorID.c_str() : "(no worldspace)");
+			}
+		}
+		return vyn;
 	}
 
 	void AttachHook(RE::BGSTerrainBlock* a_block)
@@ -467,16 +619,23 @@ namespace
 		// so the game leaving it without water is right.
 		auto* waterBefore = a_block ? a_block->water : nullptr;
 		g_attach(a_block);  // Unified Water's hook, then the game's own attach
+		const std::scoped_lock guard(g_lock);
 		if (a_block && !wasAttached && a_block->attached && !a_block->water && a_block->node) {
 			// diagnostic (1.0.2): which attaches come out with no water node, and whether they had one going in
 			SKSE::log::info("attach without water node: LOD{} chunk at cell {},{} (had one before the call: {}, chunk {})",
 				static_cast<int>(a_block->node->GetLODLevel()), a_block->node->baseCellX, a_block->node->baseCellY,
 				waterBefore != nullptr, a_block->chunk != nullptr);
 		}
+		if (a_block && !wasAttached && a_block->attached && !IsVyn(a_block)) {
+			return;  // 1.5.5: other worldspaces stay Unified Water's own
+		}
 		if (a_block && !wasAttached && a_block->attached) {
 			if (const auto* node = a_block->node) {
+				if (const auto it = g_attached.find(a_block); it != g_attached.end()) {
+					DropOwnNode(it->second);  // went away without our detach hook seeing it
+				}
 				g_attached[a_block] = { node->manager ? node->manager->worldSpace : nullptr, static_cast<int>(node->GetLODLevel()),
-					node->baseCellX, node->baseCellY, nullptr };
+					node->baseCellX, node->baseCellY, nullptr, nullptr, false };
 			}
 			Rebuild(a_block);
 			CullCoveredQuarters();
@@ -486,9 +645,71 @@ namespace
 	void DetachHook(RE::BGSTerrainBlock* a_block)
 	{
 		g_detach(a_block);  // Unified Water's hook (parks the water node, drops its tiles), then the game's own
-		if (a_block && g_attached.erase(a_block) > 0) {
+		const std::scoped_lock guard(g_lock);
+		if (const auto it = a_block ? g_attached.find(a_block) : g_attached.end(); it != g_attached.end()) {
+			DropOwnNode(it->second);
+			g_attached.erase(it);
 			CullCoveredQuarters();
 		}
+	}
+
+	// 1.6.0: the meditation worldspace Akropolis showed grey sheets floating among the ruins (curator's recording
+	// 2026-12-26). Its cells sit on Vyn's cells -2..2, -1..2, and Vyn's cache has lake and river tiles there at heights
+	// 500, 1280 and 2500: Vyn's water nodes stay under Unified Water's LOD water root when the worldspace changes (no
+	// Detach reaches this DLL: nothing was logged while the player was there), and Unified Water hides that root only in
+	// interiors. So every water node this DLL built is hidden while another worldspace is current and shown again when
+	// its own is. 1.5.5's guess (this DLL rebuilding Akropolis) was wrong: no Akropolis chunk ever attaches.
+	void SyncWorldspace()
+	{
+		const auto* tes = RE::TES::GetSingleton();
+		const auto* current = LodWorld(tes ? tes->GetRuntimeData2().worldSpace : nullptr);
+		if (!current) {
+			return;  // interior: Unified Water hides the whole root itself
+		}
+		const std::scoped_lock guard(g_lock);
+		static const RE::TESWorldSpace* last = nullptr;
+		int                             hidden = 0, shown = 0, tiles = 0;
+		for (auto& [block, a] : g_attached) {
+			if (!a.builtWater) {
+				continue;
+			}
+			const bool cull = LodWorld(a.ws) != current;
+			if (a.builtWater->GetAppCulled() != cull) {
+				a.builtWater->SetAppCulled(cull);
+				(cull ? hidden : shown) += 1;
+				tiles += static_cast<int>(a.builtWater->GetChildren().size());
+			}
+		}
+		if (current != last || hidden || shown) {
+			int nodes = 0, visible = 0;
+			if (auto* root = WaterLODRoot()) {
+				for (const auto& child : root->GetChildren()) {
+					if (const auto* n = child ? child->AsNode() : nullptr) {
+						++nodes;
+						visible += (!n->GetAppCulled() && !n->GetChildren().empty()) ? 1 : 0;
+					}
+				}
+			}
+			SKSE::log::info("worldspace {}: hid {} water nodes of other worldspaces, showed {} again ({} tiles); LOD water root has {} nodes, {} visible with tiles",
+				current->editorID.c_str(), hidden, shown, tiles, nodes, visible);
+			last = current;
+		}
+	}
+
+	class CellLoadSink : public RE::BSTEventSink<RE::TESCellFullyLoadedEvent>
+	{
+	public:
+		RE::BSEventNotifyControl ProcessEvent(const RE::TESCellFullyLoadedEvent*, RE::BSTEventSource<RE::TESCellFullyLoadedEvent>*) override
+		{
+			SKSE::GetTaskInterface()->AddTask([] { SyncWorldspace(); });
+			return RE::BSEventNotifyControl::kContinue;
+		}
+	};
+
+	void ReadIni()
+	{
+		g_tileDepth = GetPrivateProfileIntW(L"Tiles", L"Depth", 0, L".\\Data\\SKSE\\Plugins\\ZenUnifiedWaterGrid.ini") != 0;
+		SKSE::log::info("[Tiles] Depth = {} (distant water tiles built {} the Depth flag)", g_tileDepth ? 1 : 0, g_tileDepth ? "with" : "without");
 	}
 
 	bool LoadMesh()
@@ -562,6 +783,7 @@ namespace
 			SKSE::log::error("could not load meshes\\water\\watermesh.nif; not installing");
 			return;
 		}
+		ReadIni();
 		const auto target = REL::RelocationID(30934, 31737).address();
 		const auto* bytes = reinterpret_cast<const std::uint8_t*>(target);
 		const bool  hooked = bytes[0] == 0xE9 || (bytes[0] == 0xFF && bytes[1] == 0x25);
@@ -586,13 +808,19 @@ namespace
 		}
 		SKSE::log::info("hooked BGSTerrainBlock::Attach and Detach after Unified Water: {}",
 			attachOk && detachOk ? "ok"sv : (attachOk ? "Attach only"sv : "FAILED"sv));
+		if (attachOk) {
+			static CellLoadSink sink;
+			if (auto* events = RE::ScriptEventSourceHolder::GetSingleton()) {
+				events->AddEventSink<RE::TESCellFullyLoadedEvent>(&sink);
+			}
+		}
 	}
 }
 
 SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse);
-	SKSE::log::info("ZenUnifiedWaterGrid 1.5.2 loading, runtime {}", REL::Module::get().version().string());
+	SKSE::log::info("ZenUnifiedWaterGrid 1.6.1 loading, runtime {}", REL::Module::get().version().string());
 	SKSE::GetMessagingInterface()->RegisterListener([](SKSE::MessagingInterface::Message* a_msg) {
 		if (a_msg->type == SKSE::MessagingInterface::kDataLoaded) {
 			Install();

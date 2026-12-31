@@ -1,0 +1,56 @@
+FormKey: 10DC72:Skyrim.esm
+EditorID: MineOreOrichalcum01_CaveIWall
+VirtualMachineAdapter:
+  Scripts:
+  - Name: MineOreEnderal
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DepletedMessage
+      Object: 0E2BC9:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DrScOreOpen
+      Object: 0195AE:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FailureMessage
+      Object: 0DDDAA:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: mineOreToolsList
+      Object: 10ACC4:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Ore
+      Object: 05ACDD:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerRef
+      Object: 000014:Skyrim.esm
+Name:
+  TargetLanguage: English
+  Value: Thorium Ore
+Model:
+  File: Dungeons\Mines\Ore\MineOreOrichalcum01.nif
+  Data: 0x020000000A00000000000000A140CC16646473005805E45A30D7E956646473005805E45AB7C91241646473005805E45ABD0E15DE646473005805E45A3770CB61646473005805E45A07BD2B57646473005805E45ABBC3E8FB646473005805E45A55127592646473005805E45A1981F86B64647300262C333B362F7A68646473005805E45A
+  AlternateTextures:
+  - Name: MineOreOrichalcum01:3
+    NewTexture: 10DCD4:Skyrim.esm
+    Index: 3
+Destructible:
+  Data:
+    Health: 100
+    DESTCount: 1
+  Stages:
+  - Data:
+      HealthPercent: 50
+      Flags:
+      - CapDamage
+      - IgnoreExternalDamage
+    Model:
+      File: Dungeons\Mines\Ore\MineOreDepleted01.nif
+      Data: 0x020000000000000000000000
+      AlternateTextures:
+      - Name: MineOreDepleted01:3
+        NewTexture: 10DCD4:Skyrim.esm
+        Index: 2
+MarkerColor: '#00CC4C33'
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: <font face="Iconographia">G</Font>
+Flags: []

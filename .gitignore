@@ -201,6 +201,8 @@ __pycache__/
 /src/EnderalPairedAnims/tools/hkxconv/obj/
 # Prophecy tools/09 output: textures generated from Bethesda's Steam Centurion set (rerun tools/09)
 /src/Prophecy/assets/textures/Zenderal/
+# Prophecy tools/20 + 21 output: the Occult orb (Skyrim's Sigil Stone retinted) and its OAR pose swaps (the game's own clips) - rerun tools/20 and 21
+/src/Prophecy/orb/
 # local DLL build logs
 /src/*/build-*.log
 /src/*/*/build-*.log
@@ -222,3 +224,12 @@ __pycache__/
 # MagicPatches: Healing Aura script (2026-12-06)
 !src/MagicPatches/Scripts/compiled/
 !src/MagicPatches/Scripts/compiled/*.pex
+!src/SorceryBladestaff/Scripts/compiled/
+!src/SorceryBladestaff/Scripts/compiled/*.pex
+!src/SorceryWand/Scripts/compiled/
+!src/SorceryWand/Scripts/compiled/*.pex
+
+src/RageEffectsRecolor/.build/
+
+# scratch logs of the build/deploy chains (deser.log, trees.log, rage-build.log, map renders)
+/build/tmp/

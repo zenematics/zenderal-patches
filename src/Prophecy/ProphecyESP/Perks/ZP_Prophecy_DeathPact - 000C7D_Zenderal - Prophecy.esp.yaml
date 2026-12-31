@@ -1,0 +1,16 @@
+FormKey: 000C7D:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_DeathPact
+Description:
+  TargetLanguage: English
+  Value: 'Grants the "Death Pact" talent (200 seconds cooldown): for a while, the blow that would kill you does not. The souls take someone nearby instead.'
+Name:
+  TargetLanguage: English
+  Value: 'Death Pact'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000C77:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

@@ -14,6 +14,37 @@ NAME = re.compile(r'^(.+) - ([0-9A-F]{6})_(.+)\.yaml$')
 SKIP_DIRS = {'Worldspaces', 'Cells', 'DialogTopics', 'Quests', 'Scenes', 'NavigationMeshInfoMaps'}
 
 
+SEQ = os.path.normpath(os.path.join(HERE, '..', 'data', 'SEQ', 'Zenderal - Necromancers.seq'))   # ships as SEQ/<plugin>.seq
+
+
+def write_seq():
+    """SEQ/<plugin>.seq: every start-game-enabled quest that owns dialogue, as the plugin's own FormIDs (index = number
+    of masters), what xEdit's "Create SEQ File" writes. Without it a save that already had the plugin never loads those
+    quests' dialogue: the Unsent said nothing on existing saves (2026-12-08; Zen's lines worked from coc, a new game).
+    01-build-records.py and 13-build-lore.py write it."""
+    import struct
+    head = read(os.path.join(ROOT, 'RecordData.yaml'))
+    masters = len(re.findall(r'^  - Master: ', head, re.M))
+    owners = set()
+    for f in glob.glob(os.path.join(ROOT, 'DialogTopics', '*', 'RecordData.yaml')):
+        m = re.search(r'^Quest: ([0-9A-F]{6}):' + re.escape(PLUGIN) + '$', read(f), re.M)
+        if m:
+            owners.add(int(m.group(1), 16))
+    ids = []
+    for f in glob.glob(os.path.join(ROOT, 'Quests', '*.yaml')):
+        t = read(f)
+        m = re.search(r'^FormKey: ([0-9A-F]{6}):' + re.escape(PLUGIN) + '$', t, re.M)
+        if m and re.search(r'^Flags:\n(?:- .*\n)*- StartGameEnabled$', t, re.M) and int(m.group(1), 16) in owners:
+            ids.append(int(m.group(1), 16))
+    assert ids, 'no start-game quest with dialogue'
+    os.makedirs(os.path.dirname(SEQ), exist_ok=True)
+    with open(SEQ, 'wb') as out:
+        for i in sorted(ids):
+            out.write(struct.pack('<I', (masters << 24) | i))
+    print('SEQ: ' + ', '.join('%03X' % i for i in sorted(ids)) + f' (master index {masters:02X}) -> {SEQ}')
+    return sorted(ids)
+
+
 def read(f):
     with open(f, encoding='utf-8') as fh:
         return fh.read().replace('\r\n', '\n')

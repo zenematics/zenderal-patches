@@ -8,7 +8,7 @@
 - **Ships:** `Zenderal - Night Eye Shader Fix.esp`
 - **Block:** none
 
-Night Eye showed as active but brightened nothing (evLRise 2026-12-07): Bottled Shaders 2.0.9's Night Eye feature switches on only for MGEFs on a list hardcoded in its DLL (`06B10C:Skyrim.esm` + two non-Enderal ones; log `Resolved 1 listed Night Eye magic effects`), and the list's Night Eye is EGO's spell `000875` on EGO's own copy `000876`. **Owns** SPEL `000875` (effect → `06B10C`) and MGEF `06B10C` (= EGO's `000876`). Masters EGO. In Patch Collection; ticked in Ultra + co-op after the LEE tome fix. Generated. Unverified in game
+Night Eye showed as active but brightened nothing (evLRise 2026-12-07): Bottled Shaders 2.0.9's Night Eye feature switches on only for MGEFs on a list hardcoded in its DLL (`06B10C:Skyrim.esm` + two non-Enderal ones; log `Resolved 1 listed Night Eye magic effects`), and the list's Night Eye is EGO's spell `000875` on EGO's own copy `000876`. **Owns** SPEL `000875` (effect → `06B10C`) and MGEF `06B10C` (= EGO's `000876`). Masters EGO. In Patch Collection; ticked in Ultra + co-op after the LEE tome fix. **It only shows with [`FramebufferTextureFix`](FramebufferTextureFix.md)** (Bottled draws nothing while the game's framebuffer slot has no texture); Steamin's Nighteye Fix off in Settings' `Root/enbseries/enbeffect.fx.ini`; a light stand-in (`0x800`-`0x801`) was withdrawn, never reuse. Generated. Verified in game 2026-12-08
 
 - **Status:** built and deployed into `Zenderal - Patch Collection` 2026-12-07, ticked in Ultra and
   `Ultra - Co-op (testing)` directly after `Zenderal - Legendary Enemies Tome Fix.esp` (any spot after EGO works). **Unverified in game.**
@@ -67,3 +67,39 @@ A save with Night Eye running when the plugin is added keeps the old `000876` ef
 - Check Bottled's in-game menu: *Night Eye* → *Enable Night Eye* (no key in `SettingsUser.json`, so its default).
 - `BottledShaders.log` must still say `Resolved 1 listed Night Eye magic effects`; a Bottled update that changes
   the list (or adds a config) may make this patch unnecessary: rerun `tools/01` and re-read `NightEye::DataLoaded`.
+
+## Still no visible change (2026-12-08)
+
+evLRise, on 0.9.9.8: Night Eye still does nothing. The curator reproduced it. `ZenNightEyeTrace` showed that Bottled's
+check works with this plugin: `active 1` within a second of each cast, for as long as `06B10C` runs. Nothing on screen
+changes, with Bottled's *Enable Night Eye* on or off. `NightEyeTransitionGlobal 0EFC75` is 0 in all 16 recent saves.
+
+The list draws its final image with Bottled's **Effects 11** (`Post Processing Mode: Effects11`) running Steamin ENB's
+`enbeffect.fx`. Steamin's own *Nighteye Fix* (Phinix) is on in its `enbeffect.fx.ini`; it recognises vanilla Night Eye
+by `Params01[5].w` in 0.156–0.314 and `Params01[4].w` in 0.90–0.91 and adds brightness and a blue tint.
+
+Curator's call, same night: Steamin's fix turned off. `Zenderal - Settings/Root/enbseries/enbeffect.fx.ini` is
+Steamin's file with only `Use Nighteye Fix=false` (Settings outranks Steamin ENB). Copy Steamin's file again after a
+Steamin update. Unverified in game.
+
+Still nothing with Steamin's fix off (curator, same night: "no sliders in Effect 11 for nighteye or bottledshaders seem
+to do anything"). Bottled's Night Eye pass hooks a call inside ID 107052 (SE 100430) plus a detour at ID 82084 (SE
+79947); under Effects 11 it reaches nothing on screen. Neither post-process route is used any more.
+
+## The light (2026-12-08, withdrawn)
+
+A build 2 hung a wide dim light (Light archetype, `0x800`-`0x801`) on the spell as a stand-in. The curator stopped it
+the same night ("I just want Nighteye fixing"); it was never deployed and its records and generator code were removed.
+The plugin is build 1. Never reuse `0x800`/`0x801`.
+
+## The real cause: the framebuffer slot has no texture (2026-12-08)
+
+`ZenNightEyeTrace` 1.1.0 read Bottled's pass state: `activation` 1.0, the pass running every frame, shaders compiled,
+but no input. Bottled takes its scene target from the game's `kFRAMEBUFFER` render target only when its RTV views the
+slot's texture (`CameraFX::GetSceneTarget`, `ViewsResource`). 1.2.0 found the slot's `texture` null (its RTV and SRV
+set, the RTV viewing a 3360x1440 R8G8B8A8 texture); pointing the texture at that resource made Night Eye show
+(curator: "Night Eye works now"). Camera FX takes the same path, so it was silently off too. The fix ships as
+[`FramebufferTextureFix`](FramebufferTextureFix.md) (`ZenFramebufferTextureFix.dll`). This plugin stays: without it
+Bottled never detects the list's Night Eye. Steamin's Nighteye Fix stays off (both together would double the grade;
+untested). Which list component leaves the slot null is unknown (Bottled only swaps it for HDR, off here); the curator
+chose the DLL over hunting it. Verified in game 2026-12-08 (with the trace's repair).

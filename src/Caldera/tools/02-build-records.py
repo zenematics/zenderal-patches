@@ -79,8 +79,14 @@ trigger a volcanic eruption (look for a spell effect or 2 to combine)").
   81E EFSH ZP_CalderaFlameCarrierFXS  Chillrend's enchant shader 10A043 with every colour, alpha and its sound
                                          taken out (Sunrise's 813): enchant art shows only with an enchant shader.
                                          Glow Be Gone must spare 804 (StingAndRise tools/03 KEEP)
+  81F LVLI ZP_CalderaDragonDeathItem  the Dragon's death loot, UseAll (curator 2026-12-08: "make it a boss drop"):
+                                         EGO's DeathItemDragon01 03ADA5 (its bones and scales) whole + Caldera;
+                                         Midnight Sting's shape (StingAndRise 833)
+  127B47 NPC_ _40E_Drache (override)  <- EGO's record (the winner), only DeathItem -> 81F: the fire dragon placed once,
+                                         in its nest in Vyn (Drachennest00), level 45, no template, not essential;
+                                         this plugin owns it (no other Zenderal plugin may override it)
 
-Masters Apocalypse (its volcano's script, meshes and effects run as they are). The scripts' constants are checked
+Masters EGO (the Dragon's record) and Apocalypse (its volcano's script, meshes and effects run as they are). The scripts' constants are checked
 against the ones here (HITS, TIERS, SHOCK_RADIUS, MANA_COST).
 
 Usage:  python 02-build-records.py
@@ -173,7 +179,11 @@ EXPECTED_WINNERS = {
     '0834B3:' + APOC_ESP: APOC_ESP,                        # its lava bomb
     '0834B5:' + APOC_ESP: 'Zenderal - Unresolved References Cleanup.esp',   # the bomb's damage
     '0834BA:' + APOC_ESP: APOC_ESP,                        # the bomb's stagger
+    '127B47:Skyrim.esm': EGO_ESP,                          # the Dragon (overridden: DeathItem)
+    '03ADA5:Skyrim.esm': EGO_ESP,                          # its death loot, kept whole inside 81F
 }
+DRAGON = '127B47:Skyrim.esm'
+DRAGON_LOOT = '03ADA5:Skyrim.esm'
 
 
 def read(path):
@@ -626,6 +636,22 @@ def main():
         fx = sub1(fx, r'^%s: .*\n' % field, '')       # Spriggit writes no float that is 0
     fx = sub1(fx, r'^AmbientSound: .*\n', '')          # Chillrend's frost hum
     rec('EffectShaders', 'ZP_CalderaFlameCarrierFXS', '00081E', fx)
+    # 81F + the Dragon's override: it drops Caldera with its own loot (Midnight Sting's boss-drop shape)
+    head = read(os.path.join(OUT, 'RecordData.yaml'))
+    masters = re.findall(r'^  - Master: (.*)$', head, re.M)
+    assert EGO_ESP in masters and masters.index(EGO_ESP) < masters.index(APOC_ESP), masters
+    rec('LeveledItems', 'ZP_CalderaDragonDeathItem', '00081F', '\n'.join([
+        'FormKey: 00081F:' + ME, 'EditorID: ZP_CalderaDragonDeathItem', 'Flags:', '- UseAll', 'Entries:',
+        '- Data:', '    Level: 1', '    Reference: ' + DRAGON_LOOT, '    Count: 1',        # EGO's dragon loot, whole
+        '- Data:', '    Level: 1', '    Reference: 000800:' + ME, '    Count: 1']))        # Caldera
+    n = one(os.path.join(EGO, 'Npcs'), DRAGON.replace(':', '_'))
+    assert 'EditorID: _40E_Drache\n' in n and '\nTemplate:' not in n and 'Essential' not in n, 'the Dragon changed'
+    n = sub1(n, r'^DeathItem: %s$' % re.escape(DRAGON_LOOT), 'DeathItem: 00081F:' + ME)
+    p = os.path.join(OUT, 'Npcs', '_40E_Drache - %s.yaml' % DRAGON.replace(':', '_'))
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write(n if n.endswith('\n') else n + '\n')
+    print('the Dragon %s drops Caldera with its own loot (81F)' % DRAGON)
     print('small volcanoes: fountain x%g, bounds %s..%s, %d s, a bomb every %g s within %d (%d fire)' % (
         scale, lo, hi, VENT_ERUPT, VENT_RATE, VENT_RADIUS, VENT_BOMB))
     print('records written to', OUT)

@@ -6,7 +6,7 @@ Name:
 EquipmentType: 013F44:Skyrim.esm
 Description:
   TargetLanguage: English
-  Value: 'Blink Step costs no Mana, and while your Arcane Fever is 50% or higher, all spells cost 15% less.'
+  Value: 'While you attack or power attack with the attuned Arcane Bladestaff or a wand, a Spell Ward (Rank IV) surrounds you. It fades as soon as you stop attacking. While your Arcane Fever is 50% or higher, all spells cost 15% less.'
 Flags:
 - IgnoreResistance
 - NoAbsorbOrReflect

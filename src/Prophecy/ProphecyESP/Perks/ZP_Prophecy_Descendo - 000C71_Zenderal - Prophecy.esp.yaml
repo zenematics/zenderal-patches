@@ -1,0 +1,16 @@
+FormKey: 000C71:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Descendo
+Description:
+  TargetLanguage: English
+  Value: 'The wand learns gravity (hold FORWARD while power attacking): Descendo slams an enemy with a heavy stagger - dearly paid, so it cannot be spammed; charged, Deprimo crushes a group; fully charged, Levicorpus lifts every enemy around you and throws them down - bosses stand their ground.'
+Name:
+  TargetLanguage: English
+  Value: 'Descendo'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000C6D:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

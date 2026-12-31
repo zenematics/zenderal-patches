@@ -1,0 +1,51 @@
+FormKey: 000C9D:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_TheLongNight_Effect
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZP_CastFromFileEffect
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ReadyAt
+      Object: 000CAF:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptFloatProperty
+      Name: CooldownSeconds
+      Data: 600.0
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TimeScale
+      Object: 00003A:Skyrim.esm
+    - MutagenObjectType: ScriptStringProperty
+      Name: File
+      Data: Marvellite - Forbidden Witchcraft.esp
+    - MutagenObjectType: ScriptIntProperty
+      Name: FormID
+      Data: 2267
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FeverMessage
+      Object: 036F95:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FeverImod
+      Object: 103755:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MentalExpert
+      Object: 069D07:Skyrim.esm
+    - MutagenObjectType: ScriptFloatProperty
+      Name: FeverCost
+      Data: 25.0
+Name:
+  TargetLanguage: English
+  Value: The Long Night
+Flags:
+- NoMagnitude
+- NoArea
+- HideInUI
+- Painless
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''

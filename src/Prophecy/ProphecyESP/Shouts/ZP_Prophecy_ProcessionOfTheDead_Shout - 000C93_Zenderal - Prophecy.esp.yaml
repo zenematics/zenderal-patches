@@ -1,0 +1,13 @@
+FormKey: 000C93:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_ProcessionOfTheDead_Shout
+Name:
+  TargetLanguage: English
+  Value: Procession of the Dead
+MenuDisplayObject: 0435A5:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'A tide of souls rises before you and sweeps everything away. It leaves them ravenous.'
+WordsOfPower:
+- Word: 000C92:Zenderal - Prophecy.esp
+  Spell: 000C96:Zenderal - Prophecy.esp
+  RecoveryTime: 3

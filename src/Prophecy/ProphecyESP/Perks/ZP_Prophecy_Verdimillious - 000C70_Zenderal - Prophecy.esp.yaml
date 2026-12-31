@@ -1,0 +1,16 @@
+FormKey: 000C70:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Verdimillious
+Description:
+  TargetLanguage: English
+  Value: 'The wand learns storm (hold BACK while power attacking): Verdimillious, a crackling bolt; charged, Verdimillious Maxima; fully charged, Tonitrus Canere calls lightning on every enemy around you.'
+Name:
+  TargetLanguage: English
+  Value: 'Verdimillious'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000C6D:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

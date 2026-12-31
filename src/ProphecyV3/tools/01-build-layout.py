@@ -96,7 +96,9 @@ SHAPES = {
                   'gad2': (-1.2, 2.0), 'gad3': (1.2, 2.0), 'dst3': (-1.35, 4.0), 'dst4': (1.35, 4.0),
                   'gad4': (0, 2.3), 'dst6': (-0.65, 3.15), 'dst5': (0.65, 3.15), 'gad5': (0, 4.0),
                   'gad6': (-2.35, 2.0),                  # Chaff (2026-10-26): a spur off Smokescreen
-                  'gad7': (0, 5.2)},                     # Centurion Armor (2026-11-13): the wrench's second capstone, above Overclock
+                  'gad7': (0, 5.2),                      # Centurion Armor (2026-11-13): the wrench's second capstone, above Overclock
+                  'gad8': (2.4, 2.55), 'gad9': (2.4, 1.45),    # the droid's pick-one talents (2026-12-11): a fork off Utility Droid
+                  'gad10': (-2.4, 0.7), 'gad11': (2.4, 0.7)},    # Landmines, Cryo Grenade (2026-12-11): the wrench's two jaws, either side of Tinkerer
         'via': {},
         'stars': [], 'lines': [],
     },
@@ -104,7 +106,8 @@ SHAPES = {
         'nodes': {'sst2': (0, -1.3), 'shd1': (0, -0.3), 'sst1': (0, 0.7),
                   'shd2': (-1.3, 1.3), 'shd3': (1.3, 1.3), 'sst3': (-2.3, 2.9), 'sst4': (2.3, 2.9),
                   'sst5': (-0.95, 2.4), 'shd4': (0, 2.4), 'sst6': (0.95, 2.4), 'shd5': (0, 4.6),
-                  'shd6': (0, 1.55), 'shd7': (0, 2.0)},  # Shade Veil, Darkness (2026-10-28): down the blade
+                  'shd6': (0, 1.55), 'shd7': (0, 2.0),   # Shade Veil, Darkness (2026-10-28): down the blade
+                  'shd8': (0, 5.8)},                     # Shadow Clone (2026-12-26): the second capstone, past the point
         'via': {('sst6', 'shd5'): [(0, 2.4)]},
         'stars': [], 'lines': [],
     },
@@ -128,19 +131,48 @@ SHAPES = {
         'nodes': {'vst2': (0, -1.3), 'dru1': (0, -0.3), 'vst1': (0, 0.7),
                   'dru2': (-1.3, 1.6), 'vst3': (-2.3, 2.2), 'dru3': (-1.3, 3.2),
                   'dru4': (1.2, 1.4), 'vst4': (2.3, 1.0), 'dru5': (2.5, 2.6), 'vst5': (2.4, 3.5), 'dru6': (1.3, 3.4),
-                  'vst6': (0, 4.2), 'dru7': (0, 5.4),
-                  'dru8': (0, 2.2),                      # Twister (2026-10-27): up the trunk, a dead end
-                  'dru9': (-2.5, 1.2), 'dru10': (3.4, 2.4)},   # Wolf Pack, Nature's Way (2026-10-29)
-        'via': {},
+                  'vst6': (0, 4.2), 'dru7': (-1.6, 4.4),   # Force of Nature: off Bramble Growth since 2026-12-26 (was the capstone at (0, 5.4))
+                  'dru19': (0, 1.4), 'dru8': (0, 2.1), 'dru17': (0, 2.8), 'dru18': (0, 3.5),   # Gust, Twister (2026-10-27), Tornado, Storm Cloud (2026-12-27) up the trunk
+                  'dru9': (-2.5, 1.2), 'dru10': (3.4, 2.4),    # Wolf Pack, Nature's Way (2026-10-29)
+                  'dru15': (0, 5.6),                     # Full Moon (2026-12-26): the capstone, the moon over the crown
+                  'dru11': (1.1, 0.2), 'dru12': (3.5, 3.4), 'dru13': (1.6, 4.5), 'dru14': (2.6, 4.6),   # the Aspects (2026-12-26): round the crown's right
+                  'dru16': (-2.45, 3.6)},                # Entangle (2026-12-27): a growth off Bramble Growth, the crown's left
+        'via': {('dru9', 'dru15'): [(-3.4, 2.6), (-3.0, 5.0)]},   # Wolf Pack to Full Moon, round the left of the crown
         'stars': [], 'lines': [],
     },
-    'Sorcery': {                                        # a star: elements to the left, the stars to the right, meeting in Falling Star
-        'nodes': {'cst2': (0, -1.3), 'sor1': (0, -0.3), 'cst1': (0, 0.8),
-                  'sor2': (-1.1, 1.8), 'cst3': (-2.0, 1.3), 'sor4': (-2.1, 2.8), 'sor3': (-1.1, 3.5),
-                  'cst4': (-2.0, 4.2), 'sor10': (-1.1, 5.0),
-                  'sor5': (1.1, 1.8), 'cst5': (2.0, 1.3), 'sor7': (2.1, 2.8), 'sor6': (1.1, 3.5),
-                  'sor8': (0, 4.3), 'cst6': (0, 5.5), 'sor9': (0, 6.8)},
-        'via': {},
+    'Sorcery': {                                        # the Arcane Bladestaff: the shaft, then three straight lines of unlocks, one per element
+        'nodes': {'cst2': (0, -1.3), 'sor11': (0, -0.3), 'cst1': (0, 0.8),
+                  'sor19': (1.5, -0.7), 'cst6': (2.7, -1.1),                           # Shatter Step: the magical dodge, off the root; Arcane Tide off it (2026-12-11)
+                  'sor12': (-2.2, 1.8), 'cst3': (-3.1, 1.0),                            # Flame: attunement, then the line
+                  'sor15': (-2.2, 3.0), 'sor5': (-2.2, 4.2), 'sor4': (-2.2, 5.4),
+                  'sor13': (0, 2.0), 'cst4': (1.0, 1.3),                                # Frost: attunement, then the line
+                  'sor8': (0, 3.2), 'sor16': (0, 4.4), 'sor3': (0, 6.0),                 # (Drowning Orb, Gravity Well, Arcane Tide, Veil Wyrm hung below until 2026-12-11)
+                  # Frost Spires at 6.0 (was 5.6) since 2026-12-29: the furthest capstone from the root sets the figure's axis on
+                  # the dial, and Wildfire at 6.11 had turned the whole figure 21 degrees so the dial's spoke cut across it.
+                  # With Frost Spires furthest (6.3) the spoke runs up the shaft: the hourglass's spine.
+                  'sor14': (2.2, 1.8), 'cst5': (3.1, 1.0),                              # Storm: attunement, then the line
+                  'sor17': (2.2, 3.0), 'sor18': (2.2, 4.2), 'sor6': (2.2, 5.4),
+                  # the Sorcerer's Wand (2026-12-29): a second root. The DLL draws a spoke from the dial's centre to EVERY
+                  # parentless node, and a first try under Mana Font on the shaft's axis put the staff's spoke straight
+                  # through the crescent (curator: "the tree looks odd due to the sorcery central line"). So the wand
+                  # is the lower half of an HOURGLASS (curator 23:10: "the wand nodes look tacked on at the bottom rather than
+                  # a standout feature"): the staff half above the waist widens to the three attunements at +/-2.2, so the
+                  # wand half below mirrors it - the wand root on the spine under Mana Font, Descendo / Protego at +/-1.1,
+                  # then Bombarda (hold left) / Glacius (hold right) at +/-2.2 with Verdimillious (hold back) at the bottom
+                  # of the spine. Both roots' spokes run up the spine (the figure's axis, see Frost Spires above), and the
+                  # slice allows |x| <= (19.32 - depth) * 0.173 = 2.6 at depth 4.3, so the bottom row stays at 2.2.
+                  'sor20': (0, -2.2),
+                  'sor24': (-1.1, -3.4), 'sor25': (1.1, -3.4),
+                  'sor21': (-2.2, -4.6), 'sor23': (0, -4.9), 'sor22': (2.2, -4.6)},
+        # the second-parent lines (a Ward from its wand element, Arcane Tide from Descendo, Arcane Study and Misty Step
+        # from the wand root) run over lines already drawn - the talent's own line to the wand root, the wand root's line to
+        # Mana Font, the shaft, the attunement's line - so they add no ink
+        'via': {('sor21', 'cst3'): [(0, -2.2), (0, -1.3), (0, -0.3), (-2.2, 1.8)],
+                ('sor22', 'cst4'): [(0, -2.2), (0, -1.3), (0, -0.3), (0, 2.0)],
+                ('sor23', 'cst5'): [(0, -2.2), (0, -1.3), (0, -0.3), (2.2, 1.8)],
+                ('sor24', 'cst6'): [(0, -2.2), (0, -1.3), (0, -0.3), (1.5, -0.7)],
+                ('sor20', 'sor19'): [(0, -1.3), (0, -0.3)],
+                ('sor20', 'cst1'): [(0, -1.3), (0, -0.3)]},
         'stars': [], 'lines': [],
     },
     'Arcane Archery': {                                  # a drawn bow, arrow pointing up
@@ -150,10 +182,20 @@ SHAPES = {
         'via': {('ast6', 'arc5'): [(0, 2.3)]},
         'stars': [], 'lines': [],
     },
-    'Necromancy': {                                      # a reaper's scythe: snath with two grips, blade to the left
+    'Necromancy': {                                      # a reaper's scythe: snath with two grips, blade to the left...
         'nodes': {'nst2': (0, -1.7), 'nec1': (0, -0.5), 'nst1': (0, 0.8),          # opened up 2026-10-27
                   'nec2': (1.0, 1.2), 'nst3': (2.0, 1.45), 'nec3': (0, 2.3), 'nst4': (1.1, 2.65),
-                  'nec4': (0, 3.8), 'nst5': (0.95, 4.3), 'nst6': (-1.5, 4.45), 'nec5': (-3.2, 3.6)},
+                  'nec4': (0, 3.8), 'nst5': (0.95, 4.3),
+                  'nst6': (-1.6, 4.5), 'nec5': (-3.6, 4.9),   # the blade swung higher 2026-12-31 21:00 so the Occult capstones clear it
+                  # ...and the orb (Occult, 2026-12-31 21:00, curator "lines overlapping"): Soulglass as a second root left of the
+                  # snath's foot, Cursed Bond above it, three branches (Swarm left, Hands right, Spectral Step a short offshoot right),
+                  # Soul Reap / Procession / Marionette / Death Pact in the next tier, a stat talent before each capstone, the three
+                  # capstones (Restless Legion, Wave, Long Night) in a row under the blade. No two edges cross (checked by 02-render-map).
+                  'occ1': (-1.8, -1.0), 'ost1': (-3.0, -1.5), 'occ4': (-2.5, 0.0), 'occ11': (-1.3, 0.3),
+                  'occ3': (-3.6, 0.9), 'occ2': (-1.7, 1.1),
+                  'occ12': (-4.7, 1.6), 'occ9': (-3.3, 2.0), 'occ6': (-2.2, 2.1), 'occ8': (-1.1, 2.1),
+                  'ost3': (-5.5, 2.3), 'ost2': (-3.8, 2.9), 'ost4': (-1.3, 3.1),
+                  'occ7': (-6.2, 3.0), 'occ5': (-4.6, 3.6), 'occ10': (-2.5, 3.5)},
         'via': {},
         'stars': [], 'lines': [],
     },
@@ -229,9 +271,9 @@ RADIAL_MIN_CENTRE = 2.0        # nothing behind a root comes closer to the centr
 RADIAL_WEIGHT = {'Glory': 1.35, 'Rage': 1.35}
 RADIAL_SCALE = {'Necromancy': 0.65}   # a figure drawn smaller without changing its slice (curator 2026-10-27: Necromancy stuck out)
 RADIAL_BG = 'Data\\Interface\\ProphecyBackgrounds\\Radial.dds'
-TREE_COLOR = {'Faith': (232, 196, 110), 'Firearms': (205, 140, 80), 'Gadgets': (190, 165, 105),
+TREE_COLOR = {'Faith': (232, 196, 110), 'Firearms': (205, 140, 80), 'Gadgets': (190, 165, 105), 'Artificer': (190, 165, 105),
               'Martial Arts': (110, 190, 175), 'Glory': (215, 90, 75), 'Arcane Archery': (110, 155, 230),
-              'Necromancy': (165, 110, 210), 'Shadow': (130, 140, 170),
+              'Necromancy': (165, 110, 210), 'Occult': (165, 110, 210), 'Shadow': (130, 140, 170),
               'Druidic': (115, 180, 95), 'Sorcery': (90, 200, 230), 'Rage': (240, 120, 30)}
 
 
@@ -400,6 +442,8 @@ def main():
     assert len(descs) == len(images) == len(pa) == len(pb) == len(levelreq) == n, 'quest arrays disagree in length'
     assert starts[-1] == n and len(starts) == len(v1.TREES) + 1, 'TreeStart does not match TREES'
     parents = [[p for p in (pa[i], pb[i]) if p >= 0] for i in range(n)]
+    # the pick-one pairs (v1.RIVALS, 2026-12-11): a node whose rival is learned is locked (ZenProphecyUI 1.2.0)
+    gidx = {n[0]: starts[t] + k for t, (_, _, ns) in enumerate(v1.TREES) for k, n in enumerate(ns)}
     trees = []
     for t, (tname, tdesc, nodes) in enumerate(v1.TREES):
         idx = list(range(starts[t], starts[t + 1]))
@@ -407,7 +451,7 @@ def main():
         pos = layout(idx, parents)
         bg = os.path.join(REPO, 'src', 'ProphecyV3', 'assets', 'interface', 'ProphecyBackgrounds', tname.replace(' ', '-') + '.dds')
         trees.append({
-            'name': tname,
+            'name': v1.TREE_DISPLAY.get(tname, tname),   # the shown name (Gadgets -> Artificer, 2026-12-11); files and shapes keep the key
             'description': tdesc,
             'background': ('Data\\Interface\\ProphecyBackgrounds\\' + os.path.basename(bg)) if os.path.isfile(bg) else '',
             'shape': shape_for(tname, nodes, starts[t]),
@@ -422,6 +466,7 @@ def main():
                 'tier': pos[i][1],
                 'minLevel': levelreq[i],     # capstones: level 30 (curator 2026-10-25)
                 'minor': nodes[k][0] in v1.STAT,     # a stat talent: the map hides its label when zoomed out
+                'excludes': [gidx[v1.RIVALS[nodes[k][0]]]] if nodes[k][0] in v1.RIVALS else [],
             } for k, i in enumerate(idx)],
         })
     radial = place_radial(trees)

@@ -1,0 +1,19 @@
+FormKey: 000C8A:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_RestlessLegion_Power
+Name:
+  TargetLanguage: English
+  Value: Restless Legion
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Voice
+CastType: FireAndForget
+Effects:
+- BaseEffect: 000C8B:Zenderal - Prophecy.esp
+  Data:
+    Duration: 6

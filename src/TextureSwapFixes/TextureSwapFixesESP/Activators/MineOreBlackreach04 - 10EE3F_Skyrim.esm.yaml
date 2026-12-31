@@ -1,0 +1,65 @@
+FormKey: 10EE3F:Skyrim.esm
+EditorID: MineOreBlackreach04
+VirtualMachineAdapter:
+  Scripts:
+  - Name: MineOreEnderal
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_OreVeinsMined
+      Object: 046F9D:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DepletedMessage
+      Object: 0E2BC9:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DrScOreOpen
+      Object: 0195AE:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FailureMessage
+      Object: 0DDDAA:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: lItemGems10
+      Object: 10E992:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: mineOreToolsList
+      Object: 10ACC4:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Ore
+      Object: 05ACDC:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerRef
+      Object: 000014:Skyrim.esm
+ObjectBounds:
+  First: -122, -136, -18
+  Second: 121, 139, 23
+Name:
+  TargetLanguage: English
+  Value: Shadow Steel Ore
+Model:
+  File: Dungeons\Mines\Ore\MineOreBlackreach04.nif
+  Data: 0x020000000800000000000000A140CC16646473005805E45A30D7E956646473005805E45AB7C91241646473005805E45ABD0E15DE646473005805E45ABBC3E8FB646473005805E45A55127592646473005805E45A0053B1F364647300262C333B362F7A68646473005805E45A
+  AlternateTextures:
+  - Name: MineOreBlackreach04:3
+    NewTexture: 025413:Skyrim.esm
+    Index: 4
+Destructible:
+  Data:
+    Health: 100
+    DESTCount: 1
+  Stages:
+  - Data:
+      HealthPercent: 50
+      Flags:
+      - CapDamage
+      - IgnoreExternalDamage
+    Model:
+      File: Dungeons\Mines\Ore\MineOreDepleted04.nif
+      Data: 0x020000000000000000000000
+      AlternateTextures:
+      - Name: MineOreDepleted04:3
+        NewTexture: 025413:Skyrim.esm
+        Index: 1
+MarkerColor: '#00CC4C33'
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: <font face="Iconographia">G</Font>
+Flags: []

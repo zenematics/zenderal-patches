@@ -77,6 +77,10 @@ ID_SIGIL = 0xE8B                   # MSTT ZNC_RitualSigil: the violet pentagram 
 ID_SIGIL_LINK = 0xE8C              # KYWD ZNC_RitualSigilLink: the skeleton's linked ref to its circle's sigil
 ID_GLYPH0 = 0xE0A                  # TXST ZNC_RitualGlyph<size> (0xE0A-0xE0D): the glowing pentagram decal (DECALS)
 ID_GLYPH_LINK = 0xE8D              # KYWD ZNC_RitualGlyphLink: the skeleton's linked ref to its circle's glyph decal
+ID_POST = 0xE0E                    # ACTI ZNC_RitualPost: the camp's crucified corpse, examined to break the rite
+POST_SRC = '14DA95:Skyrim.esm'     # _00E_Crucified_BurntCorpse_01 (STAT; no list plugin overrides it): model, bounds
+POST_MODEL = r'Enderal\Miscellaneous\crucified_corpse01_burnt.nif'
+POST_BOUNDS = ('-64, -9, -63', '71, 31, 205')
 RITUALISTS = ('Acolyte', 'Necromancer', 'Soulbinder', 'Lord')    # the casters (roster roles) that hold the rite
 MODEL_LIT = r'Zenderal\Necromancers\RitualPentagramLit.nif'
 LIT_BOUNDS = ('-145, -145, 0', '145, 145, 2')     # 05's quad: PENTA_HALF 145
@@ -292,7 +296,7 @@ def rites_quest(total):
     q = PLUGIN
     lines = ['FormKey: ' + fk(ID_QUEST), 'EditorID: ZNC_Rites', 'VirtualMachineAdapter:', '  Scripts:',
              '  - Name: ZNC_RitesQuestScript',
-             'Flags:', '- StartGameEnabled', 'Priority: 70', 'Type: Misc'] + name("The Unsent's Rites") + [
+             'Flags:', '- StartGameEnabled', 'Priority: 70', 'Type: SideQuest'] + name('The Unsent') + [
              'TextDisplayGlobals:', '- ' + fk(ID_BROKEN), '- ' + fk(ID_TOTAL), 'Stages:', '- Index: 0',
              '  Flags:', '  - StartUpStage']
     lines += log(10, 'Across Vyn, the Unsent draw their pentagrams and raise the dead of earlier Cycles. Every rite '
@@ -311,6 +315,16 @@ def rites_quest(total):
               # the Second at the last rite: mortal, objective 15's target
               '- ID: 2', '  Name: LastSecond', '  Flags:', '  - Optional', '  VoiceTypes: Null']
     return '\n'.join(lines)
+
+
+def post_record():
+    """The camp's crucified corpse as an activator (03 places it for the STAT, linked to the circle): examined, it
+    breaks and counts the rite once no caster keeps it (ZNC_RitualPostScript; curator 2026-12-08)."""
+    post = activator(ID_POST, 'ZNC_RitualPost', POST_MODEL, POST_BOUNDS).replace(
+        'ObjectBounds:', '\n'.join(['VirtualMachineAdapter:', '  Scripts:', '  - Name: ZNC_RitualPostScript'] +
+                                   name('Crucified Corpse') + name('Examine', 'ActivateTextOverride') +
+                                   ['ObjectBounds:']), 1)
+    return write('Activators', 'ZNC_RitualPost', ID_POST, post)
 
 
 def build(undead_by_tier, counts):
@@ -341,6 +355,7 @@ def build(undead_by_tier, counts):
         'ObjectBounds:', '\n'.join(['VirtualMachineAdapter:', '  Scripts:', '  - Name: ZNC_RiftScript'] + name('Rift to the First') +
                                    name('Step through', 'ActivateTextOverride') + ['ObjectBounds:']), 1)
     write('Activators', 'ZNC_ZenRift', ID_RIFT, rift)
+    post_record()
     src = os.path.join(HERE, '..', 'Scripts', 'source')
     zen.check_script(os.path.join(src, 'ZNC_ZenScript.psc'), {'ID_RITES': ID_QUEST})
     zen.check_script(os.path.join(src, 'ZNC_RitualScript.psc'),

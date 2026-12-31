@@ -8,14 +8,14 @@
 - **Ships:** `Zenderal - Companion Hug Fix.esp`
 - **Block:** none
 
-Immersive Interactions' follower/spouse hug (`pa_HugA 0F4699`, 1 in 15 / 4 in 15 on activating a companion) plays Enderal's romance clip `paired_hugb` in Enderal (playable since EnderalPairedAnims): a kiss scene with any companion. **Owns** its global `AR_hugspouse 04252B` = 0 (MCM *Hug Spouses and Followers*, gates both paths); salutes stay. Masters ImmersiveInteractions.esp. Generated. Unverified in game
+Immersive Interactions' follower/spouse hug (`pa_HugA 0F4699`, 1 in 15 / 4 in 15 on activating a companion) plays Enderal's romance clip `paired_hugb` in Enderal (playable since EnderalPairedAnims): a kiss scene with any companion. **Owns** its global `AR_hugspouse 04252B` = 0 (MCM *Hug Spouses and Followers*, gates both paths), **Constant since 2026-12-09**: the kiss came back, a save's old value or two MCM clicks); salutes stay. Masters ImmersiveInteractions.esp. Generated. Unverified in game
 
 - **Source:** `src/CompanionHugFix/` (generated: `tools/01-build-companion-hug-fix.py`)
 - **Ships:** `Zenderal - Companion Hug Fix.esp` (ESL, HEDR 1.7). Masters Skyrim, Update, FS and
   `ImmersiveInteractions.esp`. The live copy is in `Zenderal - Patch Collection`. Load after `ImmersiveInteractions.esp`.
 - **FormID block:** none (one override)
 - **Owns:** global `AR_hugspouse 04252B:ImmersiveInteractions.esp`
-- **Status:** built and round-trip clean 2026-11-08, deployed. Unverified in game.
+- **Status:** built and round-trip clean 2026-11-08, deployed. Constant since 2026-12-09 (kiss reported back). Unverified in game.
 
 ## Why
 
@@ -53,3 +53,18 @@ After an Immersive Interactions update, re-serialize `ImmersiveInteractions.esp`
 
 Activate a companion 20+ times (third person, out of combat): no hug or kiss plays, and dialogue opens. In the console,
 `help AR_hugspouse 3` shows the value 0.
+
+## The kiss came back (2026-12-09): the global is now Constant
+
+The curator: "the interact bug where you kiss a companion when pressing interact is back". The plugin was loaded and
+winning (Patch Collection, `plugins.txt`). The MCM (`AR_MCMScript.psc`) never writes `AR_HugSpouse` on init or reload,
+only from its toggle. Two ways the value could have gone back to 1:
+- the toggle starts showing On (`hugspouse_Toggle = True`) while the value is 0, so the first click sets 0 (shows
+  Off) and a second click sets 1;
+- the "existing saves pick up 0" assumption above was never verified: a save may keep the global's old value.
+
+The rebuilt record carries the **Constant** flag (`0x40`, Skyrim's constant globals' Spriggit shape: `MajorRecordFlagsRaw:
+64` + `MajorFlags: Constant`), so `SetValue` cannot change it, whatever the MCM shows. The generator adds it and asserts
+the record had no flags before. Built 2026-12-09 (GLOB flags `0x40` read back from the `.esp`). Deploy into Patch
+Collection once the game is closed (MO2 held the file open). Unverified in game: `help AR_hugspouse 3` should show 0 on an
+old save; if it shows 1, a save's stored value outranks the constant flag, and the fix has to move into a script.

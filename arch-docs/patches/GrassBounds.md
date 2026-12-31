@@ -105,6 +105,26 @@ maps 41 grass types for Vyn, including the Nico grasses (`NicoDryGrass01 0008D98
 `NicoTurtlegrass`, `NicoWheatGrass` …), and LODGen for Vyn ended `Code: 0`. Re-enabling *DynDOLOD_Output* put
 `DynDOLOD.esp`/`Occlusion.esp` after `Zenderal - Vyn Full Extend.esp`; see [`UnifiedWaterEnderal.md`](UnifiedWaterEnderal.md).
 
+## Grass density: `iMinGrassSize` 40 → 20 (2026-12-27)
+
+Reported as "the grass isn't supposed to look like this" on the Farmers Coast hay fields (Vyn −4, 7 / −5, 7). The
+grass there is SureAI's own (`_00E_Heartland_Wheat`, `_00E_Suncoast_Heathgrass`, `_00E_Suncoast_MalphasflowersWhite`;
+winning meshes byte-identical to `E - Meshes.bsa`, ETATU's atlas has the stock layout), but the profile's `Enderal.ini`
+had `iMinGrassSize=40`. Stock Enderal sets none (engine default 20), so the list drew a quarter of the tufts, and the
+2026-10-31 cache was baked at 40 (`profile-Grass-Cache/Enderal.ini` in the backup). **[verified]** by file, not in game.
+
+`profiles/Ultra/Enderal.ini` now has 20 (backup `E:/Zenderal-backups/2026-12-27-grass-density/`). A fresh
+`profiles/Grass Cache` (Ultra as of that day, minus both TrueHUD mods and minus *Zenderal - Grass Cache*, so the old
+`.cgid` files are out of the way) is ready. **The cache has to be rebuilt (step 3) and grass LOD rerun (steps 4–5)
+before the change shows**; until then the game still loads the 40 cache. Other profiles still say 40.
+
+Cache rebuilt the same evening at 20: 3,158 `.cgid` (273 MB, was 130 MB), no `.fail`, now with 64 `ZFW_FogWood` cells;
+old cache kept in `E:/Zenderal-backups/2026-12-27-grass-density/Grass-cache-old-size40`. Seen in game: the wheat is
+dense. **The bare patches that remain are SureAI's paint**: the fields mix `_00E_Heartland_Wheatfield` with blobs of
+`_00E_LFieldHay` and `_00E_LWhiterunFieldGrass`, two ground textures with no grass at all (LAND layers of Vyn −5..−3,
+6..8 composited from `reference/base-2.1.4.4`). Filling them means an LTEX override that gives those textures a grass
+list, which changes every place they are painted. Grass LOD not rerun yet.
+
 ## Tree LOD brightness (changed the same day)
 
 The 2026-10-30 LOD run had three dimmers stacked, all apparently tuned for ENB (the list has run Bottled Shaders since

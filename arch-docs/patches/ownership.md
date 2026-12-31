@@ -53,6 +53,8 @@ When a patch takes ownership of a record, add it here and in the patch's own *Cu
 | Interior cell headers `028E8B`, `0A5894`, `028441`, `043DEF` | [VeiledWomanStatues](VeiledWomanStatues.md) |
 | EPPI pull bar `0093EC` | [EppiShortcutLeverFix](EppiShortcutLeverFix.md) |
 | Myrad topic `12E0EC` and its flight responses | [MyradFlightPrice](MyradFlightPrice.md) |
+| The Fat Leoran's sign `152935` | [FatLeoranSignFix](FatLeoranSignFix.md) |
+| 535 ore veins, 23 campfires, 6 stream ends, blue carpet `0F9340`, ice hammer `1311F4` | [TextureSwapFixes](TextureSwapFixes.md) |
 | Battle music `0773F1` | [NoCombatMusic](NoCombatMusic.md) |
 | Crit sound `0C06CE` / level-up sound `057B44` | [BloodyCritSound](BloodyCritSound.md) / [LevelUpSound](LevelUpSound.md) |
 | Read the Room's `SafeKeywords 00080A` | [ReadTheRoomEnderal](ReadTheRoomEnderal.md) |
@@ -63,9 +65,9 @@ When a patch takes ownership of a record, add it here and in the patch's own *Cu
 | Form | Read by |
 |---|---|
 | Prophecy's `ZP_SetCount_* 0xB7B–0xB85` | Rage and Darkness DLLs, the turret script, ProphecySets |
+| Prophecy's Bladestaff keyword / attunement `0xB95`, `0xB97`, `0xB9E–0xBA0` and wand talent `0xC6D` | ProphecySets' `ZPS_EclipseWardEffect` |
 | Prophecy's `0xB21` | the Flintlock reload script (hardcoded) |
 | Prophecy's `ZP_SmiteEmpowered 0xB87` | Relentless Sword |
-| Prophecy's Bladestaff keyword / attunement `0xB95`, `0xB97`, `0xB9E–0xBA0` and wand talent `0xC6D` | ProphecySets' `ZPS_EclipseWardEffect` |
 | Fog Wood's and Pathless Hand's INFO IDs | voice file names carry them |
 
 Retired FormIDs are never reused; each patch doc lists its own.
@@ -77,6 +79,8 @@ Retired FormIDs are never reused; each patch doc lists its own.
   Fix (each directly after the one before). Goblins loads right after the last third-party Vyn cell editor, then Goblins
   Dismembering, then Enemy Density. Necromancers loads right before `PG_1.esp`, and Necromancers Hall right after it.
 - **Zenderal - Vyn Full Extend.esp** loads after `Occlusion.esp`; rerun it after every DynDOLOD run.
+- **Fat Leoran Sign Fix** loads after `PG_1.esp`, which overrides the same sign.
+- **Texture Swap Fixes** loads after `AutoBlend.esp` and the skymoji plugins, directly before `PG_1.esp`.
 - **2.1 Levelsystem Cleanup** and **Unresolved References Cleanup** belong at the end of the load order.
 - **EGO 2.1 Compatibility** loads after DS Unique Races. Clockwork Thunder, Argent Verdict and Enemy Threat load after
   Prophecy.
@@ -87,6 +91,9 @@ Retired FormIDs are never reused; each patch doc lists its own.
 |---|---|
 | Prophecy `tools/01` | ProphecyV3 `tools/01-build-layout.py` (its JSON holds every talent description); deploy it with the esp |
 | Knight of the Path | ProphecySets `tools/01`, then `02` |
+| Master Thief Armor's meshes | PathlessHand `01` (it numbers the jackets' texture swaps from the installed mesh) |
+| SMIM's Bee and Barb sign mesh | FatLeoranSignFix `01` |
+| Ore, campfire, stream-end or carpet meshes; AutoBlend; the skymoji plugins | TextureSwapFixes `01` -> `02`, then PG Patcher |
 | Goblins `02` + `03` | EnemyDensity `01` + `02` |
 | Flintlock Overhaul's weapon list, or Magic Patches | ReversalShadow `02` |
 | Flintlock Overhaul `06` (musket ADS) | its `09` → `10` → `11` → `12`, MusketHandling `01` (barrel lines), ClockworkThunder `05` |

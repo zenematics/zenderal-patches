@@ -144,7 +144,30 @@ def oar_submods():
 # (Smooth's left-arm MLh_Idle) loop the state they were left in: here the 1.667 s move-stop settle. So in each stance,
 # at the weapon pairs where a stance folder replaces one of a Smooth submod's clips, that submod is switched off:
 # its winning settings + NOT(stance perk AND those pairs). F4 (no stance perk) is untouched.
+# 2026-12-27, two more: (1) with a spell or scroll left the graph plays MLh_Idle, which no stance replaces, and
+# src/SmoothMovesetSpellIdle lets the Loop submods play there without any Smooth state (their OR groups carry its
+# marked condition), so such a Loop stays on for the spell hand; (2) the '... Combat idle start' submods test no Smooth
+# effect and were missed: with their Loop off, the start replayed forever (dagger + spell, curator's video).
+# Same day: the Non-Combat Starts stay on for the spell hand too. Their Loop waits for them after a draw (tools/01
+# there, settle()); without them the draw's crouch snapped upright.
 SMOOTH_ESP = 'smooth moveset.esp'
+SMOOTH_COMBAT_START = re.compile(r'combat idle (loop )?start$', re.I)
+SMOOTH_CALM_START = re.compile(r'non-combat idle start$', re.I)
+SPELL_MARK = 'Zenderal: spell or scroll in the left hand'      # SmoothMovesetSpellIdle tools/01 MARK
+
+
+def _spell_hand(conds):
+    """SmoothMovesetSpellIdle's condition inside one of a Loop submod's OR groups, or None."""
+    for c in conds:
+        for x in c.get('Conditions', []):
+            if x.get('comment') == SPELL_MARK and not x.get('negated'):
+                return x
+    return None
+
+
+def _in_smooth_chain(f):
+    return _tests_smooth(f['cfg']['conditions']) or (
+        '/Smooth Moveset - ' in f['rel'] and bool(SMOOTH_COMBAT_START.search(f['rel'])))
 
 
 def _tests_smooth(conds):
@@ -159,8 +182,15 @@ def _tests_smooth(conds):
 def smooth_chain_blocks(f, owned):
     """NOT(perk AND pairs) blocks for a Smooth state-machine submod, one per stance that replaces one of its
     non-sprint clips; [] for any other submod."""
-    if not _tests_smooth(f['cfg']['conditions']):
+    if not _in_smooth_chain(f):
         return []
+    spell = _spell_hand(f['cfg']['conditions'])
+    if not spell and 'mlh_idle' in f['clips'] and SMOOTH_CALM_START.search(f['rel']):
+        with open(_find_dir(MODS, 'Zenderal - Patch Collection/' + ss.OAR + '/Smooth Moveset - Dagger/'
+                            'Dagger Non-Combat idle Loop/config.json'), encoding='utf-8-sig') as fh:
+            spell = _spell_hand(json.load(fh)['conditions'])
+        assert spell, 'run SmoothMovesetSpellIdle tools/01 first'
+    unless = [dict(spell, negated=True)] if spell else []
     mine = {c for c in f['clips'] if not SPRINT_CLIP.search(c)}
     by_perk = {}
     for perk, clips, pairs in owned:
@@ -168,7 +198,7 @@ def smooth_chain_blocks(f, owned):
             key = json.dumps(perk, sort_keys=True)
             by_perk.setdefault(key, (perk, set()))[1].update(pairs)
     return [{'condition': 'AND', 'requiredVersion': '1.0.0.0', 'negated': True,
-             'Conditions': [perk, lsdf.weapon_cond(pairs)]} for perk, pairs in by_perk.values()]
+             'Conditions': [perk, lsdf.weapon_cond(pairs)] + unless} for perk, pairs in by_perk.values()]
 
 
 def lifted_priorities(submods, stance_clips):

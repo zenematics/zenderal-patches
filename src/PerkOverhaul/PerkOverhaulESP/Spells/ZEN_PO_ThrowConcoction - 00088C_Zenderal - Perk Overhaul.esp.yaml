@@ -1,0 +1,18 @@
+FormKey: 00088C:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_ThrowConcoction
+Name:
+  TargetLanguage: English
+  Value: 'Throw Concoction'
+MenuDisplayObject: 000825:Zenderal - Perk Overhaul.esp
+EquipmentType: 025BEE:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: LesserPower
+CastType: FireAndForget
+Effects:
+- BaseEffect: 00088D:Zenderal - Perk Overhaul.esp
+  Data: {}

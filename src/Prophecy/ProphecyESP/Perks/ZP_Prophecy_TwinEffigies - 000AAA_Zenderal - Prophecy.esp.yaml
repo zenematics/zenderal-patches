@@ -2,7 +2,7 @@ FormKey: 000AAA:Zenderal - Prophecy.esp
 EditorID: ZP_Prophecy_TwinEffigies
 Description:
   TargetLanguage: English
-  Value: 'Grants the "Twin Effigies" spell: two copies of you, one on each side, draw your enemies'' attacks for 30 seconds and hurl chain lightning at them every 6 seconds, 40 damage a bolt. Each shatters after taking a third of your Health in damage. They grow with your Psionics: at 50 they last 40 seconds and take almost half your Health, at 75 50 seconds and two thirds, at 100 a full minute and more than your whole Health.'
+  Value: 'Grants the "Twin Effigies" spell: two copies of you, one on each side, draw your enemies'' attacks for 30 seconds and hurl chain lightning at them every 6 seconds, 40 damage a bolt. Each shatters after taking a third of your Health in damage. They grow with your Psionics: at 50 they last 40 seconds and take almost half your Health, at 75 50 seconds and two thirds, at 100 a full minute and more than your whole Health. The bladestaff''s last two power attacks open with it: a wall of lightning after the first light attack, the effigies after the third. Your effigies carry storm-attuned bladestaffs of their own, fight with its full moveset, and follow you between fights.'
 Name:
   TargetLanguage: English
   Value: 'Twin Effigies'
@@ -10,7 +10,7 @@ Conditions:
 - MutagenObjectType: ConditionFloat
   Data:
     MutagenObjectType: HasPerkConditionData
-    Perk: 000AA8:Zenderal - Prophecy.esp
+    Perk: 000BBC:Zenderal - Prophecy.esp
   ComparisonValue: 1
 NumRanks: 1
 Playable: True

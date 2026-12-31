@@ -1,0 +1,20 @@
+FormKey: 000879:KittyClass_DarkWarrior.esp
+EditorID: _CDW_DarkWarriorFlashProj
+Model:
+  File: Effects\FXEmptyObject.nif
+  Data: 0x020000000000000000000000
+Flags:
+- PassThroughSmallTransparent
+Type: Cone
+Speed: 2400
+Range: 240
+Sound: 0008A5:KittyClass_DarkWarrior.esp
+MuzzleFlashDuration: 0.5
+FadeDuration: 0.5
+ImpactForce: 50
+ConeSpread: 4
+CollisionRadius: 52
+RelaunchInterval: 0.125
+CollisionLayer: 088779:Skyrim.esm
+MuzzleFlashModel: ''
+SoundLevel: 1

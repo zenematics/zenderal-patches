@@ -8,9 +8,16 @@ Name:
   Value: 'Arcane Tide'
 Conditions:
 - MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
   Data:
     MutagenObjectType: HasPerkConditionData
-    Perk: 000AAC:Zenderal - Prophecy.esp
+    Perk: 000BC6:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000C71:Zenderal - Prophecy.esp
   ComparisonValue: 1
 NumRanks: 1
 Playable: True

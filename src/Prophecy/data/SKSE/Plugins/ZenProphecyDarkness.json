@@ -34,6 +34,46 @@
    "name": "Nightblade (spell)",
    "plugin": "Triumvirate - Mage Archetypes.esp",
    "id": "330A43"
+  },
+  {
+   "name": "Starlance",
+   "plugin": "Supernova.esl",
+   "id": "000814"
+  },
+  {
+   "name": "Falling Star",
+   "plugin": "Supernova.esl",
+   "id": "000815"
+  },
+  {
+   "name": "Binding Cage",
+   "plugin": "Shatterveil.esp",
+   "id": "000E59"
+  },
+  {
+   "name": "Veilstep",
+   "plugin": "Shatterveil.esp",
+   "id": "000E5F"
+  },
+  {
+   "name": "Adept Veilstep",
+   "plugin": "Shatterveil.esp",
+   "id": "000E60"
+  },
+  {
+   "name": "Expert Veilstep",
+   "plugin": "Shatterveil.esp",
+   "id": "000E61"
+  },
+  {
+   "name": "Master Veilstep",
+   "plugin": "Shatterveil.esp",
+   "id": "000E62"
+  },
+  {
+   "name": "Twister (Abyssal Wind)",
+   "plugin": "Aero.esl",
+   "id": "00086F"
   }
  ],
  "spells": [
@@ -104,7 +144,9 @@
   "dashSoundPlugin": "Triumvirate - Mage Archetypes.esp",
   "dashSound": "000D66",
   "refund": 3,
-  "window": 8.0
+  "window": 8.0,
+  "cloneWindow": 3.0,
+  "cloneSneakOnly": false
  },
  "shroud": {
   "procPlugin": "Triumvirate - Mage Archetypes.esp",

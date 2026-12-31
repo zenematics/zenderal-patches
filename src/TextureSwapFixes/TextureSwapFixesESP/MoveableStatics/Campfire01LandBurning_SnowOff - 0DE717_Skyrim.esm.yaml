@@ -1,0 +1,14 @@
+FormKey: 0DE717:Skyrim.esm
+EditorID: Campfire01LandBurning_SnowOff
+ObjectBounds:
+  First: -182, -178, -16
+  Second: 152, 163, 57
+Model:
+  File: Clutter\WoodFires\Campfire01LandOff.nif
+  Data: 0x020000000000000000000000
+  AlternateTextures:
+  - Name: Dirt
+    NewTexture: 06A1B0:Skyrim.esm
+Flags:
+- OnLocalMap
+LoopingSound: 03F204:Skyrim.esm

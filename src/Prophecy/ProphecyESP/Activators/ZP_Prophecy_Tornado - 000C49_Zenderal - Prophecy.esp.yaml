@@ -1,0 +1,9 @@
+FormKey: 000C49:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Tornado
+ObjectBounds:
+  First: -712, -667, -26
+  Second: 712, 667, 3201
+Model:
+  File: Aero\TornadoHazard.nif
+  Data: 0x020000000000000000000000
+LoopingSound: 000C59:Zenderal - Prophecy.esp

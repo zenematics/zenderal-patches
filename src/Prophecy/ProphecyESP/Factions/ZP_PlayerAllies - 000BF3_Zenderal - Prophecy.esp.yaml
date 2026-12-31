@@ -1,0 +1,6 @@
+FormKey: 000BF3:Zenderal - Prophecy.esp
+EditorID: ZP_PlayerAllies
+Relations:
+- Target: 000BF3:Zenderal - Prophecy.esp
+  Reaction: Ally
+Flags: []

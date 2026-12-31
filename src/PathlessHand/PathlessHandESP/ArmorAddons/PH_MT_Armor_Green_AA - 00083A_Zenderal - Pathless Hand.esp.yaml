@@ -23,44 +23,41 @@ WorldModel:
     AlternateTextures:
     - Name: Jacket Low
       NewTexture: 00083B:Zenderal - Pathless Hand.esp
-      Index: 19
+      Index: 18
     - Name: Pants Leather L
       NewTexture: 00083B:Zenderal - Pathless Hand.esp
-      Index: 18
+      Index: 17
     - Name: Pants Leather R
       NewTexture: 00083B:Zenderal - Pathless Hand.esp
-      Index: 17
+      Index: 16
     - Name: Pants
       NewTexture: 00083B:Zenderal - Pathless Hand.esp
-      Index: 16
+      Index: 15
     - Name: Jacket
       NewTexture: 00083B:Zenderal - Pathless Hand.esp
-      Index: 14
+      Index: 13
     - Name: Hood Neck
       NewTexture: 00083B:Zenderal - Pathless Hand.esp
-      Index: 13
+      Index: 12
     - Name: Corset
       NewTexture: 00083B:Zenderal - Pathless Hand.esp
-      Index: 12
+      Index: 11
     - Name: Cloth
       NewTexture: 00083B:Zenderal - Pathless Hand.esp
-      Index: 11
+      Index: 10
     - Name: Arms
       NewTexture: 00083B:Zenderal - Pathless Hand.esp
-      Index: 10
+      Index: 9
     - Name: Belts Leg R
       NewTexture: 00083B:Zenderal - Pathless Hand.esp
-      Index: 5
+      Index: 4
     - Name: Belts Waist
       NewTexture: 00083B:Zenderal - Pathless Hand.esp
-      Index: 4
+      Index: 3
     - Name: Hood Neck Belt
       NewTexture: 00083B:Zenderal - Pathless Hand.esp
-      Index: 3
-    - Name: Belts Leg L
-      NewTexture: 00083B:Zenderal - Pathless Hand.esp
       Index: 2
-    - Name: Bag Belt
+    - Name: Belts Leg L
       NewTexture: 00083B:Zenderal - Pathless Hand.esp
       Index: 1
   Female:
@@ -117,9 +114,10 @@ FirstPersonModel:
     AlternateTextures:
     - Name: Jacket
       NewTexture: 00083B:Zenderal - Pathless Hand.esp
-      Index: 1
+      Index: 2
     - Name: Arms
       NewTexture: 00083B:Zenderal - Pathless Hand.esp
+      Index: 1
 AdditionalRaces:
 - 013740:Skyrim.esm
 - 08883A:Skyrim.esm

@@ -170,3 +170,10 @@ screen.
 file of all three patches checked byte-identical to its copy in the sets. DLL and ini restored (DLL md5 = `compiled/`),
 `applied.txt` (was `21x9`) and the previous mod moved to `E:/Zenderal-backups/2026-10-27-aspect-layout-refresh/`, so the
 next launch re-applies the screen's layout. Unverified in game.
+
+## Settings forced over Vel'dun's (2026-12-09)
+
+`tools/01`'s `INI_OVERRIDES` sets keys in every copy of a file it writes (static, each layout set, active copy),
+whatever Vel'dun's three patches say. Today: `MCM/Settings/TrueHUD.ini` `uBossBarMaxCount = 5` (curator: up to 5
+TrueHUD boss bars; Vel'dun ships 1). `01-build-layout-sets.py --overrides-only` applies them to the built mod in
+place without rebuilding it (done 2026-12-09, all four copies). Unverified in game.

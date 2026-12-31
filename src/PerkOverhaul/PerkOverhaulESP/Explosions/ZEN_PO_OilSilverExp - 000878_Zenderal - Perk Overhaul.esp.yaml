@@ -1,0 +1,16 @@
+FormKey: 000878:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_OilSilverExp
+Model:
+  File: Magic\TurnUndeadMassExplosion.nif
+Light: 00087B:Zenderal - Perk Overhaul.esp
+Sound1: 05C236:Skyrim.esm
+Sound2: 0960EA:Skyrim.esm
+PlacedObject: 000879:Zenderal - Perk Overhaul.esp
+Radius: 250
+Flags:
+- 0x1
+- AlwaysUsesWorldOrientation
+- IgnoreLosCheck
+- IgnoreImageSpaceSwap
+- NoControllerVibration
+SoundLevel: Normal

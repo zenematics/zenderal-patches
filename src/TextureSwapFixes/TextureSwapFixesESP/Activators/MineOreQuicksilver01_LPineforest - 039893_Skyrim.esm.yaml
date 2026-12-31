@@ -1,0 +1,62 @@
+FormKey: 039893:Skyrim.esm
+EditorID: MineOreQuicksilver01_LPineforest
+VirtualMachineAdapter:
+  Scripts:
+  - Name: MineOreEnderal
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_OreVeinsMined
+      Object: 046F9D:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DepletedMessage
+      Object: 0E2BC9:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DrScOreOpen
+      Object: 0195AE:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FailureMessage
+      Object: 0DDDAA:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: mineOreToolsList
+      Object: 10ACC4:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Ore
+      Object: 05ACE2:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerRef
+      Object: 000014:Skyrim.esm
+ObjectBounds:
+  First: -271, -269, -50
+  Second: 231, 245, 67
+Name:
+  TargetLanguage: English
+  Value: Quicksilver Ore
+Model:
+  File: Dungeons\Mines\Ore\MineOreQuicksilver01.nif
+  Data: 0x020000000000000000000000
+  AlternateTextures:
+  - Name: MineOreQuicksilver01:3
+    NewTexture: 0137C7:Skyrim.esm
+    Index: 4
+Destructible:
+  Data:
+    Health: 100
+    DESTCount: 1
+  Stages:
+  - Data:
+      HealthPercent: 50
+      Flags:
+      - CapDamage
+      - IgnoreExternalDamage
+    Model:
+      File: Dungeons\Mines\Ore\MineOreDepleted01.nif
+      Data: 0x020000000000000000000000
+      AlternateTextures:
+      - Name: MineOreDepleted01:3
+        NewTexture: 01CC46:Skyrim.esm
+        Index: 2
+MarkerColor: '#00CC4C33'
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: <font face="Iconographia">G</Font>
+Flags: []

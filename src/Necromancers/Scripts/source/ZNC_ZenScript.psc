@@ -204,6 +204,9 @@ Float Property HEAL_SAMPLE = 0.1 AutoReadOnly        ; the heal watch's look at 
 Float Property ZEN_MAX = 2710.0 AutoReadOnly           ; his full Health in every stage (FullHealth): twice the 1355 he had
 Float Property HEAL_LINK = 0.5 AutoReadOnly           ; stages 3-4: the player's healing heals him by this share (HealLinkTick)
 Float Property FINALE_RING = 8.0 AutoReadOnly         ; the finale's hit plays out before his music comes off
+Float Property GOD_NOTE_GAP = 10.0 AutoReadOnly       ; NoGodMode: its 'turn god mode off' note at most this often
+Float Property GOD_OFF_WAIT = 1.0 AutoReadOnly        ; NoGodMode: how long it waits for ConsoleUtil's tgm to take
+String Property DEV_PLUGIN = "Zenderal - Fog Wood Dev.esp" AutoReadOnly   ; DevMode: the curator's own plugin, never shipped
 Int Property MODE_FRONT = 0 AutoReadOnly
 Int Property MODE_SIDE = 1 AutoReadOnly
 Int Property MODE_BEHIND = 2 AutoReadOnly
@@ -212,6 +215,7 @@ Int Property SPOTS = 16 AutoReadOnly                 ; SpawnSpot's table
 Int Stage                       ; 0 waiting, 1-4 fighting, 5 beaten
 Bool Introduced
 Bool Busy
+Float GodNoteAt                 ; NoGodMode: when its 'turn god mode off' note was last shown
 Bool Rushing
 Bool Hovering
 Bool BobHigh
@@ -396,7 +400,9 @@ Event OnUpdate()
 	EndIf
 	LastTick = now
 	BarkTick(now)
-	If Stage == 0
+	If Stage >= 1 && Stage <= 4 && !NoGodMode("fight") && !Busy
+		ResetFight()                              ; god mode that stays on (no ConsoleUtil): no fight
+	ElseIf Stage == 0                             ; (never the same tick as a reset: no second tgm)
 		WaitTick()
 	ElseIf !Busy
 		FightTick(now)
@@ -448,8 +454,56 @@ EndEvent
 Function WaitTick()
 	Actor p = Game.GetPlayer()
 	If IsInCombat() || (GetDistance(p) < INTRO_RANGE && HasLOS(p))
-		Begin()
+		If NoGodMode("start")
+			Begin()
+		ElseIf IsInCombat()
+			StopCombat()                          ; no fight while god mode stays on
+		EndIf
 	EndIf
+EndFunction
+
+Bool Function DevMode()
+	{True while the curator's dev plugin (src/FogWoodDev, never shipped) is loaded and its ZFW_DevMode (0x800) is 1, as in
+	 ZFW_ArenaQuest: god mode is left alone (2026-12-29, to film the fight). "set ZFW_DevMode to 0" brings the block back.}
+	If !Game.IsPluginInstalled(DEV_PLUGIN)        ; first: GetFormFromFile on a missing plugin logs an error
+		Return False
+	EndIf
+	GlobalVariable dev = Game.GetFormFromFile(0x800, DEV_PLUGIN) as GlobalVariable
+	Return dev != None && dev.GetValue() >= 1.0
+EndFunction
+
+Bool Function NoGodMode(String asWhy)
+	{Curator 2026-12-08: "remove the ability to TGM from the Zen Boss fight". God mode found on as the fight begins or
+	 on any tick of it is turned off (ConsoleUtil's tgm). False when it stays on (ConsoleUtil missing): no fight then.
+	 Called from his tick only, so two threads never toggle it at once. The curator's dev mode (DevMode) allows it.}
+	If !PO3_SKSEFunctions.GetGodMode()
+		Return True
+	EndIf
+	If DevMode()
+		If asWhy == "start"
+			Debug.Trace("ZNC Zen: god mode allowed (dev mode)")
+		EndIf
+		Return True
+	EndIf
+	ConsoleUtil.ExecuteCommand("tgm")
+	Float waited = 0.0
+	While waited < GOD_OFF_WAIT && PO3_SKSEFunctions.GetGodMode()
+		Utility.Wait(0.1)
+		waited += 0.1
+	EndWhile
+	Bool off = !PO3_SKSEFunctions.GetGodMode()
+	If off
+		Debug.Notification("God mode is disabled during Zen's fight.")
+		Debug.Trace("ZNC Zen: god mode turned off (" + asWhy + ", stage " + Stage + ")")
+		Return True
+	EndIf
+	Float now = Utility.GetCurrentRealTime()
+	If now - GodNoteAt >= GOD_NOTE_GAP || now < GodNoteAt
+		GodNoteAt = now
+		Debug.Notification("Zen will not fight an immortal. Turn god mode off.")
+	EndIf
+	Debug.Trace("ZNC Zen: god mode stays on after tgm (" + asWhy + ", stage " + Stage + "; ConsoleUtil missing?): no fight")
+	Return False
 EndFunction
 
 Function Begin()

@@ -1,0 +1,12 @@
+FormKey: 00086A:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_OilCorrosiveLight
+Time: -1
+Radius: 220
+Color: '#00DDF028'
+Flags:
+- Dynamic
+FalloffExponent: 1
+FOV: 90
+NearClip: 1
+FlickerPeriod: 1
+FadeValue: 1.6

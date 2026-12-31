@@ -1,0 +1,11 @@
+FormKey: 000806:Zenderal - Rage Effects.esp
+EditorID: ZP_SoulrenderSoulArt
+Version2: 2
+ObjectBounds:
+  First: -62, -84, -61
+  Second: 62, 94, 61
+Model:
+  File: Zenderal\Rage\SoulrenderSoul.nif
+  Data: 0x020000000000000000000000
+Type:
+- MagicCasting

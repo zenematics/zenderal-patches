@@ -1,0 +1,54 @@
+FormKey: 000C13:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_FullMoon_Effect
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZP_FullMoonEffect
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CooldownSpell
+      Object: 000C1A:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CooldownEffect
+      Object: 000C1B:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptStringProperty
+      Name: NotReady
+      Data: Full Moon is not ready yet.
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Werewolf
+      Object: 000C14:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptIntProperty
+      Name: Count
+      Data: 3
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PackList
+      Object: 000C17:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SummonArt
+      Object: 107D96:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Howl
+      Object: 000B10:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptFloatProperty
+      Name: BaseHealth
+      Data: 200.0
+    - MutagenObjectType: ScriptFloatProperty
+      Name: HealthPerLevel
+      Data: 10.0
+Name:
+  TargetLanguage: English
+  Value: Full Moon
+Flags:
+- NoMagnitude
+- NoArea
+- HideInUI
+- Painless
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''

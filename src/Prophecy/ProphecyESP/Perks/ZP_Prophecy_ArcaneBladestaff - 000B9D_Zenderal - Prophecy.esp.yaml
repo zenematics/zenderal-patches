@@ -1,0 +1,13 @@
+FormKey: 000B9D:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_ArcaneBladestaff
+Description:
+  TargetLanguage: English
+  Value: 'Grants the Arcane Bladestaff and the "Attune Bladestaff" power. Wielded like a warhammer, the staff casts the element it is attuned to with every swing: bolts on light hits; fireballs, storms, a cloak and a summon on its seven power attacks - paid in Mana, never Stamina. Learn an attunement to give it an element.'
+Name:
+  TargetLanguage: English
+  Value: 'Arcane Bladestaff'
+NumRanks: 1
+Playable: True
+Effects:
+- MutagenObjectType: PerkAbilityEffect
+  Ability: 000B98:Zenderal - Prophecy.esp

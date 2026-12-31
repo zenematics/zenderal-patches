@@ -1,0 +1,26 @@
+FormKey: 000822:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_OilFireProj
+Version2: 3
+ObjectBounds:
+  First: -5, -5, 0
+  Second: 5, 5, 15
+Name:
+  TargetLanguage: English
+  Value: 'Fire Oil'
+Model:
+  File: Zenderal\PerkOverhaul\Oil_Fire.nif
+  Data: 0x020000000000000000000000
+Flags:
+- Explosion
+Type: Missile
+Gravity: 0.7
+Speed: 1000
+Light: 000826:Zenderal - Perk Overhaul.esp
+Range: 60000
+Explosion: 000823:Zenderal - Perk Overhaul.esp
+FadeDuration: 5
+ImpactForce: 1
+CollisionRadius: 0.5
+RelaunchInterval: 0.25
+MuzzleFlashModel: ''
+SoundLevel: 2

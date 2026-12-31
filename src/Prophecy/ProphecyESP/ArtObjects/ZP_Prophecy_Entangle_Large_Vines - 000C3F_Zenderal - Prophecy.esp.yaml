@@ -1,0 +1,10 @@
+FormKey: 000C3F:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Entangle_Large_Vines
+ObjectBounds:
+  First: -80, -83, -19
+  Second: 82, 84, 210
+Model:
+  File: Zenderal\Prophecy\EntangleL.nif
+  Data: 0x020000000000000000000000
+Type:
+- MagicCasting

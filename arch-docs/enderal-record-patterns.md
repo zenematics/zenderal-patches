@@ -428,6 +428,16 @@ plain template (the Penny Ring's `hold_still_package`, a copy of `MQ07a_SC9_Shoo
 `Actor.KeepOffsetFromActor` is no substitute: nothing in Skyrim's or Enderal's scripts calls it, and with an offset
 angle of 180 it stood the kept actor 95 degrees off (same test).
 
+## Nearby combat stands NPCs up to watch: `ObserveCombatBehavior` (2026-12-08)
+
+The package interrupt flag `ObserveCombatBehavior` (Spriggit `InteruptFlags`, CommonLib's `kObserveCombatBehaviour`,
+`1 << 2`) lets the engine pull an NPC off its package to stand and watch a fight between others nearby. Every default
+package carries it, `_DefaultSitLinkedRef 0DD723` and `_DefaultSandboxEditorLocation256 09361E` included. A seated
+NPC near a staged fight therefore gets up in the middle of its dialogue: the Pathless Hand's Ostric and Halfcrown in
+their booth while the Penny Ring's bouts ran as real combat (2026-12-08). An NPC that must stay put near a fight gets
+a copy of its package without that one flag (`no_spectate()`, `PH_CastSit` / `PH_CastSandbox`; the Fog Wood's
+`ZFW_DakeyrasSit` dropped it too). Leave it on the spectators that are meant to watch. Unverified in game.
+
 ## A "silent" NPC: check the voice file names before the conditions (2026-11-21)
 
 **Retracted:** this entry first said `GetIsID` fails on a Traits-templated speaker (the Pathless Hand's Tilda, Odo
@@ -472,7 +482,13 @@ low energy ([`patches/PathlessHand.md`](patches/PathlessHand.md), the Penny Ring
 sandbox Wexley's talk opened at the first activation (`IsInDialogueWithPlayer` True), where 13 activations on
 `HoldPositionWithTravel16` had opened nothing. Related: a start-game quest's dialogue is listed in `SEQ/<plugin>.seq` (FormIDs with the plugin's own master
 index, as xEdit's *Create SEQ File* writes); our plugins shipped none until 2026-11-30 and the hideout's start-game
-dialogue worked anyway, so treat the SEQ as a backstop, not a known cause.
+dialogue worked anyway, so treat the SEQ as a backstop, not a known cause. **The pattern by 2026-12-08:** a brand-new
+plugin's start-game dialogue works (the hideout); a start-game quest with dialogue **added later to a plugin the save
+already has** stays silent: the Penny Ring (2026-11-30), Clockwork Thunder's sale (2026-12-07), and the Unsent's lines
+(quest added 2026-12-06 to a plugin from 11-29; Zen's lines in the same plugin worked only because the curator
+reached him by `coc` from the main menu, a new game). Ship the SEQ with every plugin that has a start-game quest owning
+topics, and for a quest without aliases or state, stop and start it once per save by script as well
+([`patches/Necromancers.md`](patches/Necromancers.md), `common.write_seq` and `KickLore`).
 
 ## A vendor faction's `LocationTarget` must link a placed reference (2026-11-29)
 
@@ -511,3 +527,12 @@ up the 1855 is unproven (base + race 55 + 100 levels × 8 fits, but Enderal's `f
 Health in its base value (`PlayerSkills` `Health`), never in the offset, and for a boss whose number matters set it by
 script and log it: `ZNC_ZenScript.FullHealth` measures `GetActorValueMax("Health")` (SKSE) and moves the base by the
 difference with `SetActorValue`. The same likely holds for Magicka/Stamina offsets. Unverified in game.
+
+## A radiant job's item needs a `QuestObject` alias, and every state needs a way out (2026-12-26)
+
+An item a script drops into a chest with `AddItem(form)` is an ordinary item: the player can sell it. The Pathless
+Hand's heirloom job stuck for good that way (its report needed the item, its give-up line only showed before pickup).
+Mark it by exchanging it for a reference forced into an Optional + `QuestObject` alias (`PlaceAtMe`, `ForceRefTo`,
+`AddItem(ref)`; `src/PathlessHand/Scripts/source/PH_JobsQuest.psc` `ProtectHeirloom`), put `VendorNoSale 0FF9FB` on the
+item, and check for each job state that some line is offered both with and without the item. An item that must be
+reverse-pickpocketed cannot be a quest item. Unverified in game.

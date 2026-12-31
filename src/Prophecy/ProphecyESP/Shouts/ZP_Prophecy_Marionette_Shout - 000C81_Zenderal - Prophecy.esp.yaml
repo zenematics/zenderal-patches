@@ -1,0 +1,13 @@
+FormKey: 000C81:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Marionette_Shout
+Name:
+  TargetLanguage: English
+  Value: Marionette
+MenuDisplayObject: 0435A5:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'Something climbs onto an enemy''s back and makes it fight for you. When it is done playing, the souls collect.'
+WordsOfPower:
+- Word: 000C80:Zenderal - Prophecy.esp
+  Spell: 000C84:Zenderal - Prophecy.esp
+  RecoveryTime: 3

@@ -6,7 +6,7 @@ Name:
   Value: 'Smite'
 Description:
   TargetLanguage: English
-  Value: 'Your hits with silver weapons have a 15% chance to call down a pillar of holy light on the target: 40 damage, while beams of light strike the enemies around it for 10 each. Undead take double damage.'
+  Value: 'Your hits with silver weapons have a 15% chance to call down a pillar of holy light on the target: 40 damage, while beams of light strike the enemies around it for 10 each. Undead take double damage. Enemies the light strikes lose half their armor and 25 points of magic resistance for 10 seconds.'
 Conditions:
 - MutagenObjectType: ConditionFloat
   Data:

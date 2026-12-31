@@ -1,0 +1,19 @@
+FormKey: 000BEC:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_CryoGrenade_Spell
+Name:
+  TargetLanguage: English
+  Value: Cryo Grenade
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+Type: Voice
+CastType: FireAndForget
+TargetType: Aimed
+Effects:
+- BaseEffect: 000BED:Zenderal - Prophecy.esp
+  Data:
+    Magnitude: 1
+    Duration: 1

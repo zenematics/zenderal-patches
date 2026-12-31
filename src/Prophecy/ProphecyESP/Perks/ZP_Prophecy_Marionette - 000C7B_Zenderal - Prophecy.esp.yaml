@@ -1,0 +1,16 @@
+FormKey: 000C7B:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Marionette
+Description:
+  TargetLanguage: English
+  Value: 'Grants the "Marionette" talent (200 seconds cooldown): something climbs onto an enemy''s back and makes it fight for you. When it is done playing, the souls collect.'
+Name:
+  TargetLanguage: English
+  Value: 'Marionette'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000C77:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

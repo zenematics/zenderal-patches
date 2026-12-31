@@ -189,6 +189,15 @@ and every animation event and tick of the same script queued behind it: a punch 
 was handled at :00, and the log came in 3 s bursts. Put a `Utility.Wait` in every loop that runs for longer than
 a moment, as `PH_RingQuest.OnRingFace` now does ([`patches/PathlessHand.md`](../patches/PathlessHand.md)).
 
+## `SetPosition` / `SetAngle` in `OnLoad` reloads the 3D, which fires `OnLoad` again (2026-12-08) **[verified]**
+
+Moving a loaded reference with `SetPosition`, `SetAngle` or `MoveTo` resets its 3D: the engine sends `OnUnload` and
+`OnLoad` again. An `OnLoad` that always moves its own reference therefore never ends. The Unsent's broken ritual
+circle laid its body down from `OnLoad` (`ZNC_RitualScript.Lie(False)`) and queued 3,300 to 4,800 `OnLoad` stacks per
+session in the curator's Papyrus logs ("Suspended stack count is over our warning threshold"), whenever its cell was
+loaded, slowing every script in the game. Move from `OnLoad` only when the reference is not already where it should be
+(`LiesAt` in [`patches/Necromancers.md`](../patches/Necromancers.md): 2 units, 2°), or from a later event.
+
 ## A `Sound` is a SOUN (sound marker), never an SNDR (sound descriptor) (2026-12-06)
 
 `Game.GetFormFromFile(<id>, ...) as Sound` on a **SoundDescriptor** (SNDR, `reference/.../SoundDescriptors/`) is

@@ -1,0 +1,16 @@
+FormKey: 000896:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_OilShockItem
+ObjectBounds:
+  First: -5, -5, 0
+  Second: 5, 5, 15
+Name:
+  TargetLanguage: English
+  Value: 'Shock Oil'
+Model:
+  File: Zenderal\PerkOverhaul\Oil_Shock.nif
+PickUpSound: 03EDBD:Skyrim.esm
+PutDownSound: 03EDC0:Skyrim.esm
+Keywords:
+- 08CDED:Skyrim.esm
+Value: 12
+Weight: 0.2

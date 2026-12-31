@@ -1,0 +1,35 @@
+FormKey: 000865:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_OilCorrosiveThrowME
+Version2: 1
+Name:
+  TargetLanguage: English
+  Value: 'Corrosive Oil'
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- NoHitEvent
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- Painless
+- NoHitEffect
+- NoDeathDispel
+BaseCost: 2.3
+MagicSkill: Destruction
+MinimumSkillLevel: 50
+SpellmakingArea: 15
+SpellmakingCastingTime: 0.5
+Archetype:
+  MutagenObjectType: MagicEffectSummonCreatureArchetype
+Projectile: 000866:Zenderal - Perk Overhaul.esp
+CastType: FireAndForget
+TargetType: Aimed
+ImpactData: 02FD65:Skyrim.esm
+SkillUsageMultiplier: 0.5
+DualCastScale: 1.1
+CastingSoundLevel: Silent
+Sounds:
+- Type: Release
+  Sound: 0C06D1:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''

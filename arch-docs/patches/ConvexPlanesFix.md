@@ -14,6 +14,9 @@ Ark bank vault crash (`EXCEPTION_STACK_OVERFLOW` at `SkyrimSE.exe+07E98BB`, ID 4
 - **Ships:** *(no plugin — 29 generated meshes, MO2 mod `Zenderal - Convex Planes Fix`)*
 - **FormID block:** _(none)_
 
+- **Rerun due (2026-12-27):** a dry run finds 38 meshes, 29 are installed. Missing: the 8 Relentless sword meshes in Patch
+  Collection and `ironcrown_go.nif` (Pretty Enderal Armory). Waiting on the PG Patcher run for `TextureSwapFixes`.
+
 ## What it does
 
 **Stops the Ark bank vault crash.** Some third-party meshes ship convex collision hulls whose plane

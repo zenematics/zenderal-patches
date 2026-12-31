@@ -1,0 +1,23 @@
+FormKey: 000BFD:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_FullMoon
+Description:
+  TargetLanguage: English
+  Value: 'Grants the "Full Moon" talent (300 seconds cooldown): 3 werewolves answer your howl and fight for you for 60 seconds.'
+Name:
+  TargetLanguage: English
+  Value: 'Full Moon'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000A8D:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000B06:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

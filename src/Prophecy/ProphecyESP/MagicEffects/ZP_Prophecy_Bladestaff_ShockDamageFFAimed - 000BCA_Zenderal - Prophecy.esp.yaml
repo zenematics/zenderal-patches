@@ -1,0 +1,74 @@
+FormKey: 000BCA:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Bladestaff_ShockDamageFFAimed
+Version2: 7
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: Lightning Bolt
+  - Language: Chinese
+    String: 闪电箭
+  - Language: Korean
+    String: 전격 화살
+MenuDisplayObject: 0435A5:Skyrim.esm
+Keywords:
+- 01CEAF:Skyrim.esm
+- 015C2E:Skyrim.esm
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1.5
+MagicSkill: Destruction
+ResistValue: ResistShock
+CastingLight: 057C68:Skyrim.esm
+TaperWeight: 0.01
+HitShader: 057C67:Skyrim.esm
+SpellmakingCastingTime: 0.5
+TaperDuration: 0.1
+SecondActorValueWeight: 0.5
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+  Type: DualValueModifier
+Projectile: 0A9D92:Skyrim.esm
+CastType: FireAndForget
+TargetType: Aimed
+SecondActorValue: Magicka
+CastingArt: 058E9B:Skyrim.esm
+ImpactData: 059ED9:Skyrim.esm
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Sounds:
+- Type: Release
+  Sound: 03F206:Skyrim.esm
+- Sound: 03F208:Skyrim.esm
+- Type: Charge
+  Sound: 03F20C:Skyrim.esm
+- Type: Ready
+  Sound: 03F1F0:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: A bolt of lightning that does <mag> of shock damage and half as much of Mana damage.
+  - Language: German
+    String: Lagerhauseinrichtung
+  - Language: Spanish
+    String: Mobiliario de almacén
+  - Language: Italian
+    String: Mobili del magazzino
+  - Language: Polish
+    String: Meble w magazynie
+  - Language: Russian
+    String: Warehouse Furniture
+  - Language: French
+    String: Mobilier de l'entrepôt
+  - Language: Japanese
+    String: 倉庫の家具
+  - Language: Chinese
+    String: 释放一道闪电，对生命造成<mag>点闪电伤害，并减损伤害值一半的魔法值。
+  - Language: Korean
+    String: 체력에 <mag>의 전격 피해를 입히고 마나에는 절반의 피해를 주는 전격탄을 발사합니다.

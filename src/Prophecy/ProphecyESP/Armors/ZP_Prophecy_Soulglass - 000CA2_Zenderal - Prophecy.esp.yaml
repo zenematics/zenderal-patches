@@ -1,0 +1,25 @@
+FormKey: 000CA2:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Soulglass
+ObjectBounds:
+  First: -5, -5, -5
+  Second: 5, 5, 5
+Name:
+  TargetLanguage: English
+  Value: Soulglass
+WorldModel:
+  Male:
+    Model:
+      File: meshes\zenderal\prophecy\orb\soulglass.nif
+      Data: 0x020000000000000000000000
+BodyTemplate:
+  FirstPersonFlags:
+  - 0x40000
+  ArmorType: Clothing
+Race: 013749:Skyrim.esm
+Keywords:
+- 000C73:Zenderal - Prophecy.esp
+Description:
+  TargetLanguage: English
+  Value: A sigil stone of black glass. Worn, it floats over your open left hand and answers every cast with the souls it keeps.
+Value: 900
+Weight: 1

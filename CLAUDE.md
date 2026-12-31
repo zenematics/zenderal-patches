@@ -307,6 +307,7 @@ Each of these cost a full debugging cycle. The full text, grouped the same way, 
   NAVM needs a NAVI entry. Each fails silently or crashes.
 - Saves keep `Auto` property values and placed-ref positions: rename the property, give the ref a new FormID.
 - `PlaceAtMe(form, 1, True, True)` places the thing disabled.
+- Dialogue added to a start-game quest of a plugin the save already has needs `SEQ/<plugin>.seq`.
 - Enderal's cell EditorIDs are German (Riverville = `Flusshaim*`, Ark = `CapitalCity*`).
 - Porting a Skyrim mod: use the **`skyrim-to-enderal-porter`** subagent first, then **`enderal-magic-porter`** for magic.
 
@@ -316,6 +317,7 @@ Each of these cost a full debugging cycle. The full text, grouped the same way, 
 - A `.pex` string over ~4 KB (docstrings count) crashes at load. A `Sound` is a SOUN, never an SNDR.
 - Never `Delete()` an actor that was just fighting: disable it now, delete it 20 s later.
 - `OnHit`'s `akWeapon` is a `Spell` on combat-framework hits.
+- Moving a loaded ref fires its `OnLoad` again: an `OnLoad` that moves its own ref must check first.
 
 **[NPCs, AI and world placement](arch-docs/workspace/traps.md#npcs-ai-and-world-placement)**
 - An NPC on a `HoldPosition` package neither travels nor can be talked to.

@@ -1,0 +1,10 @@
+FormKey: 000C6D:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_SorcerersWand
+Description:
+  TargetLanguage: English
+  Value: 'Grants a wand, the Sorcery tree''s second implement beside the Arcane Bladestaff - learn either or both. Wielded like a sword in the right hand, a spell free in the left, it casts with every strike: Flipendo on light attacks (and restores a little Mana), Stupefy on a standing power attack, a shockwave out of a sprint. Its elements are talents of their own: hold a direction while power attacking to cast that element, hold the attack to charge it.'
+Name:
+  TargetLanguage: English
+  Value: 'Sorcerer''s Wand'
+NumRanks: 1
+Playable: True

@@ -1,0 +1,26 @@
+FormKey: 000802:Zenderal - Rage Effects.esp
+EditorID: ZP_BloodletterVFX_LeftMGEF
+Name:
+  TargetLanguage: English
+  Value: VFX
+MenuDisplayObject: 0008CF:KittyClass_DarkWarrior.esp
+Keywords:
+- 001491:KittyClass_DarkWarrior.esp
+Flags:
+- HideInUI
+- PowerAffectsMagnitude
+- Painless
+MagicSkill: Destruction
+SpellmakingCastingTime: 0.5
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+Projectile: 000800:Zenderal - Rage Effects.esp
+CastType: FireAndForget
+TargetType: Aimed
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''

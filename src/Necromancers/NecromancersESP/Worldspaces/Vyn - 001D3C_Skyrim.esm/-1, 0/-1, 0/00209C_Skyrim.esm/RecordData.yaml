@@ -48,7 +48,7 @@ Location: 066859:Skyrim.esm
 Temporary:
 - MutagenObjectType: PlacedNpc
   FormKey: 000BC4:Zenderal - Necromancers.esp
-  Base: 000901:Zenderal - Necromancers.esp
+  Base: 000900:Zenderal - Necromancers.esp
   LinkedReferences:
   - KeywordOrReference: 000E00:Zenderal - Necromancers.esp
     Reference: 000D77:Zenderal - Necromancers.esp
@@ -57,7 +57,7 @@ Temporary:
     Rotation: 0, 0, 4.0305
 - MutagenObjectType: PlacedNpc
   FormKey: 000BC5:Zenderal - Necromancers.esp
-  Base: 000902:Zenderal - Necromancers.esp
+  Base: 000901:Zenderal - Necromancers.esp
   LinkedReferences:
   - KeywordOrReference: 000E00:Zenderal - Necromancers.esp
     Reference: 000D77:Zenderal - Necromancers.esp
@@ -66,13 +66,13 @@ Temporary:
     Rotation: 0, 0, 3.3504
 - MutagenObjectType: PlacedNpc
   FormKey: 000BC6:Zenderal - Necromancers.esp
-  Base: 00091A:Zenderal - Necromancers.esp
+  Base: 00091B:Zenderal - Necromancers.esp
   Placement:
     Position: -22324.1, 25984.5, 1850.9
     Rotation: 0, 0, 1.4134
 - MutagenObjectType: PlacedNpc
   FormKey: 000BC7:Zenderal - Necromancers.esp
-  Base: 00091B:Zenderal - Necromancers.esp
+  Base: 000918:Zenderal - Necromancers.esp
   Placement:
     Position: -22214.7, 25794.6, 1869.8
     Rotation: 0, 0, 0.592
@@ -98,8 +98,8 @@ Temporary:
   FormKey: 000F93:Zenderal - Necromancers.esp
   Base: 000E8B:Zenderal - Necromancers.esp
   Placement:
-    Position: -22058.7, 26026.7, 1855.8
-    Rotation: -0.0037, -0.0284, 4.5701
+    Position: -22058.7, 26026.7, 1849.2
+    Rotation: 0.0202, -0.0681, 4.5709
 - MutagenObjectType: PlacedObject
   FormKey: 000BCB:Zenderal - Necromancers.esp
   Base: 000E84:Zenderal - Necromancers.esp
@@ -186,7 +186,9 @@ Temporary:
     Rotation: -0.0085, -0.0528, 2.4755
 - MutagenObjectType: PlacedObject
   FormKey: 000BD5:Zenderal - Necromancers.esp
-  Base: 14DA95:Skyrim.esm
+  Base: 000E0E:Zenderal - Necromancers.esp
+  LinkedReferences:
+  - Reference: 000D77:Zenderal - Necromancers.esp
   Placement:
     Position: -21781.5, 26066.3, 1853.6
     Rotation: 0.0, 0.0, 4.5703

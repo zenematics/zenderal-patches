@@ -1,0 +1,21 @@
+FormKey: 000C47:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Tornado
+Name:
+  TargetLanguage: English
+  Value: Tornado
+MenuDisplayObject: 000879:Aero.esl
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+BaseCost: 97
+HalfCostPerk: 0C44C1:Skyrim.esm
+Flags:
+- ManualCostCalc
+ChargeTime: 1.0
+CastType: FireAndForget
+TargetType: Self
+Effects:
+- BaseEffect: 000C48:Zenderal - Prophecy.esp
+  Data:
+    Duration: 12

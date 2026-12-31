@@ -1,0 +1,16 @@
+FormKey: 000C7E:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_ProcessionoftheDead
+Description:
+  TargetLanguage: English
+  Value: 'Grants the "Procession of the Dead" talent (200 seconds cooldown): a tide of souls rises before you and sweeps everything away. It leaves them ravenous.'
+Name:
+  TargetLanguage: English
+  Value: 'Procession of the Dead'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000C78:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

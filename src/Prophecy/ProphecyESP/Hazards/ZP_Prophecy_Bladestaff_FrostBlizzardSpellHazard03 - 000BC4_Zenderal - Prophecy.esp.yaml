@@ -1,0 +1,17 @@
+FormKey: 000BC4:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Bladestaff_FrostBlizzardSpellHazard03
+Version2: 6
+ObjectBounds:
+  First: -990, -990, -507
+  Second: 990, 990, 657
+Model:
+  File: Magic\BlizzardHazard.nif
+  Data: 0x0200000006000000000000007E0FC2FF6464730038973CEA62541B9A64647300582C5533C5350FE56464730038973CEA10A8EAB16464730038973CEA62857DD26464730038973CEA35FC8B236464730038973CEA
+Radius: 40
+Lifetime: 40
+TargetInterval: 0.5
+Flags:
+- InheritDurationFromSpawnSpell
+- InheritRadiusFromSpawnSpell
+Spell: 000BC5:Zenderal - Prophecy.esp
+Sound: 01995C:Skyrim.esm

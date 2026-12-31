@@ -1,0 +1,75 @@
+FormKey: 00088E:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_ConcoctionPicker
+Description:
+  TargetLanguage: English
+  Value: 'Which concoction do you want to throw?   Fire: %.0f   Ice: %.0f   Shock: %.0f   Poison: %.0f   Corrosive: %.0f   Silver: %.0f'
+Name:
+  TargetLanguage: English
+  Value: 'Concoctions'
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: 'Fire'
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    CompareOperator: GreaterThanOrEqualTo
+    Data:
+      MutagenObjectType: GetItemCountConditionData
+      ItemOrList: 000892:Zenderal - Perk Overhaul.esp
+    ComparisonValue: 1
+- Text:
+    TargetLanguage: English
+    Value: 'Ice'
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    CompareOperator: GreaterThanOrEqualTo
+    Data:
+      MutagenObjectType: GetItemCountConditionData
+      ItemOrList: 000894:Zenderal - Perk Overhaul.esp
+    ComparisonValue: 1
+- Text:
+    TargetLanguage: English
+    Value: 'Shock'
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    CompareOperator: GreaterThanOrEqualTo
+    Data:
+      MutagenObjectType: GetItemCountConditionData
+      ItemOrList: 000896:Zenderal - Perk Overhaul.esp
+    ComparisonValue: 1
+- Text:
+    TargetLanguage: English
+    Value: 'Poison'
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    CompareOperator: GreaterThanOrEqualTo
+    Data:
+      MutagenObjectType: GetItemCountConditionData
+      ItemOrList: 000898:Zenderal - Perk Overhaul.esp
+    ComparisonValue: 1
+- Text:
+    TargetLanguage: English
+    Value: 'Corrosive'
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    CompareOperator: GreaterThanOrEqualTo
+    Data:
+      MutagenObjectType: GetItemCountConditionData
+      ItemOrList: 00089A:Zenderal - Perk Overhaul.esp
+    ComparisonValue: 1
+- Text:
+    TargetLanguage: English
+    Value: 'Silver'
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    CompareOperator: GreaterThanOrEqualTo
+    Data:
+      MutagenObjectType: GetItemCountConditionData
+      ItemOrList: 00089C:Zenderal - Perk Overhaul.esp
+    ComparisonValue: 1
+- Text:
+    TargetLanguage: English
+    Value: 'Cancel'

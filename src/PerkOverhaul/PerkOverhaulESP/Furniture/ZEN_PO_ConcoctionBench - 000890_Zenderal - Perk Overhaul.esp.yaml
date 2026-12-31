@@ -1,0 +1,24 @@
+FormKey: 000890:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_ConcoctionBench
+Version2: 1
+ObjectBounds:
+  First: -229, -149, -34
+  Second: 212, 305, 254
+Name:
+  TargetLanguage: English
+  Value: 'Concoctions'
+Model:
+  File: Furniture\SmelterMarker.nif
+  Data: 0x020000000000000000000000
+Keywords:
+- 06E9C7:Skyrim.esm
+- 09C6C3:Skyrim.esm
+- 0FD0E1:Skyrim.esm
+- 00088F:Zenderal - Perk Overhaul.esp
+PNAM: 0x00000000
+Flags:
+- IgnoredBySandbox
+InteractionKeyword: 013794:Skyrim.esm
+WorkbenchData:
+  BenchType: CreateObject
+  UsesSkill: 255

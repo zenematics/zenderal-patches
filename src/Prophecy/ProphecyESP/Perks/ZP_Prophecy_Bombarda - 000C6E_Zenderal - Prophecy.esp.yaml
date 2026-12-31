@@ -1,0 +1,16 @@
+FormKey: 000C6E:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Bombarda
+Description:
+  TargetLanguage: English
+  Value: 'The wand learns flame (hold LEFT while power attacking): Bombarda, an exploding bolt; charged, Bombarda Maxima; fully charged, Incendio Ardere, a storm of fire on every enemy around you.'
+Name:
+  TargetLanguage: English
+  Value: 'Bombarda'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000C6D:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

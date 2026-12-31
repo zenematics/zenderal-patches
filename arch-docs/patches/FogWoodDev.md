@@ -8,7 +8,7 @@
 - **Ships:** `Zenderal - Fog Wood Dev.esp` (MO2 mod `Zenderal - Fog Wood Dev (testing)`, Wabbajack Ignore)
 - **Block:** `0x800`
 
-**The curator's personal plugin, never shipped** (2026-11-20): one GLOB `ZFW_DevMode` = 1. While it is loaded, the Fog Wood script's `DevMode()` lets the console stay open during a run and god mode pass (`Immortal()` = god mode and no dev mode, at the dialogue global, the stone, `RogueTake`, the tick). `tools/01-deploy.py --enable` builds, deploys, adds the Ignore rule and ticks it in Ultra. Unverified in game
+**The curator's personal plugin, never shipped** (2026-11-20): one GLOB `ZFW_DevMode` = 1. While it is loaded, the Fog Wood script's `DevMode()` lets the console stay open during a run and god mode pass (`Immortal()` = god mode and no dev mode, at the dialogue global, the stone, `RogueTake`, the tick). `tools/01-deploy.py --enable` builds, deploys, adds the Ignore rule and ticks it in Ultra. Since 2026-12-29 it also lets god mode pass in **Zen's fight** (`ZNC_ZenScript.DevMode`, same global). Unverified in game
 
 - **Source:** `src/FogWoodDev/` (one hand-written GLOB; `tools/01-deploy.py` builds and deploys)
 - **Ships:** nothing. **The curator's personal plugin, never in the list:** `Zenderal - Fog Wood Dev.esp` (ESL, HEDR 1.7,
@@ -34,7 +34,8 @@ what players get. The arena script's `DevMode()` is true while this plugin is lo
 - `StartRun` logs `ZFW: dev mode (...)` and shows the notification *Fog Wood dev mode: console and god mode allowed*.
 
 `set ZFW_DevMode to 0` in the console turns the restrictions back on with the plugin still loaded; `set ZFW_DevMode to 1`
-lifts them again. Nothing else reads the global.
+lifts them again. One other script reads the global: Zen's fight (`ZNC_ZenScript.DevMode`, 2026-12-29, for filming), whose
+`NoGodMode` otherwise turns god mode off as the fight begins and on every tick ([Necromancers](Necromancers.md), No god mode).
 
 Why a plugin, not an overriding `.pex`: a same-named copy of the arena script would go stale with every arena change
 (it changed daily in November 2026), while a presence check never does. Why `IsPluginInstalled` first:

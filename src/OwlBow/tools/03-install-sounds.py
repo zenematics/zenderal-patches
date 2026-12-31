@@ -4,7 +4,7 @@ Zenderal - Patch Collection (neither the sources nor the wavs are committed). ZP
   sound/fx/Zenderal/OwlBow/SnowveilReleaseHoot.wav <- "Owl in Forest 02.wav", its SECOND hoot only, over the bow's
         own shot ("part of the shot sound ... subtle"); since 2026-11-17 only on every 5th shot, the guaranteed crit. Measured (40 ms frames): hoot 1 at 0.04-0.29 s
         (~1100 Hz), hoot 2 from 0.30 s, falling 1025 -> 800 Hz, loudest 0.6-0.8 s, gone by ~2 s. Cut at OWL_SKIP
-        (20 ms fade in), OWL_GAIN_DB quieter.
+        (20 ms fade in), OWL_GAIN_DB quieter (-6 dB since 2026-12-08).
   sound/fx/Zenderal/OwlBow/SnowveilDrawAir1..3.wav <- "MA_CineTransitions_DeepLongAirTransition4_001..003.wav", one per
         draw in turn ("alternate between these 3, don't play them at the same time"). Each is a long air swell (peak
         3.0 / 2.0 / 1.9 s in, 100 ms RMS; 7.6-8.6 s long). Started on arrowAttach and cut so its peak lands DRAW_TIME
@@ -35,7 +35,7 @@ import numpy as np
 MODS = 'E:/Zenderal/mods'
 TARGET = 'Zenderal - Patch Collection'
 OUT_DIR = 'sound/fx/Zenderal/OwlBow'
-OWL_OUT, OWL_SKIP, OWL_GAIN_DB = 'SnowveilReleaseHoot.wav', 0.29, -12.0
+OWL_OUT, OWL_SKIP, OWL_GAIN_DB = 'SnowveilReleaseHoot.wav', 0.29, -6.0   # was -12 until 2026-12-08 (curator: twice as loud)
 AIR_OUT = 'SnowveilDrawAir%d.wav'
 DRAW_TIME = 0.91            # s from arrowAttach to BowDrawn (fully drawn), measured
 AIR_AFTER, AIR_FADE = 2.5, 1.2

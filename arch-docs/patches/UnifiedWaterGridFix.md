@@ -8,7 +8,7 @@
 - **Ships:** `ZenUnifiedWaterGrid.dll`
 - **Block:** none
 
-Unified Water's chunk lookup assumes LOD grids start at multiples of the chunk size (Tamriel); Vyn's starts at −69, −55 (`vyn.lod`), so each chunk got another chunk's tiles: water popped with the camera and strips at LOD borders. Detours-chained after Unified Water's `BGSTerrainBlock::Attach` hook, rebuilds misaligned chunks' tiles from Unified Water's own cache on the real cells (registered like Bottled Shaders' own code). **1.4.0 builds the tiles without the Depth flag `0x4`**: with it, whole tiles read zero thickness and showed only the seabed (cause in Bottled Shaders unknown). **1.5.0 hides a coarse chunk's tiles in quarters a finer chunk covers** (Unified Water moves the water off the terrain node, so the game no longer does; they fought the real water near the player); tiles never cross a quarter; also hooks `BGSTerrainBlock::Detach`. **1.5.1** (2026-11-09) ports Bottled Shaders 1.0.27's tile-registration race fix; live copy in Patch Collection. **Under 1.0.27 the Detours commit FAILED (log), so 1.5.1 never ran; 1.5.2 (2026-11-10) falls back to redirecting Unified Water's entry jump through an SKSE trampoline — check `ZenUnifiedWaterGrid.log` says `ok` after every Bottled update.** Needs Vyn Full Extend. Verified in game (1.5.1/1.5.2 unverified)
+Unified Water's chunk lookup assumes LOD grids start at multiples of the chunk size (Tamriel); Vyn's starts at −69, −55 (`vyn.lod`), so each chunk got another chunk's tiles: water popped with the camera and strips at LOD borders. Detours-chained after Unified Water's `BGSTerrainBlock::Attach` hook, rebuilds misaligned chunks' tiles from Unified Water's own cache on the real cells (registered like Bottled Shaders' own code). **1.4.0 builds the tiles without the Depth flag `0x4`**: with it, whole tiles read zero thickness and showed only the seabed (cause in Bottled Shaders unknown). **1.5.0 hides a coarse chunk's tiles in quarters a finer chunk covers** (Unified Water moves the water off the terrain node, so the game no longer does; they fought the real water near the player); tiles never cross a quarter; also hooks `BGSTerrainBlock::Detach`. **1.5.1** (2026-11-09) ports Bottled Shaders 1.0.27's tile-registration race fix; live copy in Patch Collection. **Under 1.0.27 the Detours commit FAILED (log), so 1.5.1 never ran; 1.5.2 (2026-11-10) falls back to redirecting Unified Water's entry jump through an SKSE trampoline — check `ZenUnifiedWaterGrid.log` says `ok` after every Bottled update.** **1.5.3 (2026-12-09): a finer chunk hides coarse tiles only once it has water of its own; a chunk the game attaches without a water node (LOD4 -17,-11) gets a node of ours** (the hole had shown the seabed as a flat sand square over the sea). 1.5.3 crashed in AddWater (plain NiNode, no multibound; and it built water for the LOD32 world-map mesh); **1.5.4** clones a game water node and skips LOD32; **1.5.5 acts on Vyn only** (from 1.5.2, the first build whose hook ran, it also rebuilt the meditation worldspace Akropolis, cells from -2,-1: its floating sheets were back); unverified. **1.6.0 (2026-12-26): the Akropolis sheets are Vyn's lake/river tiles left drawn after the worldspace change (no Akropolis chunk ever attaches; 1.5.5's guess was wrong): every water node the DLL built is hidden while another worldspace is current; `ZenUnifiedWaterGrid.ini` `[Tiles] Depth` (deployed 1 as a trial under Bottled 2.0.9, for the jagged distant shoreline; 0 = 1.4.0's flat tiles if seabed patches return)**; unverified. Needs Vyn Full Extend. Verified in game (1.5.1/1.5.2 unverified)
 
 - **Source:** `src/UnifiedWaterGridFix/` (CommonLibSSE-NG, AE through Address Library, Microsoft Detours; `build.cmd`)
 - **Ships:** `ZenUnifiedWaterGrid.dll` (MO2 mod `Zenderal - Unified Water Grid Fix`)
@@ -178,3 +178,95 @@ The log says which path was taken (`hooked with Detours` / `jump redirected`). U
 **The plugin order had also slipped again** (2026-11-10): in both Ultra and *Ultra - Co-op (testing)*,
 `DynDOLOD.esp` + `Occlusion.esp` loaded after `Zenderal - Vyn Full Extend.esp`. That is the 2026-10-31 slip, see
 [`UnifiedWaterEnderal`](UnifiedWaterEnderal.md): Occlusion's Vyn bounds won.
+
+**1.5.3 (2026-12-09): a square of seabed in the sea.** The curator's recording (south-west coast, Bottled Shaders
+2.0.9) showed a flat sand-coloured rectangle over the sea near the beach, coming and going with the camera. Log of the
+same session: `attach without water node: LOD4 chunk at cell -17,-11`, right after the LOD8 chunk at -21,-15 was
+rebuilt and `coarse tiles hidden under finer chunks: 13`. The game attaches some Vyn chunks with no water node, and
+1.5.0's rule counted every attached finer chunk as cover, so the LOD8 tiles of that quarter were hidden with nothing in
+their place: the hole showed the LOD seabed. (That chunk was also attached ~600 times in one minute at 11:37, cause
+unknown.)
+- A chunk counts as cover only once it has water of its own (tiles built, or no water cells in the cache).
+- A chunk the game attached without a water node gets a plain `NiNode` of ours under Unified Water's root, holding its
+  tiles (registered as usual, LOD4 tiles culled over loaded cells); it is removed on detach, on a re-attach the detach
+  hook missed, and on a worldspace change. Logged once per chunk: `the game gave it no water node`.
+- 1.5.2 kept in `E:/Zenderal-backups/2026-12-09-water-grid-1.5.2/`. Bottled 2.0.9's own registration dropped
+  1.0.27's orphaned-entry cleanup (`Bottle-Compendium` branch); this DLL keeps it. Unverified in game.
+
+**1.5.4 (2026-12-09): 1.5.3 crashed.** Crash 11:46:34 at `SkyrimSE.exe+052BEFF` (ID 32179, the game's
+`TESWaterSystem::AddWater` under Bottled's thunk, `mov rbx, [rax+0x18]` on null), with the DLL's own frames under it.
+The log's last line: `attach without water node: LOD32 chunk at cell -5,9`, which is Enderal's world-map mesh (1.3.1),
+so 1.5.3 built water for the map. The real fault: `AddWater` reads the tile's parent as a `BSMultiBoundNode` with a
+multibound, and 1.5.3's node was a plain `NiNode`. 1.5.4:
+- never builds a node for LOD32;
+- the node is a clone of another chunk's game-made water node (`CloneWaterNode`): its children dropped and its AABB
+  moved onto the chunk's cells (world or node space, judged from the donor's box), logged `own water node from ...`;
+- with no donor yet, it builds nothing and the coarse tiles stay shown (`cover` stays false).
+Unverified in game.
+
+**1.5.5 (2026-12-09): Vyn only.** The meditation worldspace `Akropolis` showed sand-coloured flat sheets floating
+among the ruins again, gone when the player came close (curator's screenshot, "exactly like the unified water thing").
+[`MeditationWaterFix`](MeditationWaterFix.md) still wins all 19 of its records (load-order scan of every active
+plugin), so the data had not changed. What had changed: that fix was verified on 2026-11-09, **while this DLL's hook had
+failed** (the 1.5.1 log above), and from 1.5.2 onward the hook ran. The DLL acted on every worldspace whose chunks are
+not 0-aligned, and Akropolis (cells from −2, −1, no `.lod` file, no terrain LOD) is one, so it rebuilt Akropolis's
+water tiles on a grid it was never built for. 1.5.5 tracks and rebuilds only Vyn's chunks and logs each other
+worldspace once (`Akropolis: not Vyn, left to Unified Water`). The case rests on the dates, not a trace: no
+Akropolis visit is in the current log. 1.5.4 kept in `E:/Zenderal-backups/2026-12-09-unified-water-grid-1.5.4/`.
+Unverified in game.
+
+**1.6.0 (2026-12-26): Vyn's water hidden outside Vyn; Depth switch.** Two curator reports the same day.
+
+*Meditation sheets again* (recording 14:20, grey flat sheets at several heights among Akropolis's ruins). 1.5.5's
+guess was wrong: the log of that session has no line at all while the player was there (not even `Akropolis: not Vyn`),
+so no terrain chunk attaches in Akropolis and this DLL built nothing for it. What it shows instead: Akropolis's cells
+sit on Vyn's cells -2..2, -1..2, and `Vyn_cache.wc` has lake and river tiles there at heights 500, 1280 and 2500 (cells
+-3,0; -4..-1,1..3; 0..3,0..2). Vyn's water nodes stay under Unified Water's LOD water root when the worldspace changes
+(no Detach reaches the hook), and Unified Water hides that root only in interiors (`UpdateWaterLODCull`). The match
+with the hook's history still holds (sheets 11-07 and from 12-09 with the hook running, none on 11-09 with it failed);
+why Unified Water's own wrongly-placed tiles did not show the same way is not known.
+- `SyncWorldspace` (on every `TESCellFullyLoadedEvent`, main thread): each water node this DLL built is app-culled
+  while another worldspace is current and shown again when its own is; `Rebuild` un-culls the node it fills.
+- `CullCoveredQuarters` no longer erases other worldspaces' entries (it skips them), so the nodes can be shown again.
+- `g_attached` is now under a mutex (hooks + sync).
+- Log: `worldspace X: hid N water nodes of other worldspaces, showed M again (T tiles); LOD water root has R nodes, V
+  visible with tiles`. In Akropolis V should be 0; if sheets remain with V > 0, the leftovers are not this DLL's nodes.
+- **1.6.1 (2026-12-31): 1.6.0 removed all distant water in the Sun Temple.** Curator's screenshot from the temple: no
+  sea, no rivers. Log: `worldspace CapitalCityUpperTemple: hid 70 water nodes of other worldspaces ... 0 visible with
+  tiles`. `CapitalCityUpperTemple` (`07BBD0:Skyrim.esm`) is a child of Vyn with `UseLodData`, so Vyn's LOD is what it
+  shows, and 1.6.0 compared the raw worldspace pointer. 1.6.1 compares through `LodWorld()`, which walks up
+  `parentWorld` while `parentUseFlags` has `kUseLODData`. Akropolis has only `UseMapData`, so it still counts as a
+  separate world. Same rule in `CullCoveredQuarters`. Any later per-worldspace test must use `LodWorld()`. Unverified
+  in game.
+
+*Jagged distant shoreline* (screenshots: stepped dark water edge along river banks and beaches, and a cell-shaped
+border where the loaded cells' clear shallows end). That is 1.4.0's cost: tiles without the Depth flag are one flat
+dark sheet cutting through the low-detail terrain LOD. The terrain LOD itself is dense (xLODGen LOD4 chunks ~490 KB).
+- `SKSE/Plugins/ZenUnifiedWaterGrid.ini`, `[Tiles] Depth` (read once at data load; no ini = 0). `1` builds tiles with
+  Unified Water's full `0b10000100`. **Deployed with `Depth=1` as a trial under Bottled Shaders 2.0.9**: if whole
+  tiles show bare seabed again (the 1.0.22 fault), set it back to 0.
+- 1.5.5 kept in `E:/Zenderal-backups/2026-12-26-unified-water-grid-1.5.5/`. Unverified in game.
+- **2026-12-29: still blocky with `Depth=1`** (curator's screenshot; log confirms `Depth = 1`), so the flag is not the
+  cause, and "the terrain LOD is dense" above missed the point. **Measured on the `.btr` files:** of 68,422 LOD4
+  triangle edges that cross sea level, 61,630 have their underwater end below −400, and the commonest exact depth is
+  **−550** (13,562 of a one-in-three sample); 17,647 of those edges are vertical. LOD8 is the same. That is xLODGen's
+  *Optimize Unseen* (`TerrainWaterDeltaLOD4..32=23` in `Plugins.enderalseviewsettings` = the 550 entry, set for all
+  four levels in the 2026-10-21 run): it moves every shallow underwater vertex 550 below the surface, so the shore is
+  a cliff along the 128-unit vertex grid: stair steps, and no shallows for the depth fade. Fix = rerun xLODGen terrain
+  **meshes** for Vyn with Optimize Unseen **off** for LOD4/8/16.
+- **2026-12-31: `Depth=0` tried for one launch, changed nothing, back to `1`.** The curator reported hard-edged
+  sheets on near water under mist (Old Ruin lake, Brownrock Cove cell −18, 2). They are **not** water tiles: the log
+  confirmed `Depth = 0` and the sheets stayed; the console picks the mist ref on a sheet (`FXMistLow01LongHalfVis`
+  `07776E`, refs `0313A1`/`0313A3`), and `disable` on it removes them. The mesh is the game's own
+  (`Skyrim - Meshes0.bsa`, unreplaced) and sound: 3 horizontal sheets + a grid of vertical cards, every open edge
+  at vertex alpha 0, unit normals, falloff 0.906→0.174, `Soft_Effect`. Also ruled out: True Storms' rolling fog
+  (silencing it changed nothing; undone) and the card dipping under water. So the fault is in how Bottled
+  Shaders' `Effect.hlsl` draws this card (it has its own `IS_VOLUMETRIC_FOG` case for exactly this permutation);
+  which feature is **open**: needs a live feature toggle or a frame capture, not another static guess.
+- **Done 2026-12-29** (curator's xLODGen run, meshes only, Vyn Full Extend loaded): 0 shore edges at −550 in the new
+  files, underwater ends now at 0/−8/−16/−24; water node presence identical to the old file in all 1,904 shared
+  chunks; the run also wrote the 96 LOD4 + 16 LOD8 chunks of rows y 125–133 the old meshes lacked (their textures
+  already existed). Installed as MO2 mod **`XLODGen Output Terrain - Shoreline Fix`** (LOD4/8/16 `.btr` only, directly
+  above `XLODGen Output Terrain`, which keeps the textures). The run's 24 LOD32 files are **not** installed: they have
+  no textures and would replace Enderal's own LOD32. Not in any download archive yet, so the Wabbajack compile needs
+  it handled. Unverified in game.

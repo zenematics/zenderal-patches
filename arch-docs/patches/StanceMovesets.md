@@ -288,3 +288,11 @@ mods holding sprint clips.
 - First person untouched. NPCs never get it (perks are the player's), except by faction: see *NPC factions* above.
 - Optional upgrades from the 2026-11-10 shortlist, not downloaded: Valhalla Greatsword, Leviathan II Greatsword MCO
   Moveset, SkyMA 2H Battleaxe & Warhammer, Realistic Halberd Poleaxe — each one more layer in `stance_sources.py`.
+
+## 2026-12-27: idle chain, spell hand and combat Starts
+
+The idle chain blocks missed the 19 `... Combat idle start` submods (they test no Smooth effect), so in a stance their
+Loop was off and the Start replayed forever with a spell in the left hand (`MLh_Idle`, which no stance replaces). They
+are blocked now (103 -> 122 submods), and a Loop carrying [`SmoothMovesetSpellIdle`](SmoothMovesetSpellIdle.md)'s
+condition stays on for the spell hand. **Rerun `tools/01` after any change to a Smooth Moveset config in Patch
+Collection: the overlays are full copies and win over it.** Unverified in game.

@@ -1,0 +1,13 @@
+FormKey: 1311F4:Skyrim.esm
+EditorID: _00E_UniqueIceHammer
+ObjectBounds:
+  First: -13, -43, -4
+  Second: 18, 41, 4
+Model:
+  File: Weapons\Steel\1stPersonSteelWarhammer.nif
+  Data: 0x020000000000000000000000
+  AlternateTextures:
+  - Name: 1stPersonSteelWarhammer:0
+    NewTexture: 10D821:Skyrim.esm
+MaxAngle: 90
+Unused: 0x000000

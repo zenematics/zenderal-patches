@@ -1,0 +1,23 @@
+FormKey: 000C28:Zenderal - Prophecy Armor Sets.esp
+EditorID: ZPS_Temper_DustPitBrawler_Wraps
+Version2: 1
+Items:
+- Item:
+    Item: 13CAEF:Skyrim.esm
+    Count: 3
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: NotEqualTo
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: EPTemperingItemIsEnchantedConditionData
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 05218E:Skyrim.esm
+  ComparisonValue: 1
+CreatedObject: 0009D1:Zenderal - Prophecy Armor Sets.esp
+WorkbenchKeyword: 0ADB78:Skyrim.esm
+CreatedObjectCount: 1

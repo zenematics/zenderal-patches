@@ -1,0 +1,16 @@
+FormKey: 000BDD:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_SilentMender
+Description:
+  TargetLanguage: English
+  Value: 'Your Utility Droid never fights: it does not attack or stagger enemies, and they never detect it. It heals you twice as much, every 2 seconds. You can learn only one of Silent Mender and Juggernaut Chassis.'
+Name:
+  TargetLanguage: English
+  Value: 'Silent Mender'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 00081C:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

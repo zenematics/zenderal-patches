@@ -78,7 +78,7 @@ FREEZE_EFFECT = '000811'
 FREEZE_CHANCE = 25
 FREEZE_SECONDS = 4
 BOSS_KEYWORD = '090CA9'          # ActorTypeBoss (reference/base/Skyrim/Keywords)
-TIME_STOP = (0.25, 3)            # Gelida Tempore: SlowTime magnitude, seconds (was 0.01 x 10; Quick Reflexes is 0.15 x 1)
+TIME_STOP = (0.25, 6)            # Gelida Tempore: SlowTime magnitude, seconds (was 0.01 x 10; Quick Reflexes is 0.15 x 1; 3 s until 2026-12-30: the curator could not tell it ran - now Fan the Hammer's 6 s)
 REFLECT_SECONDS = 5              # Protego: was 12
 # 23:55 (curator: the full charges "do a little too much damage out of the box, nerf them by 40%, curve them to be better at
 # higher Elementalism"): the damage spells the full-charge scripts and hazard cast - not the cast spells the DLL already

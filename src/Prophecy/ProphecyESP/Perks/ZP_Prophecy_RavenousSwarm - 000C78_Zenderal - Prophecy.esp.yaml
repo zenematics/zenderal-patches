@@ -1,0 +1,16 @@
+FormKey: 000C78:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_RavenousSwarm
+Description:
+  TargetLanguage: English
+  Value: 'Grants Ravenous Swarm, a spell for your right hand cast only while Soulglass is in your left: starving souls hunt your enemies on their own for 8 seconds, longer for every kill. When their victim dies, they leap to the next.'
+Name:
+  TargetLanguage: English
+  Value: 'Ravenous Swarm'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000C79:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

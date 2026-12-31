@@ -8,7 +8,7 @@
 - **Ships:** `Zenderal - Unresolved References Cleanup.esp`
 - **Block:** none
 
-Removes 1192 refs to forms nothing defines (Skyrim/DLC leftovers in ported mods: Apocalypse, Kittytails' packs, Dynamic Impact, Deflection, AOS…) from 511 winning records (2026-11-11; conditions deliberately left alone: a condition on a missing form is false, dropping it would make it true), so xEdit/DynDOLOD load clean. **Load LAST; regenerate (tools 00a→00b→01) when a winning plugin changes.** Generated
+**Its copy of a winning record outlives every later patch of ours (loads last): when a Zenderal plugin overrides a record it carries, fix its YAML too or regenerate** (Heavenfall's DoT `000816`, 2026-12-08: our hit-art override lost to it for a whole day). Removes 1192 refs to forms nothing defines (Skyrim/DLC leftovers in ported mods: Apocalypse, Kittytails' packs, Dynamic Impact, Deflection, AOS…) from 511 winning records (2026-11-11; conditions deliberately left alone: a condition on a missing form is false, dropping it would make it true), so xEdit/DynDOLOD load clean. **Load LAST; regenerate (tools 00a→00b→01) when a winning plugin changes.** Generated
 
 - **Source:** `src/UnresolvedRefsCleanup/` (generated: `tools/00a-serialize-all.py` → `00b-find-unresolved.py` → `01-build-unresolved-cleanup.py`)
 - **Ships:** `Zenderal - Unresolved References Cleanup.esp` (ESL), loaded **last**

@@ -1,0 +1,68 @@
+FormKey: 00088B:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_ConcoctionsQuest
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZEN_PO_ConcoctionsSC
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerRef
+      Object: 000014:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Experimenter
+      Object: 069D16:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ThrowPower
+      Object: 00088C:Zenderal - Perk Overhaul.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Picker
+      Object: 00088E:Zenderal - Perk Overhaul.esp
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: Vials
+      Objects:
+      - Name: ''
+        Object: 000892:Zenderal - Perk Overhaul.esp
+      - Name: ''
+        Object: 000894:Zenderal - Perk Overhaul.esp
+      - Name: ''
+        Object: 000896:Zenderal - Perk Overhaul.esp
+      - Name: ''
+        Object: 000898:Zenderal - Perk Overhaul.esp
+      - Name: ''
+        Object: 00089A:Zenderal - Perk Overhaul.esp
+      - Name: ''
+        Object: 00089C:Zenderal - Perk Overhaul.esp
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: Throws
+      Objects:
+      - Name: ''
+        Object: 000820:Zenderal - Perk Overhaul.esp
+      - Name: ''
+        Object: 000831:Zenderal - Perk Overhaul.esp
+      - Name: ''
+        Object: 000842:Zenderal - Perk Overhaul.esp
+      - Name: ''
+        Object: 000853:Zenderal - Perk Overhaul.esp
+      - Name: ''
+        Object: 000864:Zenderal - Perk Overhaul.esp
+      - Name: ''
+        Object: 000875:Zenderal - Perk Overhaul.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MeditationLocation
+      Object: 05BD1F:Skyrim.esm
+  FileName: ''
+  Aliases:
+  - Property:
+      Name: ''
+      Object: 00088B:Zenderal - Perk Overhaul.esp
+      Alias: 0
+    Scripts:
+    - Name: ZEN_PO_ConcoctionsPlayerSC
+Flags:
+- StartGameEnabled
+Priority: 20
+NextAliasID: 1
+Aliases:
+- Name: Player
+  Flags: []
+  ForcedReference: 000014:Skyrim.esm
+  VoiceTypes: Null

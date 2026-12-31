@@ -1,0 +1,16 @@
+FormKey: 000CB1:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_SoulReap
+Description:
+  TargetLanguage: English
+  Value: 'Grants Soul Reap, a spell for your right hand cast only while Soulglass is in your left: tears the soul out of a weakened enemy. A soul still strong snaps back, and it hurts.'
+Name:
+  TargetLanguage: English
+  Value: 'Soul Reap'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000C78:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

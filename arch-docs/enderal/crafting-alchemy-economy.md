@@ -193,6 +193,13 @@ Both FS classes gate crafting behind tiered perks **[verified]**:
   See [`../workspace/spriggit.md`](../workspace/spriggit.md) → "Why Spriggit 0.40.0 is pinned".
 - Vendor gating uses keywords like `_00E_FS_NQ07_VendorNoSale` and `VendorItemFSBlueprintContainer`.
   **[verified]**
+- **An enchanted item's gold value is its Value plus its enchantment's cost.** SkyrimSE.exe 1.7.104's
+  `InventoryEntryData::GetValue` (ID 15995) adds `MagicItem::CalculateCost` (ID 11321) for a constant-effect
+  enchantment; that returns the stored `EnchantmentCost` when the ENCH has `NoAutoCalc`, and the summed cost of its
+  effects otherwise (disassembled 2026-12-08). A vendor then asks value x `fBarterMax - (fBarterMax - fBarterMin) *
+  Speech / 100` (EGO: 3.3 / 2.3; the player starts at Speech 5). To price an enchanted item exactly, give its
+  enchantment `NoAutoCalc` and set the cost yourself (the Pathless Hand's set: cost 0, Value 77 = 250 at Odo's;
+  [`../patches/PathlessHand.md`](../patches/PathlessHand.md)). **[verified in the exe; prices unverified in game]**
 
 ## Checklist for a crafting/economy patch
 

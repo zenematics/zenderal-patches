@@ -20,7 +20,7 @@ TargetType: TargetActor
 Range: 40
 HalfCostPerk: 0F2CA6:Skyrim.esm
 Effects:
-- BaseEffect: 2ACD21:Triumvirate - Mage Archetypes.esp
+- BaseEffect: 000C6B:Zenderal - Prophecy.esp
   Data: {}
 - BaseEffect: 000A96:Zenderal - Prophecy.esp
   Data:

@@ -157,7 +157,7 @@ sizes and structure.
 | `804` ENCH | `806` slow 30% / 4 s; `807` freeze 3 s behind `GetRandomPercent < 5` |
 | `805`/`808` | the quiver ability and its script effect |
 | `806` MGEF | Sting's slow (Shadowtongue Oil's), Chillrend's frost hit shader, EnchantArt `809` + invisible EnchantShader `80A` |
-| `807` MGEF | `ZP_OwlBowFreezeEffect`: Ice Shot's rule (no higher level than the player, not unique, not a follower or MagicNoFreeze), AI off + Paralysis, Enderal's frozen shader, Arctic Wind's sound, no shatter |
+| `807` MGEF | `ZP_OwlBowFreezeEffect`: Ice Shot's rule (no higher level than the player, not a boss (`ActorTypeBoss`, since 2026-12-26), not unique, not a follower or MagicNoFreeze), AI off + Paralysis, Enderal's frozen shader, Arctic Wind's sound, no shatter |
 | `809` ARTO / `80A` EFSH | the snowfall; Sting and Rise's carrier shader copy |
 | `80B` FLST | the arrows equipped before the bow |
 
@@ -234,7 +234,7 @@ Rerun 01 after a Pretty Enderal Armory update (Real Bows' mesh/texture) or an Ar
 |---|---|---|
 | Whoosh (`80C`/`80D`) | "Whoosh Transition Elements 7": a riser peaking 1.50 s in, with its first 1.0 s cut, so it peaks 0.5 s after the trigger | `arrowAttach` |
 | Saber (`80E`/`80F`) | "MA_SoundBox_Lightsaber_003", ignition and hum, played whole | `bowDrawn`, or 0.5 s after `arrowAttach` if that never arrives |
-| Owl hoot (`810`/`811`) | "Owl in Forest 02": the second hoot only, cut at 0.29 s and 12 dB quieter | `arrowRelease`, over the bow's shot |
+| Owl hoot (`810`/`811`) | "Owl in Forest 02": the second hoot only, cut at 0.29 s and 6 dB quieter (12 dB until 2026-12-08: curator asked for it twice as loud) | `arrowRelease`, over the bow's shot |
 
 - **Timing.** Vanilla's draw clips put `arrowAttach` at 0.3 s and start the pull at 0.8 s. In game the string goes from rest to full in about 0.3 s, roughly 0.5 s after attach. That estimate comes from the 2026-11-16 `ZenSnowveilArrow` logs.
 - **Cancelled draws.** `bowReset` before the saber has played stops the whoosh and the saber.

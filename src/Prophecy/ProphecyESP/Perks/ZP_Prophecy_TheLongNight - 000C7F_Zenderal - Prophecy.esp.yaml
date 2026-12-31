@@ -1,0 +1,23 @@
+FormKey: 000C7F:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_TheLongNight
+Description:
+  TargetLanguage: English
+  Value: 'Grants the "Long Night of Solace" talent (10 minutes cooldown, 25% Arcane Fever): the sky goes black and burns from within with your magic. Hordes of souls break loose and fall upon anyone in their path - foe, friend or stranger. You alone are spared, and sheltered.'
+Name:
+  TargetLanguage: English
+  Value: 'The Long Night'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000C7B:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000CB5:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

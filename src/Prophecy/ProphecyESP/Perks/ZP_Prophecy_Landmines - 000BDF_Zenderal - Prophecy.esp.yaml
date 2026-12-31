@@ -1,0 +1,19 @@
+FormKey: 000BDF:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Landmines
+Description:
+  TargetLanguage: English
+  Value: 'Grants the "Landmines" power: for 25% of the Gadget Battery, throw a landmine wherever you aim (3 laid at most; another replaces the oldest). An enemy that comes within 9 feet of one sets it off: a blast that deals 40 damage plus 6 for each of your levels, makes everyone caught in it bleed, and throws enemies no higher than your level off their feet. Everyone caught loses 50% Magic Resistance for 120 seconds.'
+Name:
+  TargetLanguage: English
+  Value: 'Landmines'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 0009D0:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True
+Effects:
+- MutagenObjectType: PerkAbilityEffect
+  Ability: 000BE1:Zenderal - Prophecy.esp

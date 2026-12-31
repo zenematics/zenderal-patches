@@ -104,3 +104,17 @@ the sizes.
 
 `Fix Lip Sync` (Nexus 75951) is a **32-bit Skyrim LE** DLL (PE machine `0x14c`, built against SKSE
 1.7.3). `skse64.log`: `couldn't load plugin LipSyncFix.dll (Error 193)`. It does nothing in this list.
+
+## Better Facial Animations off for the player (2026-12-09)
+
+The curator: "half the time I leave a conversation and my character's mouth is just wide open"; the 1.1.0 face reset did
+not help. Two plugins drove the player's mouth on DBVO lines: this DLL (the line's `.lip`, through the engine's
+`BSFaceGenAnimationData`) and Better Facial Animations with `PlayerFacialAnimations=1`, which deforms the head mesh
+itself ("Direct frames"). Its log shows player lines ended at 0.17-0.25 s of 2-3 s recordings, when the player skipped
+a line or the menu closed. A Direct deformation cut short is not in `BSFaceGenAnimationData`, so 1.1.0's
+`Reset` (which does fire: `[Expression] face reset (dialogue closed)`) cannot clear it.
+
+`Zenderal - Settings` now ships `SKSE/Plugins/BetterFacialAnimations.ini` = BFA's own file with
+`PlayerFacialAnimations=0` ("0 keeps native player lip-sync; NPCs are unaffected"). The player's mouth is this DLL's
+alone; NPCs keep BFA. The player loses BFA's brows, eyes and emotions while speaking. Settings outranks Better Facial
+Animations in Ultra and co-op. Re-copy after a BFA update (its `IniVersion` may change). Unverified in game.

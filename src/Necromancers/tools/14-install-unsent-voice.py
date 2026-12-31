@@ -63,6 +63,8 @@ def plugin_lines():
         assert topic['Quest'] == quest['FormKey']
         for r in glob.glob(os.path.join(d, 'Responses', '*.yaml')):
             info = load(r)
+            if info['EditorID'] == build_lore.info_edid('LostHush'):
+                continue                                   # the blank answer: no voice
             resp = info['Responses']
             assert len(resp) == 1 and resp[0]['ResponseNumber'] == 1, r
             out[info['EditorID']] = (quest['EditorID'], topic['EditorID'], int(info['FormKey'].split(':')[0], 16),

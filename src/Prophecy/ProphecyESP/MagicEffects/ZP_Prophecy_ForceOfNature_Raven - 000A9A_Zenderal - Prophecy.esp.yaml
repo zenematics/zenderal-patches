@@ -19,7 +19,7 @@ CastingLight: 14F4DD:Triumvirate - Mage Archetypes.esp
 SpellmakingCastingTime: 0.5
 Archetype:
   MutagenObjectType: MagicEffectSummonCreatureArchetype
-  Association: 14F4E2:Triumvirate - Mage Archetypes.esp
+  Association: 000C2D:Zenderal - Prophecy.esp
 CastType: FireAndForget
 CastingArt: 127A42:Triumvirate - Mage Archetypes.esp
 HitEffectArt: 11F22F:Triumvirate - Mage Archetypes.esp

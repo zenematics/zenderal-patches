@@ -2,8 +2,8 @@
 Contract"). Called by 01-build-hideout.py after the hideout (it owns the plugin folder and its helpers: `g`).
 
 PH01: Ostric Dal'Penn waits at a corner table in The Fat Leoran (Nobles Quarter) and calls out once. Hire him
-(topic) -> he follows the player as a teammate (alias package), barks on the way; in the Undercity Marketplace a thug
-and two more wait in the Marketplace (scene), Ostric's mask slips; through the stall's back door -> The Honest Penny (Ostric
+(topic) -> he follows the player as a teammate (alias package), barks on the way; in the Undercity's Old Marketplace a
+thug and two more wait (scene), Ostric's mask slips; past Brakk in the archway and down the steps -> The Honest Penny (Ostric
 moved in by script: that door has no navmesh link; the gates open for the appointment); Brakk at the door (scene),
 then the booth (scene: Bram, Ostric, Halfcrown); Halfcrown's offer (topics). "I'll do it." -> PH02.
 PH02: the sealed casket is put in Gabor Gaboff's top-floor chest (Gaboff's Premium Wares, Nobles Quarter; Adept lock);
@@ -52,7 +52,7 @@ DANCER_TEMPLATES = ('137873' + SK,         # _00E_Undercity0Dancer01: the False 
                     '037A55' + SK)         # _00E_CapitalCity_StrangerArea_Gispy_Dancer: Ark's gypsy dancer
 PKG_USE_MARKER = '0590F8' + SK             # _DefaultUseIdleMarkerLinkedRefSkipFallout (Enderal's tavern dancers')
 OSTRIC_SWORD = '02EE3E' + SK               # _01E_07_DunevilleSteelSword
-PKG_SIT_LINKED = '0DD723' + SK
+PKG_SIT_LINKED = '0DD723' + SK                 # Skyrim's; the cast uses its calm copy PH_CastSit
 PKG_SANDBOX = '01B217' + SK               # _DefaultSandboxEditorLocation512 (the thug's template's own)             # _DefaultSitLinkedRef: Ostric's own package (his Fat Leoran chair)
 SIT_SRC = '_DefaultSitLinkedRef - 0DD723_Skyrim.esm.yaml'
 FOLLOW_SRC = 'A2_EldritchBlood_FollowPackage - 0EEF92_Skyrim.esm.yaml'
@@ -78,17 +78,18 @@ GABOFF = 'CapitalCityGaborsWarenhaus'      # 09710B, Gaboff's Premium Wares (Nob
 GABOFF_FK = '09710B' + SK
 CASKET_CHEST = '09878F' + SK               # 03E_ChestSmall02Gold, Adept lock, top floor (z 512)
 MAIN_CAVERN = '0813CB' + SK                # Undercity, Main Cavern (the first Undercity cell)
-MARKET_CELL = '0813CC' + SK
-MARKET_DOOR = '0CC545' + SK
 CASKET_MODEL = r'Clutter\Common\StrongBox01.nif'      # Enderal's jewel box container model (_03E_SchatulleSchmuck)
 TOKEN_MODEL = r'Clutter\Coin01.nif'                   # Enderal's penny
+# VendorNoSale, as SureAI's own quest items carry it: no merchant takes the casket, the heirlooms or the evidence
+NO_SALE = ['Keywords:', f'- 0FF9FB{SK}']
 
 INTRO_STAGES = [  # (index, log entry or None, flags)
     (0, None, ['StartUpStage']),
-    (20, "Mysir Ostric Dal'Penn, a jumpy Sublime in The Fat Leoran, has hired me to walk him down to the Undercity "
-         "Marketplace. Fifty now, fifty when we arrive.", []),
-    (22, 'A thug stepped out of the dark in the Undercity Marketplace. Ostric said something I was not meant to hear.', []),
-    (25, 'Ostric wants to go through the door behind the drinks stall in the Undercity Marketplace.', []),
+    (20, "Mysir Ostric Dal'Penn, a jumpy Sublime in The Fat Leoran, has hired me to walk him down to the "
+         "Undercity's Old Marketplace. It lies beyond the Town Hall Square, whose door is near The False Dog. Fifty now, "
+         "fifty when we arrive.", []),
+    (22, 'A thug stepped out of the dark in the Old Marketplace. Ostric said something I was not meant to hear.', []),
+    (25, 'Ostric wants to go through the archway in the Old Marketplace, to the door at the bottom of the steps.', []),
     (30, "Behind the door: a bar called The Honest Penny, and a doorman who knows Ostric by name.", []),
     (33, None, []),                                   # Ostric stops to speak to Bram, then goes on to the booth
     (35, 'Ostric has business in the booth at the back of the bar.', []),
@@ -98,8 +99,8 @@ INTRO_STAGES = [  # (index, log entry or None, flags)
     (50, "I took the job. If I do it clean, there is a seat for me at the Pathless Hand's table.", ['CompleteQuest']),
 ]
 INTRO_OBJECTIVES = [  # (index, text, target alias id)
-    (20, "Escort Ostric Dal'Penn to the Undercity Marketplace", 2),
-    (25, 'Take Ostric through the door behind the drinks stall', 2),
+    (20, "Escort Ostric Dal'Penn to the Undercity's Old Marketplace", 2),
+    (25, 'Take Ostric to the door below the archway', 2),
     (35, 'Follow Ostric to the booth at the back of The Honest Penny', 5),
     (36, "Take a seat at Halfcrown's table", 5),
     (40, "Hear Halfcrown's offer", 5),
@@ -134,6 +135,7 @@ BARKS = {'Greet': ['PH01_OST_001'], 'Leave': ['PH01_OST_020'],
          'Enter': ['PH01_OST_025'], 'Wander': ['PH01_OST_026', 'PH01_OST_027'], 'Knock': ['PH01_OST_040'],
          'AfterFight': ['PH01_OST_032'], 'OstricKill': ['PH01_OST_033'], 'Wait': ['PH01_OST_050']}
 # alias ids: PH01 0 Ostric, 1 Player, 2 MarketDoor, 3 Brakk, 4 Bram, 5 Halfcrown, 6 Thug
+#            (2 is the Penny's entrance: PH_IntroQuest puts the new door in it on saves made before it moved)
 #            PH02 0 Ostric, 1 Player, 2 CasketChest, 3 Halfcrown, 4 Benno
 INTRO_ALIAS = {'Ostric': 0, 'Brakk': 3, 'Bram': 4, 'Halfcrown': 5, 'Thug': 6}
 TRIAL_ALIAS = {'Ostric': 0, 'Halfcrown': 3, 'Benno': 4}
@@ -428,7 +430,8 @@ class Phase3:
         assert '\nConditions:' not in s
         assert 'VirtualMachineAdapter' not in s and 'WeaponDrawn' not in s, (edid, 'a quest package\'s script or flag')
         s = s.rstrip('\n') + '\nConditions:\n' + '\n'.join(conds) + '\n'
-        self.g.write(f'Packages/{self.g.fname(edid, self.F(key))}.yaml', s)
+        # 2026-12-08: never stand up to watch the Penny Ring's bouts (01-build-hideout.no_spectate)
+        self.g.write(f'Packages/{self.g.fname(edid, self.F(key))}.yaml', self.g.no_spectate(s))
 
     def packages(self):
         booth = self.refs['guestchair1']
@@ -439,8 +442,9 @@ class Phase3:
         # ninth round (curator): he walks into the booth room and stands behind his chair; he sits only after
         # Halfcrown's "Sit, both of you" (stage 36, set when the greeting scene ends)
         self.g.write(f'Packages/{self.g.fname("PH_OstricStandBooth", self.F("PkgStandBooth"))}.yaml',
-                     self.g.hold_at_package(self.F('PkgStandBooth'), 'PH_OstricStandBooth', self.refs['boothstand'],
-                                            self.stage('Intro', '>=', 35) + self.stage('Intro', '<', 36)))
+                     self.g.no_spectate(self.g.hold_at_package(
+                         self.F('PkgStandBooth'), 'PH_OstricStandBooth', self.refs['boothstand'],
+                         self.stage('Intro', '>=', 35) + self.stage('Intro', '<', 36))))
         self.package('PkgSitBooth1', 'PH_OstricSitBooth1', SIT_SRC, booth,
                      self.stage('Intro', '>=', 36) + self.stage('Intro', '<', 50))
         # 2026-11-30 (curator: bringing the casket back he got stuck trying to sit): he leaves the bar for his booth
@@ -523,7 +527,7 @@ class Phase3:
 
     def records(self, ostric_outfit):
         g = self.g
-        self.npc_copy(OSTRIC_TEMPLATE, 'Ostric', 'PH_Ostric', "Ostric Dal'Penn", [], [PKG_SIT_LINKED], ostric_outfit,
+        self.npc_copy(OSTRIC_TEMPLATE, 'Ostric', 'PH_Ostric', "Ostric Dal'Penn", [], [self.g.fk(self.g.ID['PkgCastSit'])], ostric_outfit,
                       'Brave', 'Unaggressive', True, False, [OSTRIC_SWORD], crime=ARK_CRIME, own_face_hair=OSTRIC_HAIR,
                       own_face_parts=OSTRIC_PARTS)
         for key, edid, template in (('Thug', 'PH_Thug', THUG_TEMPLATE), ('Thug2', 'PH_Thug2', THUG2_TEMPLATE),
@@ -546,7 +550,7 @@ class Phase3:
                 ('Token', 'PH_HandPenny', 'Pathless Hand Penny', TOKEN_MODEL, 1, 0)):
             g.write(f'MiscItems/{g.fname(edid, self.F(key))}.yaml', '\n'.join([
                 f'FormKey: {self.F(key)}', f'EditorID: {edid}', g.name_block(name).rstrip('\n'), 'Model:',
-                f'  File: {model}', f'Value: {value}', f'Weight: {weight}']))
+                f'  File: {model}', *(NO_SALE if key == 'Casket' else ()), f'Value: {value}', f'Weight: {weight}']))
         for key, edid in (('Appointment', 'PH_Appointment'), ('TrialSeen', 'PH_TrialSeen')):
             g.write(f'Globals/{g.fname(edid, self.F(key))}.yaml', '\n'.join([
                 'MutagenObjectType: GlobalShort', f'FormKey: {self.F(key)}', f'EditorID: {edid}', 'Data: 0']))
@@ -627,10 +631,11 @@ class Phase3:
             t += a
         self.g.write(f'Quests/{self.g.fname(edid, q)}.yaml', '\n'.join(t))
 
-    def alias(self, aid, name, forced=None, unique=None, packages=(), optional=False):
-        out = [f'- ID: {aid}', f'  Name: {name}', '  Flags:' + ('' if optional else ' []')]
-        if optional:
-            out.append('  - Optional')
+    def alias(self, aid, name, forced=None, unique=None, packages=(), optional=False, quest_object=False):
+        """quest_object: the reference a script forces in cannot be sold, dropped or stored (optional: starts empty)."""
+        flags = ['Optional'] * (optional or quest_object) + ['QuestObject'] * quest_object
+        out = [f'- ID: {aid}', f'  Name: {name}', '  Flags:' + ('' if flags else ' []')]
+        out += [f'  - {f}' for f in flags]
         if forced:
             out.append(f'  ForcedReference: {forced}')
         if unique:
@@ -644,7 +649,8 @@ class Phase3:
         intro, trial = self.F('Intro'), self.F('Trial')
         T = self.topics
         props = (self.prop('OstricAlias', intro, 0) + self.prop('ThugAlias', intro, 6)
-                 + self.prop('PlayerRef', g.PLAYER_REF) + self.prop('MarketDoor', MARKET_DOOR)
+                 + self.prop('PlayerRef', g.PLAYER_REF) + self.prop('PennyEntrance', g.MARKET_DOOR)
+                 + self.prop('DoorAlias', intro, 2) + self.prop('PennyFront', g.fk(g.ID['BrakkFront']))
                  + self.prop('HalfcrownRef', nr['Halfcrown']) + self.prop('BrakkRef', nr['Brakk'])
                  + self.prop('OstricChair', refs['guestchair1']) + self.prop('BoothStand', refs['boothstand'])
                  + self.prop('PennySetDown', refs['pennysetdown'])
@@ -652,10 +658,10 @@ class Phase3:
                  + self.prop('BramRef', nr['Bram']) + self.prop('BramMeet', refs['brammeet'])
                  + self.prop('BramScene', self.F('SceneBram'))
                  + self.prop('FatLeoranCell', FAT_LEORAN_FK) + self.prop('MainCavernCell', MAIN_CAVERN)
-                 + self.prop('MarketCell', MARKET_CELL) + self.prop('HonestPennyCell', g.PENNY_CELL_FK)
+                 + self.prop('OldMarketCell', g.MARKET_FK) + self.prop('HonestPennyCell', g.PENNY_CELL_FK)
                  + self.prop('ThugBase', self.F('Thug'))
-                 + self.prop('AmbushMarker', g.fk(g.ID['AmbushMarker']))
-                 + self.props_list('AmbushGang', [g.fk(g.ID[k]) for k in ('ThugRef1', 'ThugRef2', 'ThugRef3')])
+                 + self.prop('AmbushSpot', g.fk(g.ID['AmbushMarker']))
+                 + self.props_list('OldMarketGang', [g.fk(g.ID[k]) for k in ('ThugRef1', 'ThugRef2', 'ThugRef3')])
                  + self.prop('DoorScene', self.F('SceneDoor')) + self.prop('BoothScene', self.F('SceneBooth'))
                  + self.prop('AmbushScene', self.F('SceneAmbush'))
                  + self.prop('BarkGreet', T['PH01_OST_001']) + self.prop('BarkLeave', T['PH01_OST_020'])
@@ -672,7 +678,7 @@ class Phase3:
                                   packages=[self.F('PkgFollow'), self.F('PkgToBram'), self.F('PkgStandBooth'), self.F('PkgSitBooth1'),
                                             self.F('PkgSitBar')]),
                        self.alias(1, 'Player', unique=PLAYER_NPC),
-                       self.alias(2, 'MarketDoor', forced=MARKET_DOOR),
+                       self.alias(2, 'MarketDoor', forced=g.MARKET_DOOR),
                        self.alias(3, 'Brakk', forced=nr['Brakk']),
                        self.alias(4, 'Bram', forced=nr['Bram']),
                        self.alias(5, 'Halfcrown', forced=nr['Halfcrown']),
@@ -692,7 +698,8 @@ class Phase3:
                        self.alias(1, 'Player', unique=PLAYER_NPC),
                        self.alias(2, 'CasketChest', forced=CASKET_CHEST),
                        self.alias(3, 'Halfcrown', forced=nr['Halfcrown']),
-                       self.alias(4, 'Benno', forced=nr['Benno'])])
+                       self.alias(4, 'Benno', forced=nr['Benno']),
+                       self.alias(5, 'Casket', quest_object=True)])
 
 
 def build(g, refs, npc_refs, ostric_outfit):

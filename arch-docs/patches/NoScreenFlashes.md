@@ -80,3 +80,11 @@ as for any non-localized override of a base record. All 91 FormKeys resolve. **U
    gas traps and Kata's Fire Nova all use.
 
 Flame Shot's own flash is removed inside [`FlameShot`](FlameShot.md), which owns those records.
+
+## Related: Dismembering Framework's kill blur (2026-12-09)
+
+The curator asked what blurred the screen on a power-attack kill. Not a record: Dismembering Framework's player effect
+(`[Features_PlayerEffect] bIMODEffect = 1` by default, with `fChances 1.0`) plays an image-space blur, plus slow-motion
+(`fSlowTimeChances 1.0`, `fSlowTimeFactor 0.3`), each time the player's hit dismembers. `Zenderal - Settings`'
+`MCM/Settings/DismemberingFramework.ini` now carries `bIMODEffect = 0`; the slow-motion stays. No copy in MO2
+`overwrite`, so MCM Helper reads ours; it applies from the next launch. Unverified in game.

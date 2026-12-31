@@ -12,7 +12,7 @@ summary* at the top of each doc is the short version, the rest is mechanism, his
 | Patch | What it does | Ships | Block |
 |---|---|---|---|
 | [`RelentlessSwordPatreon`](RelentlessSwordPatreon.md) | Relentless, Zen's silver boss sword (1H and 2H, reforgeable); consecrates corpses it hits, empowers Smite | `Zenderal - Relentless Sword.esp` | `0x800–0x835` |
-| [`MagicPatches`](MagicPatches.md) | All magic balance: cost ladders and fever, weapon enchants, Gargoyles, Kata shields, Healing Aura | `Zenderal - Magic Patches.esp` | `0x800–0x807` |
+| [`MagicPatches`](MagicPatches.md) | All magic balance: cost ladders and fever, weapon enchants, Gargoyles, Kata shields, Healing Aura | `Zenderal - Magic Patches.esp` | `0x800–0x808` |
 | [`KataFixes`](KataFixes.md) | Merges the contested vendor chests; dedupes Kata spell packs | `Zenderal - Kata Fixes.esp` + `.pex` | none |
 | [`SkipPrologue`](SkipPrologue.md) | One `MQ01.SetStage(130)` lands the player at Jespar's camp | `Zenderal - Skip The Prologue.esp` | `0x800–0x802` |
 | [`FasterSprint`](FasterSprint.md) | Sprint +92%, drain -50% | `Zenderal - Faster Sprint.esp` | none |
@@ -46,8 +46,10 @@ summary* at the top of each doc is the short version, the rest is mechanism, his
 | [`BlackLightWakeUpFix`](BlackLightWakeUpFix.md) | Black Light III: watchdog for the stuck post-dream black screen | recompiled `_00E_MQ12c_Functions` | none |
 | [`MQ17GeneratorGunFix`](MQ17GeneratorGunFix.md) | Final boss: generators count musket and pistol hits | recompiled `_00E_MQ17_BossFight_GeneratorSC` | none |
 | [`PrologueRopeFix`](PrologueRopeFix.md) | Prologue ship "Find a rope" (MQP02): watchdog for the frozen player | recompiled `_00E_MQP02_RopeSC` | none |
+| [`CaliaCampDressFix`](CaliaCampDressFix.md) | The Black Stone: Calia is in her underwear when found wounded and dressed by the fire, not the other way round | recompiled `_00E_MQ11a_Functions` + `_00E_MQ11a_CaliaAliasScript` | none |
 | [`PullThroughShadowsFix`](PullThroughShadowsFix.md) | Triumvirate's Pull Through Shadows moves its target reliably | recompiled `TVR_Pull_Script` | none |
 | [`WerewolfComboFix`](WerewolfComboFix.md) | Werewolf form's left-right-left claw combo works again | Pandora patch `zwwcombo` (in Patch Collection) | none |
+| [`TharaelKillMoveFix`](TharaelKillMoveFix.md) | Dark Corners of Our Mind: Tharaêl's kill move on Brother Sorrow plays and never leaves Letho standing | recompiled `_00E_FS_NQR05_Functions` | none |
 | [`EventualityWeaponFix`](EventualityWeaponFix.md) | A Drop in an Ocean: no duplicate weapons from the player copy | recompiled `_00E_FS_NQ01_Functions` | none |
 | [`MQ16YuslanKneelFix`](MQ16YuslanKneelFix.md) | The Shards of Order II: watchdog for Yuslan never kneeling | recompiled `_00E_MQ16_Functions` | none |
 | [`HUDBannerFix`](HUDBannerFix.md) | Shout/talent banner no longer leaves a sliver on screen | generated `Interface/hudmenu.swf` (not committed) | none |
@@ -85,7 +87,8 @@ summary* at the top of each doc is the short version, the rest is mechanism, his
 | [`NoScreenFlashes`](NoScreenFlashes.md) | Full-screen blur and white flashes from enemy abilities and poison dropped | `Zenderal - No Screen Flashes.esp` | none |
 | [`EnderalPairedAnims`](EnderalPairedAnims.md) | Enderal's 6 FNIS `pa`/`km` scenes (Calia MQ07b, hugs, kisses) re-added to Pandora's 0_master | Pandora-native patch `Pandora_Engine/mod/zpaired` | none |
 | [`DBVOPlayerLipSync`](DBVOPlayerLipSync.md) | Player's mouth plays each DBVO line's real lip file; face reset after dialogue | `ZenDBVOLipSync.dll` + CCC `SD_user.ini` | none |
-| [`DBVOSexDefaults`](DBVOSexDefaults.md) | Player voice silent until character creation, then male or female default | `ZenDBVOSexDefaults.dll` + male/female JSON | none |
+| [`DBVOSexDefaults`](DBVOSexDefaults.md) | Player voice silent until character creation, then male or female default; DBVO's menu tasks moved to SKSE's UI queue (dialogue crash) | `ZenDBVOSexDefaults.dll` + male/female JSON | none |
+| [`DBVOTopicListGuard`](DBVOTopicListGuard.md) | Player voice line no longer plays twice: topic list stays away while DBVO speaks | `ZenDBVOTopicListGuard.dll` | none |
 | [`CCCStandDown`](CCCStandDown.md) | CCC stays out of memory scenes and the prologue; prologue first person, race menu spot | `ZenCCCStandDown.dll` | none |
 | [`GamepadCombos`](GamepadCombos.md) | Gamepad combo modifiers work | `ZenGamepadCombos.dll` | none |
 | [`Fuse00ArmorRaces`](Fuse00ArmorRaces.md) | Adventurer armor on the 2.0 playable races (redundant on 2.1) | `Zenderal - Fuse00 Armor Races.esp` | none |
@@ -98,7 +101,7 @@ summary* at the top of each doc is the short version, the rest is mechanism, his
 | [`ClockworkThunder`](ClockworkThunder.md) | Unique Starling rifle: chain lightning, ring scope, sold by Yerai | `Zenderal - Clockwork Thunder.esp` + 2 `.pex` + generated mesh/textures + the curator's shot `.wav` (not committed), all in Patch Collection | `0x800–0x814` |
 | [`StingAndRise`](StingAndRise.md) | Unique daggers Midnight Sting and Sunrise | `Zenderal - Sting and Rise.esp` + 2 `.pex` + 2 generated enchant-art meshes + Sting's own mesh + burst mesh + 7 gold textures (not committed), all in Patch Collection | `0x800–0x833` (`0x831` retired) |
 | [`ArgentVerdict`](ArgentVerdict.md) | Unique silver great hammer that charges a Smite | `Zenderal - Argent Verdict.esp` + `.pex` + generated assets | `0x800–0x861` (many retired) |
-| [`Caldera`](Caldera.md) | Unique lava-cracked mace that erupts on a full charge | `Zenderal - Caldera.esp` + 4 `.pex` + generated assets | `0x800–0x81E` (`0x812` retired) |
+| [`Caldera`](Caldera.md) | Unique lava-cracked mace that erupts on a full charge | `Zenderal - Caldera.esp` + 4 `.pex` + generated assets | `0x800–0x81F` (`0x812` retired) |
 | [`Whisper`](Whisper.md) | Unique Entropy axe that gathers souls for Soul Cleave | `Zenderal - Whisper.esp` + 5 `.pex` + generated meshes/textures (not committed), in Patch Collection | `0x800–0x824` (807/808 retired) |
 | [`OwlBow`](OwlBow.md) | Unique silver bow Snowveil; needs no arrows | `Zenderal - Owl Bow.esp` + 4 `.pex` + generated mesh/textures/energy arrows/snow art (not committed), in Patch Collection | `0x800–0x81E` |
 | [`PerpetuumTheaterEVGATFix`](PerpetuumTheaterEVGATFix.md) | Floating plank and invisible walls at the Perpetuum Theater disabled | `Zenderal - Perpetuum Theater EVGAT Fix.esp` | none |
@@ -182,7 +185,7 @@ summary* at the top of each doc is the short version, the rest is mechanism, his
 | [`SPRPBRTweaks`](SPRPBRTweaks.md) | Duenenhaim PBR parallax reduced | 8 generated PGPatcher JSONs (not committed) | none |
 | [`TerrainParallaxShadowDistance`](TerrainParallaxShadowDistance.md) | Terrain parallax shadow distance doubled | 3 generated Bottled Shaders files (not committed) | none |
 | [`HighPolyDefaultHeads`](HighPolyDefaultHeads.md) | **Retired 2026-10-25** (froze the game) for HighPolyPlayerHead | `Zenderal - High Poly Default Heads.esp` | none |
-| [`HighPolyPlayerHead`](HighPolyPlayerHead.md) | High Poly Head as the player's default head, player only | `ZenHighPolyPlayerHead.dll` | none |
+| [`HighPolyPlayerHead`](HighPolyPlayerHead.md) | High Poly Head as the player's default head, player only; the curator's ten presets as the race menu's male and female defaults | `ZenHighPolyPlayerHead.dll`, ten `.jslot` | none |
 | [`UnskippableCinematics`](UnskippableCinematics.md) | Cinematics can't be skipped by a stray key press | 7 recompiled SureAI scripts | none |
 | [`PrettyRighteousPathSMP`](PrettyRighteousPathSMP.md) | Righteous Path cuirass flaps with cloth physics | 8 generated meshes (not committed) + `ZenRighteousPathFlaps.xml` | none |
 | [`KnightOfThePath`](KnightOfThePath.md) | ERA's Righteous Path remaster as its own five-piece set | `Zenderal - Knight of the Path.esp` + 25 meshes copied from ERA (not committed) | `0x800–0x813` |
@@ -197,17 +200,26 @@ summary* at the top of each doc is the short version, the rest is mechanism, his
 | [`WheelerSaveFix`](WheelerSaveFix.md) | Wheeler's wheels survive accented item names | `ZenWheelerSaveFix.dll` | none |
 | [`CBBENeverNudeMorphs`](CBBENeverNudeMorphs.md) | NeverNude underwear follows body sliders | generated `femalebody.tri` (not committed) | none |
 | [`EmbersXDForges`](EmbersXDForges.md) | Forges get Embers XD's coals | 2 meshes copied from Embers XD (not committed) | none |
+| [`EnderalWaterfallMeshes`](EnderalWaterfallMeshes.md) | Enderal's own thin-waterfall meshes over Particle Patch's (not in effect since 2026-12-11) | 6 of Enderal's own meshes in Patch Collection (not committed) | none |
+| [`WaterfallMistEdgeFix`](WaterfallMistEdgeFix.md) | Waterfall mist no longer draws as hard-edged rectangles under Water for ENB | 15 generated meshes, MO2 mod `Zenderal - Waterfall Mist Edge Fix` (not committed) | none |
+| [`CrystalTreeRigFix`](CrystalTreeRigFix.md) | Arcane Tree trunk no longer tears into slabs (Enderal 2.1's rig) | Enderal 2.1's own `crystaltree03.nif`, MO2 mod `Zenderal - Crystal Tree Rig Fix` (not committed) | none |
+| [`GrassReedsFix`](GrassReedsFix.md) | Enderal's grass reeds no longer draw as flat grey silhouettes | 1 generated mesh, MO2 mod `Zenderal - Grass Reeds Fix` (not committed) | none |
+| [`FatLeoranSignFix`](FatLeoranSignFix.md) | The Fat Leoran's sign shows Enderal's artwork, not Skyrim's Bee and Barb | `Zenderal - Fat Leoran Sign Fix.esp` + mesh + texture (not committed), in Patch Collection | `0x800` |
+| [`TextureSwapFixes`](TextureSwapFixes.md) | Ore veins, campfires, stream ends, blue carpets: Enderal's texture swaps back on the right part | `Zenderal - Texture Swap Fixes.esp`, in Patch Collection; needs a PG Patcher run | none |
 | [`TippedWaterfallFix`](TippedWaterfallFix.md) | MQ01 mill-dam stream no longer sprays sideways | `Zenderal - Tipped Waterfall Fix.esp` + Enderal's mesh (not committed) | `0x800` |
 | [`FoggyNightsChance`](FoggyNightsChance.md) | Foggy nights about 30% of the time | recompiled `FogNightScript.pex` | none |
 | [`ControllerLayout`](ControllerLayout.md) | The whole pad layout as one mod | `Zenderal - Controller Layout.esp` + `.pex` + every input config file | `0x800` |
 | [`CollisionMoppFix`](CollisionMoppFix.md) | Broken collision data in 138 meshes (SkyParkour, aim-ray, camera crashes) | 138 generated meshes (not committed) | none |
 | [`ConvexPlanesFix`](ConvexPlanesFix.md) | Zero-normal convex hulls rebuilt (Ark bank vault crash) | 29 generated meshes (not committed) | none |
+| [`CrystalDynamicReflections`](CrystalDynamicReflections.md) | Crystals and mounds re-lit for Bottled Shaders | 81 generated meshes + a static cubemap + a flat normal + Light Placer JSON, MO2 mod `Zenderal - Crystal Reflections` (not committed) | none |
 | [`OxygenMeterLoadFix`](OxygenMeterLoadFix.md) | Oxygen Meter 2 loading-screen crash | patched `oxygenMeter2.dll` (not committed) | none |
 | [`CoreImpactRemovedTargetFix`](CoreImpactRemovedTargetFix.md) | Core Impact Framework crash on a removed target | patched `CoreImpactFramework.dll` (not committed) | none |
+| [`ChocolatePoiseFortifyFix`](ChocolatePoiseFortifyFix.md) | A Fortify Health ending (Blessing of Life recast) no longer staggers the player | patched `ChocolatePoiseReforged.dll` (not committed) | none |
 | [`FHRFirstPerson`](FHRFirstPerson.md) | For Honor Reforged's directional attacks and parry in first person | generated OAR mod `Zenderal - FHR First Person` (1,503 clips, not committed) | none |
 | [`LSdFHighStance`](LSdFHighStance.md) | **Shelved 2026-11-10**: Le Sentiment du Fer as the High stance | generated OAR mod `Zenderal - Le Sentiment du Fer High Stance` (960 clips, not committed) | none |
 | [`StanceMovesets`](StanceMovesets.md) | Third-person movesets per stance (F1/F2/F3) | MO2 mod `Zenderal - Stance Overlays` (68 OAR `user.json`, nothing else) over 11 untouched Nexus mods | none |
 | [`FirstPersonFistCombo`](FirstPersonFistCombo.md) | First-person fists combo on left click | Pandora patch `zfistcombo` | none |
+| [`SmoothMovesetSpellIdle`](SmoothMovesetSpellIdle.md) | One-handed weapon + left-hand spell no longer replays the start idle every 1.3 s | 17 OAR `config.json` in Patch Collection (generated) | none |
 | [`FirstPersonDrawFix`](FirstPersonDrawFix.md) | First-person dagger/axe/mace draws no longer loop and lock attacks | Pandora patch `zfpd` | none |
 | [`PowerAttackPitch`](PowerAttackPitch.md) | Locked-on power attacks pitch down at short enemies | Pandora patch `zpapitch` | none |
 | [`FirstPersonUnarmedStances`](FirstPersonUnarmedStances.md) | First-person fist set per stance | OAR `user.json` overlays + `Zenderal - JellyFish Unarmed Sounds.esp` + BDI json | `0x800` (sounds plugin) |
@@ -215,9 +227,10 @@ summary* at the top of each doc is the short version, the rest is mechanism, his
 | [`FHRDirectionalStripFix`](FHRDirectionalStripFix.md) | Side attacks strip For Honor Reforged's empowered-attack arrows | `Zenderal - FHR Directional Strip Fix.esp` | none |
 | [`FHRDirectionalFrequency`](FHRDirectionalFrequency.md) | Enemies use directional attacks and arrows more often | `Zenderal - FHR Directional Frequency.esp` + 169 generated OAR `user.json` (not committed) | `0x800` |
 | [`FogWood`](FogWood.md) | Endless-wave arena with themed hordes and seven Lightborn bosses | `Zenderal - Fog Wood.esp` | `0x800–0x337A` |
-| [`FogWoodDev`](FogWoodDev.md) | **The curator's own, never shipped**: Fog Wood dev mode | `Zenderal - Fog Wood Dev.esp` (MO2 mod `Zenderal - Fog Wood Dev (testing)`, Wabbajack Ignore) | `0x800` |
+| [`FogWoodDev`](FogWoodDev.md) | **The curator's own, never shipped**: Fog Wood dev mode; god mode in Zen's fight too | `Zenderal - Fog Wood Dev.esp` (MO2 mod `Zenderal - Fog Wood Dev (testing)`, Wabbajack Ignore) | `0x800` |
 | [`WolfMountTurning`](WolfMountTurning.md) | Father Shadow (wolf mount) turns | `Zenderal - Wolf Mount Turning.esp` | none |
 | [`ZenMountTrace`](ZenMountTrace.md) | **Testing tool**: ridden mount heading | `ZenMountTrace.dll` | none |
+| [`ZenNightEyeTrace`](ZenNightEyeTrace.md) | Testing tool, not part of the list: logs Bottled Shaders' Night Eye state | `ZenNightEyeTrace.dll` | none |
 | [`ZenParryTrace`](ZenParryTrace.md) | **Testing tool**: For Honor Reforged's parry chain | `ZenParryTrace.dll` | none |
 | [`PistolRamrodReload`](PistolRamrodReload.md) | Ramrod reload after a pistol shot, player and enemies | `Zenderal - Pistol Ramrod Reload.esp` + `.pex` + OAR clips + Pandora patch `zpistolreload` + SPID ini | `0x800–0x810` |
 | [`ZenBoneTrace`](ZenBoneTrace.md) | **Testing tool**: arm bones after a shot | `ZenBoneTrace.dll` | none |
@@ -239,12 +252,13 @@ summary* at the top of each doc is the short version, the rest is mechanism, his
 | [`AltStartTomeFix`](AltStartTomeFix.md) | Alt Start chest gives EGO's Psionic Push tome | `Zenderal - Alt Start Tome Fix.esp` | none |
 | [`LegendaryEnemiesTomeFix`](LegendaryEnemiesTomeFix.md) | Legendary enemies no longer drop retired tomes | `Zenderal - Legendary Enemies Tome Fix.esp` | none |
 | [`NightEyeShaderFix`](NightEyeShaderFix.md) | Night Eye brightens under Bottled Shaders | `Zenderal - Night Eye Shader Fix.esp` | none |
+| [`FramebufferTextureFix`](FramebufferTextureFix.md) | Repairs the game's null framebuffer texture so Bottled Shaders' Night Eye and Camera FX draw | `ZenFramebufferTextureFix.dll` (in Patch Collection) | none |
 | [`PrettyFineBootsFix`](PrettyFineBootsFix.md) | Men's Fine Clothes 02 boots cover the shins | `Zenderal - Pretty Fine Boots Fix.esp` | none |
 | [`ScarlettNightHoodFix`](ScarlettNightHoodFix.md) | The Eye of the Scarlett Night is Enderal's set hood again | `Zenderal - Scarlett Night Hood Fix.esp` | none |
 | [`QuickLootQuestContainers`](QuickLootQuestContainers.md) | QuickLoot leaves two quest containers alone | `QuickLootIE.json` in Zenderal - Settings (generated) | none |
 | [`LockOnRangedDamage`](LockOnRangedDamage.md) | Ranged weapons do 60% damage while locked on | `Zenderal - Lock-On Ranged Damage.esp` | `0x800` |
 | [`NpcBubbleWards`](NpcBubbleWards.md) | NPCs cast the Spell Ward Rework's bubble | `Zenderal - NPC Bubble Wards.esp` | none |
-| [`ProphecySets`](ProphecySets.md) | One armor set per Prophecy tree, dropped by unique bosses | `Zenderal - Prophecy Armor Sets.esp` + `ZPS_BannerRallyEffect.pex` + Starling Tinker textures/trim meshes + Deathbinder belt textures (generated, not committed) | `0x800–0xBCD` |
+| [`ProphecySets`](ProphecySets.md) | One armor set per Prophecy tree, dropped by unique bosses | `Zenderal - Prophecy Armor Sets.esp` + `ZPS_BannerRallyEffect.pex` + `ZPS_EclipseWardEffect.pex` + Starling Tinker textures/trim meshes + Deathbinder belt textures (generated, not committed) | `0x800–0xC3C` |
 | [`PathlessHand`](PathlessHand.md) | Thieves' guild in Ark's Undercity: intro, radiant jobs, fight club | `Zenderal - Pathless Hand.esp` + 11 `.pex` | `0x800–0xF7F`, sparse |
 | [`Necromancers`](Necromancers.md) | The Unsent: 31 ritual camps, a quest, the Hall of the First and the boss Zen | `Zenderal - Necromancers.esp` + 8 `.pex` + TrueHUD ini (+ generated belt textures, pentagram meshes, the night mote, Zen's facegen + voice, not committed) | `0x800–0xFFD`, sparse; the hall plugin has its own |
 | [`NoCrystalBases`](NoCrystalBases.md) | The flat, pale ground pieces under Enderal's crystal clusters (look test, curator's taste) | `Zenderal - No Crystal Bases.esp` | none (4 overrides) |

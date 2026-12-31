@@ -1,0 +1,16 @@
+FormKey: 000BBA:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_WinterSkin
+Description:
+  TargetLanguage: English
+  Value: 'The frost-attuned bladestaff learns its full combo of five light attacks and five power attacks: the fifth light attack casts a second, heavier spike, the fourth power attack raises a frostwind, the fifth skins you in winter and calls a blizzard around you.'
+Name:
+  TargetLanguage: English
+  Value: 'Winter Skin'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000AAC:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

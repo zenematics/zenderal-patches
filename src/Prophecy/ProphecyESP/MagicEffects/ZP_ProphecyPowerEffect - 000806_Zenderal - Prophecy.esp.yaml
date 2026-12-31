@@ -83,6 +83,14 @@ VirtualMachineAdapter:
       - Name: ''
         Object: 0009D3:Zenderal - Prophecy.esp
       - Name: ''
+        Object: 000BDC:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000BDD:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000BDF:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000BE0:Zenderal - Prophecy.esp
+      - Name: ''
         Object: 00081D:Zenderal - Prophecy.esp
       - Name: ''
         Object: 0009D4:Zenderal - Prophecy.esp
@@ -118,6 +126,8 @@ VirtualMachineAdapter:
         Object: 000A77:Zenderal - Prophecy.esp
       - Name: ''
         Object: 000A78:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000C1C:Zenderal - Prophecy.esp
       - Name: ''
         Object: 00081F:Zenderal - Prophecy.esp
       - Name: ''
@@ -209,7 +219,13 @@ VirtualMachineAdapter:
       - Name: ''
         Object: 000A87:Zenderal - Prophecy.esp
       - Name: ''
+        Object: 000C61:Zenderal - Prophecy.esp
+      - Name: ''
         Object: 000A9E:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000C40:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000C5A:Zenderal - Prophecy.esp
       - Name: ''
         Object: 000A88:Zenderal - Prophecy.esp
       - Name: ''
@@ -225,7 +241,19 @@ VirtualMachineAdapter:
       - Name: ''
         Object: 000A8D:Zenderal - Prophecy.esp
       - Name: ''
+        Object: 000C30:Zenderal - Prophecy.esp
+      - Name: ''
         Object: 000A8E:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000BF9:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000BFA:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000BFB:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000BFC:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000BFD:Zenderal - Prophecy.esp
       - Name: ''
         Object: 00094E:Zenderal - Prophecy.esp
       - Name: ''
@@ -271,37 +299,89 @@ VirtualMachineAdapter:
       - Name: ''
         Object: 000996:Zenderal - Prophecy.esp
       - Name: ''
-        Object: 000A9F:Zenderal - Prophecy.esp
+        Object: 000C76:Zenderal - Prophecy.esp
       - Name: ''
-        Object: 000AA0:Zenderal - Prophecy.esp
+        Object: 000C77:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000C78:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000C79:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000C7A:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000C7B:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000C7C:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000C7D:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000C7E:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000C7F:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000CB0:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000CB1:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000CB2:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000CB3:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000CB4:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000CB5:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000B9D:Zenderal - Prophecy.esp
       - Name: ''
         Object: 000AA1:Zenderal - Prophecy.esp
       - Name: ''
-        Object: 000AA2:Zenderal - Prophecy.esp
+        Object: 000BC6:Zenderal - Prophecy.esp
       - Name: ''
-        Object: 000AA3:Zenderal - Prophecy.esp
+        Object: 000AA0:Zenderal - Prophecy.esp
       - Name: ''
-        Object: 000AA4:Zenderal - Prophecy.esp
-      - Name: ''
-        Object: 000AA5:Zenderal - Prophecy.esp
-      - Name: ''
-        Object: 000AA6:Zenderal - Prophecy.esp
+        Object: 000B9E:Zenderal - Prophecy.esp
       - Name: ''
         Object: 000AA7:Zenderal - Prophecy.esp
       - Name: ''
-        Object: 000AA8:Zenderal - Prophecy.esp
+        Object: 000AA3:Zenderal - Prophecy.esp
       - Name: ''
-        Object: 000AA9:Zenderal - Prophecy.esp
+        Object: 000B9F:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000AA5:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000AA4:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000BA0:Zenderal - Prophecy.esp
       - Name: ''
         Object: 000AAA:Zenderal - Prophecy.esp
       - Name: ''
-        Object: 000AAB:Zenderal - Prophecy.esp
+        Object: 000AA9:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000BA1:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000AA8:Zenderal - Prophecy.esp
       - Name: ''
         Object: 000AAC:Zenderal - Prophecy.esp
       - Name: ''
+        Object: 000BBA:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000BBB:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000BBC:Zenderal - Prophecy.esp
+      - Name: ''
         Object: 000AAD:Zenderal - Prophecy.esp
       - Name: ''
-        Object: 000AAE:Zenderal - Prophecy.esp
+        Object: 000C6D:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000C6E:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000C6F:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000C70:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000C71:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000C72:Zenderal - Prophecy.esp
     - MutagenObjectType: ScriptStringListProperty
       Name: Descriptions
       Data:
@@ -310,7 +390,7 @@ VirtualMachineAdapter:
       - "Your maximum Mana is increased by 25."
       - "While you block with a spell or nothing in your left hand, a ward of sunlight surrounds you: you gain 25% resistance to magic and immunity to disease, and each attacker you block is struck by a beam of light that leaps between enemies for 20 damage, for 10 Mana (with less, you simply block)."
       - "Your maximum Health is increased by 25."
-      - "Your hits with silver weapons have a 15% chance to call down a pillar of holy light on the target: 40 damage, while beams of light strike the enemies around it for 10 each. Undead take double damage."
+      - "Your hits with silver weapons have a 15% chance to call down a pillar of holy light on the target: 40 damage, while beams of light strike the enemies around it for 10 each. Undead take double damage. Enemies the light strikes lose half their armor and 25 points of magic resistance for 10 seconds."
       - "Your Health regenerates 25 percent faster."
       - "You gain 10% resistance to magic."
       - "Grants the \"Wrath of the Lightborn\" talent (10 minutes cooldown, 25% Arcane Fever): for 60 seconds, bolts of sunlight strike enemies within 20 feet of you for 40 damage each. Undead take double damage."
@@ -333,23 +413,27 @@ VirtualMachineAdapter:
       - "Your carry weight is increased by 25."
       - "Your maximum Health is increased by 25."
       - "A musket shot at a target you haven't shot in the last 10 seconds is a critical strike that deals triple critical damage, and its weapon enchantments are twice as strong."
-      - "Grants the \"Explosive Tripwire\" power: at will, set a tripwire in front of you that lasts 120 seconds. When tripped, it snaps and knocks everyone it hits to the ground, and an enemy who trips it sets off an explosion that deals 40 damage."
+      - "Grants the \"Explosive Tripwire\" power: set a tripwire in front of you that stays until something trips it (5 at most; another replaces the oldest). When tripped, it snaps and knocks everyone it hits to the ground, and an enemy who trips it sets off an explosion that deals 40 damage plus 6 for each of your levels. Your gadgets run on a Gadget Battery: the tripwire, Landmines and Cryo Grenade each take 25% of it and work from 25% charge; the rest need it full. The charge is spent the moment you use a gadget and starts coming back at once, from empty in 3 minutes. Every hit you land with lightning damage puts 1% back (channelled lightning 1% a second), and every enemy you kill with it another 5%."
       - "Your Handicraft skill is increased by 10."
       - "Your carry weight is increased by 30."
-      - "Grants the \"Smokescreen\" power: once a day, create a 35-foot cloud of smoke for 180 seconds and turn invisible for 10 seconds. Those inside the cloud are blinded and cannot see sneaking targets, and your sneak attacks against them deal 50% more damage."
+      - "Grants the \"Smokescreen\" power: on a full Gadget Battery, create a 35-foot cloud of smoke for 30 seconds and turn invisible for 10 seconds, for half the battery. Those inside the cloud are blinded and cannot see sneaking targets, and your sneak attacks against them deal 50% more damage."
       - "You gain 15% resistance to poison."
       - "Your Smokescreen cloud also blinds automatons: mechanical spiders, spheres and centurions inside it can no longer see you."
-      - "Grants the \"Utility Droid\" power: throw out a mechanical spider that follows you, heals you, staggers enemies around it and now and then finds a Spare Part for you (at most one every 3 hours). It lasts until destroyed, and using the power again calls it back to you. Your first droid is free; each new one costs 10 Spare Parts."
+      - "Grants the \"Utility Droid\" power: on a full Gadget Battery, throw out a mechanical spider that follows you, heals you, staggers enemies around it and now and then finds a Spare Part for you (at most one every 3 hours). It costs the whole battery and lasts 5 minutes, then comes apart. Using the power again calls it back to you."
       - "Your armor rating is increased by 40."
-      - "You can build Clockwork Turrets at a forge, and you receive one when you learn this. The \"Clockwork Turret\" power deploys it for 30 seconds: it turns and fires at your target, or the nearest enemy in combat, dealing damage equal to 30% of your Handicraft skill."
+      - "Your Utility Droid is built three times as large, with three times the Health, 150 more armor, 50% resistance to lightning and a shock cloak that strikes nearby enemies in combat. In combat it also bursts in a Shock Nova every 10 seconds while enemies are close, and hurls chain lightning at its foe every 6 seconds, each dealing 40 shock damage, and it heals you every 2 seconds: a tank that holds the front line for you. You can learn only one of Juggernaut Chassis and Silent Mender."
+      - "Your Utility Droid never fights: it does not attack or stagger enemies, and they never detect it. It heals you twice as much, every 2 seconds. You can learn only one of Silent Mender and Juggernaut Chassis."
+      - "Grants the \"Landmines\" power: for 25% of the Gadget Battery, throw a landmine wherever you aim (3 laid at most; another replaces the oldest). An enemy that comes within 9 feet of one sets it off: a blast that deals 40 damage plus 6 for each of your levels, makes everyone caught in it bleed, and throws enemies no higher than your level off their feet. Everyone caught loses 50% Magic Resistance for 120 seconds."
+      - "Grants the \"Cryo Grenade\" power: for 25% of the Gadget Battery, throw a grenade of frost that primes your enemies for what follows: everyone it touches loses half their armor and 25% Shock Resistance for 120 seconds. Lesser enemies, those no higher than your level and never bosses or unique enemies, also freeze solid for 6 seconds, and your next hit on a frozen enemy shatters it. The frost itself deals only 25 damage."
+      - "Grants the \"Clockwork Turret\" power: on a full Gadget Battery, deploy a Clockwork Turret for 30 seconds, for the whole battery. It turns and fires at your target, or the nearest enemy in combat, dealing damage equal to 30% of your Handicraft skill."
       - "You gain 15% resistance to lightning."
       - "Your maximum Stamina is increased by 25."
       - "Your Clockwork Turret power deploys two turrets side by side, and they fire 2% faster with every shot, up to 200%."
-      - "Grants the \"Starling Power Armor\" power: call a gilded Starling war machine to your side. It follows you and fights for you, and activating it lets you climb in and pilot it for 3 minutes: attack with either arm, hold Activate to put your weight behind every blow - the left arm then bursts in a shock nova, and lightning chains from whoever the right arm strikes - hold Shout to breathe steam or an element chosen with the Favorites key, and hold the Tween Menu key to fly. Afterwards it needs 5 minutes to cool. Use the power again to recall the armor, or to climb out; sneak and activate it to dismiss it. If the armor is destroyed, rebuilding it costs 30 Spare Parts."
+      - "Grants the \"Starling Power Armor\" power: on a full Gadget Battery, call a gilded Starling war machine to your side for 5 minutes, for the whole battery; then it comes apart. Meanwhile it follows you and fights for you, and activating it lets you climb in and pilot it, as often as you like. Its blows strike twice as hard as a Starling Centurion's, and every blow it lands sends a shockwave of lightning through the enemies in front of it for 40 damage. Attack with either arm, hold Activate to put your weight behind every blow - the left arm then bursts in a shock nova, and lightning chains from whoever the right arm strikes - hold Shout to breathe steam or an element chosen with the Favorites key, and hold the Tween Menu key to fly. Use the power again to recall the armor, or to climb out; sneak and activate it to dismiss it."
       - "Darkness gathers in you while you stand in shadow, up to 10: the darker it is, the faster. In light it slowly fades. Your Shadow talents spend Darkness instead of Mana. Grants the \"Gather Shadows\" spell (3 Darkness): for 60 seconds, your melee attacks and Shadow spells are up to 50% stronger in darkness."
       - "Your Sneak skill is increased by 10."
       - "Your maximum Mana is increased by 25."
-      - "Grants the \"Draining Shroud\" spell (4 Darkness): for 60 seconds, you absorb 10 Health per second from nearby enemies, and every 4 seconds of draining an enemy builds 1 Darkness."
+      - "Grants the \"Draining Shroud\" spell (4 Darkness): for 60 seconds, you absorb 10 Health per second from nearby enemies once you are in combat (never while still hidden), and every 4 seconds of draining an enemy builds 1 Darkness."
       - "Your Mana regenerates 10 percent faster."
       - "While your Darkness meter is full, your power attacks reach targets up to 50 feet away, dashing you to them and spending the meter. The dash does no damage of its own; kill the enemy you dashed to within 8 seconds and you regain 3 Darkness."
       - "Your One-handed skill is increased by 10."
@@ -359,6 +443,7 @@ VirtualMachineAdapter:
       - "Your Psionics skill is increased by 10."
       - "Your Sneak skill is increased by 10."
       - "Grants the \"Nightfall\" power (a full Darkness meter): for 60 seconds, a pool of darkness follows you and every Shadow spell you know is cast on you at once."
+      - "Each time a Nightblade dash lands a blow, a faceless shadow with a dagger rises beside the enemy and strikes it with you for your weapon's damage, then fights at your side for 20 seconds. Up to 3 shadows at once. A blow that kills returns half your Darkness instead; a shadow an enemy destroys returns 2."
       - "Your unarmed attacks deal extra damage equal to 10% of your current Stamina. Requires both hands to be empty."
       - "Your maximum Stamina is increased by 25."
       - "Your unarmed attacks deal 5 more damage."
@@ -404,7 +489,10 @@ VirtualMachineAdapter:
       - "The Hunt calls two Gray Wolves instead of one."
       - "Your Health regenerates 25 percent faster."
       - "Grants the \"Bramble Growth\" spell: aim it at the ground and a bed of brambles grows there, dealing 10 bleed and poison damage for 15 seconds to all who stand in it. A target that dies on it sprouts a Goodberry. Aimed straight at a body it only pricks."
-      - "Grants the \"Twister\" spell (97 Mana): aim it at the ground and a column of deadly wind rises there, dealing 40 damage per second for 10 seconds and staggering those caught in it. Aimed straight at a body it only strikes once."
+      - "Grants the \"Gust\" spell (8 Mana a second): channel a stream of wind, leaves and stones that deals 5 physical damage a second; every 5 seconds it has a 50% chance to stagger the enemy. Every point of Elementalism makes your wind spells 0.5% stronger."
+      - "Grants the \"Twister\" spell (53 Mana): a small twister tears out from you along your aim, throwing back the enemies in its path and dealing 25 physical damage."
+      - "Grants the \"Tornado\" spell (97 Mana): one great twister rises before you and hunts your enemies for 12 seconds, dealing 24 physical damage a second and hurling those it catches into the air. Cast a fire, frost or shock spell at it to lend it that element."
+      - "Grants the \"Storm Cloud\" spell (124 Mana): a storm cloud gathers over you and follows you for 40 seconds; every 1.5 seconds its lightning strikes an enemy beneath it for 35 shock damage and half as much Mana."
       - "Grants the \"Create Water Totem\" spell: a totem stands for 60 seconds, heals 5 Health and Mana per second and cures disease. An Elementalism spell."
       - "Your maximum Mana is increased by 25."
       - "Grants the \"Create Tree Totem\" spell: a totem stands for 60 seconds and deals 10 poison damage per second to nearby enemies in combat. An Elementalism spell."
@@ -412,7 +500,13 @@ VirtualMachineAdapter:
       - "You can have one more totem standing at a time."
       - "Grants the \"Create Earth Totem\" spell: a totem stands for 60 seconds and casts tremors that deal 120 damage every 7 seconds in combat. An Elementalism spell."
       - "Your maximum Mana is increased by 25."
+      - "Your weapon hits and harmful spells entangle the enemy: vines wrap around it, slow it by 50% for 5 seconds and poison it for 3 damage a second over 6 seconds."
       - "Grants the \"Force of Nature\" talent (200 seconds cooldown): for 60 seconds you take the form of a Horned Lord, whose power attacks steal Mana, and a raven, a snow leopard and two rattlesnakes fight at your side until they are killed or the form ends."
+      - "While you fight near your Tree Totem, two ravens come to your aid for 45 seconds, hunting the enemies who shoot or cast at you from afar."
+      - "While you fight near your Water Totem, two rattlesnakes come to your aid for 45 seconds, biting the people and animals you fight."
+      - "While you fight near your Earth Totem, a snow leopard comes to your aid for 45 seconds, hunting the enemies who fight you up close."
+      - "While you fight near your Earth Totem, a brown bear comes to your aid for 45 seconds, mauling the enemies who fight you up close."
+      - "Grants the \"Full Moon\" talent (300 seconds cooldown): 3 werewolves answer your howl and fight for you for 60 seconds."
       - "Grants the \"Arcane Arsenal\" power: choose Fire, Frost or Lightning, and your bow hits deal 10 extra damage of that element."
       - "Your maximum Mana is increased by 25."
       - "Your Marksman skill is increased by 10."
@@ -435,22 +529,48 @@ VirtualMachineAdapter:
       - "You gain 15% resistance to frost."
       - "Your armor rating is increased by 40."
       - "Grants the \"Legion of the Damned\" talent (10 minutes cooldown, 25% Arcane Fever): raise six skeletons (two warriors, two archers and two mages) that fight at your side for 5 minutes. They do not count against your summon limit, and A Willing Sacrifice can explode them. A new Legion replaces the old one."
-      - "Grants the \"Blink Step\" lesser power (35 Mana): you shatter like glass and re-form up to 33 feet ahead."
-      - "Your Elementalism skill is increased by 10."
-      - "Your maximum Mana is increased by 75."
-      - "While you cast a spell, a ward surrounds you: the next 2 weapon, arrow or claw hits deal 50% damage, then it breaks. It falls away when you stop casting."
-      - "You gain 15% resistance to fire."
-      - "Grants the \"Frost Spires\" spell: spires of ice burst from the ground, dealing 30 damage to Health and Stamina - up to four times that the more spires strike - and staggering."
-      - "You gain 15% resistance to frost."
-      - "Grants the \"Drowning Orb\" spell: a 15-foot sphere of water slows everyone inside it and drains 30 Stamina and Mana per second. Each enemy inside it gives you 10 of its Mana per second, and you restore 10 Mana per second while you stand in it. An Elementalism spell: water is frost, so Elementalist talents strengthen it."
-      - "Grants the \"Wildfire\" spell: a bolt of flame strikes for 40 damage and leaves a fire that chases your targets for 10 seconds, burning 12 damage each time it catches them."
-      - "Grants the \"Starlance\" spell: beams of pure Mana fall from the night sky on a single target for 80 damage."
-      - "You gain 15% resistance to lightning."
-      - "Grants the \"Twin Effigies\" spell: two copies of you, one on each side, draw your enemies' attacks for 30 seconds and hurl chain lightning at them every 6 seconds, 40 damage a bolt. Each shatters after taking a third of your Health in damage. They grow with your Psionics: at 50 they last 40 seconds and take almost half your Health, at 75 50 seconds and two thirds, at 100 a full minute and more than your whole Health."
-      - "Grants the \"Gravity Well\" spell: a well of gravity pulls nearby enemies into it and staggers them, and drains 20 Health from each into you."
-      - "Grants the \"Falling Star\" spell: a falling star strikes for 60 damage and staggers; a target with more Mana than Health also loses Mana."
+      - "Grants Soulglass, a sigil stone of black glass - the Occult tree's implement, learned beside its summons. Equip it like a spell and it floats over your left hand. Tap the left cast key to fire Eldritch Blast (20 Mana, no Health, one every 2 seconds): tormented souls twist into a bolt that runs through every enemy in its path. Hold the key instead and the orb charges its heavier casts. An enemy burning with Witch Bolt takes 20 more from every Blast, the same resonance the Warlock's Eldritch Blast has. Every Soulglass spell but the Blast costs a little Health as well as Mana, and all of them grow with your Entropy. And the \"Soul Offering\" power: crush the smallest filled soul gem you carry to feed the souls. Leave them hungry and they drink from the only cup they can reach."
+      - "Grants Hands of the Grave, a spell for your right hand cast only while Soulglass is in your left: opens a black pit where you aim. The hands inside seize whoever steps in and drag them down."
+      - "Grants Ravenous Swarm, a spell for your right hand cast only while Soulglass is in your left: starving souls hunt your enemies on their own for 8 seconds, longer for every kill. When their victim dies, they leap to the next."
+      - "Soulglass learns Cursed Bond, its charged cast: hold the left cast key until the bar fills and release to bind the enemy you aim at, and all those close to it, to a single heart (90 Mana, 15 Health). The pain of one is felt by the others, and Eldritch Blast drinks from the bound: half the Health a Blast takes from them is yours."
+      - "Grants Wave of Subjugation, the orb's crowning spell, for your right hand and cast only while Soulglass is in your left: hold it, and a tide of tormented souls seeks out the enemy you aim at and swallows it. The weaker the victim, the faster it is engulfed. Only lesser enemies can be held: anyone above your level, bosses, legendary enemies and the unique are refused by the souls."
+      - "Grants the \"Marionette\" talent (200 seconds cooldown): something climbs onto an enemy's back and makes it fight for you. When it is done playing, the souls collect."
+      - "Grants the \"Restless Legion\" talent (200 seconds cooldown): souls crawl into every corpse nearby and raise them all at once to fight for you."
+      - "Grants the \"Death Pact\" talent (200 seconds cooldown): for a while, the blow that would kill you does not. The souls take someone nearby instead."
+      - "Grants the \"Procession of the Dead\" talent (200 seconds cooldown): a tide of souls rises before you and sweeps everything away. It leaves them ravenous."
+      - "Grants the \"Long Night of Solace\" talent (10 minutes cooldown, 25% Arcane Fever): the sky goes black and burns from within with your magic. Hordes of souls break loose and fall upon anyone in their path - foe, friend or stranger. You alone are spared, and sheltered."
+      - "Soulglass learns Spectral Step: a tap while sprinting, with the orb in your left hand, and you come apart into smoke and take shape again farther ahead (15 Mana, no Health)."
+      - "Grants Soul Reap, a spell for your right hand cast only while Soulglass is in your left: tears the soul out of a weakened enemy. A soul still strong snaps back, and it hurts."
+      - "Your maximum Health is increased by 25."
       - "Your Mana regenerates 10 percent faster."
-      - "Grants the \"Veil Wyrm\" shout, all three words: a wyrm of glass forms over your shoulder and roars. Its shockwaves cut and stagger every enemy around you and slow time; two words bring a Veilblade - a copy of you with your weapons - out of the burst to fight for you, three words two of them and throw your enemies back, and you vanish in the shards for 10 seconds. Then blue flames of Mana burn around you for 20 seconds: your spells cost half as much Mana and you restore 10 Mana per second. Any word starts its 10 minute cooldown."
+      - "Your maximum Health is increased by 25."
+      - "Your Mana regenerates 10 percent faster."
+      - "Grants the Arcane Bladestaff and the \"Attune Bladestaff\" power. Wielded like a warhammer, the staff casts the element it is attuned to with every swing: bolts on light hits; fireballs, storms, a cloak and a summon on its seven power attacks - paid in Mana, never Stamina. Learn an attunement to give it an element."
+      - "Your maximum Mana is increased by 75."
+      - "With the attuned Arcane Bladestaff drawn, every dodge turns you to mist: unseen for the roll, re-formed where it lands. You can also dodge out of a sprint. With a wand drawn you dodge the wand's own way: its quick steps, roll and whirl."
+      - "Your Elementalism skill is increased by 10."
+      - "You can attune the Arcane Bladestaff to flame (the Attune power, or the High stance): its first two light attacks cast firebolts and its power attack a fireball, repeated. The talents of the flame, one after another, open the rest of its moveset."
+      - "Grants the \"Wildfire\" spell: a bolt of flame strikes for 40 damage and leaves a fire that chases your targets for 10 seconds, burning 12 damage each time it catches them. The bladestaff's last two power attacks open with it: Wildfire itself after the first light attack, a Fire Elemental after the third."
+      - "You gain 15% resistance to fire."
+      - "You can attune the Arcane Bladestaff to frost (the Attune power, or the Mid stance): its first two light attacks cast ice spikes and its power attack a heavier one, repeated. The talents of the frost, one after another, open the rest of its moveset."
+      - "You gain 15% resistance to frost."
+      - "Grants the \"Frost Spires\" spell: spires of ice burst from the ground, dealing 30 damage to Health and Stamina - up to four times that the more spires strike - and staggering. The bladestaff's last two power attacks open with it: Ice Form after the first light attack, an Ice Elemental after the third."
+      - "You can attune the Arcane Bladestaff to storm (the Attune power, or the Low stance): its first two light attacks cast sparks and its power attack chain lightning, repeated. The talents of the storm, one after another, open the rest of its moveset."
+      - "Grants the \"Twin Effigies\" spell: two copies of you, one on each side, draw your enemies' attacks for 30 seconds and hurl chain lightning at them every 6 seconds, 40 damage a bolt. Each shatters after taking a third of your Health in damage. They grow with your Psionics: at 50 they last 40 seconds and take almost half your Health, at 75 50 seconds and two thirds, at 100 a full minute and more than your whole Health. The bladestaff's last two power attacks open with it: a wall of lightning after the first light attack, the effigies after the third. Your effigies carry storm-attuned bladestaffs of their own, fight with its full moveset, and follow you between fights."
+      - "You gain 15% resistance to lightning."
+      - "The flame-attuned bladestaff learns its first combo: three light attacks and three power attacks in a chain. The third power attack breathes fire."
+      - "The flame-attuned bladestaff learns its full combo of five light attacks and five power attacks: the fifth light attack casts a second, heavier bolt, the fourth power attack throws a volley of firebolts, the fifth wraps you in a cloak of flames and calls a storm of fire."
+      - "The frost-attuned bladestaff learns its first combo: three light attacks and three power attacks in a chain. The third power attack scatters wisps of frost."
+      - "The frost-attuned bladestaff learns its full combo of five light attacks and five power attacks: the fifth light attack casts a second, heavier spike, the fourth power attack raises a frostwind, the fifth skins you in winter and calls a blizzard around you."
+      - "The storm-attuned bladestaff learns its first combo: three light attacks and three power attacks in a chain. The third power attack calls a bolt from the sky."
+      - "The storm-attuned bladestaff learns its full combo of five light attacks and five power attacks: the fifth light attack casts a second, heavier spark, the fourth power attack bursts with sparks, the fifth cowls you in lightning and calls a storm of chain lightning."
+      - "Your Mana regenerates 10 percent faster."
+      - "Grants a wand, the Sorcery tree's second implement beside the Arcane Bladestaff - learn either or both. Wielded like a sword in the right hand, a spell free in the left, it casts with every strike: Flipendo on light attacks (and restores a little Mana), Stupefy on a standing power attack, a shockwave out of a sprint. Its elements are talents of their own: hold a direction while power attacking to cast that element, hold the attack to charge it."
+      - "The wand learns flame (hold LEFT while power attacking): Bombarda, an exploding bolt; charged, Bombarda Maxima; fully charged, Incendio Ardere, a storm of fire on every enemy around you."
+      - "The wand learns frost (hold RIGHT while power attacking): Glacius, a bolt that slows its target by half for four seconds; charged, Glacius Maxima slows a group; fully charged, Gelida Tempore slows the world around you for six seconds."
+      - "The wand learns storm (hold BACK while power attacking): Verdimillious, a crackling bolt; charged, Verdimillious Maxima; fully charged, Tonitrus Canere calls lightning on every enemy around you."
+      - "The wand learns gravity (hold FORWARD while power attacking): Descendo slams an enemy with a heavy stagger - dearly paid, so it cannot be spammed; charged, Deprimo crushes a group; fully charged, Levicorpus lifts every enemy around you and throws them down - bosses stand their ground."
+      - "The wand learns Protego: a charged standing power attack raises a ward for five seconds that turns the spells it catches back on their casters; the charge itself staggers everyone around you, and the full charge burns them."
     - MutagenObjectType: ScriptStringListProperty
       Name: Images
       Data:
@@ -490,6 +610,10 @@ VirtualMachineAdapter:
       - 'ProphecyPics/ZP_Prophecy_Chaff.dds'
       - 'ProphecyPics/ZP_Prophecy_UtilityDroid.dds'
       - 'ProphecyPics/ZP_Prophecy_RivetedPlating.dds'
+      - 'ProphecyPics/ZP_Prophecy_JuggernautChassis.dds'
+      - 'ProphecyPics/ZP_Prophecy_SilentMender.dds'
+      - 'ProphecyPics/ZP_Prophecy_Landmines.dds'
+      - 'ProphecyPics/ZP_Prophecy_CryoGrenade.dds'
       - 'ProphecyPics/ZP_Prophecy_ClockworkTurret.dds'
       - 'ProphecyPics/ZP_Prophecy_InsulatedGloves.dds'
       - 'ProphecyPics/ZP_Prophecy_SteadyHands.dds'
@@ -508,6 +632,7 @@ VirtualMachineAdapter:
       - 'ProphecyPics/ZP_Prophecy_WhisperingMind.dds'
       - 'ProphecyPics/ZP_Prophecy_Unseen.dds'
       - 'ProphecyPics/ZP_Prophecy_Nightfall.dds'
+      - 'ProphecyPics/ZP_Prophecy_ShadowClone.dds'
       - 'ProphecyPics/ZP_Prophecy_IronFist.dds'
       - 'ProphecyPics/ZP_Prophecy_Conditioning.dds'
       - 'ProphecyPics/ZP_Prophecy_IronKnuckles.dds'
@@ -553,7 +678,10 @@ VirtualMachineAdapter:
       - 'ProphecyPics/ZP_Prophecy_WolfPack.dds'
       - 'ProphecyPics/ZP_Prophecy_SapofLife.dds'
       - 'ProphecyPics/ZP_Prophecy_BrambleGrowth.dds'
+      - 'ProphecyPics/ZP_Prophecy_Gust.dds'
       - 'ProphecyPics/ZP_Prophecy_Twister.dds'
+      - 'ProphecyPics/ZP_Prophecy_Tornado.dds'
+      - 'ProphecyPics/ZP_Prophecy_StormCloud.dds'
       - 'ProphecyPics/ZP_Prophecy_WaterTotem.dds'
       - 'ProphecyPics/ZP_Prophecy_DeepRoots.dds'
       - 'ProphecyPics/ZP_Prophecy_TreeTotem.dds'
@@ -561,7 +689,13 @@ VirtualMachineAdapter:
       - 'ProphecyPics/ZP_Prophecy_NaturesWay.dds'
       - 'ProphecyPics/ZP_Prophecy_EarthTotem.dds'
       - 'ProphecyPics/ZP_Prophecy_HeartoftheGrove.dds'
+      - 'ProphecyPics/ZP_Prophecy_Entangle.dds'
       - 'ProphecyPics/ZP_Prophecy_ForceofNature.dds'
+      - 'ProphecyPics/ZP_Prophecy_AspectoftheRaven.dds'
+      - 'ProphecyPics/ZP_Prophecy_AspectoftheSerpent.dds'
+      - 'ProphecyPics/ZP_Prophecy_AspectoftheCat.dds'
+      - 'ProphecyPics/ZP_Prophecy_AspectoftheBear.dds'
+      - 'ProphecyPics/ZP_Prophecy_FullMoon.dds'
       - 'ProphecyPics/ZP_Prophecy_ArcaneArsenal.dds'
       - 'ProphecyPics/ZP_Prophecy_ArcaneFocus.dds'
       - 'ProphecyPics/ZP_Prophecy_FletchersEye.dds'
@@ -584,22 +718,48 @@ VirtualMachineAdapter:
       - 'ProphecyPics/ZP_Prophecy_ColdBlood.dds'
       - 'ProphecyPics/ZP_Prophecy_BoneArmour.dds'
       - 'ProphecyPics/ZP_Prophecy_LegionDamned.dds'
-      - 'ProphecyPics/ZP_Prophecy_BlinkStep.dds'
-      - 'ProphecyPics/ZP_Prophecy_ArcaneStudy.dds'
+      - 'ProphecyPics/ZP_Prophecy_Soulglass.dds'
+      - 'ProphecyPics/ZP_Prophecy_HandsoftheGrave.dds'
+      - 'ProphecyPics/ZP_Prophecy_RavenousSwarm.dds'
+      - 'ProphecyPics/ZP_Prophecy_CursedBond.dds'
+      - 'ProphecyPics/ZP_Prophecy_WaveofSubjugation.dds'
+      - 'ProphecyPics/ZP_Prophecy_Marionette.dds'
+      - 'ProphecyPics/ZP_Prophecy_RestlessLegion.dds'
+      - 'ProphecyPics/ZP_Prophecy_DeathPact.dds'
+      - 'ProphecyPics/ZP_Prophecy_ProcessionoftheDead.dds'
+      - 'ProphecyPics/ZP_Prophecy_TheLongNight.dds'
+      - 'ProphecyPics/ZP_Prophecy_SpectralStep.dds'
+      - 'ProphecyPics/ZP_Prophecy_SoulReap.dds'
+      - 'ProphecyPics/ZP_Prophecy_GraveVigour.dds'
+      - 'ProphecyPics/ZP_Prophecy_WhisperingWell.dds'
+      - 'ProphecyPics/ZP_Prophecy_DeathlessFlesh.dds'
+      - 'ProphecyPics/ZP_Prophecy_SoulfedMind.dds'
+      - 'ProphecyPics/ZP_Prophecy_ArcaneBladestaff.dds'
       - 'ProphecyPics/ZP_Prophecy_ManaFont.dds'
-      - 'ProphecyPics/ZP_Prophecy_OrbitWard.dds'
-      - 'ProphecyPics/ZP_Prophecy_EmberWard.dds'
-      - 'ProphecyPics/ZP_Prophecy_FrostSpires.dds'
-      - 'ProphecyPics/ZP_Prophecy_RimeWard.dds'
-      - 'ProphecyPics/ZP_Prophecy_DrowningOrb.dds'
+      - 'ProphecyPics/ZP_Prophecy_MistyStep.dds'
+      - 'ProphecyPics/ZP_Prophecy_ArcaneStudy.dds'
+      - 'ProphecyPics/ZP_Prophecy_FlameAttunement.dds'
       - 'ProphecyPics/ZP_Prophecy_Wildfire.dds'
-      - 'ProphecyPics/ZP_Prophecy_Starlance.dds'
-      - 'ProphecyPics/ZP_Prophecy_StormWard.dds'
+      - 'ProphecyPics/ZP_Prophecy_EmberWard.dds'
+      - 'ProphecyPics/ZP_Prophecy_FrostAttunement.dds'
+      - 'ProphecyPics/ZP_Prophecy_RimeWard.dds'
+      - 'ProphecyPics/ZP_Prophecy_FrostSpires.dds'
+      - 'ProphecyPics/ZP_Prophecy_StormAttunement.dds'
       - 'ProphecyPics/ZP_Prophecy_TwinEffigies.dds'
-      - 'ProphecyPics/ZP_Prophecy_GravityWell.dds'
-      - 'ProphecyPics/ZP_Prophecy_FallingStar.dds'
+      - 'ProphecyPics/ZP_Prophecy_StormWard.dds'
+      - 'ProphecyPics/ZP_Prophecy_BreathofFlame.dds'
+      - 'ProphecyPics/ZP_Prophecy_MantleofFlame.dds'
+      - 'ProphecyPics/ZP_Prophecy_Frostwind.dds'
+      - 'ProphecyPics/ZP_Prophecy_WinterSkin.dds'
+      - 'ProphecyPics/ZP_Prophecy_StormCall.dds'
+      - 'ProphecyPics/ZP_Prophecy_LightningCowl.dds'
       - 'ProphecyPics/ZP_Prophecy_ArcaneTide.dds'
-      - 'ProphecyPics/ZP_Prophecy_VeilWyrm.dds'
+      - 'ProphecyPics/ZP_Prophecy_SorcerersWand.dds'
+      - 'ProphecyPics/ZP_Prophecy_Bombarda.dds'
+      - 'ProphecyPics/ZP_Prophecy_Glacius.dds'
+      - 'ProphecyPics/ZP_Prophecy_Verdimillious.dds'
+      - 'ProphecyPics/ZP_Prophecy_Descendo.dds'
+      - 'ProphecyPics/ZP_Prophecy_Protego.dds'
     - MutagenObjectType: ScriptIntListProperty
       Name: ParentA
       Data:
@@ -639,116 +799,156 @@ VirtualMachineAdapter:
       - 31
       - 29
       - 34
+      - 34
+      - 34
+      - 29
+      - 29
       - 31
-      - 36
-      - 36
-      - 38
-      - 39
+      - 40
+      - 40
+      - 42
+      - 43
       - -1
-      - 41
-      - 41
-      - 42
-      - 44
-      - 42
+      - 45
+      - 45
       - 46
-      - 42
       - 48
-      - 44
+      - 46
       - 50
-      - 50
+      - 46
       - 52
-      - -1
+      - 48
       - 54
       - 54
-      - 55
+      - 56
       - 57
-      - 55
-      - 55
+      - -1
+      - 59
+      - 59
       - 60
-      - 57
       - 62
+      - 60
+      - 60
+      - 65
       - 62
-      - 64
-      - -1
-      - 66
-      - 66
+      - 67
       - 67
       - 69
-      - 67
+      - -1
       - 71
-      - 69
-      - 73
-      - 73
-      - 75
+      - 71
+      - 72
+      - 74
+      - 72
+      - 76
+      - 74
+      - 78
+      - 78
+      - 80
       - -1
-      - 77
-      - 77
-      - 78
-      - 80
-      - 80
-      - 80
-      - 78
-      - 84
-      - 84
-      - 86
-      - 84
       - 82
+      - 82
+      - 83
+      - 85
+      - 85
+      - 85
+      - 83
       - 89
-      - 90
+      - 89
+      - 91
+      - 89
+      - 87
+      - 94
+      - 95
       - -1
-      - 92
-      - 92
-      - 93
-      - 95
-      - 95
-      - 95
-      - 93
-      - 93
-      - 100
-      - 100
-      - 102
-      - 102
-      - 102
+      - 97
+      - 97
       - 98
+      - 100
+      - 100
+      - 100
+      - 98
+      - 104
+      - 105
       - 106
-      - -1
+      - 98
       - 108
       - 108
-      - 109
-      - 111
-      - 109
+      - 110
+      - 110
+      - 110
+      - 103
+      - 103
+      - 103
+      - 108
+      - 110
       - 113
-      - 111
-      - 115
-      - 115
-      - 117
+      - 113
+      - 114
       - -1
-      - 119
-      - 119
-      - 120
       - 122
-      - 120
-      - 124
-      - 124
-      - 126
-      - 126
-      - 128
+      - 122
+      - 123
+      - 125
+      - 123
+      - 127
+      - 125
+      - 129
+      - 129
+      - 131
       - -1
-      - 130
-      - 130
-      - 131
       - 133
       - 133
-      - 135
-      - 135
-      - 133
-      - 131
-      - 139
-      - 139
-      - 139
-      - 135
-      - 143
+      - 134
+      - 136
+      - 134
+      - 138
+      - 138
+      - 140
+      - 140
+      - 142
+      - -1
+      - 147
+      - 147
       - 144
+      - 157
+      - 145
+      - 158
+      - 145
+      - 146
+      - 149
+      - 147
+      - 146
+      - 144
+      - 152
+      - 155
+      - 151
+      - -1
+      - 160
+      - 160
+      - 160
+      - 160
+      - 174
+      - 164
+      - 160
+      - 167
+      - 176
+      - 160
+      - 178
+      - 170
+      - 164
+      - 173
+      - 167
+      - 175
+      - 170
+      - 177
+      - 162
+      - -1
+      - 180
+      - 180
+      - 180
+      - 180
+      - 180
     - MutagenObjectType: ScriptIntListProperty
       Name: ParentB
       Data:
@@ -788,6 +988,10 @@ VirtualMachineAdapter:
       - -1
       - -1
       - -1
+      - -1
+      - -1
+      - -1
+      - -1
       - 34
       - -1
       - -1
@@ -802,30 +1006,7 @@ VirtualMachineAdapter:
       - -1
       - -1
       - -1
-      - 46
-      - -1
-      - -1
-      - -1
-      - -1
-      - -1
-      - -1
-      - -1
-      - -1
-      - -1
-      - -1
-      - -1
-      - 60
-      - -1
-      - -1
-      - -1
-      - -1
-      - -1
-      - -1
-      - -1
-      - -1
-      - -1
-      - -1
-      - 71
+      - 50
       - -1
       - -1
       - -1
@@ -838,10 +1019,18 @@ VirtualMachineAdapter:
       - -1
       - -1
       - -1
+      - 65
       - -1
       - -1
       - -1
-      - 86
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - 76
       - -1
       - -1
       - -1
@@ -857,8 +1046,18 @@ VirtualMachineAdapter:
       - -1
       - -1
       - -1
+      - 91
       - -1
-      - 105
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
       - -1
       - -1
       - -1
@@ -874,6 +1073,15 @@ VirtualMachineAdapter:
       - -1
       - -1
       - -1
+      - 101
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - 127
       - -1
       - -1
       - -1
@@ -895,7 +1103,39 @@ VirtualMachineAdapter:
       - -1
       - -1
       - -1
-      - 141
+      - -1
+      - -1
+      - 159
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - 180
+      - 180
+      - 180
+      - -1
+      - -1
+      - 181
+      - -1
+      - 182
+      - -1
+      - -1
+      - -1
+      - 183
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - 184
+      - -1
+      - -1
+      - -1
+      - -1
       - -1
       - -1
     - MutagenObjectType: ScriptIntListProperty
@@ -904,40 +1144,47 @@ VirtualMachineAdapter:
       - 28
       - 31
       - 34
-      - 36
+      - 38
+      - 39
       - 40
-      - 53
-      - 76
-      - 95
-      - 108
-      - 118
-      - 124
+      - 44
+      - 57
+      - 81
+      - 100
       - 122
+      - 132
+      - 138
+      - 144
+      - 160
+      - 136
       - 0
       - 8
-      - 41
-      - 44
-      - 50
-      - 49
-      - 99
-      - 98
-      - 100
-      - 102
+      - 45
+      - 48
+      - 54
+      - 53
       - 105
-      - 92
-      - 135
-      - 137
-      - 138
-      - 139
-      - 130
-      - 142
-      - 143
-      - 113
-      - 145
-      - 66
+      - 106
       - 107
-      - 129
+      - 104
+      - 103
+      - 108
+      - 110
+      - 113
+      - 97
+      - 169
+      - 165
+      - 127
+      - 71
+      - 116
+      - 143
       - 23
+      - 121
+      - 149
+      - 150
+      - 151
+      - 152
+      - 153
     - MutagenObjectType: ScriptObjectListProperty
       Name: PowerSpell
       Objects:
@@ -947,6 +1194,10 @@ VirtualMachineAdapter:
         Object: 00089F:Zenderal - Prophecy.esp
       - Name: ''
         Object: 000944:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000BE1:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000BEA:Zenderal - Prophecy.esp
       - Name: ''
         Object: 000882:Zenderal - Prophecy.esp
       - Name: ''
@@ -964,6 +1215,10 @@ VirtualMachineAdapter:
       - Name: ''
         Object: 00099B:Zenderal - Prophecy.esp
       - Name: ''
+        Object: 000C9E:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000B98:Zenderal - Prophecy.esp
+      - Name: ''
         Object: 000997:Zenderal - Prophecy.esp
       - Name: ''
         Object: 000A40:Zenderal - Prophecy.esp
@@ -978,7 +1233,13 @@ VirtualMachineAdapter:
       - Name: ''
         Object: 000AEE:Zenderal - Prophecy.esp
       - Name: ''
-        Object: 00086F:Aero.esl
+        Object: 000C41:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000C47:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000C5B:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000C62:Zenderal - Prophecy.esp
       - Name: ''
         Object: 27F3B4:Triumvirate - Mage Archetypes.esp
       - Name: ''
@@ -992,21 +1253,9 @@ VirtualMachineAdapter:
       - Name: ''
         Object: 000825:KittySpellPack02.esl
       - Name: ''
-        Object: 000829:KittySpellPack01.esl
-      - Name: ''
         Object: 000829:KittySpellPack02.esl
       - Name: ''
-        Object: 000814:Supernova.esl
-      - Name: ''
-        Object: 000E52:Shatterveil.esp
-      - Name: ''
-        Object: 000827:KittySpellPack01.esl
-      - Name: ''
-        Object: 000815:Supernova.esl
-      - Name: ''
         Object: 000AD8:Zenderal - Prophecy.esp
-      - Name: ''
-        Object: 000E6A:Shatterveil.esp
       - Name: ''
         Object: 000B29:Zenderal - Prophecy.esp
       - Name: ''
@@ -1015,30 +1264,70 @@ VirtualMachineAdapter:
         Object: 000B2D:Zenderal - Prophecy.esp
       - Name: ''
         Object: 000B2F:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000C19:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000C81:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000C87:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000C8D:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000C93:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000C99:Zenderal - Prophecy.esp
     - MutagenObjectType: ScriptIntListProperty
       Name: TreeStart
       Data:
       - 0
       - 11
       - 28
-      - 41
-      - 54
-      - 66
-      - 77
-      - 92
-      - 108
-      - 119
-      - 130
-      - 146
+      - 45
+      - 59
+      - 71
+      - 82
+      - 97
+      - 122
+      - 133
+      - 160
+      - 186
     - MutagenObjectType: ScriptIntListProperty
       Name: GiftPerk
       Data:
-      - 36
+      - -1
+      - 160
+      - 180
+      - -1
+      - 144
     - MutagenObjectType: ScriptObjectListProperty
       Name: GiftItem
       Objects:
       - Name: ''
         Object: 000884:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000B96:Zenderal - Prophecy.esp
+      - Name: ''
+        Object: 000014:Skyrim.esm
+      - Name: ''
+        Object: 000014:Skyrim.esm
+      - Name: ''
+        Object: 000CA2:Zenderal - Prophecy.esp
+    - MutagenObjectType: ScriptStringListProperty
+      Name: GiftFile
+      Data:
+      - ''
+      - ''
+      - 'Dovapotter.esp'
+      - 'Zenderal - Prophecy.esp'
+      - ''
+    - MutagenObjectType: ScriptIntListProperty
+      Name: GiftFormID
+      Data:
+      - 0
+      - 0
+      - 2196
+      - 3189
+      - 0
     - MutagenObjectType: ScriptIntListProperty
       Name: LevelReq
       Data:
@@ -1081,43 +1370,11 @@ VirtualMachineAdapter:
       - 0
       - 0
       - 0
-      - 30
-      - 30
-      - 0
-      - 0
-      - 0
-      - 0
-      - 0
-      - 0
-      - 0
-      - 0
       - 0
       - 0
       - 0
       - 0
       - 30
-      - 0
-      - 0
-      - 0
-      - 0
-      - 0
-      - 0
-      - 0
-      - 0
-      - 0
-      - 0
-      - 0
-      - 30
-      - 0
-      - 0
-      - 0
-      - 0
-      - 0
-      - 0
-      - 0
-      - 0
-      - 0
-      - 0
       - 30
       - 0
       - 0
@@ -1131,25 +1388,9 @@ VirtualMachineAdapter:
       - 0
       - 0
       - 0
-      - 0
-      - 0
+      - 30
       - 30
       - 0
-      - 0
-      - 0
-      - 0
-      - 0
-      - 0
-      - 0
-      - 0
-      - 0
-      - 0
-      - 0
-      - 0
-      - 0
-      - 0
-      - 0
-      - 30
       - 0
       - 0
       - 0
@@ -1186,8 +1427,285 @@ VirtualMachineAdapter:
       - 0
       - 0
       - 0
+      - 30
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
       - 0
       - 30
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 30
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 30
+      - 0
+      - 0
+      - 0
+      - 0
+      - 30
+      - 0
+      - 30
+      - 0
+      - 0
+      - 30
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 30
+      - 0
+      - 0
+      - 0
+      - 30
+      - 0
+      - 30
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - MutagenObjectType: ScriptIntListProperty
+      Name: Rival
+      Data:
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - 37
+      - 36
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
 Name:
   TargetLanguage: English
   Value: Prophecy

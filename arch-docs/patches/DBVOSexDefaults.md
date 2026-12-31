@@ -5,10 +5,10 @@
 > The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
 > short version of this doc.
 
-- **Ships:** `ZenDBVOSexDefaults.dll` + male/female JSON
+- **Ships:** `ZenDBVOSexDefaults.dll` + male/female/silent JSON; live copy in Patch Collection
 - **Block:** none
 
-New game starts with the player voice silent (1.2.0, `silent.json` = male at volume 0); chargen switches to male ("Gary") or female ("Mer"); calls DBVO.dll `+0x2AC20`, pinned to 2.0.2.2 (TimeDateStamp `0x6AB06DCE`). The writable `default_options.json` lives in `Zenderal - Settings`: keep it = male.json before compiling. 1.1.0 unverified in game. **1.3.0 (2026-12-07):** a save made on the ship before character creation carries DBVO's silent profile in its co-save; the voice is now switched on whenever the race menu closes during MQP02 stage 7-16 (1.2.0 skipped it once `default_options.json` held a voice); **1.4.0**: also on loading a save made on the ship after character creation (MQP02 stage 17 to 115), which keeps the muted settings; unverified
+New game starts with the player voice silent (1.2.0, `silent.json` = male at volume 0); chargen switches to male ("Gary") or female ("Mer"); calls DBVO.dll `+0x2AC20`, pinned to 2.0.2.2 (TimeDateStamp `0x6AB06DCE`). The writable `default_options.json` lives in `Zenderal - Settings`: keep it = male.json before compiling. 1.1.0 unverified in game. **1.3.0 (2026-12-07):** a save made on the ship before character creation carries DBVO's silent profile in its co-save; the voice is now switched on whenever the race menu closes during MQP02 stage 7-16 (1.2.0 skipped it once `default_options.json` held a voice); **1.4.0**: also on loading a save made on the ship after character creation (MQP02 stage 17 to 115), which keeps the muted settings; unverified. **1.5.0 (2026-12-31):** also moves DBVO's own tasks (subtitle, voice line, NPC resume) from SKSE's `AddTask` queue to `AddUITask`, against the dialogue crash at `SkyrimSE.exe+0E49E52` ([below](#fixed-in-150-dbvos-subtitle-write-can-crash-the-dialogue-menu-2026-12-31)); tested on the real DBVO.dll outside the game, unverified in game
 
 - **Source:** `src/DBVOSexDefaults/` (C++ in `src/`, build with `build.cmd`)
 - **Ships:** **no plugin**: `SKSE/Plugins/ZenDBVOSexDefaults.dll` + `SKSE/Plugins/ZenDBVOSexDefaults/male.json` /
@@ -120,3 +120,37 @@ DBVO's muted settings in their co-save and never show the race menu again. 1.4.0
 on `kPostLoadGame` while MQP02 is running past stage 17 (the ship, after character creation, until 115).
 Saves made after leaving the ship with the voice muted are not repaired: set the volume in DBVO's MCM.
 Unverified in game.
+
+## Fixed in 1.5.0: DBVO's subtitle write can crash the dialogue menu (2026-12-31)
+
+Two identical crashes at `SkyrimSE.exe+0E49E52` (ID 88580+0x122), both while the main thread drew the dialogue menu:
+the curator's on 2026-11-29 (Tilda's shop line) and a player's on 2026-12-31 (new install, first talk with the father).
+
+**What the logs show [verified]**
+- The field is `SubtitleText` in Vel'dun's `dialoguemenu.swf` (x 17580, inner width 15920 twips, the same in both stacks).
+- The text iterator on the stack stands at character 0 with format-run index -1: there is a character but no format for it.
+  The character is a space in the player's log and `W` in the curator's.
+- `HideDialogueText` sets the field to one space. `ShowDialogueText` puts the line in it ("What do you have?" for Tilda's shop).
+  DBVO 2.0.2.2 calls both (`0x61400` show, `0x51890` hide). The game calls them too, for NPC lines.
+- DBVO queues those calls at `0x6CE89` (`call [rax+8]`) = SKSE `AddTask`. That queue is drained by the main loop and by ID 36588,
+  and our DLLs' `AddTask` lines come from worker threads in the log. `AddUITask` is drained in ID 82082, right before the menu
+  draw (36555) and on the same thread.
+- The silent profile does not avoid it: it sets the volume to 0, and DBVO still shows the player's line.
+
+**Inferred, not proven:** that DBVO's write and the draw overlapped in these two sessions. No DBVO code is on the stack.
+
+**The fix (1.5.0, the curator's choice).** At `kDataLoaded`, after the TimeDateStamp check and a 13-byte check at `DBVO.dll+0x6CE7F`, the
+DLL changes the byte at `+0x6CE8B` from `08` to `10`: `call [rax+8]` (`AddTask`) becomes `call [rax+0x10]` (`AddUITask`). Another DBVO build
+is left alone and the log says so. The player's subtitle stays, and existing saves are covered.
+- `0x6CCA0` is DBVO's only way to queue work: start the line (`0x61400`), hide the subtitle (`0x51890`), the 100 ms step (`0x51510`) and
+  the diagnostics. All of it now runs on the main thread, right before the menu draw.
+- SKSE holds the UI queue's lock while a task runs (its `AddTask` drain does not). DBVO's own code in those tasks has no waits or file reads, only
+  logger and first-use locks, so nothing in them waits on another thread. **[verified by disassembly]**
+- The task object fits: both queues call `Run` at vtable +0 and `Dispose` at +8. The real `DBVO.dll` was loaded outside the game with a stand-in
+  task interface: before the patch the task arrived at `AddTask`, after it at `AddUITask`, and it ran once and was freed both times. **[verified]**
+- **To check in game:** the log line `DBVO's tasks ... moved to SKSE's UI queue at +6CE7F`; a voiced player line plays with its subtitle; the
+  NPC answers after it; skipping the line and leaving the dialogue mid-line still work.
+
+**Not used:** `"disable_player_subtitles": true` in `male.json`, `female.json`, `silent.json` and Settings' `default_options.json`. It gates the show
+call (`0x9800`), and the hide call only follows a show. The player's line would no longer be shown while spoken, and existing saves
+keep their own setting (co-save `STNG`).

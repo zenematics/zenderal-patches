@@ -1,0 +1,17 @@
+FormKey: 000C94:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_ProcessionOfTheDead_Cooldown
+Name:
+  TargetLanguage: English
+  Value: Procession of the Dead
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- NoAbsorbOrReflect
+CastType: FireAndForget
+Effects:
+- BaseEffect: 000C95:Zenderal - Prophecy.esp
+  Data:
+    Duration: 200

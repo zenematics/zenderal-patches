@@ -1,0 +1,23 @@
+FormKey: 000BC6:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_MistyStep
+Description:
+  TargetLanguage: English
+  Value: 'With the attuned Arcane Bladestaff drawn, every dodge turns you to mist: unseen for the roll, re-formed where it lands. You can also dodge out of a sprint. With a wand drawn you dodge the wand''s own way: its quick steps, roll and whirl.'
+Name:
+  TargetLanguage: English
+  Value: 'Misty Step'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000B9D:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000C6D:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

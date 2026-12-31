@@ -1,0 +1,24 @@
+FormKey: 000808:Zenderal - Magic Patches.esp
+EditorID: ZMP_ResistDepletion
+VirtualMachineAdapter:
+  FileName: ''
+  Aliases:
+  - Property:
+      Name: ''
+      Object: 000808:Zenderal - Magic Patches.esp
+      Alias: 0
+    Scripts:
+    - Name: ZMP_ResistDepletionScript
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: PlayerRef
+        Object: 000014:Skyrim.esm
+Flags:
+- StartGameEnabled
+- RunOnce
+NextAliasID: 1
+Aliases:
+- Name: PlayerAlias
+  Flags: []
+  ForcedReference: 000014:Skyrim.esm
+  VoiceTypes: Null

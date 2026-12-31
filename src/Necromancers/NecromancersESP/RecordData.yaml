@@ -23,6 +23,8 @@ ModHeader:
     FileSize: 0
   - Master: KataPUMB_SpellPackage.esp
     FileSize: 0
+  - Master: Zenderal - Prophecy.esp
+    FileSize: 0
   - Master: Zenderal - Relentless Sword.esp
     FileSize: 0
   INTV: 1

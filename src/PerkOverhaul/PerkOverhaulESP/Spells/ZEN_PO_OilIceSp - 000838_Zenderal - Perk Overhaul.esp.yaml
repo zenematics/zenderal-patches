@@ -1,0 +1,19 @@
+FormKey: 000838:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_OilIceSp
+Name:
+  TargetLanguage: English
+  Value: 'Ice Oil'
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- NoAbsorbOrReflect
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000839:Zenderal - Perk Overhaul.esp
+  Data:
+    Magnitude: 40
+    Duration: 8

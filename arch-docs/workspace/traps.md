@@ -41,8 +41,12 @@
 - **Enderal's cell EditorIDs are German** (Riverville = `Flusshaim*`, Ark = `CapitalCity*`).
 - Before porting any Skyrim mod, use the **`skyrim-to-enderal-porter`** subagent; for magic mods,
   follow with **`enderal-magic-porter`**.
+- **A start-game quest with dialogue ADDED to a plugin the save already has stays silent without `SEQ/<plugin>.seq`** (a brand-new plugin's works): the Penny Ring, Clockwork Thunder's sale and the Unsent's lines (2026-12-08; Zen's worked only because `coc` from the main menu is a new game). Ship the SEQ with every plugin whose start-game quests own topics (`src/Necromancers/tools/common.py` `write_seq`). → [`enderal-record-patterns.md`](../enderal-record-patterns.md)
 
 ## Papyrus
+
+- **A shout word's `RecoveryTime` is one clock shared by every shout, in this list too.** Enderal ships `_00E_Game_TalentCooldownSC` (source: saves/restores each shout's remaining voice recovery on equip), but in the curator's game five Prophecy talents with `RecoveryTime` 200 locked each other out all the same (2026-12-31). Per-talent cooldowns need their own clock: Prophecy's Occult talents stamp a GlobalFloat with the game time they are ready again (`ZP_CastFromFileEffect` ReadyAt); the older talents use a hidden cooldown spell. **[verified in game]**
+
 
 - **`OnHit`'s `akWeapon` is the hit source** — a `Spell` on every combat-framework hit.
   → [`patches/BrawlFixes.md`](../patches/BrawlFixes.md)
@@ -65,6 +69,7 @@
 - **`Utility.GetCurrentRealTime()` restarts at 0 every launch, a saved timestamp does not**: after a load, a wait
   compares two sessions (a 3000 s timestamp holds 50 minutes). Restart running waits on a new session (the Pathless
   Hand's `Clock()`). → [`workspace/papyrus.md`](papyrus.md)
+- **`SetPosition` / `SetAngle` / `MoveTo` on a loaded ref fires its `OnLoad` again**: an `OnLoad` that always moves its own ref loops forever (the Unsent's broken circle queued thousands of suspended stacks a session, 2026-12-08). Move only when it is not already there. → [`workspace/papyrus.md`](../workspace/papyrus.md)
 
 ## NPCs, AI and world placement
 
@@ -117,7 +122,22 @@
   light-attack clips carry it (2,129 clips in the list carry the event). Anything keyed on it (Triumvirate's
   `TVR_BlinkStrikes_Script`) must also ask `IsPowerAttacking`. → [`patches/Prophecy.md`](../patches/Prophecy.md)
 
+- **Posing an arm by hand (Soulglass orb, 2026-12-31): the hand bone's z is the forearm axis and the palm is −y; a positive hand twist with the
+  fingers forward turns the palm DOWN, and the game's clips drive `NPC L ForearmTwist1` at 1.0× and `ForearmTwist2` at 0.5× of that twist
+  about their local x every frame.** Replace both twist bones from your new hand (keeping the clip's keys leaves 30–60° per-frame jumps
+  because they follow the hand you removed). And render the pose from the `Camera1st [Cam1]` bone before deploying: five blind rounds
+  produced an elbow swung inward and a hand off the screen edge that one stick-figure render would have shown. **[verified]**
+
 ## Meshes, textures and facegen
+
+- **A worn nif's skinned shapes are bound to the ACTOR skeleton by bone name.** The engine pulls every NiSkinInstance shape of armor /
+  casting-art geometry out to the skeleton root and resolves its bones by name; a shape skinned to custom bones that live only in the nif
+  (Prophecy's orb hands, `ZP_OrbHand{i}_X##`, 2026-12-31) draws nothing, with no log line, while the same shape works in a world-placed
+  activator. Bake such geometry rigid (per bone group, parented to the nodes you animate: `src/Prophecy/tools/_orbarm.py`; PyNifly
+  `bone_world @ skin_to_bone` is the identity on the bind pose). And measure a borrowed quad's real vertex extent (FW's smoke quad is
+  1 x 1 unit) instead of reading its size off a node in the donor nif.
+
+- **Splicing nif blocks by hand: `BSLightingShaderProperty` begins with the shader TYPE, not the name.** Every other NiObjectNET block (nodes, shapes, effect shaders, alpha) names itself at offset 0; the lighting shader names itself at offset 4. Writing -1 at offset 0 to clear a copied name sets the type to 0xFFFFFFFF, the engine's material factory returns null, and the game crashes in the nif loader the first time the mesh loads (write to 0xC; Prophecy's orb hands, 2026-12-31). Assert the type (0-20) after any splice, as the existing shader-type assertion says.
 
 - **texconv weights colour by alpha when it builds mips**: a Complex Material env mask (alpha 0) got black mips, so Bottled Shaders (which tests the 1×1 mip) refused it as grey and nothing reflected past mip 0 (Rise's gold read matte). Write RGBA textures with `-sepalpha` and assert on the decoded 1×1 mip; R = G = B on average is refused too. → [`patches/StingAndRise.md`](../patches/StingAndRise.md)
 - **A weapon mesh needs its root `NiStringExtraData` `Prn`** (the skeleton node it hangs from: `WeaponAxe`, `WeaponSword`, `WeaponBack`...). Without it the equipped weapon is invisible while its inventory preview shows it. PyNifly conversions drop it unless copied, and also write every shape's NiAVObject flags as 0 (blood edges always drawn); copy both and assert them. Cost: two of Whisper's in-game tests (2026-11-15). → [`patches/Whisper.md`](../patches/Whisper.md)
@@ -146,6 +166,8 @@
 
 ## SKSE plugins, SPID and debugging
 
+- **Hooking a call site inside ANOTHER SKSE DLL: never use `SKSE::GetTrampoline()`.** That trampoline is allocated within 2 GB of SkyrimSE.exe; a 5-byte rel32 call written into a third-party DLL loaded elsewhere cannot reach it and CommonLib aborts the whole game with a `displacement is out of range` message box (Rage 1.62.0, 2026-12-31). A separate `SKSE::Trampoline` with `create(size, GetModuleHandleW(thatDll))` fails the same way (Rage 1.62.1): CommonLib scans upward from 2 GB below the module and takes the first free block, just outside the range of sites above the base. Allocate the stubs yourself with VirtualQuery/VirtualAlloc, checking the displacement from EVERY site, and patch the rel32 with VirtualProtect (Rage 1.62.2, `FWSpearOrigin::Install`). Windows.h (Detours) makes `REX::W32::MEM_FREE`/`MEM_COMMIT`/`PAGE_EXECUTE_READWRITE` macros: write the numbers. **[verified]**
+
 - **A load crash: bisect the plugin header/masters before the records.**
   → [`workspace/testing-and-debugging.md`](testing-and-debugging.md#debugging-a-load-crash)
 - **Since the 1.7.104 update the list's crash logs come from Crash Logger SSE**, as `crash-*.log` in
@@ -156,6 +178,10 @@
   or Pandora runs. If it is ever re-enabled, a stale `data_*_.cache` makes newly installed files unloadable. → [`modlist/mod-gotchas.md`](../modlist/mod-gotchas.md)
 - **A clean SPID log does not mean the item reached the player** (NUP stripped corpses).
   → [`patches/NpcPotions.md`](../patches/NpcPotions.md)
+- **Change a menu (`Invoke`, `SetVariable`, text) from `AddUITask`, never from `AddTask`.** The main loop runs the UI queue (ID 82082) and then
+  draws the menus (ID 36555) on the same thread. The `AddTask` queue is also drained on worker threads (ID 36588), so a text change there can meet the draw:
+  crash at `SkyrimSE.exe+0E49E52`. SKSE's own `UI.Invoke` functions use the UI queue. The Rage and Darkness meters still `Invoke` from `AddTask`
+  (own movies, no crash known). **[verified: queues; overlap inferred]** → [`patches/DBVOSexDefaults.md`](../patches/DBVOSexDefaults.md)
 - **Any SKSE plugin that looks up vanilla EditorIDs is silently dead in Enderal** — grep a DLL's
   strings. → [`patches/ChocolatePoiseEnderal.md`](../patches/ChocolatePoiseEnderal.md)
 - **Enderal's `SkyrimRedirector.dll` breaks every `CopyFile`/`CopyFileEx` call in the game** (its detour

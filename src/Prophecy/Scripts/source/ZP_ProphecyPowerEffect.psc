@@ -17,10 +17,19 @@ Int[] Property TreeStart Auto
 Int[] Property GiftPerk Auto
 Form[] Property GiftItem Auto
 Int[] Property LevelReq Auto
+Int[] Property Rival Auto           ; the pick-one pairs (2026-12-11), passed apart from Refresh
+String[] Property GiftFile Auto     ; gifts from plugins Prophecy does not master (2026-12-29), likewise
+Int[] Property GiftFormID Auto
 
 Event OnEffectStart(Actor akTarget, Actor akCaster)
 	If Perks && TreeStart
 		MenuQuest.Refresh(Perks, Descriptions, Images, ParentA, ParentB, PowerPerk, PowerSpell, TreeStart, GiftPerk, GiftItem, LevelReq)
+		If GiftFile
+			MenuQuest.SetExternalGifts(GiftFile, GiftFormID)
+		EndIf
+		If Rival
+			MenuQuest.SetRivals(Rival)
+		EndIf
 	EndIf
 	MenuQuest.RequestOpen()
 EndEvent

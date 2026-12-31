@@ -1,0 +1,26 @@
+FormKey: 000C50:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Tornado_Frost
+Name:
+  TargetLanguage: English
+  Value: Tornado
+MenuDisplayObject: 000879:Aero.esl
+ResistValue: ResistFrost
+Keywords:
+- 000C6A:Zenderal - Prophecy.esp
+- 01CEAE:Skyrim.esm
+HitShader: 01F03A:Skyrim.esm
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: TargetActor
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: '<mag> frost damage.'

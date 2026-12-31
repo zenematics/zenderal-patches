@@ -1,0 +1,18 @@
+FormKey: 000895:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_RecipeIceOil
+Items:
+- Item:
+    Item: 03AD5F:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 0F11C0:Skyrim.esm
+    Count: 1
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 069D16:Skyrim.esm
+  ComparisonValue: 1
+CreatedObject: 000894:Zenderal - Perk Overhaul.esp
+WorkbenchKeyword: 00088F:Zenderal - Perk Overhaul.esp
+CreatedObjectCount: 3

@@ -43,10 +43,13 @@ ZEN_FIRST_REF = 0xF00                            # Zen's arena: 0xF00-0xF7F
 ZEN_OUTDOORS = False
 # new camp refs: the free IDs of 0xA00-0xDFF, then 0xF80-0xFFF (2026-12-04: the ritual circles' ten candles and the
 # decal outgrew the first block)
-REF_BLOCKS = (range(0xA00, 0xE00), range(0xF80, 0x1000), range(0xF1F, 0xF80), range(0x8B0, 0x8F0))
+REF_BLOCKS = (range(0xA00, 0xE00), range(0xF80, 0x1000), range(0xF1F, 0xF80), range(0x8B0, 0x8F0),
+              range(0x878, 0x8B0), range(0x980, 0x9C0))
 #   then 0xF1F-0xF7F and 0x8B0-0x8EF (2026-12-08: the five camps re-sited onto even ground, 189 refs; Zen's retired
 #   outdoor arena was 0xF00-0xF1E; 0x8B0-0x8EF is the top of the gap between the gear records (to 0x870) and the belt
 #   texture sets / NPCs (from 0x8F0): never give a record an ID there)
+#   then 0x878-0x8AF and 0x980-0x9BF (2026-12-09: three camps re-sited off cliff edges, 108 refs; taken from the
+#   tops of build_npcs' MISC and NPC blocks, which now end at 0x878 / 0x980)
 RECORDS = os.path.join(HERE, 'records.json')
 LOAD_BEFORE = 'PG_1.esp'
 FIRST_REF = 0xA00
@@ -152,6 +155,10 @@ def main():
             if kind == 'glyph':
                 glyph = s['prop_refs'][k]
             blk = ['- MutagenObjectType: PlacedObject', f'  FormKey: {s["prop_refs"][k]}:{PLUGIN}', f'  Base: {base}']
+            if kind == 'corpse':                 # the crucified corpse: our activator on its model, linked to the
+                assert base == build_ritual.POST_SRC and scale == 1.0, (base, scale)   # circle (examined, it breaks
+                blk = blk[:2] + [f'  Base: {build_ritual.ID_POST:06X}:{PLUGIN}',       # the rite: ZNC_RitualPostScript)
+                                 '  LinkedReferences:', f'  - Reference: {pent}']
             if scale != 1.0:
                 blk.append(f'  Scale: {scale}')
             blk += ['  Placement:', f'    Position: {x}, {y}, {z}', f'    Rotation: {rx}, {ry}, {rz}']

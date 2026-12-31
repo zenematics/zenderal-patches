@@ -1,0 +1,12 @@
+FormKey: 000826:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_OilFireLight
+Time: -1
+Radius: 220
+Color: '#00FF8A2A'
+Flags:
+- Dynamic
+FalloffExponent: 1
+FOV: 90
+NearClip: 1
+FlickerPeriod: 1
+FadeValue: 1.6

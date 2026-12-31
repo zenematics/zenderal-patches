@@ -20,8 +20,8 @@ Effects:
 - BaseEffect: 1BEBB6:Triumvirate - Mage Archetypes.esp
   Data:
     Magnitude: 3
-    Duration: 60
+    Duration: 6
 - BaseEffect: 19B46E:Triumvirate - Mage Archetypes.esp
   Data:
     Magnitude: 1000
-    Duration: 60
+    Duration: 6

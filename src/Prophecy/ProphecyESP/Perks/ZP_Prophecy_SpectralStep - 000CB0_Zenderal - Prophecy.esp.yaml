@@ -1,0 +1,16 @@
+FormKey: 000CB0:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_SpectralStep
+Description:
+  TargetLanguage: English
+  Value: 'Soulglass learns Spectral Step: a tap while sprinting, with the orb in your left hand, and you come apart into smoke and take shape again farther ahead (15 Mana, no Health).'
+Name:
+  TargetLanguage: English
+  Value: 'Spectral Step'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000C79:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

@@ -1,0 +1,16 @@
+FormKey: 000C79:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_CursedBond
+Description:
+  TargetLanguage: English
+  Value: 'Soulglass learns Cursed Bond, its charged cast: hold the left cast key until the bar fills and release to bind the enemy you aim at, and all those close to it, to a single heart (90 Mana, 15 Health). The pain of one is felt by the others, and Eldritch Blast drinks from the bound: half the Health a Blast takes from them is yours.'
+Name:
+  TargetLanguage: English
+  Value: 'Cursed Bond'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000C76:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

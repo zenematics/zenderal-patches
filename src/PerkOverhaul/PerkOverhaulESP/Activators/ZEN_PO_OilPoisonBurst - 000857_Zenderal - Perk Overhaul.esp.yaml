@@ -1,0 +1,49 @@
+FormKey: 000857:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_OilPoisonBurst
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZEN_PO_OilBurstSC
+    Properties:
+    - MutagenObjectType: ScriptStringProperty
+      Name: Label
+      Data: Poison Oil
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Main
+      Object: 00085A:Zenderal - Perk Overhaul.esp
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: Ramp
+      Objects:
+      - Name: ''
+        Object: 000887:Zenderal - Perk Overhaul.esp
+      - Name: ''
+        Object: 000888:Zenderal - Perk Overhaul.esp
+      - Name: ''
+        Object: 000889:Zenderal - Perk Overhaul.esp
+    - MutagenObjectType: ScriptFloatProperty
+      Name: DamageBase
+      Data: 1
+    - MutagenObjectType: ScriptFloatProperty
+      Name: DamagePerSkill
+      Data: 0.1
+    - MutagenObjectType: ScriptFloatProperty
+      Name: Radius
+      Data: 250
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Shards
+      Object: 147206:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ActorTypeBoss
+      Object: 090CA9:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ActorTypeUndead
+      Object: 013796:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ActorTypeGhost
+      Object: 0D205E:Skyrim.esm
+ObjectBounds:
+  First: -7, -6, 0
+  Second: 6, 7, 27
+Model:
+  File: Effects\FXEmptyObject.nif
+MarkerColor: '#00CC4C33'
+Flags: []

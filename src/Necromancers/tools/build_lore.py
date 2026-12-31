@@ -12,9 +12,14 @@ the circles; the First walked that road and came back; whoever breaks the last c
 Records (masters only vanilla + FS beyond this plugin):
   * QUST ZNC_UnsentLore 0xEC0, start game enabled, priority 100 (BanditDialogue is 99; every line is conditioned on
     the Unsent faction, so nobody else hears a word of it). Zen and his Echoes are excluded: they have their own lines.
-  * 9 DIAL 0xEC1- (one per TOPICS entry; 0xEC1-0xECF reserved), INFOs 0xED0-0xEFF (one per LINES entry).
-  * 8 BOOK 0x9C0- (DOCS) and 8 CONT 0x9D0- (one per document: a verbatim copy of the tier's camp chest,
-    roster.CHEST, with the document added). assign_chests() gives each camp's chest the copy for its document, so
+  * 9 DIAL 0xEC1- (one per TOPICS entry; to 0xECC), INFOs 0xED0-0xEFE (one per LINES entry), 0xEFF the hush.
+  * How often (2026-12-31, curator: "if one NPC says a line, the other don't repeat it ... you kill 4 of them and they
+    all say the same thing ... so lower the frequency by a lot"): GLOB 0x950- (one per INFO slot) = the game day a line
+    may be said again, GLOB 0xECD-0xECF (GROUPS) = the game day anyone may say a line of that group again; both set by
+    ZNC_UnsentLineInfo as a line begins, both compared with GameDaysPassed; and a roll per moment (CHANCE).
+  * 8 BOOK 0x9C0- (DOCS) and 10 CONT 0x9D0- (one per document, then EXTRA_CHESTS: a verbatim copy of the tier's
+    camp chest, roster.CHEST, with the document added). assign_chests() gives each camp's chest the copy for its
+    document (each personal document in one camp, the tier's CIRCULATED one in the rest), so
     02-plan-camps.py writes them and 13-build-lore.py swaps them in the built cells. 0x9C0-0x9FF was the unused top
     of build_npcs' NPC block (54 NPCs, 0x900-0x935), which now ends at 0x9C0.
 
@@ -42,9 +47,12 @@ ID_SECONDS = (0x934, 0x935)        # ZNC_LordT4_1/2, the Second of the Unsent (b
 ID_QUEST = 0xEC0
 ID_TOPIC0 = 0xEC1                  # 0xEC1-0xECF
 ID_INFO0 = 0xED0                   # 0xED0-0xEFF
-ID_INFO_LAST = 0xEFF
+ID_INFO_LAST = 0xEFE
+ID_HUSH = 0xEFF                    # the silent answer that keeps an Enderal bandit line out (hush())
+ID_QUIET0 = 0xECD                  # 0xECD-0xECF: GLOB, one per GROUPS entry
+ID_SAID0 = 0x950                   # 0x950-0x97F: GLOB, one per INFO slot (ID_SAID0 + n for ID_INFO0 + n)
 ID_BOOK0 = 0x9C0                   # 0x9C0-0x9CF
-ID_CHEST0 = 0x9D0                  # 0x9D0-0x9DF
+ID_CHEST0 = 0x9D0                  # 0x9D0-0x9DF (0x9D0-0x9D7 one per DOCS entry, then EXTRA_CHESTS)
 PRIORITY = 100
 S = 'Skyrim.esm'
 SHEET = os.path.normpath(os.path.join(ROOT, '..', 'dialogue', 'unsent-lines.csv'))
@@ -115,6 +123,28 @@ LINES = [
     ('Death03', 'death', "Now I'll... ask them myself...", 'dying, almost relieved', ()),
     ('Death04', 'death', "It's still... turning...", 'dying, afraid', ()),
 ]
+# Lines taken out of the game: no INFO, no sheet row, no voice file. They keep their place in LINES, because an INFO's
+# FormID is its position (ID_INFO0 + n) and the installed .fuz names carry it: deleting the entry would renumber every
+# later line. Never reuse their IDs. Empty since 2026-12-31: Death02 (0xEF1) and Death03 (0xEF2), out since 2026-12-10
+# because the first AI voice did not work, came back with the re-voicing (curator).
+RETIRED = set()
+
+# How often they speak. A line said by anyone is out for LINE_DAYS game days, for every Unsent. GROUPS: after a line,
+# nobody says another of its group for that many real minutes. CHANCE: how likely one moment (one member dying, one
+# member noticing something, one idle tick) gets a line at all, in percent; before 2026-12-31 it was always.
+# A whole camp notices the player within a second, before the script can shut the group, hence the low figures.
+LINE_DAYS = 3
+GROUPS = [('Idle', ('idle',), 3, 6),
+          ('Fight', ('alert', 'search', 'lost', 'hunt', 'giveup', 'fight', 'won'), 3, 6),
+          ('Death', ('death',), 5, 10)]
+CHANCE = {'idle': 20, 'alert': 12, 'search': 12, 'lost': 12, 'hunt': 12, 'giveup': 12, 'fight': 12, 'won': 12,
+          'death': 20}
+IDLE_RANGE = 2500                  # an idle line is only said with the player this near: not used up unheard
+LINE_SCRIPT = 'ZNC_UnsentLineInfo'
+DAYS_PASSED = '000039:Skyrim.esm'
+TIMESCALE = '00003A:Skyrim.esm'
+PLAYER_REF = '000014:Skyrim.esm'
+HUSHED_VOICE = '13743A:Skyrim.esm' # VT_Female_Bandit_02: see hush()
 
 # the documents: (key, EditorID suffix, name, tier, model, journal?, text). One per camp chest, by tier (assign_chests).
 HAND = "<font face='$HandwrittenFont'>"
@@ -225,6 +255,11 @@ DOCS = [
      "Keep my hall dark. The sun has seen enough of me.\n\n"
      "Z."),
 ]
+# Each personal document lies in ONE camp's chest; a circulated one fills the tier's other chests (2026-12-08,
+# curator: "repeat copies of 'letter never sent' which makes no sense"). A circulated document in another tier's
+# camps needs that tier's chest copy too: (key, tier, chest local ID).
+CIRCULATED = {1: 'rules', 2: 'rules', 3: 'rules', 4: 'orders'}
+EXTRA_CHESTS = [('rules', 2, 0x9D8), ('rules', 3, 0x9D9)]
 # per model: bounds, inventory art, note (NoteOrScroll + paper sounds) or journal (value 24, weight 1); read from
 # Enderal's own books on these models
 MODELS = {'NoteBloodstained01': ('-8, -5, 0', '8, 5, 0', '01541C:' + S, True),
@@ -262,6 +297,18 @@ def cond(kind, value, operator=None, run_on=None, **data):
     return out
 
 
+def after(local):
+    """GameDaysPassed >= the global (Enderal's own conversations wait this way: ArkBadegast_StartConversation)."""
+    return ['- MutagenObjectType: ConditionGlobal', '  CompareOperator: GreaterThanOrEqualTo', '  Data:',
+            '    MutagenObjectType: GetGlobalValueConditionData', '    Global: ' + DAYS_PASSED,
+            '  ComparisonValue: ' + fk(local)]
+
+
+def roll(key, members):
+    """The percent each line of a kind asks. Every line rolls for itself, so n lines at p give 1 - (1 - p)^n."""
+    return max(1, round(100 * (1 - (1 - CHANCE[key] / 100) ** (1 / members))))
+
+
 def own_files():
     """Every file this module writes (13-build-lore.py removes them before writing again)."""
     out = glob.glob(os.path.join(ROOT, 'Quests', f'* - {ID_QUEST:06X}_{PLUGIN}.yaml'))
@@ -270,6 +317,10 @@ def own_files():
     for n in range(len(DOCS)):
         out += glob.glob(os.path.join(ROOT, 'Books', f'* - {ID_BOOK0 + n:06X}_{PLUGIN}.yaml'))
         out += glob.glob(os.path.join(ROOT, 'Containers', f'* - {ID_CHEST0 + n:06X}_{PLUGIN}.yaml'))
+    for _, _, local in EXTRA_CHESTS:
+        out += glob.glob(os.path.join(ROOT, 'Containers', f'* - {local:06X}_{PLUGIN}.yaml'))
+    for local in list(range(ID_QUIET0, ID_QUIET0 + len(GROUPS))) + list(range(ID_SAID0, ID_SAID0 + len(LINES))):
+        out += glob.glob(os.path.join(ROOT, 'Globals', f'* - {local:06X}_{PLUGIN}.yaml'))
     return out
 
 
@@ -282,7 +333,12 @@ def clean():
 
 
 def dialogue():
-    assert len(TOPICS) <= 15 and ID_INFO0 + len(LINES) - 1 <= ID_INFO_LAST
+    assert ID_TOPIC0 + len(TOPICS) <= ID_QUIET0 and ID_INFO0 + len(LINES) - 1 <= ID_INFO_LAST
+    assert ID_QUIET0 + len(GROUPS) <= ID_INFO0 and ID_SAID0 + len(LINES) <= 0x980
+    assert sorted(k for g in GROUPS for k in g[1]) == sorted(CHANCE) == sorted(t[0] for t in TOPICS)
+    group = {k: (ID_QUIET0 + n, lo, hi) for n, (_, keys, lo, hi) in enumerate(GROUPS) for k in keys}
+    for n, (name, _, _, _) in enumerate(GROUPS):
+        glob_float('ZNC_UnsentQuiet' + name, ID_QUIET0 + n)
     for local in (ID_FACTION,) + ID_SECONDS + (zen.ID_ZEN, zen.ID_ECHO):
         assert glob.glob(os.path.join(ROOT, '*', f'* - {local:06X}_{PLUGIN}.yaml')), f'{local:06X} not in the plugin'
     write('Quests', 'ZNC_UnsentLore', ID_QUEST, '\n'.join(
@@ -298,18 +354,25 @@ def dialogue():
             fh.write('\n'.join(['FormKey: ' + fk(local), 'EditorID: ' + edid, 'Name:', '  TargetLanguage: English',
                                 '  Value: ' + edid, 'Quest: ' + fk(ID_QUEST), 'Category: ' + cat, 'Subtype: ' + sub,
                                 'SubtypeName: ' + subname]) + '\n')
+    assert RETIRED <= {line[0] for line in LINES}, RETIRED - {line[0] for line in LINES}
     groups = {}
     for suffix, key, *_ in LINES:
-        groups.setdefault(key, []).append(suffix)
+        if suffix not in RETIRED:
+            groups.setdefault(key, []).append(suffix)
     assert set(groups) == set(topic), set(topic) ^ set(groups)
     prev, rows = {}, []
     for n, (suffix, key, text, direction, extra) in enumerate(LINES):
+        if suffix in RETIRED:
+            continue                                       # its ID stays taken: n still counts it
         local = ID_INFO0 + n
         tlocal, tedid = topic[key]
         members = groups[key]
         flags = ['Random'] + (['RandomEnd'] if suffix == members[-1] else []) if len(members) > 1 else []
         edid = info_edid(suffix)
-        out = ['FormKey: ' + fk(local), 'EditorID: ' + edid]
+        said = ID_SAID0 + n
+        quiet, lo, hi = group[key]
+        glob_float('ZNC_UnsentSaid' + suffix, said)
+        out = ['FormKey: ' + fk(local), 'EditorID: ' + edid] + line_script(said, quiet, lo, hi)
         out += (['Flags:', '  Flags:'] + ['  - ' + f for f in flags]) if flags else ['Flags: {}']
         out += ['PreviousDialog: ' + (fk(prev[key]) if key in prev else 'Null'), 'FavorLevel: None', 'Responses:',
                 '- EmotionValue: 50', '  ResponseNumber: 1', '  Unknown2: 0x000000', '  Flags:',
@@ -321,6 +384,9 @@ def dialogue():
         if 'player' in extra:
             out += cond('GetIsIDConditionData', 1, run_on='CombatTarget', Object='000007:' + S)
         assert not set(extra) - {'player', 'notsecond'}, extra
+        if key == 'idle':
+            out += cond('GetDistanceConditionData', IDLE_RANGE, 'LessThan', Target=PLAYER_REF)
+        out += after(quiet) + after(said) + cond('GetRandomPercentConditionData', roll(key, len(members)), 'LessThan')
         prev[key] = local
         tdir = os.path.join(ROOT, 'DialogTopics', f'{tedid} - {tlocal:06X}_{PLUGIN}')
         with open(os.path.join(tdir, 'Responses', f'{edid} - {local:06X}_{PLUGIN}.yaml'), 'w', encoding='utf-8',
@@ -331,8 +397,42 @@ def dialogue():
                 'giveup': 'gives up the search', 'fight': 'a fight starts', 'won': 'the fight is over',
                 'death': 'dying'}[key] + (' (at the player)' if 'player' in extra else '')
         rows.append((edid, tedid, key, text, direction, when, f'{local:06X}', ' '.join(extra)))
+    hush(topic['lost'], prev['lost'])
     sheet(rows)
     return len(rows)
+
+
+def glob_float(edid, local):
+    write('Globals', edid, local, f'MutagenObjectType: GlobalFloat\nFormKey: {fk(local)}\nEditorID: {edid}\nData: 0')
+
+
+def line_script(said, quiet, lo, hi):
+    out = ['VirtualMachineAdapter:', '  Scripts:', '  - Name: ' + LINE_SCRIPT, '    Properties:']
+    for name, form in (('Quiet', fk(quiet)), ('Said', fk(said)), ('TimeScale', TIMESCALE)):
+        out += ['    - MutagenObjectType: ScriptObjectProperty', '      Name: ' + name, '      Object: ' + form]
+    for name, v in (('LineDays', LINE_DAYS), ('QuietMax', hi), ('QuietMin', lo)):
+        out += ['    - MutagenObjectType: ScriptFloatProperty', '      Name: ' + name, f'      Data: {v}']
+    return out + ['  ScriptFragments:', '    MutagenObjectType: ScriptFragments', '    FileName: ' + LINE_SCRIPT,
+                  '    OnBegin:', '      ExtraBindDataVersion: 1', '      ScriptName: ' + LINE_SCRIPT,
+                  '      FragmentName: Fragment_0']
+
+
+def hush(topic, prev):
+    """A line that is not said falls through to BanditDialogue. For the nine topics that is silence (its lines ask for
+    voice-actor factions the members are not in), but its CombatToLost asks only for VT_Female_Bandit_02: "By the
+    Prophet's ass... Fucking coward." One blank answer behind ours, for that voice, keeps it silent."""
+    assert HUSHED_VOICE in voice_types()
+    tlocal, tedid = topic
+    edid = info_edid('LostHush')
+    out = ['FormKey: ' + fk(ID_HUSH), 'EditorID: ' + edid, 'Flags: {}', 'PreviousDialog: ' + fk(prev),
+           'FavorLevel: None', 'Responses:', '- EmotionValue: 50', '  ResponseNumber: 1', '  Unknown2: 0x000000',
+           '  Unknown3: 0x000000', '  Text:', '    TargetLanguage: English', "    Value: ' '", "  ScriptNotes: ''",
+           "  Edits: ''", 'Conditions:']
+    out += cond('GetInFactionConditionData', 1, Faction=fk(ID_FACTION))
+    out += cond('GetIsVoiceTypeConditionData', 1, VoiceTypeOrList=HUSHED_VOICE)
+    with open(os.path.join(ROOT, 'DialogTopics', f'{tedid} - {tlocal:06X}_{PLUGIN}', 'Responses',
+                           f'{edid} - {ID_HUSH:06X}_{PLUGIN}.yaml'), 'w', encoding='utf-8', newline='\r\n') as fh:
+        fh.write('\n'.join(out) + '\n')
 
 
 def sheet(rows):
@@ -381,54 +481,67 @@ def book(n, doc):
     return write('Books', 'ZNC_Lore' + suffix, ID_BOOK0 + n, '\n'.join(lines))
 
 
-def chest(n, doc, book_fk):
+def chest(local, tier, suffix, book_fk):
     """A verbatim copy of the tier's camp chest (Enderal 2.1's record: no list plugin overrides the four) with the
     document added."""
-    tier = doc[3]
     src = winning(roster.CHEST[tier], 'Containers', BASE21 + [EGO])
     assert src and os.sep + 'base-2.1.4.4' + os.sep in src, (roster.CHEST[tier], src)
     t = read(src)
-    edid = 'ZNC_LoreChest' + doc[1]
-    t = re.sub(r'^FormKey: .*$', 'FormKey: ' + fk(ID_CHEST0 + n), t, count=1, flags=re.M)
+    edid = 'ZNC_LoreChest' + suffix
+    t = re.sub(r'^FormKey: .*$', 'FormKey: ' + fk(local), t, count=1, flags=re.M)
     t = re.sub(r'^EditorID: .*$', 'EditorID: ' + edid, t, count=1, flags=re.M)
     t = re.sub(r'^Version2: .*\n', '', t, count=1, flags=re.M)
     t = t.replace(top_block(t, 'Name'), name_block('Chest'), 1)
     items = top_block(t, 'Items')
     assert items.count('- Item:') == 1, items
     t = t.replace(items, items + f'- Item:\n    Item: {book_fk}\n    Count: 1\n', 1)
-    return write('Containers', edid, ID_CHEST0 + n, t)
+    return write('Containers', edid, local, t)
 
 
 def build():
-    """Write every lore record (13-build-lore.py; 01-build-records.py after Zen). Returns {doc key: chest FormKey}."""
+    """Write every lore record (13-build-lore.py; 01-build-records.py after Zen). Returns {(doc key, tier): chest
+    FormKey}."""
     clean()
     n_lines = dialogue()
-    chests = {}
+    chests, books = {}, {}
     for n, doc in enumerate(DOCS):
-        chests[doc[0]] = chest(n, doc, book(n, doc))
-    print(f'lore: {len(TOPICS)} topics, {n_lines} lines, {len(DOCS)} documents and their chests -> {SHEET}')
+        books[doc[0]] = book(n, doc)
+        chests[(doc[0], doc[3])] = chest(ID_CHEST0 + n, doc[3], doc[1], books[doc[0]])
+    for key, tier, local in EXTRA_CHESTS:
+        assert ID_CHEST0 + len(DOCS) <= local <= ID_CHEST0 + 0xF, hex(local)
+        suffix = [d[1] for d in DOCS if d[0] == key][0]
+        chests[(key, tier)] = chest(local, tier, f'{suffix}T{tier}', books[key])
+    print(f'lore: {len(TOPICS)} topics, {n_lines} lines, {len(DOCS)} documents and {len(chests)} chests -> {SHEET}')
     return chests
 
 
-def doc_chest(doc_key):
-    n = [d[0] for d in DOCS].index(doc_key)
-    return fk(ID_CHEST0 + n)
+def doc_chest(doc_key, tier):
+    for n, d in enumerate(DOCS):
+        if d[0] == doc_key and d[3] == tier:
+            return fk(ID_CHEST0 + n)
+    hits = [local for key, t, local in EXTRA_CHESTS if key == doc_key and t == tier]
+    assert len(hits) == 1, (doc_key, tier)
+    return fk(hits[0])
 
 
 def assign_chests(plan):
-    """Give each camp's chest the copy holding its document: a tier's documents in turn over its camps, in cell
-    order (02-plan-camps.py at the end of its plan; 13-build-lore.py on a built plan). Returns {camp center: doc key}."""
+    """Give each camp's chest the copy holding its document (02-plan-camps.py at the end of a new plan;
+    13-build-lore.py on a built plan): a tier's personal documents once each, spread over its camps in cell order,
+    its CIRCULATED document in every other camp. Returns {camp center: (doc key, tier)}."""
     out = {}
     for tier in sorted({s['tier'] for s in plan}):
-        docs = [d[0] for d in DOCS if d[3] == tier]
-        assert docs, tier
+        spread = CIRCULATED[tier]
+        personal = [d[0] for d in DOCS if d[3] == tier and d[0] != spread]
         camps = sorted((s for s in plan if s['tier'] == tier),
                        key=lambda s: (s['cell'][0], s['cell'][1], s['center'][0], s['center'][1]))
+        assert len(camps) >= len(personal), (tier, len(camps), personal)
+        at = {(2 * j + 1) * len(camps) // (2 * len(personal)): key for j, key in enumerate(personal)}
+        assert len(at) == len(personal), (tier, at)
         for i, s in enumerate(camps):
-            key = docs[i % len(docs)]
+            key = at.get(i, spread)
             k = [p[0] for p in s['props']].index('chest')
-            s['props'][k][1] = doc_chest(key)
-            out[tuple(s['center'])] = key
+            s['props'][k][1] = doc_chest(key, tier)
+            out[tuple(s['center'])] = (key, tier)
     return out
 
 

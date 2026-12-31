@@ -1,0 +1,16 @@
+FormKey: 000BBB:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_StormCall
+Description:
+  TargetLanguage: English
+  Value: 'The storm-attuned bladestaff learns its first combo: three light attacks and three power attacks in a chain. The third power attack calls a bolt from the sky.'
+Name:
+  TargetLanguage: English
+  Value: 'Storm Call'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000BA0:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

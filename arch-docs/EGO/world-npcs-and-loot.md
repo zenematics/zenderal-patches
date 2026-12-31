@@ -70,6 +70,11 @@ made sense."*
    always enabled, so the chest is always disabled. This is a clean, save-safe way to delete a
    placed object without setting the Deleted flag.
 
+**The list follows EGO here.** The optional `EGO SE - Secure Chests.esp` (in `Official EGO SE Patches`), which
+puts 21 linked `_00E_Camp_SecureChest` refs back, was unticked in the Ultra and co-op profiles on 2026-12-29 at
+the curator's request. No plugin in the list masters it. A save that stored items in the linked chest can no
+longer reach them (they all open the hidden host chest `05C132`): empty it before updating.
+
 If a Zenderal patch ever wants a container back, copy that ref and clear `EnableParent` — do not
 resurrect the base object, and do not delete the ref.
 

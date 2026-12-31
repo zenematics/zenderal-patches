@@ -1,0 +1,17 @@
+FormKey: 000823:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_OilFireExp
+Model:
+  File: Magic\FireBallExp01.nif
+Light: 000826:Zenderal - Perk Overhaul.esp
+Sound1: 05C236:Skyrim.esm
+Sound2: 02518E:Skyrim.esm
+ImpactDataSet: 026113:Skyrim.esm
+PlacedObject: 000824:Zenderal - Perk Overhaul.esp
+Radius: 250
+Flags:
+- 0x1
+- AlwaysUsesWorldOrientation
+- IgnoreLosCheck
+- IgnoreImageSpaceSwap
+- NoControllerVibration
+SoundLevel: Normal

@@ -1,0 +1,31 @@
+FormKey: 000C61:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Gust
+Description:
+  TargetLanguage: English
+  Value: 'Grants the "Gust" spell (8 Mana a second): channel a stream of wind, leaves and stones that deals 5 physical damage a second; every 5 seconds it has a 50% chance to stagger the enemy. Every point of Elementalism makes your wind spells 0.5% stronger.'
+Name:
+  TargetLanguage: English
+  Value: 'Gust'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000A83:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True
+Effects:
+- MutagenObjectType: PerkEntryPointModifyActorValue
+  Conditions:
+  - RunOnTabIndex: 1
+    Conditions:
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: EPMagic_SpellHasKeywordConditionData
+        Keyword: 000C6A:Zenderal - Prophecy.esp
+      ComparisonValue: 1
+  EntryPoint: ModSpellMagnitude
+  PerkConditionTabCount: 3
+  ActorValue: Destruction
+  Value: 0.005
+  Modification: MultiplyOnePlusAVMult

@@ -1,0 +1,51 @@
+
+;=====================================================================================
+;            ZP: Tharael's kill move on Letho (Tharael Kill Move Fix)
+;=====================================================================================
+
+Function ZP_Log(String asStep)
+	Actor kT = FS_NQR05_TharaelREF
+	Actor kL = FS_NQR03_LethoREF
+	Debug.Trace("[ZP Tharael kill move] " + asStep + ": Tharael drawn " + kT.IsWeaponDrawn() + ", hands " + kT.GetEquippedItemType(1) + "/" + kT.GetEquippedItemType(0) + ", daggers " + kT.GetItemCount(_00E_FS_NQR05_Tharael_Dagger) + ", distance " + kT.GetDistance(kL) + "; Letho dead " + kL.IsDead() + ", 3D " + kL.Is3DLoaded() + ", ghost " + kL.IsGhost())
+EndFunction
+
+; Both daggers drawn, then the kill move; one retry. SureAI's DebugKillLetho equips the daggers first, killLetho did not.
+Function ZP_KillLetho()
+	Actor kT = FS_NQR05_TharaelREF
+	Actor kL = FS_NQR03_LethoREF
+	ZP_Log("start")
+	If kT.GetEquippedItemType(1) != 2 || kT.GetEquippedItemType(0) != 2
+		TharaelEquipDaggers()
+	EndIf
+	If !kT.IsWeaponDrawn()
+		kT.DrawWeapon()
+	EndIf
+	Int iWaits = 0
+	While !kT.IsWeaponDrawn() && iWaits < 25
+		Wait(0.1)
+		iWaits += 1
+	EndWhile
+	ZP_Log("ready after " + iWaits + " waits")
+	Bool bOk = kT.PlayIdleWithTarget(pa_2HMKillMoveDualWieldDecap, kL)
+	Debug.Trace("[ZP Tharael kill move] PlayIdleWithTarget -> " + bOk)
+	If !bOk
+		Debug.SendAnimationEvent(kL, "IdleForceDefaultState")
+		Wait(0.5)
+		If !kT.IsWeaponDrawn()
+			kT.DrawWeapon()
+			Wait(1.0)
+		EndIf
+		bOk = kT.PlayIdleWithTarget(pa_2HMKillMoveDualWieldDecap, kL)
+		Debug.Trace("[ZP Tharael kill move] retry PlayIdleWithTarget -> " + bOk)
+	EndIf
+EndFunction
+
+; The scene treats Letho as dead from here on (his alias allows a dead actor); never leave him standing.
+Function ZP_EnsureLethoDead()
+	Actor kL = FS_NQR03_LethoREF
+	ZP_Log("after the kill move")
+	If !kL.IsDead()
+		Debug.Trace("[ZP Tharael kill move] Letho still alive: killed by Tharael")
+		kL.Kill(FS_NQR05_TharaelREF)
+	EndIf
+EndFunction

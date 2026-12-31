@@ -30,6 +30,7 @@ Int Property ID_INK = 0x0F4575 AutoReadOnly      ; ShadowmereTransFXS: inky smok
 Int Property ID_DARK_BURST = 0x0EBB73 AutoReadOnly ; FXDragonPriestSmallExplosion (no damage, no screen effect)
 Int Property ID_DUST = 0x0EEFB1 AutoReadOnly     ; _00E_FXDustExplosion
 Int Property ID_PROBE = 0x000034 AutoReadOnly    ; XMarkerHeading
+Int Property ID_LORE = 0xEC0 AutoReadOnly         ; ZNC_UnsentLore: the members' lines (build_lore.py)
 
 ; the way out of the hall once Zen is dead (curator 2026-12-06)
 String Property HALL_PLUGIN = "Zenderal - Necromancers Hall.esp" AutoReadOnly
@@ -53,6 +54,7 @@ Bool SecondLast             ; he is the last rite's: mortal
 Bool SecondSlain            ; the last rite's Second is dead
 ObjectReference SecondBody
 ObjectReference FledFrom    ; beaten at this circle: he leaves it to its casters until the circle loads again
+Bool LoreKicked             ; the lore quest restarted once in this save (KickLore)
 
 Event OnInit()
 	Totals()
@@ -120,6 +122,28 @@ Function CircleLoaded(ObjectReference akCircle)
 	If FledFrom == akCircle
 		FledFrom = None                             ; a new visit: he may come back to it
 	EndIf
+	If !LoreKicked
+		KickLore()
+	EndIf
+EndFunction
+
+; The members' lines are a start-game quest's dialogue, which a save that already had the plugin never loads without
+; SEQ/Zenderal - Necromancers.seq (2026-12-08: the Unsent said nothing). Besides the SEQ, the console's cure once per
+; save: stop and start the quest (no aliases, no script, nothing lost).
+Function KickLore()
+	LoreKicked = True
+	Quest lore = Game.GetFormFromFile(ID_LORE, PLUGIN) as Quest
+	If !lore
+		Return
+	EndIf
+	lore.Stop()
+	Int n = 0
+	While !lore.IsStopped() && n < 20
+		Utility.Wait(0.1)
+		n += 1
+	EndWhile
+	Bool ok = lore.Start()
+	Debug.Trace("ZNC rites: the Unsent's lines (" + lore + ") restarted once in this save: " + ok + ", running " + lore.IsRunning())
 EndFunction
 
 Function RiteKindled(ObjectReference akCircle, Actor akOwn)

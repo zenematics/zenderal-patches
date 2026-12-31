@@ -101,6 +101,15 @@ List-wide traps that are not tied to one Zenderal patch.
   2026-10-20 for CCS's Tween/Wait swap (Tween = Back, Wait = B+Back) after the controlmap-only fix showed the
   old binds in game [reported by the user: View opened Wait, B+View opened Tween, fixed by disabling Input Defaults].
 
+- **Skyrim artwork or a wrong texture on an Enderal object = a texture swap on a replaced mesh (2026-12-27).** Enderal
+  reskins Skyrim meshes with `AlternateTextures`, which the engine applies by the part's **number**. A mesh replacer
+  (SMIM, Skyrim 3D Furniture...) that lists its parts in another order puts the swap on the wrong part, and PG Patcher
+  carries the mistake into `PG_1.esp`. Compare the winning mesh's part order with the record's index before blaming a
+  texture mod: [`FatLeoranSignFix`](../patches/FatLeoranSignFix.md), whose `tools/00` + `00b` compare the whole list with
+  stock Enderal. Ore veins, campfires, stream ends and blue carpets: [`TextureSwapFixes`](../patches/TextureSwapFixes.md).
+- **Five 16,384 x 16,384 textures win in Ultra (2026-12-27, file headers):** Myrad Texture Upscaled's `myrad_d.dds`
+  (341 MB), TomatoRim PBR's `mountainslab02.dds` and Skyrim 202X Complex Terrain Parallax's `rocktile01`, `rocktile02`,
+  `rockset` (170 MB each). Each takes about that much video memory while loaded. Not changed.
 - **Loading screens showing an old screenshot of your character and an empty centre frame = po3's Photo
   Mode, not a renderer or UI mod.** **[verified in game 2026-10-11]** Photo Mode's `bLoadScreenPics`
   (default `1`) feeds every photo saved in Photo Mode (`overwrite/textures/photomode/screenshots/*.dds`)
@@ -166,6 +175,25 @@ List-wide traps that are not tied to one Zenderal patch.
   (how to read them: testing-and-debugging.md). Not a plugin's doing: the Fog Wood race copies and the Perk Overhaul
   thief perks deployed minutes earlier are nowhere on the stack. The 14:41 launch of the same save had loaded fine. If it
   repeats: Engine Fixes' `bOverrideRenderPassCache = false` for one boot, then Bottled's Camera FX off, to split the two.
+  **A third, the object LOD walk (2026-12-08 23:59, a player in the Frostcliffs, once):** access violation at
+  `SkyrimSE.exe+0EE0F30` (70266+0x40, `test [rcx+0xF4],1`), from 70307, the NiNode cull loop. The loop runs over
+  `RSI`'s 282 child slots; slot 165 held `0x3F0000003F`. `RSI` = the unnamed second child of `LandLOD`, which is the
+  **object LOD root**. Engine globals, read from the 1.7.104 exe:
+  - `0x3203530` = LandLOD;
+  - `0x3203538` = the parent of the level nodes `4`/`8`/`16`/`32`;
+  - `0x3203540` = the object LOD root. `BGSDistantObjectBlock::Attach`/`Detach` (31581/31577) attach to it with no lock.
+
+  Unified Water's `WaterLOD` (`0x3203528`, ID 402322) is a sibling of LandLOD under `LODRoot`, so
+  [`ZenUnifiedWaterGrid`](../patches/UnifiedWaterGridFix.md) is not involved. The stack ran through Bottled's
+  `WaterReflectionCubemapFix::RenderExteriorCubemap`. That function renders a whole-scene cubemap outdoors, one face a
+  frame and a new set every second, for Dynamic Cubemaps/IBL. The game renders that cubemap only for dynamic-cubemap
+  water. The function holds `TESWaterSystem`'s lock only, and the fix has no setting (always installed).
+  The mechanism (a concurrent attach, or a freed array) is unproven.
+
+  Crash Logger's `[MISSING] Vyn.32.-69.41.dds` beside it is a false alarm: Crash Logger checks loose files only, and
+  Enderal's own `E - Textures1.bsa` / `E - Meshes.bsa` ship all 24 LOD32 blocks. xLODGen made levels 4/8/16 only.
+
+  If it repeats, report it upstream to `InTheBottle/Bottled-Shaders` with the log.
 
 - **Random objects drawn flat white/grey (a sack, ground-cover plants, a different few each session) = Bottled
   Shaders' HiZ Occlusion Culling (v0.3.0, BETA). Off since 2026-10-30.** **[verified in game 2026-10-30]**
@@ -276,6 +304,34 @@ List-wide traps that are not tied to one Zenderal patch.
   - For the next update, run the same list: hash-match the installed shaders to a commit, `git diff` the old and new
     commits over `src/Features/UnifiedWater*`, `SkySync*` and `Effects11/WeatherManager*`, rerun the parallax tool,
     and grep `SettingsUser.json`'s keys against the new source.
+
+- **Bottled Shaders 2.0.9 → 2.0.23 (2026-12-27).** Source `750d5a33d` → `387f96663` on `Bottle-Compendium` (by commit
+  date, not hash-matched; 735 commits, so GitHub's compare is cut off at 300 files: compare the two trees' blob SHAs
+  instead). The log is now `BottledShaders.log`. **Checked against the source only; no launch with Bottled active yet.**
+  - **Horizon Fix (Nexus 184607) must be off.** `HorizonFix.dll` is new on Bottled's incompatible-DLL list
+    (`XSEPlugin.cpp`, with `FasterLighting.dll`); with it present Bottled disables every hook and feature and says so on
+    the main menu. Bottled's own **Extended Horizon** replaces it, but defaults to `Enabled = false` and
+    `AllowedWorldspaces = Tamriel, DLC2SolstheimWorld`. *Zenderal - Settings*' `SettingsUser.json` now carries an
+    `Extended Horizon` section with `Enabled: true` and `Vyn` added. Unverified in game.
+  - [`TerrainParallaxShadowDistance`](../patches/TerrainParallaxShadowDistance.md): the deployed copies were 2.0.9
+    files and outranked 2.0.23's (`Lighting.hlsl` differed in 2505 lines). Regenerated; the three files now differ from
+    2.0.23 in one line each. Bottled's new integrity check logs them as `modified shader` (a log warning only).
+  - [`UnifiedWaterGridFix`](../patches/UnifiedWaterGridFix.md): hook IDs (30934/31737, 30936/31739), the `.wc` layout
+    and the tile registration are unchanged; the lookup gained a bounds check that only affects chunks outside the
+    cache, which the DLL already handles. The cache builder changed (`cache-2` in the load-order hash), so the caches
+    rebuild once. No rebuild of the DLL.
+  - [`SkySyncLightningFix`](../patches/SkySyncLightningFix.md): the `Sky::Update` hook and the flash handling are
+    unchanged (new: Override Sky North). No rebuild. `SettingsUser.json` reads `Sky Sync / Enabled: false`; whether
+    that predates the update is unknown (no backup from before it).
+  - [`NightEyeShaderFix`](../patches/NightEyeShaderFix.md) / [`FramebufferTextureFix`](../patches/FramebufferTextureFix.md):
+    the MGEF list and `CameraFX::GetSceneTarget` path are unchanged.
+  - [`SteaminTWoEWeatherList`](../patches/SteaminTWoEWeatherList.md): `WeatherManager` now keeps the last section for
+    a weather ID and rejects malformed hex with a warning; the list format is unchanged.
+  - Settings: the config was upgraded `2-0-0-0` → `2-1-0-0` at the first launch. Theo's Render Pipeline's old-format
+    `Overrides/TheosRenderPipeline_Upscaling.json` is no longer read; the same values are in our `Zenderal` Baseline
+    pack, which loads.
+  - Install: matches the archive file for file except one leftover font (`CrimsonPro-Light.ttf`). Shader cache and the
+    settings file from before the edit: `E:/Zenderal-backups/2026-12-27-bottled-2.0.23-update/`.
 
 - **Enderal Retexture Project - PBR Conversion (Enderal Nexus 1063, "SPR PBR" 1.0.0) is installed without its landscape
   half (2026-10-24, curator's test).** Why: SRP's own `brickwall01` (Silvergrove/desert walls, `wall02.nif`) is SureAI's 2014
@@ -649,3 +705,25 @@ every magic effect that is neither protected (Conjuration school; bound
   Dump of every SCAR clip in the list: a read-only script over `hkx_annotate.read` (`src/FHRFirstPerson/tools`). The
   Penny Ring's fighters are fist NPCs too ([`patches/PathlessHand.md`](../patches/PathlessHand.md)). **Fixed the same
   day by [`patches/FHRFistSCAROff.md`](../patches/FHRFistSCAROff.md)** (that SCAR data switched off; unverified in game).
+
+## Bottled Shaders multiplies fire by Steamin ENB's [FIRE] intensity (2026-12-09)
+
+Fires drew as white blobs, worst indoors (recording of Taming the Waves' burning stone fragments, `BFXFireVol01`).
+Bottled Shaders' Effects 11 reads `enbseries.ini`'s `[FIRE]` block, and `Effect.hlsl` multiplies every fire pixel by
+`FireIntensity` (`pow(color, FireCurve) * FireIntensity`, `Common/ColorManagement.hlsli`). Steamin ENB ships 1.6 outdoors
+and **6.0 indoors**, tuned for real ENB's tonemapper; unchanged since October, so the visible change likely came
+with Bottled Shaders 2.0.9 (installed 2026-12-06). Fix: `Zenderal - Settings/Root/enbseries.ini` = Steamin's file byte
+for byte with only the eight `Intensity*=` lines in `[FIRE]` set to 1.0 (vanilla); curves kept. Settings outranks Steamin
+ENB. Tune live in the Effects 11 editor (Shift+Enter), which saves into Settings' copy. The crystal work
+([`patches/CrystalDynamicReflections.md`](../patches/CrystalDynamicReflections.md)) touches no fire mesh. Unverified in game.
+
+
+## Conditional Expressions Extended: any disease makes the character pant and sob
+
+Report 2026-12-27: the player stood in Ark "acting like she's freezing", panting and in distress. Not cold (the mod's
+`Condiexp_CurrentlyCold` was 0) and not low Stamina. She had **Gangrene** (`DiseaseRockjoint 0B8782`), read from the
+running game's active effects. The mod's trauma effect `000830` fires on `Condiexp_CurrentlyTrauma > 0` **or**
+`GetDisease == 1`; with a disease and no trauma its script uses severity 6 (`CondiExp_TraumaScript.Trauma`), which
+breathes heavily and can sob. It repeats while the player stands still with weapons away, until the disease is cured.
+Cure: Cure Disease Potion `0672D6` or a priest. Off switch: the mod's MCM, *Trauma Expression* (`Condiexp_GlobalTrauma
+00082F`, kept in the save).

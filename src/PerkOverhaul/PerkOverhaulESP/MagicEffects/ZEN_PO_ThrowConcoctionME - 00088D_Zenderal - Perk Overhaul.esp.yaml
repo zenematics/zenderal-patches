@@ -1,0 +1,28 @@
+FormKey: 00088D:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_ThrowConcoctionME
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZEN_PO_ConcoctionThrowSC
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Owner
+      Object: 00088B:Zenderal - Perk Overhaul.esp
+Name:
+  TargetLanguage: English
+  Value: 'Throw Concoction'
+MenuDisplayObject: 000825:Zenderal - Perk Overhaul.esp
+Flags:
+- NoMagnitude
+- NoArea
+- NoDuration
+- Painless
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: 'Throw one of the concoctions you brewed at an alchemy bench. Hold the key to choose which oil is thrown.'

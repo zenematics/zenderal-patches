@@ -1,0 +1,16 @@
+FormKey: 00089C:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_OilSilverItem
+ObjectBounds:
+  First: -5, -5, 0
+  Second: 5, 5, 15
+Name:
+  TargetLanguage: English
+  Value: 'Silver Oil'
+Model:
+  File: Zenderal\PerkOverhaul\Oil_Silver.nif
+PickUpSound: 03EDBD:Skyrim.esm
+PutDownSound: 03EDC0:Skyrim.esm
+Keywords:
+- 08CDED:Skyrim.esm
+Value: 12
+Weight: 0.2

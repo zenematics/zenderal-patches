@@ -11,7 +11,9 @@ stealth. No target: no shot. It fires wherever the player is (curator 2026-10-23
 only while the player stands within ORD_RemoteControlDist (12 ft) is gone; the property stays for the record's VMAD.
 Kept from Ordinator: Overclock's second turret (ORD_AngleDelta) and its spin-up, now only on shots.
 Set of the Starling Tinker (Prophecy Armor Sets, 2026-11-19): with 4 pieces worn (ZP_SetCount_Gadgets, read by
-form ID) the turret fires 25% faster.}
+form ID) the turret fires 25% faster.
+Since the battery (curator 2026-12-11) this effect sits on the power's Deploy spell, cast by ZP_GadgetGateEffect on a
+full battery; the turret item is neither needed nor taken.}
 
 Activator Property FXEmptyActivator Auto
 MiscObject Property ORD_Smh_DwarvenAutocannon_Misc Auto
@@ -80,7 +82,7 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 	ShootStart.MoveTo(TheCannon, 0.0, 0.0, ORD_ShootZ, True)
 	ShootAim = TheCannon.PlaceAtMe(FXEmptyActivator)
 	ShootAim.MoveTo(TheCannon, 0.0, 0.0, ORD_ShootZ, True)
-	player.RemoveItem(ORD_Smh_DwarvenAutocannon_Misc, 1, True)
+	; no turret item taken any more: the battery pays (curator 2026-12-11; ZP_GadgetGateEffect on the power)
 	SpinUp = player.HasPerk(ORD_Smh80_SpinUp_Perk_80)
 	RegisterForSingleUpdate(ORD_UpdateRate)
 EndEvent
@@ -151,5 +153,4 @@ Event OnEffectFinish(Actor akTarget, Actor akCaster)
 	ShootStart.Delete()
 	ShootAim.Delete()
 	TheCannon = None
-	akTarget.AddItem(ORD_Smh_DwarvenAutocannon_Misc, 1, True)
 EndEvent

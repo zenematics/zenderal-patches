@@ -25,7 +25,7 @@ Archetype:
 Projectile: 000878:KittyClass_DarkWarrior.esp
 CastType: FireAndForget
 TargetType: Aimed
-HitEffectArt: 074795:Skyrim.esm
+HitShader: 144758:Skyrim.esm
 ImpactData: 015C7B:Skyrim.esm
 DualCastScale: 1
 Sounds: []

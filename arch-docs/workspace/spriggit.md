@@ -88,6 +88,8 @@ lookup copies are the same files — there is no second copy to drift.
 > Stories.esm`, and its `02F336` references resolve at master index **1**. **[verified]** So a patch
 > may reference FS records freely — just declare the master and confirm it in the built header.
 
+`reference/mods/` holds third-party list plugins serialized the same way (179 folders, gitignored, lookup only). Added 2026-12-31: `MarvelliteForbiddenWitchcraft/` (Marvellite - Forbidden Witchcraft.esp 1.0.6, the Occult tree's spells); its MGEFs carry no sounds or visuals, the FW DLL does all of that itself.
+
 ## YAML and cell-record gotchas
 
 - **Placed references live inside the cell's single `RecordData.yaml`, not in per-ref files.**

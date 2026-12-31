@@ -93,6 +93,13 @@ on the new DynDOLOD output rebuilt it **byte for byte identical** to the deploye
 LAND-less cells, but the 14 new ones are outside water chunks), so only the position needed fixing. **After every
 DynDOLOD run, check this plugin is still last.**
 
+**DynDOLOD 3 Alpha-222, 2026-12-29.** The slip happened again after the DynDOLOD update and rerun (plugin moved back
+to last; profile backup in `E:/Zenderal-backups/2026-12-29-dyndolod/ultra-profile/`). New: Alpha-222's `Occlusion.esp`
+writes an `OFST` cell-offset table (132,512 bytes behind an `XXXX` size prefix) into the Vyn WRLD, which `tools/01`
+asserted against. `widen_wrld` now reads the `XXXX` prefix and drops `OFST`: its offsets point into `Occlusion.esp`'s
+own file, and this plugin's WRLD never carried one. The rebuild is again **byte for byte identical** to the deployed
+copy. Not launched since.
+
 Built and enabled 2026-10-28 in Ultra: MO2 mod at the top of `modlist.txt`, plugin right after `Occlusion.esp` (last
 line of `plugins.txt`/`loadorder.txt`; profile backups in `E:/Zenderal-backups/2026-10-28-vyn-full-extend/`).
 `tools/00 --with-self` on the live load order afterwards: every LOD4/LOD8 chunk with Unified Water fully covered, 3

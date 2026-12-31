@@ -1,5 +1,34 @@
 FormKey: 000EE2:Zenderal - Necromancers.esp
 EditorID: ZNC_Unsent_Search02
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZNC_UnsentLineInfo
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Quiet
+      Object: 000ECE:Zenderal - Necromancers.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Said
+      Object: 000962:Zenderal - Necromancers.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TimeScale
+      Object: 00003A:Skyrim.esm
+    - MutagenObjectType: ScriptFloatProperty
+      Name: LineDays
+      Data: 3
+    - MutagenObjectType: ScriptFloatProperty
+      Name: QuietMax
+      Data: 6
+    - MutagenObjectType: ScriptFloatProperty
+      Name: QuietMin
+      Data: 3
+  ScriptFragments:
+    MutagenObjectType: ScriptFragments
+    FileName: ZNC_UnsentLineInfo
+    OnBegin:
+      ExtraBindDataVersion: 1
+      ScriptName: ZNC_UnsentLineInfo
+      FragmentName: Fragment_0
 Flags:
   Flags:
   - Random
@@ -36,3 +65,20 @@ Conditions:
     MutagenObjectType: GetIsIDConditionData
     Object: 000E11:Zenderal - Necromancers.esp
   ComparisonValue: 1
+- MutagenObjectType: ConditionGlobal
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000039:Skyrim.esm
+  ComparisonValue: 000ECE:Zenderal - Necromancers.esp
+- MutagenObjectType: ConditionGlobal
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000039:Skyrim.esm
+  ComparisonValue: 000962:Zenderal - Necromancers.esp
+- MutagenObjectType: ConditionFloat
+  CompareOperator: LessThan
+  Data:
+    MutagenObjectType: GetRandomPercentConditionData
+  ComparisonValue: 6

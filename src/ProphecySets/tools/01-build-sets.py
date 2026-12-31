@@ -17,6 +17,7 @@ number of the set's pieces the player wears into the set's counter and adds bonu
     to a form outside Enderal's 2.1 masters, the mod's own copied records, or our masters survives).
   * Set bonuses reuse Enderal's own set-bonus effects (the vanilla Ench*ConstantSelf effects Enderal's sets use)
     where they exist; the rest are hidden perks applied by an ability effect (PerkToApply, as Zenderal - Traits).
+  * Every counted piece can be improved at the armor workbench (0xC00-, see TEMPER; 2026-12-08) and enchanted.
 
 Usage:  python 01-build-sets.py
 """
@@ -29,7 +30,8 @@ PLUGIN = 'Zenderal - Prophecy Armor Sets.esp'
 PROPHECY = 'Zenderal - Prophecy.esp'
 FLINTLOCK = 'Zenderal - Flintlock Overhaul.esp'
 REF = os.path.join(REPO, 'reference')
-GENERATED_DIRS = ['ArmorAddons', 'Armors', 'FormLists', 'Spells', 'MagicEffects', 'Perks', 'Globals', 'TextureSets']
+GENERATED_DIRS = ['ArmorAddons', 'Armors', 'FormLists', 'Spells', 'MagicEffects', 'Perks', 'Globals', 'TextureSets',
+                  'ConstructibleObjects']
 
 # ---------- forms we use ----------
 ARMOR_SET_LISTENER = '0493BF:Skyrim.esm'
@@ -45,6 +47,24 @@ KW = {
     'ArmorMaterialSteelPlate': '06BBE7:Skyrim.esm', 'ArmorMaterialLeather': '06BBDB:Skyrim.esm',
     'ArmorMaterialDwarven': '06BBD7:Skyrim.esm',
 }
+# ---------- tempering (curator 2026-12-08: "the armors can't be upgraded at workbench") ----------
+# One temper recipe per counted piece at the armor workbench, in Enderal's own shape (FS's set tempers, copied by
+# Knight of the Path): improvable while not enchanted, or with the Arcane Blacksmith perk. The material follows the
+# Enderal set of the same armor type and material keyword (EGO's winning recipes, read 2026-12-08). Extras (cloaks,
+# belts...) stay untempered: cosmetic, no armor rating.
+TEMPER_FIRST, TEMPER_LAST = 0xC00, 0xC7F
+WORKBENCH_ARMOR = '0ADB78:Skyrim.esm'     # CraftingSmithingArmorTable
+ARCANE_BLACKSMITH = '05218E:Skyrim.esm'
+TEMPER_ITEM = {'IngotShadowsteel': '05AD9D:Skyrim.esm', 'IngotStarling': '0DB8A2:Skyrim.esm',
+               'Leather02Strong': '13CAEF:Skyrim.esm'}
+TEMPER = {   # (armor type, material keyword) -> components of one improvement
+    ('heavy', 'ArmorMaterialSteelPlate'): [('IngotShadowsteel', 1)],   # Order Warden plate, Knight of the Path
+    ('light', 'ArmorMaterialLeather'): [('Leather02Strong', 3)],       # _50E_LSet_Venturer (light leather, level 50)
+    ('light', 'ArmorMaterialDwarven'): [('IngotStarling', 1)],         # Enderal's Starling armor (the dwarven one)
+    ('cloth', None): [('Leather02Strong', 2)],                         # _40E_MSet_Wanderer's hood, Selna's Wings
+}
+TEMPERED = []   # (armor FormKey, armor EditorID, type, material) of every counted piece, filled by build_set
+
 WEAP_TYPE_BOW = '01E715:Skyrim.esm'       # muskets carry it too
 WEAP_TYPE_DAGGER = '01E713:Skyrim.esm'
 ACTOR_TYPE_DWARVEN = '01397A:Skyrim.esm'  # Enderal's automatons (Prophecy's Chaff tests it)
@@ -155,6 +175,32 @@ def stat(actor_value, mag):
 
 MARKER = ('marker',)
 RALLY = ('rally',)    # Banner-Bearer III: ZPS_BannerRallyEffect sets the set's rally global
+
+
+def script(name, label, props):
+    """A Script-archetype effect (it also carries the tier's text, as a marker does) running `name`, with object
+    properties `props` = [(property, FormKey)]. Its EditorID is ZPS_<set>_<label><tier>."""
+    return ('script', name, label, props)
+
+
+# Eclipse III (curator 2026-12-11: "change the Eclipse set to auto Spell Ward (the bubble) when casting with the
+# Bladestaff"; then "should only be active during the staff casting, similar to the arcane archers ward"):
+# ZPS_EclipseWardEffect is Prophecy's No Distractions for the attuned Arcane Bladestaff: a cast raises Spell Ward
+# (Rank IV) on the wearer, and it is dispelled as soon as the combo stops (IsAttacking off: "it drops as soon as
+# not attacking"); since "Ward should only be active while left clicking or power attacking" it follows the
+# graph's IsAttacking alone (a 0.1 s poll while the staff is drawn), not cast events. Levin's Spell Ward Rework makes that spell the fire-and-forget bubble (see
+# arch-docs/patches/NpcBubbleWards.md); the staff's keyword, attunement global and talents are Prophecy's
+# (arch-docs/patches/SorceryBladestaff.md). Starlight (4) has no talent gate, as in SorceryBladestaff's overlay.
+# A wand (Hogwarts in Skyrim, arch-docs/patches/SorceryWand.md) with the talent Sorcerer's Wand works the same since
+# 2026-12-30; the script finds both by GetFormFromFile, so this plugin never masters Dovapotter.esp.
+ECLIPSE_WARD = script('ZPS_EclipseWardEffect', 'Ward', [
+    ('Ward', '0F858C:Skyrim.esm'),            # _30E_SpellSpellWard, Rank IV: 121 ward + 121 armor, 13 s
+    ('MagicWard', '01EA69:Skyrim.esm'),       # any ward already up (the shell ward's own condition keyword)
+    ('Bladestaff', f'000B95:{PROPHECY}'),     # ZP_Bladestaff
+    ('Attunement', f'000B97:{PROPHECY}'),     # ZP_Prophecy_Bladestaff_Attunement: 0 none, 1 flame .. 4 starlight
+    ('FlamePerk', f'000B9E:{PROPHECY}'),      # ZP_Prophecy_FlameAttunement
+    ('FrostPerk', f'000B9F:{PROPHECY}'),      # ZP_Prophecy_FrostAttunement
+    ('StormPerk', f'000BA0:{PROPHECY}')])     # ZP_Prophecy_StormAttunement
 
 NOT_BOW = {1: [has_kw(WEAP_TYPE_BOW, 0)]}   # tab 1 = the weapon
 
@@ -287,9 +333,10 @@ SETS = [
      [('Increases Mana by 40 points.', [av('magicka', 40)]),
       ('Elementalism spells are 10% stronger.',
        [perk(EP('ModSpellMagnitude', 1.1, {1: [is_spell(), school('Destruction')]}))]),
-      ('Blink Step costs no Mana, and while your Arcane Fever is 50% or higher, all spells cost 15% less.',
+      ('While you attack or power attack with the attuned Arcane Bladestaff or a wand, a Spell Ward (Rank IV) surrounds '
+       'you. It fades as soon as you stop attacking. While your Arcane Fever is 50% or higher, all spells cost 15% less.',
        [perk(EP('ModSpellCost', 0.85, {0: [C('GetActorValue', {'ActorValue': 'LastFlattered'},
-                                             'LessThanOrEqualTo', -50)]})), MARKER])]),
+                                             'LessThanOrEqualTo', -50)]})), ECLIPSE_WARD])]),
     ('StarlingTinker', 'Gadgets', 'Starling Tinker', 'light', 'ArmorMaterialDwarven', 'HomebrewDwemerArmor',
      [('head', '0HBRDweHelm', 'Visor'), ('head', '0HBRDweHelmB', 'Mask'), ('body', '0HBRDweCuir', 'Rig'),
       ('hands', '0HBRDweGaun', 'Gauntlets'), ('feet', '0HBRDweBoots', 'Boots')],
@@ -554,7 +601,10 @@ def build_set(i, spec, defined, counts):
                      and not r.endswith(PROPHECY))
         assert not bad, (edid, bad)
         counts['ARMO'] += 1
-        return write('Armors', edid, fid, text)
+        fk = write('Armors', edid, fid, text)
+        if counted:
+            TEMPERED.append((fk, edid, ptype, pmat))
+        return fk
 
     counted = [armo(p[1], p[2], p[0], True, p[3] if len(p) > 3 else None) for p in pieces]
     for e, n in extras:
@@ -582,7 +632,7 @@ def build_set(i, spec, defined, counts):
                     'CastingSoundLevel: Normal', 'Sounds: []']) + '\n' + desc_block(''))
                 eff_lines += [f'- BaseEffect: {fk}', '  Data:', f'    Magnitude: {num(e[2])}']
                 counts['MGEF'] += 1
-            elif e[0] in ('perk', 'marker', 'rally'):
+            elif e[0] in ('perk', 'marker', 'rally', 'script'):
                 mid = take('mgef', base + 0x30)
                 extra = []
                 if e[0] == 'perk':
@@ -615,7 +665,12 @@ def build_set(i, spec, defined, counts):
                     counts['PERK'] += 1
                     counts['EP'] += 1
                     counts['GLOB'] += 1
-                kind = {'perk': 'Perk', 'marker': 'Marker', 'rally': 'Rally'}[e[0]]
+                if e[0] == 'script':
+                    vmad = ['VirtualMachineAdapter:', '  Scripts:', f'  - Name: {e[1]}', '    Properties:']
+                    for pname, pfk in e[3]:
+                        vmad += ['    - MutagenObjectType: ScriptObjectProperty', f'      Name: {pname}',
+                                 f'      Object: {pfk}']
+                kind = e[2] if e[0] == 'script' else {'perk': 'Perk', 'marker': 'Marker', 'rally': 'Rally'}[e[0]]
                 fk = write('MagicEffects', f'ZPS_{key}_{kind}{TIER[t]}', mid, '\n'.join(
                     [f'FormKey: {mid:06X}:{PLUGIN}', f'EditorID: ZPS_{key}_{kind}{TIER[t]}'] + vmad) + '\n' +
                     name_block(title) + '\n'.join(
@@ -753,6 +808,28 @@ def apply_belt(counts):
     print(f'  Deathbinder belt: {len(used)} models swapped to {fk}')
 
 
+def write_tempers(counts):
+    """One armor-workbench temper recipe per counted piece (see TEMPER), IDs from TEMPER_FIRST in set order."""
+    assert TEMPER_FIRST + len(TEMPERED) - 1 <= TEMPER_LAST, 'the temper block is full'
+    for i, (fk, edid, ptype, pmat) in enumerate(TEMPERED):
+        fid = TEMPER_FIRST + i
+        tedid = 'ZPS_Temper_' + edid[len('ZPS_'):]
+        items = TEMPER[(ptype, pmat)]
+        lines = [f'FormKey: {fid:06X}:{PLUGIN}', f'EditorID: {tedid}', 'Version2: 1', 'Items:']
+        for name, n in items:
+            lines += ['- Item:', f'    Item: {TEMPER_ITEM[name]}', f'    Count: {n}']
+        lines += ['Conditions:',
+                  '- MutagenObjectType: ConditionFloat', '  CompareOperator: NotEqualTo', '  Flags:', '  - OR',
+                  '  Data:', '    MutagenObjectType: EPTemperingItemIsEnchantedConditionData', '  ComparisonValue: 1',
+                  '- MutagenObjectType: ConditionFloat', '  Data:', '    MutagenObjectType: HasPerkConditionData',
+                  f'    Perk: {ARCANE_BLACKSMITH}', '  ComparisonValue: 1',
+                  f'CreatedObject: {fk}', f'WorkbenchKeyword: {WORKBENCH_ARMOR}', 'CreatedObjectCount: 1']
+        write('ConstructibleObjects', tedid, fid, '\n'.join(lines))
+        counts['COBJ'] += 1
+    assert len({e for _, e, _, _ in TEMPERED}) == len(TEMPERED), 'two counted pieces share an EditorID'
+    print(f'  tempers: {len(TEMPERED)} recipes 0x{TEMPER_FIRST:03X}-0x{TEMPER_FIRST + len(TEMPERED) - 1:03X}')
+
+
 def main():
     trees = [s[1] for s in SETS if s[1]]
     assert len(SETS) == 12 and len(trees) == len(set(trees)) == 11
@@ -760,11 +837,12 @@ def main():
         shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
     # PlayerRef is valid but absent from the serialized masters (CLAUDE.md guardrail 11): allow-listed
     defined = index_forms() | {SET_COUNTER[t] for t in SET_COUNTER} | {FLINTLOCK_SHOT, PLAYER}
-    counts = dict.fromkeys(['ARMA', 'ARMO', 'TXST', 'FLST', 'SPEL', 'MGEF', 'PERK', 'EP', 'GLOB'], 0)
+    counts = dict.fromkeys(['ARMA', 'ARMO', 'TXST', 'FLST', 'SPEL', 'MGEF', 'PERK', 'EP', 'GLOB', 'COBJ'], 0)
     for i, spec in enumerate(SETS):
         build_set(i, spec, defined, counts)
     apply_tinker(counts)
     apply_belt(counts)
+    write_tempers(counts)
     print(' '.join(f'{k}={v}' for k, v in counts.items()))
 
 

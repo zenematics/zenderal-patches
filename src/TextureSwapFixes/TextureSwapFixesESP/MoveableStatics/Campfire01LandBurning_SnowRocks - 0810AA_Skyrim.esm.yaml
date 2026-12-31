@@ -1,0 +1,15 @@
+FormKey: 0810AA:Skyrim.esm
+EditorID: Campfire01LandBurning_SnowRocks
+ObjectBounds:
+  First: -182, -178, -17
+  Second: 152, 163, 254
+Model:
+  File: Clutter\WoodFires\Campfire01LandBurning.nif
+  Data: 0x020000000000000000000000
+  AlternateTextures:
+  - Name: L1_RocksBottomLogsLand:5
+    NewTexture: 06A1AE:Skyrim.esm
+    Index: 6
+Flags:
+- OnLocalMap
+LoopingSound: 03F204:Skyrim.esm

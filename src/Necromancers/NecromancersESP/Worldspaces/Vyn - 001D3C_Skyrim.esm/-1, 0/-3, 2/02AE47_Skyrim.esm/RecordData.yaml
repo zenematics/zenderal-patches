@@ -47,7 +47,7 @@ Regions:
 Temporary:
 - MutagenObjectType: PlacedNpc
   FormKey: 000FC4:Zenderal - Necromancers.esp
-  Base: 000912:Zenderal - Necromancers.esp
+  Base: 000911:Zenderal - Necromancers.esp
   LinkedReferences:
   - KeywordOrReference: 000E00:Zenderal - Necromancers.esp
     Reference: 000FE7:Zenderal - Necromancers.esp
@@ -56,7 +56,7 @@ Temporary:
     Rotation: 0, 0, 3.2298
 - MutagenObjectType: PlacedNpc
   FormKey: 000FC5:Zenderal - Necromancers.esp
-  Base: 00090E:Zenderal - Necromancers.esp
+  Base: 00090D:Zenderal - Necromancers.esp
   LinkedReferences:
   - KeywordOrReference: 000E00:Zenderal - Necromancers.esp
     Reference: 000FE7:Zenderal - Necromancers.esp
@@ -65,25 +65,25 @@ Temporary:
     Rotation: 0, 0, 2.5758
 - MutagenObjectType: PlacedNpc
   FormKey: 000FC7:Zenderal - Necromancers.esp
-  Base: 000925:Zenderal - Necromancers.esp
+  Base: 000927:Zenderal - Necromancers.esp
   Placement:
     Position: -98189.0, 78422.3, 29198.8
     Rotation: 0, 0, 0.5903
 - MutagenObjectType: PlacedNpc
   FormKey: 000FC8:Zenderal - Necromancers.esp
-  Base: 00092E:Zenderal - Necromancers.esp
+  Base: 00092D:Zenderal - Necromancers.esp
   Placement:
     Position: -98135.0, 78347.6, 29187.6
     Rotation: 0, 0, 0.2882
 - MutagenObjectType: PlacedNpc
   FormKey: 000FC9:Zenderal - Necromancers.esp
-  Base: 090BBF:Skyrim.esm
+  Base: 090BBE:Skyrim.esm
   Placement:
     Position: -98060.8, 78388.2, 29191.9
     Rotation: 0, 0, 0.035
 - MutagenObjectType: PlacedNpc
   FormKey: 000FCA:Zenderal - Necromancers.esp
-  Base: 090BBF:Skyrim.esm
+  Base: 11C3F4:Skyrim.esm
   Placement:
     Position: -97915.4, 78507.4, 29205.6
     Rotation: 0, 0, 5.4258
@@ -192,7 +192,9 @@ Temporary:
     Rotation: 0.0, 0.0, 1.5473
 - MutagenObjectType: PlacedObject
   FormKey: 000FDD:Zenderal - Necromancers.esp
-  Base: 14DA95:Skyrim.esm
+  Base: 000E0E:Zenderal - Necromancers.esp
+  LinkedReferences:
+  - Reference: 000FE7:Zenderal - Necromancers.esp
   Placement:
     Position: -97918.4, 78871.8, 29190.6
     Rotation: 0.0, 0.0, 3.641

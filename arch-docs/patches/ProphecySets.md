@@ -5,10 +5,10 @@
 > The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
 > short version of this doc.
 
-- **Ships:** `Zenderal - Prophecy Armor Sets.esp` + `ZPS_BannerRallyEffect.pex` + Starling Tinker textures/trim meshes + Deathbinder belt textures (generated, not committed)
-- **Block:** `0x800–0xAF0`, `0xB00–0xBBF`, boss loot lists `0xBC0–0xBCD` (placed refs `0xA80–0xACF`/`0xB40–0xB5F` retired)
+- **Ships:** `Zenderal - Prophecy Armor Sets.esp` + `ZPS_BannerRallyEffect.pex` + `ZPS_EclipseWardEffect.pex` + Starling Tinker textures/trim meshes + Deathbinder belt textures (generated, not committed)
+- **Block:** `0x800–0xAF0`, `0xB00–0xBBF`, boss loot lists `0xBC0–0xBCD`, temper recipes `0xC00–0xC3C` (block to `0xC7F`) (placed refs `0xA80–0xACF`/`0xB40–0xB5F` retired)
 
-Curator's request (2026-11-19): one unique armor set per Prophecy tree on ten Nexus armor mods' meshes (installed in Ultra, their plugins **unticked**; Woodland Wizard's BSA assets extracted loose; Master Thief = its 3BA-CBBE file only, men's meshes identical to Vanilla 4k). Names are the curator's (Lightborn Penitent / Banner-Bearer / Bloodsworn / Powder Duelist / Starseer Ranger / Grovewarden / Veilwalker / Dust Pit Brawler / Eclipse / Starling Tinker). Pieces run Enderal's `_00E_ArmorSetScript`; its counters are **Prophecy's** `ZP_SetCount_* 0xB7B–0xB85` (never move: read by ID in Rage DLL 1.14.0, Darkness DLL 1.6.0 and the turret script), so each set's last tier (4 pieces, Brawler 3) is generated into Prophecy's records/DLLs. Masters Flintlock Overhaul + Prophecy, and EGO since 2026-12-07. **Each set drops from a unique endgame boss since 2026-12-07** (curator: "put all the armors on unique endgame bosses instead of just laying around"; until then laid out in 12 dungeons, its refs and cell overrides retired, the placement tools in commit `9a4517fb`): 14 bosses (the Faith and Rage light variants on bosses of their own; table in the doc, reasons in `tools/bosses.py`: level 35+ `ActorTypeBoss`, placed once, EGO wins, can die), each boss's EGO NPC record **owned**, only DeathItem → a Use All list of its own loot + its set; `tools/00-scan-bosses.py` → `02-boss-loot.py`; picks approved by the curator the same day; unverified in game. Ships in Patch Collection since 2026-12-06 (the standalone MO2 mod is unticked; deploy into both; plugin right after Owl Bow, before DynDOLOD/Occlusion/Vyn Full Extend). **Starling Tinker in Starling gold** (curator 2026-11-20, picked from renders): 18 own texture sets `0xAD1–0xAE2` swapped by model alternate textures (Sunrise's gold recipe, Complex Material; leather 0.7; the red hood, scarf and waist sash black), boots' fur hidden by a transparent set, a skinned gold boot trim as a second addon `0xAD0`; Homebrew Dwemer's meshes never modified (author Bottlesda: ask before forks/asset use); `tools/03` then `01`; needs Patch Collection (Sunrise's gold); `*\hbr\*` + `*\zenderal\prophecysets\*` in PGPatcher's blocklist. **2026-11-29 (curator):** **Arcane Archery = Spellstrider Armor** (2026-12-06, the curator's archive, own MO2 mod, its plugin unticked; was Scout HDT-SMP, now unticked; same IDs, Cloak + Neck Gaiter extras; a friend's unreleased mod, used with their OK; its 67 used files (~600 MB) ship in Patch Collection, `tools/05` copies them; standalone mod unticked), Sorcery = Desert Trader (the mod picture's palette mix, per sex: `MIX`), **Faith heavy = our Knight of the Path (read from its YAML, `SOURCE_DIRS`) + Lifesworn as its light variant** (2026-12-06; refs `0xB58–0xB59`; needs the Knight of the Path MO2 mod + ERA; **masters `Zenderal - Knight of the Path.esp`**: its shield `000811` drops with the heavy pieces, `02`'s `FOREIGN`), Druidic = Flora Druid, Rage heavy = Wild Boar Hunter + **Gorm as its light variant** (per-piece type, `LIGHT_VARIANT`; 9 pieces), new **Necromancy set Deathbinder** = Ebonwraith 2.0 robes + SMP patch (`0xB00–0xB3F`; tier III in Prophecy's `ZP_WillingSacrificeEffect`, counter `0xB85`; its belt names the paid CC Daedric Mail Enderal lacks: own texture `0xAF0` from `tools/04`, swapped by the **SMP meshes'** shape indices), and the **Vanguard** = Fluted Armor as a set outside the trees (own counter `0xBB8`, stamina/damage tiers, `0xB80–0xBBF`); Eclipse Mage Outfit + Woodland Wizard Robes disabled in Ultra. 77 pieces drop from 14 bosses. Source mods are required, never redistributed (curator: "perms should not matter"); credit their authors. Generated (`tools/01`, `02`, `04`). Unverified in game
+Curator's request (2026-11-19): one unique armor set per Prophecy tree on ten Nexus armor mods' meshes (installed in Ultra, their plugins **unticked**; Woodland Wizard's BSA assets extracted loose; Master Thief = its 3BA-CBBE file only, men's meshes identical to Vanilla 4k). Names are the curator's (Lightborn Penitent / Banner-Bearer / Bloodsworn / Powder Duelist / Starseer Ranger / Grovewarden / Veilwalker / Dust Pit Brawler / Eclipse / Starling Tinker). Pieces run Enderal's `_00E_ArmorSetScript`; its counters are **Prophecy's** `ZP_SetCount_* 0xB7B–0xB85` (never move: read by ID in Rage DLL 1.14.0, Darkness DLL 1.6.0 and the turret script), so each set's last tier (4 pieces, Brawler 3) is generated into Prophecy's records/DLLs. Masters Flintlock Overhaul + Prophecy, and EGO since 2026-12-07. **Each set drops from a unique endgame boss since 2026-12-07** (curator: "put all the armors on unique endgame bosses instead of just laying around"; until then laid out in 12 dungeons, its refs and cell overrides retired, the placement tools in commit `9a4517fb`): 14 bosses (the Faith and Rage light variants on bosses of their own; table in the doc, reasons in `tools/bosses.py`: level 35+ `ActorTypeBoss`, placed once, EGO wins, can die), each boss's EGO NPC record **owned**, only DeathItem → a Use All list of its own loot + its set; `tools/00-scan-bosses.py` → `02-boss-loot.py`; picks approved by the curator the same day; unverified in game. **Counted pieces are enchantable (2026-12-07) and temperable at the armor workbench (2026-12-08, 61 recipes in `tools/01`'s `TEMPER`: heavy = Shadowsteel, light leather = 3 hard leather, Tinker = Starling ingot, cloth = 2 hard leather); extras neither.** **Eclipse III (2026-12-11): while the wearer light or power attacks with the attuned Arcane Bladestaff, Spell Ward Rank IV (the rework's bubble) surrounds them (a 0.1 s `IsAttacking` poll while the staff is drawn; never cast events: other mods' idle clips send `PIE`) (`ZPS_EclipseWardEffect` on `000A27`, No Distractions' pattern; fever discount kept, **Blink Step free removed**: Prophecy's `blink_power` has no set condition since); unverified.** Ships in Patch Collection since 2026-12-06 (the standalone MO2 mod is unticked; deploy into both; plugin right after Owl Bow, before DynDOLOD/Occlusion/Vyn Full Extend). **Starling Tinker in Starling gold** (curator 2026-11-20, picked from renders): 18 own texture sets `0xAD1–0xAE2` swapped by model alternate textures (Sunrise's gold recipe, Complex Material; leather 0.7; the red hood, scarf and waist sash black), boots' fur hidden by a transparent set, a skinned gold boot trim as a second addon `0xAD0`; Homebrew Dwemer's meshes never modified (author Bottlesda: ask before forks/asset use); `tools/03` then `01`; needs Patch Collection (Sunrise's gold); `*\hbr\*` + `*\zenderal\prophecysets\*` in PGPatcher's blocklist. **2026-11-29 (curator):** **Arcane Archery = Spellstrider Armor** (2026-12-06, the curator's archive, own MO2 mod, its plugin unticked; was Scout HDT-SMP, now unticked; same IDs, Cloak + Neck Gaiter extras; a friend's unreleased mod, used with their OK; its 67 used files (~600 MB) ship in Patch Collection, `tools/05` copies them; standalone mod unticked), Sorcery = Desert Trader (the mod picture's palette mix, per sex: `MIX`), **Faith heavy = our Knight of the Path (read from its YAML, `SOURCE_DIRS`) + Lifesworn as its light variant** (2026-12-06; refs `0xB58–0xB59`; needs the Knight of the Path MO2 mod + ERA; **masters `Zenderal - Knight of the Path.esp`**: its shield `000811` drops with the heavy pieces, `02`'s `FOREIGN`), Druidic = Flora Druid, Rage heavy = Wild Boar Hunter + **Gorm as its light variant** (per-piece type, `LIGHT_VARIANT`; 9 pieces), new **Necromancy set Deathbinder** = Ebonwraith 2.0 robes + SMP patch (`0xB00–0xB3F`; tier III in Prophecy's `ZP_WillingSacrificeEffect`, counter `0xB85`; its belt names the paid CC Daedric Mail Enderal lacks: own texture `0xAF0` from `tools/04`, swapped by the **SMP meshes'** shape indices), and the **Vanguard** = Fluted Armor as a set outside the trees (own counter `0xBB8`, stamina/damage tiers, `0xB80–0xBBF`); Eclipse Mage Outfit + Woodland Wizard Robes disabled in Ultra. 77 pieces drop from 14 bosses. Source mods are required, never redistributed (curator: "perms should not matter"); credit their authors. Generated (`tools/01`, `02`, `04`). Unverified in game
 
 - **Status:** built and laid out 2026-11-19; Sorcery, Druidic and Rage re-sourced, Necromancy's set and the
   Vanguard added 2026-11-29 ([below](#2026-11-29-re-sourced-sets-necromancy-and-the-vanguard)). **Since 2026-12-07
@@ -17,10 +17,11 @@ Curator's request (2026-11-19): one unique armor set per Prophecy tree on ten Ne
   round trip). xEdit not run. **Unverified in game.**
 - **Shape:** patch, ESL, HEDR 1.7. New records `0x800–0xA7F` (ten sets, `0x40` each), `0xB00–0xB3F` (the eleventh,
   Necromancy) and `0xB80–0xBBF` (the twelfth, the Vanguard); the Starling Tinker's trim addon and texture sets
-  `0xAD0–0xAE2` (block to `0xAEF`); the Deathbinder's belt texture set `0xAF0`; the bosses' loot lists `0xBC0–0xBCD`.
+  `0xAD0–0xAE2` (block to `0xAEF`); the Deathbinder's belt texture set `0xAF0`; the bosses' loot lists `0xBC0–0xBCD`;
+  the temper recipes `0xC00–0xC3C` (block to `0xC7F`).
   **Retired, never reuse:** the placed refs of 2026-11-19 to 12-06, `0xA80–0xACF` and `0xB40–0xB5F` (`02-boss-loot.py`
   fails if a record takes one). Overrides: the 14 boss NPC records (EGO's, only DeathItem changed; this plugin
-  **owns** them). One script, `ZPS_BannerRallyEffect`.
+  **owns** them). Two scripts, `ZPS_BannerRallyEffect` and `ZPS_EclipseWardEffect`.
 - **Masters:** Skyrim.esm, Update.esm, Enderal - Forgotten Stories.esm, `Enderal SE - Gameplay Overhaul.esp` (since
   2026-12-07: the bosses' records are EGO's), `Zenderal - Flintlock Overhaul.esp`, `Zenderal - Knight of the Path.esp`
   (since 2026-12-06: the Faith boss drops its shield), `Zenderal - Prophecy.esp`. It loads after all of them (the
@@ -62,7 +63,7 @@ pattern, "(Set of the X) Helm of the X".
 | Druidic | Grovewarden | Flora Druid (149385) (2026-11-29; was Woodland Wizard Robes) | cloth | Antlered Helm, Bark Cuirass, Gloves, Boots (+ Totem) | Mana regen +20% | Health regen +25%, poison resistance +15% | one more commanded ally; melee attackers take 15% back |
 | Shadow | Veilwalker | Master Thief Armor (141700), black | light | Hood, Leathers, Gloves, Boots (+ Mantle, Belt, Scabbard, Knife Sheath) | Sneak 10% more effective | dagger sneak attacks ×1.5 | Darkness gathers 50% faster |
 | Martial Arts | Dust Pit Brawler | Adventurer's Tunic (131889), sleeveless red | light | Tunic, Wraps, Boots | unarmed +8, Stamina regen +25% | **(3 pieces)** Iron Fist 15% of Stamina; Invoker every 5th hit | — |
-| Sorcery | Eclipse | Desert Trader (182118), the mod picture's palette mix (2026-11-29; was Eclipse Mage Outfit) | cloth | Hooded Scarf / Scarf, Garb, Gloves, Boots (+ Trousers, Mantle (women)) | Mana +40 | Elementalism (Destruction) +10% | Blink Step free; at 50%+ Arcane Fever all spells cost 15% less |
+| Sorcery | Eclipse | Desert Trader (182118), the mod picture's palette mix (2026-11-29; was Eclipse Mage Outfit) | cloth | Hooded Scarf / Scarf, Garb, Gloves, Boots (+ Trousers, Mantle (women)) | Mana +40 | Elementalism (Destruction) +10% | Spell Ward (Rank IV) is up while attacking or power attacking with the attuned Arcane Bladestaff (2026-12-11, in place of Blink Step free) or a wand (2026-12-30); at 50%+ Arcane Fever all spells cost 15% less |
 | Gadgets | Starling Tinker | Homebrew Dwemer Armor (185036) | light | Visor / Mask, Rig, Gauntlets, Boots | fire and shock resistance +20% | automatons do 25% less damage to you | Utility Droid heals twice as much; Clockwork Turrets fire 25% faster |
 | Necromancy | Deathbinder (our name, 2026-11-29) | Ebonwraith - Dark Knight Armors 2.0 (172689), its robes, + HDT-SMP patch | light | Crowned Hood / Mask, Robes, Gloves, Boots | Health and Mana +20 | Entropy (Conjuration) +10% | A Willing Sacrifice's blasts deal 50% more damage |
 | (none) | Vanguard (our name, 2026-11-29) | Fluted Armor SE (106381) + HDT-SMP patch (106791) | heavy | Helm, Fluted Plate, Gauntlets, Sabatons (+ Pauldron, Scarf) | Stamina +40 | Stamina regen +30%, power attacks cost 15% less Stamina | Stamina above half: melee +15% damage |
@@ -76,6 +77,17 @@ own, and ours carry none (the bonuses come from the set script), so ours read as
 refused. Their slot keywords take 43-71 of the list's enchantments each; `_00E_ArmorSetScript` counts the base form, so
 an enchanted piece still counts. The extras keep the keyword: no enchantment's `WornRestrictions` list names their
 slots, so the table would list them with nothing to apply. The Dust Pit Brawler has no helm, so its last tier comes at 3 pieces.
+
+**The counted pieces can be improved at the armor workbench** (since 2026-12-08, curator: "the armors can't be
+upgraded at workbench": the plugin had no recipe for any of them). `01-build-sets.py` writes one temper recipe per
+counted piece (61, `ZPS_Temper_<Set>_<Piece>`, `0xC00–0xC3C` in set order) in Enderal's own shape, as FS's set tempers
+and Knight of the Path's: workbench `CraftingSmithingArmorTable 0ADB78`, improvable while not enchanted OR with the
+perk `05218E`. The material (`TEMPER` in the generator) follows the Enderal set of the same armor type and material
+keyword, read from EGO's winning recipes: heavy steel plate = 1 Shadowsteel Ingot (the Order Warden's plate, Knight of
+the Path), light leather = 3 `Leather02Strong` (the level-50 Venturer set, also light leather), the Starling Tinker
+(light dwarven) = 1 Starling Ingot (Enderal's Starling armor), cloth = 2 `Leather02Strong` (the level-40 Wanderer's
+hood, Selna's Wings). The extras stay untempered (cosmetic, no rating). The Faith set's Knight of the Path shield is
+that plugin's own record and keeps its own temper recipe.
 
 ## How it works
 
@@ -96,6 +108,39 @@ slots, so the table would list them with nothing to apply. The Dust Pit Brawler 
 - **The Banner-Bearer's rally:** `ZPS_BannerRallyEffect` counts living hostile actors within 400 once a second in
   combat (powerofthree's `FindAllReferencesOfFormType`, Prophecy's Surrounded search) and sets a global the perk
   entry tests.
+- **The Eclipse's ward with a wand (2026-12-30, curator: "make the Eclipse ward bonus work the same with wands"):** the
+  same script and poll take a right-hand weapon with Hogwarts in Skyrim's `0_WarpTypeMagicWand 000892:Dovapotter.esp`
+  once the talent Sorcerer's Wand (`000C6D`, Prophecy) is learned; the wand's elements are separate talents and are not
+  asked for. Both forms come from `GetFormFromFile` (looked up again on each load): no master on `Dovapotter.esp`, and a
+  save would not fill properties added to an effect that already runs. **A wand also counts `iState` 12 as attacking.**
+  A held power attack is three MCO states (`MCO_PowerAttack.hkx`, read with hkxconv): the swing and the charge loop hold
+  `IsAttacking` with a `BSIsActiveModifier`, the release (outro, where the charged spell fires) has none, so on
+  `IsAttacking` alone the ward could drop at the release. `1hm_behavior` tags every right-hand attack of the player
+  `iState` 12 around all three; recorded by ZenParryTrace it turns 12 as an attack starts and back to 0 or 6 as it ends,
+  so it does not stick while idle. The staff keeps `IsAttacking` alone. **Beside Protego** (the wand's own ward,
+  [`SorceryWand`](SorceryWand.md)): it carries `MagicWard` too, so no Eclipse ward rises while Protego is up; if the
+  Eclipse ward rose first, both stand. Protego is never dispelled and runs its own 5 s, also past the attack.
+- **The Eclipse's ward (2026-12-11, curator: "change the Eclipse set to auto Spell Ward (the bubble) when casting with
+  the Bladestaff"):** tier III's text effect `ZPS_Eclipse_WardIII 000A27` (the marker's ID; `script()` kind in
+  `tools/01`, `ECLIPSE_WARD`) runs `ZPS_EclipseWardEffect`: **the ward is up exactly while the wearer light or
+  power attacks with the staff** (curator, the fourth round: "Ward should only be active while left clicking or power
+  attacking"). While Prophecy's Arcane Bladestaff (`ZP_Bladestaff 000B95`) is drawn in the right hand and attuned
+  (`000B97` 1-3 with its talent `000B9E–000BA0` learned, or 4) the script polls the graph every 0.1 s: `IsAttacking`
+  on and `IsBashing` off with no `MagicWard` effect up casts `_30E_SpellSpellWard 0F858C` (Spell Ward Rank IV; Levin's
+  Spell Ward Rework makes it the fire-and-forget bubble: 121 ward + 121 armor, 13 s) on the wearer, free, marked its
+  own; `IsAttacking` off, Sheathe Begin (action 9) or the staff leaving the hand dispels it. The poll starts at End
+  Draw (action 8), at a swing (0), at effect start and on load, and stops itself once the staff is not drawn and
+  attuned. A ward that breaks or runs out mid-combo stays down until the attacks stop; a ward the player cast is
+  never dispelled. Logs `[ZPS Eclipse ward] raised` / `dropped`. **History, all 2026-12-11:** the first build cast it
+  on the moveset's Payload Interpreter `PIE` / `weaponSwing` events and let it run its 13 s (tested 10:09); "only
+  during the staff casting, similar to the arcane archers ward" made it No Distractions' shape (raised on those
+  events, dropped after two polls of 0.25 s without `IsAttacking`), then "it drops as soon as not attacking" a 0.1 s
+  poll; the 10:19 test showed it raised every second or two **while idle**: other mods' idle and movement clips send
+  `PIE` events too (the staff's own idle clips carry none), so cast events are no longer used. The rework's
+  `ANDR_ShellDispellScript.OnEffectFinish` logs `Cannot call Stop() on a None object` after each dispel (its own
+  script, harmless). The fever discount stays; **Blink Step free is
+  gone** (curator, same day: "fever discount is fine, remove the blink step"): Prophecy's `blink_power` is back to
+  its pre-2026-11-19 record (every effect needs Mana >= 35, no set condition).
 
 ## Tier III: the talent half
 
@@ -106,7 +151,7 @@ slots, so the table would list them with nothing to apply. The Dust Pit Brawler 
 | Dust Pit Brawler | Iron Fist `00081F` | a second `ModAttackDamage` entry, +0.05 of Stamina, gated (≥ 3) |
 | Starseer Ranger | gun hit spell `000910` | each element's contact damage again at 5, gated |
 | Starseer Ranger | owl strike `000985` | the drain effect twice, the second gated |
-| Eclipse | Blink Step `000E52:Shatterveil.esp` | blink and sounds need [Mana ≥ 35 **OR** set]; the cost effect needs [Mana ≥ 35 **AND** not set] |
+| ~~Eclipse~~ | ~~Blink Step `000E52:Shatterveil.esp`~~ | removed 2026-12-11 (the set's ward replaced it): Blink Step costs its 35 Mana again |
 | Starling Tinker | Utility Droid heal `0009AF` | the heal twice, the second gated |
 | Starling Tinker | `ZP_ClockworkTurretEffect` | waits `ShootRate × 0.8` between shots while the counter ≥ 4 (global by `GetFormFromFile`) |
 | Bloodsworn | `ZenProphecyRage.dll` 1.14.0 | each Rage gain + 0.2, carried as a fraction (1 extra stack every 5 hits) |
@@ -407,6 +452,35 @@ glowing mark, and an SMP cloak.
   enchantments, and still count toward its set once enchanted. Deployed the same day into both folders (md5
   `79ffce09462b`; the deployed plugin's serialization differs from the last build only in the 61 keyword lines; backup
   `E:/Zenderal-backups/2026-12-07-sets-enchantable/`).
+- The tempering (2026-12-08): take a counted piece to an armor workbench; it should be listed with its material, and
+  an enchanted piece only with the perk. Built md5 `a2f03d9f88b4`; its serialization differs from the deployed
+  `79ffce09462b` only by the 61 new recipes. Deployed the same day into both folders (backup of the old one
+  `E:/Zenderal-backups/2026-12-08-sets-temper/`).
+- The Eclipse's ward (2026-12-11): wear 4 Eclipse pieces, attune the Arcane Bladestaff, swing in third person: the
+  bubble should rise as a light or power attack starts and fade as soon as the attacks stop (or at once on
+  sheathing), never while standing, walking or bashing; a combo longer than 13 s or one that breaks it goes on
+  without it; unattuned (plain melee) or another weapon, nothing. If `IsAttacking` dips between chained MCO attacks, the bubble flickers mid-combo: watch for it. The
+  10:09 test (log) ran the first build: raised every ~14 s, held its full 13 s. `[ZPS Eclipse ward]` in the Papyrus log. A save already
+  wearing 4 pieces gets the script once a piece is unequipped and re-equipped. Built md5 `a4144b40cc0d`; its
+  serialization differs from the deployed `a2f03d9f88b4` only in the Eclipse tier III spell and its two effects.
+  Deployed the same day with `ZPS_EclipseWardEffect.pex` into both folders (backup
+  `E:/Zenderal-backups/2026-12-11-eclipse-ward/`). Later the same day Blink Step free was dropped: sets md5
+  `097ea4197795` (text only), Prophecy md5 `d358da624300` (only Blink Step `000E52` differs from the deployed
+  `078d0474d8be`; ZenProphecyUI.json unchanged), both deployed, backup `E:/Zenderal-backups/2026-12-11-eclipse-no-blink/`.
+  Check that Blink Step with all 4 Eclipse pieces now costs 35 Mana. Later still, the ward only while casting: sets
+  md5 `5824b6aa18e3` (text only) + the script, `.pex` md5 `a63f2633e4da`, both deployed into both folders, backup
+  `E:/Zenderal-backups/2026-12-11-eclipse-ward-during-cast/`. Then dropped as soon as not attacking (0.1 s poll, no
+  grace): sets md5 `44aba92d0709` (text only), `.pex` `539e9f9d8ac2`, both folders, backup
+  `E:/Zenderal-backups/2026-12-11-eclipse-ward-asap/`. Then attacks only (the poll, no events): sets md5
+  `c63bdc1c5630` (text only), `.pex` `5faaa277bac5`, both folders, backup
+  `E:/Zenderal-backups/2026-12-11-eclipse-ward-attack-only/`.
+- The Eclipse's ward with a wand (2026-12-30): 4 Eclipse pieces, Sorcerer's Wand learned, a wand in the right hand.
+  The bubble should be up during light attacks, tapped and held power attacks (charge and release) and the sprint attack,
+  and gone while standing, walking or dodging; the log says `[ZPS Eclipse ward] raised (wand)`. A standing held attack
+  with Protego learned shows Protego's bubble instead of or over it. Without the talent, nothing. The staff as before.
+  Built: sets md5 `62dc9d6c9d4e` (differs from the deployed `c63bdc1c5630` only in the tier III text), `.pex`
+  `bc0fc6f3615c`; backup `E:/Zenderal-backups/2026-12-30-eclipse-ward-wands/`. Deployed the same
+  day into both folders once the game had closed.
 - Permissions: **curator's decision (2026-11-29): "We still should require the original mods so perms should not
   matter."** The list installs every source mod from Nexus through Wabbajack, and this plugin only names their mesh
   and texture paths; none of their files are copied, modified or shipped (the belt and Starling Tinker textures are

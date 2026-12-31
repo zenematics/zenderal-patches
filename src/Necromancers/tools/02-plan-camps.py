@@ -40,6 +40,7 @@ moved camp's chest keeps its predecessor's document (no assign_chests), zen.json
 alone. Without --revise the plan is made afresh (new camps; only matching centres keep refs).
 """
 import collections
+import glob
 import copy
 import importlib.util
 import json
@@ -98,6 +99,10 @@ CAMP_SPREAD = 160                # the whole camp's
 CAND_SPREAD = (48, 120)          # a NEW site must do better: clearly even ground
 STATIC_GAP = 40                  # the navmesh this far above the LAND at the centre = a static surface, no LAND test
 WATER_UNDER = 20                 # LAND under the centre below the cell's water (Vyn's seas are 0) + this: a lake's navmesh
+WATER_MARGIN = 96                # 2026-12-08 (curator: "no Ritual sites should be in bodies of water"; the Thur rite stood
+#                                  in a pond 96 deep): no point of a camp within this of a PLACED water plane (a water
+#                                  activator: Enderal's ponds and lakes above sea level; the cell's water is only the sea)
+#                                  whose surface lies above the LAND there
 TRUNK_CLEAR = (120, 45)          # no tree trunk this close to the centre / to a prop (shrubs, ferns, bushes don't count)
 BLOCKER_CLEAR = 45               # no fence, wall, road piece, ruin, pillar... and no protruding rock this close to a prop
 RELAY_TOL = 10                   # a terrain camp's prop more than this off the LAND is set down on it
@@ -108,6 +113,12 @@ SMALL_TREE = re.compile(r'Shrub|Fern|Bush|Thicket|Clover|Lupin|Rhodo|Calluna|Vur
 BLOCKER = re.compile(r'Fence|Wall|Road|Ruin|Pillar|Post|Gate|Bridge|Dock|Pier|Platform|Tower|House|Hut|Tent|Cart|Wagon|'
                      r'Scaffold|Stair|Arch|Column|Statue|Well|Shrine|Altar|Pole|Barrel|Crate', re.I)
 ROCK = re.compile(r'^(Rock|Boulder)', re.I)
+EDGE_R = 448                     # 2026-12-09 (tester: an Unsent rite by the Crossroads stood so near the mountain's edge
+#                                  that its members fell off): no cliff edge within this of the centre or of a quarter of
+#                                  the members, walked out along the navmesh (cliff_at)
+EDGE_RUN = 512                   # past the gap the walkable surface must not come back within this (else: a rock, a trunk)
+EDGE_DROP = 400                  # and the navmesh / LAND at the gap lies more than this below the walked height
+EDGE_STEP = 32
 # Zen, First of the Unsent's arena (zen.py, curator 2026-12-04): the clearest open ground among the tier-4 sites
 ZEN_SPACING = 6000               # from every camp
 ZEN_RINGS = (0, 100, 200, 300, 400, 500, 600)   # samples out to the arena's edge (ZNC_ZenScript ARENA 600)
@@ -152,6 +163,64 @@ def sources():
 
 
 G.sources = sources                              # read_all() looks it up at call time
+
+
+def placed_water():
+    """Vyn's placed water planes (refs of activators with a WaterType), the winning ref per FormKey in load order,
+    deleted / initially disabled ones dropped: (fk, plugin, (x, y, z), yaw, scale, bounds)."""
+    bases = {}
+    for _, root in sources():
+        for f in glob.glob(os.path.join(root, 'Activators', '*.yaml')):
+            t = open(f, encoding='utf-8').read()
+            if not re.search(r'^WaterType: ', t, re.M):
+                continue
+            b = re.search(r'^ObjectBounds:\s*\n\s+First: ([-\d]+), ([-\d]+), ([-\d]+)\s*\n'
+                          r'\s+Second: ([-\d]+), ([-\d]+), ([-\d]+)', t, re.M)
+            bases[re.search(r'^FormKey: (\S+)', t, re.M).group(1)] = tuple(int(v) for v in b.groups()) if b else None
+    refs = {}
+    for plugin, root in sources():
+        wsd = os.path.join(root, 'Worldspaces', G.WS)
+        if not os.path.isdir(wsd):
+            continue
+        for dirpath, _, files in os.walk(wsd):
+            if 'RecordData.yaml' not in files:
+                continue
+            t = open(os.path.join(dirpath, 'RecordData.yaml'), encoding='utf-8').read()
+            if not any(k in t for k in bases):
+                continue
+            for m in re.finditer(r'^(\s*)- MutagenObjectType: PlacedObject\n((?:\1  .*\n|\s*\n)*)', t, re.M):
+                body = m.group(2)
+                b = re.search(r'^\s+Base: (\S+)', body, re.M)
+                if not b or b.group(1) not in bases:
+                    continue
+                fk = re.search(r'^\s+FormKey: (\S+)', body, re.M).group(1)
+                ps = re.search(r'^\s+Position: ([-\d.Ee+]+), ([-\d.Ee+]+), ([-\d.Ee+]+)', body, re.M)
+                rt = re.search(r'^\s+Rotation: ([-\d.Ee+]+), ([-\d.Ee+]+), ([-\d.Ee+]+)', body, re.M)
+                sc = re.search(r'^\s+Scale: ([-\d.Ee+]+)', body, re.M)
+                fl = re.search(r'^\s+MajorRecordFlagsRaw: (\d+)', body, re.M)
+                flags = int(fl.group(1)) if fl else 0
+                if not ps:
+                    if flags & 0x20:
+                        refs[fk] = None
+                    continue
+                refs[fk] = None if flags & 0x820 or not bases[b.group(1)] else (
+                    fk, plugin, tuple(float(v) for v in ps.groups()), float(rt.group(3)) if rt else 0.0,
+                    float(sc.group(1)) if sc else 1.0, bases[b.group(1)])
+    return [w for w in refs.values() if w]
+
+
+def water_over(planes, x, y, ground, margin):
+    """The placed water plane over (x, y) (its bounds + margin) whose surface lies above the ground there, or None."""
+    for w in planes:
+        (px, py, pz), a, s, (x0, y0, _, x1, y1, _) = w[2], w[3], w[4], w[5]
+        if pz <= ground:
+            continue
+        dx, dy = x - px, y - py
+        lx = dx * math.cos(a) - dy * math.sin(a)          # world -> local (Bethesda yaw turns clockwise)
+        ly = dx * math.sin(a) + dy * math.cos(a)
+        if x0 * s - margin <= lx <= x1 * s + margin and y0 * s - margin <= ly <= y1 * s + margin:
+            return w
+    return None
 
 
 def _rot(axis, a):
@@ -342,6 +411,8 @@ def main():
 
     # --- the LAND under a camp (2026-12-07, GROUND_TOL and friends above) ---------------------------------------
     T = vyn_terrain.Terrain()
+    planes = placed_water()
+    print(f'{len(planes)} placed water planes in Vyn')
     tree_edid = {}
     for _, root in sources():
         p = os.path.join(root, 'Trees')
@@ -363,6 +434,65 @@ def main():
     def land_gap(x, y, z):
         tz = T.z(x, y)
         return None if tz is None else z - tz
+
+    edge_cover = collections.defaultdict(list)     # cliff test: every navmesh triangle but swimming ones, roads included
+    for nv in navs.values():
+        if nv['deleted'] or not nv['verts']:
+            continue
+        for idx, flags in nv['tris']:
+            if 'Water' in flags:
+                continue
+            xs = [nv['verts'][i][0] for i in idx]
+            ys = [nv['verts'][i][1] for i in idx]
+            for i in range(int(min(xs) // 256), int(max(xs) // 256) + 1):
+                for j in range(int(min(ys) // 256), int(max(ys) // 256) + 1):
+                    edge_cover[(i, j)].append((nv['verts'], idx))
+
+    def surfaces(x, y):
+        out = []
+        for verts, idx in edge_cover.get((int(x // 256), int(y // 256)), ()):
+            if inside(verts, idx, x, y):
+                z = plane_z(verts, idx, x, y)
+                if z is not None:
+                    out.append(z)
+        return out
+
+    def cliff_at(x, y, z0):
+        """(distance, bearing in degrees from +X, drop) of the nearest cliff edge within EDGE_R, walking the navmesh
+        out in 24 directions: the walkable surface (within -250 / +300 of the walked height) ends, does not come back
+        within EDGE_RUN, and the navmesh and the LAND at the gap lie more than EDGE_DROP below. None when there is
+        none. (A camp on a mountain static has the LAND far below everywhere: only the navmesh's end counts.)"""
+        best = None
+        for k in range(24):
+            a = 2 * math.pi * k / 24
+            ca, sa = math.cos(a), math.sin(a)
+            z, r = z0, EDGE_STEP
+            while r <= EDGE_R and (best is None or r < best[0]):
+                h = surfaces(x + r * ca, y + r * sa)
+                c = [t for t in h if z - 250 < t < z + 300]
+                if c:
+                    z = min(c, key=lambda t: abs(t - z))
+                    r += EDGE_STEP
+                    continue
+                if not any(any(z - 250 < t < z + 300 for t in surfaces(x + r2 * ca, y + r2 * sa))
+                           for r2 in range(r + EDGE_STEP, r + EDGE_RUN + 1, EDGE_STEP)):
+                    tz = T.z(x + r * ca, y + r * sa)
+                    below = [z - t for t in h] + ([z - tz] if tz is not None else [])
+                    if below and min(below) > EDGE_DROP:
+                        best = (r, round(math.degrees(a)), round(min(below)))
+                    break
+                r += EDGE_STEP
+        return best
+
+    def cliff_fault(c, members):
+        """A camp whose centre, or more than a quarter of whose members, stand within EDGE_R of a cliff edge."""
+        hits = [(k, cliff_at(*p[:3])) for k, p in enumerate([c] + [m[:3] for m in members])]
+        hits = [(k, h) for k, h in hits if h]
+        if hits and (hits[0][0] == 0 or len(hits) > len(members) / 4):
+            k, (d, b, dz) = min(hits, key=lambda t: t[1][0])
+            return (f'at a cliff edge: {len(hits)} of {len(members) + 1} points within {EDGE_R} of a drop, nearest '
+                    f'{d} from the {"centre" if k == 0 else "member " + str(k)} (bearing {b}), {dz} deep')
+        return None
 
     def on_static(c):
         g = land_gap(*c)
@@ -404,6 +534,15 @@ def main():
         if tz is not None and tz < max(water_z(G.cell_of(x, y)), 0.0) + WATER_UNDER and z - tz > STATIC_GAP:
             return f'over water (LAND {tz:.0f} under a navmesh at {z:.0f})'
         pts = [(p[2], p[3], p[4], p[0]) for _, p in ground_props(props)] + [(m[0], m[1], m[2], 'member') for m in members]
+        for px, py, pz, k in [(x, y, z, 'centre')] + pts:
+            g = T.z(px, py)
+            w = water_over(planes, px, py, pz if g is None else g, WATER_MARGIN)
+            if w:
+                return (f'in water: {k} under the placed water {w[0]} ({w[1]}) at {w[2][2]:.0f}, '
+                        f'LAND {pz if g is None else g:.0f}')
+        cf = cliff_fault(c, members)
+        if cf:
+            return cf
         ringz = [pz for px, py, pz, k in pts if math.dist((px, py), (x, y)) <= CIRCLE_R]
         allz = [pz for px, py, pz, k in pts]
         if ringz and max(ringz) - min(ringz) > spread[0]:
@@ -821,7 +960,7 @@ def main():
               f' props {len(trial["props"]):2}/{n_relaid:2} trunk@centre {bool(trunks.near(x, y, TRUNK_CLEAR[0]))}'
               + (f'  -> {fault}' if fault else ''))
     moved = []
-    severity = ('over water', 'a tree trunk', 'circle', 'uneven')     # the camps that must move pick their spot first
+    severity = ('in water', 'over water', 'at a cliff', 'a tree trunk', 'circle', 'uneven')   # the camps that must move pick first
     todo = sorted((s for s in sites if faults[id(s)]),
                   key=lambda s: next((i for i, k in enumerate(severity) if faults[id(s)].startswith(k)), 9))
     for s in todo:

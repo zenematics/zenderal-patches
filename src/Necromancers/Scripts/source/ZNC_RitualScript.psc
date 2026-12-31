@@ -4,7 +4,8 @@ Scriptname ZNC_RitualScript extends ObjectReference
  RITE_TICKS s and the body rises, then the tier's dead rise in its place. Every caster down = the rite is broken:
  the body drops, the circle's light and its violet flames go out (its glowing pentagram decal from the cell's next
  load: the engine keeps a decal it has painted), and ZNC_Rites counts it. At the last rites ZNC_Rites sends the
- Second of the Unsent to a rite that kindles; the circle's own Second stands down for him (or is him, if fighting).}
+ Second of the Unsent to a rite that kindles; the circle's own Second stands down for him (or is him, if fighting).
+ The camp's crucified corpse (ZNC_RitualPostScript) breaks and counts the rite once no caster keeps it.}
 
 Int Property Tier Auto
 String Property PLUGIN = "Zenderal - Necromancers.esp" AutoReadOnly
@@ -25,6 +26,7 @@ Float Property RISE = 45.0 AutoReadOnly          ; how far the body rises over a
 Float Property LIE_Z = 10.0 AutoReadOnly         ; fallen: on its back, the origin this far above the ground
 Float Property LIE_FORWARD = 71.0 AutoReadOnly   ; fallen: half its height, so it lies across the circle's centre
 Int Property NO_CASTERS_TICKS = 15 AutoReadOnly  ; no caster found at all this long (corpses gone) = broken
+Float Property KEEP_RANGE = 2500.0 AutoReadOnly  ; a living caster this near still keeps the rite (the post)
 
 ObjectReference LitLight
 ObjectReference Tendrils
@@ -224,7 +226,10 @@ Function Lie(Bool abFall)
 	Float pz = HomeZ - LEVITATE + LIE_Z
 	If abFall
 		TranslateTo(px, py, pz, -90.0, 0.0, HomeYaw, 450.0, 300.0)
-	Else
+	ElseIf !LiesAt(px, py, pz)
+		; only when it is not there yet: SetPosition/SetAngle reload the 3D, and OnLoad lays a broken rite's body
+		; down again (2026-12-08: the Vatyr Encampment's circle looped OnLoad -> Lie -> OnLoad, thousands of
+		; suspended stacks in the Papyrus log every visit, starving every other script)
 		SetPosition(px, py, pz)
 		SetAngle(-90.0, 0.0, HomeYaw)
 	EndIf
@@ -239,6 +244,52 @@ Function Lie(Bool abFall)
 	ObjectReference glyph = GetLinkedRef(Game.GetFormFromFile(ID_GLYPH_LINK, PLUGIN) as Keyword)
 	If glyph && glyph.IsEnabled()
 		glyph.Disable()
+	EndIf
+EndFunction
+
+Bool Function LiesAt(Float afX, Float afY, Float afZ)
+	If Math.Abs(GetPositionX() - afX) > 2.0 || Math.Abs(GetPositionY() - afY) > 2.0 || Math.Abs(GetPositionZ() - afZ) > 2.0
+		Return False
+	EndIf
+	Return AngleNear(GetAngleX(), -90.0) && AngleNear(GetAngleZ(), HomeYaw)
+EndFunction
+
+Bool Function AngleNear(Float afA, Float afB)
+	Float d = Math.Abs(afA - afB)
+	d -= 360.0 * Math.Floor(d / 360.0)
+	If d > 180.0
+		d = 360.0 - d
+	EndIf
+	Return d < 2.0
+EndFunction
+
+; ---- the camp's crucified corpse (ZNC_RitualPostScript; curator 2026-12-08: "make it an interactable that ticks off
+;      the Ritual site for the quest", a site had not counted itself, which would leave the quest unfinishable)
+
+Function PostActivated(ObjectReference akPost)
+	SetHome()
+	If Counted
+		Debug.Notification("This rite is already broken.")
+		Return
+	EndIf
+	Int keeping = 0
+	ObjectReference[] kids = Casters()
+	Int i = 0
+	While i < kids.Length
+		Actor a = kids[i] as Actor
+		If a && !a.IsDead() && !a.IsDisabled() && a.GetDistance(akPost) < KEEP_RANGE
+			keeping += 1
+			Debug.Trace("ZNC ritual: " + a + " still keeps the rite at " + self + " (" + a.GetDistance(akPost) + " from the post)")
+		EndIf
+		i += 1
+	EndWhile
+	If keeping == 1
+		Debug.Notification("One of the Unsent still keeps this rite.")
+	ElseIf keeping > 1
+		Debug.Notification(keeping + " of the Unsent still keep this rite.")
+	Else
+		Debug.Trace("ZNC ritual: the player breaks the rite at " + self + " from its post " + akPost + " (" + kids.Length + " casters linked)")
+		Break()
 	EndIf
 EndFunction
 

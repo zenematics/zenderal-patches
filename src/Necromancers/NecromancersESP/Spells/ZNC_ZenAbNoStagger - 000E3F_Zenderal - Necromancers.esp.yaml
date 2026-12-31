@@ -1,0 +1,17 @@
+FormKey: 000E3F:Zenderal - Necromancers.esp
+EditorID: ZNC_ZenAbNoStagger
+Name:
+  TargetLanguage: English
+  Value: 'Unbroken'
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: 'Zen keeps his feet: no blow breaks his poise, no spell staggers him.'
+BaseCost: 0
+Type: Ability
+ChargeTime: 0.5
+Effects:
+- BaseEffect: 000E3E:Zenderal - Necromancers.esp
+  Data:
+    Magnitude: 1.0

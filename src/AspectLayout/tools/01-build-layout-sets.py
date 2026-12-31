@@ -35,6 +35,31 @@ SKIP = set(LAYOUTS.values()) | {OUT_MOD, "Zen's Ultrawide - 3360x1440 - Do not u
 SETS = os.path.join("SKSE", "Plugins", "ZenAspectLayout")
 
 
+# Settings the list wants whatever Vel'dun's patches say, applied to every copy of the file this writes
+# (static, per-layout and active). Key = lower-case real path; value = {ini key: value}.
+# uBossBarMaxCount: TrueHUD shows up to 5 boss bars (curator 2026-12-09; Vel'dun ships 1).
+INI_OVERRIDES = {"mcm/settings/truehud.ini": {"uBossBarMaxCount": "5"}}
+
+
+def apply_overrides(path, low):
+    """Set INI_OVERRIDES[low]'s keys in the file at path, keeping its line endings; asserts each key was found."""
+    want = INI_OVERRIDES.get(low)
+    if not want or not os.path.isfile(path):
+        return
+    lines = open(path, "rb").read().decode("utf-8").split("\n")
+    for key, val in want.items():
+        hits = 0
+        for i, l in enumerate(lines):
+            if "=" in l and l.split("=", 1)[0].strip().lower() == key.lower():
+                cr = "\r" if l.endswith("\r") else ""
+                sep = " = " if " = " in l else "="
+                lines[i] = key + sep + val + cr
+                hits += 1
+        if hits == 0:
+            raise SystemExit(f"{path}: {key} not found")
+    open(path, "wb").write("\n".join(lines).encode("utf-8"))
+
+
 def md5(p):
     return hashlib.md5(open(p, "rb").read()).hexdigest()
 
@@ -122,6 +147,7 @@ def main():
         dst = os.path.join(out, real)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         shutil.copy2(src, dst)
+        apply_overrides(dst, low)
     for k in LAYOUTS:
         lines = []
         for low in varying:
@@ -142,6 +168,7 @@ def main():
                 shutil.copy2(src, dst)
             else:
                 open(dst, "wb").write(bsa_read(bsa[low]))
+            apply_overrides(dst, low)
             lines.append(f"copy\t{real}")
             print(f"  {k}: {real}: {how}")
         open(os.path.join(out, SETS, k, "manifest.txt"), "w", encoding="utf-8", newline="\n").write("\n".join(lines) + "\n")
@@ -161,4 +188,14 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if "--overrides-only" in sys.argv:
+        # apply INI_OVERRIDES to the already built mod: the active copy and each layout set's copy
+        out = os.path.join(MO2 if not MO2.startswith("--") else "E:/Zenderal", "mods", "Zenderal - Aspect Layout")
+        for low in INI_OVERRIDES:
+            for root in [out] + [os.path.join(out, SETS, k) for k in LAYOUTS]:
+                for real, path in files_of(root).values():
+                    if real.lower() == low:
+                        apply_overrides(path, low)
+                        print("set", path)
+    else:
+        main()

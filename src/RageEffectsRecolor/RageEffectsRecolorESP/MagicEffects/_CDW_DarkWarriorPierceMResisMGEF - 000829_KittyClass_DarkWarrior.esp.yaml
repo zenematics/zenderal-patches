@@ -1,0 +1,35 @@
+FormKey: 000829:KittyClass_DarkWarrior.esp
+EditorID: _CDW_DarkWarriorPierceMResisMGEF
+Name:
+  TargetLanguage: English
+  Value: Dark Deluge - Magic Resistance
+MenuDisplayObject: 0008CF:KittyClass_DarkWarrior.esp
+Keywords:
+- 001491:KittyClass_DarkWarrior.esp
+Flags:
+- Hostile
+- Recover
+- Detrimental
+TaperWeight: 1
+HitShader: 144758:Skyrim.esm
+SpellmakingCastingTime: 0.5
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: ResistMagic
+Projectile: 000880:KittyClass_DarkWarrior.esp
+CastType: FireAndForget
+TargetType: Aimed
+DualCastScale: 1
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: Reduces magic resistance by <mag> for <dur> seconds.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsHostileToActorConditionData
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasMagicEffectConditionData
+    MagicEffect: 000AE5:KittyClass_DarkWarrior.esp

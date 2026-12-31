@@ -22,7 +22,8 @@ from common import PLUGIN, read, refs, set_top, top_block, winning, write
 import roster
 
 FACTION_FID = 0x860
-BLOCK = {'MISC': (0x861, 0x8F0), 'NPC': (0x900, 0x9C0)}      # 0x8F0-0x8FF: gear's belt texture sets; 0x9C0-: build_lore
+BLOCK = {'MISC': (0x861, 0x878), 'NPC': (0x900, 0x950)}      # 0x8F0-0x8FF: gear's belt texture sets; 0x950-0x97F, 0x9C0-: build_lore
+#   (2026-12-09: 0x878-0x8AF and 0x980-0x9BF went to camp refs, 03's REF_BLOCKS: the cliff-edge re-sites ran out)
 UNDEAD_FACTION = '005104:Skyrim.esm'
 BANDIT_FACTION_FILE = ('base-2.1.4.4', 'EnderalFS', 'Factions', 'BanditFaction - 014C6F_Skyrim.esm.yaml')
 BANDIT_FRIEND = '02F431:Enderal - Forgotten Stories.esm'

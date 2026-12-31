@@ -1,0 +1,12 @@
+FormKey: 000CA6:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_SoulglassWhisperLP
+Type: Standard
+Category: 01A0BD:Skyrim.esm
+SoundFiles:
+- data\sound\fx\zenprophecy\zp_soulglasswhisperlp.wav
+OutputModel: 06CB4F:Skyrim.esm
+LoopAndRumble:
+  Loop: Loop
+  RumbleValues: 32
+Priority: 128
+StaticAttenuation: 4.0

@@ -1,0 +1,29 @@
+FormKey: 000839:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_OilIceME
+Name:
+  TargetLanguage: English
+  Value: 'Ice Oil'
+MenuDisplayObject: 0435A5:Skyrim.esm
+Keywords:
+- 0B729E:Skyrim.esm
+- 01CEAE:Skyrim.esm
+Flags:
+- Hostile
+- Recover
+- Detrimental
+- FXPersist
+- NoArea
+BaseCost: 1
+ResistValue: ResistFrost
+HitShader: 01F03A:Skyrim.esm
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: SpeedMult
+CastType: FireAndForget
+TargetType: TargetActor
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''

@@ -1,0 +1,12 @@
+FormKey: 000CA8:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_BondTellSD
+Type: Standard
+Category: 01A0BD:Skyrim.esm
+SoundFiles:
+- data\sound\fx\zenprophecy\zp_bondtell.wav
+OutputModel: 06CB4F:Skyrim.esm
+LoopAndRumble:
+  Unknown: 1
+  RumbleValues: 1
+Priority: 128
+StaticAttenuation: 4.0

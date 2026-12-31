@@ -24,3 +24,6 @@ Effects:
   Data:
     Magnitude: 13
     Duration: 1
+- BaseEffect: 000B93:Zenderal - Prophecy.esp
+  Data:
+    Duration: 10

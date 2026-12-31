@@ -1,0 +1,43 @@
+FormKey: 01A01A:Skyrim.esm
+EditorID: abilitycontainer
+Version2: 11
+Flags:
+- IsInteriorCell
+Lighting:
+  AmbientColor: '#00000000'
+  DirectionalColor: '#00000000'
+  FogNearColor: '#00000000'
+  FogPower: 1
+  AmbientColors:
+    DirectionalXPlus: '#0030271C'
+    DirectionalXMinus: '#00272719'
+    DirectionalYPlus: '#002C281B'
+    DirectionalYMinus: '#002C251B'
+    DirectionalZPlus: '#0014120C'
+    DirectionalZMinus: '#005C5238'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#00000000'
+  FogMax: 1
+  Inherits:
+  - AmbientColor
+  - DirectionalColor
+  - FogColor
+  - FogNear
+  - FogFar
+  - ClipDistance
+  - FogPower
+  - FogMax
+  - LightFadeDistances
+LightingTemplate: 0345A4:Skyrim.esm
+WaterHeight: 0
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 000891:Zenderal - Perk Overhaul.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: ZEN_PO_ConcoctionBenchREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000890:Zenderal - Perk Overhaul.esp
+  Placement:
+    Position: 2314.3115, 2850.4253, 5676.937

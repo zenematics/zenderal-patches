@@ -1,0 +1,19 @@
+FormKey: 000BE0:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_CryoGrenade
+Description:
+  TargetLanguage: English
+  Value: 'Grants the "Cryo Grenade" power: for 25% of the Gadget Battery, throw a grenade of frost that primes your enemies for what follows: everyone it touches loses half their armor and 25% Shock Resistance for 120 seconds. Lesser enemies, those no higher than your level and never bosses or unique enemies, also freeze solid for 6 seconds, and your next hit on a frozen enemy shatters it. The frost itself deals only 25 damage.'
+Name:
+  TargetLanguage: English
+  Value: 'Cryo Grenade'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 0009D0:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True
+Effects:
+- MutagenObjectType: PerkAbilityEffect
+  Ability: 000BEA:Zenderal - Prophecy.esp

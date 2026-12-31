@@ -16,11 +16,6 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptFloatProperty
       Name: ShaderDuration
       Data: 3.5
-  - Name: ZP_HolyPlaceExplosion
-    Properties:
-    - MutagenObjectType: ScriptObjectProperty
-      Name: ExplosionRef
-      Object: 000A56:Zenderal - Prophecy.esp
 Name:
   TargetLanguage: English
   Value: Consecrate Dead

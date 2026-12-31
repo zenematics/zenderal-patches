@@ -8,7 +8,7 @@
 - **Ships:** 3 generated Bottled Shaders files (not committed)
 - **Block:** none
 
-Bottled Shaders cut terrain parallax self-shadows off at a hard 1024 units (`ParallaxCheapDistance`, a `static const`: a line across the ground that moves with you); v1.1 doubles all three limits (shadows 2048, depth fade 2048–4096, `doTerrainPom` cut-off 4096) in copies of its 3 files. Must outrank Bottled Shaders (below it in MO2's left pane); rerun `tools/01` after a Bottled Shaders update. Generated. Verified in game
+Bottled Shaders cut terrain parallax self-shadows off at a hard 1024 units (`ParallaxCheapDistance`, a `static const`: a line across the ground that moves with you); v1.1 doubles all three limits (shadows 2048, depth fade 2048–4096, `doTerrainPom` cut-off 4096) in copies of its 3 files. Must outrank Bottled Shaders (below it in MO2's left pane); rerun `tools/01` after a Bottled Shaders update (last: 2026-12-31 from BS 2.2.0, unverified in game; skipping it after the 2.2.0 update left a stale `Lighting.hlsl` that failed 160 Lighting pixel shaders with `undeclared identifier 'SharedData::snowBlanketSettings'`). **v1.2 (2026-12-09, BS 2.0.9): the shadow cut-off is at 4096, the displacement fade's end** (in BS 2 it also halves the shadow quality, so a line showed at 2048). Generated. Verified in game (v1.2 2026-12-09)
 
 - **Source:** `src/TerrainParallaxShadowDistance/` (generated: `tools/01-build-parallax-distance.py`)
 - **Ships:** *(no plugin: one generated shader include, MO2 mod `Zenderal - Terrain Parallax Shadow Distance`, not committed)*
@@ -66,3 +66,13 @@ outranked 1.0.27's own (a mixed shader tree). The three lines are unchanged in 1
 `ExtendedMaterialsParallaxCore.hlsli` 69, `Lighting.hlsl` 1542); each output differs from 1.0.27's file in exactly that
 line. `overwrite/ShaderCache` (7,433 files, 279 MB) moved to `E:/Zenderal-backups/2026-11-09-bottled-1.0.27-update/`,
 so the next launch recompiles everything (slow first load). Unverified in game with 1.0.27.
+
+**v1.2 (2026-12-09), Bottled Shaders 2.0.9.** The curator saw the line again on a snowy Crystal Forest road. The
+override still matched 2.0.9 except for its three lines (same constants, `ExtendedMaterials.hlsli` 35, `ParallaxCore` 69,
+`Lighting.hlsl` 1569). In BS 2, `ParallaxCheapDistance` both cuts terrain parallax shadows (`hasTerrainParallaxShadow`)
+and drops parallax/normal-map shadow quality from `ParallaxNearShadowQuality` 1.0 to `ParallaxFarShadowQuality` 0.5. At
+2048 that edge sat inside the displacement fade (2048–4096). Now `SHADOW_FACTOR` = 2 x factor puts the shadow cut-off at
+**4096**, the fade's end, where the ground is already flat; the fade and `doTerrainPom` are unchanged.
+`overwrite/ShaderCache` was moved to `E:/Zenderal-backups/2026-12-09-parallax-bs2/` (slow first load). BS 2 also adds a
+normal-map shadow fade (`NormalMapShadowMaxDistance` 4096, 3072–4096), which this leaves alone. **Verified in game 2026-12-09: the line is gone.**
+

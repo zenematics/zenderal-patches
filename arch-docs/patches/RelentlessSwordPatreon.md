@@ -8,7 +8,7 @@
 - **Ships:** `Zenderal - Relentless Sword.esp`
 - **Block:** `0x800–0x835`
 
-johnskyrim's Patreon "Zen" build; filename and `0x800–0x827` kept from the retired six-blade release so saves keep their swords. 1H Relentless Zen (2026-10-31): silver, the list's strongest 1H sword (45 / crit 34; `tools/00` checks it), and consecrates corpses it hits (contact copy of Prophecy's Consecrate Dead `0x832`–`0x833`; **masters Prophecy**; skeletons too since 2026-12-07: the copy still had the `MagicNoReanimate` refusal Prophecy dropped on 11-08). **Named "Relentless" since 2026-12-05** (Zen's boss sword), both forms: a forge reforges it 1H ↔ 2H for nothing else (`0x834`/`0x835`); the 2H `00082B` is its match, the list's strongest greatsword (44 / crit 23; `tools/00` checks both kinds), silver, same enchantment; both carry Prophecy's `ZP_SmiteEmpowered 0xB87`, so Smite places its ×1.3 copy (pillar 52, beams 13). **Zen is the only source** (curator, same day): the blueprint `826` (temple ref `827`, trader list `148ABE` override) and all 8 blueprint recipes are deleted, retired IDs; the other six blades stay in the plugin for saves that hold one, unobtainable. Unverified in game
+johnskyrim's Patreon "Zen" build; filename and `0x800–0x827` kept from the retired six-blade release so saves keep their swords. 1H Relentless Zen (2026-10-31): silver, the list's strongest 1H sword (45 / crit 34; `tools/00` checks it), and consecrates corpses it hits (contact copy of Prophecy's Consecrate Dead `0x832`–`0x833`, without its particle burst since 2026-12-08: a pile of corpses flashbanged the screen; its tempers need the Phasmalist talent Arcane Smith (it is enchanted; kept by the curator 2026-12-08); **masters Prophecy**; skeletons too since 2026-12-07: the copy still had the `MagicNoReanimate` refusal Prophecy dropped on 11-08). **Named "Relentless" since 2026-12-05** (Zen's boss sword), both forms: a forge reforges it 1H ↔ 2H for nothing else (`0x834`/`0x835`); the 2H `00082B` is its match, the list's strongest greatsword (44 / crit 23; `tools/00` checks both kinds), silver, same enchantment; both carry Prophecy's `ZP_SmiteEmpowered 0xB87`, so Smite places its ×1.3 copy (pillar 52, beams 13). **Zen is the only source** (curator, same day): the blueprint `826` (temple ref `827`, trader list `148ABE` override) and all 8 blueprint recipes are deleted, retired IDs; the other six blades stay in the plugin for saves that hold one, unobtainable. Unverified in game
 
 > Moved out of `CLAUDE.md` on 2026-10-13. Text is verbatim; `[verified]` marks and dates are as originally recorded.
 
@@ -94,11 +94,24 @@ The 2H Zen `00082B` and the other six blades are unchanged.
   `XionSilverGhostDmg 001D3F`, and Prophecy's Smite, which keys on silver), `WeapTypeUnique 14CE9A` (only read by merchant
   hello dialogue), `MagicDisallowEnchanting 0C27BD` (can't be disenchanted to learn the effect). Ebony stays, so tempering keeps
   its perk. Enderal's own Lightbringer carries the same silver/unique/disallow set.
+- **Tempering needs Arcane Smith, by design** (2026-12-08, curator asked why: "Relentless Sword can't be upgraded as it
+  says you don't have the skill"): the two Zen tempers (1H `00082E`, 2H `00082F`, a Shadow Steel Ingot each at the
+  grindstone) carry johnskyrim's vanilla gate "item not enchanted OR `HasPerk 05218E`". In Enderal `05218E` is the
+  Phasmalist talent Arcane Smith (after Summon Apparition I), and all 221 of Enderal's own enchanted-item tempers carry
+  the same gate. The blade was unenchanted when it shipped, so the gate never applied; Consecrate Dead made it enchanted
+  (1H 2026-10-31, 2H 2026-12-05). In Enderal 2.1 the refusal for a missing perk reads the same as for low skill ("You
+  lack the required skill to improve this item": `sLackRequiredPerkToImproveMagical`, `sLackRequiredPerksToImprove`
+  and `sLackRequiredSkillToImprove` share the text). The gate was dropped for one build the same evening and put back:
+  the curator keeps the Phasmalist requirement.
 - **Consecrate Dead on corpse hits:** enchantment `ZEN_EnchRelentlessZen_Consecrate 000833` (NoAutoCalc, cost 0, the shape of
   vanilla's `BoundSwordEnchantment 069CE7`; the weapon's charge is 1000 so it never runs dry) carries
   `ZEN_RelentlessZen_ConsecrateMGEF 000832`, a contact copy of Prophecy's `ZP_Holy_ConsecrateMGEF 000A30` (same
-  `_LIP_ConsecrateScript` + `ZP_HolyPlaceExplosion` and property values; projectile, casting art/light and cast sounds dropped,
-  Touch). Conditions: `GetDead == 1`, not already under `000832` or the spell's `000A30`. **Skeletons too since
+  `_LIP_ConsecrateScript` and property values; projectile, casting art/light and cast sounds dropped, Touch). **No particle
+  burst since 2026-12-08** (curator, with a screenshot of a pile of corpses: "it flashbangs the screen too much when bodies
+  are piled up"): the copy's second script `ZP_HolyPlaceExplosion`, which placed Prophecy's `ZP_Holy_ParticlesExplosion
+  000A56` (`Lightpower\HolySanctuaryCastParticles.nif`: a glow column + sparks) on every corpse struck, is gone; the body
+  still dissolves in its two shaders (`000A52`/`000A53`) and the heal is unchanged. Prophecy's own spell keeps its burst.
+  Deployed into Patch Collection, unverified in game. Conditions: `GetDead == 1`, not already under `000832` or the spell's `000A30`. **Skeletons too since
   2026-12-07** (curator: "The Relentless Sword concecrate dead doesn't work on skeletons"): the copy was made on
   2026-10-31, before Prophecy's spell dropped its *no `MagicNoReanimate 06F6FB`* condition (2026-11-08, every skeleton
   race carries that keyword), so it still refused them; the condition is gone here too (deployed into Patch

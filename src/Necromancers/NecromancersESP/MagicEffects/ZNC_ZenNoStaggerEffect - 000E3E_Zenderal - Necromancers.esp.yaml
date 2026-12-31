@@ -1,0 +1,25 @@
+FormKey: 000E3E:Zenderal - Necromancers.esp
+EditorID: ZNC_ZenNoStaggerEffect
+Name:
+  TargetLanguage: English
+  Value: 'Unbroken'
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- Recover
+- NoMagnitude
+- NoArea
+- NoDuration
+- HideInUI
+- Painless
+Keywords:
+- 000B4C:Zenderal - Prophecy.esp
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+SkillUsageMultiplier: 1
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: 'Zen keeps his feet: no blow breaks his poise, no spell staggers him.'

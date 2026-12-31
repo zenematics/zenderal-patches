@@ -47,7 +47,7 @@ Regions:
 Temporary:
 - MutagenObjectType: PlacedNpc
   FormKey: 000AC9:Zenderal - Necromancers.esp
-  Base: 000910:Zenderal - Necromancers.esp
+  Base: 000912:Zenderal - Necromancers.esp
   LinkedReferences:
   - KeywordOrReference: 000E00:Zenderal - Necromancers.esp
     Reference: 000D6E:Zenderal - Necromancers.esp
@@ -56,7 +56,7 @@ Temporary:
     Rotation: 0, 0, 4.6827
 - MutagenObjectType: PlacedNpc
   FormKey: 000ACA:Zenderal - Necromancers.esp
-  Base: 00090C:Zenderal - Necromancers.esp
+  Base: 00090E:Zenderal - Necromancers.esp
   LinkedReferences:
   - KeywordOrReference: 000E00:Zenderal - Necromancers.esp
     Reference: 000D6E:Zenderal - Necromancers.esp
@@ -65,13 +65,13 @@ Temporary:
     Rotation: 0, 0, 2.9523
 - MutagenObjectType: PlacedNpc
   FormKey: 000ACB:Zenderal - Necromancers.esp
-  Base: 000927:Zenderal - Necromancers.esp
+  Base: 000924:Zenderal - Necromancers.esp
   Placement:
     Position: -76495.6, 107102.6, 34738.4
     Rotation: 0, 0, 2.4775
 - MutagenObjectType: PlacedNpc
   FormKey: 000ACC:Zenderal - Necromancers.esp
-  Base: 00092C:Zenderal - Necromancers.esp
+  Base: 00092E:Zenderal - Necromancers.esp
   Placement:
     Position: -76442.9, 106577.1, 34712.6
     Rotation: 0, 0, 0.537
@@ -103,8 +103,8 @@ Temporary:
   FormKey: 000F8A:Zenderal - Necromancers.esp
   Base: 000E8B:Zenderal - Necromancers.esp
   Placement:
-    Position: -76288.0, 106837.3, 34698.4
-    Rotation: -0.0273, 0.0436, 3.9034
+    Position: -76288.0, 106837.3, 34694.1
+    Rotation: -0.0078, 0.0578, 3.903
 - MutagenObjectType: PlacedObject
   FormKey: 000AD1:Zenderal - Necromancers.esp
   Base: 000E84:Zenderal - Necromancers.esp
@@ -185,7 +185,9 @@ Temporary:
     Rotation: 0.0, 0.0, 3.3793
 - MutagenObjectType: PlacedObject
   FormKey: 000ADB:Zenderal - Necromancers.esp
-  Base: 14DA95:Skyrim.esm
+  Base: 000E0E:Zenderal - Necromancers.esp
+  LinkedReferences:
+  - Reference: 000D6E:Zenderal - Necromancers.esp
   Placement:
     Position: -76094.9, 107040.1, 34681.5
     Rotation: 0.0, 0.0, 3.9028

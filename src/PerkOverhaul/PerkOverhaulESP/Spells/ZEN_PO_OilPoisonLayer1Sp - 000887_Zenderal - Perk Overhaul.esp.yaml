@@ -1,0 +1,19 @@
+FormKey: 000887:Zenderal - Perk Overhaul.esp
+EditorID: ZEN_PO_OilPoisonLayer1Sp
+Name:
+  TargetLanguage: English
+  Value: 'Poison Oil'
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- NoAbsorbOrReflect
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 00088A:Zenderal - Perk Overhaul.esp
+  Data:
+    Magnitude: 1
+    Duration: 9

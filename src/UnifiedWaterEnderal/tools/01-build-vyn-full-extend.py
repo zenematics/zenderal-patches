@@ -118,12 +118,23 @@ def widen_wrld(raw, min_x, min_y, max_x, max_y):
     typ, size, flags, fid = struct.unpack_from("<4sIII", raw, 0)
     assert typ == b"WRLD" and fid == VYN and not flags & 0x40000, (typ, hex(fid), hex(flags))
     data = raw[24:]
-    out, i, changed = b"", 0, 0
+    out, i, changed, big = b"", 0, 0, None
     while i < len(data):
         t = data[i:i + 4]
         n = struct.unpack_from("<H", data, i + 4)[0]
+        if t == b"XXXX":  # holds the real size of the next subrecord, whose own size field is 0
+            big = struct.unpack_from("<I", data, i + 6)[0]
+            i += 6 + n
+            continue
+        if big is not None:
+            # DynDOLOD 3 Alpha-222's Occlusion.esp carries an OFST cell-offset table (2026-12-29; Alpha-21x had none).
+            # Its offsets point into Occlusion.esp's own file, so it is dropped: this plugin's WRLD never had one
+            assert t == b"OFST", t
+            i += 6 + big
+            big = None
+            continue
         d = data[i + 6:i + 6 + n]
-        assert t != b"XXXX" and t != b"OFST", t  # neither is present in the winning record (checked 2026-10-28)
+        assert t != b"OFST", t
         if t == b"NAM0":
             x0, y0 = struct.unpack("<ff", d)
             d = struct.pack("<ff", min(x0, min_x * 4096.0), min(y0, min_y * 4096.0))

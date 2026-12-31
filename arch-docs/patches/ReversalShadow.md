@@ -8,7 +8,7 @@
 - **Ships:** `Zenderal - Reversal Shadow.esp` + generated meshes/texture
 - **Block:** `0x800–0x808`
 
-Black-and-silver Priest's pistol (laser shot sound) whose shot also casts Triumvirate's Witch Bolt; Eldritch Blast +20 on a Witch-Bolted target; one placed on the Old Crosswatch shelf (cell `001F20`), the only copy: not craftable since 2026-11-03 (recipe `0x804` retired; temper kept). **Owns** `ZP_FlintlockWeapons 000802`, Eldritch Blast `19B465`/`419B32` and cell `001F20`'s header — rerun its `tools/02` after the Flintlock list or Magic Patches changes. Generated. Unverified in game
+Black-and-silver Priest's pistol (laser shot sound) whose shot also casts Triumvirate's Witch Bolt (6 s since 2026-12-08, was 60); Eldritch Blast +20 on a Witch-Bolted target; one placed on the Old Crosswatch shelf (cell `001F20`), the only copy: not craftable since 2026-11-03 (recipe `0x804` retired; temper kept). **Owns** `ZP_FlintlockWeapons 000802`, Eldritch Blast `19B465`/`419B32` and cell `001F20`'s header — rerun its `tools/02` after the Flintlock list or Magic Patches changes. Generated. Unverified in game
 
 - **Source:** `src/ReversalShadow/`
 - **Ships:** `Zenderal - Reversal Shadow.esp` + 2 generated meshes + 1 generated texture (not committed)
@@ -36,9 +36,12 @@ a recoloured texture.
 | override | ENCH `TVR_Warlock_D000_StaffEnchantment_EldritchBlast 419B32:Triumvirate` | Triumvirate's record + `806`; `NoAutoCalc` added so the charge cost stays 32 |
 
 **Witch Bolt** = Triumvirate's `TVR_Warlock_D050_Spell_WitchBolt 1AF89A`. Its damage effect
-`TVR_Warlock_Balefire_Effect_WitchBolt 1BEBB6` (3 raw damage/s for 60 s, `NoRecast` so repeated shots
-refresh rather than stack) and `TVR_Warlock_Balefire_Effect_BindSpirit_FFAimed 19B46E` (1000 / 60 s) are
-copied at the values Triumvirate's own Witch Bolt staff enchantment `419B35` uses. Triumvirate is the
+`TVR_Warlock_Balefire_Effect_WitchBolt 1BEBB6` (3 raw damage/s, `NoRecast` so repeated shots
+refresh rather than stack) and `TVR_Warlock_Balefire_Effect_BindSpirit_FFAimed 19B46E` (magnitude 1000: "if the
+target dies, bind their spirit") are copied at the magnitudes Triumvirate's own Witch Bolt staff enchantment
+`419B35` uses. **Both last 6 s** (curator 2026-12-08: "make Reversal Shadow's Witch Bolt last only 6 seconds";
+the staff's 60 s until then; `WITCHBOLT_DURATION` in `tools/02`), so the spirit bind and the Eldritch Blast bonus
+below only apply inside those 6 s too. Triumvirate is the
 winner of both effects in the magic dataset; no plugin overrides them.
 
 **Why the bullet MGEF is copied (`803`).** An enchantment's projectile, release sound and casting art
@@ -145,7 +148,7 @@ pistol, and `tools/01` after LoopPistolAnims' `tools/02` regenerates its rotated
 Built 2026-10-18 (deserializes clean, HEDR 1.7, ESL). First in-game look: Loop animations missing (fixed by form match
 above, unverified); damage raised to the top tier on request. **Fix not yet run in game.** To check: take it from the Old Crosswatch shelf
 (or `help "Reversal Shadow"` → `player.additem`), confirm the shot shows the musket ball and gunshot
-sound, the target burns with Witch Bolt for 60 s, the pistol reloads with a Flintlock Bullet, and the
+sound, the target burns with Witch Bolt for 6 s, the pistol reloads with a Flintlock Bullet, and the
 texture is black and silver in both hands. Load after `Zenderal - Flintlock Overhaul.esp`.
 
 2026-11-02: regenerated after the Flintlock Overhaul's `CHARGE_TIME` 0 (no cast time). The rerun also forwarded Eldritch
@@ -157,3 +160,8 @@ Collection and the standalone mod (previous copies in `E:/Zenderal-backups/2026-
 `tools/02`; the temper recipe `805` stays, so it can still be improved at a grindstone. The only copy in the world is
 the one on the Old Crosswatch shelf. A pistol already crafted on a save stays. Deployed to Patch Collection (the
 previous plugin is in `E:/Zenderal-backups/2026-11-03-reversal-shadow-recipe`). Unverified in game.
+
+2026-12-08: the shot's Witch Bolt lasts **6 s** (was 60), both its effects (curator: "make Reversal Shadow's Witch
+Bolt last only 6 seconds"). Only the enchantment `802` changed; the rebuilt plugin differs from the deployed one in
+exactly those two duration bytes. Deployed to Patch Collection. The Witch Bolt *spell* and Triumvirate's staff are
+untouched (60 s). Unverified in game.

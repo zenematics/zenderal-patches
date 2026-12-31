@@ -11,6 +11,7 @@
 #include <filesystem>
 #include <unordered_map>
 #include <mutex>
+#include <unordered_set>
 #include <charconv>
 #include <cstring>
 #include <fstream>
@@ -20,5 +21,7 @@
 #include <string_view>
 #include <utility>
 #include <vector>
+#include <set>
+#include <tuple>
 
 using namespace std::literals;

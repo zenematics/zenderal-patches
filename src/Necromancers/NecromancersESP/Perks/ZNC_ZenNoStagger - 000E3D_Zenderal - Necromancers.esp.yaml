@@ -1,0 +1,18 @@
+FormKey: 000E3D:Zenderal - Necromancers.esp
+EditorID: ZNC_ZenNoStagger
+SkyrimMajorRecordFlags:
+- NotPlayable
+Name:
+  TargetLanguage: English
+  Value: 'Unbroken'
+Description:
+  TargetLanguage: English
+  Value: 'Zen keeps his feet: no blow breaks his poise, no spell staggers him.'
+NumRanks: 1
+Hidden: True
+Effects:
+- MutagenObjectType: PerkEntryPointModifyValue
+  EntryPoint: ModIncomingStagger
+  PerkConditionTabCount: 2
+  Modification: Multiply
+  Value: 0.0

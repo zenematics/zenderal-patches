@@ -408,6 +408,7 @@ namespace
 		std::string      description;
 		std::string      image;
 		std::vector<int> parents;  // global indices; either one unlocks the node
+		std::vector<int> excludes; // global indices of its rivals: one learned locks this node (pick one, 2026-12-11)
 		float            x = 0.0f;
 		int              tier = 0;
 		int              minLevel = 0;  // capstones: level 30 (curator 2026-10-25); the script enforces it too
@@ -558,6 +559,7 @@ namespace
 					n.description = jn.value("description", "");
 					n.image = jn.value("image", "");
 					n.parents = jn.at("parents").get<std::vector<int>>();
+					n.excludes = jn.value("excludes", std::vector<int>{});
 					n.x = jn.at("x").get<float>();
 					n.tier = jn.at("tier").get<int>();
 					n.minLevel = jn.value("minLevel", 0);
@@ -669,6 +671,8 @@ namespace
 	{
 		auto learned = [&](int i) { return i >= 0 && i < static_cast<int>(a_s.learned.size()) && a_s.learned[i]; };
 		if (learned(a_n.index)) return State::Learned;
+		for (int r : a_n.excludes)
+			if (learned(r)) return State::Locked;   // its rival was chosen (ZP_ProphecyMenu refuses it too)
 		bool unlocked = a_n.parents.empty();
 		for (int p : a_n.parents) unlocked = unlocked || learned(p);
 		if (!unlocked || a_s.level < a_n.minLevel) return State::Locked;
@@ -680,6 +684,14 @@ namespace
 		for (auto& t : g_trees)
 			for (auto& n : t.nodes)
 				if (n.index == a_index) return &n;
+		return nullptr;
+	}
+
+	// the learned rival that locks a_n, or nullptr
+	const Node* ChosenRival(const Node& a_n, const Snapshot& a_s)
+	{
+		for (int r : a_n.excludes)
+			if (r >= 0 && r < static_cast<int>(a_s.learned.size()) && a_s.learned[r]) return FindNode(r);
 		return nullptr;
 	}
 
@@ -728,7 +740,10 @@ namespace
 			ig::TextColored(ImVec4{ 0.70f, 0.66f, 0.60f, 1.0f }, "No Prophecy points left");
 			break;
 		case State::Locked:
-			ig::TextColored(ImVec4{ 0.70f, 0.50f, 0.45f, 1.0f }, ("Requires " + RequirementText(a_n, a_s)).c_str());
+			if (const Node* rival = ChosenRival(a_n, a_s))
+				ig::TextColored(ImVec4{ 0.70f, 0.50f, 0.45f, 1.0f }, ("You chose " + rival->name + " instead").c_str());
+			else
+				ig::TextColored(ImVec4{ 0.70f, 0.50f, 0.45f, 1.0f }, ("Requires " + RequirementText(a_n, a_s)).c_str());
 			break;
 		}
 		ig::Separator();
@@ -1426,7 +1441,7 @@ namespace
 SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse);
-	SKSE::log::info("ZenProphecyUI 1.1.0 loading, runtime {}", REL::Module::get().version().string());
+	SKSE::log::info("ZenProphecyUI 1.2.0 loading, runtime {}", REL::Module::get().version().string());
 	SKSE::GetMessagingInterface()->RegisterListener([](SKSE::MessagingInterface::Message* a_msg) {
 		switch (a_msg->type) {
 		case SKSE::MessagingInterface::kPostLoad:

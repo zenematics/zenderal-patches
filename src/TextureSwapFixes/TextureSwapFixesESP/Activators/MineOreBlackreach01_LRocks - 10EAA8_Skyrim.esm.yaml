@@ -1,0 +1,59 @@
+FormKey: 10EAA8:Skyrim.esm
+EditorID: MineOreBlackreach01_LRocks
+VirtualMachineAdapter:
+  Scripts:
+  - Name: MineOreEnderal
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: _00E_OreVeinsMined
+      Object: 046F9D:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DepletedMessage
+      Object: 0E2BC9:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DrScOreOpen
+      Object: 0195AE:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FailureMessage
+      Object: 0DDDAA:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: lItemGems10
+      Object: 0638B3:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: mineOreToolsList
+      Object: 10ACC4:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerRef
+      Object: 000014:Skyrim.esm
+Name:
+  TargetLanguage: English
+  Value: Geode Vein
+Model:
+  File: Dungeons\Mines\Ore\MineOreBlackreach01.nif
+  Data: 0x020000000000000000000000
+  AlternateTextures:
+  - Name: MineOreBlackreach01:3
+    NewTexture: 000AE1:Skyrim.esm
+    Index: 5
+Destructible:
+  Data:
+    Health: 100
+    DESTCount: 1
+  Stages:
+  - Data:
+      HealthPercent: 50
+      Flags:
+      - CapDamage
+      - IgnoreExternalDamage
+    Model:
+      File: Dungeons\Mines\Ore\MineOreDepleted01.nif
+      Data: 0x020000000000000000000000
+      AlternateTextures:
+      - Name: MineOreDepleted01:3
+        NewTexture: 000AE1:Skyrim.esm
+        Index: 2
+MarkerColor: '#00CC4C33'
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: <font face="Iconographia">G</Font>
+Flags: []

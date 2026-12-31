@@ -39,6 +39,8 @@ Factions:
   Fluff: 0x000000
 Voice: 000E12:Zenderal - Necromancers.esp
 Race: 000E23:Zenderal - Necromancers.esp
+ActorEffect:
+- 000E3F:Zenderal - Necromancers.esp
 Items:
 - Item:
     Item: 00082A:Zenderal - Relentless Sword.esp
@@ -53,6 +55,8 @@ Packages:
 - 09361E:Skyrim.esm
 Perks:
 - Perk: 000E18:Zenderal - Necromancers.esp
+  Rank: 1
+- Perk: 000E3D:Zenderal - Necromancers.esp
   Rank: 1
 Keywords:
 - 090CA9:Skyrim.esm

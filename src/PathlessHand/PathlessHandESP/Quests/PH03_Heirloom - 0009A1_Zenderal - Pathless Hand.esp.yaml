@@ -92,7 +92,7 @@ Objectives:
   Targets:
   - AliasID: 1
     Flags: []
-NextAliasID: 2
+NextAliasID: 3
 Aliases:
 - ID: 0
   Name: Target
@@ -103,4 +103,10 @@ Aliases:
   Name: Halfcrown
   Flags: []
   ForcedReference: 0008A0:Zenderal - Pathless Hand.esp
+  VoiceTypes: Null
+- ID: 2
+  Name: Heirloom
+  Flags:
+  - Optional
+  - QuestObject
   VoiceTypes: Null

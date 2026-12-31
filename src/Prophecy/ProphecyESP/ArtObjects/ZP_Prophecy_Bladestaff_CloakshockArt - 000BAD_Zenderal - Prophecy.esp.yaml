@@ -1,0 +1,10 @@
+FormKey: 000BAD:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Bladestaff_CloakshockArt
+FormVersion: 44
+ObjectBounds:
+  First: -8, -8, -8
+  Second: 8, 8, 8
+Model:
+  File: meshes\zenderal\prophecy\bladestaff\cloakshock.nif
+Type:
+- MagicHitEffect

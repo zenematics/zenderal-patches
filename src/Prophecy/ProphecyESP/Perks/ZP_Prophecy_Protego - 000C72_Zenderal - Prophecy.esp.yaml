@@ -1,0 +1,16 @@
+FormKey: 000C72:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_Protego
+Description:
+  TargetLanguage: English
+  Value: 'The wand learns Protego: a charged standing power attack raises a ward for five seconds that turns the spells it catches back on their casters; the charge itself staggers everyone around you, and the full charge burns them.'
+Name:
+  TargetLanguage: English
+  Value: 'Protego'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000C6D:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

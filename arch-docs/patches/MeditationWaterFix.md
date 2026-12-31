@@ -33,6 +33,21 @@ may show the same sheets; the same fix applies. After deploying: Bottled Shaders
 **Regenerate Caches**, then check the area. If the sheets still pop, the next suspect is the worldspace's grid origin
 (cells start at −2, −1, the misalignment [`UnifiedWaterGridFix`](UnifiedWaterGridFix.md) handles for Vyn).
 
+## Back on 2026-12-09: not this plugin
+
+The sheets came back (curator's screenshot, 2026-12-09: sand-coloured, vanishing up close). This plugin still wins
+every record, and Unified Water's `Akropolis_cache.wc` holds 39 entries, all at height 0. The 2026-11-09 verification
+happened while [`UnifiedWaterGridFix`](UnifiedWaterGridFix.md)'s hook had failed. From its 1.5.2 (2026-11-10) the DLL
+also rebuilt Akropolis's tiles, because the worldspace's cells start at −2, −1. ZenUnifiedWaterGrid 1.5.5 leaves every
+worldspace but Vyn to Unified Water. Unverified in game. If the sheets stay with 1.5.5, untick the DLL's file once to
+tell the two apart.
+
+## Still there on 2026-12-26: Vyn's tiles
+
+The sheets stayed with 1.5.5 (curator's recording). They are Vyn's lake and river tiles (heights 500 / 1280 / 2500 on
+the same cell coordinates), left drawn after the worldspace change. ZenUnifiedWaterGrid 1.6.0 hides its Vyn water
+nodes outside Vyn; see [`UnifiedWaterGridFix`](UnifiedWaterGridFix.md). Unverified in game.
+
 ## Why
 
 Curator's report (2026-11-07): flat grey/purple sheets floated among the platforms and ruins of the meditation

@@ -11,17 +11,14 @@ VirtualMachineAdapter:
       Name: SwingSound
       Object: 07BB93:Skyrim.esm
     - MutagenObjectType: ScriptObjectProperty
-      Name: SpareParts
-      Object: 0773ED:Skyrim.esm
-    - MutagenObjectType: ScriptObjectProperty
       Name: DroidList
       Object: 000946:Zenderal - Prophecy.esp
-    - MutagenObjectType: ScriptObjectProperty
-      Name: FreeUsed
-      Object: 000947:Zenderal - Prophecy.esp
-    - MutagenObjectType: ScriptIntProperty
-      Name: Cost
-      Data: 10
+    - MutagenObjectType: ScriptFloatProperty
+      Name: BatteryCost
+      Data: 100
+    - MutagenObjectType: ScriptFloatProperty
+      Name: BatterySeconds
+      Data: 300
 Name:
   TargetLanguage: English
   Value: Utility Droid

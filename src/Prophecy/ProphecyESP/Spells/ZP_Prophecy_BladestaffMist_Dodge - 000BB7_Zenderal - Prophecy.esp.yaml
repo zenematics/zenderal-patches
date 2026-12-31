@@ -1,0 +1,17 @@
+FormKey: 000BB7:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_BladestaffMist_Dodge
+Name:
+  TargetLanguage: English
+  Value: Dodge
+Description:
+  TargetLanguage: English
+  Value: ''
+BaseCost: 10
+CastType: FireAndForget
+Effects:
+- BaseEffect: 000BB5:Zenderal - Prophecy.esp
+  Data:
+    Duration: 1
+- BaseEffect: 000BB6:Zenderal - Prophecy.esp
+  Data:
+    Duration: 1
