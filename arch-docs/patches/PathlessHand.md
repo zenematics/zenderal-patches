@@ -43,10 +43,13 @@ Curator's request (2026-11-20): thieves' guild *The Pathless Hand* in Ark's Unde
   2026-12-31), so it is not in Enderal Knotworks: `tools/05-build-knotwork.py` adds it to that mod's two Vel'dun
   `knotwork.swf` files. **The built files are not committed and not in the archive** (Nithog's and Jelidity's work):
   install `src/PathlessHand/knotwork/` in `Zenderal - Patch Collection`, with the plugin (it wins over `Enderal Knotworks - Vel'dun UI Patch`), and **rebuild after
-  every update of that mod**. Without them ID 46 is a placeholder banner. `interface/quests/Zenderal - Pathless
-  Hand.json` is for Quest Journal Overhaul - Enderal Conversion, which Zenderal does not use: section Guilds, the
-  Enderal logo, because QJO flickers through every piece on a label it lacks. **A new quest with objectives needs a line
-  in both files.** Unverified in game.
+  every update of that mod**. Without them ID 46 is a placeholder banner. With Quest Journal
+  Overhaul - Enderal Conversion (put in Zenderal 2026-12-31) the same script also builds that mod's Vel'dun quest page,
+  `questjournal.swf`, because the page stores where each piece starts and would draw the hand 27 px too far left: it
+  replaces the file in `Quest Journal Overhaul - Veldun UI Patch`. `interface/quests/Zenderal - Pathless Hand.json` puts
+  the quests under Guilds there; its Enderal logo only shows where Knotwork does not choose the piece, and is not
+  `PathlessHand` because QJO flickers through every piece on a label it lacks. **A new quest with objectives needs a line
+  in both files.** The hand was seen in game 2026-12-31 (Vel'dun's own journal); the QJO page is unverified.
 - **Curator's brief (2026-11-20):** a thieves' guild in Ark's Undercity with repeatable (radiant) jobs, a
   Nobleman Benefactor who introduces the player and later betrays the guild to the city guard, a hideout bar with a
   guarded private booth, five job types, a purge after 20 jobs, a hunt for the Benefactor and a pardon quest. Fully

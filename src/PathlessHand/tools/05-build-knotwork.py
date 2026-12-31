@@ -7,16 +7,24 @@ and checking code is enderal-mods' own (src/EnderalKnotworks/tools/02-build-veld
 pointed at one piece; that repo is only read. The build fails if anything but frame 46 changes.
 SKSE/Plugins/Knotwork/zenderal-pathless-hand.ini gives the quests the ID.
 
+A third file, interface/questjournal.swf, is the quest page of Quest Journal Overhaul - Enderal Conversion's Vel'dun UI
+patch (enderal-mods' src/QuestJournalOverhaul/tools/07). That page stores where each piece starts, measured when it is
+built, and knows only a shorter placeholder on 46: the hand would sit 27 px too far left, its arrow cut off. So the
+page is built again here from the journal movie above; nothing else in it may differ. It replaces that patch's own.
+
 Source: art/knotwork-veldun.svg (gitignored: its arrow and right end are Vel'dun's art, by Nithog; keep a copy)
-        <enderal-mods>/src/EnderalKnotworks/veldun/interface (gitignored there: run its 02 first)
+        <enderal-mods>/src/EnderalKnotworks/veldun/interface (gitignored there: run its 02 first), and
+        QJO's 02 and 07 there for the page
 Output: src/PathlessHand/knotwork/interface (gitignored: Nithog's and Jelidity's files with our pieces added).
-        Install it so that it wins over "Enderal Knotworks - Vel'dun UI Patch". Rebuild after every update of that mod.
+        Install it so that it wins over "Enderal Knotworks - Vel'dun UI Patch". The page
+        must win over "Quest Journal Overhaul - Veldun UI Patch". Rebuild after every update of either mod.
 Run:    py -I src/PathlessHand/tools/05-build-knotwork.py [path to enderal-mods, default: beside this repo]
 Needs what enderal-mods' 02 needs: Java, its tools.json "ffdec", and the numpy, pillow, potracer, svgelements packages.
 """
 import hashlib
 import importlib.util
 import pathlib
+import re
 import sys
 import tempfile
 
@@ -25,15 +33,48 @@ MOD = pathlib.Path(__file__).resolve().parents[1]
 REPO = MOD.parents[1]
 
 
+def load(name, path):
+    if not path.is_file():
+        sys.exit(f"FAIL: no {path}")
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def page_script(ek, cfg, swf, tmp):
+    """{script: its lines}, without bare member declarations: FFDec lists a different set of them on every export."""
+    ek.ffdec(cfg, "-export", "script", str(tmp), str(swf))
+    return {p.relative_to(tmp).as_posix(): [v for v in p.read_text(encoding="utf-8").splitlines() if not re.fullmatch(r"\s*var \w+;", v)]
+            for p in tmp.rglob("*.as")}
+
+
+def build_page(ek, enderal, journal, out):
+    """The Vel'dun quest page, its positions measured from our journal movie."""
+    q = load("veldun_page", enderal / "src" / "QuestJournalOverhaul" / "tools" / "07-build-veldun.py")
+    stock = q.OUT / "questjournal.swf"
+    cfg = q.tools("modsDir", "gameDataDir")
+    q.KNOTWORKS, q.OUT = journal, out
+    sys.modules["swfpatch"].REPO = REPO  # it prints the output's path relative to this
+    q.build_menu(cfg)
+    with tempfile.TemporaryDirectory(prefix="ph-page-") as tmp:
+        a, b = (page_script(ek, cfg, f, pathlib.Path(tmp) / n) for f, n in ((stock, "a"), (out / stock.name, "b")))
+    if a.keys() != b.keys() or any(len(a[k]) != len(b[k]) for k in a):
+        ek.die(f"the scripts differ from {stock} by more than positions: re-run QJO's 07?")
+    diff = [(k, x, y) for k in a for x, y in zip(a[k], b[k], strict=True) if x != y]
+    if len(diff) != 1:
+        ek.die(f"{len(diff)} script lines differ from {stock}, expected the list of positions alone: re-run QJO's 07?")
+    x, y = (re.search(r"\[(.+)\]", v)[1].split(",") for v in diff[0][1:])
+    if [i + 1 for i, (m, n) in enumerate(zip(x, y, strict=True)) if m != n] != [ID]:
+        ek.die(f"positions besides {ID}'s changed")
+    print(f"    {ID} starts at x {y[ID - 1]} on the quest page (placeholder: {x[ID - 1]})")
+
+
 def main():
     enderal = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else REPO.parent / "enderal-mods").resolve()
     script = enderal / "src" / "EnderalKnotworks" / "tools" / "02-build-veldun-knotwork.py"
-    if not script.is_file():
-        sys.exit(f"FAIL: no {script}")
     sys.dont_write_bytecode = True
-    spec = importlib.util.spec_from_file_location("veldun_knotwork", script)
-    ek = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(ek)
+    ek = load("veldun_knotwork", script)
     if ID in ek.IDS.values():
         ek.die(f"Enderal Knotworks uses ID {ID} now: pick a free one here and in zenderal-pathless-hand.ini")
     ek.LABELS, ek.IDS, ek.REPO = [LABEL], {LABEL: ID}, REPO
@@ -55,6 +96,7 @@ def main():
             ek.die(f"frame {ID} did not render")
         ek.build(cfg, ek.HUD_SWF, None, out / ek.HUD, [ek.outlined(png[0], *piece)], {ek.COLOUR, "#000000"},
                  tmp / "compass")
+    build_page(ek, enderal, journal, out)
 
 
 if __name__ == "__main__":
