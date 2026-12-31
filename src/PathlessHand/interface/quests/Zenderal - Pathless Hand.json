@@ -1,0 +1,32 @@
+{
+  "Zenderal - Pathless Hand.esp": {
+    "PH01_Intro": {
+      "category": "guild",
+      "type": "EnderalQuest"
+    },
+    "PH02_Trial": {
+      "category": "guild",
+      "type": "EnderalQuest"
+    },
+    "PH03_Contract": {
+      "category": "guild",
+      "type": "EnderalQuest"
+    },
+    "PH03_Evidence": {
+      "category": "guild",
+      "type": "EnderalQuest"
+    },
+    "PH03_Heirloom": {
+      "category": "guild",
+      "type": "EnderalQuest"
+    },
+    "PH03_JailBreak": {
+      "category": "guild",
+      "type": "EnderalQuest"
+    },
+    "PH03_Panic": {
+      "category": "guild",
+      "type": "EnderalQuest"
+    }
+  }
+}

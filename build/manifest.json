@@ -2326,7 +2326,9 @@
       ],
       "files": [
         { "from": "src/PathlessHand/Scripts/source", "to": "Scripts/Source" },
-        { "from": "src/PathlessHand/seq/Zenderal - Pathless Hand.seq", "to": "SEQ" }
+        { "from": "src/PathlessHand/seq/Zenderal - Pathless Hand.seq", "to": "SEQ" },
+        { "from": "src/PathlessHand/interface", "to": "interface" },
+        { "from": "src/PathlessHand/SKSE", "to": "SKSE" }
       ]
     },
     {
