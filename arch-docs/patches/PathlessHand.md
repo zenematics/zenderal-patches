@@ -53,6 +53,15 @@ Curator's request (2026-11-20): thieves' guild *The Pathless Hand* in Ark's Unde
   the quests under Guilds there; its Enderal logo only shows where Knotwork does not choose the piece, and is not
   `PathlessHand` because QJO flickers through every piece on a label it lacks. **A new quest with objectives needs a line
   in both files.** All of it worked in game 2026-12-31, keyboard and gamepad.
+- **Journal on wide screens (2027-01-01):** on 21:9 the backdrop was cut off left and right on the Quests tab, while
+  General Stats and System filled the screen. The list installs Vel'dun's "expanded" backdrop (`Veldun fomod files`,
+  `quest_journal_BG.swf`, 2000 px wide on the 1280 px stage). Vel'dun's journal draws it whole; Quest Journal Overhaul's
+  page showed it through masks that ended at the stage's edge. None of the Vel'dun Zenderal patches (16x9, 21x9, 32x9), nor
+  Aspect Layout, has a journal file, so nothing there needed changing. Fixed in enderal-mods' `07-build-veldun.py`;
+  `questjournal.swf` in Patch Collection wins over the Nexus one, so **Patch Collection needs the rebuilt file** whatever
+  version of the Nexus patch is installed, and `tools/05` now fails on a page with the old masks. Previewed in Ruffle
+  with the list's own files: 21:9 full, 16:9 pixel-identical. At 32:9 about 280 px (of 2560) stay uncovered on each
+  side on **all three** tabs, because Vel'dun's picture ends there. Not yet seen in game on a wide screen.
 - **Curator's brief (2026-11-20):** a thieves' guild in Ark's Undercity with repeatable (radiant) jobs, a
   Nobleman Benefactor who introduces the player and later betrays the guild to the city guard, a hideout bar with a
   guarded private booth, five job types, a purge after 20 jobs, a hunt for the Benefactor and a pardon quest. Fully

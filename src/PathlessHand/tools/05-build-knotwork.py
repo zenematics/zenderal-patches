@@ -12,7 +12,8 @@ patch (enderal-mods' src/QuestJournalOverhaul/tools/07). That page stores where 
 built, and knows only a shorter placeholder on 46: the hand would sit 27 px too far left, its arrow cut off. So the
 page is built again here from the journal movie above. The Misc Objectives screen also moves from Q and X, which
 open Wheeler over the journal in Zenderal (curator, 2026-12-31), to N and the left stick click. Nothing else in the page
-may differ. It
+may differ. The
+backdrop must reach past 16:9 (enderal-mods' 07 since 2027-01-01), and the build fails if it does not. It
 is an overwrite: that patch stays as its Nexus download.
 
 Source: art/knotwork-veldun.svg (gitignored: its arrow and right end are Vel'dun's art, by Nithog; keep a copy)
@@ -80,6 +81,9 @@ def build_page(ek, enderal, journal, out):
         a, b = (page_script(ek, cfg, f, pathlib.Path(tmp) / n) for f, n in ((stock, "a"), (out / stock.name, "b")))
     if a.keys() != b.keys() or any(len(a[k]) != len(b[k]) for k in a):
         ek.die(f"the scripts differ from {stock} by more than positions: re-run QJO's 07?")
+    # Vel'dun's "expanded" backdrop must reach past the 1280 px stage, or screens wider than 16:9 see it cut off
+    if sum("var strips = [[-" in line for lines in b.values() for line in lines) != 1:
+        ek.die("the page cuts the backdrop at the stage's edge: update enderal-mods and re-run QJO's 07")
     diff = [(k, x, y) for k in a for x, y in zip(a[k], b[k], strict=True) if x != y]
     keys = [d for d in diff if "details.code ==" in d[1] or "showMiscButton" in d[1]]
     rest = [d for d in diff if d not in keys]
