@@ -26,6 +26,9 @@
 - **Generated navmesh: the parent cell is written `Y, X` in Spriggit's YAML (NAVM and NAVI entries), and every NAVM
   needs a NAVI entry.** X, Y crashed every save load far from the new worldspace; a missing NAVI crashed at boot.
   → [`workspace/spriggit.md`](spriggit.md)
+- **Navmesh triangles are counter-clockwise seen from above** (positive signed x/y area). Edge links and connectivity
+  checks pass either way, so assert it: the Penny Ring's room shipped 208 flipped ones.
+  → [`patches/PathlessHand.md`](../patches/PathlessHand.md#the-ring-rooms-navmesh-was-wound-backwards-2027-01-01)
 - **Skipping to a main-quest point = find Enderal's own `SetStage`**, don't re-author the transition.
   → [`patches/SkipPrologue.md`](../patches/SkipPrologue.md)
 - **A save keeps every `Auto` property's value**: a rebuilt plugin pointing a property at a different form changes

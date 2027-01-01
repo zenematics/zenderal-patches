@@ -4,6 +4,9 @@ shared vertices, remap door triangles and rebuild the navmesh grid. Used by ring
 Rules checked on SureAI's False Dog navmesh (tools/ringroom.py asserts them on every build):
   - two triangles are neighbours exactly when they share two vertex indices (the stored EdgeLink_* equal that);
     Spriggit leaves out a link of 0;
+  - every triangle is wound counter-clockwise seen from above (positive signed x/y area), so two neighbours walk their
+    shared edge in opposite directions. Until 2027-01-01 triangle() did the reverse (the rule here was written down
+    backwards) and the Creation Kit's check called all 208 triangles of the Penny Ring's room flipped;
   - the grid (NavmeshGrid) is NavmeshGridDivisor^2 cells over the vertices' x/y bounds, row by row from Min, each a
     uint32 count + uint16 triangle indices. We list the triangles whose x/y bounds touch the cell (Fog Wood's rule): on
     the False Dog's mesh that is a superset of SureAI's lists (8 extra entries in 16 cells, none missing), safe for a
@@ -65,6 +68,15 @@ class Nav:
                 out[t1][e1], out[t2][e2] = t2, t1
         return out
 
+    def area2(self, t):
+        """Twice a triangle's signed x/y area: positive = counter-clockwise from above, as every walkable one must be."""
+        pa, pb, pc = (self.verts[k] for k in t['v'])
+        return (pb[0] - pa[0]) * (pc[1] - pa[1]) - (pc[0] - pa[0]) * (pb[1] - pa[1])
+
+    def flipped(self):
+        """Indices of the triangles wound the wrong way round."""
+        return [ti for ti, t in enumerate(self.tris) if self.area2(t) < 0]
+
     def grid(self):
         xs = [v[0] for v in self.verts]
         ys = [v[1] for v in self.verts]
@@ -112,11 +124,10 @@ class Nav:
         return len(self.verts) - 1
 
     def triangle(self, a, b, c):
-        """A new triangle, wound like SureAI's (clockwise seen from above, i.e. negative signed area)."""
-        pa, pb, pc = self.verts[a], self.verts[b], self.verts[c]
-        area = (pb[0] - pa[0]) * (pc[1] - pa[1]) - (pc[0] - pa[0]) * (pb[1] - pa[1])
+        """A new triangle, wound like SureAI's (counter-clockwise seen from above, i.e. positive signed area)."""
+        area = self.area2(dict(v=[a, b, c]))
         assert abs(area) > 1e-6, ('degenerate triangle', a, b, c)
-        if area > 0:
+        if area < 0:
             b, c = c, b
         self.tris.append(dict(v=[a, b, c], links=[-1, -1, -1], rest=['      Flags:', '      - Found']))
         return len(self.tris) - 1
@@ -159,10 +170,11 @@ def cells(raw, d):
 
 
 def self_check(text):
-    """Assert the two rules on SureAI's own navmesh before we rely on them."""
+    """Assert the three rules on SureAI's own navmesh before we rely on them."""
     n = Nav(text)
     stored = [t['links'] for t in n.tris]
     assert stored == n.shared_vertex_links(), 'stored edge links differ from the shared-vertex rule'
+    assert not n.flipped(), ('SureAI triangles wound clockwise', n.flipped())
     mine, theirs = cells(n.grid()[4], n.divisor), cells(n.stored_grid(), n.divisor)
     assert all(set(a) <= set(b) for a, b in zip(theirs, mine)), "the grid rule misses some of SureAI's entries"
     return n

@@ -223,6 +223,7 @@ def rebuild_navmesh(text):
             added.append(n.triangle(L[i], R[j], R[j + 1]))
             j += 1
     n.relink()
+    assert not n.flipped(), ('triangles wound the wrong way round', n.flipped())
     # every new triangle reachable from SureAI's mesh, and the ring's top from the floor
     seen, todo = {0}, [0]
     while todo:
