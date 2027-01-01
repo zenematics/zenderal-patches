@@ -10,6 +10,9 @@
 
 No resolution/HUD preset to pick: at SKSE load writes `SSEDisplayTweaks_custom.ini` with the primary monitor's resolution and copies Vel'dun's 16x9/21x9/32x9 HUD layout into place (only when the shape changes, so in-game HUD edits stick). Replaces the 8 `Zenderal - Resolution …` presets and the 3 Vel'dun aspect patches (keep those disabled); must outrank Zenderal - Settings, Vel'dun UI and Casting Bar. Rerun `tools/01` then `tools/02` (fits the list's wallpaper to the 16x9 menu mesh) then `tools/03` (the list's main-menu logo: `assets/startmenu_logo.webp` rebuilt into Vel'dun's `startmenu_logo.swf`, same box as the old orb logo; 2026-11-06, unverified in game) after a Vel'dun patch update. Verified in game (3360x1440; 16x9 menu at 1920x1080). 1.1.0: never writes a file listed in `SKSE/Plugins/ZenAspectLayout_Skip.txt`, which only the curator's unshipped Zen's Ultrawide carries (MO2's VFS made it overwrite that mod). 1.2.0: re-copies active files that still hold another layout's copy (a Wabbajack update resets them but keeps the player's `applied.txt` in overwrite: 16:9 players got the 21x9 menu). **1.3.0 (2026-11-09): marks the game per-monitor DPI-aware** (`DpiAware = 1`): `SkyrimSE.exe` declares none, so above 100% Windows scaling (4K default 150%) the window was stretched (zoomed/cut-off picture, DLSS/FG wrong size; a 4K player's report). Replaces the docs' manual *Override high DPI scaling → Application* step; logs the Windows scale. Works after Desktop Splash Screen's window exists (tested). Unverified in game, 150% untested
 
+**Before every Wabbajack compile run `tools/01 … --check`:** it fails if an in-game MCM change has edited the shipped
+active files, which strands updating players of other screen shapes on the curator's HUD (see *2027-01-01*).
+
 - **Source:** `src/AspectLayout/` — `_ZenAspectLayout.dll` (CommonLibSSE-NG, `build.cmd`, compiled DLL committed),
   `ZenAspectLayout.ini`, and `tools/01-build-layout-sets.py`, which generates the layout sets
 - **Ships:** MO2 mod `Zenderal - Aspect Layout`: the DLL + ini, Vel'dun's three HUD layouts under
@@ -177,3 +180,19 @@ next launch re-applies the screen's layout. Unverified in game.
 whatever Vel'dun's three patches say. Today: `MCM/Settings/TrueHUD.ini` `uBossBarMaxCount = 5` (curator: up to 5
 TrueHUD boss bars; Vel'dun ships 1). `01-build-layout-sets.py --overrides-only` applies them to the built mod in
 place without rebuilding it (done 2026-12-09, all four copies). Unverified in game.
+
+## Edited active TrueHUD.ini shipped (2027-01-01)
+
+A 16:9 player on Discord had the 21:9 HUD, partly off screen. The active `MCM/Settings/TrueHUD.ini` (last written
+2026-12-09, so in the 1.0.0 compile of 2026-12-30) held the curator's in-game info bar change, so it matched no layout set. On an update the
+player's `applied.txt` already says `16x9`, and 1.2.0 takes a file that matches no set for the player's own edit: the
+21:9 widget positions stayed (`fPlayerWidgetHealthX` -0.128 instead of 0.035). Fresh installs have no `applied.txt` and
+get every file. That this is the reporter's case is inferred; their log was not seen.
+
+- **Fix:** the curator's values (`uInfoBarDisplayTeammates`, `uInfoBarDisplayHostiles`, `uInfoBarDisplayOthers` = 0) are
+  now `INI_OVERRIDES`, in all three sets, and the active file is the 21x9 set's copy again. Players stuck on 1.0.0 are
+  re-copied by the DLL after the next list update. Old copies: `E:/Zenderal-backups/2027-01-01-aspect-layout-truehud/`.
+- **Guard:** `01-build-layout-sets.py --check` (passes now, failed before the fix).
+- **Player workaround:** delete `overwrite/SKSE/Plugins/ZenAspectLayout/applied.txt`.
+
+Unverified in game.

@@ -17,6 +17,7 @@ Everything is generated from the user's install (Vel'dun's work, Bethesda/SureAI
 committed but this script.
 
 Usage: python 01-build-layout-sets.py [<MO2 root>] [<profile>]      (defaults E:/Zenderal, Ultra)
+       python 01-build-layout-sets.py --overrides-only | --check    (built mod in place | verify it before a compile)
 """
 import hashlib
 import os
@@ -38,11 +39,15 @@ SETS = os.path.join("SKSE", "Plugins", "ZenAspectLayout")
 # Settings the list wants whatever Vel'dun's patches say, applied to every copy of the file this writes
 # (static, per-layout and active). Key = lower-case real path; value = {ini key: value}.
 # uBossBarMaxCount: TrueHUD shows up to 5 boss bars (curator 2026-12-09; Vel'dun ships 1).
-INI_OVERRIDES = {"mcm/settings/truehud.ini": {"uBossBarMaxCount": "5"}}
+# uInfoBarDisplay*: no floating info bars over teammates, hostiles or others (curator 2027-01-01; Vel'dun ships 1/2).
+INI_OVERRIDES = {"mcm/settings/truehud.ini": {"uBossBarMaxCount": "5", "uInfoBarDisplayTeammates": "0",
+                                              "uInfoBarDisplayHostiles": "0", "uInfoBarDisplayOthers": "0"}}
+# Keys Vel'dun's files may lack: added right after this key instead of failing.
+INSERT_AFTER = {"uInfoBarDisplayOthers": "uInfoBarDisplayIndicator"}
 
 
 def apply_overrides(path, low):
-    """Set INI_OVERRIDES[low]'s keys in the file at path, keeping its line endings; asserts each key was found."""
+    """Set INI_OVERRIDES[low]'s keys in the file at path, keeping its line endings; asserts each key was found (or added)."""
     want = INI_OVERRIDES.get(low)
     if not want or not os.path.isfile(path):
         return
@@ -55,6 +60,11 @@ def apply_overrides(path, low):
                 sep = " = " if " = " in l else "="
                 lines[i] = key + sep + val + cr
                 hits += 1
+        if hits == 0 and key in INSERT_AFTER:
+            at = [i for i, l in enumerate(lines) if l.split("=", 1)[0].strip().lower() == INSERT_AFTER[key].lower()]
+            if len(at) == 1:
+                lines.insert(at[0] + 1, key + " = " + val + ("\r" if lines[at[0]].endswith("\r") else ""))
+                hits = 1
         if hits == 0:
             raise SystemExit(f"{path}: {key} not found")
     open(path, "wb").write("\n".join(lines).encode("utf-8"))
@@ -62,6 +72,25 @@ def apply_overrides(path, low):
 
 def md5(p):
     return hashlib.md5(open(p, "rb").read()).hexdigest()
+
+
+def check_active(out):
+    """Fail unless every active file is byte-identical to its copy in ONE layout set. The DLL takes any other file for
+    a player's own edit and never replaces it, so an updating player of another screen shape would be stuck with it."""
+    sets = {k: files_of(os.path.join(out, SETS, k)) for k in LAYOUTS}
+    active = files_of(out)
+    bad = {k: [] for k in LAYOUTS}
+    for k, s in sets.items():
+        for low, (real, path) in s.items():
+            if low == "manifest.txt":
+                continue
+            if low not in active or md5(active[low][1]) != md5(path):
+                bad[k].append(real)
+    for k, b in bad.items():
+        if not b:
+            print(f"OK: the active files are exactly the {k} set")
+            return
+    raise SystemExit("ACTIVE FILES MATCH NO LAYOUT SET, do not ship: " + str(min(bad.values(), key=len)))
 
 
 def files_of(root):
@@ -188,7 +217,9 @@ def main():
 
 
 if __name__ == "__main__":
-    if "--overrides-only" in sys.argv:
+    if "--check" in sys.argv:       # before every Wabbajack compile
+        check_active(os.path.join(MO2 if not MO2.startswith("--") else "E:/Zenderal", "mods", OUT_MOD))
+    elif "--overrides-only" in sys.argv:
         # apply INI_OVERRIDES to the already built mod: the active copy and each layout set's copy
         out = os.path.join(MO2 if not MO2.startswith("--") else "E:/Zenderal", "mods", "Zenderal - Aspect Layout")
         for low in INI_OVERRIDES:
