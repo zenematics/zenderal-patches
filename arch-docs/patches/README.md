@@ -180,6 +180,7 @@ summary* at the top of each doc is the short version, the rest is mechanism, his
 | [`HWYAMusketFix`](HWYAMusketFix.md) | Hit Where You Aim no longer points muskets straight up | `Zenderal - HWYA Musket Fix.esp` | none |
 | [`SpellAimTrace`](SpellAimTrace.md) | **Testing tool**: player projectile launch and impact | `ZenSpellAimTrace.dll` | none |
 | [`CastingBarAE`](CastingBarAE.md) | Casting Bar rebuilt for 1.7.104 | `CastingBar.dll` | none |
+| [`PerformanceProfile`](PerformanceProfile.md) | Performance MO2 profile for 8 GB cards at 1080p (beta, ships after 1.0.1) | generated profile + `Zenderal - Performance Settings` (not committed) | none |
 | [`AspectLayout`](AspectLayout.md) | Resolution, HUD aspect layout, main menu and DPI set automatically | `_ZenAspectLayout.dll` + ini + generated layout sets (not committed) | none |
 | [`SilvergroveStoneWalls`](SilvergroveStoneWalls.md) | Desert-town stone walls retextured | generated meshes + textures (not committed) | none |
 | [`SPRPBRTweaks`](SPRPBRTweaks.md) | Duenenhaim PBR parallax reduced | 8 generated PGPatcher JSONs (not committed) | none |
