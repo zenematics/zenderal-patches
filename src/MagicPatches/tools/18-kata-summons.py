@@ -20,6 +20,11 @@ script) while the Spell Package's own Lost One and Spirit lines sat unused: EGO'
      ~110-120 (Ghostly Black Bear 110, Panda 112, Elementals I 118-131), Expert ~165-190 (Elemental Wolf 150, Ghostly
      Vatyr 185, Oorbaya I 190), Master ~260 (Oorbaya II); no native Novice summon (Magic Package Horse was 40). Costs
      climb by rank within a tier (COST). EGO's Ghostly summons are not touched. Durations stay Kata's 180 s.
+  5. Gives all twelve effects the MinimumSkillLevel of their tier (0/25/50/75/100). Kata has 100 on every one, so the
+     game showed even Lost One I as a Master spell. EGO's Kata patch already does this for the Ghostly summons.
+  6. The Apprentice tomes (Lost One III, Spirit III) enter loot list A at level 5, like the Apprentice Apocalypse sublists
+     there, not 1: the list feeds the backpack loot in Jespar's camp chest, so a level 1 character could get them
+     (2027-01-01).
 Summon Demon I-V stays out (curator).
 
 Sources: the load-order winner in reference/mods/KataEGOPatch (if EGO's Kata patch overrides it) else KataPUMB; the
@@ -65,6 +70,9 @@ SUMMONS = [
 COST = {'002E78': 40,  '002E7A': 45,  '002E7C': 75,  '002E7E': 115, '002E80': 175, '002E82': 260,   # 75 75 88 110 180 230
         '002E88': 75,  '002E8A': 110, '002E8C': 120, '002E8E': 165, '002E92': 240, '002E94': 270}  # 79 96 106 118 168 210
 
+SKILL_OF_TIER = {'Novice': 0, 'Apprentice': 25, 'Adept': 50, 'Expert': 75, 'Master': 100}
+LOOT_LEVEL = {f'006170:{KSP}': 5, f'006171:{KSP}': 5}  # the Apprentice tomes; every other one: level 1
+
 ENTRY = re.compile(r'^- Data:\r?\n(?:  +.*\r?\n)+', re.M)
 
 
@@ -104,21 +112,23 @@ for sp, tome, now, want, tome_fix, reschool in SUMMONS:
     t = read(p)
     if want:
         t = sub1(rf'^(  Value: ){re.escape(q(now))}(?=\r?$)', r'\g<1>' + q(want).replace('\\', r'\\'), t, sp)
+    eff = re.search(r'^- BaseEffect: ([0-9A-F]{6}):' + re.escape(KSP), t, re.M).group(1)
+    m = winner('MagicEffects', eff)
+    mt = read(m)
     perk = re.search(r'^HalfCostPerk: ([0-9A-F]{6}):Skyrim\.esm\r?$', t, re.M).group(1)
     if reschool:
         assert perk in ILL_TO_CONJ, (sp, perk)
         perk = ILL_TO_CONJ[perk]
         t = sub1(r'^HalfCostPerk: [0-9A-F]{6}(?=:Skyrim\.esm\r?$)', f'HalfCostPerk: {perk}', t, sp)
-        eff = re.search(r'^- BaseEffect: ([0-9A-F]{6}):' + re.escape(KSP), t, re.M).group(1)
-        m = winner('MagicEffects', eff)
-        mt = read(m)
         mt = sub1(r'^MagicSkill: Illusion(?=\r?$)', 'MagicSkill: Conjuration', mt, eff)
         mt = sub1(r'^- 1076F2:Skyrim\.esm(?=\r?$)', '- 1076F4:Skyrim.esm', mt, eff)
-        write('MagicEffects', m, mt)
     t = sub1(r'^BaseCost: \d+(?=\r?$)', f'BaseCost: {COST[sp]}', t, sp)
     assert re.search(r'^- ManualCostCalc\r?$', t, re.M), sp
     write('Spells', p, t)
     tier = TIER_OF_PERK[perk]
+    skill = SKILL_OF_TIER[tier]  # Spriggit leaves a 0 out of the YAML
+    write('MagicEffects', m, sub1(r'^MinimumSkillLevel: 100\r?\n', f'MinimumSkillLevel: {skill}\r\n' if skill else '',
+                                  mt, eff))
     b = winner('Books', tome)
     bt = read(b)
     if reschool:
@@ -131,13 +141,13 @@ for sp, tome, now, want, tome_fix, reschool in SUMMONS:
     print(f'{sp} {want or now}: {tier}, cost {COST[sp]} -> list {LIST_OF_TIER[tier]}' + ('  (Psionics -> Entropy)' if reschool else ''))
 
 
-def append(path_in, out_folder, tomes, level):
+def append(path_in, out_folder, tomes, level, levels={}):
     t = read(path_in)
     refs = [re.search(r'Reference: (.+?)\r?$', m.group(0), re.M).group(1) for m in ENTRY.finditer(t)]
     assert not set(tomes) & set(refs), f'{os.path.basename(path_in)} already has these tomes: rerun 04 and 16 first'
     nl = '\r\n' if '\r\n' in t else '\n'
     last = list(ENTRY.finditer(t))[-1]
-    t = t[:last.end()] + ''.join(f'- Data:{nl}    Level: {level}{nl}    Reference: {fk}{nl}    Count: 1{nl}'
+    t = t[:last.end()] + ''.join(f'- Data:{nl}    Level: {levels.get(fk, level)}{nl}    Reference: {fk}{nl}    Count: 1{nl}'
                                  for fk in tomes) + t[last.end():]
     assert len(ENTRY.findall(t)) == len(refs) + len(tomes)
     write(out_folder, path_in, t)
@@ -153,4 +163,4 @@ for k, tomes in add.items():
            'LeveledItems', tomes, level)
     loot = glob.glob(os.path.join(ESP, 'LeveledItems', f'* - {LOOT[k]}_Skyrim.esm.yaml'))
     assert len(loot) == 1, (k, loot)
-    append(loot[0], 'LeveledItems', tomes, 1)
+    append(loot[0], 'LeveledItems', tomes, 1, LOOT_LEVEL)
