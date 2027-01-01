@@ -20,6 +20,10 @@ script) while the Spell Package's own Lost One and Spirit lines sat unused: EGO'
      ~110-120 (Ghostly Black Bear 110, Panda 112, Elementals I 118-131), Expert ~165-190 (Elemental Wolf 150, Ghostly
      Vatyr 185, Oorbaya I 190), Master ~260 (Oorbaya II); no native Novice summon (Magic Package Horse was 40). Costs
      climb by rank within a tier (COST). EGO's Ghostly summons are not touched. Durations stay Kata's 180 s.
+  5. Gives the six Lost One effects the MinimumSkillLevel of their tier (0/0/25/50/75/100). Kata has 100 on all six, so
+     the game showed even Rank I as a Master spell.
+  6. Lost One III (Apprentice) enters loot list A at level 5, like the Apprentice Apocalypse sublists there, not 1: the
+     list feeds the backpack loot in Jespar's camp chest, so a level 1 character could get it (2027-01-01).
 Summon Demon I-V stays out (curator).
 
 Sources: the load-order winner in reference/mods/KataEGOPatch (if EGO's Kata patch overrides it) else KataPUMB; the
@@ -64,6 +68,10 @@ SUMMONS = [
 # spell hex -> BaseCost (Kata's in the comment)
 COST = {'002E78': 40,  '002E7A': 45,  '002E7C': 75,  '002E7E': 115, '002E80': 175, '002E82': 260,   # 75 75 88 110 180 230
         '002E88': 75,  '002E8A': 110, '002E8C': 120, '002E8E': 165, '002E92': 240, '002E94': 270}  # 79 96 106 118 168 210
+
+SKILL_OF_TIER = {'Novice': 0, 'Apprentice': 25, 'Adept': 50, 'Expert': 75, 'Master': 100}
+LOST_ONES = {'002E78', '002E7A', '002E7C', '002E7E', '002E80', '002E82'}
+LOOT_LEVEL = {f'006170:{KSP}': 5}  # every other tome: level 1
 
 ENTRY = re.compile(r'^- Data:\r?\n(?:  +.*\r?\n)+', re.M)
 
@@ -119,6 +127,13 @@ for sp, tome, now, want, tome_fix, reschool in SUMMONS:
     assert re.search(r'^- ManualCostCalc\r?$', t, re.M), sp
     write('Spells', p, t)
     tier = TIER_OF_PERK[perk]
+    if sp in LOST_ONES:
+        eff = re.search(r'^- BaseEffect: ([0-9A-F]{6}):' + re.escape(KSP), t, re.M).group(1)
+        m = winner('MagicEffects', eff)
+        # Spriggit leaves a 0 out of the YAML
+        skill = SKILL_OF_TIER[tier]
+        write('MagicEffects', m, sub1(r'^MinimumSkillLevel: 100\r?\n', f'MinimumSkillLevel: {skill}\r\n' if skill else '',
+                                      read(m), eff))
     b = winner('Books', tome)
     bt = read(b)
     if reschool:
@@ -131,13 +146,13 @@ for sp, tome, now, want, tome_fix, reschool in SUMMONS:
     print(f'{sp} {want or now}: {tier}, cost {COST[sp]} -> list {LIST_OF_TIER[tier]}' + ('  (Psionics -> Entropy)' if reschool else ''))
 
 
-def append(path_in, out_folder, tomes, level):
+def append(path_in, out_folder, tomes, level, levels={}):
     t = read(path_in)
     refs = [re.search(r'Reference: (.+?)\r?$', m.group(0), re.M).group(1) for m in ENTRY.finditer(t)]
     assert not set(tomes) & set(refs), f'{os.path.basename(path_in)} already has these tomes: rerun 04 and 16 first'
     nl = '\r\n' if '\r\n' in t else '\n'
     last = list(ENTRY.finditer(t))[-1]
-    t = t[:last.end()] + ''.join(f'- Data:{nl}    Level: {level}{nl}    Reference: {fk}{nl}    Count: 1{nl}'
+    t = t[:last.end()] + ''.join(f'- Data:{nl}    Level: {levels.get(fk, level)}{nl}    Reference: {fk}{nl}    Count: 1{nl}'
                                  for fk in tomes) + t[last.end():]
     assert len(ENTRY.findall(t)) == len(refs) + len(tomes)
     write(out_folder, path_in, t)
@@ -153,4 +168,4 @@ for k, tomes in add.items():
            'LeveledItems', tomes, level)
     loot = glob.glob(os.path.join(ESP, 'LeveledItems', f'* - {LOOT[k]}_Skyrim.esm.yaml'))
     assert len(loot) == 1, (k, loot)
-    append(loot[0], 'LeveledItems', tomes, 1)
+    append(loot[0], 'LeveledItems', tomes, 1, LOOT_LEVEL)
