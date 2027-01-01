@@ -24,7 +24,7 @@ Flags:
 BaseCost: 15
 MagicSkill: Conjuration
 CastingLight: 07331B:Skyrim.esm
-MinimumSkillLevel: 100
+MinimumSkillLevel: 50
 SpellmakingCastingTime: 0.5
 Archetype:
   MutagenObjectType: MagicEffectSummonCreatureArchetype

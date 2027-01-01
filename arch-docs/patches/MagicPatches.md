@@ -606,7 +606,7 @@ Spirit summons is EGO-balanced; the Ghostly ones are.
 - **Spell Package summons in** (`tools/18-kata-summons.py`, runs after 17): Lost One I–VI and Spirit III–IX, sold the
   way EGO sells the Ghostly ones: EGO's **Forbidden** trader lists (Sister Envy, the four Shrouded Mages, the Riverville
   wild mage; Entropy is forbidden magic) and the loot lists, by tier: Novice/Apprentice → A, Adept → B, Expert → C,
-  Master → D (EGO's own split). Forbidden A–C entries at level 1, D at 15, loot at 1 (Lost One III at 5 since
+  Master → D (EGO's own split). Forbidden A–C entries at level 1, D at 15, loot at 1 (Lost One III and Spirit III at 5 since
   2027-01-01, below). Magic Patches now **owns** the four
   `_00E_FS_Forbidden_TraderSpellBooks_A–D` lists (EGO's Kata patch's records + these entries).
 - **Spirit summons Psionics → Entropy**, as EGO did for the Ghostly ones: half-cost perk Illusion tier → Conjuration
@@ -640,19 +640,20 @@ Spirit summons is EGO-balanced; the Ghostly ones are.
 Every source record is the current load-order winner (EGO's Kata patch's copy, else the Spell Package's). Not tested
 in game.
 
-### Lost One tiers and the camp chest (2027-01-01)
+### Summon tiers and the camp chest (2027-01-01)
 
 Report: a "Master" Summon Lost One (Rank III) tome in the starting chest at Jespar's camp. Two causes:
 
 - **Shown as Master:** Kata's six Lost One effects (`002E65`–`002E6A`) all have `MinimumSkillLevel` 100, which is where
-  the game reads the tier from. Step 18 now overrides them with their real tier: 0 / 0 / 25 / 50 / 75 / 100.
-  **Kata's nine Spirit effects (`002E5C`–`002E64`) have the same fault and are not fixed.**
+  the game reads the tier from. Step 18 now overrides them with their real tier: 0 / 0 / 25 / 50 / 75 / 100. Same fault
+  and fix on Spirit III–VI (25 / 50 / 50 / 75); VIII and IX really are Master. EGO's Kata patch already
+  corrects Spirit I, II and VII.
 - **In the chest:** Juno's chest rolls `01E_RucksackLoot 09059C` four times → `_00E_SpellBooksLootA 13798C` → our level 1
-  entry for the tome (about 1 in 600 per new game). The entry is now level 5, like the Apprentice Apocalypse sublists.
-  Spirit III (Pus Beetle, also Apprentice) is still level 1 there. The Forbidden trader list still has Lost One III at 1.
+  entry for the tome (about 1 in 600 per new game). The entry is now level 5, like the Apprentice Apocalypse sublists,
+  and so is Spirit III (Pus Beetle, also Apprentice). The Forbidden trader list keeps both at 1.
 
 **Step 18 cannot be rerun alone in place:** it stops on loot lists that already have its tomes, and it would undo later
-steps (tome prices, merchants). These seven records came from running it on a scratch copy with its loot entries taken
+steps (tome prices, merchants). These records came from running it on a scratch copy with its loot entries taken
 out. Not tested in game.
 
 ## Healing Aura and Stable Spellwork vs food and potions (2026-12-06)
