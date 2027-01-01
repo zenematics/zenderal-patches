@@ -10,6 +10,8 @@
 
 Loop's pistol anims re-ranked above Goetia Enchanted Staves (unconditional 68000) and Smooth Moveset; matches the 8 pistols by form; ships rotated pistol meshes the Flintlock Overhaul's FirstPersonModel statics point at — the static is the equipped model in 3rd person too (right hand: mirrored clips, `tools/mirror_hkx.py`, which moves scale tracks to the partner bone since 2026-11-02: before, Loop's 0.852 right-hand scale sat on the right-hand gun)
 
+**Pistol shaders repaired (2027-01-01, `tools/pistol_shader.py`), unverified in game:** see *Yellow-green Flintlock Pistol* at the end.
+
 - **Source:** `src/LoopPistolAnims/`
 - **Ships:** *(no plugin — OAR mod, MO2 mod `Zenderal - Loop Pistol Animations`)*
 - **FormID block:** _(none)_
@@ -157,3 +159,25 @@ changed (`stfmagicright_*`, `staffright_idle` ×2, `staffmagicright_run/walkarm`
 Collection's copy (byte-identical to the standalone mod before) replaced; the old one is in
 `E:/Zenderal-backups/2026-11-02-loop-pistol-right-hand-scale`. Loop's own `magcast_walkbackward` scales both hands and
 stays so. Unverified in game.
+
+## Yellow-green Flintlock Pistol (2027-01-01)
+
+**Report:** a player's Flintlock Pistol (`PMFlintlockPistool02`, `LowPolyFP/Pistool02.nif`) was drawn solid bright
+yellow-green in first person. Not known whether other PCs show it.
+
+**Fault in the meshes [verified from files]:** the pack's `Pistool` and `Pistool02`-`04` are Environment Map shaders
+(type 1, scale 2.0) with a flat 2D texture (`*_metallicroughness.dds`, `flintlock_pistols_metallic.dds`) in the cubemap
+slot. Bottled Shaders' `Lighting.hlsl` declares that slot `TextureCube`, so the read is undefined and can differ per
+GPU/driver. All the pistols' textures are ordinary greys and browns. That this fault is what made the gun yellow is
+**inferred**: the player has to confirm it.
+
+**Fix:** `tools/pistol_shader.py` makes them plain type 0 (flag and trailing env-scale float removed, slots 4-5 emptied),
+as the pack's dueling pistols already are. A real cubemap would chrome the stock, as there is no usable metal mask. It also
+repairs `FlintlockPistol03`'s normal map path (`textures\extures\`). Applied to:
+
+- the rotated copies (`tools/02`, which now writes to Patch Collection);
+- the five repaired meshes, unrotated, at their original `meshes\PowderMagePack\weapons\` paths in Patch Collection
+  (dropped pistols use those);
+- the 8 ramrod props that copy these shaders (`src/PistolRamrodReload/tools/02`).
+
+Backup: `E:/Zenderal-backups/2027-01-01-pistol-shader/`. Players get it with the next Patch Collection zip.

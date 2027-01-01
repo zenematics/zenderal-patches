@@ -42,6 +42,7 @@ def _load(name, path):
 
 PR = _load('pistol_reload', os.path.join(HERE, '01-build-pistol-reload.py'))
 PROPS = _load('ramrod_props', os.path.join(ROOT, 'src', 'FlintlockOverhaul', 'tools', '11-build-ramrod-props.py'))
+SHADER = _load('pistol_shader', os.path.join(ROOT, 'src', 'LoopPistolAnims', 'tools', 'pistol_shader.py'))
 ADS = PR.ADS
 NifFile = PROPS.NifFile
 
@@ -207,6 +208,9 @@ def main():
                                    (-(length - HEAD_LENGTH), HEAD_RADIUS), (-length, HEAD_RADIUS)], PROPS.SEGMENTS)
             rel = '%s\\%s.nif' % (MESH_DIR, stem)
             PROPS.write_prop(os.path.join(out_mod, 'meshes', *rel.split('\\')), stem, v, n, t, uv, nif, src, prn=prn)
+            with open(os.path.join(out_mod, 'meshes', *rel.split('\\')), 'rb+') as fh:   # the pistol's shader, repaired
+                fixed, _ = SHADER.fix(fh.read())
+                fh.seek(0); fh.write(fixed); fh.truncate()
             records.append((edid, local_id, rel))
             lengths.append(length)
         print('%-20s rods %.1f / %.1f units (left / right hand), shaded like %s (uv %.3f, %.3f): %s'

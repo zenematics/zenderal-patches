@@ -7,20 +7,26 @@ staff meshes: the GRIP runs along +Y and the barrel slants 20-30 degrees toward 
 gun points off to the side. Each copy rotates its one NiTriShape about
 Z by the angle that lays its barrel on Loop's (fitted from side-view overlays; barrel line and the grip at
 the hand both land on Loop's). Only the NiTriShape's 52-byte transform changes; geometry, shader and
-collision are byte-identical (collision stays unrotated, so a dropped pistol's physics shape is off by the
+collision are byte-identical before the shader repair below (collision stays unrotated, so a dropped pistol's physics shape is off by the
 same angle).
 
 First person keeps the originals: the WEAP FirstPersonModel statics point at the same files and first person
 plays vanilla staff clips. The Flintlock Overhaul's WEAP overrides point Model at these copies
 (src/FlintlockOverhaul/tools/01-build-damage.py, LOOP_MODELS).
 
-Copies are Gentleman's assets, never committed. Written into the `Zenderal - Loop Pistol Animations` MO2 mod.
+Copies are Gentleman's assets, never committed. Written into the `Zenderal - Patch Collection` MO2 mod.
+
+Every copy's shader goes through pistol_shader.fix (2027-01-01). A source mesh it has to repair is also written,
+unrotated, over its own path (meshes/PowderMagePack/...): the WEAP Model (dropped pistol) still points there.
 
 Usage:  python 02-build-pistol-meshes.py [<mods dir>]     (default E:/Zenderal/mods)
 """
 import os, sys, math, struct, hashlib
 
-MOD = 'Zenderal - Loop Pistol Animations'
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pistol_shader
+
+MOD = 'Zenderal - Patch Collection'
 SOURCE_MOD = "A Gentleman's Flintlock Armoury - Special Edition"
 SRC_DIR = ['meshes', 'PowderMagePack', 'weapons']
 OUT_DIR = ['meshes', 'Zenderal', 'LoopPistols']
@@ -106,10 +112,16 @@ def main():
         out = rotate_shape(b, shapes[0], deg, DROP)
         if len(out) != len(b):
             raise SystemExit(f'{rel}: size changed')
-        os.makedirs(os.path.dirname(dst), exist_ok=True)
-        with open(dst, 'wb') as fh:
-            fh.write(out)
-        print(f'{hashlib.sha1(out).hexdigest()[:12]}  {deg:5.1f} deg  {rel}')
+        out, repaired = pistol_shader.fix(out)
+        world, _ = pistol_shader.fix(b)
+        targets = [(dst, out)]
+        if repaired:
+            targets.append((os.path.join(mods, MOD, *SRC_DIR, *rel.split('/')), world))
+        for path, data in targets:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, 'wb') as fh:
+                fh.write(data)
+        print(f'{hashlib.sha1(out).hexdigest()[:12]}  {deg:5.1f} deg  {rel}  {", ".join(repaired)}')
     print(f'{len(ROTATIONS)} meshes -> {os.path.join(mods, MOD, *OUT_DIR)}')
 
 
