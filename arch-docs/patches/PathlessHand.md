@@ -53,7 +53,7 @@ Curator's request (2026-11-20): thieves' guild *The Pathless Hand* in Ark's Unde
   the quests under Guilds there; its Enderal logo only shows where Knotwork does not choose the piece, and is not
   `PathlessHand` because QJO flickers through every piece on a label it lacks. **A new quest with objectives needs a line
   in both files.** All of it worked in game 2026-12-31, keyboard and gamepad.
-- **Navmesh winding fixed (2027-01-01), not yet deployed or tested in game:** all 208 triangles our generator added for
+- **Navmesh winding fixed and deployed to Patch Collection (2027-01-01), not yet tested in game:** all 208 triangles our generator added for
   the Penny Ring's room were wound clockwise, SureAI's are counter-clockwise (116,975 of 116,975 non-degenerate ones in
   a sample of base Enderal's interiors). `navedit.py` had the rule written down backwards; it now winds them right and
   asserts it. See [the ring room's navmesh](#the-ring-rooms-navmesh-was-wound-backwards-2027-01-01).
