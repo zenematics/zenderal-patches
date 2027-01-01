@@ -654,7 +654,7 @@ Report: a "Master" Summon Lost One (Rank III) tome in the starting chest at Jesp
 
 **Step 18 cannot be rerun alone in place:** it stops on loot lists that already have its tomes, and it would undo later
 steps (tome prices, merchants). These records came from running it on a scratch copy with its loot entries taken
-out. Not tested in game.
+out. Labels confirmed in game 2027-01-01.
 
 ## Healing Aura and Stable Spellwork vs food and potions (2026-12-06)
 
