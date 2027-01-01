@@ -6,7 +6,7 @@ Rules checked on SureAI's False Dog navmesh (tools/ringroom.py asserts them on e
     Spriggit leaves out a link of 0;
   - every triangle is wound counter-clockwise seen from above (positive signed x/y area), so two neighbours walk their
     shared edge in opposite directions. Until 2027-01-01 triangle() did the reverse (the rule here was written down
-    backwards) and the Creation Kit's check called all 208 triangles of the Penny Ring's room flipped;
+    backwards) and ck-agent's diagnose_navmesh called all 208 triangles of the Penny Ring's room flipped;
   - the grid (NavmeshGrid) is NavmeshGridDivisor^2 cells over the vertices' x/y bounds, row by row from Min, each a
     uint32 count + uint16 triangle indices. We list the triangles whose x/y bounds touch the cell (Fog Wood's rule): on
     the False Dog's mesh that is a superset of SureAI's lists (8 extra entries in 16 cells, none missing), safe for a
