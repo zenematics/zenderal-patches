@@ -1634,6 +1634,15 @@ Curator: *"take a look at the interior of the honest penny. Check the navmesh fo
   problems, and the rebuilt plugin differs from the deployed one in the NAVM `0x807` alone.
 - **The full generator was not run** (`reference/base-2.1.4.4` is not on this machine): the committed YAML's mesh was put
   through the corrected `navedit.Nav`, swapping the last two corners of those 208, which is what the generator now emits.
+- **Walked in the Creation Kit (2027-01-01, fixed build, its pathing test at person size):** all complete: landing to the
+  main hall, the kitchen, the table nook, the ring's step and the booth corridor; hall to the deck; floor to the deck;
+  round the ring by the north to the east patron and by the west to the south side; ring to the booth. Flood fill from
+  the landing and from the ring room left nothing in view cut off, and all 18 placed NPCs stand on the mesh. The
+  south-east corner of the ring room is closed by clutter, on purpose: nobody can walk a full circle round the ring.
+- **Two places where the mesh ignores furniture, left alone:** the booth (a route to Halfcrown's side goes straight
+  through her table: the mesh is SureAI's for the empty room; the gap beside the table looks too narrow for a person, so
+  cutting the table out would leave her on an island) and the animal pen in the kitchen, whose fence corner the route
+  from the doors clips (SureAI's own, the same in The False Dog).
 - **What it did in game is not established.** The ring's people had been seen working before the fix.
 - Necromancers' hall, which also uses `navedit.py`, only removes triangles and is right; so is Fog Wood's own mesh.
 - **Opening the Penny in the CK:** use the **Basenderal** list (its CK is set up for Enderal), with this plugin, RAO's and
