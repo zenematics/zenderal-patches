@@ -60,8 +60,10 @@ Curator's request (2026-11-20): thieves' guild *The Pathless Hand* in Ark's Unde
   Aspect Layout, has a journal file, so nothing there needed changing. Fixed in enderal-mods' `07-build-veldun.py`;
   `questjournal.swf` in Patch Collection wins over the Nexus one, so **Patch Collection needs the rebuilt file** whatever
   version of the Nexus patch is installed, and `tools/05` now fails on a page with the old masks. Previewed in Ruffle
-  with the list's own files: 21:9 full, 16:9 pixel-identical. At 32:9 about 280 px (of 2560) stay uncovered on each
-  side on **all three** tabs, because Vel'dun's picture ends there. Not yet seen in game on a wide screen.
+  with the list's own files: 21:9 and 32:9 full, 16:9 unchanged. Vel'dun's picture itself ends about 280 px short of each
+  side at 32:9, so both journal files now repeat its plain edge there. **General Stats and System get that from the
+  Nexus patch's `quest_journal.swf` (1.1 or later)**, which is not in Patch Collection; on 21:9 they were already full.
+  Not yet seen in game on a wide screen.
 - **Curator's brief (2026-11-20):** a thieves' guild in Ark's Undercity with repeatable (radiant) jobs, a
   Nobleman Benefactor who introduces the player and later betrays the guild to the city guard, a hideout bar with a
   guarded private booth, five job types, a purge after 20 jobs, a hunt for the Benefactor and a pardon quest. Fully
