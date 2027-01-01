@@ -5,7 +5,8 @@
 > The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
 > short version of this doc.
 
-- **Ships:** `Zenderal - Clockwork Thunder.esp` + 2 `.pex` + generated mesh/textures + the curator's shot `.wav` (not committed), all in Patch Collection
+- **Ships:** `Zenderal - Clockwork Thunder.esp` + 4 `.pex` + generated mesh/textures + the curator's shot `.wav` (not committed), all in Patch Collection
+- **Workshop door locked (2027-01-01):** the rifle can no longer be stolen straight away: the door from Yerai's House to the workshop (`14B73D`) is locked until Apotheosis, Part I is done ([below](#the-locked-workshop-door-2027-01-01)). Also **owns** cell header `128CCF`. Verified in game 2027-01-01
 - **Block:** `0x800–0x814`
 
 Curator's request (2026-11-13): unique Starling rifle = Ordo's Nehrimese Fucile `002F9B` in polished gold (Rise's Complex Material recipe; our mesh's shaders made Environment Map, Ordo's never reflected), a meshing cog train on the forestock in front of the lock, a glass tube coaxial with the barrel, from the breech back, set into the wrist (the wood cut to just under its axis, the cut floor a gold panel with wires, rivets, small cogs and two metal side tubes, the rear half in a groove lined with gold edge tubes, a gold face at the breech, a cog on its end; the rifle's own triangles split along the cut, wood floor/ramp generated), with animated lightning and gold fittings (2026-11-15: effect-shader cards + our own float controllers, Bethesda's bolt textures; unverified in game), the trigger guard swapped for a thin cog ring (`tools/01` rebuilds the LE mesh block by block, `nifsplice.py`; PyNifly would drop its controllers). Round barrel (Ordo's hexagonal tubes mapped onto circles) and a cog round the muzzle; **the added barrel shape must have its own shader block** (sharing the rifle's froze the game on equip). Its enchantment's script effect (`ZP_ClockworkThunderChainScript`) starts a 15-damage lightning bolt **from** each enemy the ball hits (that enemy takes only the ball) and **bounces it up to 4 times** to the nearest hostile enemy within 700 units (RemoteCast from an empty activator at the last one struck to one on the next, blamed on the player: an actor source fires along its facing; the engine's Chain explosion was dropped: its jumps are player projectiles HWYA re-aims, `0x80A`–`0x80B`); each bolt's own script effect stuns (3 s paralysis, Enderal's Arcane Archer effect `14CEBD`) the enemy it strikes if **below the player's level**. On the empty noble desk in Yerai's Workshop, Ark (since 2026-11-16; was Old Askamahn's altar), counts as stolen (curator's choice); **owns** cell header `14B5A2`; **for sale from Yerai** (`80F`–`814`, 2,000 gold: a player line answered with Yerai's own recorded lines, copied to the new responses by `tools/06`; buying makes the desk rifle the player's; persistent ref `806`; **existing saves need its SEQ file** `SEQ/Zenderal - Clockwork Thunder.seq` (`tools/02` `write_seq`, 2026-12-07: without it the sale never showed); unverified in game). Musket systems: `ZenMusketHandling.ini` `Plugins` lists it, DAR bolt-action keyword on the record, joins the rifle's ADS/ramrod OAR group (FlintlockOverhaul `tools/06` `EXTRA_MUSKETS` + `tools/03` here). Shot sound: SNDR `0x80C` (Ordo's shot descriptor playing the curator's four layered shots (laser, two blasters, sniper; attacks aligned), `tools/04` installs the wav); reload sounds: SNDR `0x80D`–`0x80E` timed by `tools/05` into its own copies of the rifle's ramrod reload clips (OAR mod `Zenderal - Clockwork Thunder Reload` in Patch Collection; rerun after the ramrod reload is rebuilt); both unverified in game. Masters Ordo, DAR Rifles, Prophecy; load after Prophecy. Generated. Look (polished gold), first-person hold and bounces verified in game 2026-11-13; stun and altar placement unverified. **Ring scope (2026-11-16, `tools/scope.py`):** Scoped Bows SE's Nordic precise scope (credit OutLaw666, assets free) centred on the 1P crosshair ray, gold mounts, our own key-pattern gold (its Dragonborn textures can't ship); run FlintlockOverhaul `tools/06` before `01`; verified in game 2026-11-16
@@ -397,6 +398,25 @@ House). The curator chose the Starling inventor's workshop for a Starling rifle.
 
 Until 2026-11-16 it lay on the broken altar `07410A` in Old Askamahn's throne room (`07336E`), solved the same way.
 
+## The locked workshop door (2027-01-01)
+
+Curator: the rifle "can just be stolen straight away"; lock the workshop and unlock it when Apotheosis, Part I ends.
+
+- **Override `14B73D`** (the house's door to the workshop, cell `ArkSternlingshaus 128CCF`): lock level 255 (needs a
+  key, cannot be picked), key = Yerai's Key `14B74F`, which Part II only hands out at its end. Everything else verbatim
+  from Skyrim.esm, the only plugin with the door or the cell. This plugin now owns the `128CCF` header too.
+- **`ZP_YeraiWorkshopDoorScript`** on the door unlocks it once NQ23 (`13374C`) has done stage 70. It checks when the
+  player enters the house, then every 2 s while they stay, so the door opens right after the hand-in and is open on
+  saves that had already finished the quest.
+- **It cannot block the quest.** Yerai (`13378D`) is placed in the house, and the stage 50 return scene `NQ23_SC3` uses
+  markers `134E09`/`134E0B`, also in the house. Yerai's line `1346D9` there takes the steering unit and sets stage 70.
+  The workshop is first used by Part II (NQ26), which NQ23's stage 70 starts.
+- **The sale lines** `812`/`813` also need NQ23 at stage 70: otherwise Yerai would sell a rifle behind a locked door.
+- After Part I the rifle can still be stolen or bought.
+- `tools/02 --keep-placement` reuses the rifle's position from the YAML, for a PC without PyNifly.
+- **Verified in game 2027-01-01** (curator: "works great"). Deployed to Patch Collection the same day; the previous
+  plugin is in `C:/modding/modlists/Zenderal-backups/2027-01-01-clockwork-thunder-door/`.
+
 ## Buying it from Yerai (`tools/02`, `tools/06`, 2026-11-16)
 
 Curator's request: dialogue to buy it, voiced with **Yerai's own recordings**, not a cloned voice (his voice type
@@ -434,7 +454,7 @@ python src/ClockworkThunder/tools/02-build-records.py     # YAML (refuses if a c
 python src/ClockworkThunder/tools/03-add-to-musket-clips.py   # after Flintlock Overhaul regenerates its clips
 ```
 
-Rerun `00` → `02` after Ordo Legionis, Prophecy's chain lightning or Yerai's Workshop (cell or desk) changes hands. Rerun `01` after
+Rerun `00` → `02` after Ordo Legionis, Prophecy's chain lightning or Yerai's Workshop (cell or desk) or Yerai's House (cell or workshop door) changes hands. Rerun `01` after
 the rifle mesh/textures or the cog mesh change, and after Flintlock Overhaul `tools/06` (the scope sits
 on its aim ray); then `02` (placement reads the built mesh). Load after
 `Zenderal - Prophecy.esp`.

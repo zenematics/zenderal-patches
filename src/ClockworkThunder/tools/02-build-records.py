@@ -33,8 +33,12 @@ changed (00-scan-overriders.py lists the winners; this script refuses to run if 
            (DesertAltAskamahnL2 07336E, Enma Darkhand's room), plus the cell header (Skyrim.esm's, the only
            plugin with the cell in the live order) and its two group files. Lies on its side along the altar;
            Havok settles it on load (no Don't Havok Settle: it should come to rest by itself on the rubble top)
+  14B73D REFR override: the door from Yerai's House (128CCF) to the workshop, locked (needs a key nobody gives
+           out before it opens) until Apotheosis, Part I (NQ23) is done; ZP_YeraiWorkshopDoorScript unlocks it.
+           Plus that cell's header (Skyrim.esm's, its only plugin). The sale lines wait for the same stage
 
-Usage:  python src/ClockworkThunder/tools/02-build-records.py [--mods <MO2 mods dir>] [--target <mod>]
+Usage:  python src/ClockworkThunder/tools/02-build-records.py [--mods <MO2 mods dir>] [--target <mod>] [--keep-placement]
+        --keep-placement: reuse the rifle's position from the current YAML instead of measuring the mesh (no PyNifly)
 """
 import argparse
 import json
@@ -47,7 +51,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 TOOLS = json.load(open(os.path.join(ROOT, '.claude', 'config', 'tools.json'), encoding='utf-8-sig'))
-sys.path.insert(0, TOOLS['pynifly'])
+if TOOLS.get('pynifly'):          # only placement() needs it; see --keep-placement
+    sys.path.insert(0, TOOLS['pynifly'])
 
 ORDO_REF = os.path.join(ROOT, 'reference', 'mods', 'OrdoEnderal')    # Muskets of the Enderal = the live Ordo plugin
 PROPHECY = os.path.join(ROOT, 'src', 'Prophecy', 'ProphecyESP')
@@ -91,6 +96,9 @@ EXPECTED_WINNERS = {
     '00F5D6:OrdoLegionisMuskets.esp': ORDO,
     '14B5A2:Skyrim.esm': 'Enderal - Forgotten Stories.esm',
     '14B6BF:Skyrim.esm': 'Skyrim.esm',
+    '128CCF:Skyrim.esm': 'Skyrim.esm',
+    '14B73D:Skyrim.esm': 'Skyrim.esm',
+    '13374C:Skyrim.esm': 'Skyrim.esm',
     '000B02:Zenderal - Prophecy.esp': 'Zenderal - Prophecy.esp',
     '000AFD:Zenderal - Prophecy.esp': 'Zenderal - Prophecy.esp',
     '000B01:Zenderal - Prophecy.esp': 'Zenderal - Prophecy.esp',
@@ -212,6 +220,43 @@ SALE_LINES = {   # response FormID -> [(text, Yerai's source voice file)]
 }
 
 
+# The workshop door (curator 2027-01-01: the rifle could be stolen straight away). Yerai stays in the house for all of
+# NQ23 (the steering unit is handed in there); the workshop is first used by NQ26, which NQ23's last stage starts.
+NQ23, NQ23_DONE = '13374C:Skyrim.esm', 70
+HOUSE_DIR = 'Cells/5/9/ArkSternlingshaus - 128CCF_Skyrim.esm'
+WORKSHOP_DOOR = '14B73D:Skyrim.esm'
+DOOR_SCRIPT = 'ZP_YeraiWorkshopDoorScript'
+YERAI_KEY = '14B74F:Skyrim.esm'     # Yerai's Key, NQ26's reward: by then the door is open anyway
+
+
+def english_name(cell):
+    """A non-localized plugin keeps only the English name (Spriggit writes it back that way)."""
+    return sub1(cell, r'^Name:\n  TargetLanguage: English\n  Values:\n  - Language: English\n    String: (.*)\n(?:  - .*\n    .*\n)*',
+                r'Name:\n  TargetLanguage: English\n  Value: \g<1>\n')
+
+
+def header_end(cell):
+    return min(cell.index(k) for k in ('\nNavigationMeshes:', '\nPersistent:', '\nTemporary:') if k in cell) + 1
+
+
+def workshop_door():
+    psc = read(os.path.join(ROOT, 'src', 'ClockworkThunder', 'Scripts', 'source', DOOR_SCRIPT + '.psc'))
+    assert re.search(r'^Int Property DoneStage = %d AutoReadOnly' % NQ23_DONE, psc, re.M), 'DoneStage differs'
+    cell = read(os.path.join(BASE, HOUSE_DIR, 'RecordData.yaml'))
+    refs = re.findall(r'^- MutagenObjectType: PlacedObject\n  FormKey: %s\n(?:  .*\n)+' % re.escape(WORKSHOP_DOOR), cell, re.M)
+    assert len(refs) == 1 and 'Lock:' not in refs[0] and 'VirtualMachineAdapter:' not in refs[0], refs
+    door = sub1(refs[0], r'^(  SkyrimMajorRecordFlags:\n  - 0x400\n)', lambda m: m.group(1) + '\n'.join([
+        '  VirtualMachineAdapter:', '    Scripts:', '    - Name: ' + DOOR_SCRIPT, '      Properties:',
+        '      - MutagenObjectType: ScriptObjectProperty', '        Name: NQ23', '        Object: ' + NQ23]) + '\n')
+    door = sub1(door, r'^(  Placement:\n)', lambda m: '\n'.join([
+        '  Lock:', '    Level: 255', '    Unused: 0x000000', '    Key: ' + YERAI_KEY,
+        '    Unused2: 0x0000000000000000000000']) + '\n' + m.group(1))
+    cell = english_name(cell)
+    write(HOUSE_DIR + '/RecordData.yaml', cell[:header_end(cell)] + 'Persistent:\n' + door)
+    for g in ('Cells/5/GroupRecordData.yaml', 'Cells/5/9/GroupRecordData.yaml'):
+        write(g, read(os.path.join(BASE, g)))
+
+
 def sale_records():
     q = lambda s: "'" + s.replace("'", "''") + "'"
     for sub in ('Quests', 'DialogBranches', 'DialogTopics', 'Globals'):
@@ -234,7 +279,9 @@ def sale_records():
               '- MutagenObjectType: ConditionFloat', '  Data:', '    MutagenObjectType: GetGlobalValueConditionData',
               '    Global: %s:%s' % (SALE_SOLD, ME),
               '- MutagenObjectType: ConditionFloat', '  Data:', '    MutagenObjectType: GetInCellConditionData',
-              '    RunOnType: Reference', '    Reference: 000806:' + ME, '    Cell: 14B5A2:Skyrim.esm', '  ComparisonValue: 1']
+              '    RunOnType: Reference', '    Reference: 000806:' + ME, '    Cell: 14B5A2:Skyrim.esm', '  ComparisonValue: 1',
+              '- MutagenObjectType: ConditionFloat', '  CompareOperator: GreaterThanOrEqualTo', '  Data:',
+              '    MutagenObjectType: GetStageConditionData', '    Quest: ' + NQ23, '  ComparisonValue: %d' % NQ23_DONE]
     for info, edid, op, frag in ((SALE_BUY, 'ZPCTSaleBuy', 'GreaterThanOrEqualTo', True),
                                  (SALE_BROKE, 'ZPCTSaleBroke', 'LessThan', False)):
         out = ['FormKey: %s:%s' % (info, ME), 'EditorID: ' + edid]
@@ -279,10 +326,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--mods', default=os.path.join(TOOLS['modlistRoot'], 'mods'))
     ap.add_argument('--target', default='Zenderal - Patch Collection')
+    ap.add_argument('--keep-placement', action='store_true')
     args = ap.parse_args()
+    kept = None
+    if args.keep_placement:          # before the Cells folder is rebuilt
+        kept = re.search(r'^    Position: .*\n    Rotation: .*$', read(os.path.join(OUT, CELL_DIR, 'RecordData.yaml')), re.M).group(0)
     check_winners()
     mesh = os.path.join(args.mods, args.target, *MESH_REL.split('/'))
-    if not os.path.isfile(mesh):
+    if not kept and not os.path.isfile(mesh):
         sys.exit('run 01-build-assets.py first (no %s)' % mesh)
 
     for sub in ('Weapons', 'Statics', 'ObjectEffects', 'MagicEffects', 'Spells', 'Explosions', 'ConstructibleObjects', 'Cells',
@@ -521,15 +572,15 @@ def main():
     rec('ConstructibleObjects', 'ZP_TemperClockworkThunder', '000805', t)
 
     # 806 REFR + cell header
-    (x, y, z), (rx, ry, rz), (lo, hi) = placement(mesh)
+    if not kept:
+        import numpy as np
+        pos, (rx, ry, rz), (lo, hi) = placement(mesh)
+        f32 = [str(np.float32(v)) for v in pos]    # the float the plugin stores, as Spriggit prints it
+        kept = '    Position: %s, %s, %s\n    Rotation: %g, %.7f, %.7f' % (*f32, rx, ry, rz)
+        print('rifle root bounds %s .. %s' % (lo.round(1), hi.round(1)))
     cell = read(os.path.join(CELL_HEADER_BASE, CELL_DIR, 'RecordData.yaml'))
-    # a non-localized plugin keeps only the English name (Spriggit writes it back that way)
-    cell = sub1(cell, r'^Name:\n  TargetLanguage: English\n  Values:\n  - Language: English\n    String: (.*)\n(?:  - .*\n    .*\n)*',
-                r'Name:\n  TargetLanguage: English\n  Value: \g<1>\n')
-    cut = min(cell.index(k) for k in ('\nNavigationMeshes:', '\nPersistent:', '\nTemporary:') if k in cell)
-    import numpy as np
-    f32 = [str(np.float32(v)) for v in (x, y, z)]    # the float the plugin stores, as Spriggit prints it
-    cell = cell[:cut + 1] + '\n'.join([
+    cell = english_name(cell)
+    cell = cell[:header_end(cell)] + '\n'.join([
         'Persistent:',                    # the sale script holds it (Rifle property) and a condition reads it
         '- MutagenObjectType: PlacedObject',
         '  FormKey: 000806:' + ME,
@@ -538,17 +589,16 @@ def main():
         '  - 0x400',
         '  Base: 000800:' + ME,
         '  Placement:',
-        '    Position: %s, %s, %s' % tuple(f32),
-        '    Rotation: %g, %.7f, %.7f' % (rx, ry, rz),
+        kept,
     ])
     write(CELL_DIR + '/RecordData.yaml', cell)
     for g in ('Cells/8/GroupRecordData.yaml', 'Cells/8/1/GroupRecordData.yaml'):
         write(g, read(os.path.join(BASE, g)))
     write('Cells/GroupRecordData.yaml', '{}')     # what Spriggit writes back for this plugin's cell group
+    workshop_door()
     sale_records()
     write_seq()
-    print('rifle root bounds %s .. %s' % (lo.round(1), hi.round(1)))
-    print('placed at %.1f, %.1f, %.1f rotation %s' % (x, y, z, (rx, round(ry, 4), rz)))
+    print('rifle placed at:\n' + kept)
     print('records written to', OUT)
 
 
