@@ -1,0 +1,65 @@
+FormKey: 128CCF:Skyrim.esm
+EditorID: ArkSternlingshaus
+Version2: 13
+Name:
+  TargetLanguage: English
+  Value: Ark, Yerai's House
+Flags:
+- IsInteriorCell
+- HasWater
+- PublicArea
+Lighting:
+  AmbientColor: '#00252622'
+  DirectionalColor: '#0029211D'
+  FogNearColor: '#00212C2B'
+  FogFar: 3000
+  FogClipDistance: 5000
+  FogPower: 0.7
+  AmbientColors:
+    DirectionalXPlus: '#00222222'
+    DirectionalXMinus: '#0044413E'
+    DirectionalYPlus: '#001C1C1C'
+    DirectionalYMinus: '#00484542'
+    DirectionalZPlus: '#00141210'
+    DirectionalZMinus: '#00121110'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#00363C3D'
+  FogMax: 0.8
+LightingTemplate: 06AB01:Skyrim.esm
+WaterHeight: 0
+Location: 0B560E:Skyrim.esm
+Owner: 13378C:Skyrim.esm
+AcousticSpace: 0C5B6B:Skyrim.esm
+Music: 0B3678:Skyrim.esm
+ImageSpace: 0F1CB8:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 14B73D:Skyrim.esm
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: ZP_YeraiWorkshopDoorScript
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: NQ23
+        Object: 13374C:Skyrim.esm
+  Base: 037E41:Skyrim.esm
+  TeleportDestination:
+    Door: 14B73E:Skyrim.esm
+    Position: -457.63913, -497.3732, 129.2344
+    Rotation: 0, -0, 0.7853982
+  Scale: 1.02
+  NavigationDoorLink:
+    NavMesh: 128CD6:Skyrim.esm
+    TeleportMarkerTriangle: 131
+  Lock:
+    Level: 255
+    Unused: 0x000000
+    Key: 14B74F:Skyrim.esm
+    Unused2: 0x0000000000000000000000
+  Placement:
+    Position: -64, -2080, 53.845657
+    Rotation: 0, -0, 1.5707964

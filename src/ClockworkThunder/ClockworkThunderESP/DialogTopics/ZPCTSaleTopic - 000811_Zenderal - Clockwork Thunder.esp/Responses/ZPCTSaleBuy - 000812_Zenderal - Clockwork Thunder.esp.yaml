@@ -66,6 +66,12 @@ Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo
   Data:
+    MutagenObjectType: GetStageConditionData
+    Quest: 13374C:Skyrim.esm
+  ComparisonValue: 70
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
     MutagenObjectType: GetItemCountConditionData
     RunOnType: Reference
     Reference: 000014:Skyrim.esm

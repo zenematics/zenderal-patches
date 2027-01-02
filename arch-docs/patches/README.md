@@ -99,7 +99,7 @@ summary* at the top of each doc is the short version, the rest is mechanism, his
 | [`SuraClaymoreFix`](SuraClaymoreFix.md) | Sura's duplicate Iron Claymore stock merged | `Zenderal - Sura Claymore Fix.esp` | none |
 | [`RaySensePriority`](RaySensePriority.md) | RaySense cover and wall-lean animations win | OAR `user.json` only | none |
 | [`ReversalShadow`](ReversalShadow.md) | Unique black-and-silver Priest's pistol that also casts Witch Bolt | `Zenderal - Reversal Shadow.esp` + generated meshes/texture | `0x800–0x808` |
-| [`ClockworkThunder`](ClockworkThunder.md) | Unique Starling rifle: chain lightning, ring scope, sold by Yerai | `Zenderal - Clockwork Thunder.esp` + 2 `.pex` + generated mesh/textures + the curator's shot `.wav` (not committed), all in Patch Collection | `0x800–0x814` |
+| [`ClockworkThunder`](ClockworkThunder.md) | Unique Starling rifle: chain lightning, ring scope, sold by Yerai, whose workshop is locked until Apotheosis, Part I is done | `Zenderal - Clockwork Thunder.esp` + 4 `.pex` + generated mesh/textures + the curator's shot `.wav` (not committed), all in Patch Collection | `0x800–0x814` |
 | [`StingAndRise`](StingAndRise.md) | Unique daggers Midnight Sting and Sunrise | `Zenderal - Sting and Rise.esp` + 2 `.pex` + 2 generated enchant-art meshes + Sting's own mesh + burst mesh + 7 gold textures (not committed), all in Patch Collection | `0x800–0x833` (`0x831` retired) |
 | [`ArgentVerdict`](ArgentVerdict.md) | Unique silver great hammer that charges a Smite | `Zenderal - Argent Verdict.esp` + `.pex` + generated assets | `0x800–0x861` (many retired) |
 | [`Caldera`](Caldera.md) | Unique lava-cracked mace that erupts on a full charge | `Zenderal - Caldera.esp` + 4 `.pex` + generated assets | `0x800–0x81F` (`0x812` retired) |

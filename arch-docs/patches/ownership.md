@@ -56,7 +56,7 @@ When a patch takes ownership of a record, add it here and in the patch's own *Cu
 | **World, weather, sound, settings** | |
 | 32 TWoE weathers Enderal ships without a sun | [DarkValleySunFix](DarkValleySunFix.md) |
 | Meditation worldspace's 18 cell headers | [MeditationWaterFix](MeditationWaterFix.md) |
-| Cell headers `001460` / `001F20` / `14B5A2` | [AncientRuinsWaterFix](AncientRuinsWaterFix.md) / [ReversalShadow](ReversalShadow.md) / [ClockworkThunder](ClockworkThunder.md) |
+| Cell headers `001460` / `001F20` / `14B5A2` + `128CCF` (and its door `14B73D`) | [AncientRuinsWaterFix](AncientRuinsWaterFix.md) / [ReversalShadow](ReversalShadow.md) / [ClockworkThunder](ClockworkThunder.md) |
 | Interior cell headers `028E8B`, `0A5894`, `028441`, `043DEF` | [VeiledWomanStatues](VeiledWomanStatues.md) |
 | EPPI pull bar `0093EC` | [EppiShortcutLeverFix](EppiShortcutLeverFix.md) |
 | Myrad topic `12E0EC` and its flight responses | [MyradFlightPrice](MyradFlightPrice.md) |
