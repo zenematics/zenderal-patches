@@ -53,6 +53,10 @@ Curator's request (2026-11-20): thieves' guild *The Pathless Hand* in Ark's Unde
   the quests under Guilds there; its Enderal logo only shows where Knotwork does not choose the piece, and is not
   `PathlessHand` because QJO flickers through every piece on a label it lacks. **A new quest with objectives needs a line
   in both files.** All of it worked in game 2026-12-31, keyboard and gamepad.
+- **Navmesh winding fixed and deployed to Patch Collection (2027-01-01), not yet tested in game:** all 208 triangles our generator added for
+  the Penny Ring's room were wound clockwise, SureAI's are counter-clockwise (116,975 of 116,975 non-degenerate ones in
+  a sample of base Enderal's interiors). `navedit.py` had the rule written down backwards; it now winds them right and
+  asserts it. See [the ring room's navmesh](#the-ring-rooms-navmesh-was-wound-backwards-2027-01-01).
 - **Curator's brief (2026-11-20):** a thieves' guild in Ark's Undercity with repeatable (radiant) jobs, a
   Nobleman Benefactor who introduces the player and later betrays the guild to the city guard, a hideout bar with a
   guarded private booth, five job types, a purge after 20 jobs, a hunt for the Benefactor and a pardon quest. Fully
@@ -1614,3 +1618,32 @@ to the previous build. A reinstall of Master Thief with other meshes needs `01` 
 
 Brown is worn by the members and sold by Odo (Set of the Pathless Hand), green by Halfcrown. Deployed to Patch Collection
 and the standalone mod (backup `E:/Zenderal-backups/2026-12-27-pathless-hand-armor-swaps`). **Unverified in game.**
+
+## The ring room's navmesh was wound backwards (2027-01-01)
+
+Curator: *"take a look at the interior of the honest penny. Check the navmesh for it works as it should."*
+
+- **Found** with the ck-agent tools' `diagnose_navmesh`: 208 `flipped-triangle` errors, triangles 139-346, which are
+  exactly the ones `ringroom.py` adds (the floor round the ring, the step's ramp, the deck, the strip zipped to
+  SureAI's mesh). The 139 copied from The False Dog were right. Nothing else was reported: links, the door triangle,
+  the NAVI entry and connectivity are sound.
+- **Cause:** `navedit.triangle()` turned every triangle to negative signed area, "like SureAI's". SureAI's are positive.
+  The old checks compared edge links and connectivity, which do not depend on winding, so they passed.
+- **Fix:** `triangle()` winds counter-clockwise; `self_check()` asserts the rule on the source mesh and `ringroom.py` on
+  the result. Same vertices, same triangle numbers, same neighbours, same door and grid. The diagnosis reports no
+  problems, and the rebuilt plugin differs from the deployed one in the NAVM `0x807` alone.
+- **The full generator was not run** (`reference/base-2.1.4.4` is not on this machine): the committed YAML's mesh was put
+  through the corrected `navedit.Nav`, swapping the last two corners of those 208, which is what the generator now emits.
+- **Walked in the Creation Kit (2027-01-01, fixed build, its pathing test at person size):** all complete: landing to the
+  main hall, the kitchen, the table nook, the ring's step and the booth corridor; hall to the deck; floor to the deck;
+  round the ring by the north to the east patron and by the west to the south side; ring to the booth. Flood fill from
+  the landing and from the ring room left nothing in view cut off, and all 18 placed NPCs stand on the mesh. The
+  south-east corner of the ring room is closed by clutter, on purpose: nobody can walk a full circle round the ring.
+- **Two places where the mesh ignores furniture, left alone:** the booth (a route to Halfcrown's side goes straight
+  through her table: the mesh is SureAI's for the empty room; the gap beside the table looks too narrow for a person, so
+  cutting the table out would leave her on an island) and the animal pen in the kitchen, whose fence corner the route
+  from the doors clips (SureAI's own, the same in The False Dog).
+- **What it did in game is not established.** The ring's people had been seen working before the fix.
+- Necromancers' hall, which also uses `navedit.py`, only removes triangles and is right; so is Fog Wood's own mesh.
+- **Opening the Penny in the CK:** use the **Basenderal** list (its CK is set up for Enderal), with this plugin, RAO's and
+  Undercity Cut Content's in one MO2 mod. Zenderal's own CK entry points at a mod folder that no longer exists.
