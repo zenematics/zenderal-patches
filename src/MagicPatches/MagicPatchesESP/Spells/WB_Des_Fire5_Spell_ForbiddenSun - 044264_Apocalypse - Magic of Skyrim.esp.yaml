@@ -13,6 +13,7 @@ Flags:
 - ManualCostCalc
 - AreaEffectIgnoresLOS
 - NoDualCastModification
+ChargeTime: 5
 CastType: FireAndForget
 TargetType: Aimed
 HalfCostPerk: 0C44C2:Skyrim.esm

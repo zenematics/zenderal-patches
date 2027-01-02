@@ -8,7 +8,7 @@
 - **Ships:** rebuilt Triumvirate `.esp` (hotfix, MO2 mod `Zenderal - Triumvirate Tome Fix`)
 - **Block:** none
 
-No merchant sold an Adept/Expert/Master Triumvirate tome (player report 2026-11-20, Undercity Shrouded Mage): the conversion dropped the skill `Global:` but kept `ChanceNone: 1`, which **Spriggit writes as a fraction = 100% nothing**, on 45 tier lists. Fixed in the conversion's `tools/17` (enderal-mods clone in `lib/rebuilds`, uncommitted, PR pending); Prophecy's 6 copies fixed too (deployed esp rebuilt from its own serialization). Ticked in Ultra + co-op directly above `Triumvirate - Enderal Patch` (2026-11-20); Include rule added. Retire on the conversion's 1.0.2. Unverified in game
+No merchant sold an Adept/Expert/Master Triumvirate tome (player report 2026-11-20, Undercity Shrouded Mage): the conversion dropped the skill `Global:` but kept `ChanceNone: 1`, which **Spriggit writes as a fraction = 100% nothing**, on 45 tier lists. Fixed in the conversion's `tools/17` (enderal-mods clone in `lib/rebuilds`, uncommitted, PR pending); Prophecy's 6 copies fixed too (deployed esp rebuilt from its own serialization). Ticked in Ultra + co-op directly above `Triumvirate - Enderal Patch` (2026-11-20); Include rule added. **Retire it (2026-12-28):** this full copy masks the conversion's 2.0.1. That version still has the 45 lists at 100%, but once Magic Patches from `magic-patches` is installed no merchant uses them.
 
 - **Source:** the Triumvirate Enderal Conversion itself, `src/Triumvirate/tools/17-tier-gating.ps1` in
   [`whisperdealer/enderal-mods`](https://github.com/whisperdealer/enderal-mods) (local clone in the gitignored

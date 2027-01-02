@@ -3,27 +3,7 @@ EditorID: FrostDamageConcAimed
 Version2: 10
 Name:
   TargetLanguage: English
-  Values:
-  - Language: English
-    String: Frostbite
-  - Language: German
-    String: Abschließen
-  - Language: Spanish
-    String: Abrir
-  - Language: Italian
-    String: Blocca
-  - Language: Polish
-    String: Zamek
-  - Language: Russian
-    String: Запереть
-  - Language: French
-    String: Verrouillage
-  - Language: Japanese
-    String: 開錠
-  - Language: Chinese
-    String: 霜噬术
-  - Language: Korean
-    String: 냉기
+  Value: Frostbite
 MenuDisplayObject: 09DB72:Skyrim.esm
 Keywords:
 - 01CEAE:Skyrim.esm
@@ -62,10 +42,4 @@ Sounds:
   Sound: 03F2EB:Skyrim.esm
 Description:
   TargetLanguage: English
-  Values:
-  - Language: English
-    String: A blast of cold that does <mag> points of damage per second to Health and Stamina.
-  - Language: Chinese
-    String: 释放一股寒风，对生命和耐力造成每秒<mag>点伤害。
-  - Language: Korean
-    String: 체력과 지구력에 매 초 <mag>의 피해를 입히는 차가운 돌풍.
+  Value: A blast of cold that does <mag> points of damage per second to Health and Stamina.

@@ -15,7 +15,14 @@ When a patch takes ownership of a record, add it here and in the patch's own *Cu
 | **Vendors, loot, recipes** | |
 | Vendor chests `102AD5`, `118050`, `05BCD6` (keep each `*_CustomMerchandise` hook) | [KataFixes](KataFixes.md) |
 | Sura's chest `05BCD7` | [SuraClaymoreFix](SuraClaymoreFix.md) |
-| The four `_00E_SpellBooksLoot*` lists, `02E_Scrolls 0905A5` | [MagicPatches](MagicPatches.md) |
+| The four `_00E_SpellBooksLoot*` lists, `02E_Scrolls 0905A5`, trader lists `_00ETraderSpellBooksLevelB/C/D`, EGO's `_00E_FS_Forbidden_TraderSpellBooks_A-D`, Emberlord's 3 sell-all lists, `ZP_Apoc_Tomes_R050/R075/R100`, `ZP_Apoc_Scrolls` | [MagicPatches](MagicPatches.md) |
+| The quest merchants' lists: Sunwright `000A06`/`000A07`, Talia `000D64`/`000D65`, Isra `000B04`/`000B05`; seven of their quests' reward topics | [MasterTomesPatch](MasterTomesPatch.md) |
+| Torius' `000810` and Aurora's `000813` lists: written by Magic Patches, overridden without their Master tier by | [MasterTomesPatch](MasterTomesPatch.md) |
+| Undercity market: the door `0CC545` and its stall's signs `0EEDA4`/`0EEDA5` | [MasterTomesPatch](MasterTomesPatch.md) |
+| The 53 buff spells in `src/MagicPatches/tools/35-buff-fever.py` (Divine Shield, Blessing of Life, Kata's shields and mantras...) | [MagicPatches](MagicPatches.md) |
+| Every Adept, Expert and Master spell tome in `src/MagicPatches/tools/tome-prices.json` (`BOOK`, 414 records): change prices there, not in another patch | [MagicPatches](MagicPatches.md) |
+| Magic merchants' hooks `0302D4`, `0302D5`, `0302E3`, `0302ED`, `0302F0`, `0302F1`, `0302F4`, `0302F7`, `0302FE` and chests `01E893`, `024A7C`, `1C1E79`; Psionics stash `4C0D60:Triumvirate` | [MagicPatches](MagicPatches.md) |
+| Legendary Enemies' `LEE_RewardSpellTome_L01`–`L40` (`000F52`–`000F56`) | [LegendaryEnemiesTomeFix](LegendaryEnemiesTomeFix.md) |
 | The 16 `TVR_Tomes_Litem_*` lists holding granted spells' tomes | [Prophecy](Prophecy.md) |
 | The 14 `0?E_Beute*`/`Kampfitems` chest-loot lists, Loop's 8 gun recipes, the pack's 5 pistol recipes, blueprint list `137A06` | [FlintlockOverhaul](FlintlockOverhaul.md) |
 | The Elixir quest `01C82F:FS`, Mirell's recipe `01C84E` | [ElixirRatTailFix](ElixirRatTailFix.md) |
@@ -82,6 +89,10 @@ Retired FormIDs are never reused; each patch doc lists its own.
 - **Fat Leoran Sign Fix** loads after `PG_1.esp`, which overrides the same sign.
 - **Texture Swap Fixes** loads after `AutoBlend.esp` and the skymoji plugins, directly before `PG_1.esp`.
 - **2.1 Levelsystem Cleanup** and **Unresolved References Cleanup** belong at the end of the load order.
+- **Magic Patches** loads after Apocalypse and Triumvirate, and before Reversal Shadow, Prophecy and Unresolved
+  References Cleanup. **Legendary Enemies Tome Fix** loads directly after Legendary Enemies Enhanced, and
+  **Master Tomes Patch** directly after Pathless Hand. The three **Master Tomes** quest mods load directly after Magic
+  Patches: two of them carry the Vyn worldspace record and must not load after Occlusion or Vyn Full Extend.
 - **EGO 2.1 Compatibility** loads after DS Unique Races. Clockwork Thunder, Argent Verdict and Enemy Threat load after
   Prophecy.
 
@@ -89,6 +100,8 @@ Retired FormIDs are never reused; each patch doc lists its own.
 
 | Changed | Rerun |
 |---|---|
+| Apocalypse or Triumvirate (new version) | the Magic Patches chain, ApocalypseNaviFix `01` |
+| Magic Patches | MasterTomesPatch `01` and `02`, then Magic Patches `30` (takes Triumvirate's tomes off sale in both), KataFixes `01`, LegendaryEnemiesTomeFix `01` (after its `24`), ReversalShadow `02`, UnresolvedRefsCleanup |
 | Prophecy `tools/01` | ProphecyV3 `tools/01-build-layout.py` (its JSON holds every talent description); deploy it with the esp |
 | Knight of the Path | ProphecySets `tools/01`, then `02` |
 | Master Thief Armor's meshes | PathlessHand `01` (it numbers the jackets' texture swaps from the installed mesh) |

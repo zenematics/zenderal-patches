@@ -117,10 +117,6 @@ Entries:
     Count: 1
 - Data:
     Level: 1
-    Reference: 135729:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 1
     Reference: 13572C:Skyrim.esm
     Count: 1
 - Data:
@@ -154,14 +150,6 @@ Entries:
 - Data:
     Level: 1
     Reference: 1377A0:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 1377A1:Skyrim.esm
-    Count: 1
-- Data:
-    Level: 1
-    Reference: 1377A7:Skyrim.esm
     Count: 1
 - Data:
     Level: 1

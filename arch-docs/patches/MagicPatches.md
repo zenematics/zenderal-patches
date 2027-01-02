@@ -2,19 +2,52 @@
 
 ## Current summary
 
-> The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
-> short version of this doc.
+The one home for magic balance and compatibility in the list. History and reasons are in the dated sections below.
 
-- **Ships:** `Zenderal - Magic Patches.esp`
-- **Block:** `0x800–0x808`
+- **Ships:** `Zenderal - Magic Patches.esp`, 3 loose `.pex` (`ZMP_HealingAuraScript`, `ZMP_ResistDepletionScript`, `WB_HethothsGrimoire_Script`),
+  `Zenderal - Myths and Legends Tomes_DISTR.ini`
+- **Block:** `0x800–0x807` enemy frost Stamina, `0x808` resistance depletion (both in the installed list, so in saves), `0x810–0x819` merchant lists; next free `0x81A`
+- **Built on:** Apocalypse - Enderal Patch 2.1.0, Triumvirate - Enderal Conversion 2.0.1 (2026-12-28).
+- **Load after:** Apocalypse, Triumvirate, Gargoyles in Enderal and the Kata/EGO plugins it masters. **Load before:** Reversal Shadow, Prophecy, Unresolved References Cleanup. It does *not* master
+  Legendary Enemies Enhanced ([LegendaryEnemiesTomeFix](LegendaryEnemiesTomeFix.md) owns those lists) or Sunfire's Light
+  ([MasterTomesPatch](MasterTomesPatch.md) owns Sunwright's).
+- **Status:** generated, except the resistance depletion records (below). Since 2026-11-19 only the tome prices have been looked at in game.
 
-ALL magic balance: Apocalypse + Triumvirate cost ladders/fever, weapon-enchant ×2, Gargoyles in Enderal's two summons 160/240 → 100/150 (`tools/12`, 2026-11-08; masters GargoylesInEnderal); Kata's Fire/Frost/Shock Shield ranks no longer stack (`tools/13`, 2026-11-19: only Fire I had its Association keyword; masters KataPUMB_SpellPackage; unverified in game); Healing Aura `0008A2`/`0008A5` heals 1%/1.5% a second by script (`ZMP_HealingAuraScript`: food's HealRateMult multiplied EGO's HealRate +100 to ~100%/s) and Stable Spellwork's perk `0083E8` no longer lengthens potions/food (vendor-keyword conditions) (`tools/14`, 2026-12-06; Magic Patches now ships a script; unverified in game); Kata's Ritual of the Damned `007179` text fixed to its real effect (+2 summons, not -80% Entropy cost; `tools/15`); **enemy frost drains a quarter of the Stamina** (`tools/16`, 2026-12-08, curator: "1 frost spell just renders you useless": 13 enemy-side frost effects' Stamina weight ×0.25 (`NPCFrostbite`/`NPCIceSpike`/`NPCIceStorm`, FS's `_NPC` spells, wisps, Ice Elemental, traps, MQ07a's mage); the player's `_01E_Frostbite`/`_01E_Eispfeil`/Chaos Rune + Ice Spike scroll + 5 frost staff enchantments re-pointed at full-weight copies `0x800–0x802`; five player-rank spells NPCs also cast (`_10E`/`_38E_Eispfeil`, `_32E_Frostbite`, `_34E_Frostwind`, `_28E_SpellWallOfFrost` - EGO's level-30 mage lists) gated by caster (`GetIsID Player` on Target) with HideInUI ×0.25 copies `0x803–0x807`; hazards, weapon enchants, undistributed Apocalypse `_NPC` and Kata left; unverified in game); **spells wear the player's resistance down** (`tools/17`, 2026-12-08, curator: quest `0x808` + `ZMP_ResistDepletionScript` on the player alias: each fire-and-forget spell landing takes 5 off the resistance it is resisted by (fire/frost/shock/magic), a concentration spell 1 a second of contact; contact delivery (enchanted weapons, claws, ground hazards) never counts; counted from the capped value (85), never below 0, back 6 s after the last hit at 2/s; `ModActorValue`, exactly what it took is given back; unverified in game); **Psionics on undead** (`tools/18`, 2026-12-09, tester: Harrowing Dirge ignored undead with the perk): Apocalypse's 7 undead/Daedra/automaton `_Perk` twins + Triumvirate's Traitorous Shadow `3727BE` gated on vanilla Master of the Mind `059B76`, absent in Enderal; now Enderal's `_00E_Class_Sinistrope_P08_C_Abyss 069E5D` (read from the live NAVI Fix / Tome Fix rebuilds, serialized into `reference/mods/Zenderal - Apocalypse NAVI Fix` / `- Triumvirate Tome Fix`; unverified in game); **EGO's frost slows `0B729D`/`0B729F`/`0B72A0` already stop at FrostResist or MagicResist 50** (curator asked for 60, then chose to keep EGO's 50; nothing overrides them); **owns** the four `_00E_SpellBooksLoot*` + `02E_Scrolls 0905A5` LVLIs. Generated — see doc for regeneration order
+| Area | State | Tools |
+|---|---|---|
+| Costs | Apocalypse and Triumvirate (both 2.0) on EGO's cost ladder; summons repriced | `01`–`03`, `05`–`07`, `12`, `18` |
+| Fever | self-heals taxed; 2.0's duplicate Mental Expert variant dropped from 19 heals; 53 buff spells charge 0.5 to 5% a cast ([list](../magic/buff-fever-proposal.md)) | `03`, `07`, `14`, `35` |
+| Schools | Warlock/Shadow destruction → Entropy; 11 Apocalypse spells and Kata's Spirits re-schooled | `09`–`11`, `18` |
+| Tome prices | Adept, Expert and Master tomes: base value 200 / 370 / 1,200 by tier, scaled by Magicka cost ([list](../magic/tome-prices.md)) | `27`–`29` |
+| Weapon enchants | damage/absorb ×2 (30 overrides, restored 2026-12-29) | `08` |
+| Duplicates and ranks | Magic Key, Twister, Blink, Curse out of play; Nova V, Telekinesis I–III, Create Illusion I–V, Grave Curse IV, Spectral Chest IV | `16`, `17` |
+| Merchants | Master tomes: Light Magic = Sunwright (after his quest), Elementalism = Torius, or Talia with the [quest mods](MasterTomesPatch.md), Mentalism = Gabrielle, Psionics = Sister Envy, Entropy = Aurora, or Isra with the quest mods; every other sold spell has one merchant who always stocks it | Master Tomes Patch `01`, `19`–`24` |
+| Triumvirate tomes | **Temporarily off sale everywhere** until Prophecy's perk tree has settled which spells it takes ([below](#triumvirate-tomes-off-sale-for-now-2026-12-29)) | `30` |
+| Resistance | The player's fire/frost/shock/magic resistance wears down as spells land (`ZMP_ResistDepletion 000808`) | `33` |
+| Enemy frost | Enemy frost drains a quarter of the Stamina it did | `32` |
+| Psionics on undead | Apocalypse's and Triumvirate's perk twins use Enderal's Sinistrope perk `069E5D` | `34` |
+| Fixes | Kata shields don't stack; Eventuality Grimoire doesn't hit its caster; Healing Aura vs food; Stable Spellwork vs potions; Ritual of the Damned's text, and no two-handed spell costs 2.3x Mana as a dual cast | `13`, `16`, `25`, `26`, `31` |
+
+**Regeneration order (the only current one; orders quoted in older sections are history):**
+02 → 03 → 11 → 14, 06 → 07 → 09 → 10, 04, 12, 13, Master Tomes Patch `01`, 16 → 17 → 18 → 19 → 20 → 21 → 22 → 23 → 24, 25, 26, 28 (27 → 28 → 29 when spell costs or stock changed). Then Master Tomes
+Patch `02`, **30 (always after both Master Tomes Patch steps, while the hold lasts)**, 31 (any time after 18), 35 (any time after 02, 03, 11 and 14), Kata
+Fixes `tools/01`, Legendary Enemies Tome Fix `tools/01` (reads `tools/exclusive-tomes.json`, written by 24) and Reversal
+Shadow `tools/02`.
+
+**Do not run 08 as it stands.** It stops on `01EB4B`, because the magic dataset now lists this plugin as that record's
+winner, and it rebuilds the whole `ObjectEffects/` folder, which would delete the 5 frost staff enchantments of step `32`.
+
+### Open for 1.0
+
+- Put the Triumvirate tomes Prophecy does not take back on sale (step `30`).
+- Test in game: buff fever (amounts shown, stored buffs, Depth of Concentration), merchant stock, Sunwright's quest lock, the renamed ranks, Eventuality Grimoire, Healing Aura,
+  Stable Spellwork, and switching Ritual of the Damned off with Practiced Ritualist learned. The Kata Magic Package changes need a new game.
 
 > Moved out of `CLAUDE.md` on 2026-10-13. Text is verbatim; `[verified]` marks and dates are as originally recorded.
 
 - **Source:** `src/MagicPatches/`
 - **Ships:** `Zenderal - Magic Patches.esp`
-- **FormID block:** `0x800`–`0x808` (the frost copies of `tools/16`, `0x800`–`0x807`; the resistance-depletion quest of `tools/17`, `0x808`; 2026-12-08)
+- **FormID block:** _(none used)_
 
 > **2026-10-18:** `TVR_Warlock_D000_Spell_EldritchBlast 19B465` is also overridden by
 > [`ReversalShadow`](ReversalShadow.md), which loads later and forwards this plugin's copy plus a Witch Bolt
@@ -189,6 +222,440 @@ Verified: builds clean and round-trips; the new plugin differs from the previous
 the master (both serialized and compared). Deployed to Patch Collection; previous copy in
 `E:/Zenderal-backups/2026-11-19-magic-patches-shield-stack`. **Unverified in game.**
 
+## Apocalypse 2.0 and Triumvirate 2.0 (2026-12-04)
+
+The curator installed **Apocalypse - Enderal Patch 2.0** (2026-11-26) and **Triumvirate - Enderal Conversion 2.0**
+(2026-11-25). Both replace the `.esp` under its original name. `reference/mods/Apocalypse`, `reference/mods/Triumvirate`
+and `reference/mods/TriumvirateEnderalPatch` were re-serialized from the 2.0 plugins (Apocalypse minus its NAVI, the
+same as the live [`ApocalypseNaviFix`](ApocalypseNaviFix.md) copy). Then steps 02 → 03 → 11, 06 → 07 → 09 → 10, 04 and
+the new 14 were rerun.
+
+**Costs: the curator kept our EGO ladder.** 2.0 ships its own Enderal costs (`ManualCostCalc` + a hand `BaseCost` on
+182 Apocalypse and 75 Triumvirate spells). Per-tier medians: Apocalypse 35/65/70/110/130, Triumvirate 40/55/75/110/175,
+against ours 22/60/69/94/119 and 27/43/69/79/122. The committed cost tables are applied unchanged, so all 250 costs
+are what shipped before. 02 and 06 used to refuse a source that was already `ManualCostCalc` ("table stale"). They now
+keep the flag and replace only `BaseCost`.
+
+**Everything else is forwarded from 2.0.** Each override is rebuilt on the 2.0 record, so 2.0's renames (10 Apocalypse
+spells) and effect changes (Triumvirate's Wildshape, 14 Apocalypse spells) come through. Our overrides now differ from 2.0
+only in BaseCost, HalfCostPerk (the re-schooling) and the fever entries 03 and 07 set. The MGEF, Book and Weapon
+re-school overrides differ only in MagicSkill, inventory art/model and staff skill. 04's merges keep the same counts
+(scrolls 16 + 4; loot A to D 52/78/104/68 + 8 each).
+
+**Step 14 (new): one Arcane Fever charge on Apocalypse's heals.** 2.0 gives 19 heal spells and scrolls Enderal 2.1's
+pair: `11A4B6` plus the Mental Expert variant `0493DF` at 0.67×. In base 2.1 the pair excludes itself through
+conditions on the magic effects (`11A4B6`: player lacks perk `069D07`). Here `11A4B6`'s winner is EGO's 2.0-era record,
+which this plugin forwards and which has no conditions, so a Mental Expert player would pay both: 1.67× the fever.
+Under EGO, Mental Expert doesn't touch fever (its text: 30% cheaper expert Mental/Light spells), and no other live
+record uses `0493DF`. `tools/14-drop-mentalexpert-fever.py` removes the `0493DF` entry: in place on the 4 heals 02/03
+already override (Wild Healing, Resurgence, King's Heart, Healing Blossom), and as new overrides of the other 15 (Breath
+of Arkay's 10 level spells and 5 scrolls; nothing else in the list touches them). Each now carries exactly
+Apocalypse 1.x's effects (asserted against the 1.x tree on 2026-12-04). **Regeneration order: 02 → 03 → 11 → 14.**
+
+**Distribution is 2.0's own (curator).** Apocalypse moved its tomes off Tarhutie's and Torius' hook lists and onto the
+Shrouded Mages, Kurro, Eshra, Fitzai and a new Riverville wild mage. Triumvirate moved its tomes onto Sister Envy,
+Aurora, Tarhutie and Torius. The two 2.0 plugins share no hook list, so neither drops the other's stock, and neither
+overrides a vendor chest Kata Fixes owns. Prophecy keeps its granted spells out of 2.0's distribution (see its doc).
+
+Verified: all four changed plugins deserialize and round-trip under Spriggit 0.40. **Not tested in game.**
+
+## Sunwright's tomes (2026-12-04)
+
+The Sunfire's Light's merchant, Magister Adrian Sunwright, stocks two `UseAll` lists built from base Enderal's Light
+Magic tomes. `_SFL_Sunwright_LightMagicTomes 000A06` is level-gated (every entry at or below the player's level),
+using Novice 1–7, Apprentice 10–17, Adept 20–25 and Expert 30–35. `_SFL_Sunwright_MasterTomes 000A07` holds the
+Master tier behind `_SFL_MasterStockChanceNone 000A08`, which is 100 until the mod lowers it. Four of the tomes teach
+spells EGO retired: Boon II, and Life Absorption II, V and VI.
+
+`tools/15-sunwright-tomes.py` (curator's request) writes both lists as The Sunfire's Light's records verbatim, with
+those four removed (found by the winning spell's `*unused` EditorID; asserted to be 4) and these appended:
+
+| Added | Count | Entry level |
+|---|---:|---|
+| Apocalypse's Light Magic tomes (`WB_R###` books) | 35 | 000 → 1, 025 → 10, 050 → 20, 075 → 30; 100 → the Master list at 1 |
+| Triumvirate's Cleric tomes, Destruction (holy fire) and Restoration (`TVR_Cleric_D###`/`R###`) | 10 | same |
+
+Result: 000A06 is 37 → 67 entries, 000A07 is 5 → 16. The **Cleric Psionics set (`TVR_Cleric_I###`) stays out**:
+Psionics is forbidden in Enderal, and Triumvirate 2.0 places those five in a stash instead. No tome a Prophecy talent
+grants is among the additions (Prophecy grants only Shadow, Druid and Shaman spells). The added tomes keep their other
+sources: Apocalypse's Master tier stays loot elsewhere, and the Cleric tomes stay at Torius.
+
+**2026-12-05 (curator): every Master Light Magic spell in the list.** Sunwright's quest lowers the Master list's
+none-chance, so that list should hold every Master Light Magic spell players can get (the website's Light Magic page,
+live ranks only). Nine tomes were missing and `tools/15`'s `EXTRA` table adds them, asserting each tome's name:
+
+| Spell | Master tome → 000A07 | Lower ranks → 000A06 (stocked from the start) |
+|---|---|---|
+| Aegis (Kata Spell Package) | Rank IV `00D23D` | I `00D239` at 10, II `00D23B` at 20, III `00D23C` at 30 |
+| Holy Sun Burst (Kata Spell Package) | Rank III `006198` | I `006190` at 20, II `006194` at 30 |
+| Spirit of the Sun (Triumvirate Druid) | `41EC89` | none |
+| Shield of Awe (Triumvirate Shaman) | `414A04` | none |
+
+Both Triumvirate spells are not Prophecy grants (Prophecy keeps them in `TVR_Tomes_Litem_All`), so they may be sold.
+The Kata tome FormKeys are the ones EGO's Kata patch distributes. 000A06 is now 72 entries and 000A07 is 20.
+
+**Light Magic only, no unranked low tiers (2026-12-05, curator).** `tools/15` finally filters both lists: a tome stays
+only if its spell's winning half-cost perk is a Restoration (Light Magic) one, and a Novice/Apprentice spell only if it
+is a rank of a line ("(Rank N)" in its name: Blessing of Life I and II stay, Wild Healing goes). 18 out, asserted
+(8 off-school + 10 unranked): Triumvirate's holy-fire Cleric spells Solar Ray, Holy Fire, Consecrated Ground, Holy Shock
+and Storm of Vengeance (Elementalism) and Protection from Magic I-III (Mentalism); Aid, Aura of Might, Bone Spirit,
+Circle of Strength, Wild Healing, Lamb of Irlanda, Leech Seed, Necroplague, Slay Living, Welling Blood. All stay
+obtainable elsewhere (Torius, the Apocalypse merchants, loot). 000A06 is 54 entries, 000A07 20; Sunwright sells 74
+spells in all. Mystic Wind stays (its half-cost perk is Master).
+
+**Sunwright-only (2026-12-05, curator: "master light magic spells can ONLY be found with Magister Adrian Sunwright
+after his quest").** `tools/15` also moves Elixir IV (the mod files it at Level 35 in 000A06) into 000A07, so all 20
+live Master Light Magic tomes sit behind the quest. `tools/19-sunwright-exclusive.py` (since renamed `tools/21-merchant-exclusive.py`; runs last) takes those 20 out of
+every other source, traced with the website importer's parent walk:
+
+| Source | Tomes removed | How |
+|---|---:|---|
+| `ZP_Apoc_Tomes_R100`, `_00ETraderSpellBooksLevelD`, Emberlord's `…LevelDUSEALL`, `_00E_SpellBooksLootD` | 10 + 7 + 7 + 7 | our own lists, edited in place (any list this plugin writes is swept) |
+| Triumvirate's `TVR_Tomes_Litem_Cleric/Druid/Shaman_100_Restoration` (`43820D`/`43821C`/`4381E0`) | 1 each | new overrides of the Enderal conversion's records; each held only that tome (fed Torius), now empty |
+| Legendary Enemies Enhanced's `LEE_RewardSpellTome_L40 000F56` | 3 (Blessing of Life V, Boon V, Flash Heal V) | new override; LEE's script hands these out on legendary kills |
+
+**Magic Patches now masters `EnderalLegendaryEnemiesEnhanced.esp`** (twelve masters): it must load before Magic Patches.
+In the Ultra order of 2026-12-05 LEE is at 500 and Magic Patches at 391, so it moves with The Sunfire's Light.
+
+Left alone, because none reaches a player: the Phasmalist book/spell FormList `00DB60` (a parallel index list a
+script reads; removing an entry would shift every spell after it) and the apparitions' hidden inventories, SureAI's test
+container, Kata's cheat FormList, Prophecy's `TVR_Tomes_Litem_All` (in no merchant list), and Apocalypse's FormLists,
+ritual lists and unplaced school chest. **Mystic Wind is not in the set**: Apocalypse makes it an Apprentice tome
+(`WB_R025`, 37 Mana here) and only its half-cost perk says Master, so the game's menu calls it Master; it stays at Kurro,
+the Heartland traveler, `ZP_Apoc_Tomes_R025` loot and Sunwright's level-gated list.
+
+Regeneration order is now 02 → 03 → 11 → 14, 04, 08, 15, 16, 17, 18, 19, 20.
+
+## Torius sells Elementalism (2026-12-05)
+
+Curator: Torius Flamedrink (Sun Temple) gets Sunwright's shape for Elementalism: every Master Elementalism spell, the
+lower ranks of those lines, and no Novice/Apprentice spell that isn't a rank of a line; Master Elementalism is his
+alone (no quest lock); Mystical tomes only if Elementalism; Triumvirate's tome bundles stay with him as they are (he is
+their only merchant, so moving them would have stranded 17 Druid/Shaman spells).
+
+- **This plugin's first new records: FormID block `0x800–0x80F`** (`0x800` used). `tools/19-torius-elementalism.py`
+  writes `ZP_Torius_ElementalismTomes 000800` (`UseAll`, level-gated): 92 tomes, Novice–Expert at Level 1, Master at 15
+  (the trader lists' A–C and D levels), Mystical at 20 (EGO's Mystical list). The table (`TOMES`) came from the
+  website importer's trace: Torius' former Elementalism stock plus every live Master Elementalism tome (16 Apocalypse
+  Masters were new to him); each row's spell name, Destruction half-cost perk and tier are asserted.
+- It **owns `TuriousFlammentrunk_CustomMerchandise 0302FE`**: Triumvirate's record (the Enderal conversion's, which
+  wins it) + `000800`. The list hangs on his hook, so Kata Fixes needs no new master.
+- Kata Fixes' `tools/01` takes the shared trader lists A–D, Mark/Return and EGO's Mystical list out of his chest
+  `118050` (`DROP`); Funkentanz, Tarhutie and the rest keep them.
+- `tools/21-merchant-exclusive.py` (was 19, then 20) now keeps two groups: Sunwright's 20 and Torius' 26 Master tomes (the
+  Level-15 entries of `000800`). Torius' took 12–14 entries each out of trader D, Emberlord D, loot D and
+  `ZP_Apoc_Tomes_R100`, and 6 out of LEE's L40 reward list (9 in all there now).
+
+**Enemy-only (curator, same day):** Fireball III and Chain Lightning III are sold by no one. Each is found only on the
+enemy that carries it: Fireball III on EGO's dragon `_40E_Drache 127B47`, Chain Lightning III on Myths and Legends VI's
+Seeker `DLC2EncSeeker01` (their NPC records are left alone). `tools/19`'s `ENEMY_ONLY` keeps them out of Torius' list
+(90 tomes, 24 Master) and `tools/21`'s `ENEMY_ONLY` group strips them from every list, with no keeper. Their lower ranks
+stay at Torius.
+
+Solar Ray and Holy Fire (Triumvirate Cleric, unranked Novice/Apprentice Elementalism) stay at Torius inside Triumvirate's
+bundles. No tome lost its last source (website importer, 283 unobtainable before and after).
+
+**Myths and Legends creatures (curator, same day).** Each mythical creature of Enderal's "Myths and Legends" quest
+(NQ29) carries one themed Master tome, found nowhere else:
+
+| Creature | NPC | Tome | Theme |
+|---|---|---|---|
+| The Blind Miner | `14BEC7` | Thrumming Stone | senses tremors in the rock |
+| The Steel Warden | `14BF0C` | Battletide | steals armour |
+| The Ash Widow | `14BF31` | Volcano | ash and fire |
+| The Triceratops | `14CE2F` | Acceleration Rune | its charge |
+| Arveldhiin the Wanderer | `14DA48` | Wind Running | the wanderer |
+
+The Forgotten One (Myths and Legends VI) keeps its Chain Lightning III. **Given by SPID**,
+`spid/Zenderal - Myths and Legends Tomes_DISTR.ini` (archive root, through the manifest's `files`), not by NPC
+overrides: EGO, Zenderal - Flintlock Overhaul (Ash Widow, Arveldhiin) and Steel Warden Replacer - EGO (loads after
+Magic Patches) win those records. `tools/21`'s `MYTHS` adds the five to `ENEMY_ONLY` and asserts the ini names exactly
+them; `tools/19` keeps Thrumming Stone and Volcano out of Torius' list (now 88 tomes, 22 Master). The other three had
+been in `ZP_Apoc_Tomes_R100`. Unverified in game: check the SPID log's `Registered` line and loot each creature.
+
+## Gabrielle sells Mentalism (2026-12-05)
+
+Curator: Gabrielle Emberlord (Emberlord and Fireflash, Ark) gets the same shape for Mentalism, with a stricter low-tier
+rule: a Novice/Apprentice spell stays only if its line reaches a Master rank ("no novice/apprentice unless they have
+master rank"). Master Mentalism is hers alone; Mystical tomes only if Mentalism.
+
+- `tools/20-gabrielle-mentalism.py` writes `ZP_Gabrielle_MentalismTomes 000801` (`UseAll`, level-gated as Torius':
+  Novice–Expert and untiered at 1, Master 15, Mystical 20): 75 tomes (19 Master), each row's name, Alteration half-cost
+  perk and tier asserted. Out of her stock by the rule: Candlelight I–III, Magelight I–III, Essence Gift I–II, Detect
+  Dead/Life, Water Breathing I, Spectral Chest I (all still sold elsewhere). New to her: Fire and Frost Shield V (Kata
+  Magic Package), Triumvirate's Chase the Horizon and Sacred Hearth (were Torius') and Night Gate (was Sister Envy's),
+  Apocalypse's Eventuality Grimoire, Milestones and Thaumaturgic Maelstrom (were loot). Equilibrium I–III have no
+  half-cost perk and stay.
+- It empties her hook `GabrielleFunkenfrst_CustomMerchandise 0302D5` (owned since `tools/16`) of its 17 Apocalypse
+  Expert Elementalism/Light Magic tomes (still at Sunwright and in loot) and hangs `000801` on it.
+- Kata Fixes `tools/01` drops 10 entries from her chest `102AD5`: the trader lists A–D, EGO's Mystical list and the
+  Emberlord patch's five sell-all lists (restored additions; `DROP` now filters additions too). Mark and Return stay (she
+  is their only merchant), so do the xxOpenSpells books (Ondusi's Key) and the hook.
+- Kata Fixes' script `;ZP-REMOVE`s the injection of Fire Shield V (Books 10), Frost Shield V (15), Lightborn Recital III
+  (26) and Shock Shield V (34), 8 lines; `.pex` recompiled. New games only.
+- `tools/21-merchant-exclusive.py` (was 20, now 22) adds Gabrielle as a third keeper (the Level-15 entries of `000801`) and
+  overrides Triumvirate's `TVR_Tomes_Litem_Druid/Shaman/Shadow_100_Alteration` (`438212`/`4381D3`/`4381ED`, one tome each,
+  now empty); LEE's L40 list loses 4 more (13 in all).
+
+**Applied to Sunwright and Torius the same day** (curator): `tools/15` and `tools/19` now keep a Novice/Apprentice
+spell only if its line reaches a Master rank. Out: Sunwright's Circle of Protection, Life Absorption and Turn Undead
+I–II (his normal list is 48 entries); Torius' Flame Bite, Grounding and Ice Breath I–II (his list is 82 tomes). All
+still sold elsewhere.
+
+**Torius' Triumvirate tomes always in stock (same day, curator).** Triumvirate's Enderal conversion hangs per-school
+bundles on his hook `0302FE`, nested per tier; the Expert/Master tier bundles (`_075_`, `_100_`) carry `ChanceNone` 1,
+which is 100%: as records they never stocked (the website had counted them as a chance). `tools/19` now replaces each
+bundle on the hook with the tomes in it (recursively, from each bundle's winner: Prophecy's copy where Prophecy takes
+granted tomes out, else the conversion's), Level 1, Master bundles 15; the staves on the hook stay. 35 items, minus
+the 5 Masters `tools/24` keeps to Sunwright and Gabrielle: Torius sells all 104 tomes at every restock. Website: Gabrielle sells 79 Mentalism tomes + Mark/Return; no tome lost its last source (283 before and
+after).
+
+## Sister Envy sells Psionics (2026-12-05)
+
+Curator: Sister Envy (Strange Place, Rhalâta) gets Gabrielle's shape for Psionics (Novice/Apprentice only in lines that
+reach Master; Master Psionics hers alone). Triumvirate's bundles on her hook `SisterEnvy_CustomMerchandise 0302ED` stay
+as they are (Torius' rule: she is the only merchant for six Triumvirate Shadow spells; Night Gate already went to
+Gabrielle).
+
+- `tools/21-sister-envy-psionics.py` writes `ZP_SisterEnvy_PsionicsTomes 000802` (`UseAll`, Novice–Expert at Level 1,
+  Master 15): 66 tomes (18 Master), each row's name, Illusion half-cost perk (= Psionics) and tier asserted. New to her:
+  Mind Wrack VII (Kata Magic Package), Triumvirate's Exodus and Decrepify, Apocalypse's Create Illusion II–V, Harrowing
+  Dirge, Hidden Cobra, Last Word, Scream of Pain, Shroudwalk and Wyrd. Out of her stock by the rule: Clairvoyance,
+  Night Eye, Silence I, Mantra of Distraction/Concealment (all still sold elsewhere); and every Entropy, Elementalism,
+  Mentalism and Light Magic tome she had through the shared lists.
+- It **owns her chest `_00E_Merchant_Rhalata_SisterEnvyContainer 01E893`** (EGO's record, the winner; no other
+  Zenderal plugin touches it): the seven shared tome lists out (trader A–C, EGO's Forbidden A–D, which the Shrouded
+  Mages keep), `000802` in; her hook and the rest of her stock unchanged.
+- Kata Fixes' script `;ZP-REMOVE`s Mind Wrack VII's injection (Books 51, 2 lines); `.pex` recompiled.
+- `tools/22-merchant-exclusive.py` (was 21, now 23) adds her as a fourth keeper, overrides Triumvirate's
+  `TVR_Tomes_Litem_Cleric_100_Illusion 438208` and `Warlock_100_Illusion 4381FE` (one tome each, now empty), and a
+  container for the first time: **Triumvirate 2.0's Cleric Psionics stash `4C0D60`** in the Sun Temple's secret vault
+  loses Exodus (its other four tomes stay). LEE's L40 list loses 2 more (15 in all).
+
+Website: no tome lost its last source (283 before and after).
+
+## Aurora sells Entropy (2026-12-05)
+
+Curator: Aurora Leklerk (her camp, NQ07) gets the same shape for Entropy. She had only Triumvirate's Warlock bundles on
+her hook `AuroraLeklerk_CustomMerchandise 0302F1`; they stay (she is the only merchant for four Warlock Psionics
+spells). Her list is every Master Entropy spell and the lower ranks of those lines; Adept/Expert Entropy outside them
+stays with the Shrouded Mages.
+
+- `tools/22-aurora-entropy.py` writes `ZP_Aurora_EntropyTomes 000803` (`UseAll`, Novice–Expert at Level 1, Master 15):
+  76 tomes (28 Master), each row's name, Conjuration half-cost perk (= Entropy) and tier asserted. Summon Spirit's EGO
+  ranks (Ghostly Horse, Spider, Vatyr) are in. It **owns her chest `_00E_Merchant_FS_NQ07_Aurora 024A7C`** (EGO's
+  record, the winner) + `000803`.
+- Not hers, kept off every list (`tools/24`'s `ENEMY_ONLY`): **Summon Gargoyle Guardian** (carried by Gargoyles in
+  Enderal's boss), **Call the Glacier Hound** and **Summon Sun Fylgja** (Triumvirate tomes in the Myths and Legends
+  reward chest `_00E_NQ29_BossChest 14BECE`, which Prophecy owns and which loads after Magic Patches: they stay that
+  quest's reward).
+- Kata Fixes' script `;ZP-REMOVE`s Death Beam VI (Books 5) and Ritual of the Damned (29), 4 lines; `.pex` recompiled.
+- `tools/24-merchant-exclusive.py` (was 22, then 23) adds her as the fifth keeper and overrides Triumvirate's
+  `Shadow_100_Destruction 4381EE` (Draining Mist, fed Sister Envy), `Warlock_100_Destruction 4381FA` (Hurl Into
+  Sinistra), `Druid_100_Conjuration 438217` and `Shaman_100_Conjuration 4381DF` (one tome each), and the Undercity
+  Shrouded Mage's hook `Wildmage_Undercity_CustomMerchandise 0302F0` (Apocalypse's record, the winner: Grave Curse IV
+  out). LEE's L40 list loses 7 more (22 in all).
+
+**Still elsewhere: five hand-placed loose Master tomes** (SureAI's dungeon rewards): Grave Curse III (Tarpit), Revive V
+(Old Iniath), Summon Mystic Battleaxe V (Fortress Rockwatch), Bow V (Deep Diggers' Hollow) and Sword V (Agnod). Not
+touched: taking them out means disabling placed references. Website: no tome lost its last source (283).
+
+### Every sold spell has a set merchant (2026-12-05)
+
+Curator: after the five school merchants, 73 spells were still sold only by chance (shared random trader lists).
+Each now has a merchant who always stocks it: Novice/Apprentice in Riverville, Adept/Expert in Ark, and Psionics with
+the Drunken Bee's Shrouded Mage ("Psionics is illegal"). The shared random lists are untouched, so other merchants may
+still roll them. Lines are split by tier (Holy Sun Beam I in Riverville, II–III in Ark; Banish, Death Breath, Soul Trap
+likewise).
+
+- `tools/23-set-merchants.py` writes six lists (`UseAll`, Level 1, Mysticals 20), each tome FormKey + spell name asserted:
+
+  | List | Where it goes | Tomes |
+  |---|---|---|
+  | `ZP_Tarhutie_Tomes 000804` | her hook `Tarhutie_CustomMerchandise 0302F7` (Riverville) | 14: Circle of Protection, Life Absorption, Turn Undead I–II, Holy Sun Beam I, Resistance against Poison I, Flame Bite, Grounding, Ice Breath I–II |
+  | `ZP_Kurro_Tomes 000805` | his hook `Kurro_CustomMerchandise 0302F4` (Riverville general store) | 12: Magelight, Candlelight I–III, Detect Dead/Life, Essence Gift I–II, Spectral Chest I, Water Breathing I |
+  | `ZP_DrunkenBeeMage_Tomes 000806` | chest `ZP_Apoc_Merchant_Wildmage_RivervilleChest 1C1E79` | 11: Silence I, Night Eye, Clairvoyance, both Mantras; Banish I, Death Breath I–II, Soul Trap I, Summon Ancestor, Summon Ghostly Wolf |
+  | `ZP_Ora_Tomes 000807` | her hook `OraSteinschlag_CustomMerchandise 0302E3` (Ark marketplace) | 6: Healing Aura I–II, Holy Sun Beam II–III, Resistance against Poison II, Holy Veil |
+  | `ZP_UndercityMage_Tomes 000808` | the Undercity mage's hook `0302F0` (appended by `tools/24`, which rebuilds that hook) | 20: Banish II–III, Death Breath III, Soul Trap II, Fire/Frost/Mud/Soil Elemental I–II, Elemental Wolf, Ghostly Black Bear, Ghostly War Horse; Mysticals Deathstorm, Summon Abomination, Hysteria, Mindstorm, Purge |
+  | `ZP_Gabor_Tomes 000809` | his hook `GaborGaboff_CustomMerchandise 0302D4` (Ark) | 2: Mysticals Lightblade, Panacea |
+
+  **Owns** `0302F4` and `0302E3` (Apocalypse's records + the list), `0302D4` (FS's empty record + the list), chest
+  `1C1E79` (Apocalypse's record + the list).
+- It also flattens Triumvirate's hooks the way `tools/19` flattens Torius': Tarhutie's `0302F7` (+ her list), Aurora's
+  `0302F1` and Sister Envy's `0302ED`, which it now **owns**: Expert/Master bundles had ChanceNone 100%, so Witch Bolt,
+  Cloudkill, Conjure Ravagor/Magister/Leviathan, Iron Maiden, Life Tap and Shadow Dance were by-chance only. Each
+  bundle is read from Prophecy's copy where Prophecy has one. `tools/24` then strips other merchants' exclusives (4).
+  **Rerun 23 when Prophecy changes a Triumvirate tome list.**
+- Website (`import-tomes.py`): Kurro left `LUCKY` (his hook sells tomes). Result: 0 of 562 sold spells by chance only;
+  626 obtainable, 283 unobtainable unchanged.
+
+Regeneration order: 02 → 03 → 11 → 14, 04, 08, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24; then Kata Fixes `tools/01`.
+
+**Magic Patches now masters `The Sunfire's Light.esp`** (eleven masters), so it must load after it. In the Ultra order
+of 2026-12-04 the Sunfire's Light loads at 498 and Magic Patches at 380. The curator's next list update moves it
+before Magic Patches; until then Magic Patches will not load. Ship them together.
+
+Verified: deserializes and round-trips. Not tested in game.
+
+## Duplicate spells out of play (2026-12-05)
+
+The curator went through the duplicate spells in the magic review artifact and picked these. "Remove" means not
+obtainable: the books and spells stay in their plugins and only their distribution goes. `tools/16-resolve-duplicates.py`
+writes all of the Magic Patches side; Kata's Magic Package side is in [`KataFixes`](KataFixes.md).
+
+| Spell | Change | Where |
+|---|---|---|
+| Magic Key I–III (Kata Spell Package) | not obtainable: Ondusi's Key is the list's lock spell | EGO's Kata patch puts the tomes (`0061B9`/`0061CA`/`0061D6:KataPUMBSpellPack.esp`) straight into `_00ETraderSpellBooksLevelB/C/D`, Emberlord's three "sells all" lists (`000801`–`000803`) and the loot lists B/C/D (04's merges). One entry out of each of the nine. Kata's own start-game injection (`Kata_Enderal_InitMod`, FormLists `Kata_Loot_lvl*`) adds nothing: EGO's patch empties those lists |
+| Twister (Apocalypse) | not obtainable: Prophecy's Druid talent grants Kittytails' Twister | tome `03E09A` out of `ZP_Apoc_Tomes_R100`, scroll `039EE3` out of `ZP_Apoc_Scrolls` |
+| Frost Nova, Shock Nova (Apocalypse) | **Rank V** of the Kata Spell Package's Frost Nova and Shock Nova lines (the curator first had them renamed, then chose this) | Spell: name `Frost Nova (Rank V)` / `Shock Nova (Rank V)`, Master tier (half-cost perk `0C44C2`, as Kata's Rank IV), cost 75 / 100 (Rank IV: 56 / 79). Damage keeps Apocalypse's shape, the main effect plus two rings that add up to double: frost 46 + 23 + 23 (92 near the caster), shock 60 + 30 + 30 (120 at the edge); Rank IV does 35 / 46. Slow and disintegrate riders unchanged. Tomes: title and text renamed, 380 / 400 gold; moved out of Barnabas' and Gabrielle's `_CustomMerchandise` and `ZP_Apoc_Tomes_R050`/`R075`, into `_00ETraderSpellBooksLevelD` at level 15 (with Rank IV: Torius, Gabrielle, the Northwind traveller) and `ZP_Apoc_Tomes_R100`. The two damage effects' descriptions now say "up to double". Scroll, staff and enchantment keep Apocalypse's names |
+| Deep Storage (Apocalypse) | becomes **Spectral Chest (Rank IV)**, BaseCost 80 → **500** (manual cost, Expert Mentalism; Enderal's Ranks I–III cost 75/110/162) | Enderal's Spectral Chest (`_00E_FS_SpectralChestSC`) opens a hidden actor's inventory capped at 15/30/55 + Mentalism, never in combat; Deep Storage (`WB_DeepStorage_Script`) remotely opens container ref `0E377C` in Apocalypse's test cell, no cap, no combat lock. So Rank IV is the uncapped one. Renamed: spell (02's override), tome title and text, effect name and description, scroll, and container `085009` (its name is the open window's title). Players' stored items live on the placed ref, so they survive |
+| Blink, Curse I–III (Kata Magic Package) | not obtainable | Kata Fixes' injection script |
+
+The nine Kata lists and the six Apocalypse lists are each the current winner's record verbatim minus the entries
+(verified: no plugin after those winners overrides them). The changed spells, tomes and effects are Apocalypse's, which nothing
+else in the list overrides. **Magic Patches now masters `EGO SE - KataPUMB Spells - Emberlord sells all spells.esp`** (twelve
+masters); it loads at 251, before Magic Patches. Magic Patches now owns `_00ETraderSpellBooksLevelB/C/D`, Emberlord's
+three lists, `ZP_Apoc_Tomes_R050/R075/R100`, `ZP_Apoc_Scrolls`, `Barnabas_CustomMerchandise` and
+`GabrielleFunkenfrst_CustomMerchandise`.
+
+**Regeneration order: 16 runs last** (02 → 03 → 11 → 14, 04, 08, then 16). It edits the spells 02 writes and the loot
+lists 04 writes. It refuses to run twice on the same
+02/04 output (every edit is asserted by count).
+
+Verified: deserializes, and every changed file round-trips identically. Not tested in game. Saves where Kata's
+injection already ran keep the Magic Package's Blink and Curse in the lists; the Magic Key and Twister removals reach
+existing saves at the next vendor restock.
+
+## Overlapping spells as ranks of one spell (2026-12-05)
+
+Curator's next pass over the duplicate list: where Enderal, Kata and Apocalypse each ship a spell doing the same thing,
+each keeps its own mechanics but they become ranks of one spell, ordered by Mana cost and strength.
+`tools/17-rank-overlaps.py` holds one table entry per line (`LINES`), and runs after 16 (it adds to 16's trader list D).
+Apocalypse spells are edited in 02's overrides; every other record is copied from its load-order winner in
+`reference/` (checked against Ultra on 2026-12-05). Base Enderal records are localized and this plugin is not, so the
+tool writes their names English-only, which is what the build keeps.
+
+### Telekinesis
+
+| Rank | Was | Does | Cost, tier | Tome |
+|---|---|---|---|---|
+| I | Telekinesis (Enderal `01A4CC`) | pulls objects | 10/s concentration, Adept (unchanged) | 80 gold; novice trader/loot lists (unchanged) |
+| II | Force Grab (Kata Magic Package `00C097`) | pulls objects **and living creatures** | **100/s → 20/s**, Master → **Expert** | 860 → **220** gold; Kata's injection, tier C lists at level 36 (unchanged) |
+| III | Telekinetic Gauntlet (Apocalypse `002E2A`) | holds a creature in front of you for 10 s, −50% magic resistance | 102 fire-and-forget, Master (unchanged) | 370 gold; Master loot, and now also trader list D at level 15 (with the other Master tomes) |
+
+Force Grab's 100 was Mana **per second** (a concentration spell's cost is per second), which nobody could hold.
+Gauntlet's two magic effects are renamed Telekinesis too. Not tested in game.
+
+## Eventuality Grimoire no longer hurts its caster (2026-12-05)
+
+Apocalypse's Eventuality Grimoire (`00C13D`, effect `082F7B`, script `WB_HethothsGrimoire_Script`) places a floating book
+64 units in front of the player and, every 1.25 s for 30 s, re-casts the spell in the player's left hand at a marker
+1000 units ahead: `TriggeredSpell.RemoteCast(CreatedBook, CasterActor, FinisherBox)`. The book is the cast's
+**source** and the player only its blame actor, so the engine's own-spells-don't-hit-you rule (which looks at the source)
+did not cover the player: the curator was being hit by the recasts.
+
+A data-only fix doesn't exist: `ModIncomingSpellMagnitude` has only the Perk Owner and Spell condition tabs (EGO
+`001F8A`, Enderal `_00E_FrozenPerk 0EEE89`), so a perk cannot tell the player's recasts from an enemy's spell.
+
+**Fix (curator's choice): the recast is fired from the player**, `RemoteCast(CasterActor, CasterActor, FinisherBox)`.
+Trade-off: projectiles now leave from the player, not the book; the book is still placed, moved and removed as before.
+Hit Where You Aim re-aims them at the crosshair, the same direction the marker sat in.
+
+`src/MagicPatches/Scripts/source/WB_HethothsGrimoire_Script.psc` is the Champollion decompile of Apocalypse's `.pex`
+(no source ships) with that one line changed; no property added or removed. **Magic Patches now ships a loose
+`Scripts/` folder** (manifest `scripts` block, `.gitignore` exception); loose scripts beat Apocalypse's BSA. Compiles
+with 0 errors; no other script of that name is on the import path. Not tested in game.
+
+### Grave Curse
+
+| Rank | Was | Does | Cost, tier | Tome |
+|---|---|---|---|---|
+| I–III | Grave Curse (Enderal `02F283`/`02F284`/`02F285`) | curse a living target (slower Health and Stamina regeneration); if it dies while cursed it explodes for 50% of its base Health to nearby enemies | 48 / 66 / 85; Adept / Expert / Master (unchanged) | unchanged |
+| IV | Corpse Explosion (Apocalypse `1212EB`) | explode any corpse at once for 40% of its max Health | 76 → **110**, Adept → **Master** (Conjuration = Entropy half-cost perk) | 170 → **420**; still the Shrouded Mage |
+
+Its magic effect `1212EA` is renamed Grave Curse; its description (which explains the corpse) and its proc spell are
+unchanged. Folding the corpse case into Enderal's own Grave Curse script was the alternative; the curator chose the
+data-only rank. Not tested in game.
+
+### Create Illusion
+
+| Rank | Was | Does | Cost, tier | Tome |
+|---|---|---|---|---|
+| I | Create Illusion (EGO `001CCE`) | summons a decoy ("Illusion", `XionIllu2`) that distracts enemies for 30 s | 53 → **25**, Apprentice → **Novice** | 50 → **40** gold |
+| II | Pale Shadow (Apocalypse `08558A`) | the target enemy is attacked by its own image (same damage, 1 Health) | 21 → **45**, Novice → **Apprentice** | 55 → **110** gold |
+| III | Evil Twin (Apocalypse `037332`) | while concentrating, images of every nearby enemy attack them | 27/s, Adept (unchanged) | 210 (unchanged) |
+| IV | Spectral Warband (Apocalypse `085579`) | images of every ally in combat within 75 ft (followers, summons, friendly guards) fight for 60 s; nothing without allies. Curator: Phasmalists already create allies, so it sits below the top rank | 216 → **120**, Master → **Expert** | 420 → **300**; loot only (unchanged) |
+| V | Mirror Entity (Apocalypse `037E1A`) | you control an image of a humanoid; you can still cast | 148, Master (unchanged) | 480; loot only (unchanged) |
+
+Each Apocalypse rank's main effect is renamed Create Illusion (the "- FX" effects, Pale Shadow's scroll and staff and
+the Warband's and Mirror Entity's scrolls keep their names). Distribution unchanged. **Unresolved References Cleanup also overrides Pale
+Shadow's, Evil Twin's and the Warband's effects** (`085582`, `020FD4`, `085576`, minus dangling `09E0C9:Skyrim.esm`) and loads last, so 17 starts
+from its copy wherever it has one; until it is regenerated (00a → 00b → 01) after this Magic Patches is deployed, those
+three effects show their old names in the active-effects list. Not tested in game.
+
+## Summons from Kata's Spell Package, not its Magic Package (2026-12-05)
+
+Curator: the Magic Package is the older pack the Spell Package replaces, so the list's summons should come from the
+Spell Package. Before this, players got only the Magic Package's summons (Lost One I–VI, Spirit I–VIII, Wood
+Elemental: Kata's injection script put them in the trader and loot lists), and of the Spell Package's summons only EGO's
+four Ghostly ones (Horse, Spider, Vatyr, War Horse) were distributed. The rest had no source. Neither pack's Lost One or
+Spirit summons is EGO-balanced; the Ghostly ones are.
+
+- **Magic Package summons out:** all 32 summon injections commented out (`;ZP-REMOVE`) in Kata Fixes' script,
+  including Ancestor and Wood Elemental, which have no Spell Package version (curator: remove both). New games only.
+- **Spell Package summons in** (`tools/18-kata-summons.py`, runs after 17): Lost One I–VI and Spirit III–IX, sold the
+  way EGO sells the Ghostly ones: EGO's **Forbidden** trader lists (Sister Envy, the four Shrouded Mages, the Riverville
+  wild mage; Entropy is forbidden magic) and the loot lists, by tier: Novice/Apprentice → A, Adept → B, Expert → C,
+  Master → D (EGO's own split). Forbidden A–C entries at level 1, D at 15, loot at 1 (Lost One III and Spirit III at 5 since
+  2027-01-01, below). Magic Patches now **owns** the four
+  `_00E_FS_Forbidden_TraderSpellBooks_A–D` lists (EGO's Kata patch's records + these entries).
+- **Spirit summons Psionics → Entropy**, as EGO did for the Ghostly ones: half-cost perk Illusion tier → Conjuration
+  tier, effect `MagicSkill` and school keyword (`1076F2` → `1076F4`), tome mesh. Each Spirit effect is used by its own
+  spell only.
+- **Names follow the tomes:** Kata's spells were numbered differently from their tomes (two "Lost One (Rank II)"s).
+  Lost One I Warrior, II Archer, III Mage, IV Knight, V Lich, VI Grotesque; Spirit III Pus Beetle, IV Leopard,
+  **V Lion** (its tome said IV, like Leopard's; renamed too), VI Troll, VIII Mammoth, IX Colossus. Spirit I, II, VII are
+  EGO's Ghostly Horse, Spider and Vatyr, named as EGO has them.
+- **Summon Demon I–V stays out** (curator).
+- **Costs on EGO's summon ladder** (curator, same day). Kata's own ran 75–230 (Lost One I at Novice was 75). EGO's and
+  Enderal's own summons by tier: Apprentice ~70 (Ghostly Horse 65, Ghostly Spider 70, Ghostly Wolf 70, Ancestor 84),
+  Adept ~110–120 (Ghostly Black Bear 110, Panda 112, Elementals I 118–131), Expert ~165–190 (Elemental Wolf 150, Ghostly
+  Vatyr 185, Oorbaya I 190), Master ~260 (Oorbaya II); no native Novice summon. Climbing by rank within a tier:
+
+  | Spell | Tier | Kata | Now |
+  |---|---|---:|---:|
+  | Lost One I Warrior / II Archer | Novice | 75 / 75 | **40 / 45** |
+  | Lost One III Mage | Apprentice | 88 | **75** |
+  | Lost One IV Knight | Adept | 110 | **115** |
+  | Lost One V Lich | Expert | 180 | **175** |
+  | Lost One VI Grotesque | Master | 230 | **260** |
+  | Spirit III Pus Beetle | Apprentice | 79 | **75** |
+  | Spirit IV Leopard / V Lion | Adept | 96 / 106 | **110 / 120** |
+  | Spirit VI Troll | Expert | 118 | **165** |
+  | Spirit VIII Mammoth / IX Colossus | Master | 168 / 210 | **240 / 270** |
+
+  EGO's Ghostly summons (Spirit I, II, VII, War Horse) unchanged. Durations stay Kata's 180 s (EGO's and Enderal's
+  summons last 80–100 s).
+
+Every source record is the current load-order winner (EGO's Kata patch's copy, else the Spell Package's). Not tested
+in game.
+
+### Summon tiers and the camp chest (2027-01-01)
+
+Report: a "Master" Summon Lost One (Rank III) tome in the starting chest at Jespar's camp. Two causes:
+
+- **Shown as Master:** Kata's six Lost One effects (`002E65`–`002E6A`) all have `MinimumSkillLevel` 100, which is where
+  the game reads the tier from. Step 18 now overrides them with their real tier: 0 / 0 / 25 / 50 / 75 / 100. Same fault
+  and fix on Spirit III–VI (25 / 50 / 50 / 75); VIII and IX really are Master. EGO's Kata patch already
+  corrects Spirit I, II and VII.
+- **In the chest:** Juno's chest rolls `01E_RucksackLoot 09059C` four times → `_00E_SpellBooksLootA 13798C` → our level 1
+  entry for the tome (about 1 in 600 per new game). The entry is now level 5, like the Apprentice Apocalypse sublists,
+  and so is Spirit III (Pus Beetle, also Apprentice). The Forbidden trader list keeps both at 1.
+
+**Step 18 cannot be rerun alone in place:** it stops on loot lists that already have its tomes, and it would undo later
+steps (tome prices, merchants). These records came from running it on a scratch copy with its loot entries taken
+out. Labels confirmed in game 2027-01-01.
+
 ## Healing Aura and Stable Spellwork vs food and potions (2026-12-06)
 
 Two player reports (GreaseLord, 2026-11-17, still happening 2026-11-20):
@@ -201,7 +668,7 @@ Pretzel `0B360E` gives `HealRate` +1 and `HealRateMult` +100 for 180 s, and 19 m
 the aura up and the multiplier is 101%: (100 + 1) × 101% ≈ 100% of max Health a second. EGO's own foods (`HealRate`
 +70 to +160) multiplied by Food & Harvest's `HealRateMult` blow up the same way. Those are not changed here.
 
-`tools/14-healing-aura-and-stable-spellwork.py` writes both MGEFs: EGO's records verbatim, archetype turned `Script`
+`tools/25-healing-aura-and-stable-spellwork.py` writes both MGEFs: EGO's records verbatim, archetype turned `Script`
 with `ZMP_HealingAuraScript` (`Scripts/source`). Once a second, while the caster is out of combat, it restores
 magnitude / 100 % of max Health (SKSE `GetActorValueMax`), capped at what is missing. The magnitude is 100 or 150, so
 1% or 1.5%. `fCombatHealthRegenRateMult` is 0 in this list, so the old aura did nothing in combat either. Food's own
@@ -249,12 +716,107 @@ spell actually does is the ability `Kata_AB_CowlOfDeath 007178`:
 `00717B`'s own text says the same, and nothing in the pack lowers Entropy costs. So the bug is the text, not the
 effect.
 
-`tools/15-ritual-of-the-damned-text.py` writes `007179`: Kata's record verbatim with the description replaced. It now
+`tools/26-ritual-of-the-damned.py` writes `007179`: Kata's record verbatim with the description replaced. It now
 reads: lose 50 Health and 50 Stamina, have 2 more summoned or raised minions, recast to remove. Only Kata defines it.
 Kata's other pack (`KataPUMBSpellPack.esp`) has its own Ritual of the Damned (+1 summon, its text is right); that one
 is untouched.
 
 Deployed to Patch Collection together with the section above. **Unverified in game.**
+
+## Ritual of the Damned could not be switched off (2026-12-29)
+
+Player report (Discord): 422 Mana, menu cost 197, and the recast that should end the ritual fails with "not enough
+Mana". Started after taking Sinistrope memories.
+
+- `Kata_Spell_CowlOfDeath 00717D` is two-handed (`BothHands`) but has no `NoDualCastModification` flag. Sinistrope's
+  Practiced Ritualist `069D22` (`CanDualCastSpell` for Entropy and Psionics) therefore makes every cast a dual cast.
+- A dual cast costs `fMagicDualCastingCostMult` times as much, 2.3 under EGO: 197 x 2.3 = **453**. The menu shows the
+  single-cast cost. The first cast worked because the memory was not learned yet (inferred from the report).
+- SkyrimSE.exe 1.7.104: the two-handed cast start (`0x1406D6A23`) calls the spell's flag getter (vtable +0x2F8, bit 23)
+  and only sets the dual-casting state when it is clear; the Mana check (`0x1405CA304`) and the Mana payment
+  (`0x1405BFF38`) multiply the cost whenever that state is set. So the flag removes the extra cost. **[verified]**
+
+`tools/26` now also writes `00717D`: Kata's record plus the flag. Only Kata defines it. No new game is needed.
+Builds and round-trips; **unverified in game.**
+
+**The same gap in ten more spells (same day).** `tools/31-two-handed-no-dual-cast.py` adds the flag to every other
+taught two-handed spell that lacked it. No cost, duration or strength changes; they just can't be dual cast any more.
+
+| Spell | Record | Cost | Written as |
+|---|---|---|---|
+| Ritual of the damned (Kata's other one, +1 summon) | `003B14:KataPUMBSpellPack.esp` | 150 | Kata's record + flag |
+| Soul Cloak (Rank II) | `003B1B:KataPUMBSpellPack.esp` | 180 | Kata's record + flag |
+| Recital of Erodan | `002238:KataPUMB_SpellPackage.esp` | 100 | Kata's record + flag |
+| Summon Ghostly War Horse | `00081A:EGO - KataPUMB Spell Package.esp` | 170 | EGO patch's record + flag |
+| Summon Ghostly Horse / Spider / Vatyr | `002E84` / `002E86` / `002E90:KataPUMBSpellPack.esp` | 65 / 70 / 185 | EGO patch's record + flag |
+| Deep Storage (Spectral Chest IV) | `003907:Apocalypse - Magic of Skyrim.esp` | 500 | flag on step `16`'s record |
+| Acceleration Rune | `124EC9:Apocalypse - Magic of Skyrim.esp` | 215 | flag on step `02`'s record |
+| Conjure Leviathan | `22E328:Triumvirate - Mage Archetypes.esp` | 111 | flag on step `06`'s record |
+
+Mark and Return (`03C5F5`, `03C5F6`) lack the flag too but need nothing: EGO's effects have no magic school, and the
+dual-cast memories only cover schools. **Unverified in game.**
+
+## Apocalypse 2.1.0, Triumvirate 2.0.1 and the installed list (2026-12-28)
+
+- **Charge times.** `ManualCostCalc` also stops the engine working out a spell's charge time, so every spell repriced here
+  whose charge time was automatic cast instantly. Upstream now writes the times (33 Apocalypse, 24 Triumvirate spells);
+  55 of our overrides lacked them. Rebuilt on the new versions, every override has upstream's charge time (checked).
+- **Tiers.** Apocalypse 10.4.1 moved Mystic Wind, Spell Twine and Conjure Entropic Mentor to another half-cost perk. Our
+  costs already came from the effects' skill level, so 37, 55 and 155 stay. Mystic Wind is now an unranked Apprentice
+  spell and leaves Sunwright's list; Kurro always stocks it.
+- **Resistance depletion imported.** The installed Patch Collection's Magic Patches held 36 record files this repo
+  lacked: 8 effects `000800`–`000807`, quest `000808`, 27 overrides, and `ZMP_ResistDepletionScript.pex`. They were
+  serialized from the installed plugin and added unchanged. No generator or `.psc` came with them.
+- **Renumbered.** The merchant lists had used `0x800`–`0x809` on this branch only, never in a release. They moved to
+  `0x810`–`0x819`. Older sections of this doc quote the old IDs.
+- **Sunwright's lists** went to [MasterTomesPatch](MasterTomesPatch.md), with `tools/15` as its `tools/01`.
+- **Triumvirate's 45 tier lists** still have ChanceNone 100% in 2.0.1. Every merchant hook that used them is flattened
+  here, so none is reachable and the Triumvirate Tome Fix hotfix can go.
+
+## Tome prices (2026-12-28)
+
+Curator: Zenderal pays far better than Enderal, so Master tomes should be expensive and Expert tomes should cost what
+Master tomes did. Approved values: Adept 200, Expert 370, Master 1,200.
+
+**Why these numbers.** Pathless Hand jobs pay about 110 at first and 280 at top rank with no daily limit; the bounty
+boards hold 8,080 in total; the Learning Books for a skill's last 25 points cost 14,000 at Rhetoric 50 (25 × 200 × 2.8).
+A Master tome cost about 1,050, or four top-rank jobs. It now averages 3,519 (12–13 jobs), so five of them cost about as
+much as those books.
+
+**Rule** (`tools/27`, which reads the live list and writes `tome-prices.json`): tier value × √(Magicka cost ÷ median of
+the tier and cast type), clamped to 80–130%, rounded to 25. `tools/28` writes the overrides (the winning record, only
+`Value` changed), `tools/29` the [readable list](../magic/tome-prices.md).
+
+| Tier | Tomes | Average value | At Rhetoric 50 |
+|---|---|---|---|
+| Adept | 137 | 143 → 201 | 562 |
+| Expert | 153 | 234 → 376 | 1,052 |
+| Master | 124 | 363 → 1,257 | 3,519 |
+
+- **Left alone:** Aero, Kitty's packs, Supernova and Shatterveil (own injector quests, priced by their authors);
+  Ghostlight (tomes are crafted); Kata's retired copies (only in form lists that EGO's Kata patch empties); Mystical
+  tomes (value 1,000, not taught by a normal tome).
+- **New master:** `xxOpenSpells.esp` (Ondusi's Key).
+- **Found by the scan:** SureAI's Death Storm `1379E6`, which EGO retired, is still in Legendary Enemies' level 40
+  reward list. It is priced, not removed.
+- **Checked:** all 414 tomes equal the live winner except for the value, no plugin after this one touches them, and the
+  rest of the plugin is unchanged. Installed 2026-12-28; the curator booted the game with it and the prices look good
+  (2026-12-29).
+
+## Triumvirate tomes off sale for now (2026-12-29)
+
+Curator: some Triumvirate spells are moving into Prophecy's perk tree, and which ones is not settled. Until it is, no
+merchant sells any of them. `tools/30-hold-triumvirate-tomes.py` runs last and takes 58 entries (52 tomes) out of ten
+finished lists: Torius' hook 22, Aurora's 9 + 2, Sister Envy's 7 + 4, Tarhutie's 4, Gabrielle's 3, and in Master Tomes
+Patch Sunwright's 2 + 3 and Isra's 2.
+
+- **Left alone:** the 20 staves on those hooks (they teach nothing), the Psionics stash in the Sun Temple's vault
+  `4C0D60`, the Myths and Legends reward chest `14BECE` (Prophecy's), and the tome prices.
+- `exclusive-tomes.json` still names the Master tomes, so they stay out of trader lists and Legendary Enemies' drops.
+- **To bring them back:** take the spells Prophecy grants out of the tables in `19`–`24` and Master Tomes Patch `01`, then
+  rerun `19`–`24` and Master Tomes Patch `01` and `02` in the usual order without `30`. Delete `30` when nothing is held.
+- **Checked:** in the installed list with the two new builds swapped in, no merchant chest reaches a Triumvirate tome.
+  Both plugins differ from the installed ones by those removed entries only. Not tested in game.
 
 ## Enemy frost drains a quarter of the Stamina (2026-12-08)
 
@@ -266,7 +828,7 @@ Every frost damage effect in the list is a `DualValueModifier` on Health with St
 Elemental's fist and the trap Ice Storm, 1.3 on MQ07a's battlemage). The survey (`arch-docs/magic/data`, dataset of
 2026-12-08) found 95 winning frost effects with a Stamina second value behind 166 spells; which spells enemies actually
 get was read from the NPC records and leveled spell lists of Skyrim.esm, FS, EGO, Kata and Apocalypse
-(`reference/`). That split the work three ways, all in `tools/16-enemy-frost-stamina.py`:
+(`reference/`). That split the work three ways, all in `tools/32-enemy-frost-stamina.py`:
 
 - **13 enemy-side effects, weight ×0.25** (the winner's record, nothing else changed): Skyrim's `FrostDamageConcAimed
   013CAA` / `FrostDamageFFAimed 01CEA2` / `FrostDamageFFAimedArea 01CEA3` (every `NPCFrostbite*`, `NPCIceSpike*`,
@@ -315,7 +877,7 @@ spells. for channeled spells have it drop by 1% per second they hit you." Same d
 1.19.0, 75%).
 
 **The player only.** Quest `ZMP_ResistDepletion` **`0x808`** (start-game enabled, so it starts on an existing save) has a
-player alias running `ZMP_ResistDepletionScript`, generated and compiled by `tools/17-resist-depletion.py` (which asserts
+player alias running `ZMP_ResistDepletionScript`, generated and compiled by `tools/33-resist-depletion.py` (which asserts
 the `.pex` holds this script's strings). Papyrus, no DLL. Its `OnMagicEffectApply` reads, for every effect landing on
 the player:
 
@@ -375,7 +937,7 @@ Elementarwesen und mechanische Kreaturen"; base Enderal's Illusionist), and Ende
 way, `HasPerk 069E5D` Run On Target (29 FS effects, e.g. `_00E_FS_Dreameater_ExtraDamage_ME_Illusionist 02F3D7`; EGO
 repoints vanilla's `PerkMasterMind*` effects at it too).
 
-`tools/18-psionic-undead-perk.py` overrides the eight effects that name `059B76`, each the live winner verbatim with
+`tools/34-psionic-undead-perk.py` overrides the eight effects that name `059B76`, each the live winner verbatim with
 only the perk swapped to `069E5D`: Apocalypse's seven twins (Compelling Whispers `05865D`, Enslave the Weak `0791A0`,
 Shared Trauma `0CD2D9`, Empathic Agony `0321BF`, Harrowing Dirge `0C74E9`, Scream of Pain `0321C0`, Mind Vision
 `042189`) and Triumvirate's Traitorous Shadow `3727BE` (its automaton gate). It asserts that these are every `059B76`
@@ -395,3 +957,34 @@ the other cursed ones.
 
 The Blessing of Life stagger in the same report was not a magic record: see
 [`ChocolatePoiseFortifyFix`](ChocolatePoiseFortifyFix.md).
+
+## Local work merged onto the 1.0 magic branch (2026-12-29)
+
+The three sections above come from the curator's checkout and were never pushed. Their steps are renumbered because the
+branch already used 16-18: enemy frost Stamina is `tools/32`, resistance depletion `tools/33`, the Psionic undead perk
+`tools/34`. All three write only their own files, so they run at any point in the order.
+
+- **30 weapon enchantments restored.** Commit `1bff9dcb` deleted every `08` override from `ObjectEffects/` and kept only
+  the five frost staff enchantments of step `32`. The commit message does not mention it and the installed plugin has
+  all 35, so it is treated as an accident. The 30 files are the curator's, identical to the installed plugin's records.
+- **Psionic undead perk rebuilt on the new versions.** `34` now reads `reference/mods/Apocalypse` (Apocalypse - Enderal
+  Patch 2.1.0 without the NAVI) and `reference/mods/Triumvirate` (Enderal Conversion 2.0.1). 2.1.0 changed one of the
+  eight: Empathic Agony's twin has 0.4 where 1.2.0 had 0.75.
+- **Frost and resistance records unchanged.** The records imported on 2026-12-28 are the installed plugin's, so `32`
+  and `33` were not rerun. Rerunning `32` rewrites its files with the Chinese and Korean strings the import dropped.
+- **Checked:** every record file of the installed plugin (9 December) is in this build.
+
+## Buff spells cost Arcane Fever (2026-12-29)
+
+Decided by WhisperDealer: all schools, a flat charge per line, Healing Aura at 5. The spells, prices, reasons and what stays free are in
+[`buff-fever-proposal.md`](../magic/buff-fever-proposal.md). `tools/35-buff-fever.py` writes the 53 spells: the winning
+record plus the fever effect as its last effects. This reverses step `07`'s "fortifies stay free" for these spells;
+Triumvirate's buffs are still free until its tomes are back on sale.
+
+**Depth of Concentration raises fever unless the spell compensates.** `069CFE` / `085638` multiply every magnitude of a
+spell with a `MagicSchoolRestoration` or `MagicSchoolAlteration` effect by 1.14 / 1.26. EGO's three fever entries on Flash
+Heal (1.5, 1.3158, 1.1904, by perk) divide that back out, so the charge stays 1.5. They are not a discount. 42 of the 53 need
+that block and have it; the other 11 have no such keyword and carry the plain effect.
+
+Checked: the built plugin round-trips, and its 53 records equal the live winners (Ultra, extracted the same day) in name,
+cost and every effect except the fever. No other Zenderal plugin carries them. **Not tested in game.**

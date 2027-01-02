@@ -80,6 +80,8 @@ Thumbs.db
 !src/SkipPrologue/Scripts/compiled/*.pex
 !src/KataFixes/Scripts/compiled/
 !src/KataFixes/Scripts/compiled/*.pex
+!src/MagicPatches/Scripts/compiled/
+!src/MagicPatches/Scripts/compiled/*.pex
 !src/EGO21Compat/Scripts/compiled/
 !src/EGO21Compat/Scripts/compiled/*.pex
 !src/BrawlFixes/Scripts/compiled/
@@ -118,6 +120,11 @@ Thumbs.db
 /arch-docs/magic/data/.provenance.json
 
 /zenderal/
+
+# The Pathless Hand's journal knotwork: Vel'dun's arrow and right end are in the drawing, and the built movies are
+# Nithog's and Jelidity's files with our pieces added (src/PathlessHand/tools/05-build-knotwork.py)
+/src/PathlessHand/art/knotwork-veldun.svg
+/src/PathlessHand/knotwork/
 
 # Python bytecode from the src/*/tools generators.
 __pycache__/
@@ -221,9 +228,6 @@ __pycache__/
 # Necromancers (The Unsent): ritual circles + Zen, First of the Unsent
 !src/Necromancers/Scripts/compiled/
 !src/Necromancers/Scripts/compiled/*.pex
-# MagicPatches: Healing Aura script (2026-12-06)
-!src/MagicPatches/Scripts/compiled/
-!src/MagicPatches/Scripts/compiled/*.pex
 !src/SorceryBladestaff/Scripts/compiled/
 !src/SorceryBladestaff/Scripts/compiled/*.pex
 !src/SorceryWand/Scripts/compiled/

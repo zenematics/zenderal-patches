@@ -3,13 +3,7 @@ EditorID: TrapFrostDamageConcAimed
 Version2: 6
 Name:
   TargetLanguage: English
-  Values:
-  - Language: English
-    String: Frostbite
-  - Language: Chinese
-    String: 霜噬术
-  - Language: Korean
-    String: 냉기
+  Value: Frostbite
 MenuDisplayObject: 09DB72:Skyrim.esm
 Keywords:
 - 01CEAE:Skyrim.esm
@@ -48,24 +42,4 @@ Sounds:
   Sound: 03E5CB:Skyrim.esm
 Description:
   TargetLanguage: English
-  Values:
-  - Language: English
-    String: A blast of cold that does <mag> points of damage per second damage to Health and Stamina.
-  - Language: German
-    String: Ich könnte doch mit ihr reden und herausfinden, ob sie interessiert ist.
-  - Language: Spanish
-    String: Quizá yo pueda hablar con ella y ver si está interesada.
-  - Language: Italian
-    String: Potrei parlarle io, per vedere se è interessata.
-  - Language: Polish
-    String: Może mogę porozmawiać z nią w twoim imieniu. Dowiem się, czy jest zainteresowana.
-  - Language: Russian
-    String: Может, я смогу с ней поговорить. Посмотрим, заинтересуется ли она.
-  - Language: French
-    String: Je peux peut-être aller lui parler à votre place, pour voir si elle est intéressée...
-  - Language: Japanese
-    String: 代わりに彼女と話そう。興味があるかどうか確かめてみる
-  - Language: Chinese
-    String: 释放一股寒风，对生命和耐力造成每秒<mag>点伤害。
-  - Language: Korean
-    String: 체력과 지구력에 매 초 <mag>의 피해를 입히는 차가운 돌풍.
+  Value: A blast of cold that does <mag> points of damage per second damage to Health and Stamina.

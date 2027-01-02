@@ -1,0 +1,18 @@
+FormKey: 000858:[FB] Dread Sovereign Armor.esp
+VersionControl: 13550
+EditorID: 000_Recipe_Dread_Tyrant_Bodysuit
+Items:
+- Item:
+    Item: 0800E4:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 0DB5D2:Skyrim.esm
+    Count: 1
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 0CB40F:Skyrim.esm
+  ComparisonValue: 1
+CreatedObject: 000801:[FB] Dread Sovereign Armor.esp
+CreatedObjectCount: 1

@@ -20,7 +20,7 @@ VirtualMachineAdapter:
       Object: 000014:Skyrim.esm
     - MutagenObjectType: ScriptFloatProperty
       Name: WB_FractionDamage
-      Data: 0.75
+      Data: 0.4
     - MutagenObjectType: ScriptObjectProperty
       Name: WB_Illusion_EmpathicAgony_Global_XP
       Object: 0321BD:Apocalypse - Magic of Skyrim.esp

@@ -1,0 +1,36 @@
+FormKey: 000B98:Master Tomes - The Hollow Man.esp
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _THM_TIF_Reward
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Tome
+      Object: 02F2A5:Enderal - Forgotten Stories.esm
+  ScriptFragments:
+    MutagenObjectType: ScriptFragments
+    FileName: _THM_TIF_Reward
+    OnEnd:
+      ExtraBindDataVersion: 1
+      ScriptName: _THM_TIF_Reward
+      FragmentName: Fragment_0
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Value: Good choice. Don't cast it twice in a row. It takes what it takes.
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000B00:Master Tomes - The Hollow Man.esp
+  ComparisonValue: 1

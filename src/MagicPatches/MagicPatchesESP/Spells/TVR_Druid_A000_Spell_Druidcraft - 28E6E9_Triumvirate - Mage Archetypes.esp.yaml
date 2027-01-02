@@ -15,6 +15,7 @@ Flags:
 - IgnoreResistance
 - NoAbsorbOrReflect
 - NoDualCastModification
+ChargeTime: 0.5
 CastType: FireAndForget
 TargetType: TargetActor
 Range: 40

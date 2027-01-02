@@ -1,0 +1,8 @@
+FormKey: 000A5A:Master Tomes - Sunfire's Light.esp
+EditorID: _SFL_Sunfire_RewardBoon
+Name:
+  TargetLanguage: English
+  Value: Boon (Rank V).
+Branch: 000A57:Master Tomes - Sunfire's Light.esp
+Quest: 000A47:Master Tomes - Sunfire's Light.esp
+SubtypeName: CUST

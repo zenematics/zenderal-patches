@@ -3,13 +3,7 @@ EditorID: WispIceVolleyEffect
 Version2: 5
 Name:
   TargetLanguage: English
-  Values:
-  - Language: English
-    String: Ice Volley
-  - Language: Chinese
-    String: 冰晶齐射
-  - Language: Korean
-    String: Ice Volley
+  Value: Ice Volley
 MenuDisplayObject: 09DB72:Skyrim.esm
 Keywords:
 - 01CEAE:Skyrim.esm
@@ -56,24 +50,4 @@ Sounds:
   Sound: 03F1F0:Skyrim.esm
 Description:
   TargetLanguage: English
-  Values:
-  - Language: English
-    String: A volley of frozen shards that do <mag> points of damage, and twice as much Stamina damage.
-  - Language: German
-    String: Lederarmschienen der Großen Flinken Finger
-  - Language: Spanish
-    String: Brazales de cuero de destreza manual mayor
-  - Language: Italian
-    String: Bracciali di pelle di prontezza maggiore
-  - Language: Polish
-    String: Skórzane karwasze lepszych zręcznych rąk
-  - Language: Russian
-    String: Кожаные наручи настоящего карманника
-  - Language: French
-    String: Gantelets de cuir de dextérité accrue
-  - Language: Japanese
-    String: 革の器用さの腕当て(大)
-  - Language: Chinese
-    String: 齐射的冰晶造成<mag>点伤害，以及双倍耐力减损。
-  - Language: Korean
-    String: 얼음 파편들을 발사해 체력에 <mag>의 피해를 입히고 지구력에는 두 배의 피해를 줌.
+  Value: A volley of frozen shards that do <mag> points of damage, and twice as much Stamina damage.

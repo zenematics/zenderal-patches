@@ -8,7 +8,7 @@
 - **Ships:** `Zenderal - Legendary Enemies Tome Fix.esp`
 - **Block:** none
 
-Legendary enemies dropped base Enderal tomes EGO retired (Panic Rank II `137454` from an Old Tunnel minotaur; player report 2026-11-17): Enderal Legendary Enemies Enhanced's reward lists `LEE_RewardSpellTome_L01`–`L40` (`000F52`–`000F56`) verbatim minus their 52 retired tomes ("no longer used" on the winning book or spell). Load after `EnderalLegendaryEnemiesEnhanced.esp` (after Magic Patches, so it can't own them). In Patch Collection, ticked in Ultra + co-op directly after LEE (2026-11-20). Generated. Unverified in game
+Legendary enemies dropped base Enderal tomes EGO retired (Panic Rank II `137454` from an Old Tunnel minotaur; player report 2026-11-17): Enderal Legendary Enemies Enhanced's reward lists `LEE_RewardSpellTome_L01`–`L40` (`000F52`–`000F56`) verbatim minus their 52 retired tomes ("no longer used" on the winning book or spell). Since 2026-12-28 also minus the Master tomes that belong to one merchant or enemy (26 entries in L20, L30, L40; read from Magic Patches' `tools/exclusive-tomes.json`). **Sole owner of the five lists.** Load directly after `EnderalLegendaryEnemiesEnhanced.esp`; rerun after Magic Patches `tools/24`. The first version is in Patch Collection, ticked in Ultra + co-op directly after LEE (2026-11-20). Generated. Unverified in game
 
 - **Status:** built 2026-11-19, Spriggit round trip identical. **Unverified in game.**
 - **Shape:** patch, ESL, HEDR 1.7, no new records. Five LVLI overrides.

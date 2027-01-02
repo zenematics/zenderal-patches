@@ -2,7 +2,7 @@ FormKey: 0C64B1:Apocalypse - Magic of Skyrim.esp
 EditorID: WB_Con_Dremora4_Spell_ConjureDremoraMentor
 Name:
   TargetLanguage: English
-  Value: Conjure Dremora Mentor
+  Value: Conjure Entropic Mentor
 MenuDisplayObject: 0A6459:Skyrim.esm
 EquipmentType: 013F45:Skyrim.esm
 Description:
@@ -17,7 +17,7 @@ ChargeTime: 3
 CastType: FireAndForget
 TargetType: TargetLocation
 Range: 16
-HalfCostPerk: 0C44BE:Skyrim.esm
+HalfCostPerk: 0C44BD:Skyrim.esm
 Effects:
 - BaseEffect: 08BCF4:Apocalypse - Magic of Skyrim.esp
   Data:

@@ -14,6 +14,7 @@ Flags:
 - AreaEffectIgnoresLOS
 - IgnoreResistance
 - NoAbsorbOrReflect
+ChargeTime: 0.5
 CastType: FireAndForget
 TargetType: Aimed
 HalfCostPerk: 0C44C3:Skyrim.esm

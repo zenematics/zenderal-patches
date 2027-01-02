@@ -11,6 +11,7 @@ Description:
 BaseCost: 40
 Flags:
 - ManualCostCalc
+ChargeTime: 0.5
 CastType: FireAndForget
 TargetType: Aimed
 HalfCostPerk: 0C44BB:Skyrim.esm

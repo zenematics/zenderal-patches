@@ -13,7 +13,7 @@ Flags:
 - ManualCostCalc
 - NoAbsorbOrReflect
 - NoDualCastModification
-ChargeTime: 0.5
+ChargeTime: 3
 CastType: FireAndForget
 TargetType: TargetLocation
 Range: 100

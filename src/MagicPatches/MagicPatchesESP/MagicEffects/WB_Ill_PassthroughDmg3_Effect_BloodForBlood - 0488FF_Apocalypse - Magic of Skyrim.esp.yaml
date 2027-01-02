@@ -24,7 +24,7 @@ VirtualMachineAdapter:
       Object: 043CEF:Apocalypse - Magic of Skyrim.esp
     - MutagenObjectType: ScriptFloatProperty
       Name: WB_Threshold
-      Data: 500
+      Data: 9999
 Name:
   TargetLanguage: English
   Value: Blood for Blood

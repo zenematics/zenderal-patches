@@ -3,31 +3,12 @@ EditorID: _00E_A2_ChaosruneExplosionSP
 Version2: 1
 Name:
   TargetLanguage: English
-  Values:
-  - Language: English
-    String: Chaossphäre - Explosion
-  - Language: German
-    String: Ich habe ganze Hunderudel gesehen.
-  - Language: Spanish
-    String: He visto manadas enteras de perros.
-  - Language: Italian
-    String: Ho visto interi branchi di cani.
-  - Language: Polish
-    String: Na moim szlaku kręciły się całe watahy psów.
-  - Language: Russian
-    String: Мне попалась целая стая собак.
-  - Language: French
-    String: J'ai vu plusieurs meutes de chiens.
-  - Language: Japanese
-    String: 犬の群を見た
-  - Language: Chinese
-    String: 混沌球体-爆炸
-  - Language: Korean
-    String: Chaossphäre - Explosion
+  Value: Chaossphäre - Explosion
 MenuDisplayObject: 039BFB:Skyrim.esm
 EquipmentType: 025BEE:Skyrim.esm
 Description:
   TargetLanguage: English
+  Value: ''
 Flags:
 - ManualCostCalc
 - AreaEffectIgnoresLOS

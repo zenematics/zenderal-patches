@@ -53,7 +53,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 REF = os.path.join(ROOT, "reference", "mods")
 OUT = os.path.join(ROOT, "src", "KataFixes", "KataFixesESP", "Containers")
 
-WINNER_TREE = "EGO"
+WINNER_TREE = os.path.join("EGO", "esp")    # the EGO tree keeps the plugin under esp/
 
 # chest hex -> [(loser tree, loser plugin name, expected addition count)]
 MERGES = {
@@ -84,6 +84,33 @@ RETIRED = {
 # choosing to sell them there. Empty since 2026-08-27 (see HISTORY above); the machinery
 # stays because it is the shape a future list decision would use.
 CURATION = {}
+
+# Entries taken OUT of a chest: chest hex -> {FormKey: why}. Curator 2026-12-05: Torius sells Elementalism only
+# (plus Triumvirate's tome bundles, which reach him through his CustomMerchandise hook 0302FE). His tomes now come from
+# Magic Patches' ZP_Torius_ElementalismTomes, hung on that hook (Magic Patches tools/19), so the shared trader lists,
+# Mark/Return and EGO's Mystical list leave his chest. The other merchants keep them.
+DROP = {
+    "118050": {
+        "118209:Skyrim.esm": "_00ETraderSpellBooksLevelA", "11820A:Skyrim.esm": "_00ETraderSpellBooksLevelB",
+        "1376C8:Skyrim.esm": "_00ETraderSpellBooksLevelC", "14479B:Skyrim.esm": "_00ETraderSpellBooksLevelD",
+        "15100E:Skyrim.esm": "_00E_SpellBookTeleportMark", "15100F:Skyrim.esm": "_00E_SpellBookTeleportReturn",
+        "01EC56:Enderal - Forgotten Stories.esm": "_00E_FS_MysticalSpellBooks",
+    },
+    # Curator 2026-12-05: Gabrielle sells Mentalism only (Magic Patches tools/20's ZP_Gabrielle_MentalismTomes, on her
+    # hook 0302D5). Out: the shared trader lists, EGO's Mystical list and the Emberlord patch's five sell-all lists
+    # (restored additions, dropped after the merge). Mark/Return (she is their only merchant), the xxOpenSpells books
+    # (Ondusi's Key) and the hook stay.
+    "102AD5": {
+        "118209:Skyrim.esm": "_00ETraderSpellBooksLevelA", "11820A:Skyrim.esm": "_00ETraderSpellBooksLevelB",
+        "1376C8:Skyrim.esm": "_00ETraderSpellBooksLevelC", "14479B:Skyrim.esm": "_00ETraderSpellBooksLevelD",
+        "01EC56:Enderal - Forgotten Stories.esm": "_00E_FS_MysticalSpellBooks",
+        "000800:EGO SE - KataPUMB Spells - Emberlord sells all spells.esp": "_00ETraderSpellBooksLevelAUSEALL",
+        "000801:EGO SE - KataPUMB Spells - Emberlord sells all spells.esp": "_00ETraderSpellBooksLevelBUSEALL",
+        "000802:EGO SE - KataPUMB Spells - Emberlord sells all spells.esp": "_00ETraderSpellBooksLevelCUSEALL",
+        "000805:EGO SE - KataPUMB Spells - Emberlord sells all spells.esp": "_00E_FS_MysticalSpellBooksUSEALLLevel",
+        "000806:EGO SE - KataPUMB Spells - Emberlord sells all spells.esp": "_00ETraderSpellBooksLevelDUSEALLLevel",
+    },
+}
 
 ENTRY_RE = re.compile(
     r"- Item:\r?\n    Item: ([0-9A-Fa-f]{6}:[^\r\n]+)\r?\n(?:    Count: [^\r\n]+\r?\n)?")
@@ -159,6 +186,20 @@ def main():
             additions.extend(adds)
         curated = len(additions) - restored
 
+        drop = DROP.get(hexid, {})
+        gone = [(b, fk) for b, fk in wentries if fk in drop]
+        gone_adds = [(b, fk) for b, fk in additions if fk in drop]
+        additions = [(b, fk) for b, fk in additions if fk not in drop]
+        gone = gone + gone_adds
+        if len(gone) != len(drop):
+            sys.exit(f"{hexid}: expected to drop {sorted(drop.values())}, found {[drop[fk] for _, fk in gone]}")
+        for blk, fk in gone:
+            if (blk, fk) in gone_adds:
+                continue                                    # never appended
+            assert wtext.count(blk) == 1, blk
+            wtext = wtext.replace(blk, "")
+        wentries = [(b, fk) for b, fk in wentries if fk not in drop]
+
         # append after the last existing entry, preserving the winner's record otherwise
         last_block = wentries[-1][0]
         idx = wtext.rindex(last_block) + len(last_block)
@@ -174,7 +215,7 @@ def main():
         dst = os.path.join(OUT, os.path.basename(wpath))
         with open(dst, "w", encoding="utf-8", newline="") as f:
             f.write(merged)
-        print(f"{hexid}: {len(wentries)} winner entries + {restored} restored"
+        print(f"{hexid}: {len(wentries)} winner entries ({len(gone)} dropped) + {restored} restored"
               f" + {curated} curated -> {out_n}"
               f"  ({os.path.basename(wpath).split(' - ')[0]})")
     print("done - rebuild with build/build.ps1")

@@ -9,7 +9,7 @@ Model:
 BookText:
   TargetLanguage: English
   Value: >-
-    <font face'$HandwrittenFont'><font size='40'><p align='center'>
+    <font face='$HandwrittenFont'><font size='40'><p align='center'>
 
     Magicka Void
 Keywords:
@@ -20,7 +20,7 @@ Flags:
 Teaches:
   MutagenObjectType: BookSpell
   Spell: 00B5B7:Apocalypse - Magic of Skyrim.esp
-Value: 405
+Value: 1200
 Weight: 1
 InventoryArt: 02FBB6:Skyrim.esm
 Description:

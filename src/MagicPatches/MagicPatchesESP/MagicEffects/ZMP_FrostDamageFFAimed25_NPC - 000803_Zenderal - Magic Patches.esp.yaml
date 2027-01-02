@@ -3,23 +3,17 @@ EditorID: ZMP_FrostDamageFFAimed25_NPC
 Version2: 1
 Name:
   TargetLanguage: English
-  Values:
-  - Language: English
-    String: Ice Spike
-  - Language: Chinese
-    String: 冰锥术
-  - Language: Korean
-    String: 얼음 송곳
+  Value: Ice Spike
 MenuDisplayObject: 09DB72:Skyrim.esm
 Keywords:
 - 01CEAE:Skyrim.esm
 - 015C2E:Skyrim.esm
 Flags:
-- HideInUI
 - Hostile
 - Detrimental
 - NoDuration
 - NoArea
+- HideInUI
 - NoRecast
 - PowerAffectsMagnitude
 BaseCost: 1.4
@@ -52,10 +46,4 @@ Sounds:
   Sound: 03EAC6:Skyrim.esm
 Description:
   TargetLanguage: English
-  Values:
-  - Language: English
-    String: A spike of ice that does <mag> points of frost damage to Health and Stamina.
-  - Language: Chinese
-    String: 射出一根冰锥，对生命和耐力造成<mag>点寒霜伤害。
-  - Language: Korean
-    String: 체력과 지구력에 <mag>의 피해를 입히는 얼음 가시.
+  Value: A spike of ice that does <mag> points of frost damage to Health and Stamina.

@@ -1,0 +1,107 @@
+FormKey: 01E893:Enderal - Forgotten Stories.esm
+MajorRecordFlagsRaw: 134217728
+EditorID: _00E_Merchant_Rhalata_SisterEnvyContainer
+SkyrimMajorRecordFlags:
+- 0x8000000
+ObjectBounds:
+  First: -48, -25, 0
+  Second: 48, 24, 48
+Name:
+  TargetLanguage: English
+  Value: Truhe
+Model:
+  File: Clutter\Containers\Chest01\Chest01.nif
+  Data: 0x020000000000000000000000
+Items:
+- Item:
+    Item: 00000F:Skyrim.esm
+    Count: 2700
+- Item:
+    Item: 02E4E2:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 02E4E3:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 02E4E6:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 02E4F3:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 02E4FC:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 034CDD:Skyrim.esm
+    Count: 12
+- Item:
+    Item: 055F06:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 063B47:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 0F76D8:Skyrim.esm
+    Count: 8
+- Item:
+    Item: 10A860:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 136D1E:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 13745D:Skyrim.esm
+    Count: 7
+- Item:
+    Item: 1376D8:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 1379FF:Skyrim.esm
+    Count: 8
+- Item:
+    Item: 137A00:Skyrim.esm
+    Count: 8
+- Item:
+    Item: 14BF10:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 14BF2E:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 01CAC3:Enderal - Forgotten Stories.esm
+    Count: 1
+- Item:
+    Item: 01E8FC:Enderal - Forgotten Stories.esm
+    Count: 1
+- Item:
+    Item: 01EC57:Enderal - Forgotten Stories.esm
+    Count: 12
+- Item:
+    Item: 0302ED:Enderal - Forgotten Stories.esm
+    Count: 1
+- Item:
+    Item: 001D41:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Item:
+    Item: 001DEC:Enderal SE - Gameplay Overhaul.esp
+    Count: 5
+- Item:
+    Item: 001E00:Enderal SE - Gameplay Overhaul.esp
+    Count: 2
+- Item:
+    Item: 001E01:Enderal SE - Gameplay Overhaul.esp
+    Count: 15
+- Item:
+    Item: 001E0E:Enderal SE - Gameplay Overhaul.esp
+    Count: 2
+- Item:
+    Item: 001E11:Enderal SE - Gameplay Overhaul.esp
+    Count: 6
+- Item:
+    Item: 000812:Zenderal - Magic Patches.esp
+    Count: 1
+Flags:
+- Respawns
+Weight: 20
+MajorFlags:
+- NavMeshGenerationBoundingBox

@@ -1,0 +1,95 @@
+FormKey: 01E90D:Enderal - Forgotten Stories.esm
+EditorID: _00E_FS_Forbidden_TraderSpellBooks_A
+ChanceNone: 0.05
+Flags:
+- CalculateFromAllLevelsLessThanOrEqualPlayer
+- CalculateForEachItemInCount
+Entries:
+- Data:
+    Level: 1
+    Reference: 043259:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 045DC2:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0672AA:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0E426B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0E426C:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0E426D:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 11A510:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 11C38C:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 11C38E:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137449:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137982:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137987:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 01E8CA:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 01FE1B:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 001CE5:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00614D:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00616C:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00616D:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00616A:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00616B:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006170:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006171:KataPUMBSpellPack.esp
+    Count: 1

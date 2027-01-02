@@ -1,0 +1,115 @@
+FormKey: 001DFF:Enderal SE - Gameplay Overhaul.esp
+EditorID: _00E_FS_Forbidden_TraderSpellBooks_B
+ChanceNone: 0.05
+Flags:
+- CalculateFromAllLevelsLessThanOrEqualPlayer
+- CalculateForEachItemInCount
+Entries:
+- Data:
+    Level: 1
+    Reference: 04325A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 11C387:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 11C390:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 11C392:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13744A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13744B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137455:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137794:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13779D:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13779E:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1377A9:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1377AF:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1377B4:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13797E:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137983:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137988:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 01E8D9:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 01FE1D:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00616E:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00617B:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0061DB:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000877:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 00087A:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0083FE:Enderal SE - Gameplay Overhaul.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006174:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006175:KataPUMBSpellPack.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 006176:KataPUMBSpellPack.esp
+    Count: 1

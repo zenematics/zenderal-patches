@@ -1,0 +1,21 @@
+FormKey: 0302ED:Enderal - Forgotten Stories.esm
+EditorID: SisterEnvy_CustomMerchandise
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 419B18:Triumvirate - Mage Archetypes.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 419B17:Triumvirate - Mage Archetypes.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 419B19:Triumvirate - Mage Archetypes.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 419B1A:Triumvirate - Mage Archetypes.esp
+    Count: 1

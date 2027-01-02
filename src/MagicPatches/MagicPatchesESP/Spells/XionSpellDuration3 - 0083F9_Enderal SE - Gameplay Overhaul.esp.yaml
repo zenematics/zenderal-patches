@@ -1,0 +1,58 @@
+FormKey: 0083F9:Enderal SE - Gameplay Overhaul.esp
+EditorID: XionSpellDuration3
+Name:
+  TargetLanguage: English
+  Value: Stable Spellwork (Rank III)
+MenuDisplayObject: 109AC2:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+BaseCost: 145
+Flags:
+- ManualCostCalc
+- NoAbsorbOrReflect
+ChargeTime: 0.75
+CastType: FireAndForget
+HalfCostPerk: 0C44BA:Skyrim.esm
+Effects:
+- BaseEffect: 0083FA:Enderal SE - Gameplay Overhaul.esp
+  Data:
+    Duration: 1200
+- BaseEffect: 11A4B6:Skyrim.esm
+  Data:
+    Magnitude: 1.5
+    Duration: 1
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      Perk: 069CFE:Skyrim.esm
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      Perk: 085638:Skyrim.esm
+- BaseEffect: 0083D0:Enderal SE - Gameplay Overhaul.esp
+  Data:
+    Magnitude: 1.3158
+    Duration: 1
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      Perk: 069CFE:Skyrim.esm
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      Perk: 085638:Skyrim.esm
+- BaseEffect: 0083D0:Enderal SE - Gameplay Overhaul.esp
+  Data:
+    Magnitude: 1.1905
+    Duration: 1
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      Perk: 085638:Skyrim.esm
+    ComparisonValue: 1

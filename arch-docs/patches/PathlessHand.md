@@ -36,6 +36,23 @@ Curator's request (2026-11-20): thieves' guild *The Pathless Hand* in Ark's Unde
   other FormID moved, and setting the flag back restores the same IDs. Their 9 recordings stay installed (unused).
   The plugin rebuilt against the deployed one differs by exactly those 14 records. Phases 5-7 (purge, hunt, pardon)
   stay design for the later update.
+- **Journal knotwork (2026-12-31):** the seven quests that show in the journal (PH01, PH02 and the five PH03 jobs; the
+  other three have no objectives) draw the guild's own piece, a gloved hand holding a penny at the start of a straight
+  path, in the journal and beside the compass. `SKSE/Plugins/Knotwork/zenderal-pathless-hand.ini` gives them ID 46 (by
+  FormID; the name must start in lower case to beat `_Knotwork.ini`). The piece is Zenderal's alone (curator,
+  2026-12-31), so it is not in Enderal Knotworks: `tools/05-build-knotwork.py` adds it to that mod's two Vel'dun
+  `knotwork.swf` files. **The built files are not committed and not in the archive** (Nithog's and Jelidity's work):
+  install `src/PathlessHand/knotwork/` in `Zenderal - Patch Collection`, with the plugin (it wins over `Enderal Knotworks - Vel'dun UI Patch`), and **rebuild after
+  every update of that mod**. Without them ID 46 is a placeholder banner. With Quest Journal
+  Overhaul - Enderal Conversion (put in Zenderal 2026-12-31) the same script also builds that mod's Vel'dun quest page,
+  `questjournal.swf`, because the page stores where each piece starts and would draw the hand 27 px too far left: it
+  goes in Patch Collection too, as an overwrite of that mod's Vel'dun UI patch (Nexus Enderal SE 1238, installed as downloaded). That build also moves the page's Misc Objectives
+  screen **from Q and gamepad X, which open Wheeler over the journal (both seen in game), to N and the left stick
+  click** (curator, 2026-12-31). Y, U and K were free too; Wheeler itself uses N and the left stick click only while
+  editing wheels. Both are hard-coded in the page, so an INI or MCM cannot change them. `interface/quests/Zenderal - Pathless Hand.json` puts
+  the quests under Guilds there; its Enderal logo only shows where Knotwork does not choose the piece, and is not
+  `PathlessHand` because QJO flickers through every piece on a label it lacks. **A new quest with objectives needs a line
+  in both files.** All of it worked in game 2026-12-31, keyboard and gamepad.
 - **Curator's brief (2026-11-20):** a thieves' guild in Ark's Undercity with repeatable (radiant) jobs, a
   Nobleman Benefactor who introduces the player and later betrays the guild to the city guard, a hideout bar with a
   guarded private booth, five job types, a purge after 20 jobs, a hunt for the Benefactor and a pardon quest. Fully

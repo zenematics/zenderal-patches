@@ -9,27 +9,7 @@ VirtualMachineAdapter:
       Object: 02EBA5:Skyrim.esm
 Name:
   TargetLanguage: English
-  Values:
-  - Language: English
-    String: Ice Spike
-  - Language: German
-    String: Wie lange seid Ihr schon Stallmeister?
-  - Language: Spanish
-    String: ¿Cuánto tiempo hace que eres jefe del establo?
-  - Language: Italian
-    String: Da quanto tempo sei stalliere?
-  - Language: Polish
-    String: Od jak dawna opiekujesz się stajnią?
-  - Language: Russian
-    String: Ты давно занимаешься лошадьми?
-  - Language: French
-    String: Depuis combien de temps êtes-vous maître d'écurie ?
-  - Language: Japanese
-    String: 馬屋の主人になってどれくらいになる？
-  - Language: Chinese
-    String: 冰锥术
-  - Language: Korean
-    String: 얼음 송곳
+  Value: Ice Spike
 MenuDisplayObject: 09DB72:Skyrim.esm
 Keywords:
 - 01CEAE:Skyrim.esm
@@ -70,24 +50,4 @@ Sounds:
   Sound: 03EAC6:Skyrim.esm
 Description:
   TargetLanguage: English
-  Values:
-  - Language: English
-    String: A spike of ice that does <mag> points of frost damage to Health and Stamina.
-  - Language: German
-    String: Ich bin bereit. Gehen wir.
-  - Language: Spanish
-    String: Todo listo. Adelante.
-  - Language: Italian
-    String: Sono pronto. Andiamo.
-  - Language: Polish
-    String: Już. Chodźmy.
-  - Language: Russian
-    String: Время пришло. Идем.
-  - Language: French
-    String: Je suis prête. Allons-y.
-  - Language: Japanese
-    String: 準備はできてる。行こう
-  - Language: Chinese
-    String: 射出一根冰锥，对生命和耐力造成<mag>点寒霜伤害。
-  - Language: Korean
-    String: 체력과 지구력에 <mag>의 피해를 입히는 얼음 가시.
+  Value: A spike of ice that does <mag> points of frost damage to Health and Stamina.

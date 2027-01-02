@@ -15,6 +15,7 @@ Flags:
 - IgnoreResistance
 - NoAbsorbOrReflect
 - NoDualCastModification
+ChargeTime: 3.5
 CastType: FireAndForget
 HalfCostPerk: 0C44CA:Skyrim.esm
 Effects:

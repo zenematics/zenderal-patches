@@ -47,5 +47,6 @@ Effects:
   - MutagenObjectType: ConditionFloat
     Data:
       MutagenObjectType: HasPerkConditionData
+      RunOnType: Target
       Perk: 0581F9:Skyrim.esm
     ComparisonValue: 1

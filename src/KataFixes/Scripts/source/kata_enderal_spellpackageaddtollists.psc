@@ -22,7 +22,22 @@ Scriptname Kata_Enderal_SpellPackageAddToLLists extends Quest
 ;    shift every index and scramble the rest of the distribution.
 ;    NOTE: the quest is StartGameEnabled + RunOnce - saves where it already
 ;    ran keep their injected duplicates; this bites on new games.
-;
+
+; 1b) REMOVE (2026-12-05, curator) - 8 more AddForm lines are commented out
+;    with ";ZP-REMOVE": this pack's Blink (Books index 35) and Curse I-III
+;    (64-66). The list keeps the Spell Package's Blink ranks and nothing else
+;    named Curse, so these were the duplicates to take out of play. Same
+;    new-games-only caveat as above.
+;    Also (2026-12-05) all 32 summon lines below ";Summons": Wood Elemental,
+;    Lost One I-VI and Spirit I-VIII (Books 67-81). Summons now come from the
+;    Spell Package (Zenderal - Magic Patches, tools/18).;
+;    Also (2026-12-05) the four Master Mentalism tomes, now sold only by
+;    Gabrielle Emberlord (Magic Patches tools/20 lists them directly):
+;    Fire Shield V (10), Frost Shield V (15), Lightborn Recital III (26),
+;    Shock Shield V (34) - 8 lines.
+;    And Mind Wrack VII (51, 2 lines), now sold only by Sister Envy (tools/21).
+;    And Death Beam VI (5) and Ritual of the Damned (29), 4 lines, now sold only
+;    by Aurora Leklerk (tools/22).
 ; 2) In the original, OnInit() opens a message box on every new game:
 ;
 ;     Int msg = DoYouWannaCheat.Show()
@@ -224,8 +239,8 @@ Event OnInit()
 	;ZP-DEDUPE SpellTomesLI[5].AddForm(Books.GetAt(3), 22, 1)
 	;ZP-DEDUPE SpellTomesLI[4].AddForm(Books.GetAt(4), 33, 1)
 	;ZP-DEDUPE SpellTomesLI[5].AddForm(Books.GetAt(4), 33, 1)
-	SpellTomesLI[6].AddForm(Books.GetAt(5), 44, 1)
-	SpellTomesLI[7].AddForm(Books.GetAt(5), 44, 1)
+	;ZP-REMOVE SpellTomesLI[6].AddForm(Books.GetAt(5), 44, 1)
+	;ZP-REMOVE SpellTomesLI[7].AddForm(Books.GetAt(5), 44, 1)
 
 
 	;FireShield Frost Shield & Shockshield
@@ -257,11 +272,11 @@ Event OnInit()
 	SpellTomesLI[7].AddForm(Books.GetAt(14), 33, 1)
 	;ZP-DEDUPE SpellTomesLI[7].AddForm(Books.GetAt(19), 33, 1)
 
-	SpellTomesLI[0].AddForm(Books.GetAt(10), 45, 1)
-	SpellTomesLI[0].AddForm(Books.GetAt(15), 45, 1)
+	;ZP-REMOVE SpellTomesLI[0].AddForm(Books.GetAt(10), 45, 1)
+	;ZP-REMOVE SpellTomesLI[0].AddForm(Books.GetAt(15), 45, 1)
 	;ZP-DEDUPE SpellTomesLI[0].AddForm(Books.GetAt(20), 45, 1)
-	SpellTomesLI[0].AddForm(Books.GetAt(10), 45, 1)
-	SpellTomesLI[0].AddForm(Books.GetAt(15), 45, 1)
+	;ZP-REMOVE SpellTomesLI[0].AddForm(Books.GetAt(10), 45, 1)
+	;ZP-REMOVE SpellTomesLI[0].AddForm(Books.GetAt(15), 45, 1)
 	;ZP-DEDUPE SpellTomesLI[0].AddForm(Books.GetAt(20), 45, 1)
 
 
@@ -279,8 +294,8 @@ Event OnInit()
 	;ZP-DEDUPE SpellTomesLI[1].AddForm(Books.GetAt(24), 2, 1)
 	;ZP-DEDUPE SpellTomesLI[2].AddForm(Books.GetAt(25), 5, 1)
 	;ZP-DEDUPE SpellTomesLI[3].AddForm(Books.GetAt(25), 5, 1)
-	SpellTomesLI[4].AddForm(Books.GetAt(26), 11, 1)
-	SpellTomesLI[5].AddForm(Books.GetAt(26), 11, 1)
+	;ZP-REMOVE SpellTomesLI[4].AddForm(Books.GetAt(26), 11, 1)
+	;ZP-REMOVE SpellTomesLI[5].AddForm(Books.GetAt(26), 11, 1)
 	SpellTomesLI[6].AddForm(Books.GetAt(27), 22, 1)
 	SpellTomesLI[7].AddForm(Books.GetAt(27), 22, 1)
 	SpellTomesLI[8].AddForm(Books.GetAt(28), 35, 1)
@@ -288,8 +303,8 @@ Event OnInit()
 
 
 	;LightBornRecital
-	SpellTomesLI[2].AddForm(Books.GetAt(29), 15, 1)
-	SpellTomesLI[3].AddForm(Books.GetAt(29), 15, 1)
+	;ZP-REMOVE SpellTomesLI[2].AddForm(Books.GetAt(29), 15, 1)
+	;ZP-REMOVE SpellTomesLI[3].AddForm(Books.GetAt(29), 15, 1)
 	SpellTomesLI[4].AddForm(Books.GetAt(30), 28, 1)
 	SpellTomesLI[5].AddForm(Books.GetAt(30), 28, 1)
 	SpellTomesLI[6].AddForm(Books.GetAt(31), 38, 1)
@@ -304,12 +319,12 @@ Event OnInit()
 	SpellTomesLI[5].AddForm(Books.GetAt(33), 26, 1)
 
 	;BlackMage
-	SpellTomesLI[4].AddForm(Books.GetAt(34), 26, 1)
-	SpellTomesLI[5].AddForm(Books.GetAt(34), 26, 1)
+	;ZP-REMOVE SpellTomesLI[4].AddForm(Books.GetAt(34), 26, 1)
+	;ZP-REMOVE SpellTomesLI[5].AddForm(Books.GetAt(34), 26, 1)
 
 	;Teleport
-	SpellTomesLI[2].AddForm(Books.GetAt(35), 15, 1)
-	SpellTomesLI[3].AddForm(Books.GetAt(35), 15, 1)
+	;ZP-REMOVE SpellTomesLI[2].AddForm(Books.GetAt(35), 15, 1)
+	;ZP-REMOVE SpellTomesLI[3].AddForm(Books.GetAt(35), 15, 1)
 
 	;DeathMantle
 	;ZP-DEDUPE SpellTomesLI[2].AddForm(Books.GetAt(36), 13, 1)
@@ -348,8 +363,8 @@ Event OnInit()
 	SpellTomesLI[5].AddForm(Books.GetAt(49), 23, 1)
 	SpellTomesLI[4].AddForm(Books.GetAt(50), 28, 1)
 	SpellTomesLI[5].AddForm(Books.GetAt(50), 28, 1)
-	SpellTomesLI[6].AddForm(Books.GetAt(51), 36, 1)
-	SpellTomesLI[7].AddForm(Books.GetAt(51), 36, 1)
+	;ZP-REMOVE SpellTomesLI[6].AddForm(Books.GetAt(51), 36, 1)
+	;ZP-REMOVE SpellTomesLI[7].AddForm(Books.GetAt(51), 36, 1)
 
 	;Novas
 	;ZP-DEDUPE SpellTomesLI[0].AddForm(Books.GetAt(52), 2, 1)
@@ -381,50 +396,50 @@ Event OnInit()
 	;ZP-DEDUPE SpellTomesLI[5].AddForm(Books.GetAt(63), 36, 1)
 
 	;Entropy Curse
-	SpellTomesLI[2].AddForm(Books.GetAt(64), 22, 1)
-	SpellTomesLI[3].AddForm(Books.GetAt(64), 22, 1)
-	SpellTomesLI[4].AddForm(Books.GetAt(65), 32, 1)
-	SpellTomesLI[5].AddForm(Books.GetAt(65), 32, 1)
-	SpellTomesLI[6].AddForm(Books.GetAt(66), 42, 1)
-	SpellTomesLI[7].AddForm(Books.GetAt(66), 42, 1)
+	;ZP-REMOVE SpellTomesLI[2].AddForm(Books.GetAt(64), 22, 1)
+	;ZP-REMOVE SpellTomesLI[3].AddForm(Books.GetAt(64), 22, 1)
+	;ZP-REMOVE SpellTomesLI[4].AddForm(Books.GetAt(65), 32, 1)
+	;ZP-REMOVE SpellTomesLI[5].AddForm(Books.GetAt(65), 32, 1)
+	;ZP-REMOVE SpellTomesLI[6].AddForm(Books.GetAt(66), 42, 1)
+	;ZP-REMOVE SpellTomesLI[7].AddForm(Books.GetAt(66), 42, 1)
 
 	;Summons
 	;Wood Elemental
-	SpellTomesLI[2].AddForm(Books.GetAt(67), 20, 1)
-	SpellTomesLI[3].AddForm(Books.GetAt(67), 20, 1)
+	;ZP-REMOVE SpellTomesLI[2].AddForm(Books.GetAt(67), 20, 1)
+	;ZP-REMOVE SpellTomesLI[3].AddForm(Books.GetAt(67), 20, 1)
 
 	;Lost Ones
-	SpellTomesLI[2].AddForm(Books.GetAt(68), 20, 1)
-	SpellTomesLI[3].AddForm(Books.GetAt(68), 20, 1)
-	SpellTomesLI[2].AddForm(Books.GetAt(69), 25, 1)
-	SpellTomesLI[3].AddForm(Books.GetAt(69), 25, 1)
-	SpellTomesLI[2].AddForm(Books.GetAt(70), 30, 1)
-	SpellTomesLI[3].AddForm(Books.GetAt(70), 30, 1)
-	SpellTomesLI[4].AddForm(Books.GetAt(71), 35, 1)
-	SpellTomesLI[5].AddForm(Books.GetAt(71), 35, 1)
-	SpellTomesLI[4].AddForm(Books.GetAt(72), 40, 1)
-	SpellTomesLI[5].AddForm(Books.GetAt(72), 40, 1)
-	SpellTomesLI[6].AddForm(Books.GetAt(73), 50, 1)
-	SpellTomesLI[7].AddForm(Books.GetAt(73), 50, 1)
+	;ZP-REMOVE SpellTomesLI[2].AddForm(Books.GetAt(68), 20, 1)
+	;ZP-REMOVE SpellTomesLI[3].AddForm(Books.GetAt(68), 20, 1)
+	;ZP-REMOVE SpellTomesLI[2].AddForm(Books.GetAt(69), 25, 1)
+	;ZP-REMOVE SpellTomesLI[3].AddForm(Books.GetAt(69), 25, 1)
+	;ZP-REMOVE SpellTomesLI[2].AddForm(Books.GetAt(70), 30, 1)
+	;ZP-REMOVE SpellTomesLI[3].AddForm(Books.GetAt(70), 30, 1)
+	;ZP-REMOVE SpellTomesLI[4].AddForm(Books.GetAt(71), 35, 1)
+	;ZP-REMOVE SpellTomesLI[5].AddForm(Books.GetAt(71), 35, 1)
+	;ZP-REMOVE SpellTomesLI[4].AddForm(Books.GetAt(72), 40, 1)
+	;ZP-REMOVE SpellTomesLI[5].AddForm(Books.GetAt(72), 40, 1)
+	;ZP-REMOVE SpellTomesLI[6].AddForm(Books.GetAt(73), 50, 1)
+	;ZP-REMOVE SpellTomesLI[7].AddForm(Books.GetAt(73), 50, 1)
 
 	;Spirits
-	SpellTomesLI[0].AddForm(Books.GetAt(73), 10, 1)
-	SpellTomesLI[1].AddForm(Books.GetAt(73), 10, 1)
-	SpellTomesLI[2].AddForm(Books.GetAt(74), 15, 1)
-	SpellTomesLI[3].AddForm(Books.GetAt(74), 15, 1)
-	SpellTomesLI[2].AddForm(Books.GetAt(75), 20, 1)
-	SpellTomesLI[3].AddForm(Books.GetAt(75), 20, 1)
-	SpellTomesLI[2].AddForm(Books.GetAt(76), 25, 1)
-	SpellTomesLI[3].AddForm(Books.GetAt(76), 25, 1)
-	SpellTomesLI[4].AddForm(Books.GetAt(77), 30, 1)
-	SpellTomesLI[5].AddForm(Books.GetAt(77), 30, 1)
-	SpellTomesLI[4].AddForm(Books.GetAt(78), 35, 1)
-	SpellTomesLI[5].AddForm(Books.GetAt(78), 35, 1)
-	SpellTomesLI[4].AddForm(Books.GetAt(79), 40, 1)
-	SpellTomesLI[5].AddForm(Books.GetAt(79), 40, 1)
-	SpellTomesLI[4].AddForm(Books.GetAt(80), 45, 1)
-	SpellTomesLI[5].AddForm(Books.GetAt(80), 45, 1)
-	SpellTomesLI[6].AddForm(Books.GetAt(81), 50, 1)
-	SpellTomesLI[7].AddForm(Books.GetAt(81), 50, 1)
+	;ZP-REMOVE SpellTomesLI[0].AddForm(Books.GetAt(73), 10, 1)
+	;ZP-REMOVE SpellTomesLI[1].AddForm(Books.GetAt(73), 10, 1)
+	;ZP-REMOVE SpellTomesLI[2].AddForm(Books.GetAt(74), 15, 1)
+	;ZP-REMOVE SpellTomesLI[3].AddForm(Books.GetAt(74), 15, 1)
+	;ZP-REMOVE SpellTomesLI[2].AddForm(Books.GetAt(75), 20, 1)
+	;ZP-REMOVE SpellTomesLI[3].AddForm(Books.GetAt(75), 20, 1)
+	;ZP-REMOVE SpellTomesLI[2].AddForm(Books.GetAt(76), 25, 1)
+	;ZP-REMOVE SpellTomesLI[3].AddForm(Books.GetAt(76), 25, 1)
+	;ZP-REMOVE SpellTomesLI[4].AddForm(Books.GetAt(77), 30, 1)
+	;ZP-REMOVE SpellTomesLI[5].AddForm(Books.GetAt(77), 30, 1)
+	;ZP-REMOVE SpellTomesLI[4].AddForm(Books.GetAt(78), 35, 1)
+	;ZP-REMOVE SpellTomesLI[5].AddForm(Books.GetAt(78), 35, 1)
+	;ZP-REMOVE SpellTomesLI[4].AddForm(Books.GetAt(79), 40, 1)
+	;ZP-REMOVE SpellTomesLI[5].AddForm(Books.GetAt(79), 40, 1)
+	;ZP-REMOVE SpellTomesLI[4].AddForm(Books.GetAt(80), 45, 1)
+	;ZP-REMOVE SpellTomesLI[5].AddForm(Books.GetAt(80), 45, 1)
+	;ZP-REMOVE SpellTomesLI[6].AddForm(Books.GetAt(81), 50, 1)
+	;ZP-REMOVE SpellTomesLI[7].AddForm(Books.GetAt(81), 50, 1)
 EndEvent
 

@@ -2,7 +2,7 @@ FormKey: 002E2A:Apocalypse - Magic of Skyrim.esp
 EditorID: WB_Alt_Telekinesis5_Spell_MalvisersGauntlet
 Name:
   TargetLanguage: English
-  Value: Telekinetic Gauntlet
+  Value: Telekinesis (Rank III)
 MenuDisplayObject: 1097CB:Skyrim.esm
 EquipmentType: 013F44:Skyrim.esm
 Description:

@@ -37,7 +37,6 @@ Effects:
       MutagenObjectType: GetIsIDConditionData
       RunOnType: Target
       Object: 000007:Skyrim.esm
-    ComparisonValue: 0
 - BaseEffect: 0B729F:Skyrim.esm
   Data:
     Magnitude: 50

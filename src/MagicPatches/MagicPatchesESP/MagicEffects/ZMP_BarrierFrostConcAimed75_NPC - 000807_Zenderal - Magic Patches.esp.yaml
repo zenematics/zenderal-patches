@@ -8,12 +8,12 @@ Keywords:
 - 015C2E:Skyrim.esm
 - 01CEAE:Skyrim.esm
 Flags:
-- HideInUI
 - Hostile
 - Detrimental
 - SnapToNavmesh
 - NoArea
 - FXPersist
+- HideInUI
 - PowerAffectsMagnitude
 - NoDeathDispel
 BaseCost: 14
