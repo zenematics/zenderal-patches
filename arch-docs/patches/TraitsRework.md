@@ -139,11 +139,26 @@ works is absolute paths, with `-i=<source>;<papyrusSource.enderal>;<papyrusSourc
     `OnLevelIncrease`, after a full heal so the entry reads the maximum.
   - **Ours:** the trait's perk-carrier MGEF (`+1`) also runs `ZEN_TR_PoolPenaltyEffect`, which keeps the trait's own cut
     ability (its spare slot `+3`: `ZEN_TR_<Stem>PenaltyAb` `0x803`, `0x83B`, `0x83F`; the shared Detrimental stat
-    MGEF, magnitude set at runtime) at the fraction of the pool's uncut maximum. Uncut maximum = SKSE
-    `GetActorValueMax` (all buffs and debuffs) + the cut already applied. It checks every 5 s and re-adds the
+    MGEF, magnitude set at runtime) at the fraction of the pool's uncut maximum. Uncut maximum =
+    `GetActorValueMax` (an engine native, not SKSE's) (all buffs and debuffs) + the cut already applied. Until 2027-01-01 it checked every 5 s and re-added the
     ability with `SetNthEffectMagnitude` when the cut moves by a point, so level-ups, gear, potions and buffs are all
     cut. Re-adding a Recover modifier moves current and max together, so there is no free heal (Zen's full heal is
     not copied). Each trait has its own cut ability, so Overcharged and Brewer's Lungs never share a spell.
+  - **The HUD number flickered between the cut and the uncut maximum; fixed 2027-01-01 (unverified in game).** Every
+    change of the maximum re-added the ability, and each re-add showed the uncut value for some frames: Papyrus
+    `RemoveSpell` only queues the removal (main-thread task `0x5D`), `SetNthEffectMagnitude` and `AddSpell` run after
+    it (read in `SkyrimSE.exe` 1.7.104). All 19 saves holding the ability had it in place at exactly the size the
+    script had stored, so the cut was never lost; it only blinked when it was resized.
+    - Both scripts (`ZEN_TR_PoolPenaltyEffect` and the Aeterna Veins fork) now apply only the **difference**, in one
+      `ModActorValue` (permanent modifier; SureAI's `_00E_Theriantrophist_WolfAttributes` does the same), every second
+      instead of every 5, and give the whole cut back in `OnEffectFinish`. The abilities `0x803`, `0x83B`, `0x83F` and
+      `0x86F` are only taken off older saves, once, on the first check (one last blink). Keep their records.
+    - A deeper cut waits while it would take all the Health that is left.
+    - Above 50,000 the cut is left alone: a Myrad flight (`_00E_A0_MyradFlightControlQuest`) adds 1,000,000 Health and
+      ends with `ForceActorValue`, so the old script would have cut 150,000 and left a huge maximum after landing.
+    - Level-ups are safe: `SetActorValue` writes the base value only.
+    - Scripts only, in Patch Collection's live folder; **the next Patch Collection zip must carry both `.pex`.**
+      Previous files: `E:/Zenderal-backups/2027-01-01-traits-pool-cut-pre-flicker-fix/`.
   - **Existing saves** keep the old flat cut until the trait is re-picked (Blank Slate), because an ability's effects
     are saved with it. Previous plugin in `E:/Zenderal-backups/2026-10-25-traits-pre-pool-percent/`. Unverified in
     game.

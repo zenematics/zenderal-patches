@@ -5,13 +5,13 @@
 > The former `CLAUDE.md` allocations row, moved here verbatim on 2026-12-27. Keep it current: it is the
 > short version of this doc.
 
-- **Ships:** 138 generated meshes (not committed)
+- **Ships:** 165 generated meshes (not committed)
 - **Block:** none
 
 SkyParkour's ledge checks crashed the game (`EXCEPTION_BREAKPOINT` at `SkyrimSE.exe+0CC4904`, ID 67551 = Havok's MOPP VM, whose `int3` traps unknown opcodes) on 6 of Enderal's own meshes whose collision MOPP is cut short or jumps into the middle of an instruction: the Ark hanging street lamp `streetlamhanging01` (2 player crashes), scroll rack (2 paths), `ruins_24c`, `breadpile02`, `cart`, the Sun Temple beacon. One byte per mesh → `00` (return), leaf set unchanged (asserted); opcode table read from the VM. **Second fault (2026-11-09):** 11 well-formed MOPPs whose last leaf hands out a key past their compressed mesh's index list (engine decode read from ID 80699; nothing checks it): `EXCEPTION_ACCESS_VIOLATION` at `SkyrimSE.exe+10E675B` (ID 80713), first seen as Hit Where You Aim's crosshair ray through a desert Mangrove Fan Palm (key index 198 = the log's R14); 3 palms, 3 broken beacon pillars, Silvergrove door stairs, an Esrathir pillar, a creel, the Bank of Ark stair, an Ayleid ceiling. Each bad leaf → `00`, leaf set = old minus the bad keys (asserted). **Third fault (2026-11-13):** a leaf whose keys all name a triangle ≤ 1 vertex quantum wide (`THIN_QUANTA`); a camera sweep over SureAI's rug `rug_01.nif` (key `000C0061`, 0.001 wide) added an unfilled contact and the hit sort hit `07E98BB` (ConvexPlanesFix's stack overflow), twice in the Golden Mare Mill; 214 keys in 129 meshes closed. The player's two Hollow Hand `07E98BB` crashes were the door stairs' second-fault key `00040015` (fixed 11-09). **PG Patcher feed (2026-11-16):** a mesh whose PG copy is clean only because PG built it on ours is shipped as is ("fed"); dropping it let a PG rerun rebuild the Ark lamp broken (a player's ray-cast crash at `0B91E6F`, ID 62402, the ray MOPP walker: same opcodes). MO2 mod directly **above PG Patcher Output**; rerun `tools/01` after PG Patcher or any mesh mod change. Unverified in game
 
 - **Source:** `src/CollisionMoppFix/` (generated: `tools/01-fix-broken-mopp.py`)
-- **Ships:** *(no plugin — 146 generated meshes since 2026-11-13, MO2 mod `Zenderal - Collision MOPP Fix`)*
+- **Ships:** *(no plugin — 165 generated meshes since 2027-01-01, MO2 mod `Zenderal - Collision MOPP Fix`)*
 - **FormID block:** _(none)_
 
 ## What it does
@@ -30,7 +30,11 @@ Bethesda ceiling). A MOPP is the byte-code tree Havok walks to find which collis
   off the stack: `EXCEPTION_STACK_OVERFLOW` at `SkyrimSE.exe+07E98BB`. See
   [Third fault](#third-fault-thin-triangles-found-and-fixed-2026-11-13-unverified-in-game).
 
-The fix closes each broken branch or bad leaf by changing one byte to `00`.
+- **Materials that don't exist (2027-01-01, 37 meshes):** every big triangle names material `FFFF`. Touching one reads past the
+  material list: `EXCEPTION_ACCESS_VIOLATION` at `SkyrimSE.exe+10AA1FC`. See
+  [Fourth fault](#fourth-fault-big-triangles-without-a-material-fixed-2027-01-01-unverified-in-game).
+
+The first three are closed by changing one byte of the MOPP to `00`; the fourth gets a valid material number.
 
 | Mesh | Placed as | Fault | Byte changed | Winning copy it replaces |
 |---|---|---|---|---|
@@ -338,3 +342,41 @@ get it with the next list build.
   Havok's MOPP compiler for compressed meshes; NifSkope's `NifMopp.exe` does not cover them.
 - The cart's and the beacon's jumps both land exactly 3 bytes too far. Pointing them 3 bytes back would probably
   restore the intended branch, but that is a guess, so they are closed instead.
+
+## Fourth fault: big triangles without a material (fixed 2027-01-01, unverified in game)
+
+**The crash:** `EXCEPTION_ACCESS_VIOLATION` at `SkyrimSE.exe+10AA1FC` (ID 79445+0x1C). A player (mesa, 1.0.x) walked into the Riverville
+mayor's house (`FlusshaimHouseMayor`, `055DB5`); a coin (ref `12537A`) touched the scroll stack (ref `125381`, `scrolls05.nif`). Both refs are the base game's.
+
+**Cause [verified]:**
+- The contact listener (25834) asks the compressed mesh for the touched triangle's material (80704). For a big triangle that is
+  `chunkMaterials + 8 * bigTriangle.material`, with no range check.
+- The log's registers: triangle 126 (`R9 = 7E`), material `FFFF` (RDX), `RAX = R11 + 0xFFFF * 8` exactly.
+- In `scrolls05.nif` all 223 big triangles hold material `FFFF`; the mesh has 4 materials. SureAI's copy in `E - Meshes.bsa` is the same.
+  Our copy differs from it by 4 MOPP bytes only, so this mod didn't cause it.
+- The read lands 512 KB past the list. It crashes only when that memory isn't mapped, so the same contact is harmless most of the time.
+
+**List-wide (Ultra, 2027-01-01):** 37 of 12,212 winning compressed meshes, and in each one **every** big triangle. No chunk has a bad material.
+- SureAI: scroll piles 01 and 03-08, dinner sets (`basicdinerset03`, `dwedinerset*`), platters, skeletons and totems, `cart`, `cartwood`, `henhouse`,
+  `keyholder`, `potblank` (2), horseman statue, wall-mounted chaurus and dragon, jewel box, ravens.
+- Others: Complete Solitude's tankard shelf and bread basket, Mihail's goblin totem, the Nobles Quarter home's bath.
+- 10 of them already ship from this mod; `tools/01`'s parser skips the material fields, which is why its scans never saw it.
+
+**The fix:** `tools/01` gives each such triangle the material most of the mesh's own chunk triangles use (material 0 in all 37). Shape, MOPP and
+everything else stay the same (asserted). Checked afterwards: 5,209 triangles repaired, no byte changed outside them and the MOPP fixes, and a
+separate scanner finds 0 bad materials in Ultra and in Performance.
+
+## PG Patcher hold: the fix used to throw away PG's shaders (found and fixed 2027-01-01)
+
+The first rebuild that day took the Ark street lamp, the Bank of Ark stair, the Silvergrove door stairs and the Esrathir pillar from their
+unpatched originals: their parallax / PBR shaders were gone.
+
+- **Why:** this mod ships a copy PG has already patched ("fed"). PG's next run reads it, finds nothing to patch and writes none of its own. The
+  winner below this mod is then the plain original. All 47 fed meshes would have gone the same way after the next PG run.
+- **Fix:** `src/CollisionMoppFix/pg-copies.json` (committed, hashes only) records every shipped mesh that came from PG Patcher Output: the SHA-1 of
+  the original below it and of the shipped file. While PG has no copy and both still match, the mod's own copy is kept (`held` in the output).
+  If the original changes, the mesh is rebuilt from it, and PG must run again for its shaders.
+- The four were restored from the 2026-11-16 build (same blocks as the originals apart from the shaders).
+- That rebuild also replaced 47 outdated copies, mostly unpatched, with PG Patcher Output's current ones.
+
+**Built 2027-01-01: 165 meshes**, 27 of them new. Backup of the 138-mesh build: `E:/Zenderal-backups/2027-01-01-collision-mopp-fix/`.

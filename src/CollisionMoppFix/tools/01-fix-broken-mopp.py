@@ -57,11 +57,25 @@ triangle 3.1 Havok units long and 0.001 wide. Every leaf whose keys are ALL thin
 also yields a real triangle is left alone and printed as "kept"); the key set afterwards must be the old one
 minus exactly the closed keys, all thin (asserted). 214 keys in 129 meshes (2026-11-13).
 
+Fourth fault (2027-01-01): a compressed mesh whose big triangles name a material past its list (FFFF, always every
+big triangle of the mesh). When something touches one, the contact listener (ID 25834) asks for its material and
+ID 80704 (+0x10E60E0) reads chunkMaterials + 8 * material unchecked, 512 KB past the list: EXCEPTION_ACCESS_VIOLATION
+at SkyrimSE.exe+10AA1FC (ID 79445) when that memory is not mapped. A player's coin lay against SureAI's scrolls05.nif
+in the Riverville mayor's house. Each bad index is replaced by the material most of the mesh's chunk triangles use
+(0 when it has no chunks); the shape and the MOPP are not touched. 37 meshes (2027-01-01).
+
 PG Patcher feed (2026-11-16): when PG Patcher Output's copy wins and is clean but the copy PG reads without this
 mod (the best one below PG's output) is broken, the clean winner is shipped unchanged ("fed"). Otherwise this mod
 drops the mesh, PG's next run rebuilds it from the broken original and the fault is back: the Ark street lamp,
 dropped 2026-11-13 10:11, rebuilt broken by a PG run at 17:52, crashed a player's ray cast on 2026-11-16
 (SkyrimSE.exe+0B91E6F, ID 62402 = the ray-cast MOPP walker, whose undefined opcodes are exactly UNDEFINED).
+
+PG Patcher hold (2027-01-01): once this mod ships a mesh PG has already patched, PG's next run reads that copy, finds
+nothing left to patch and writes none of its own. The winner below this mod is then the unpatched original, and
+fixing that one would throw PG's parallax / PBR shaders away (it happened to the lamp, two stairs and a pillar).
+pg-copies.json (next to tools/) remembers, for every shipped mesh that came from PG Patcher Output, the SHA-1 of the
+copy below PG's output and of the shipped file. While PG has no copy and both still match, the mesh already in this
+mod is used as the winner ("held"). If the original changed, it is rebuilt from the original as before.
 
 Scope: the WINNING copy of every mesh in the list (loose file by MO2 priority, overwrite first;
 else the last archive in load order that has it). The meshes are other authors' work (SureAI's,
@@ -74,6 +88,9 @@ Usage (repo root):  python src/CollisionMoppFix/tools/01-fix-broken-mopp.py
   --all-sources  also report broken MOPPs in copies that do not win (nothing is written for them)
 """
 import argparse
+import collections
+import hashlib
+import json
 import os
 import re
 import shutil
@@ -220,7 +237,7 @@ def compressed_mesh(data, blocks, shape):
     p += 16 + 4 + 32 + 2                                    # error, bounds min/max, welding + material type
     for _ in range(3):                                      # materials 32 / 16 / 8
         n, = struct.unpack_from('<I', data, p); p += 4 + 4 * n
-    n, = struct.unpack_from('<I', data, p); p += 4 + 8 * n  # chunk materials
+    nmat, = struct.unpack_from('<I', data, p); p += 4 + 8 * nmat  # chunk materials
     n, = struct.unpack_from('<I', data, p); p += 4          # named materials
     assert n == 0, 'named materials'
     n, = struct.unpack_from('<I', data, p); p += 4 + 32 * n  # chunk transforms
@@ -234,10 +251,13 @@ def compressed_mesh(data, blocks, shape):
         if max(tri) >= nbv:
             raise ValueError('big triangle %d names vertex %d of %d' % (t, max(tri), nbv))
         bigt.append(tri)
+    # material index of every big triangle and chunk: (value, absolute offset of its u32)
+    bigm = [(struct.unpack_from('<I', data, p + 12 * t + 6)[0], p + 12 * t + 6) for t in range(nbt)]
     p += 12 * nbt
     nch, = struct.unpack_from('<I', data, p); p += 4
-    chunks, geometry = [], []
+    chunks, geometry, chunkm = [], [], []
     for c in range(nch):
+        chunkm.append((struct.unpack_from('<I', data, p + 16)[0], p + 16))
         p += 16 + 4                                         # translation, material index
         reference, = struct.unpack_from('<H', data, p); p += 4  # + transform index
         nv, = struct.unpack_from('<I', data, p); p += 4
@@ -253,7 +273,7 @@ def compressed_mesh(data, blocks, shape):
     n, = struct.unpack_from('<I', data, p); p += 4          # convex pieces
     assert n == 0 and p == end, ('CMS data layout', n, p - end)
     return dict(bpw=bpw, maskw=maskw, maski=maski, nbt=nbt, chunks=chunks,
-                error=error, bigv=bigv, bigt=bigt, geometry=geometry)
+                error=error, bigv=bigv, bigt=bigt, geometry=geometry, nmat=nmat, bigm=bigm, chunkm=chunkm)
 
 
 def key_names_triangle(cms, key):
@@ -304,7 +324,54 @@ def triangle_width(cms, key):
     return 0.0 if longest == 0 else area2 / longest
 
 
+# --- fourth fault: big triangles that name a material past the mesh's list -------------------------------
+def fix_materials(data):
+    """-> (data with every bad material index replaced, report lines)"""
+    out, report = bytearray(data), []
+    blocks = nif_blocks(data)
+    for b, (t, _, _) in enumerate(blocks):
+        if t != 'bhkCompressedMeshShape':
+            continue
+        cms = compressed_mesh(data, blocks, b)
+        n = cms['nmat']
+        bad = [(v, at) for v, at in cms['bigm'] if v >= n]
+        if any(v >= n for v, _ in cms['chunkm']):           # never seen; what it should be is unknown
+            raise ValueError('a chunk names material %d of %d: not handled' % (max(v for v, _ in cms['chunkm']), n))
+        if not bad:
+            continue
+        if not n:
+            raise ValueError('big triangles without any material in the mesh: not handled')
+        use = collections.Counter()
+        for (v, _), (_, ni) in zip(cms['chunkm'], cms['chunks']):
+            use[v] += ni
+        new = use.most_common(1)[0][0] if use else 0
+        for _, at in bad:
+            struct.pack_into('<I', out, at, new)
+        report.append('compressed mesh %d: %d of %d big triangles name material %s of %d -> %d'
+                      % (b, len(bad), len(cms['bigm']), '/'.join('%X' % v for v in sorted({v for v, _ in bad})), n, new))
+        after = compressed_mesh(bytes(out), blocks, b)
+        touched = {at for _, at in bad}
+        assert all(v < n for v, _ in after['bigm']), 'bad material left'
+        assert [x for x in after['bigm'] if x[1] not in touched] == [x for x in cms['bigm'] if x[1] not in touched]
+        assert {k: v for k, v in after.items() if k != 'bigm'} == {k: v for k, v in cms.items() if k != 'bigm'}, \
+            'more than materials changed'
+    return bytes(out), report
+
+
 def fix(data):
+    """-> (fixed bytes or None, report lines, notes): the material fix, then the MOPP fix. Raises on anything
+    they can't handle. Notes are thin triangles the MOPP fix had to leave alone."""
+    base, materials = fix_materials(data)
+    fixed, report, notes = fix_mopp(base)
+    if fixed is None:
+        return (base if materials else None), materials, notes
+    assert len(fixed) == len(base) == len(data)
+    diff = sum(1 for x, y in zip(base, fixed) if x != y)
+    assert diff == len(report), ('MOPP bytes changed', diff, len(report))
+    return fixed, materials + report, notes
+
+
+def fix_mopp(data):
     """-> (fixed bytes or None, report lines, notes). Raises on anything the one-byte fix can't handle.
     Report lines are one per byte changed; notes are thin triangles the fix had to leave alone."""
     out, report, notes = bytearray(data), [], []
@@ -462,6 +529,7 @@ def archives(root, mods, profile, plugins):
 
 
 PG_OUTPUT = 'PG Patcher Output'
+HELD = MOD + ' (held PG Patcher copy)'
 
 
 def pg_input_broken(srcs):
@@ -471,13 +539,38 @@ def pg_input_broken(srcs):
     if below is None:
         return None
     data = below[2]()
-    if b'bhkMoppBvTreeShape' not in data:
+    if b'bhkMoppBvTreeShape' not in data and b'bhkCompressedMeshShapeData' not in data:
         return None
     try:
         fixed, report, _ = fix(data)
     except (AssertionError, ValueError, struct.error):
         return 'PG Patcher would read %s, which this tool cannot check' % below[0]
     return ('PG Patcher would read %s: %s' % (below[0], '; '.join(report))) if fixed else None
+
+
+PG_COPIES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'pg-copies.json')
+
+
+def sha1(data):
+    return hashlib.sha1(data).hexdigest()
+
+
+def held_copies(out):
+    """-> {mesh path: (SHA-1 of the original below PG's output, this mod's present copy)}: the meshes this mod
+    took from PG Patcher Output that are still exactly as it shipped them."""
+    if not os.path.isfile(PG_COPIES):
+        return {}
+    with open(PG_COPIES, encoding='utf-8') as f:
+        records = json.load(f)
+    held = {}
+    for key, rec in records.items():
+        path = os.path.join(out, *key.split(BS))
+        if os.path.isfile(path):
+            with open(path, 'rb') as f:
+                data = f.read()
+            if sha1(data) == rec['shipped']:
+                held[key] = (rec['original'], data)
+    return held
 
 
 def main():
@@ -509,15 +602,23 @@ def main():
                                                    lambda b=b, key=key: b.read(key)))
 
     out = os.path.join(a.modlist, 'mods', MOD)
+    held = held_copies(out)                         # read before the old meshes are deleted
     if not a.dry_run and os.path.isdir(os.path.join(out, 'meshes')):
         shutil.rmtree(os.path.join(out, 'meshes'))
     scanned = with_mopp = 0
-    written, refused, losing, kept, fed = [], [], [], [], []
+    written, refused, losing, kept, fed, records = [], [], [], [], [], {}
     for key, srcs in sorted(copies.items()):
         for n, (src, rel, read) in enumerate(srcs if a.all_sources else srcs[:1]):
             data = read()
             scanned += 1
-            if b'bhkMoppBvTreeShape' not in data:
+            original = None                         # the copy below PG's output, for a mesh PG patched
+            if not n and src == PG_OUTPUT:
+                below = next((s for s in srcs[1:] if s[0] != PG_OUTPUT), None)
+                original = below[2] if below else None
+            elif not n and key in held and held[key][0] == sha1(data):
+                original = lambda data=data: data
+                data, src = held[key][1], HELD
+            if b'bhkMoppBvTreeShape' not in data and b'bhkCompressedMeshShapeData' not in data:
                 continue
             with_mopp += 1
             try:
@@ -529,10 +630,13 @@ def main():
                 kept.append((rel, src, notes))
             if not fixed:
                 feed = None if n or src != PG_OUTPUT else pg_input_broken(srcs)
+                if src == HELD:
+                    feed = 'PG Patcher patched it from this mod'
                 if feed:
                     # PG Patcher's clean copy only stays clean while PG reads this mod's copy: dropping it
                     # here made the next PG run rebuild the lamp from ETATU's broken original (2026-11-13)
                     fed.append((rel, src, feed))
+                    records[key] = (original, sha1(data))
                     if not a.dry_run:
                         dst = os.path.join(out, *rel.split(BS))
                         os.makedirs(os.path.dirname(dst), exist_ok=True)
@@ -541,9 +645,10 @@ def main():
             if n:                                   # a copy that does not win: report only
                 losing.append((rel, src, report))
                 continue
-            diff = sum(1 for x, y in zip(data, fixed) if x != y)
-            assert len(fixed) == len(data) and diff == len(report), (rel, diff, len(report))
+            assert len(fixed) == len(data) and fixed != data, rel
             written.append((rel, src, report))
+            if original:
+                records[key] = (original, sha1(fixed))
             if not a.dry_run:
                 dst = os.path.join(out, *rel.split(BS))
                 os.makedirs(os.path.dirname(dst), exist_ok=True)
@@ -553,13 +658,16 @@ def main():
         with open(os.path.join(out, 'meta.ini'), 'w', encoding='utf-8') as f:
             f.write('[General]\ngameName=EnderalSE\nmodid=0\nversion=1.0.0\ninstallationFile=\nrepository=\n'
                     'notes=Generated by zenderal-patches src/CollisionMoppFix/tools/01-fix-broken-mopp.py\n')
+        text = json.dumps({k: {'original': sha1(o()), 'shipped': h} for k, (o, h) in sorted(records.items())}, indent=1)
+        with open(PG_COPIES, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(text + '\n')
 
     for rel, src, report in written:
         print('fixed   %s  [from %s]' % (rel, src))
         for line in report:
             print('          ' + line)
     for rel, src, why in fed:
-        print('fed     %s  [%s is clean, shipped as is: %s]' % (rel, src, why))
+        print('%s    %s  [%s is clean, shipped as is: %s]' % ('held' if src == HELD else 'fed ', rel, src, why))
     for rel, src, report in losing:
         print('broken (does not win, not shipped)  %s  [%s]: %s' % (rel, src, '; '.join(report)))
     for rel, src, notes in kept:
@@ -567,8 +675,8 @@ def main():
             print('kept    %s  [%s]: %s' % (rel, src, line))
     for rel, src, why in refused:
         print('REFUSED %s  [%s]: %s' % (rel, src, why))
-    print('%s %d meshes (+ %d fed to PG Patcher); scanned %d copies (%d with MOPP) of %d mesh paths, %d archives'
-          % ('would write' if a.dry_run else 'wrote', len(written), len(fed), scanned, with_mopp, len(copies),
+    print('%s %d meshes (+ %d fed to PG Patcher, %d of them held); scanned %d copies (%d with MOPP) of %d mesh paths, %d archives'
+          % ('would write' if a.dry_run else 'wrote', len(written), len(fed), sum(x[1] == HELD for x in fed), scanned, with_mopp, len(copies),
              len(bsas)))
     if refused:
         raise SystemExit('%d meshes could not be checked or fixed (above)' % len(refused))

@@ -402,41 +402,37 @@
    "background": "Data\\Interface\\ProphecyBackgrounds\\Firearms.dds",
    "shape": {
     "nodes": {
-     "11": [
+     "14": [
       -4.0,
       0.42
      ],
-     "13": [
-      -4.0,
-      -1.05
+     "15": [
+      -4.2,
+      1.75
      ],
-     "12": [
+     "11": [
       -2.6,
       0.42
      ],
-     "14": [
+     "13": [
+      -2.1,
+      1.61
+     ],
+     "24": [
       -1.2,
       0.56
      ],
-     "15": [
-      -1.75,
-      1.61
+     "25": [
+      -0.8,
+      -0.63
      ],
      "16": [
-      -1.0,
-      -0.56
-     ],
-     "17": [
-      -0.5,
-      -1.61
-     ],
-     "24": [
       0.3,
       0.588
      ],
-     "25": [
-      2.6,
-      -0.35
+     "17": [
+      2.0,
+      -0.49
      ],
      "26": [
       2.0,
@@ -446,29 +442,33 @@
       4.0,
       0.63
      ],
+     "12": [
+      -4.0,
+      -0.7
+     ],
+     "21": [
+      -4.0,
+      -1.82
+     ],
      "18": [
       -2.6,
-      -1.05
+      -1.82
      ],
      "19": [
-      -1.6,
+      -1.2,
       -2.24
      ],
      "20": [
-      -0.2,
-      -2.73
-     ],
-     "21": [
-      0.6,
-      -1.75
+      0.3,
+      -2.45
      ],
      "22": [
-      1.4,
-      -2.73
+      1.8,
+      -2.24
      ],
      "23": [
-      2.8,
-      -2.24
+      3.2,
+      -1.82
      ]
     },
     "routes": [],
@@ -476,6 +476,7 @@
     "lines": [],
     "labelsAbove": [
      15,
+     13,
      26,
      27
     ]
@@ -487,14 +488,16 @@
      "name": "Quick Reload",
      "description": "You reload muskets 30% faster.",
      "image": "Data\\Interface\\ProphecyPics\\ZP_Prophecy_QuickReload.dds",
-     "parents": [],
-     "x": 0.0,
-     "tier": 0,
+     "parents": [
+      14
+     ],
+     "x": -0.5,
+     "tier": 1,
      "minLevel": 0,
      "minor": false,
      "excludes": [],
-     "mx": 27.378,
-     "my": 42.6009,
+     "mx": 28.953,
+     "my": 44.9159,
      "labelSide": 3
     },
     {
@@ -504,16 +507,17 @@
      "description": "Your Marksman skill is increased by 10.",
      "image": "Data\\Interface\\ProphecyPics\\ZP_Prophecy_SteadyAim.dds",
      "parents": [
-      11
+      14,
+      21
      ],
-     "x": 0.0,
+     "x": 1.5,
      "tier": 1,
      "minLevel": 0,
      "minor": true,
      "excludes": [],
-     "mx": 28.953,
-     "my": 44.9159,
-     "labelSide": 3
+     "mx": 29.2299,
+     "my": 41.3409,
+     "labelSide": 0
     },
     {
      "index": 13,
@@ -524,31 +528,29 @@
      "parents": [
       11
      ],
-     "x": -1.0,
-     "tier": 1,
+     "x": -1.5,
+     "tier": 2,
      "minLevel": 0,
      "minor": true,
      "excludes": [],
-     "mx": 29.8087,
-     "my": 40.9471,
-     "labelSide": 0
+     "mx": 27.5478,
+     "my": 47.0815,
+     "labelSide": 3
     },
     {
      "index": 14,
      "perk": 2070,
      "name": "Elemental Rounds",
-     "description": "Your musket hits deal 10 extra fire damage (your pistol shots too, once you know Hair Trigger).",
+     "description": "Your musket hits deal 25 extra fire damage and strip half the target's armor for 10 seconds (the fire reaches your pistol shots too, once you know Hair Trigger).",
      "image": "Data\\Interface\\ProphecyPics\\ZP_Prophecy_ElementalRounds.dds",
-     "parents": [
-      12
-     ],
-     "x": -1.0,
-     "tier": 2,
+     "parents": [],
+     "x": -0.5,
+     "tier": 0,
      "minLevel": 0,
      "minor": false,
      "excludes": [],
-     "mx": 30.2966,
-     "my": 47.3884,
+     "mx": 27.378,
+     "my": 42.6009,
      "labelSide": 3
     },
     {
@@ -561,12 +563,12 @@
       14
      ],
      "x": -1.5,
-     "tier": 3,
+     "tier": 1,
      "minLevel": 0,
      "minor": true,
      "excludes": [],
-     "mx": 27.9416,
-     "my": 47.6603,
+     "mx": 24.9537,
+     "my": 43.7666,
      "labelSide": 3
     },
     {
@@ -576,16 +578,16 @@
      "description": "Your musket hits make living targets bleed for 50 damage over 5 seconds (your pistol shots too, once you know Hair Trigger).",
      "image": "Data\\Interface\\ProphecyPics\\ZP_Prophecy_BleedingShot.dds",
      "parents": [
-      12
+      24
      ],
-     "x": 0.0,
-     "tier": 2,
+     "x": -0.5,
+     "tier": 3,
      "minLevel": 0,
      "minor": false,
      "excludes": [],
-     "mx": 32.3736,
-     "my": 46.459,
-     "labelSide": 2
+     "mx": 31.9379,
+     "my": 49.9002,
+     "labelSide": 3
     },
     {
      "index": 17,
@@ -596,14 +598,14 @@
      "parents": [
       16
      ],
-     "x": 1.5,
-     "tier": 3,
+     "x": -1.5,
+     "tier": 4,
      "minLevel": 0,
      "minor": true,
      "excludes": [],
-     "mx": 34.6724,
-     "my": 46.1045,
-     "labelSide": 3
+     "mx": 35.6331,
+     "my": 51.4985,
+     "labelSide": 2
     },
     {
      "index": 18,
@@ -612,15 +614,15 @@
      "description": "Your pistol shots have a 25% chance to ricochet off their target into another enemy up to 45 feet away, hitting it with the same shot.",
      "image": "Data\\Interface\\ProphecyPics\\ZP_Prophecy_RicochetRounds.dds",
      "parents": [
-      12
+      21
      ],
-     "x": 1.0,
-     "tier": 2,
+     "x": 0.5,
+     "tier": 1,
      "minLevel": 0,
      "minor": false,
      "excludes": [],
-     "mx": 31.3838,
-     "my": 43.2621,
+     "mx": 32.657,
+     "my": 42.3958,
      "labelSide": 2
     },
     {
@@ -633,12 +635,12 @@
       18
      ],
      "x": 0.5,
-     "tier": 3,
+     "tier": 2,
      "minLevel": 0,
      "minor": false,
      "excludes": [],
-     "mx": 34.4766,
-     "my": 43.5768,
+     "mx": 34.9266,
+     "my": 44.2382,
      "labelSide": 2
     },
     {
@@ -650,13 +652,13 @@
      "parents": [
       19
      ],
-     "x": 0.0,
-     "tier": 4,
+     "x": 0.5,
+     "tier": 3,
      "minLevel": 0,
      "minor": false,
      "excludes": [],
-     "mx": 36.8619,
-     "my": 45.3405,
+     "mx": 36.9614,
+     "my": 46.4823,
      "labelSide": 2
     },
     {
@@ -665,17 +667,15 @@
      "name": "Blade and Barrel",
      "description": "A melee hit reloads your pistols at once (once every 15 seconds), and a pistol hit makes your next melee hit within 3 seconds deal 25% more damage.",
      "image": "Data\\Interface\\ProphecyPics\\ZP_Prophecy_BladeandBarrel.dds",
-     "parents": [
-      19
-     ],
-     "x": 1.0,
-     "tier": 4,
+     "parents": [],
+     "x": 0.5,
+     "tier": 0,
      "minLevel": 0,
      "minor": false,
      "excludes": [],
-     "mx": 36.1414,
-     "my": 47.7659,
-     "labelSide": 2
+     "mx": 31.0819,
+     "my": 40.0808,
+     "labelSide": 0
     },
     {
      "index": 22,
@@ -684,16 +684,15 @@
      "description": "Your pistol hits deal double damage to enemies that are staggered, knocked down, bleeding out or below 25% Health.",
      "image": "Data\\Interface\\ProphecyPics\\ZP_Prophecy_CoupdeGrace.dds",
      "parents": [
-      20,
-      21
+      20
      ],
-     "x": 0.0,
-     "tier": 5,
+     "x": 0.5,
+     "tier": 4,
      "minLevel": 0,
      "minor": false,
      "excludes": [],
-     "mx": 38.662,
-     "my": 47.9862,
+     "mx": 38.3018,
+     "my": 49.1989,
      "labelSide": 2
     },
     {
@@ -705,13 +704,13 @@
      "parents": [
       22
      ],
-     "x": 0.0,
-     "tier": 6,
+     "x": 0.5,
+     "tier": 5,
      "minLevel": 30,
      "minor": false,
      "excludes": [],
-     "mx": 39.4268,
-     "my": 50.8524,
+     "mx": 39.1824,
+     "my": 51.9864,
      "labelSide": 2
     },
     {
@@ -721,16 +720,15 @@
      "description": "You move at full speed while aiming a musket.",
      "image": "Data\\Interface\\ProphecyPics\\ZP_Prophecy_RunandGun.dds",
      "parents": [
-      14,
-      16
+      11
      ],
      "x": -0.5,
-     "tier": 3,
+     "tier": 2,
      "minLevel": 0,
      "minor": false,
      "excludes": [],
-     "mx": 31.9379,
-     "my": 49.9002,
+     "mx": 30.2966,
+     "my": 47.3884,
      "labelSide": 3
     },
     {
@@ -742,14 +740,14 @@
      "parents": [
       24
      ],
-     "x": -2.0,
-     "tier": 4,
+     "x": -1.5,
+     "tier": 3,
      "minLevel": 0,
      "minor": true,
      "excludes": [],
-     "mx": 36.0766,
-     "my": 52.6481,
-     "labelSide": 3
+     "mx": 32.7144,
+     "my": 46.711,
+     "labelSide": 2
     },
     {
      "index": 26,
@@ -758,9 +756,9 @@
      "description": "Your maximum Health is increased by 25.",
      "image": "Data\\Interface\\ProphecyPics\\ZP_Prophecy_HardenedNerves.dds",
      "parents": [
-      24
+      16
      ],
-     "x": -1.0,
+     "x": -0.5,
      "tier": 4,
      "minLevel": 0,
      "minor": true,
@@ -778,7 +776,7 @@
      "parents": [
       26
      ],
-     "x": -1.0,
+     "x": -0.5,
      "tier": 5,
      "minLevel": 30,
      "minor": false,
@@ -816,7 +814,7 @@
      ],
      "29": [
       0,
-      1.0
+      1.25
      ],
      "31": [
       -1.2,
@@ -906,13 +904,13 @@
      "parents": [
       28
      ],
-     "x": 0.0,
+     "x": -1.5,
      "tier": 1,
      "minLevel": 0,
      "minor": true,
      "excludes": [],
-     "mx": 48.2467,
-     "my": 22.0335,
+     "mx": 48.7015,
+     "my": 22.2413,
      "labelSide": 3
     },
     {
@@ -924,7 +922,7 @@
      "parents": [
       28
      ],
-     "x": -1.0,
+     "x": 1.5,
      "tier": 1,
      "minLevel": 0,
      "minor": true,
@@ -940,10 +938,10 @@
      "description": "Grants the \"Smokescreen\" power: on a full Gadget Battery, create a 35-foot cloud of smoke for 30 seconds and turn invisible for 10 seconds, for half the battery. Those inside the cloud are blinded and cannot see sneaking targets, and your sneak attacks against them deal 50% more damage.",
      "image": "Data\\Interface\\ProphecyPics\\ZP_Prophecy_Smokescreen.dds",
      "parents": [
-      29
+      28
      ],
      "x": -0.5,
-     "tier": 2,
+     "tier": 1,
      "minLevel": 0,
      "minor": false,
      "excludes": [],
@@ -961,7 +959,7 @@
       31
      ],
      "x": -1.0,
-     "tier": 3,
+     "tier": 2,
      "minLevel": 0,
      "minor": true,
      "excludes": [],
@@ -979,7 +977,7 @@
       31
      ],
      "x": 1.0,
-     "tier": 3,
+     "tier": 2,
      "minLevel": 0,
      "minor": false,
      "excludes": [],
@@ -994,10 +992,10 @@
      "description": "Grants the \"Utility Droid\" power: on a full Gadget Battery, throw out a mechanical spider that follows you, heals you, staggers enemies around it and now and then finds a Spare Part for you (at most one every 3 hours). It costs the whole battery and lasts 5 minutes, then comes apart. Using the power again calls it back to you.",
      "image": "Data\\Interface\\ProphecyPics\\ZP_Prophecy_UtilityDroid.dds",
      "parents": [
-      29
+      28
      ],
      "x": 0.5,
-     "tier": 2,
+     "tier": 1,
      "minLevel": 0,
      "minor": false,
      "excludes": [],
@@ -1015,7 +1013,7 @@
       34
      ],
      "x": -2.0,
-     "tier": 3,
+     "tier": 2,
      "minLevel": 0,
      "minor": true,
      "excludes": [],
@@ -1033,7 +1031,7 @@
       34
      ],
      "x": 2.0,
-     "tier": 3,
+     "tier": 2,
      "minLevel": 0,
      "minor": false,
      "excludes": [
@@ -1053,7 +1051,7 @@
       34
      ],
      "x": -3.0,
-     "tier": 3,
+     "tier": 2,
      "minLevel": 0,
      "minor": false,
      "excludes": [
@@ -1070,10 +1068,10 @@
      "description": "Grants the \"Landmines\" power: for 25% of the Gadget Battery, throw a landmine wherever you aim (3 laid at most; another replaces the oldest). An enemy that comes within 9 feet of one sets it off: a blast that deals 40 damage plus 6 for each of your levels, makes everyone caught in it bleed, and throws enemies no higher than your level off their feet. Everyone caught loses 50% Magic Resistance for 120 seconds.",
      "image": "Data\\Interface\\ProphecyPics\\ZP_Prophecy_Landmines.dds",
      "parents": [
-      29
+      28
      ],
-     "x": -1.5,
-     "tier": 2,
+     "x": -2.5,
+     "tier": 1,
      "minLevel": 0,
      "minor": false,
      "excludes": [],
@@ -1088,10 +1086,10 @@
      "description": "Grants the \"Cryo Grenade\" power: for 25% of the Gadget Battery, throw a grenade of frost that primes your enemies for what follows: everyone it touches loses half their armor and 25% Shock Resistance for 120 seconds. Lesser enemies, those no higher than your level and never bosses or unique enemies, also freeze solid for 6 seconds, and your next hit on a frozen enemy shatters it. The frost itself deals only 25 damage.",
      "image": "Data\\Interface\\ProphecyPics\\ZP_Prophecy_CryoGrenade.dds",
      "parents": [
-      29
+      28
      ],
-     "x": 1.5,
-     "tier": 2,
+     "x": 2.5,
+     "tier": 1,
      "minLevel": 0,
      "minor": false,
      "excludes": [],
@@ -1110,7 +1108,7 @@
       34
      ],
      "x": 0.0,
-     "tier": 3,
+     "tier": 2,
      "minLevel": 0,
      "minor": false,
      "excludes": [],
@@ -1128,7 +1126,7 @@
       40
      ],
      "x": -1.0,
-     "tier": 4,
+     "tier": 3,
      "minLevel": 0,
      "minor": true,
      "excludes": [],
@@ -1146,7 +1144,7 @@
       40
      ],
      "x": 0.0,
-     "tier": 4,
+     "tier": 3,
      "minLevel": 0,
      "minor": true,
      "excludes": [],
@@ -1164,7 +1162,7 @@
       42
      ],
      "x": 0.0,
-     "tier": 5,
+     "tier": 4,
      "minLevel": 30,
      "minor": false,
      "excludes": [],
@@ -1182,7 +1180,7 @@
       43
      ],
      "x": 0.0,
-     "tier": 6,
+     "tier": 5,
      "minLevel": 30,
      "minor": false,
      "excludes": [],

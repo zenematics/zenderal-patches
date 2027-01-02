@@ -57,7 +57,7 @@ tested on 1.7.104 according to its file page.
 
 Its compatibility notes ask for both SmoothCam 3D crosshairs off, which is now set; the screen-centre
 crosshair is where shots go. They also ask for TDM target lock off during ranged attacks. The list's TDM has
-no such setting, so don't target-lock while shooting. Installed with the **Easy** preset (pitch
+no such setting. Channeled spells under a lock are handled by [`RemoteCastAimFix`](RemoteCastAimFix.md) 1.2.0. Installed with the **Easy** preset (pitch
 correction + target leading on, `MCM/Config/HitWhereYouAim/settings.ini`).
 
 Backups: `E:\Zenderal-backups\SmoothCamMagicCrosshair\` (the original `SmoothCam.json`, and the

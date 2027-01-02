@@ -1,0 +1,40 @@
+FormKey: 034934:Skyrim.esm
+EditorID: _00E_WhisperweedIngredient
+ObjectBounds:
+  First: -4, -7, 0
+  Second: 11, 7, 10
+Name:
+  TargetLanguage: English
+  Value: Whisperweed
+Keywords:
+- 08CDEB:Skyrim.esm
+Model:
+  File: CreationClub\BGSSSE037\Clutter\Ingredients\StoneflowerPetals.nif
+  Data: 0x020000000000000000000000
+PickUpSound: 0517C9:Skyrim.esm
+PutDownSound: 0517C8:Skyrim.esm
+Value: 10
+Weight: 0.1
+IngredientValue: 15
+Flags:
+- NoAutoCalculation
+Effects:
+- BaseEffect: 073F30:Skyrim.esm
+  Data:
+    Duration: 2
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetIsIDConditionData
+      Object: 000007:Skyrim.esm
+- BaseEffect: 03AC2D:Skyrim.esm
+  Data:
+    Duration: 20
+- BaseEffect: 073F25:Skyrim.esm
+  Data:
+    Magnitude: 50
+    Duration: 5
+- BaseEffect: 03EAF3:Skyrim.esm
+  Data:
+    Magnitude: 2
+    Duration: 30

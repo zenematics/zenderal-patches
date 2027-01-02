@@ -1050,3 +1050,88 @@ the player then. A power attack with no light attack before it stays the tapped 
 `ChargeSpell=000870:Dovapotter.esp ChargeAfterLight=1.6`. Deployed 15:08 with the game closed; unverified. Log lines:
 `attackPowerStart... 1.02 s after a light attack: the charge spell cast first (instant caster; its effect IS on the
 player ...)` - if it says `is NOT yet`, the cast is asynchronous and the spell must go on the light attack instead.
+
+### 1.25.0 - no zoom in a scripted head camera (2027-01-01, unverified in game)
+
+Curator: "the camera changes zoom / fov when eating / other interactions", "that s what i want to stop". Debug trace 18:15-18:25
+(12 head-camera entries, all from the tripwire scene, the same forced third person eating uses; no bite was traced): worldFOV
+100 and frustumW 3.1284 never change. The camera's place does: 4-17 units ahead of and 4-8 below the first-person camera in
+standing poses, different each time, so Zen.json's fixed `forward=-10` cannot cancel it. The frame that ends the head camera
+(`cam=0`, IC mode 3) was drawn 32-56 units behind and 25 beside the player. `HeadCameraSteady=1` (`SteadyHeadCamera`, after
+the camera update) keeps a scripted head camera on the first-person camera's spot and puts the end frame there too;
+past `HeadCameraSteadyRange` (30) units it lets go linearly, gone at twice that (a kneel sits 70 away and keeps IC's place).
+[HeadCameraWeapons]' own head camera keeps CameraBack / CameraUp and only gets the end frame. Debug=1 logs `[steady]`.
+
+Open, same trace 18:24:48: scrolling out of first person draws FOV 100 -> 85, snaps back to 100 after 0.3 s, then eases to 85
+again (a -15 modifier on top of CINEMACAM's own blend is dropped mid-way). Owner not identified.
+
+### 1.26.0 - the body moves with the camera (2027-01-01, unverified in game)
+
+1.25.0 failed in the curator's 19:00 recording: eating while walking showed the player's own neck and chest ahead of the view.
+It moved the camera only, and a moving body's head leans ahead of the first-person spot, so the view sat behind the hidden
+head. Now the third-person body gets the same vector (world transforms only, after `BSFadeNode::UpdateDownwardPass` like the
+arms raise, undone before the next `PlayerCharacter::Update` because Improved Camera reads the head there), so camera and
+body stand to each other as Improved Camera placed them. The spot starts from the last first-person frame's own offset (the
+first-person camera was 13 units off a moving player) and glides to the player's position. `HeadCameraSteady=0` turns both off.
+Debug=1: `[steady]` every 0.5 s; "body pass hits" 0 for the whole bite = the hook does not see the third-person root.
+
+### 1.27.0 - the head camera keeps first person's FOV (2027-01-01, unverified in game)
+
+Curator, eating cheese at 20:18 on 1.26.0: "eating zoomed me in again". Trace: the 1.26.0 position hold worked (weight 1, body pass
+hits ~54 per s), but worldFOV went 100 -> 63.18 in the frame the SmoothCam API hold was taken and stayed (frustumW 1.6144),
+again at the second hold of the same bite; 18:16:00 had 85, the other entries 100. So 1.25.0's "the FOV never changes" was
+wrong. Which plugin writes the leftover value at the hand-off is not proven (Cinemacam logs taking its hands off at that
+moment). `HeadCameraKeepFOV=1` writes the last first-person frame's worldFOV back after each update while the head camera is
+up; the log says once per head camera what it corrected. At 20:18:23.749 the bite also dropped to plain third person for
+0.5 s: zoomOffset stepped -0.28 -> -0.20 -> -0.09, which is what a wheel scroll does (inferred, no input logged); left alone.
+
+**1.27.0 worked in the 20:38-21:06 session** (log: 114.82 and 99.92 put back to 100.00; frustum 3.1284 in both head cameras).
+
+### 1.28.0 - first person stays zoomed in after a conversation (2027-01-01, FAILED in game, cause below was wrong: see 1.29.0)
+
+Curator: "after talking to someone the camera in first person is zoomed in". Trace: a Cinematic Conversation Camera talk that ends into
+first person leaves worldFOV at 100 but the frustum at 60.6 (21:05:28-34), then 84.4 (21:05:46-21:06:12), until a third-person view
+has settled. 1.7.104: the world passes (ID 107123 +0xE4, 107139 +0x7CE) draw at base FOV ID 414942 + offset ID 415030;
+the exe only reads the offset, so a plugin writes it. Likely Cinemacam (its own text: it glides the FOV out of that mod's conversations;
+First Person Compatibility makes it leave first person alone), not proven. `ClearLeftoverFOVOffset=1`, in the ID 70643 detour: from the
+start of a first-person view until those two calls have once asked for plain worldFOV, they get worldFOV; later offsets (sprint +8, aim)
+pass. Log: `[LeftoverFOV] first person was about to be drawn at ...` with base and offset. The eased offset also explains the
+third-person "zooms twice" on scrolling out (1.25.0's open item): worldFOV 114.8 with offset -14.8. Not touched.
+
+### 1.29.0 - the same zoom, corrected after Cinemacam's write (2027-01-01, unverified in game)
+
+1.28.0's guard never fired: the setter was asked for 100 and built 100. The frustum write watch (21:12:04, `[watch] frustum.right`)
+names the writer: `Cinemacam.dll+B0165` and `+8C9EE`, from its camera hook, put the eased third-person width over the engine's
+1.5642 on every first-person frame. ID 415030 (the engine's FOV offset) has nothing to do with it. `ClearLeftoverFOVOffset=1` now
+runs after `PlayerCharacter::Update` and again in `HUDMenu::AdvanceMovie`: it scales `viewFrustum` back to worldFOV's width and updates
+the camera root, from the start of a first-person view until a frame arrives right by itself (then sprint and aim changes pass).
+Log: `[LeftoverFOV] first person was about to be drawn at ...` once per return, `over:` when Cinemacam lets go. A line with
+`(HUDMenu::AdvanceMovie)` means something wrote again after the first correction. `[cam]` is read after the correction.
+
+### 1.30.0 - Cinemacam's glides on an ultrawide screen (2027-01-01, unverified in game)
+
+Curator: "something is still messing with cinemacam too". `Cinemacam.ini` had not changed since 18:26; the trace showed every glide
+ending ~15 degrees too narrow and snapping back in one frame: first to third person 100 -> 84 -> 100 -> 75 (1.25.0's open "zooms twice"),
+into a conversation 75 -> 31 -> 40, out of one 75 -> 61 -> 75. Cause, read in Cinemacam 3.0.2: +8C790 blends the frustum half-width from
+the picture's real one (C * tan(FOV / 2), C = aspect / (16/9) = 1.3125 on 3360x1440) to plain tan(worldFOV / 2), and writes worldFOV back
+as 2 * atan(width), hence "114.8" for 100. At 16:9 C is 1 and nothing shows; its other blend path (+6E7F1) multiplies by the factor.
+`PatchCinemacamGlideFOV` redirects that function's tanf (+8C909) and atanf (+8CA38) calls, by signature, both or neither, to versions
+using `g_widthPerTan`. `[Cinemacam] GlideWidthFactor=1`. Simulated against the trace: 100 -> 84.4 as shipped, 100 throughout patched.
+Log: `[Cinemacam] patched Cinemacam.dll+8C909 and +8CA38`, then `first glide: width factor 1.3125`. Worth reporting to the author.
+Left alone: first person widens by 8 degrees while sprinting (writer not identified; Cinemacam's own first-person sprint zoom is off).
+
+### 1.31.0 - worldFOV itself left low after a conversation (2027-01-02, unverified in game)
+
+Session 23:06-00:02 on 1.29.0: after every conversation first person was drawn at 100 except once (23:14:21), where worldFOV itself came
+back as 75 and eased to 100 over 0.7 s. `ClearLeftoverFOV` now also puts worldFOV back, for the first 2 s of a first-person view, to the
+value first person last rested at (30 still frames), when it is lower. Log: `[LeftoverFOV] first person came back with worldFOV ...`.
+
+### Trace of the 1.30.0 session (2027-01-02, 00:02-01:29); 1.31.0 installed after it
+
+45 first-to-third switches, none drawn too narrow (1.29.0: 23 of 24). First person came back narrow once (00:20:08, from a conversation:
+worldFOV itself 50, eased to 100): the case 1.31.0 handles. Not yet confirmed by eye.
+Seen, not touched: with the Blue Wand in third person, a dodge widens the drawn view from 85 to 126 and back over ~1 s, a sprint attack to
+~155, while worldFOV stays near 85-90. It is not a glide (+8C790 writes worldFOV and the width together), and smaller swings of the same
+kind (up to +15) are in the 1.27.0 log (20:06, 20:09). The larger size has no pre-1.30.0 wand-dodge trace to compare with. The Hogwarts
+clips have no FOV annotation; their `$Dodge_E3` / `$Dodge_E` payloads cast self spells. Writer not identified: watch
+`frustum.right` during a wand dodge before changing anything.

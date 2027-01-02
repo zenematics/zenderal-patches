@@ -74,7 +74,16 @@
   "pointBlankBonus": 0.5,
   "coupBonus": 1.0,
   "coupHealth": 0.25,
-  "bladeSeconds": 3.0
+  "bladeSeconds": 3.0,
+  "marksmanMax": 1.0,
+  "marksmanPower": 1.5,
+  "bleedEffect": "000934"
+ },
+ "muskets": {
+  "bleedingShot": "000817",
+  "elementalRounds": "000816",
+  "bleedSpell": "000933",
+  "sunderSpell": "000D3D"
  },
  "arsenal": {
   "perk": "00094E",

@@ -28,7 +28,7 @@ When a patch takes ownership of a record, add it here and in the patch's own *Cu
 | The Elixir quest `01C82F:FS`, Mirell's recipe `01C84E` | [ElixirRatTailFix](ElixirRatTailFix.md) |
 | Fuse00's 4 Adventurer ARMO + 4 recipes, Grievous Rose's recipe `000813`, Soldier Cuirass `000810:Pretty Pyrean Armory.esp` | [ArmorBalance](ArmorBalance.md) |
 | **Races, NPCs, combat styles** | |
-| Playable races `013746`/`013748` and old `033899`/`033898`; the ARMAs that lost 2.1's races (4 EGO-won, 16 mod-defined) | [EGO21Compat](EGO21Compat.md) |
+| Playable races `013746`/`013748` and old `033899`/`033898`; the ARMAs that lost 2.1's races (4 EGO-won, 16 mod-defined); ingredients Sheer Cap `04DA23` and Whisperweed `034934` | [EGO21Compat](EGO21Compat.md) |
 | Qyranian racial ability `01EC66` | [HalfStarlingDS](HalfStarlingDS.md) |
 | Jespar `018A9A` | [JesparMerge](JesparMerge.md) |
 | Princess Aïsolôn `1003C5` | [StingAndRise](StingAndRise.md) |

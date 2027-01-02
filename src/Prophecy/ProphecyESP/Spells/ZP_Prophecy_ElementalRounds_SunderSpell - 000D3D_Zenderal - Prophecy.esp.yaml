@@ -1,0 +1,18 @@
+FormKey: 000D3D:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_ElementalRounds_SunderSpell
+Name:
+  TargetLanguage: English
+  Value: Elemental Rounds
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- NoAbsorbOrReflect
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000D3C:Zenderal - Prophecy.esp
+  Data:
+    Duration: 10

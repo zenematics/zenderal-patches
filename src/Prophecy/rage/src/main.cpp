@@ -235,7 +235,7 @@ namespace FWSpearOrigin
 // Log: My Games/Skyrim Special Edition/SKSE/ZenProphecyRage.log
 
 SKSEPluginInfo(
-	.Version = REL::Version{ 1, 72, 0, 0 },   // keep in step with CMakeLists VERSION: this is what the log and SKSE report
+	.Version = REL::Version{ 1, 74, 0, 0 },   // keep in step with CMakeLists VERSION: this is what the log and SKSE report
 	.Name = "ZenProphecyRage"sv,
 	.Author = "Zenderal"sv,
 	.StructCompatibility = SKSE::StructCompatibility::Independent,
@@ -352,6 +352,19 @@ namespace
 		double             coupBonus{ 1.0 };
 		double             coupHealth{ 0.25 };
 		double             bladeSeconds{ 3.0 };
+		// 1.73.0 (curator 2027-01-01, "a scaling damage curve with pistols with the marksman stat"): every pistol shot
+		// by the player does + marksmanMax x (Marksman / 100) ^ marksmanPower of the shot's damage - the shot is an
+		// enchantment's flat magnitude, so the skill never reached it (bows and muskets scale through the weapon formula)
+		double             marksmanMax{ 0.0 };
+		double             marksmanPower{ 1.5 };
+		RE::EffectSetting* bleedEffect{ nullptr };       // 1.73.0: Bleeding Shot's bleed, read back after a hit for the log
+		// muskets (1.73.0, curator 2027-01-01 "Bleeding shot doesn't apply its Damage over time"): Bleeding Shot's bleed is
+		// cast here on the musket hit event, the way Hair Trigger's pistol hit spell is; the gun hit spell's Papyrus relay
+		// (2026-11-08) never showed in game
+		RE::BGSPerk*       bleedingShot{ nullptr };
+		RE::BGSPerk*       elementalRounds{ nullptr };   // logged with each musket hit
+		RE::SpellItem*     musketBleedSpell{ nullptr };
+		RE::SpellItem*     musketSunderSpell{ nullptr };   // 1.74.0: Elemental Rounds' armor strip (half, 10 s), on the musket hit
 		// Firearms' graph flags (1.13.0): the SetBooleanGraphVariable perk entries' conditions are evaluated once, at
 		// graph initialisation (HandleEntryPoint 54's only call site, 37982), so the flag = ours && musket rule runs here
 		struct GraphFlag
@@ -770,8 +783,24 @@ namespace
 			c.coupBonus = p["coupBonus"].get<double>();
 			c.coupHealth = p["coupHealth"].get<double>();
 			c.bladeSeconds = p["bladeSeconds"].get<double>();
-			SKSE::log::info("pistol talents: point blank {} units +{}, coup +{} below {}, blade {} s", c.pointBlankRange,
-				c.pointBlankBonus, c.coupBonus, c.coupHealth, c.bladeSeconds);
+			c.marksmanMax = p.value("marksmanMax", 0.0);       // 1.73.0
+			c.marksmanPower = p.value("marksmanPower", 1.5);
+			if (p.contains("bleedEffect")) {
+				c.bleedEffect = Lookup<RE::EffectSetting>(plugin, p["bleedEffect"], "Bleeding Shot bleed effect");
+			}
+			SKSE::log::info("pistol talents: point blank {} units +{}, coup +{} below {}, blade {} s, Marksman +{:.0f}% x (skill/100)^{}", c.pointBlankRange,
+				c.pointBlankBonus, c.coupBonus, c.coupHealth, c.bladeSeconds, c.marksmanMax * 100.0, c.marksmanPower);
+		}
+		if (j.contains("muskets")) {   // 1.73.0
+			auto& m = j["muskets"];
+			c.bleedingShot = Lookup<RE::BGSPerk>(plugin, m["bleedingShot"], "Bleeding Shot perk");
+			c.elementalRounds = Lookup<RE::BGSPerk>(plugin, m["elementalRounds"], "Elemental Rounds perk");
+			c.musketBleedSpell = Lookup<RE::SpellItem>(plugin, m["bleedSpell"], "Bleeding Shot bleed spell");
+			if (m.contains("sunderSpell")) {   // 1.74.0
+				c.musketSunderSpell = Lookup<RE::SpellItem>(plugin, m["sunderSpell"], "Elemental Rounds sunder spell");
+			}
+			SKSE::log::info("musket talents: Bleeding Shot's bleed {:08X} and Elemental Rounds' armor strip {:08X} cast on the musket hit event",
+				c.musketBleedSpell ? c.musketBleedSpell->GetFormID() : 0u, c.musketSunderSpell ? c.musketSunderSpell->GetFormID() : 0u);
 		}
 		if (j.contains("arsenal")) {
 			auto& a = j["arsenal"];
@@ -2107,6 +2136,55 @@ namespace
 		return false;
 	}
 
+	// ---------------------------------------------------------------- muskets (1.73.0)
+	// Bleeding Shot's bleed on a musket hit (curator 2027-01-01: "Bleeding shot doesn't apply its Damage over time"; the
+	// gun hit spell's Papyrus relay of 2026-11-08 never showed in game). Cast the way Hair Trigger's pistol hit spell
+	// is: once per victim per hit event, gated on the perk here, no condition on the bleed itself, so it runs its 5 s
+	// whatever the player holds next. Every musket hit is logged, with whether the bleed took (Elemental Rounds' fire is
+	// the gun hit spell's own effect - instant, so it cannot be read back here).
+	RE::FormID        g_musketVictim = 0;
+	Clock::time_point g_musketVictimAt{};
+
+	void MusketTalents(const RE::TESHitEvent* a_event)
+	{
+		auto& c = g_cfg;
+		auto* player = Player();
+		if (!c.musketBleedSpell || a_event->cause.get() != player || a_event->target.get() == player) {
+			return;
+		}
+		auto* weap = RE::TESForm::LookupByID<RE::TESObjectWEAP>(a_event->source);
+		if (!weap || !weap->IsCrossbow()) {
+			return;
+		}
+		auto* victim = a_event->target->As<RE::Actor>();
+		if (!victim) {
+			return;
+		}
+		const auto now = Clock::now();
+		if (victim->GetFormID() == g_musketVictim && Seconds(now - g_musketVictimAt) < 0.15) {
+			return;
+		}
+		g_musketVictim = victim->GetFormID();
+		g_musketVictimAt = now;
+		const bool owned = Has(c.bleedingShot);
+		const bool cast = owned && !victim->IsDead();
+		auto*      caster = player->GetMagicCaster(RE::MagicSystem::CastingSource::kInstant);
+		if (cast) {
+			caster->CastSpellImmediate(c.musketBleedSpell, false, victim, 1.0f, false, 0.0f, player);
+		}
+		// 1.74.0 (curator 2027-01-01 20:30): Elemental Rounds strips half the target's armor for its spell's duration; the
+		// fire itself stays the gun hit spell's own effect
+		const bool sunder = c.musketSunderSpell && Has(c.elementalRounds) && !victim->IsDead();
+		if (sunder) {
+			caster->CastSpellImmediate(c.musketSunderSpell, false, victim, 1.0f, false, 0.0f, player);
+		}
+		SKSE::log::info("musket hit on {:08X} with {:08X}: Bleeding Shot {} (bleeding now: {}), Elemental Rounds {} (armor {:.0f})",
+			victim->GetFormID(), weap->GetFormID(), cast ? "cast" : (owned ? "skipped, target dead" : "not owned"),
+			c.bleedEffect && victim->AsMagicTarget()->HasMagicEffect(c.bleedEffect),
+			sunder ? "armor strip cast" : (Has(c.elementalRounds) ? "owned, no strip" : "not owned"),
+			victim->AsActorValueOwner()->GetActorValue(RE::ActorValue::kDamageResist));
+	}
+
 	void PistolTalents(const RE::TESHitEvent* a_event)
 	{
 		auto& c = g_cfg;
@@ -2141,6 +2219,9 @@ namespace
 		auto* caster = player->GetMagicCaster(RE::MagicSystem::CastingSource::kInstant);
 		if (Has(c.hairTrigger) && c.pistolHitSpell) {
 			caster->CastSpellImmediate(c.pistolHitSpell, false, victim, 1.0f, false, 0.0f, player);
+			SKSE::log::info("Hair Trigger: hit spell on {:08X} (Bleeding Shot {}, Elemental Rounds {}; bleeding now: {})",   // 1.73.0
+				victim->GetFormID(), Has(c.bleedingShot) ? "owned" : "not owned", Has(c.elementalRounds) ? "owned" : "not owned",
+				c.bleedEffect && victim->AsMagicTarget()->HasMagicEffect(c.bleedEffect));
 		}
 		double     bonus = 0.0;
 		const bool coup = Has(c.coup) && Vulnerable(victim);   // before Point Blank's own stagger
@@ -2152,13 +2233,19 @@ namespace
 		if (close) {
 			bonus += c.pointBlankBonus;
 		}
+		double marks = 0.0;   // 1.73.0: the Marksman curve, every pistol shot, talent or not
+		if (c.marksmanMax > 0.0) {
+			const double skill = std::clamp(static_cast<double>(player->AsActorValueOwner()->GetActorValue(RE::ActorValue::kArchery)), 0.0, 100.0);
+			marks = c.marksmanMax * std::pow(skill / 100.0, c.marksmanPower);
+			bonus += marks;
+		}
 		if (bonus > 0.0 && c.bonusSpell && !victim->IsDead()) {
 			const float dmg = ShotDamage(shot, player, victim) * static_cast<float>(bonus);
 			if (dmg > 0.0f) {
 				caster->CastSpellImmediate(c.bonusSpell, false, victim, 1.0f, false, dmg, player);
 			}
-			SKSE::log::info("pistol hit on {:08X} ({:.0f} units){}{}: +{:.1f}", victim->GetFormID(), dist,
-				coup ? " coup de grace" : "", close ? " point blank" : "", dmg);
+			SKSE::log::info("pistol hit on {:08X} ({:.0f} units){}{} marksman +{:.0f}%: +{:.1f} (shot {:.1f})", victim->GetFormID(), dist,
+				coup ? " coup de grace" : "", close ? " point blank" : "", marks * 100.0, dmg, ShotDamage(shot, player, victim));
 		}
 		if (close && c.staggerSpell && !victim->IsDead()) {
 			caster->CastSpellImmediate(c.staggerSpell, false, victim, 1.0f, false, 0.0f, player);
@@ -4683,6 +4770,7 @@ namespace
 			DragonsBreath(a_event);
 			ArmorChain(a_event);
 			ArmorShockwave(a_event);
+			MusketTalents(a_event);   // 1.73.0
 			PistolTalents(a_event);
 			Ricochet(a_event);
 			LightningMark(a_event);

@@ -9,16 +9,9 @@ Description:
   Value: 'You move at full speed while aiming a musket.'
 Conditions:
 - MutagenObjectType: ConditionFloat
-  Flags:
-  - OR
   Data:
     MutagenObjectType: HasPerkConditionData
-    Perk: 000816:Zenderal - Prophecy.esp
-  ComparisonValue: 1
-- MutagenObjectType: ConditionFloat
-  Data:
-    MutagenObjectType: HasPerkConditionData
-    Perk: 000817:Zenderal - Prophecy.esp
+    Perk: 000815:Zenderal - Prophecy.esp
   ComparisonValue: 1
 NumRanks: 1
 Playable: True

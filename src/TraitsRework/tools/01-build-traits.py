@@ -237,9 +237,9 @@ ZEN_POOLS = [(fk(0x86F), "AeternaVeins", "Aeterna Veins", "health_neg")]
 class Pool:
     """A percentage cut to a maximum pool that follows every change to it (curator 2026-10-25; these were flat cuts,
     because a plain ability can't scale a max). The trait's perk-carrier MGEF also runs ZEN_TR_PoolPenaltyEffect,
-    which keeps the trait's own cut ability (its spare slot, +3: one Detrimental stat effect, magnitude set at runtime)
-    at `fraction` of the pool's uncut maximum. Zen Traits' Aeterna Veins is the archetype (a cut ability re-added on
-    level-up); this re-checks every 5 s, so gear and buffs count too."""
+    which keeps the cut at `fraction` of the pool's uncut maximum, checked every second, with one ModActorValue of the
+    difference. The cut ability (spare slot, +3) was how it was applied until 2027-01-01 (re-adding it flickered the
+    HUD number); the script only takes it off older saves, so its record and property stay."""
     def __init__(self, key, av, fraction):
         assert key in STAT_FK and 0 < fraction < 1, (key, fraction)
         self.key, self.av, self.fraction = key, av, fraction

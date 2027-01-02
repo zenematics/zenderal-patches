@@ -1,0 +1,17 @@
+FormKey: 000848:Zenderal - Sorcery Wand.esp
+EditorID: ZSW_Reforge_WoodWand_To_LightWand
+Version2: 1
+Items:
+- Item:
+    Item: 0008A2:Dovapotter.esp
+    Count: 1
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    ItemOrList: 0008A2:Dovapotter.esp
+  ComparisonValue: 1
+CreatedObject: 00089F:Dovapotter.esp
+WorkbenchKeyword: 088105:Skyrim.esm
+CreatedObjectCount: 1

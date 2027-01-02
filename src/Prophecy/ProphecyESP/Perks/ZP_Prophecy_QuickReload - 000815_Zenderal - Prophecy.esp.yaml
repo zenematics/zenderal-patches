@@ -7,6 +7,12 @@ Name:
 Description:
   TargetLanguage: English
   Value: 'You reload muskets 30% faster.'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000816:Zenderal - Prophecy.esp
+  ComparisonValue: 1
 NumRanks: 1
 Playable: True
 Effects:

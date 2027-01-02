@@ -18,7 +18,7 @@ FirstPersonModel: 00089A:Dovapotter.esp
 EquipSound: 03E7B4:Skyrim.esm
 UnequipSound: 03E877:Skyrim.esm
 BasicStats:
-  Value: 290
+  Value: 0
   Weight: 3
   Damage: 5
 Data:

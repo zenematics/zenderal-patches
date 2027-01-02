@@ -54,25 +54,9 @@ Effects:
       RunOnType: Target
       ItemSource: Right
     ComparisonValue: 12
-- BaseEffect: 000B4A:Zenderal - Prophecy.esp
-  Data:
-    Duration: 1
-  Conditions:
-  - MutagenObjectType: ConditionFloat
-    Data:
-      MutagenObjectType: HasPerkConditionData
-      RunOnType: Target
-      Perk: 000817:Zenderal - Prophecy.esp
-    ComparisonValue: 1
-  - MutagenObjectType: ConditionFloat
-    Data:
-      MutagenObjectType: GetEquippedItemTypeConditionData
-      RunOnType: Target
-      ItemSource: Right
-    ComparisonValue: 12
 - BaseEffect: 04605A:Skyrim.esm
   Data:
-    Magnitude: 10
+    Magnitude: 25
     Duration: 0
   Conditions:
   - MutagenObjectType: ConditionFloat

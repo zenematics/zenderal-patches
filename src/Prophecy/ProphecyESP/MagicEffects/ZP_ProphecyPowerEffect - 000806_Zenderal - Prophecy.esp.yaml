@@ -399,7 +399,7 @@ VirtualMachineAdapter:
       - "You reload muskets 30% faster."
       - "Your Marksman skill is increased by 10."
       - "Your maximum Stamina is increased by 25."
-      - "Your musket hits deal 10 extra fire damage (your pistol shots too, once you know Hair Trigger)."
+      - "Your musket hits deal 25 extra fire damage and strip half the target's armor for 10 seconds (the fire reaches your pistol shots too, once you know Hair Trigger)."
       - "Your Stamina regenerates 25 percent faster."
       - "Your musket hits make living targets bleed for 50 damage over 5 seconds (your pistol shots too, once you know Hair Trigger)."
       - "Your armor rating is increased by 40."
@@ -774,35 +774,35 @@ VirtualMachineAdapter:
       - 7
       - 3
       - 9
-      - -1
-      - 11
-      - 11
-      - 12
       - 14
-      - 12
+      - 14
+      - 11
+      - -1
+      - 14
+      - 24
       - 16
-      - 12
+      - 21
       - 18
       - 19
-      - 19
+      - -1
       - 20
       - 22
-      - 14
+      - 11
       - 24
-      - 24
+      - 16
       - 26
       - -1
       - 28
       - 28
-      - 29
+      - 28
       - 31
       - 31
-      - 29
+      - 28
       - 34
       - 34
       - 34
-      - 29
-      - 29
+      - 28
+      - 28
       - 31
       - 40
       - 40
@@ -964,19 +964,19 @@ VirtualMachineAdapter:
       - 5
       - -1
       - -1
-      - -1
-      - -1
-      - -1
-      - -1
-      - -1
-      - -1
-      - -1
-      - -1
-      - -1
-      - -1
       - 21
       - -1
-      - 16
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
+      - -1
       - -1
       - -1
       - -1

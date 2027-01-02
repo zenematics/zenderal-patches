@@ -8,9 +8,11 @@
 - **Ships:** `ZenRemoteCastAim.dll`
 - **Block:** none
 
-Smite/Wrath of the Heavens sky beams strike around the target again: Hit Where You Aim re-aimed every player-shooter projectile at the crosshair, incl. `RemoteCast`s blaming the player from a marker. 1.1.0 chains onto HWYA's `ProjectileInitHook` (call ID 44222 +0x78A, at kPostLoad): HWYA writes back the pre-init angle of every player-shooter projectile, undoing the init's aim at the RemoteCast target. Spell projectiles starting > 64 units from every player magic node/head get only the game's ID 44184. 1.0.0 hooked the launch-angle call and logged nothing. Unverified in game
+**1.2.0 (2027-01-01):** two jobs. (1) While TDM's target lock is on, channeled beams, flames and cones aim at the locked target instead of the crosshair. (2) The remote-cast fix below, whose hook was in the wrong order until 1.2.0. Deployed to Patch Collection 2027-01-01. **Unverified in game.**
 
-**Ships:** one SKSE plugin, MO2 mod `Zenderal - Remote Cast Aim Fix`. No plugin file, no edits to Hit Where You
+Smite/Wrath of the Heavens sky beams strike around the target again: Hit Where You Aim re-aimed every player-shooter projectile at the crosshair, incl. `RemoteCast`s blaming the player from a marker. It chains onto HWYA's `ProjectileInitHook` (call ID 44222 +0x78A, at kInputLoaded): HWYA writes back the pre-init angle of every player-shooter projectile, undoing the init's aim at the RemoteCast target. Spell projectiles starting > 64 units from every player magic node/head get only the game's ID 44184. 1.0.0 hooked the launch-angle call and logged nothing. Unverified in game
+
+**Ships:** one SKSE plugin, in `Zenderal - Patch Collection`. No plugin file, no edits to Hit Where You
 Aim. Source `src/RemoteCastAimFix/`, built with its `build.cmd` (shares the CommonLibSSE-NG clone in `lib/`).
 
 ## Problem (2026-10-29)
@@ -40,7 +42,7 @@ toward its target during that initialisation, so the write-back threw away the a
 
 ## Fix
 
-At `kPostLoad`, after HWYA's `SKSEPluginLoad` has written its hook, the plugin writes its own call at the
+At `kInputLoaded` (since 1.2.0), after HWYA has written its hook at `kPostPostLoad`, the plugin writes its own call at the
 same site and keeps HWYA's as the next one. A projectile is treated as a remote spell when all of these hold:
 
 - its shooter is the player;
@@ -54,7 +56,38 @@ HWYA as before.
 The first 30 remote projectiles are logged to `ZenRemoteCastAim.log`, each with its kept angle and the angle
 HWYA would have written back. The load line says whether the call led to HWYA or to the game's own function.
 
+## Lock-on for channeled spells (1.2.0, 2027-01-01)
+
+Curator: "locking on isn't working for channeled spells".
+
+A beam or flame that stays alive is turned to its shooter's aim every frame. The beam update (ID 43749) and the
+flame update (ID 43894) each call the yaw setter (ID 44173) and then the pitch setter (ID 44174).
+
+- **TDM** (2.3.1 source) aims arrows and missiles at the locked target, and a beam once at launch. It never aims a
+  flame or cone.
+- **HWYA 1.1.2** replaces those four setter calls and always aims at the crosshair. It has no TDM check.
+- During a lock the crosshair is not on the target: TDM offsets the camera's pitch, and `Settings` runs
+  `uTargetLockMode = 1` (relaxed), so the camera can drift further.
+
+Of the list's 229 aimed concentration effects with a projectile record, 91 use Flame, 66 Beam, 47 Missile and 5
+Cone (20 not in `reference/`).
+
+While TDM's API says a lock is on, the four calls (beam +0x1B6/+0x1C9, flame +0x133/+0x146) get the angles from the
+casting hand's magic node to the target's torso node, through the game's own setters, and HWYA is skipped. A
+channeled beam, flame or cone also launches at those angles. Without a lock, everything goes through HWYA as before.
+
+- Only projectiles that start at the player; remote casts are left alone.
+- TDM's API does not give the chosen target point, so on a creature with several (dragons) the spell goes to the torso.
+- Not covered: channels with no projectile aim (self, touch, target-actor).
+- HWYA 1.4+ stands aside during a lock for these spells. That alone leaves the game's own aim, which runs parallel
+  from the hand. Its `Install()` no longer lists `ProjectileInitHook`, so recheck this plugin after any HWYA update.
+
 ## History
+
+**1.1.0 (2026-10-30)** hooked at `kPostLoad`. HWYA 1.1.2 installs its init hook at `kPostPostLoad`, so HWYA ended
+up outside and wrote its angle back over the remote casts too; the "another hook" in the log was TDM's. The
+remote-cast fix therefore most likely never worked. 1.2.0 installs at `kInputLoaded`.
+
 
 **1.0.0 (2026-10-29)** hooked HWYA's `PlayerProjectileCalculateLaunchAngleHook` instead, at the
 launch-angle call ID 44200 +0x201. In game it logged no remote launches: the game makes that call only for
@@ -62,5 +95,7 @@ auto-aimed launches. The beams stayed misplaced.
 
 ## Status
 
-1.1.0 built 2026-10-30. **Unverified in game**: check that Smite's beams strike around the target, that the
+1.2.0 built and deployed 2027-01-01 (1.1.0 in `E:/Zenderal-backups/2027-01-01-remote-cast-aim-1.1.0/`).
+**Unverified in game.** Lock on and channel a flame and a beam in both views; the log should show five hooks leading to
+HWYA and one `lock-on beam/flame` line per cast. Also check that Smite's beams strike around the target, that the
 log lists them, and that third-person Consecrate Dead still hits the corpse under the crosshair.

@@ -1,0 +1,1078 @@
+mod,texture,kind,format,size now,suggested,MB now,MB after,why
+Myrad Texture Upscaled,enderal/actors/myrad/myrad_d.dds,colour,BC7,16384,4096,341.3,21.3,over 4K
+TomatoRim PBR - Landscapes,pbr/landscape/mountains/mountainslab02.dds,colour,BC1,16384,4096,170.7,10.7,over 4K
+Skyrim 202X Complex Terrain Parallax,landscape/rockset.dds,colour,DXT1,16384,4096,170.7,10.7,over 4K
+Skyrim 202X Complex Terrain Parallax,landscape/rocktile01.dds,colour,DXT1,16384,4096,170.7,10.7,over 4K
+Skyrim 202X Complex Terrain Parallax,landscape/rocktile02.dds,colour,DXT1,16384,4096,170.7,10.7,over 4K
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/ruins/ruinsextraanimals.dds,colour,BC7,8192,2048,85.3,5.3,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/woodfires/ash02.dds,colour,BC7,8192,2048,85.3,5.3,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,dungeons/imperial/impextrubble01ice_p.dds,other,BC7,8192,2048,85.3,5.3,bigger than its 2K colour map
+Blended Roads Retexture BETA,clutter/blackreachroad01.dds,colour,BC7,8192,2048,85.3,5.3,small prop
+ETATU - CM Textures ALL 4x,enderal/clutter/signage/signs_atlas.dds,colour,BC7,8192,2048,85.3,5.3,small prop
+ETATU nor architecture 4x,enderal/architecture/ancientruins/bricks2suntemple_n.dds,normal,BC7,8192,2048,85.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/silvergrove/plaster01_n.dds,normal,BC7,8192,2048,85.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/landscape/mountains/mountainslab01desert_n.dds,normal,BC7,8192,2048,85.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/landscape/mountains/mountainslab02desert_n.dds,normal,BC7,8192,2048,85.3,5.3,bigger than its 2K colour map
+ETATU nor misc 4x,enderal/clutter/signage/signs_atlas_n.dds,normal,BC7,8192,2048,85.3,5.3,small prop
+ETATU nor misc 4x,enderal/clutter/sullevanpalacestatue_n.dds,normal,BC7,8192,2048,85.3,5.3,small prop
+ETATU nor misc 4x,enderal/clutter/water_coffin_n.dds,normal,BC7,8192,2048,85.3,5.3,small prop
+ETATU nor misc 4x,enderal/furniture/forestthrone/forestthrone_n.dds,normal,BC7,8192,2048,85.3,5.3,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,effects/elfx/windows/whiterun/wrwindows01_n.dds,normal,raw32,4096,2048,85.3,5.3,"small prop, uncompressed"
+Stockade Wood Revamped Texture 4k - 2k,clutter/stockade/stockadewood01snow_n.dds,normal,raw32,4096,2048,85.3,5.3,"bigger than its 2K colour map, uncompressed"
+-Skyrim 202X 10.0.1 - Architecture PART 1,architecture/solitude/sclovers01.dds,colour,BC7,8192,4096,85.3,21.3,over 4K
+-Skyrim 202X 10.0.1 - Architecture PART 1,architecture/whiterun/wrcarpet01.dds,colour,BC7,8192,4096,85.3,21.3,over 4K
+-Skyrim 202X 10.0.1 - Architecture PART 1,architecture/whiterun/wrcarpetdetails01.dds,colour,BC7,8192,4096,85.3,21.3,over 4K
+-Skyrim 202X 10.0.1 - Architecture PART 1,architecture/windhelm/ivy.dds,colour,BC7,8192,4096,85.3,21.3,over 4K
+-Skyrim 202X 10.0.1 - Architecture PART 1,architecture/windhelm/outwall.dds,colour,BC7,8192,4096,85.3,21.3,over 4K
+-Skyrim 202X 10.0.1 - Architecture PART 1,architecture/windhelm/whivy.dds,colour,BC7,8192,4096,85.3,21.3,over 4K
+-Skyrim 202X 10.0.1 - Architecture PART 1,architecture/windhelm/whrunner.dds,colour,BC7,8192,4096,85.3,21.3,over 4K
+Akropolis Stones 8K HD Retexture,enderal/architecture/akropolis/akropolis_pillar_dif.dds,colour,BC7,8192,4096,85.3,21.3,over 4K
+Akropolis Stones 8K HD Retexture,enderal/architecture/akropolis/akropolis_pillar_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+Akropolis Stones 8K HD Retexture,enderal/architecture/akropolis/magestone_dif.dds,colour,BC7,8192,4096,85.3,21.3,over 4K
+Akropolis Stones 8K HD Retexture,enderal/architecture/akropolis/magestone_nor.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+Akropolis Stones 8K HD Retexture,enderal/architecture/akropolis/mrktemplepart01_custom.dds,colour,BC7,8192,4096,85.3,21.3,over 4K
+Akropolis Stones 8K HD Retexture,enderal/architecture/akropolis/mrktemplepart01_custom_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+Akropolis Stones 8K HD Retexture,enderal/architecture/akropolis/roughstone.dds,colour,BC7,8192,4096,85.3,21.3,over 4K
+Akropolis Stones 8K HD Retexture,enderal/architecture/akropolis/roughstone_msn.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+Akropolis Stones 8K HD Retexture,enderal/architecture/akropolis/warriorstone.dds,colour,BC7,8192,4096,85.3,21.3,over 4K
+Akropolis Stones 8K HD Retexture,enderal/architecture/akropolis/warriorstone_msn.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+Akropolis Stones 8K HD Retexture,enderal/forgottenstories/phasmalist/phasmaliststone.dds,colour,BC7,8192,4096,85.3,21.3,over 4K
+Akropolis Stones 8K HD Retexture,enderal/forgottenstories/phasmalist/phasmaliststone_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+Akropolis Stones 8K HD Retexture,enderal/forgottenstories/theriantrophist/shapeshifterstone.dds,colour,BC7,8192,4096,85.3,21.3,over 4K
+Akropolis Stones 8K HD Retexture,enderal/forgottenstories/theriantrophist/shapeshifterstone_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+Blended Roads Retexture BETA,landscape/roads/road01.dds,colour,BC7,8192,4096,85.3,21.3,over 4K
+Blended Roads Retexture BETA,landscape/roads/road01fallforest01.dds,colour,BC7,8192,4096,85.3,21.3,over 4K
+Blended Roads Retexture BETA,landscape/roads/road01reach01.dds,colour,BC7,8192,4096,85.3,21.3,over 4K
+Blended Roads Retexture BETA,landscape/roads/road01snow01.dds,colour,BC7,8192,4096,85.3,21.3,over 4K
+ETATU - CM Textures ALL 4x,enderal/forgottenstories/quest/mq07a/rugged chest_diffuse.dds,colour,BC7,8192,4096,85.3,21.3,over 4K
+ETATU - CM Textures ALL 4x,enderal/quest/mqp01/farmhousedoormod.dds,colour,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/architecture/akropolis/akropolis_pillar_dif_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/architecture/akropolis/magestone_dif_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/architecture/akropolis/roughstone_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/architecture/akropolis/warriorstone_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/architecture/relief/relief_01_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/architecture/relief/relief_02_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/architecture/relief/relief_03_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/architecture/relief/relief_04_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/architecture/relief/relief_05_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/architecture/relief/relief_06_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/architecture/relief/relief_frame_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/architecture/silvergrove/wall05_nrm.dds,colour,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/architecture/suntemple/atlas_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/architecture/suntemple/templerock_body_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/architecture/suntemple/templerock_head_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/architecture/theaterark/aatheaterfullscreen_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/dungeons/imperial additional/dibellastatuealternativetexture_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/forgottenstories/architecture/ancienttemple/ancienttempledetails_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/forgottenstories/architecture/ancienttemple/ancienttempledoordds_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/forgottenstories/architecture/ancienttemple/ancienttempledoorframe_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/forgottenstories/architecture/ancienttemple/ancienttempleroofing_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/forgottenstories/architecture/qyra/arcades_01_diffuse_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/forgottenstories/architecture/qyra/arcades_01_nrm.dds,colour,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/forgottenstories/architecture/qyra/fountain_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/forgottenstories/architecture/qyra/marblefloor_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/forgottenstories/architecture/qyra/texture_ceiling_base_color_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/forgottenstories/architecture/qyra/texture_ceiling_base_normal.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/forgottenstories/architecture/qyra/texture_ceiling_base_normal_test.dds,colour,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/forgottenstories/architecture/qyra/texture_details_01_base_color_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/forgottenstories/architecture/qyra/texture_details_01_normal.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/forgottenstories/architecture/qyra/texture_details_02_base_color_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/forgottenstories/architecture/qyra/texture_details_02_normal.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/forgottenstories/architecture/qyra/texture_sol_base_color_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/forgottenstories/architecture/qyra/texture_sol_normal.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/forgottenstories/architecture/qyra/texture_structure_fine_base_color_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/forgottenstories/architecture/qyra/texture_structure_fine_normal.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/forgottenstories/architecture/qyra/texture_structure_principale_base_color_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/forgottenstories/architecture/qyra/texture_structure_principale_normal.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/medievalpack/rock1_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/medievalpack/rock1_snow_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/medievalpack/rock2_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/medievalpack/rock3_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/medievalpack/rock4_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/medievalpack/rock4big_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/medievalpack/rock5_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/medievalpack/rock6_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/medievalpack/rocks/rock01_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/medievalpack/rocks/rock02_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/medievalpack/rocks/rock03_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/medievalpack/rocks/rocksmooth01_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/medievalpack/rocks/rocksmooth02_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/medievalpack/rocks/rocksmooth03_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/medievalpack/rocks/rocksmooth04_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/medievalpack/roofwood2_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor architecture 4x,enderal/medievalpack/wood5_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor misc 4x,enderal/forgottenstories/quest/fs_mq18c/cradle_diffuse_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor misc 4x,enderal/forgottenstories/quest/fs_mq18c/cradle_n kopie.dds,colour,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor misc 4x,enderal/forgottenstories/quest/fs_mq18c/cradle_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor misc 4x,enderal/forgottenstories/quest/fs_nq02/caravandoor_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor misc 4x,enderal/forgottenstories/quest/mq07a/rugged chest_diffuse_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor misc 4x,enderal/forgottenstories/quest/mq07a/rugged chest_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor misc 4x,enderal/forgottenstories/scans/wardsbody_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor misc 4x,enderal/forgottenstories/scans/wardsface_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor misc 4x,enderal/insanity/architecture/graveyard/tombstoneatlas_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor misc 4x,enderal/misc/cardatlas_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor misc 4x,enderal/misc/posteratlas_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor misc 4x,enderal/quest/mq14/gertrude_floor_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor misc 4x,enderal/quest/mqp01/farmhousedoormod_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor statue 4x,enderal/architecture/suntemple/angelstatue01_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor statue 4x,enderal/architecture/suntemple/angelstatue02_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor statue 4x,enderal/dungeons/old civilization/solemn statue/solemnstatue_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor statue 4x,enderal/forgottenstories/statues/statueofmeridia01_sand_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor statue 4x,enderal/forgottenstories/statues/statues/statueofmeridia01_sand_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor statue 4x,enderal/quest/mq16/gatekeeper_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor statue 4x,enderal/statues/gargoyle/gargoyle_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor statue 4x,enderal/statues/harvest statue/harvest statue/statue_harvest_01_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor statue 4x,enderal/statues/harvest statue/statue_harvest_01_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor statue 4x,enderal/statues/lion statue/arklion_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor statue 4x,enderal/statues/lion statue/arklionwithered_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor statue 4x,enderal/statues/lion statue/lionhead_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor statue 4x,enderal/statues/loramwaterblade_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor statue 4x,enderal/statues/malphasstatue_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor statue 4x,enderal/statues/old civilization/facestatue_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor statue 4x,enderal/statues/old civilization/magestatuetexture_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor statue 4x,enderal/statues/old civilization/statuebody_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor statue 4x,enderal/statues/old civilization/statuehead_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor statue 4x,enderal/statues/pyreanishyianstatue/ishyianstatue_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor statue 4x,enderal/statues/pyreanishyianstatue/ishyianstatueunderwater_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor statue 4x,enderal/tamira/statue/tamstatue_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+ETATU nor statue 4x,enderal/tamira/statue/tamstatueclimber_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+Myrad Texture Upscaled,enderal/actors/myrad/myrad_feathers_d.dds,colour,BC7,8192,4096,85.3,21.3,over 4K
+Myrad Texture Upscaled,enderal/actors/myrad/myrad_n.dds,normal,BC7,8192,4096,85.3,21.3,over 4K
+Fluted Armor SE,1flutedarmor/flutedarmor_normal_opengl.dds,colour,DXT5,8192,4096,85.3,21.3,over 4K
+-Skyrim 202X 10.0.1 - Architecture PART 1,architecture/whiterun/wrwindows02_n.dds,normal,raw32,4096,4096,85.3,21.3,uncompressed
+Ordo Legionilis (Imperial Muskets),olm/ol_doublebarrelmusket/doubleriflewhite_aristocrat_ao.dds,other,raw32,4096,2048,64.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_doublebarrelmusket/doubleriflewhite_aristocrat_metallicsmoothness.dds,other,raw32,4096,2048,64.0,5.3,"small prop, uncompressed"
+Hands of the Prophet - Jespar Only,jespar/body/malehands_1_msn.dds,normal,raw24,4096,2048,64.0,5.3,"bigger than its 2K colour map, uncompressed"
+Hogwarts in Skyrim,wand/elderwand_n.dds,normal,raw24,4096,2048,64.0,5.3,"bigger than its 2K colour map, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_doublebarrelmusket/aristocrat_ambient_occlusion.dds,other,raw24,4096,2048,48.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_doublebarrelmusket/aristocrat_metallic.dds,other,raw24,4096,2048,48.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_doublebarrelmusket/classic_ambient_occlusion.dds,other,raw24,4096,2048,48.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_doublebarrelmusket/classic_basecolor.dds,colour,raw24,4096,2048,48.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_doublebarrelmusket/darkwave_roughness.dds,other,raw24,4096,2048,48.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_doublebarrelmusket/darkwave_specular.dds,other,raw24,4096,2048,48.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_doublebarrelmusket/doubleriflewhite_albedotransparency.dds,colour,raw24,4096,2048,48.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_doublebarrelmusket/doubleriflewhite_basecolor.dds,colour,raw24,4096,2048,48.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_doublebarrelmusket/doubleriflewhite_metallic.dds,other,raw24,4096,2048,48.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_doublebarrelmusket/doubleriflewhite_normal_directx.dds,colour,raw24,4096,2048,48.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_doublebarrelmusket/doubleriflewhite_normal_opengl.dds,colour,raw24,4096,2048,48.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_japmatchlock/japanesematchlock_basecolor.dds,colour,raw24,4096,2048,48.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_japmatchlock/japanesematchlock_normal.dds,normal,raw24,4096,2048,48.0,5.3,"small prop, uncompressed"
+Pocky's 4k human female makeup,actors/character/overlays/pockypunk/face/full face female m.dds,colour,raw24,4096,4096,64.0,21.3,uncompressed
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/common/rug01.dds,colour,BC7,8192,2048,42.7,2.7,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/common/rug02.dds,colour,BC7,8192,2048,42.7,2.7,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/common/rug03.dds,colour,BC7,8192,2048,42.7,2.7,small prop
+ETATU nor misc 4x,enderal/forgottenstories/clutter/qyra/rug01_n.dds,normal,BC7,8192,2048,42.7,2.7,small prop
+ETATU nor misc 4x,enderal/forgottenstories/clutter/qyra/rug02_n.dds,normal,BC7,8192,2048,42.7,2.7,small prop
+ETATU nor misc 4x,enderal/forgottenstories/clutter/qyra/rug03_n.dds,normal,BC7,8192,2048,42.7,2.7,small prop
+ETATU nor misc 4x,enderal/forgottenstories/clutter/qyra/rug04_n.dds,normal,BC7,8192,2048,42.7,2.7,small prop
+ETATU nor misc 4x,enderal/forgottenstories/clutter/qyra/rug05_n.dds,normal,BC7,8192,2048,42.7,2.7,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/common/leatherrack01.dds,colour,DXT5,8192,2048,42.7,2.7,small prop
+Mari's flora,dlc02/plants/shrub01ash.dds,colour,DXT5,8192,2048,42.7,2.7,small prop
+Mari's flora,dlc02/plants/shrub01ash_n.dds,normal,DXT5,8192,2048,42.7,2.7,small prop
+Mari's flora,plants/shrub01half.dds,colour,DXT5,8192,2048,42.7,2.7,small prop
+Mari's flora,plants/shrub01half_n.dds,normal,DXT5,8192,2048,42.7,2.7,small prop
+Mari's flora,plants/shrub01snow.dds,colour,DXT5,8192,2048,42.7,2.7,small prop
+Mari's flora,plants/shrub01snow_n.dds,normal,DXT5,8192,2048,42.7,2.7,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,plants/s3dtrees_moss_01.dds,colour,DXT1,8192,2048,42.7,2.7,small prop
+-Skyrim 202X 10.0.1 - Architecture PART 1,architecture/edgetrim/woodedgetrim01.dds,colour,BC7,8192,4096,42.7,10.7,over 4K
+-Skyrim 202X 10.0.1 - Architecture PART 1,architecture/farmhouse/pelt02.dds,colour,BC7,8192,4096,42.7,10.7,over 4K
+-Skyrim 202X 10.0.1 - Architecture PART 1,architecture/whiterun/wrchbanner01.dds,colour,BC7,8192,4096,42.7,10.7,over 4K
+-Skyrim 202X 10.0.1 - Architecture PART 1,architecture/whiterun/wrchbanner01_n.dds,normal,BC7,8192,4096,42.7,10.7,over 4K
+ETATU nor architecture 4x,enderal/architecture/silvergrove/addons01_n.dds,normal,BC7,8192,4096,42.7,10.7,over 4K
+ETATU nor architecture 4x,enderal/forgottenstories/architecture/dungeons/pomnik01_n.dds,normal,BC7,8192,4096,42.7,10.7,over 4K
+ETATU nor architecture 4x,enderal/medievalpack/wood2_nrm.dds,colour,BC7,8192,4096,42.7,10.7,over 4K
+ETATU nor architecture 4x,enderal/medievalpack/wooddark_n.dds,normal,BC7,8192,4096,42.7,10.7,over 4K
+ETATU nor misc 4x,enderal/forgottenstories/scans/wardsfeet_n.dds,normal,BC7,8192,4096,42.7,10.7,over 4K
+ETATU nor misc 4x,enderal/forgottenstories/scans/wardshands_n.dds,normal,BC7,8192,4096,42.7,10.7,over 4K
+ETATU nor misc 4x,enderal/forgottenstories/theriantrophist/theriantrophistrecipe_n.dds,normal,BC7,8192,4096,42.7,10.7,over 4K
+ETATU nor misc 4x,enderal/insanity/architecture/graveyard/headstone04_n.dds,normal,BC7,8192,4096,42.7,10.7,over 4K
+ETATU nor misc 4x,enderal/insanity/architecture/graveyard/headstone04b_n.dds,normal,BC7,8192,4096,42.7,10.7,over 4K
+ETATU nor misc 4x,enderal/quest/mq14/as_frameint_n.dds,normal,BC7,8192,4096,42.7,10.7,over 4K
+ETATU nor misc 4x,enderal/quest/mq14/gertrude_fabric_n.dds,normal,BC7,8192,4096,42.7,10.7,over 4K
+ETATU nor misc 4x,spinat/actors/lizardman/dragon_swamp3_n.dds,normal,BC7,8192,4096,42.7,10.7,over 4K
+ETATU nor statue 4x,enderal/statues/sweeping_angel_n.dds,normal,BC7,8192,4096,42.7,10.7,over 4K
+SFO Complex Grass ENB,landscape/grass/reachgrassobj01.dds,colour,BC7,8192,4096,42.7,10.7,over 4K
+TomatoRim PBR - Landscapes,pbr/landscape/mountains/mountainslab01.dds,colour,BC1,8192,4096,42.7,10.7,over 4K
+-Skyrim 202X 10.0.1 - Architecture PART 1,architecture/farmhouse/woodwall02.dds,colour,DXT1,8192,4096,42.7,10.7,over 4K
+-Skyrim 202X 10.0.1 - Architecture PART 1,architecture/solitude/sdoor02.dds,colour,DXT1,8192,4096,42.7,10.7,over 4K
+-Skyrim 202X 10.0.1 - Architecture PART 1,architecture/whiterun/wrslate01.dds,colour,DXT1,8192,4096,42.7,10.7,over 4K
+-Skyrim 202X 10.0.1 - Architecture PART 1,architecture/whiterun/wrstockade01.dds,colour,DXT1,8192,4096,42.7,10.7,over 4K
+-Skyrim 202X 10.0.1 - Architecture PART 1,architecture/windhelm/whatrim.dds,colour,DXT1,8192,4096,42.7,10.7,over 4K
+-Skyrim 202X 10.0.1 - Architecture PART 1,architecture/windhelm/whgrayqmessystone.dds,colour,DXT1,8192,4096,42.7,10.7,over 4K
+-Skyrim 202X 10.0.1 - Architecture PART 1,architecture/windhelm/whstoneflat1.dds,colour,DXT1,8192,4096,42.7,10.7,over 4K
+-Skyrim 202X 10.0.1 - Other PART 3,dungeons/caves/cavebaseground012.dds,colour,DXT1,8192,4096,42.7,10.7,over 4K
+Fluted Armor SE,1flutedarmor/flutedarmor_base_color.dds,colour,DXT1,8192,4096,42.7,10.7,over 4K
+Fluted Armor SE,1flutedarmor/flutedarmor_metallic.dds,other,DXT1,8192,4096,42.7,10.7,over 4K
+A Gentleman's Flintlock Armoury - Special Edition,powdermagepack/weapons/basicfp/antique-brass-1-new-burnished-2.dds,colour,raw32,2180,2048,21.2,4.7,"small prop, uncompressed"
+SRP Enderal - Architecture (2K),architecture/skyhaventemple/skyhavenremanswall02.dds,colour,BC7,8192,4096,21.3,5.3,over 4K
+SRP Enderal - Architecture (2K),architecture/skyhaventemple/skyhavenremanswall02_n.dds,normal,BC7,8192,4096,21.3,5.3,over 4K
+-Skyrim 202X 10.0.1 - Architecture PART 1,architecture/whiterun/wrfloorboards01alt_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+-Skyrim 202X 10.0.1 - Architecture PART 1,architecture/whiterun/wrroofintdecal_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+-Skyrim 202X 10.0.1 - Architecture PART 1,architecture/windhelm/whmortardecal_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 1K colour map
+-Skyrim 202X 10.0.1 - Architecture PART 1,architecture/windhelm/whruinstonedark_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+-Skyrim 202X 10.0.1 - Other PART 3,armor/falmerarmor/falmerarmor_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/blacksmith/blacksmithbellows01.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/bucket01x.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/bucket01x_n.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/common/fur001.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/common/ruground03.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/common/ruground04.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/cowhide/cowhide_p.dds,other,BC7,4096,2048,21.3,5.3,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/sabrecatpelts/sabrecatpelt.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/sabrecatpelts/sabrecatpeltsnow.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/windcallertomb.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/windcallertomb_n.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,dungeons/riften/ratwaybmudfloor02_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+-Skyrim 202X 10.0.1 - Other PART 3,effects/elfx/windows/whiterun/wrwindows01.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,plants/pokrzywa zimowa.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,smim/clutter/upperclass/smim_upperchest_n.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+Awesome HD Barrels,clutter/clbarrels/clbarrel01.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+Book Covers of Enderal 4K,clutter/bookflats01_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+Book Covers of Enderal 4K,clutter/books/largebookpaper01.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+DrJacopo's - 3D Sword Ferns (Low Poly Nexus Version),plants/swordferndrj.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+DrJacopo's - 3D Sword Ferns (Low Poly Nexus Version),plants/swordferndrj_n.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+DrJacopo's - 3D Sword Ferns (Low Poly Nexus Version),plants/swordferndrj_y.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+EBONWRAITH - Dark Knight Armors and Weapons,leiteuhtdktextures/redguardelitetorso_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/architecture/ancientruins/block_obelisk1_m.dds,other,BC3,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/architecture/ancientruins/block_obelisk2_m.dds,other,BC3,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/architecture/ancientruins/block_obelisk3_m.dds,other,BC3,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/architecture/ancientruins/blocks_m.dds,other,BC3,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/architecture/ancientruins/bricks1_m.dds,other,BC3,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/architecture/ancientruins/bricks2_m.dds,other,BC3,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/architecture/ancientruins/bricks2suntemple_m.dds,other,BC3,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/architecture/ancientruins/bricks4_m.dds,other,BC3,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/architecture/ancientruins/column1a_m.dds,other,BC3,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/architecture/ancientruins/column1b_m.dds,other,BC3,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/architecture/ancientruins/column2b_m.dds,other,BC3,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/architecture/ancientruins/column3_m.dds,other,BC3,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/architecture/ancientruins/pavement_m.dds,other,BC3,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/architecture/ancientruins/stairs1_m.dds,other,BC3,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/architecture/ancientruins/wall1_m.dds,other,BC3,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/architecture/ancientruins/wall2_m.dds,other,BC3,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/architecture/silvergrove/plaster01_m.dds,other,BC3,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/architecture/silvergrove/plaster_m.dds,other,BC3,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/architecture/silvergrove/wall04_m.dds,other,BC3,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/architecture/silvergrove/wall05_m.dds,other,BC3,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/architecture/silvergrove/wall3_debris_m.dds,other,BC3,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/architecture/silvergrove/wood_planks02_m.dds,other,BC3,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/architecture/suntemple/fountain_m.dds,other,BC3,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/clutter/sullevanpalacestatue_m.dds,other,BC3,4096,2048,21.3,5.3,small prop
+ETATU - CM Textures ALL 4x,enderal/clutter/water_coffin_m.dds,other,BC3,4096,2048,21.3,5.3,small prop
+ETATU - CM Textures ALL 4x,enderal/clutter/woodpuppets/sullevanpalacestatue_m.dds,other,BC3,4096,2048,21.3,5.3,small prop
+ETATU - CM Textures ALL 4x,enderal/clutter/woodpuppets/water_coffin_m.dds,other,BC3,4096,2048,21.3,5.3,small prop
+ETATU - CM Textures ALL 4x,enderal/furniture/forestthrone/forestthrone_m.dds,other,BC3,4096,2048,21.3,5.3,small prop
+ETATU - CM Textures ALL 4x,enderal/landscape/brownrocks_m.dds,other,BC3,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/landscape/fieldgrass02withered_m.dds,other,BC3,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/landscape/mountains/mountainslab01desert_m.dds,other,BC3,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/landscape/mountains/mountainslab02desert_m.dds,other,BC3,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/landscape/unique/rockform02_m.dds,other,BC3,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/medievalpack/citywall1_m.dds,other,BC3,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/ancientruins/pavementsuntemple_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/ark/blocks01icy_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/ark/brick01icy_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/ark/brick02icy_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/ark/brick03icy_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/ark/brick04icy_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/ark/brickmossy05icy_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/ark/flagstonesicy_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/ark/ground03icy_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/ark/noblewood_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 1K colour map
+ETATU nor architecture 4x,enderal/architecture/ark/rockmossy01icy_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/ark/rockmossy02icy_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/ark/rockmossy03icy_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/ark/roof05icy_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/ark/suntemple/dwedoor01gray_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/ark/suntemple/dwemetalsheet01gray_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/ark/suntemple/dwemetaltiles03gray_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/ark/suntemple/dwerockdesigns01gray_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/ark/suntemple/metalsheet01_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/duenenhaim/sandstonefloor_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/duenenhaim/sandstonewall01_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/duenenhaim/southbasewall01_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/pyrean/dwedoor01pyr_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/pyrean/dwedoor01withglowpyr_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 1K colour map
+ETATU nor architecture 4x,enderal/architecture/pyrean/dwemetalbars01pyr_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/pyrean/dwemetalsheet01pyr_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/pyrean/dwemetaltiles01altpyr_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/pyrean/dwemetaltiles01pyr_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/pyrean/dwemetaltiles02pyr_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/pyrean/dwemetaltiles03pyr_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/pyrean/steamcenturionpyr_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 1K colour map
+ETATU nor architecture 4x,enderal/architecture/pyrean/stonewall02_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/silvergrove/claystonedetail_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/silvergrove/sgstonewall01_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/silvergrove/silvergrovelogdetails01_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/silvergrove/woodpost02_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/tropical houses/farmhouse01_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/tropical houses/stonefloor01_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/tropical houses/stonewall01_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/tropical houses/woodpost02_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/tropical houses/woodwalkway01_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor architecture 4x,enderal/architecture/undercity/clutter/rug_n.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+ETATU nor architecture 4x,enderal/dungeons/furniture/dunblanket_n.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+ETATU nor architecture 4x,enderal/medievalpack/clutter/banners_n.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+ETATU nor architecture 4x,enderal/medievalpack/clutter/banners_weathered_n.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+ETATU nor architecture 4x,enderal/medievalpack/clutter/fruit_basket_n.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+ETATU nor landscape 4x,enderal/alternative/dirt02_bright_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor landscape 4x,enderal/landscape/cobblestone02icy_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor landscape 4x,enderal/landscape/ground_sand01_dxt1_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor landscape 4x,enderal/landscape/ground_wet_sand02_dxt1_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor landscape 4x,enderal/landscape/rockpath02_dxt1_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor landscape 4x,enderal/landscape/rockpath03_dxt1_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor landscape 4x,enderal/landscape/rockpath_dxt1_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor landscape 4x,enderal/landscape/rockpathiced_dxt1_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor landscape 4x,enderal/landscape/tropical/tropicalbeach02_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor misc 4x,enderal/clutter/ark/arkbeerposter_n.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+ETATU nor misc 4x,enderal/clutter/ark/arkbrewerylogo_n.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+ETATU nor misc 4x,enderal/clutter/bagpipe/bagpipe_d_n.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+ETATU nor misc 4x,enderal/clutter/bagpipe/bagpipe_n.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+ETATU nor misc 4x,enderal/clutter/containers/chest01_enderal/chest01_enderal_d_n.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+ETATU nor misc 4x,enderal/clutter/containers/chest01_enderal/chest01_enderal_n.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+ETATU nor misc 4x,enderal/clutter/displaycase_n.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+ETATU nor misc 4x,enderal/clutter/displaycaseb_n.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+ETATU nor misc 4x,enderal/clutter/displaycasec_n.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+ETATU nor misc 4x,enderal/clutter/displaycased_n.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+ETATU nor misc 4x,enderal/clutter/farming/hay01a_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor misc 4x,enderal/clutter/farming/hay02_n.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+ETATU nor misc 4x,enderal/clutter/woodpuppets/woodpuppet_n.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+ETATU nor misc 4x,enderal/esrnew/manmade/items/food/esr_or_pretzel01_n.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+ETATU nor misc 4x,enderal/forgottenstories/clutter/qyra/ruground01_n.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+ETATU nor misc 4x,enderal/forgottenstories/clutter/rhalatasac_n.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+ETATU nor misc 4x,enderal/forgottenstories/clutter/rhalatasacs_n.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+ETATU nor misc 4x,enderal/furniture/forestthrone/crystalset_n.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+ETATU nor misc 4x,enderal/furniture/pillows/pillow_01_n.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+ETATU nor misc 4x,enderal/furniture/pillows/pillow_03_n.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+ETATU nor misc 4x,enderal/misc/woodwall01withface02_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor misc 4x,enderal/misc/woodwall01withface03_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor misc 4x,enderal/misc/woodwall01withface04_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor misc 4x,enderal/misc/woodwall01withface_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+ETATU nor misc 4x,enderal/quest/mq07a/farmhouse01dark_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+Embers XD,clutter/woodfires/ash01.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+Enderal Dead Adventurer Gear SE,weapons/bluthundsword/bluthundsojourner_n.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+Hvergelmir's Aesthetics - Beards,actors/character/beards/beardshort04_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+Hvergelmir's Aesthetics - Beards,actors/character/beards/beardshort05_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+Hvergelmir's Aesthetics - Beards,actors/character/beards/beardshort06_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+Hvergelmir's Aesthetics - Beards,actors/character/beards/beardshort07_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+Static Mesh improvement Mod - SMIM - Quality Addon,smim/clutter/upperclass/smim_upperchest.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+Static Mesh improvement Mod - SMIM - Quality Addon,smim/clutter/upperclass/smim_upperchest_weathered.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+Static Mesh improvement Mod - SMIM - Quality Addon,smim/clutter/upperclass/smim_upperchest_weathered_snow.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+TomatoRim PBR - Landscapes,effects/projecteddiffuse.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+TomatoRim PBR - Landscapes,pbr/dlc01/landscape/icelakesnowcracks_cnr.dds,other,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+TomatoRim PBR - Landscapes,pbr/dlc01/landscape/icewall01_cnr.dds,other,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+TomatoRim PBR - Landscapes,pbr/landscape/glacierslab_n.dds,normal,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+TomatoRim PBR - Landscapes,pbr/landscape/glacierslab_s.dds,other,BC7,4096,2048,21.3,5.3,bigger than its 2K colour map
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_classicmusket/rifle_01_classic_basecolor.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_classicmusket/rifle_01_classic_normalgl.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_doublebarrelmusket/aristocrat_basecolor.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_doublebarrelmusket/aristocrat_diffuse.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_doublebarrelmusket/aristocrat_roughness.dds,other,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_doublebarrelmusket/aristocrat_specular.dds,other,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_doublebarrelmusket/classic_diffuse.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_doublebarrelmusket/classic_metallic.dds,other,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_doublebarrelmusket/classic_normal_directx.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_doublebarrelmusket/classic_roughness.dds,other,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_doublebarrelmusket/classic_specular.dds,other,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_doublebarrelmusket/darkwave_basecolor.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_doublebarrelmusket/darkwave_diffuse.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_doublebarrelmusket/darkwave_normal_directx.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_doublebarrelmusket/doubleriflewhite_normal.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_doublebarrelmusket/doubleriflewhite_occlusion.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_doublebarrelmusket/doubleriflewhite_roughness.dds,other,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_engflintlockrifle/englishflintlockrifle_basecolor.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_engflintlockrifle/englishflintlockrifle_normal.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_flintlockblunderbuss/blunderbuss_01_classic_basecolor.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_flintlockblunderbuss/blunderbuss_01_classic_normaldx.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_gerwheellockrifle/germanwheellockrifle_basecolor.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_gerwheellockrifle/germanwheellockrifle_normal.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_italwheellockrifle/italianwheellockpistol_basecolor.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_italwheellockrifle/italianwheellockpistol_normal.dds,normal,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_longmusket/longmusket_ambient_occlusion.dds,other,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_longmusket/longmusket_diffuse.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_longmusket/longmusket_metallic.dds,other,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_longmusket/longmusket_normal_opengl.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_longmusket/longmusket_roughness.dds,other,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_longmusket/longmusket_specular.dds,other,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_musketoon/musketoon_ambient_occlusion.dds,other,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_musketoon/musketoon_basecolor.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_musketoon/musketoon_diffuse.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_musketoon/musketoon_metallic.dds,other,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_musketoon/musketoon_normal_directx.dds,colour,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_musketoon/musketoon_roughness.dds,other,BC7,4096,2048,21.3,5.3,small prop
+Zenderal - Ordo Legionis Compressed Textures,olm/ol_musketoon/musketoon_specular.dds,other,BC7,4096,2048,21.3,5.3,small prop
+4K textures for the ruins chests urns and a wood,clutter/ruins/ruinschest_n.dds,normal,DXT5,4096,2048,21.3,5.3,small prop
+4K textures for the ruins chests urns and a wood,clutter/ruins/ruinsurn01_n.dds,normal,DXT5,4096,2048,21.3,5.3,small prop
+CC's HQ Barset,furniture/woodenbarstool01_n.dds,normal,DXT5,4096,2048,21.3,5.3,small prop
+Eclipse Mage Outfit,armor/eclipse mage outfit/weapons/mace_n.dds,normal,DXT5,4096,2048,21.3,5.3,small prop
+Eclipse Mage Outfit,armor/eclipse mage outfit/weapons/mace_outside_d.dds,colour,DXT5,4096,2048,21.3,5.3,small prop
+High Poly Project,high poly project/horncandletable_n.dds,normal,DXT5,4096,2048,21.3,5.3,bigger than its 2K colour map
+Iron Golem -Mihail Monsters and Animals (SE-AE),mihail monsters and animals/giant/iron golem/weapon/axe.dds,colour,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,dlc02/plants/creepclusterash01.dds,colour,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,dlc02/plants/creepclusterash01_n.dds,normal,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,dlc02/plants/dlc2mushroomtree.dds,colour,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,dlc02/plants/dlc2mushroomtree_n.dds,normal,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,dlc02/plants/dlc2scathecraw01.dds,colour,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,dlc02/plants/dlc2scathecraw01_n.dds,normal,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,plants/canisroot01.dds,colour,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,plants/canisroot01_n.dds,normal,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,plants/creepcluster01.dds,colour,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,plants/creepcluster01_n.dds,normal,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,plants/deathbell01.dds,colour,DXT3,4096,2048,21.3,5.3,small prop
+Mari's flora,plants/dragonstongue01.dds,colour,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,plants/fallforestshrub01.dds,colour,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,plants/fallforestshrub01_n.dds,normal,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,plants/florajazbay01.dds,colour,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,plants/florajazbay01_n.dds,normal,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,plants/florajuniper_mari.dds,colour,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,plants/florajuniper_mari_n.dds,normal,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,plants/floranirnroot01.dds,colour,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,plants/floranirnroot01_n.dds,normal,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,plants/floranirnroot01red.dds,colour,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,plants/giantlichen01.dds,colour,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,plants/giantlichen01_n.dds,normal,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,plants/glowingmushrooms01.dds,colour,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,plants/glowingmushrooms01_n.dds,normal,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,plants/lavenderplant01.dds,colour,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,plants/lavenderplant01_n.dds,normal,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,plants/spikygrass01.dds,colour,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,plants/spikygrass01_n.dds,normal,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,plants/swampfungalpods01.dds,colour,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,plants/swampfungalpods01_n.dds,normal,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,plants/thistle01.dds,colour,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,plants/thistle01_n.dds,normal,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,plants/tundracotton01.dds,colour,DXT5,4096,2048,21.3,5.3,small prop
+Mari's flora,plants/tundracotton01_n.dds,normal,DXT5,4096,2048,21.3,5.3,small prop
+Skyrim 3D Furniture,clutter/containers/chest01_n.dds,normal,DXT5,4096,2048,21.3,5.3,small prop
+Skyrim 3D Furniture,s3dfurniture/clutter/s3dfurniture_brewerycasklargeclosed01_n.dds,normal,DXT5,4096,2048,21.3,5.3,small prop
+Skyrim 3D Furniture,s3dfurniture/clutter/s3dfurniture_meadbrewery_01_n.dds,normal,DXT5,4096,2048,21.3,5.3,small prop
+-Skyrim 202X 10.0.1 - Architecture PART 1,architecture/whiterun/wrthrone01.dds,colour,raw32,2048,2048,21.3,5.3,uncompressed
+-Skyrim 202X 10.0.1 - Architecture PART 1,architecture/whiterun/wrthrone01_n.dds,normal,raw32,2048,2048,21.3,5.3,uncompressed
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/common/kalam02_n.dds,normal,raw32,2048,2048,21.3,5.3,uncompressed
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/statues/statuemara01_n.dds,normal,raw32,2048,2048,21.3,5.3,uncompressed
+-Skyrim 202X 10.0.1 - Other PART 3,plants/pokrzywa zimowa_n.dds,normal,raw32,2048,2048,21.3,5.3,uncompressed
+Black Stone Necklace Replacer - Amulet of Articulation Replacer,ltg_necklaceupdate/jewelrycollection/crystalpendantamuletgem_n.dds,normal,raw32,2048,2048,21.3,5.3,uncompressed
+DAR Rifles Standalone,yurica/yurica_musketeer/musket_n.dds,normal,raw32,2048,2048,21.3,5.3,uncompressed
+KataPUMB Magic Package,kata/armor/enderalmageclothes/studdedarmor_male_body_d.dds,colour,raw32,2048,2048,21.3,5.3,uncompressed
+Ordo Legionilis (Imperial Muskets),olm/ol_musket/musket_n.dds,normal,raw32,2048,2048,21.3,5.3,uncompressed
+Pretty Enderal Armory,weapons/iron/quiver_n.dds,normal,raw32,2048,2048,21.3,5.3,uncompressed
+Skyrim 202X Complex Terrain Parallax,landscape/rockset_n.dds,normal,raw32,2048,2048,21.3,5.3,uncompressed
+Skyrim 202X Complex Terrain Parallax,landscape/rocktile01_n.dds,normal,raw32,2048,2048,21.3,5.3,uncompressed
+Skyrim 202X Complex Terrain Parallax,landscape/rocktile02_n.dds,normal,raw32,2048,2048,21.3,5.3,uncompressed
+Stockade Wood Revamped Texture 4k - 2k,clutter/stockade/stockadeextra01_n.dds,normal,raw32,2048,2048,21.3,5.3,uncompressed
+Stockade Wood Revamped Texture 4k - 2k,clutter/stockade/stockadeplanks01snow_n.dds,normal,raw32,2048,2048,21.3,5.3,uncompressed
+Tempered Skins for Males - Dressed Version,actors/character/argonianmale/results/argonianmalebody_dds_argb_8888_1.dds,colour,raw32,2048,2048,21.3,5.3,uncompressed
+dwarven colossus (SE-AE) v 1.3,mihail monsters and animals/dwarven centurion/eso centurion/hotmetal_n.dds,normal,raw32,2048,2048,21.3,5.3,uncompressed
+Dint Hair Pack 02,armor/[dint999]/02 hair/wig/37/alt/37a.dds,colour,raw32,2048,2048,21.3,5.3,uncompressed
+Dint Hair Pack 02,armor/[dint999]/02 hair/wig/37/standart/37a.dds,colour,raw32,2048,2048,21.3,5.3,uncompressed
+A Gentleman's Flintlock Armoury - Special Edition,powdermagepack/weapons/pistoolfp/pistol_normal.dds,normal,DXT1,5000,2048,15.9,2.7,small prop
+TB's Improved Smoke,effects/smokeparticles01.dds,colour,BC7,4096,2048,16.0,5.3,small prop
+Wendigo Creature Mod Enderal SE(Vatyrs Replacer),wendigo creature/skull_n.dds,normal,BC7,4096,2048,16.0,5.3,bigger than its 2K colour map
+Burnt Wood (Glow),effects/mburntwood_g.dds,other,raw32,2048,2048,16.0,5.3,uncompressed
+Hands of the Prophet - Jespar Only,jespar/head/jesparscar.dds,colour,raw32,2048,2048,16.0,5.3,uncompressed
+Hands of the Prophet - Jespar Only,jespar/head/jesparscar_n.dds,normal,raw32,2048,2048,16.0,5.3,uncompressed
+Ordo Legionilis (Imperial Muskets),olm/ol_blunderbuss/cmusketbbstock.dds,colour,raw32,2048,2048,16.0,5.3,uncompressed
+Ordo Legionilis (Imperial Muskets),olm/ol_blunderbuss/cmusketbbstock1.dds,colour,raw32,2048,2048,16.0,5.3,uncompressed
+Ordo Legionilis (Imperial Muskets),olm/ol_classicmusket/rifle_01_classic_ambientocclusion.dds,colour,raw8,4096,2048,16.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_classicmusket/rifle_01_classic_metallic.dds,other,raw8,4096,2048,16.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_classicmusket/rifle_01_classic_roughness.dds,other,raw8,4096,2048,16.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_doublebarrelmusket/aristocrat_glossines.dds,colour,raw8,4096,2048,16.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_doublebarrelmusket/classic_glossines.dds,colour,raw8,4096,2048,16.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_engflintlockrifle/englishflintlockrifle_height.dds,colour,raw8,4096,2048,16.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_engflintlockrifle/englishflintlockrifle_metallic.dds,other,raw8,4096,2048,16.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_engflintlockrifle/englishflintlockrifle_roughness.dds,other,raw8,4096,2048,16.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_flintlockblunderbuss/blunderbuss_01_classic_ambientocclusion.dds,colour,raw8,4096,2048,16.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_flintlockblunderbuss/blunderbuss_01_classic_metallic.dds,other,raw8,4096,2048,16.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_flintlockblunderbuss/blunderbuss_01_classic_roughness.dds,other,raw8,4096,2048,16.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_gerwheellockrifle/germanwheellockrifle_height.dds,colour,raw8,4096,2048,16.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_gerwheellockrifle/germanwheellockrifle_metallic.dds,other,raw8,4096,2048,16.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_gerwheellockrifle/germanwheellockrifle_roughness.dds,other,raw8,4096,2048,16.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_italwheellockrifle/italianwheellockpistol_height.dds,colour,raw8,4096,2048,16.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_italwheellockrifle/italianwheellockpistol_metallic.dds,other,raw8,4096,2048,16.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_italwheellockrifle/italianwheellockpistol_roughness.dds,other,raw8,4096,2048,16.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_japmatchlock/japanesematchlock_height.dds,colour,raw8,4096,2048,16.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_japmatchlock/japanesematchlock_metallic.dds,other,raw8,4096,2048,16.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_japmatchlock/japanesematchlock_roughness.dds,other,raw8,4096,2048,16.0,5.3,"small prop, uncompressed"
+Ordo Legionilis (Imperial Muskets),olm/ol_musket/cmuskstock1.dds,colour,raw32,2048,2048,16.0,5.3,uncompressed
+Ordo Legionilis (Imperial Muskets),olm/ol_musketoon/musketoon_glossines.dds,colour,raw8,4096,2048,16.0,5.3,"small prop, uncompressed"
+R's Windmill,architecture/farmhouse/kamien01.dds,colour,raw32,2048,2048,16.0,5.3,uncompressed
+Enderal NPC Overhaul,actors/character/skins/female/femaleheaddetail_age40.dds,colour,raw24,2048,2048,16.0,5.3,uncompressed
+Enderal NPC Overhaul,actors/character/skins/female/femaleheaddetail_age50.dds,colour,raw24,2048,2048,16.0,5.3,uncompressed
+Enderal NPC Overhaul,actors/character/skins/female/femaleheaddetail_rough.dds,colour,raw24,2048,2048,16.0,5.3,uncompressed
+Hands of the Prophet - Jespar Only,jespar/body/malebody_1_msn.dds,normal,raw24,2048,2048,16.0,5.3,uncompressed
+Hands of the Prophet - Jespar Only,jespar/body/malehands_1.dds,colour,raw24,2048,2048,16.0,5.3,uncompressed
+Hogwarts in Skyrim,wand/bluewand_n.dds,normal,raw24,2048,2048,16.0,5.3,uncompressed
+Hogwarts in Skyrim,wand/illusionistwand_n.dds,normal,raw24,2048,2048,16.0,5.3,uncompressed
+Hogwarts in Skyrim,wand/s.wand_n.dds,normal,raw24,2048,2048,16.0,5.3,uncompressed
+Zenderal - Patch Collection,powdermagepack/weapons/battlestainedfp/flintrevshadow_d.dds,colour,raw24,2048,2048,16.0,5.3,uncompressed
+Enderal Remastered Armory Part 1 - Standard Armory,armor_replacer/weapons/draugr_nord/draugrscabbard_n.dds,normal,DXT5,8192,2048,10.7,0.7,small prop
+Enderal Remastered Armory Part 1 - Standard Armory,armor_replacer/weapons/draugr_nord/draugrscabbard_s.dds,other,DXT5,8192,2048,10.7,0.7,small prop
+Bottled Shaders,physicalsky/noisevoxel.dds,colour,RGBA8,128,128,9.1,0.0,uncompressed
+Embers XD,embershd/mx_fireatlas04.dds,colour,BC7,8192,4096,10.7,2.7,over 4K
+Pretty Enderal Armory,billyro/donia/greatsword.dds,colour,BC7,8192,4096,10.7,2.7,over 4K
+Pretty Enderal Armory,billyro/knightsword/sword_d.dds,colour,BC7,8192,4096,10.7,2.7,over 4K
+Pretty Enderal Armory,billyro/mageglass/sword_d.dds,colour,BC7,8192,4096,10.7,2.7,over 4K
+Pretty Righteous Path Armory,billyro/belsky/sword_d.dds,colour,BC7,8192,4096,10.7,2.7,over 4K
+Pretty Righteous Path Armory,billyro/belsky/sword_n.dds,normal,BC7,8192,4096,10.7,2.7,over 4K
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/common/rug01_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/common/rug02_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/common/rug03_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/genericbanner01.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/genericbanner01_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/genericbanner02.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/genericbanner03.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/genericbanner04.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/goatskin/goatskin.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,smim/clutter/common/archery_target_wood.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,smim/clutter/common/archery_target_wood_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,smim/furniture/prisonercarriage/smim_carriage_seat.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,smim/furniture/prisonercarriage/smim_carriage_seat_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/aboutwhispertrees.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/aboutwhispertrees_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/accountunknowntraveler01.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/accountunknowntraveler01to03_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/accountunknowntraveler02.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/accountunknowntraveler03.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/artcrispymeat.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/artcrispymeat_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/bauplan.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/bauplan_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/blackstones.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/blackstones_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/blindman.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/blindman_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/bookofpoetry.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/bookofpoetry_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/chroniclesgoldenford.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/chroniclesgoldenford_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/crystaljellyfish.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/crystaljellyfish_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/disciplineselementalism.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/disciplineselementalism_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/disciplinesentropy.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/disciplinesentropy_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/disciplineslightmagic.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/disciplineslightmagic_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/disciplinesmentalism.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/disciplinesmentalism_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/disciplinespsionics.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/disciplinespsionics_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/encyclopediaarcana01.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/encyclopediaarcana01_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/encyclopediaarcana02.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/encyclopediaarcana02_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/encyclopediaarcana03.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/encyclopediaarcana03_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/encyclopediaarcana04.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/encyclopediaarcana04_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/fogvilleresearch.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/fogvilleresearch_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/glimmerdustapplication.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/glimmerdustapplication_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/goldenford.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/goldenford_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/goldenhouse.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/goldenhouse_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/hoffnungleid.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/hoffnungleid_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/holinessorder.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/holinessorder_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/holyorder.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/holyorder_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/holyorderwarpings.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/holyorderwarpings_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/journalapothecarii.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/journalapothecarii_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/journaleasteregg.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/journaleasteregg_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/journalminer.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/journalminer_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/journaloldyogosh.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/journaloldyogosh_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/journalorder.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/journalorder_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/journalthirst01.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/journalthirst01to03_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/journalthirst02.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/journalthirst03.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/journalyero.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/journalyero_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/kinglewd.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/kinglewd_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/kredo.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/kredo_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/landscapesfarmerscoast.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/landscapesfarmerscoast_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/landscapesgoldenforst.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/landscapesgoldenforst_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/landscapespowderdesert.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/landscapespowderdesert_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/legacypyreans.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/legacypyreans_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/lethonia.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/lethonia_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/lostbrigand.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/lostbrigand_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/lyricalgushes.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/lyricalgushes_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/manualdreamsvisions.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/manualdreamsvisions_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/morgentau.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/morgentau_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/motherspain.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/motherspain_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/mountainpass.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/mountainpass_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/mousemitata.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/mousemitata_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/mythsarveldhiin.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/mythsarveldhiin_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/mythsashwidow.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/mythsashwidow_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/mythsblindminer.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/mythsblindminer_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/mythsgargantuanlizard.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/mythsgargantuanlizard_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/mythssteelwarden.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/mythssteelwarden_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/nightbad.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/nightbad_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/nightgood.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/nightgood_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/notebloodstained01.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/notebloodstained02.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteborder01.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteborder02.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteborder03.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteborder04.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteborder05.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteborder06.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteborder07.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteborder08.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteborder09.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteborder10.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteborder11.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteborder12.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteborder13.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/notefahlsternmap.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/notefahlsternmap_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/notejesparmap.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/notejesparmap_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteoldmap.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteoldmap_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteplain01.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteplain02.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteplain03.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteplain04.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteplain05.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteplain06.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteplain07.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteplain08.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteplain09.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteplain10.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteplain11.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteplain12.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteplain13.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteplain14.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteplain15.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteplain16.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteplain17.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteplain18.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteplain19.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/noteplain20.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/notetitledeed.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/notetitledeed_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/notetreasuremap.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/notetreasuremap_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/nutritiousnessmeat.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/nutritiousnessmeat_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/oldadbalor.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/oldadbalor_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/order.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/order_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/ostian.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/ostian_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/prudentboy.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/prudentboy_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/shareholdercertificate.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/shareholdercertificate_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/skinner.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/skinner_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/strangefriend.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/strangefriend_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/studienaufzeichnungen.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/studienaufzeichnungen_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/taleswanderer01.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/taleswanderer01_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/taleswanderer02.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/taleswanderer02_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/taleswanderer03.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/taleswanderer03_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/taleswanderer04.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/taleswanderer04_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/taleswanderer07.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/taleswanderer07_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/taleswanderer08.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/taleswanderer08_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/tattereddiary.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/tattereddiary_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thebutcherofark01.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thebutcherofark01_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thebutcherofark02.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thebutcherofark02_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thebutcherofark03.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thebutcherofark03_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thebutcherofark04.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thebutcherofark04_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thebutcherofark05.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thebutcherofark05_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thebutcherofark06.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thebutcherofark06_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thebutcherofark07.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thebutcherofark07_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thebutcherofark08.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thebutcherofark08_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thebutcherofark09.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thebutcherofark09_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thebutcherofark10.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thebutcherofark10_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thepath01.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thepath01_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thepath02.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thepath02_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thepath03.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thepath03_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thepath04.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thepath04_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thepath05.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thepath05_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thepath06.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thepath06_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thepath07.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thepath07_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thepath08.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thepath08_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thepath09.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thepath09_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thepath10.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thepath10_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thepath11.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thepath11_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thepath12.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/thepath12_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/throatstonenotes.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/throatstonenotes_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/throatstonereport.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/throatstonereport_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/torganwhispertongue01.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/torganwhispertongue01_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/torganwhispertongue02.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/torganwhispertongue02_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/torganwhispertongue03.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/torganwhispertongue03_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/torganwhispertongue04.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/torganwhispertongue04_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/traumblume.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/traumblume_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/traumblumeabhandlung.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/traumblumeabhandlung_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/villageinturmoil.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/villageinturmoil_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/vynoverview.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/vynoverview_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/waywardwanderer.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/waywardwanderer_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/yeromemorial.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Book Covers of Enderal 4K,clutter/books/yeromemorial_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU - CM Textures ALL 4x,enderal/architecture/ancientruins/wood2_m.dds,other,BC3,4096,2048,10.7,2.7,bigger than its 2K colour map
+ETATU - CM Textures ALL 4x,enderal/forgottenstories/clutter/qyra/rug01_m.dds,other,BC3,4096,2048,10.7,2.7,small prop
+ETATU - CM Textures ALL 4x,enderal/forgottenstories/clutter/qyra/rug02_m.dds,other,BC3,4096,2048,10.7,2.7,small prop
+ETATU - CM Textures ALL 4x,enderal/forgottenstories/clutter/qyra/rug03_m.dds,other,BC3,4096,2048,10.7,2.7,small prop
+ETATU - CM Textures ALL 4x,enderal/forgottenstories/clutter/qyra/rug04_m.dds,other,BC3,4096,2048,10.7,2.7,small prop
+ETATU - CM Textures ALL 4x,enderal/forgottenstories/clutter/qyra/rug05_m.dds,other,BC3,4096,2048,10.7,2.7,small prop
+ETATU - CM Textures ALL 4x,enderal/tesa/resourcekit/clutter/astronomy/telescope01.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+ETATU - CM Textures ALL 4x,enderal/tesa/resourcekit/clutter/astronomy/telescope02.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+ETATU - CM Textures ALL 4x,enderal/tesa/resourcekit/clutter/astronomy/telescopebase01.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+ETATU - CM Textures ALL 4x,enderal/tesa/resourcekit/clutter/astronomy/telescopebase02.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor architecture 4x,enderal/architecture/undercity/clutter/bluelantern_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor architecture 4x,enderal/architecture/undercity/clutter/bogurwisperbaum_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor architecture 4x,enderal/architecture/undercity/clutter/paperlantern_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor architecture 4x,enderal/architecture/undercity/clutter/redlantern_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor architecture 4x,enderal/architecture/undercity/clutter/rope_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor architecture 4x,enderal/architecture/undercity/clutter/rope_n_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor architecture 4x,enderal/architecture/undercity/clutter/screen_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/clutter/clock03_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/clutter/common/rope/rope01_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/clutter/common/rope/rope02_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/clutter/common/rope/rope_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/clutter/masks/comedy_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/clutter/masks/tragedy_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/clutter/paintings/anatomypainting_01_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/clutter/paintings/goyapainting_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/clutter/paintings/paintinghigh01_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/clutter/paintings/paintinghigh02_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/clutter/paintings/paintinghigh03_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/clutter/paintings/paintinghigh04_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/clutter/paintings/paintinghigh05_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/clutter/paintings/paintinghigh06_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/clutter/paintings/paintinghigh07_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/clutter/paintings/paintinghigh08_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/clutter/paintings/paintinghigh09_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/clutter/paintings/paintinghigh10_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/clutter/paintings/paintingrectangle_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/clutter/paintings/paintingrys_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/esrnew/manmade/clutter/esr_rope01_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/esrnew/manmade/clutter/esr_rope02_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/esrnew/manmade/clutter/esr_rope_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/food/bread_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/food/vegetables_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/furniture/pillows/pillow_rectangular_02_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/furniture/pillows/pillow_rectangular_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/insanity/furniture/common/paintings/canvasblank02_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/insanity/furniture/common/paintings/frameoval01_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/insanity/furniture/common/paintings/frameoval_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/insanity/furniture/common/paintings/frameportrait01_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/insanity/furniture/common/paintings/frameportrait_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/masimon/kakteen/mas_kaktus_v01_color_n.dds,normal,BC7,4096,2048,10.7,2.7,bigger than its 2K colour map
+ETATU nor misc 4x,enderal/tesa/resourcekit/clutter/astronomy/telescope01_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/tesa/resourcekit/clutter/astronomy/telescope02_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/tesa/resourcekit/clutter/astronomy/telescopebase01_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/tesa/resourcekit/clutter/astronomy/telescopebase02_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/tesa/resourcekit/clutter/ayleid/ayleidcoin_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/tesa/resourcekit/clutter/fishing/dippingnet_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/tesa/resourcekit/clutter/fishing/log01_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/tesa/resourcekit/clutter/fishing/log02_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/tesa/resourcekit/clutter/fishing/log_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/tesa/resourcekit/clutter/fishing/rope01_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/tesa/resourcekit/clutter/fishing/rope02_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+ETATU nor misc 4x,enderal/tesa/resourcekit/clutter/fishing/rope_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Lifesworn Vestiges,gvlt/weapons/lifesworn/desolator_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+Pretty Enderal Armory,armor_replacer/stendararmor/weapons/shield_stendarr1.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Pretty Enderal Armory,armor_replacer/stendararmor/weapons/shield_stendarr1_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+SPR PBR - Architecture Dungeons Misc,pbr/enderal/clutter/coin_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+SRP Enderal - Ruins and Misc (2K),clutter/upperclass/smim_upper_bench_legs.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+SRP Enderal - Ruins and Misc (2K),enderal/clutter/coin.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+SRP Enderal - Ruins and Misc (2K),enderal/clutter/coin_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+SRP Enderal - Ruins and Misc (2K),smim/clutter/barrel_smim_wood.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+SRP Enderal - Ruins and Misc (2K),smim/clutter/barrel_smim_wood_n.dds,normal,BC7,4096,2048,10.7,2.7,small prop
+SRP Enderal - Ruins and Misc (2K),smim/clutter/barrel_smim_wood_p.dds,other,BC7,4096,2048,10.7,2.7,small prop
+SRP Enderal - Ruins and Misc (2K),smim/clutter/common/smim_upper_bench_legs.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+SRP Enderal - Ruins and Misc (2K),smim/clutter/common/table_leg_bark.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+SRP Enderal - Ruins and Misc (2K),smim/clutter/upperclass/smim_upper_bench_legs.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Sowables of Skyrim - Leeks,plants/leek01.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Water for ENB - Particle Waterfalls,effects/fluidsubsplatfilm.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+Water for ENB - Particle Waterfalls,effects/fxfogloop01.dds,colour,BC7,4096,2048,10.7,2.7,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/common/broom01.dds,colour,DXT3,4096,2048,10.7,2.7,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/common/leatherrack01_n.dds,normal,DXT5,4096,2048,10.7,2.7,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,plants/pokrzywa01.dds,colour,DXT5,4096,2048,10.7,2.7,small prop
+High Poly Project,smim/furniture/smelter/smim_smelter_dome_n.dds,normal,DXT5,4096,2048,10.7,2.7,small prop
+Mari's flora,dlc02/plants/deadshrubash01.dds,colour,DXT5,4096,2048,10.7,2.7,small prop
+Mari's flora,dlc02/plants/deadshrubash01_n.dds,normal,DXT5,4096,2048,10.7,2.7,small prop
+Mari's flora,dlc02/plants/thicketash01.dds,colour,DXT5,4096,2048,10.7,2.7,small prop
+Mari's flora,dlc02/plants/thicketash01_n.dds,normal,DXT5,4096,2048,10.7,2.7,small prop
+Mari's flora,landscape/grass/coastkelpgrass01_n.dds,normal,DXT5,4096,2048,10.7,2.7,bigger than its 1K colour map
+Mari's flora,plants/deadshrub01.dds,colour,DXT5,4096,2048,10.7,2.7,small prop
+Mari's flora,plants/deadshrub01_n.dds,normal,DXT5,4096,2048,10.7,2.7,small prop
+Mari's flora,plants/deadshrub01snow.dds,colour,DXT5,4096,2048,10.7,2.7,small prop
+Mari's flora,plants/floracanisroot01.dds,colour,DXT5,4096,2048,10.7,2.7,small prop
+Mari's flora,plants/floracanisroot01_n.dds,normal,DXT5,4096,2048,10.7,2.7,small prop
+Mari's flora,plants/snowberry01.dds,colour,DXT5,4096,2048,10.7,2.7,small prop
+Mari's flora,plants/snowberry01_n.dds,normal,DXT5,4096,2048,10.7,2.7,small prop
+Mari's flora,plants/snowberrysnow01.dds,colour,DXT5,4096,2048,10.7,2.7,small prop
+Mari's flora,plants/snowberrysnow01_n.dds,normal,DXT5,4096,2048,10.7,2.7,small prop
+Mari's flora,plants/thicket01.dds,colour,DXT5,4096,2048,10.7,2.7,small prop
+Mari's flora,plants/thicket01_n.dds,normal,DXT5,4096,2048,10.7,2.7,small prop
+Mari's flora,plants/thicket01snow.dds,colour,DXT5,4096,2048,10.7,2.7,small prop
+Mari's flora,plants/thicket01snow_n.dds,normal,DXT5,4096,2048,10.7,2.7,small prop
+Mari's flora,plants/vinemaple01.dds,colour,DXT5,4096,2048,10.7,2.7,small prop
+Mari's flora,plants/vinemaple01_n.dds,normal,DXT5,4096,2048,10.7,2.7,small prop
+Mari's flora,plants/vinemaple01snow.dds,colour,DXT5,4096,2048,10.7,2.7,small prop
+Mari's flora,plants/vinemaple01snow_n.dds,normal,DXT5,4096,2048,10.7,2.7,small prop
+Pretty Enderal Armory,weapons/shamshirnewversion/main_n.dds,normal,DXT5,4096,2048,10.7,2.7,small prop
+Static Mesh Improvement Mod,smim/clutter/imperial/smim_imperial_brazier_n.dds,normal,DXT5,4096,2048,10.7,2.7,small prop
+Enderal Remastered Armory Part 1 - Standard Armory,billyro/crusher/mace_d.dds,colour,DXT1,8192,4096,10.7,2.7,over 4K
+Pretty Enderal Armory,billyro/argonianflamberge/sword_d.dds,colour,DXT1,8192,4096,10.7,2.7,over 4K
+Pretty Enderal Armory,billyro/grandfalchion/sword_d.dds,colour,DXT1,8192,4096,10.7,2.7,over 4K
+Pretty Enderal Armory,billyro/reapress/weapon_d.dds,colour,DXT1,8192,4096,10.7,2.7,over 4K
+Pretty Enderal Armory,billyro/solaze/solaze_d.dds,colour,DXT1,8192,4096,10.7,2.7,over 4K
+Pretty Enderal Armory,billyro/winged/sword_d.dds,colour,DXT1,8192,4096,10.7,2.7,over 4K
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/quest/da13tendrilvines01.dds,colour,DXT1,4096,2048,10.7,2.7,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,furniture/bedroll/bedroll01.dds,colour,DXT1,4096,2048,10.7,2.7,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,smim/furniture/prisonercarriage/smim_carriage_metal.dds,colour,DXT1,4096,2048,10.7,2.7,small prop
+4K textures for the ruins chests urns and a wood,clutter/ruins/ruinschest.dds,colour,DXT1,4096,2048,10.7,2.7,small prop
+4K textures for the ruins chests urns and a wood,clutter/ruins/ruinschest01snow.dds,colour,DXT1,4096,2048,10.7,2.7,small prop
+4K textures for the ruins chests urns and a wood,clutter/ruins/ruinsurn01.dds,colour,DXT1,4096,2048,10.7,2.7,small prop
+A Gentleman's Flintlock Armoury - Special Edition,powdermagepack/weapons/pistoolfp/old_hun_base_color.dds,colour,DXT1,4096,2048,10.7,2.7,small prop
+A Gentleman's Flintlock Armoury - Special Edition,powdermagepack/weapons/pistoolfp/old_hun_height.dds,colour,DXT1,4096,2048,10.7,2.7,small prop
+A Gentleman's Flintlock Armoury - Special Edition,powdermagepack/weapons/pistoolfp/old_hun_metallic.dds,other,DXT1,4096,2048,10.7,2.7,small prop
+A Gentleman's Flintlock Armoury - Special Edition,powdermagepack/weapons/pistoolfp/old_hun_mixed_ao.dds,other,DXT1,4096,2048,10.7,2.7,small prop
+A Gentleman's Flintlock Armoury - Special Edition,powdermagepack/weapons/pistoolfp/old_hun_normal.dds,normal,DXT1,4096,2048,10.7,2.7,small prop
+A Gentleman's Flintlock Armoury - Special Edition,powdermagepack/weapons/pistoolfp/old_hun_normal_opengl.dds,colour,DXT1,4096,2048,10.7,2.7,small prop
+A Gentleman's Flintlock Armoury - Special Edition,powdermagepack/weapons/pistoolfp/old_hun_roughness.dds,other,DXT1,4096,2048,10.7,2.7,small prop
+CC's HQ Barset,furniture/woodenbarstool01.dds,colour,DXT1,4096,2048,10.7,2.7,small prop
+Dwemer Automatons Glowmapped,actors/dlc02/dwarvenballistacenturion/dwarven_centurion_g.dds,other,DXT1,4096,2048,10.7,2.7,bigger than its 2K colour map
+Dwemer Automatons Glowmapped,actors/dwarvenspherecenturion/dwarvenspherecenturion_g.dds,other,DXT1,4096,2048,10.7,2.7,bigger than its 2K colour map
+Eclipse Mage Outfit,armor/eclipse mage outfit/weapons/mace_d.dds,colour,DXT1,4096,2048,10.7,2.7,small prop
+Eclipse Mage Outfit,armor/eclipse mage outfit/weapons/mace_inside_d.dds,colour,DXT1,4096,2048,10.7,2.7,small prop
+Eclipse Mage Outfit,armor/eclipse mage outfit/weapons/mace_m.dds,other,DXT1,4096,2048,10.7,2.7,small prop
+Enderal Dead Adventurer Gear SE,weapons/bluthundsword/bluthundsojourner.dds,colour,DXT1,4096,2048,10.7,2.7,small prop
+Enderal Dead Adventurer Gear SE,weapons/bluthundsword/bluthundsojourner_m.dds,other,DXT1,4096,2048,10.7,2.7,small prop
+Hands of the Prophet - Jespar Only,jespar/body/malebody_1_s.dds,other,DXT1,4096,2048,10.7,2.7,bigger than its 2K colour map
+High Poly Project,clutter/hagravenbowl01.dds,colour,DXT1,4096,2048,10.7,2.7,small prop
+Mari's flora,dlc02/plants/creepclusterash01_g.dds,other,DXT1,4096,2048,10.7,2.7,small prop
+Mari's flora,plants/creepcluster01_g.dds,other,DXT1,4096,2048,10.7,2.7,small prop
+Mari's flora,plants/deathbell01_n.dds,normal,DXT1,4096,2048,10.7,2.7,small prop
+Mari's flora,plants/glowingmushrooms01_g.dds,other,DXT1,4096,2048,10.7,2.7,small prop
+Mari's flora,plants/swampfungalpods01_g.dds,other,DXT1,4096,2048,10.7,2.7,small prop
+Pretty Enderal Armory,armor/eclipse mage outfit/weapons/staff_d.dds,colour,DXT1,4096,2048,10.7,2.7,small prop
+Pretty Enderal Armory,weapons/martyr's blade/dsiiigs_d.dds,colour,DXT1,4096,2048,10.7,2.7,small prop
+Pretty Enderal Armory,weapons/steelswordretex/scabbard.dds,colour,DXT1,4096,2048,10.7,2.7,small prop
+Pretty Enderal Armory,weapons/steelswordretex/weapon.dds,colour,DXT1,4096,2048,10.7,2.7,small prop
+Skyrim 3D Furniture,clutter/containers/chest01snow.dds,colour,DXT1,4096,2048,10.7,2.7,small prop
+Skyrim 3D Furniture,s3dfurniture/clutter/s3dfurniture_brewerycasklargeclosed01.dds,colour,DXT1,4096,2048,10.7,2.7,small prop
+Skyrim 3D Furniture,s3dfurniture/clutter/s3dfurniture_meadbrewery_01.dds,colour,DXT1,4096,2048,10.7,2.7,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,plants/pokrzywa01_n.dds,normal,raw32,2048,2048,10.7,2.7,uncompressed
+Pretty Enderal Armory,enderal/armor/caliaarmor/pk_body_n.dds,normal,raw32,2048,2048,10.7,2.7,uncompressed
+Enderal Remastered Armory Part 1 - Standard Armory,armor_replacer/weapons/draugr_nord/draugrscabbard_d.dds,colour,BC7,8192,2048,8.0,0.7,small prop
+Enderal Remastered Armory Part 1 - Standard Armory,armor_replacer/weapons/draugr_nord/draugrsword_d.dds,colour,BC7,8192,2048,8.0,0.7,small prop
+EBONWRAITH - Dark Knight Armors and Weapons,leiteuhtdktextures/redguardelitetorso_m.dds,other,BC4U,4096,2048,10.7,5.3,bigger than its 2K colour map
+DAR Rifles Standalone,aliensmod/aa12.dds,colour,raw32,2048,2048,8.0,2.7,uncompressed
+A Gentleman's Flintlock Armoury - Special Edition,powdermagepack/weapons/battlestainedfp/flintblack_m.dds,other,raw16,2048,2048,10.7,5.3,uncompressed
+A Gentleman's Flintlock Armoury - Special Edition,powdermagepack/weapons/lowpolyfp/t_flintlockpistol_brass_metallicroughness.dds,other,raw16,2048,2048,10.7,5.3,uncompressed
+A Gentleman's Flintlock Armoury - Special Edition,powdermagepack/weapons/lowpolyfp/t_flintlockpistol_silver_metallicroughness.dds,other,raw16,2048,2048,10.7,5.3,uncompressed
+A Gentleman's Flintlock Armoury - Special Edition,powdermagepack/weapons/lowpolyfp/t_flintlockpistol_steel_metallicroughness.dds,other,raw16,2048,2048,10.7,5.3,uncompressed
+A Gentleman's Flintlock Armoury - Special Edition,powdermagepack/weapons/basicfp/toonacilliata.dds,colour,raw24,2000,2000,7.7,3.4,uncompressed
+Zenderal - Patch Collection,zenderal/whisper/coil_d.dds,colour,BC7,8192,4096,5.3,1.3,over 4K
+Zenderal - Patch Collection,zenderal/whisper/coil_n.dds,normal,BC7,8192,4096,5.3,1.3,over 4K
+-Skyrim 202X 10.0.1 - Other PART 3,plants/s3dtrees_bark_pine_03_n.dds,normal,BC7,4096,2048,5.3,1.3,small prop
+ETATU - CM Textures ALL 4x,enderal/clutter/signage/roadsignarena.dds,colour,BC7,4096,2048,5.3,1.3,small prop
+ETATU - CM Textures ALL 4x,enderal/clutter/signage/roadsignarkwrittenon.dds,colour,BC7,4096,2048,5.3,1.3,small prop
+ETATU - CM Textures ALL 4x,enderal/clutter/signage/roadsignback.dds,colour,BC7,4096,2048,5.3,1.3,small prop
+ETATU - CM Textures ALL 4x,enderal/clutter/signage/roadsigneisbrecherwarte.dds,colour,BC7,4096,2048,5.3,1.3,small prop
+ETATU - CM Textures ALL 4x,enderal/clutter/signage/roadsignfrostclifftavern.dds,colour,BC7,4096,2048,5.3,1.3,small prop
+ETATU - CM Textures ALL 4x,enderal/clutter/signage/roadsigngrainfields.dds,colour,BC7,4096,2048,5.3,1.3,small prop
+ETATU - CM Textures ALL 4x,enderal/clutter/signage/roadsignsilvergrove.dds,colour,BC7,4096,2048,5.3,1.3,small prop
+ETATU - CM Textures ALL 4x,enderal/clutter/signage/roadsignthalgard.dds,colour,BC7,4096,2048,5.3,1.3,small prop
+ETATU - CM Textures ALL 4x,enderal/clutter/signage/roadsignucbarracks.dds,colour,BC7,4096,2048,5.3,1.3,small prop
+ETATU - CM Textures ALL 4x,enderal/clutter/signage/roadsignucmain.dds,colour,BC7,4096,2048,5.3,1.3,small prop
+ETATU - CM Textures ALL 4x,enderal/clutter/signage/roadsignuctarpit.dds,colour,BC7,4096,2048,5.3,1.3,small prop
+ETATU nor misc 4x,enderal/clutter/signage/castlebleakstar_n.dds,normal,BC7,4096,2048,5.3,1.3,small prop
+ETATU nor misc 4x,enderal/clutter/signage/roadsignarena_n.dds,normal,BC7,4096,2048,5.3,1.3,small prop
+ETATU nor misc 4x,enderal/clutter/signage/roadsignarkwrittenon_n.dds,normal,BC7,4096,2048,5.3,1.3,small prop
+ETATU nor misc 4x,enderal/clutter/signage/roadsignback_n.dds,normal,BC7,4096,2048,5.3,1.3,small prop
+ETATU nor misc 4x,enderal/clutter/signage/roadsigneisbrecherwarte_n.dds,normal,BC7,4096,2048,5.3,1.3,small prop
+ETATU nor misc 4x,enderal/clutter/signage/roadsignfrostclifftavern_n.dds,normal,BC7,4096,2048,5.3,1.3,small prop
+ETATU nor misc 4x,enderal/clutter/signage/roadsigngrainfields_n.dds,normal,BC7,4096,2048,5.3,1.3,small prop
+ETATU nor misc 4x,enderal/clutter/signage/roadsignsilvergrove_n.dds,normal,BC7,4096,2048,5.3,1.3,small prop
+ETATU nor misc 4x,enderal/clutter/signage/roadsignthalgard_n.dds,normal,BC7,4096,2048,5.3,1.3,small prop
+ETATU nor misc 4x,enderal/clutter/signage/roadsignucbarracks_n.dds,normal,BC7,4096,2048,5.3,1.3,small prop
+ETATU nor misc 4x,enderal/clutter/signage/roadsignucmain_n.dds,normal,BC7,4096,2048,5.3,1.3,small prop
+ETATU nor misc 4x,enderal/clutter/signage/roadsignuctarpit_n.dds,normal,BC7,4096,2048,5.3,1.3,small prop
+Pretty Enderal Armory,weapons/iron/kwgallowglass.dds,colour,BC7,4096,2048,5.3,1.3,small prop
+Pretty Enderal Armory,weapons/toussaint/estoc_d.dds,colour,BC7,4096,2048,5.3,1.3,small prop
+SRP Enderal - Ruins and Misc (2K),clutter/common/table_wood_singlepiece.dds,colour,BC7,4096,2048,5.3,1.3,small prop
+SRP Enderal - Ruins and Misc (2K),clutter/common/table_wood_singlepiece_n.dds,normal,BC7,4096,2048,5.3,1.3,small prop
+SRP Enderal - Ruins and Misc (2K),clutter/common/table_wood_singlepiece_p.dds,other,BC7,4096,2048,5.3,1.3,small prop
+SRP Enderal - Ruins and Misc (2K),clutter/upperclass/table_leg_bark_thin.dds,colour,BC7,4096,2048,5.3,1.3,small prop
+SRP Enderal - Ruins and Misc (2K),smim/clutter/common/table_leg_bark_thin.dds,colour,BC7,4096,2048,5.3,1.3,small prop
+SRP Enderal - Ruins and Misc (2K),smim/clutter/common/table_wood_singlepiece.dds,colour,BC7,4096,2048,5.3,1.3,small prop
+SRP Enderal - Ruins and Misc (2K),smim/clutter/common/table_wood_singlepiece_n.dds,normal,BC7,4096,2048,5.3,1.3,small prop
+SRP Enderal - Ruins and Misc (2K),smim/clutter/common/table_wood_singlepiece_p.dds,other,BC7,4096,2048,5.3,1.3,small prop
+SRP Enderal - Ruins and Misc (2K),smim/clutter/upperclass/table_leg_bark_thin.dds,colour,BC7,4096,2048,5.3,1.3,small prop
+SRP Enderal - Ruins and Misc (2K),smim/clutter/upperclass/table_wood_singlepiece.dds,colour,BC7,4096,2048,5.3,1.3,small prop
+SRP Enderal - Ruins and Misc (2K),smim/clutter/upperclass/table_wood_singlepiece_n.dds,normal,BC7,4096,2048,5.3,1.3,small prop
+SRP Enderal - Ruins and Misc (2K),smim/clutter/upperclass/table_wood_singlepiece_p.dds,other,BC7,4096,2048,5.3,1.3,small prop
+Pretty Enderal Armory,weapons/iron/kwgallowglass_n.dds,normal,DXT5,4096,2048,5.3,1.3,small prop
+Pretty Enderal Armory,weapons/staffofathousandwinters/staffofathousandwinters_n.dds,normal,DXT5,4096,2048,5.3,1.3,small prop
+Pretty Enderal Armory,billyro/flammard/scabbard_d.dds,colour,DXT1,8192,4096,5.3,1.3,over 4K
+Pretty Enderal Armory,billyro/flammard/sword_d.dds,colour,DXT1,8192,4096,5.3,1.3,over 4K
+Pretty Enderal Armory,billyro/grandfalchion/sheath_d.dds,colour,DXT1,8192,4096,5.3,1.3,over 4K
+Pretty Enderal Armory,billyro/knightsword/nowrap_sword_d.dds,colour,DXT1,8192,4096,5.3,1.3,over 4K
+Pretty Enderal Armory,billyro/knightsword/scabbardred_d.dds,colour,DXT1,8192,4096,5.3,1.3,over 4K
+Pretty Righteous Path Armory,billyro/belsky/sword_s.dds,other,DXT1,8192,4096,5.3,1.3,over 4K
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/blacksmith/blacksmithworkbenchtop01.dds,colour,DXT1,4096,2048,5.3,1.3,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/blacksmith/blacksmithworkbenchtop03.dds,colour,DXT1,4096,2048,5.3,1.3,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/woodfires/giantwoodfires01.dds,colour,DXT1,4096,2048,5.3,1.3,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,plants/s3dtrees_bark_deciduous_04_snowpatch.dds,colour,DXT1,4096,2048,5.3,1.3,small prop
+Awesome HD Barrels,clutter/barrel02.dds,colour,DXT1,4096,2048,5.3,1.3,small prop
+High Poly Project,smim/furniture/smelter/smim_smelter_dome.dds,colour,DXT1,4096,2048,5.3,1.3,small prop
+Lifesworn Vestiges,gvlt/weapons/lifesworn/desolator_d.dds,colour,DXT1,4096,2048,5.3,1.3,small prop
+Lifesworn Vestiges,gvlt/weapons/lifesworn/desolator_m.dds,other,DXT1,4096,2048,5.3,1.3,small prop
+Pretty Enderal Armory,weapons/shamshirnewversion/main_d.dds,colour,DXT1,4096,2048,5.3,1.3,small prop
+Static Mesh Improvement Mod,smim/clutter/imperial/smim_imperial_brazier.dds,colour,DXT1,4096,2048,5.3,1.3,small prop
+-Skyrim 202X 10.0.1 - Architecture PART 1,architecture/tents/largenordtent01_n.dds,normal,raw32,1024,1024,5.3,1.3,uncompressed
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/carts/metalcage001_n.dds,normal,raw32,1024,1024,5.3,1.3,uncompressed
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/carts/wheelwood01_n.dds,normal,raw32,1024,1024,5.3,1.3,uncompressed
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/common/furend001.dds,colour,raw32,1024,1024,5.3,1.3,uncompressed
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/common/furend001_n.dds,normal,raw32,1024,1024,5.3,1.3,uncompressed
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/common/methook01.dds,colour,raw32,1024,1024,5.3,1.3,uncompressed
+-Skyrim 202X 10.0.1 - Other PART 3,clutter/ruins/ruinsextraanimals_n.dds,normal,raw32,1024,1024,5.3,1.3,uncompressed
+Castle Bleakstar - Neo Enderal,skyfall/sleeping tree overhaul/cluste_col_n.dds,normal,raw32,1024,1024,5.3,1.3,uncompressed
+Ducks and Swans 2,pf/duck2_n.dds,normal,raw32,1024,1024,5.3,1.3,uncompressed
+Expressive Facegen Morphs SE,actors/character/mouth/mouthhuman_n.dds,normal,raw32,1024,1024,5.3,1.3,uncompressed
+Icy Cave Remaster,dungeons/caves/icecavesubsurfacetint02.dds,colour,raw32,1024,1024,5.3,1.3,uncompressed
+KataPUMB Magic Package,kata/armor/enderalmageclothes/hoodm_sickle.dds,colour,raw32,1024,1024,5.3,1.3,uncompressed
+KataPUMB Magic Package,kata/armor/enderalmageclothes/studdedarmor_male_boot_d.dds,colour,raw32,1024,1024,5.3,1.3,uncompressed
+KataPUMB Magic Package,kata/armor/enderalmageclothes/studdedarmor_male_gloves_d.dds,colour,raw32,1024,1024,5.3,1.3,uncompressed
+Pretty Enderal Armory,armor_replacer/blood_horkers/longfur_n.dds,normal,raw32,1024,1024,5.3,1.3,uncompressed
+Pretty Enderal Armory,collygon - sorcerer staff/staff_n.dds,normal,raw32,1024,1024,5.3,1.3,uncompressed
+Pretty Enderal Armory,dam/damskhanjar202_n.dds,normal,raw32,1024,1024,5.3,1.3,uncompressed
+Ships of the First Vassals,bstamriel/dungeons/ships/cyrodiilicships/shipcyrodiilicrope01_e.dds,other,raw32,1024,1024,5.3,1.3,uncompressed
+Stunning Statues of Skyrim,clutter/mehrunesstatue01_n.dds,normal,raw32,1024,1024,5.3,1.3,uncompressed
+Stunning Statues of Skyrim,clutter/statues/statuefalmer_n.dds,normal,raw32,1024,1024,5.3,1.3,uncompressed
+Stunning Statues of Skyrim,clutter/statues/statuevaermina_n.dds,normal,raw32,1024,1024,5.3,1.3,uncompressed
+The Duneville Supply Ship - Neo Enderal,bstamriel/dungeons/ships/clutter/shipbsrope01_e.dds,other,raw32,1024,1024,5.3,1.3,uncompressed
+A Gentleman's Flintlock Armoury - Special Edition,powdermagepack/weapons/basicfp/bnb.dds,colour,raw24,1500,1500,6.4,2.9,uncompressed
+A Gentleman's Flintlock Armoury - Special Edition,powdermagepack/weapons/basicfp/blackbarrel.dds,colour,raw24,1920,1920,5.9,2.6,uncompressed
+Dynamic Impact - Slash Effects X,effects/othergamevfx/eldenringtex/bits1.dds,colour,raw32,1024,1024,4.0,1.3,uncompressed
+Dynamic Impact - Slash Effects X,effects/othergamevfx/eldenringtex/bits3.dds,colour,raw32,1024,1024,4.0,1.3,uncompressed
+Dynamic Impact - Slash Effects X,effects/othergamevfx/eldenringtex/smoke1.dds,colour,raw32,1024,1024,4.0,1.3,uncompressed
+Hands of the Prophet - Jespar Only,jespar/hair/hair_common_01_d.dds,colour,raw32,1024,1024,4.0,1.3,uncompressed
+Hands of the Prophet - Jespar Only,jespar/hair/hair_common_01_n.dds,normal,raw32,1024,1024,4.0,1.3,uncompressed
+Hands of the Prophet - Jespar Only,jespar/hair/scalp_m_default_d.dds,colour,raw32,1024,1024,4.0,1.3,uncompressed
+Hands of the Prophet - Jespar Only,jespar/hair/scalp_m_default_n.dds,normal,raw32,1024,1024,4.0,1.3,uncompressed
+Hands of the Prophet - Jespar Only,shared/eyes/eyeshadow.dds,colour,raw32,1024,1024,4.0,1.3,uncompressed
+Malphas' Blessing,0mbbodies/female/body/dijaam/femalehands_1.dds,colour,raw32,1024,1024,4.0,1.3,uncompressed
+Malphas' Blessing,0mbbodies/female/body/dijaam/femalehands_1_msn.dds,normal,raw32,1024,1024,4.0,1.3,uncompressed
+Malphas' Blessing,0mbbodies/female/body/femalehands_1.dds,colour,raw32,1024,1024,4.0,1.3,uncompressed
+Malphas' Blessing,0mbbodies/female/body/femalehands_1_msn.dds,normal,raw32,1024,1024,4.0,1.3,uncompressed
+Malphas' Blessing,0mbbodies/female/elder/femalehands_1_msn.dds,normal,raw32,1024,1024,4.0,1.3,uncompressed
+Malphas' Blessing,0mbbodies/female/elder/femaleheaddetail_age50.dds,colour,raw32,1024,1024,4.0,1.3,uncompressed
+Malphas' Blessing,0mbbodies/female/head/femaleheaddetail_frekles.dds,colour,raw32,1024,1024,4.0,1.3,uncompressed
+Malphas' Blessing,0mbbodies/female/head/femaleheaddetail_rash.dds,colour,raw32,1024,1024,4.0,1.3,uncompressed
+Malphas' Blessing,0mbbodies/female/head/femaleheaddetail_rough.dds,colour,raw32,1024,1024,4.0,1.3,uncompressed
+Pretty Righteous Path Armory,weapons/toussaint/knight_shield_n.dds,normal,raw32,1024,1024,4.0,1.3,uncompressed
+SPR PBR - Architecture Dungeons Misc,pbr/enderal/clutter/coin.dds,colour,DXT1,4096,2048,4.0,1.3,small prop
+Hogwarts in Skyrim,wand/lightwandblade_n.dds,normal,raw24,1024,1024,4.0,1.3,uncompressed
+Hogwarts in Skyrim,wand/lightwandhandle_n.dds,normal,raw24,1024,1024,4.0,1.3,uncompressed
+Hogwarts in Skyrim,wand/magicwand_n.dds,normal,raw24,1024,1024,4.0,1.3,uncompressed
+Hogwarts in Skyrim,wand/normalwand_n.dds,normal,raw24,1024,1024,4.0,1.3,uncompressed
+Hogwarts in Skyrim,wand/woodwand_n.dds,normal,raw24,1024,1024,4.0,1.3,uncompressed
+KataPUMB Magic Package,kata/clothes/robeblack.dds,colour,raw24,1024,1024,4.0,1.3,uncompressed
+KataPUMB Magic Package,kata/clothes/robeblack_m.dds,other,raw24,1024,1024,4.0,1.3,uncompressed
+Malphas' Blessing,0mbbodies/male/head/maleheaddetail_rough02.dds,colour,raw24,1024,1024,4.0,1.3,uncompressed
+-Skyrim 202X 10.0.1 - Other PART 3,effects/mxfireatlas04.dds,colour,BC7,4096,2048,2.7,0.7,small prop
+SRP Enderal - Ruins and Misc (2K),smim/clutter/barrel_smim_metal.dds,colour,BC7,4096,2048,2.7,0.7,small prop
+SRP Enderal - Ruins and Misc (2K),smim/clutter/barrel_smim_metal_n.dds,normal,BC7,4096,2048,2.7,0.7,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,effects/mxfireatlastorch.dds,colour,DXT5,4096,2048,2.7,0.7,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,plants/s3dplants_bark05.dds,colour,DXT5,4096,2048,2.7,0.7,small prop
+-Skyrim 202X 10.0.1 - Other PART 3,plants/s3dplants_bark05_n.dds,normal,DXT5,4096,2048,2.7,0.7,small prop
+Enderal Remastered Armory Part 1 - Standard Armory,armor_replacer/weapons/draugr_nord/draugrsword_n.dds,normal,DXT5,4096,2048,2.7,0.7,small prop
+SRW0 Voltage,effects/fxfireatlas04.dds,colour,DXT5,4096,2048,2.7,0.7,small prop
+SRW0 Voltage,effects/shockbolttile01.dds,colour,DXT5,4096,2048,2.7,0.7,small prop
+Zenderal - Patch Collection,zenderal/whisper/coil_m.dds,other,DXT1,8192,4096,2.7,0.7,over 4K
+Pretty Enderal Armory,weapons/iron/kwgallowglass_em.dds,other,BC4,4096,2048,2.7,0.7,small prop
+Pretty Enderal Armory,weapons/staffofathousandwinters/staffofathousandwinters_em.dds,other,BC4,4096,2048,2.7,0.7,small prop
+Pretty Enderal Armory,weapons/staffofathousandwinters/staffofathousandwinters.dds,colour,DXT1,4096,2048,2.7,0.7,small prop
+Pretty Enderal Armory,billyro/donia/scabbard_n.dds,normal,raw32,1024,1024,2.7,0.7,uncompressed
+Pretty Enderal Armory,eawo/armor/keeper/priest/high mater/damnedsouls.dds,colour,raw32,256,256,2.0,0.1,uncompressed
+A Gentleman's Flintlock Armoury - Special Edition,powdermagepack/weapons/basicfp/shinybrass.dds,colour,raw24,1300,1300,3.2,1.4,uncompressed
+A Gentleman's Flintlock Armoury - Special Edition,powdermagepack/weapons/basicfp/darkbarrel.dds,colour,raw24,1260,1260,3.0,1.3,uncompressed
+A Gentleman's Flintlock Armoury - Special Edition,powdermagepack/weapons/basicfp/ivorystock.dds,colour,raw24,1024,1024,3.0,1.3,uncompressed
+A Gentleman's Flintlock Armoury - Special Edition,powdermagepack/weapons/basicfp/spottybrass.dds,colour,raw24,1024,1024,3.0,1.3,uncompressed
+Enderal Remastered Armory Part 1 - Standard Armory,armor_replacer/weapons/axeshine_e.dds,other,raw32,1536,1536,2.0,0.5,uncompressed
+Enderal Remastered Armory Part 1 - Standard Armory,armor_replacer/weapons/draugr_nord/draugrsword_s.dds,other,BC7,4096,2048,2.0,0.7,small prop
+Pretty Enderal Armory,weapons/toussaint/estoc_m.dds,other,DXT1,4096,2048,2.0,0.7,small prop
+Pretty Enderal Armory,weapons/toussaint/estoc_n.dds,normal,DXT1,4096,2048,2.0,0.7,small prop
+Pretty Enderal Armory,weapons/toussaint/halberdo_d.dds,colour,raw32,1024,1024,2.0,0.7,uncompressed
+Pretty Enderal Armory,weapons/toussaint/halberdo_m.dds,other,raw32,1024,1024,2.0,0.7,uncompressed
+Pretty Enderal Armory,weapons/toussaint/halberdo_n.dds,normal,raw32,1024,1024,2.0,0.7,uncompressed
+-Skyrim 202X 10.0.1 - Other PART 3,smim/clutter/common/rope01_n.dds,normal,DXT5,4096,2048,1.3,0.3,small prop

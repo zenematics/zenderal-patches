@@ -1,0 +1,17 @@
+FormKey: 000CD4:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_ReforgeBladestaff_Elven_To_Daedric
+Version2: 1
+Items:
+- Item:
+    Item: 000B96:Zenderal - Prophecy.esp
+    Count: 1
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    ItemOrList: 000B96:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+CreatedObject: 000CC7:Zenderal - Prophecy.esp
+WorkbenchKeyword: 088105:Skyrim.esm
+CreatedObjectCount: 1

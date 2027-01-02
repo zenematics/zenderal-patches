@@ -1,0 +1,10 @@
+FormKey: 000CCA:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_ArcaneBladestaffStalhrim1st
+ObjectBounds:
+  First: -6, -69, -2
+  Second: 6, 64, 2
+Model:
+  File: Weapons\Bladestaff\Stahlrim.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 50
+Unused: 0x000000

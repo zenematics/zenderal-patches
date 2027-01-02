@@ -109,7 +109,8 @@ List-wide traps that are not tied to one Zenderal patch.
   stock Enderal. Ore veins, campfires, stream ends and blue carpets: [`TextureSwapFixes`](../patches/TextureSwapFixes.md).
 - **Five 16,384 x 16,384 textures win in Ultra (2026-12-27, file headers):** Myrad Texture Upscaled's `myrad_d.dds`
   (341 MB), TomatoRim PBR's `mountainslab02.dds` and Skyrim 202X Complex Terrain Parallax's `rocktile01`, `rocktile02`,
-  `rockset` (170 MB each). Each takes about that much video memory while loaded. Not changed.
+  `rockset` (170 MB each). Each takes about that much video memory while loaded. Myrad went
+  to its official half-size version 2027-01-02 ([`texture-downsize.md`](texture-downsize.md)); the other four are unchanged.
 - **Loading screens showing an old screenshot of your character and an empty centre frame = po3's Photo
   Mode, not a renderer or UI mod.** **[verified in game 2026-10-11]** Photo Mode's `bLoadScreenPics`
   (default `1`) feeds every photo saved in Photo Mode (`overwrite/textures/photomode/screenshots/*.dds`)
@@ -202,7 +203,8 @@ List-wide traps that are not tied to one Zenderal patch.
   It defaults to on (`enableHiZCulling: true` in Bottled Shaders' defaults) and `Zenderal - Settings`' 
   `SKSE/Plugins/CommunityShaders/SettingsUser.json` had no `HiZ Occlusion Culling` section, so every player had it.
   That file now carries the section with `enableHiZCulling: false` (backup `E:/Zenderal-backups/2026-10-30-hiz-off/`).
-  Recheck after a Bottled Shaders update before turning it back on. **Since then** the file has `"HiZOcclusion": true`
+  **Back on since 2027-01-02** (v0.5.0, curator's decision, about +35% fps outside Ark:
+  [`PerformanceProfile`](../patches/PerformanceProfile.md)); watch for white objects. Before that: **Since then** the file has `"HiZOcclusion": true`
   under *Disable at Boot* instead of that section (the feature never loads); still so with 1.0.27 (2026-11-09). Found on the way: `SFO Complex Grass ENB`
   (complex-grass textures, colour in the top half and the normal map in the bottom, for ENB) under ordinary grass
   meshes that sample the whole texture; disabled in Ultra the same day, though it was not this bug.

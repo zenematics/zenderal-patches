@@ -6,12 +6,6 @@ Description:
 Name:
   TargetLanguage: English
   Value: 'Blade and Barrel'
-Conditions:
-- MutagenObjectType: ConditionFloat
-  Data:
-    MutagenObjectType: HasPerkConditionData
-    Perk: 000B12:Zenderal - Prophecy.esp
-  ComparisonValue: 1
 NumRanks: 1
 Playable: True
 Effects:

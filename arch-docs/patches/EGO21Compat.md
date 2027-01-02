@@ -8,10 +8,10 @@
 - **Ships:** `Zenderal - EGO 2.1 Compatibility.esp`
 - **Block:** none
 
-Enderal 2.1 moved the playable Half Arazealean/Qyranian to `013746`/`013748`; EGO still makes the old `033899`/`033898` playable (duplicate races). **Owns** all four RACEs: DS Unique Races' record on the new ones, minus Playable on the old. Must load after DS Unique Races. **Owns** the 4 EGO-won ARMAs that lost 2.1's races (`145879` Righteous Path boots, `14587A`, `0E35C7`, `14483D`; invisible on the player; `tools/00` scans the load order), and since 2026-11-01 the mod-defined ARMAs listing only the old races (Kata's Arcanist set and spellbooks, EAM; 16 since 2026-11-11: Pretty 2.1 lists both 2.1 races itself, so its 6 ARMAs and the 3 Pretty masters were dropped). EGO's 75 NPC / 1 FLST old-race refs not yet remapped. Generated. Unverified in game
+Enderal 2.1 moved the playable Half Arazealean/Qyranian to `013746`/`013748`; EGO still makes the old `033899`/`033898` playable (duplicate races). **Owns** all four RACEs: DS Unique Races' record on the new ones, minus Playable on the old. Must load after DS Unique Races. **Owns** the 4 EGO-won ARMAs that lost 2.1's races (`145879` Righteous Path boots, `14587A`, `0E35C7`, `14483D`; invisible on the player; `tools/00` scans the load order), and since 2026-11-01 the mod-defined ARMAs listing only the old races (Kata's Arcanist set and spellbooks, EAM; 16 since 2026-11-11: Pretty 2.1 lists both 2.1 races itself, so its 6 ARMAs and the 3 Pretty masters were dropped). EGO's 75 NPC / 1 FLST old-race refs not yet remapped. Since 2027-01-01 it also **owns** Sheer Cap `04DA23` and Whisperweed `034934`: eating one no longer paralyses the player (`tools/03`). Generated. Unverified in game
 
 - **Source:** `src/EGO21Compat/` (generated — run `tools/01-build-race-overrides.py` and
-  `tools/00-scan-arma-races.py` → `tools/02-build-armor-addons.py`; never hand-edit `Races/` or `ArmorAddons/`)
+  `tools/00-scan-arma-races.py` → `tools/02-build-armor-addons.py`; `tools/03-build-paralysis-ingredients.py`; never hand-edit `Races/`, `ArmorAddons/` or `Ingredients/`)
 - **Ships:** `Zenderal - EGO 2.1 Compatibility.esp` (ESL)
 - **FormID block:** none (overrides only)
 - **Status:** races done 2026-10-20, built and deployed; **unverified in game**. 4 armor addons done
@@ -159,3 +159,31 @@ EGO's) is superseded. Compiled clean; deployed to this mod's `Scripts/`, which s
 Unverified in game.
 
 **2026-11-11 (Pretty Enderal Armory 2.1):** Pretty 2.1 lists `013746`/`013748` on its own six addons (Common `000800`, Mages `000800`, Holy Order `000803`/`804`/`805`/`80F`), so `tools/02`'s `MOD_ADDONS` drops them (22 → 16 mod addons, 20 ARMA overrides in all) and the three Pretty masters are gone; the overrides would only have reverted Pretty 2.1's own records. Every other record unchanged (built plugin compared record by record). Redeployed to Patch Collection (the only live copy); `tools/00` reports 0 of 1,939 winning ARMAs missing a 2.1 race.
+
+## Eating Sheer Cap froze the player for good (2027-01-01)
+
+Discord reports (2026-11-02 and 2026-12-31): eating an ingredient whose effect is Paralyze, Sheer Cap for one, freezes
+the player permanently; only a reload helps.
+
+**What the records say.** EGO made `AlchParalysis 073F30` the FIRST effect of Sheer Cap (1 s) and Whisperweed (2 s; the
+winning copy is *Immersive Replacements*'). Eating applies the first effect, so these two are the only ones that
+paralyse when eaten; five more carry it later in the list. The effect itself is short, so the get-up is what fails.
+
+**The cause of the failed get-up is NOT confirmed.** Ruled out by reading:
+- `ZenAirborneGetUpFix` hooks `Character` only, not the player.
+- The get-up clip replacers (Super Fast Get Up, D13): `GetUpEnd` / `GetUpExit` are timed from the clip's end.
+- Immersive Interactions' ingredient grab + 1-in-3 cough: both events live in `mt_behavior`, and the live `0_Master`
+  graph only leaves `GetUpFromRagdoll` on `GetUpExit`.
+- Eating Animations and Sounds (its KID files tag ALCH only) and the peace weed script (pipe only).
+
+Not ruled out: Ultimate Animated Potions NG. Its equip hook's item filter was not decoded, so it may act on ingredients.
+
+Open lead: in `0_Master`, `Ragdoll` enters `FullyRagdoll` only while `i1stPerson == 0`; with 1 it goes to
+`Default_State`, where `GetUpBegin` has no listener. The original graph has the same condition. If first-person
+players freeze on OTHER paralysis too, start there, with Improved Camera.
+
+**Fix.** `tools/03` copies each winning record and adds `GetIsID Player == 0` to that first effect. The effect stays on
+the ingredient, so poisons are still brewed from it and still paralyse enemies. Paralysis from any other source (an
+enemy's poison or spell) is untouched and may still freeze the player. New master: EGO. Every other record is unchanged
+(round trip compared). Deployed to Patch Collection; backup in `E:/Zenderal-backups/2027-01-01-paralysis-ingredients`.
+Unverified in game, including whether eating still reveals the Paralyze effect.

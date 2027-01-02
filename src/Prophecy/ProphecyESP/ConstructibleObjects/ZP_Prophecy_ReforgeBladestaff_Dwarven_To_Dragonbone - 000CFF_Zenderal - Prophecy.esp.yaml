@@ -1,0 +1,17 @@
+FormKey: 000CFF:Zenderal - Prophecy.esp
+EditorID: ZP_Prophecy_ReforgeBladestaff_Dwarven_To_Dragonbone
+Version2: 1
+Items:
+- Item:
+    Item: 000CC1:Zenderal - Prophecy.esp
+    Count: 1
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    ItemOrList: 000CC1:Zenderal - Prophecy.esp
+  ComparisonValue: 1
+CreatedObject: 000CCD:Zenderal - Prophecy.esp
+WorkbenchKeyword: 088105:Skyrim.esm
+CreatedObjectCount: 1

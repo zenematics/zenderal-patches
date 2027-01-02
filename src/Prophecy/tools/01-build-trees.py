@@ -274,6 +274,12 @@ SORC_TUNE = {'000825:KittySpellPack02.esl': [('000817:KittySpellPack02.esl', 0, 
              '000828:KittySpellPack01.esl': [('000813:KittySpellPack01.esl', 0, SORC_MAG['OrbSap'])]}        # Drowning Orb
 EFFIGY_EVERY = 6.0   # Twin Effigies' chain lightning (curator 2026-10-29 "balance"): 3 s was 2 x 40 every 3 s for 30-60 s
 SORC = {'OrbDrain': 10, 'OrbRegen': 10, 'BurnSeconds': 20, 'CostMult': 0.5, 'RegenPerSecond': 10}
+ELEMENTAL_FIRE = 25     # Elemental Rounds' fire per hit (10 until 2027-01-01, curator: "Buff Elemental Rounds to 25 damage")
+# Elemental Rounds' armor strip (curator 2027-01-01 20:30: "a 50% armor strip / pen to the muskets once shot with an elemental
+# round"): ZenProphecyRage.dll 1.74.0 casts the sunder spell (write_elemental_sunder, ELEMENTAL_SUNDER_FIRST_ID) on every
+# musket hit with the talent owned; its effect rides ZP_CryoSunderEffect (the Cryo Grenade's armor cut: takes Armor of the
+# target's DamageResist for Seconds and gives exactly that back; a new hit replaces the running one)
+ELEMENTAL_SUNDER = {'Armor': 0.5, 'Seconds': 10}
 # Ricochet Rounds (2026-10-29): chance per pistol hit, the second target's search radius (units, ~feet)
 # The 50%-fever powers are shouts (curator 2026-11-05: "All the 50% arcane fever powers change to Shouts with 200s
 # cooldowns ... also do this for Seismic stomp with 150s timer"): no Arcane Fever, the shout's recovery time instead.
@@ -303,7 +309,12 @@ RICOCHET = {'Chance': 25, 'Range': 960, 'Feet': 45, 'Cooldown': 1.0,
 PISTOL = {'PointBlankRange': 256, 'PointBlankFeet': 12, 'PointBlankBonus': 0.5,
           'BladeBonus': 1.25, 'BladeSeconds': 3.0, 'CoupBonus': 1.0, 'CoupHealth': 0.25,
           'BladeReloadCooldown': 15,   # text only: the reload script's own BladeReloadCooldown is the real one
-          'FanSeconds': 6, 'FanSlow': 0.3, 'FanFever': 50}
+          'FanSeconds': 6, 'FanSlow': 0.3, 'FanFever': 50,
+          # the Marksman curve (curator 2027-01-01, "a scaling damage curve with pistols with the marksman stat"; Rage DLL
+          # 1.73.0): every pistol shot by the player does + MarksmanMax x (Marksman/100)^MarksmanPower of the shot's
+          # damage, talent or not - the shot is a flat enchantment magnitude that the skill never reached. 1.5: +6% at
+          # skill 15, +35% at 50, +100% at 100
+          'MarksmanMax': 1.0, 'MarksmanPower': 1.5}
 # The Hunt (2026-10-29): Goodberries spent per call; the wolves' summon lasts HUNT['Seconds'] - "until killed"
 HUNT = {'Berries': 5, 'Seconds': 100000}
 # The Aspects (curator 2026-12-26): a standing totem of the player's within Radius units of them, in combat, calls the
@@ -357,43 +368,64 @@ TREES = [
     ('faith5', 'Templar', 'Once every 90 seconds, dropping below 25% Health makes you immune to damage for 6 seconds, then heals you for 100 Health.', s('000849'), [], ['faith2', 'faith3']),
   ]),
   ('Firearms', 'Muskets, powder and lead.', [
-    ('gun1', 'Quick Reload', 'You reload muskets 30% faster.', '105F19:Skyrim.esm', [], []),
-    ('gun2', 'Elemental Rounds', 'Your musket hits deal 10 extra fire damage (your pistol shots too, once you know Hair Trigger).', None, [], ['gun1']),
-    ('gun3', 'Bleeding Shot', 'Your musket hits make living targets bleed for 50 damage over 5 seconds (your pistol shots too, once you know Hair Trigger).', None, [], ['gun1']),
-    # Ricochet Rounds (curator 2026-10-29): pistols, off Steady Aim (the root's stat talent), allocated last
-    # (FIREARMS_LATE_NODES). ZenProphecyRage.dll does the bounce (write_rage's 'ricochet')
-    ('gun6', 'Ricochet Rounds', f"Your pistol shots have a {RICOCHET['Chance']}% chance to ricochet off their target into another enemy up to {RICOCHET['Feet']} feet away, hitting it with the same shot.", None, [], ['gst1']),
+    # Two roots since 2027-01-01 (curator: "Players can choose to start on muskets or pistols"). The musket line is
+    # Elemental Rounds -> Quick Reload -> Run and Gun -> Bleeding Shot -> Hardened Nerves -> Deadeye (curator 20:30:
+    # "Elemental rounds > quick reload > Run and gun > Bleeding shot"); the pistol line
+    # Blade and Barrel -> Ricochet Rounds -> Hair Trigger -> Point Blank -> Coup de Grace -> Fan the Hammer. The stat
+    # talents are placed by hand (HAND_STATS) and Steady Aim joins the two roots (either unlocks it). The LIST ORDER is
+    # the woven order of 2026 and fixes every perk's FormID (saves hold them): never reorder it, only the parents.
+    ('gun1', 'Quick Reload', 'You reload muskets 30% faster.', '105F19:Skyrim.esm', [], ['gun2']),
+    ('gst1', 'Steady Aim', None, None, [], ['gun2', 'gun9']),
+    ('gst2', 'Powder Lungs', None, None, [], ['gun1']),
+    ('gun2', 'Elemental Rounds', f'Your musket hits deal {ELEMENTAL_FIRE} extra fire damage and strip half the target\'s armor for {ELEMENTAL_SUNDER["Seconds"]} seconds (the fire reaches your pistol shots too, once you know Hair Trigger).', None, [], []),   # the musket root (2027-01-01 20:30); the armor strip is ZenProphecyRage.dll 1.74.0's cast on the musket hit (ELEMENTAL_SUNDER)
+    ('gst3', 'Quick Breath', None, None, [], ['gun2']),
+    ('gun3', 'Bleeding Shot', 'Your musket hits make living targets bleed for 50 damage over 5 seconds (your pistol shots too, once you know Hair Trigger).', None, [], ['gun4']),
+    ('gst4', 'Leather Duster', None, None, [], ['gun3']),
+    # Ricochet Rounds (curator 2026-10-29): pistols, allocated last (FIREARMS_LATE_NODES). ZenProphecyRage.dll does the
+    # bounce (write_rage's 'ricochet'). Second on the pistol line since 2027-01-01
+    ('gun6', 'Ricochet Rounds', f"Your pistol shots have a {RICOCHET['Chance']}% chance to ricochet off their target into another enemy up to {RICOCHET['Feet']} feet away, hitting it with the same shot.", None, [], ['gun9']),
     # the pistol branch (curator 2026-11-01), allocated last (FIREARMS_LATE_NODES_2); Fan the Hammer is a second
     # capstone (EXTRA_CAPSTONES)
     ('gun7', 'Hair Trigger', f"Your pistol shots are another {RICOCHET['HairTriggerBonus']}% likelier to ricochet, and Elemental Rounds and Bleeding Shot work with your pistols too.", None, [], ['gun6']),
     ('gun8', 'Point Blank', f"Your pistol hits on an enemy within {PISTOL['PointBlankFeet']} feet deal {round(PISTOL['PointBlankBonus'] * 100)}% more damage and stagger it.", None, [], ['gun7']),
-    ('gun9', 'Blade and Barrel', f"A melee hit reloads your pistols at once (once every {PISTOL['BladeReloadCooldown']} seconds), and a pistol hit makes your next melee hit within {PISTOL['BladeSeconds']:g} seconds deal {round((PISTOL['BladeBonus'] - 1) * 100)}% more damage.", None, [], ['gun7']),
-    ('gun10', 'Coup de Grace', f"Your pistol hits deal double damage to enemies that are staggered, knocked down, bleeding out or below {round(PISTOL['CoupHealth'] * 100)}% Health.", None, [], ['gun8', 'gun9']),
+    ('gun9', 'Blade and Barrel', f"A melee hit reloads your pistols at once (once every {PISTOL['BladeReloadCooldown']} seconds), and a pistol hit makes your next melee hit within {PISTOL['BladeSeconds']:g} seconds deal {round((PISTOL['BladeBonus'] - 1) * 100)}% more damage.", None, [], []),   # the pistol root (2027-01-01)
+    ('gun10', 'Coup de Grace', f"Your pistol hits deal double damage to enemies that are staggered, knocked down, bleeding out or below {round(PISTOL['CoupHealth'] * 100)}% Health.", None, [], ['gun8']),
     ('gun11', 'Fan the Hammer', f'Grants the "Fan the Hammer" talent ({SHOUT_COOLDOWN} seconds cooldown): for {PISTOL["FanSeconds"]} seconds time slows around you, your pistols reload at once and every pistol hit ricochets into another enemy.', None, [], ['gun10']),
-    ('gun4', 'Run and Gun', 'You move at full speed while aiming a musket.', '058F63:Skyrim.esm', [], ['gun2', 'gun3']),
-    ('gun5', 'Deadeye', "A musket shot at a target you haven't shot in the last 10 seconds is a critical strike that deals triple critical damage, and its weapon enchantments are twice as strong.", o('0064C0'), [], ['gun4']),
+    ('gun4', 'Run and Gun', 'You move at full speed while aiming a musket.', '058F63:Skyrim.esm', [], ['gun1']),
+    ('gst5', 'Bandolier', None, None, [], ['gun4']),
+    ('gst6', 'Hardened Nerves', None, None, [], ['gun3']),
+    ('gun5', 'Deadeye', "A musket shot at a target you haven't shot in the last 10 seconds is a critical strike that deals triple critical damage, and its weapon enchantments are twice as strong.", o('0064C0'), [], ['gst6']),
   ]),
   ('Gadgets', 'Traps, smoke and clockwork.', [
     # The Gadget Battery (curator 2026-12-11, BATTERY): every gadget needs a full battery and spends its cost the moment
     # it is used; the battery recharges at once, from empty in BATTERY['RechargeSeconds'].
+    # Since 2027-01-01 (curator: "allow Utility Droid to be chosen as a 2nd node, make Tinkerer a side optional node")
+    # every branch hangs straight off Explosive Tripwire and the stat talents are placed by hand (HAND_STATS), in the
+    # woven order of 2026 so no perk's FormID moves: never reorder the list, only the parents.
     ('gad1', 'Explosive Tripwire', f'Grants the "Explosive Tripwire" power: set a tripwire in front of you that stays until something trips it ({BATTERY["MaxWires"]} at most; another replaces the oldest). When tripped, it snaps and knocks everyone it hits to the ground, and an enemy who trips it sets off an explosion that deals {MINES_DAMAGE_TEXT}. Your gadgets run on a Gadget Battery: the tripwire, Landmines and Cryo Grenade each take {BATTERY["Tripwire"][0]}% of it and work from {BATTERY["Tripwire"][0]}% charge; the rest need it full. The charge is spent the moment you use a gadget and starts coming back at once, from empty in {BATTERY["RechargeSeconds"] // 60} minutes. Every hit you land with lightning damage puts {LIGHTNING_HIT["PerHit"]}% back (channelled lightning {LIGHTNING_HIT["PerHit"]}% a second), and every enemy you kill with it another {LIGHTNING_KILL["PerKill"]}%.', o('0379AA'), [], []),
+    ('dst1', 'Tinkerer', None, None, [], ['gad1']),
+    ('dst2', 'Toolbelt', None, None, [], ['gad1']),
     ('gad2', 'Smokescreen', f'Grants the "Smokescreen" power: on a full Gadget Battery, create a 35-foot cloud of smoke for {BATTERY["Smokescreen"][1]} seconds and turn invisible for {SMOKE_INVISIBLE_SECONDS} seconds, for half the battery. Those inside the cloud are blinded and cannot see sneaking targets, and your sneak attacks against them deal 50% more damage.', o('037419'), [], ['gad1']),
+    ('dst3', 'Fume Mask', None, None, [], ['gad2']),
     # Chaff (curator 2026-10-26): a side talent off Smokescreen. No effect of its own - fix_smoke_blind lets the cloud's
     # blindness take automatons when the player has it. Allocated last (LATE_NODES), so no older ID moved.
     ('gad6', 'Chaff', 'Your Smokescreen cloud also blinds automatons: mechanical spiders, spheres and centurions inside it can no longer see you.', None, [], ['gad2']),
     # gad3 was Bear Traps (Ordinator 0306CB + Lockjaw 030C45). Utility Droid replaced it 2026-10-23; the seed and the
     # folded perk stay so the copy closure, and every ID after it, is unchanged. The perk itself is rewritten (DROID_NODE).
     ('gad3', 'Utility Droid', f'Grants the "Utility Droid" power: on a full Gadget Battery, throw out a mechanical spider that follows you, heals you, staggers enemies around it and now and then finds a Spare Part for you (at most one every 3 hours). It costs the whole battery and lasts {BATTERY["Droid"][1] // 60} minutes, then comes apart. Using the power again calls it back to you.', o('0306CB'), [o('030C45')], ['gad1']),
+    ('dst4', 'Riveted Plating', None, None, [], ['gad3']),
     # The droid's two talents (curator 2026-12-11): learn one or the other (RIVALS; Respec frees the choice). Allocated
     # after everything else (GADGETS_LATE_NODES_3, the battery block). Numbers = DROID_VARIANT, defined below
     ('gad8', 'Juggernaut Chassis', f'Your Utility Droid is built {TIMES[DROID_VARIANT["JuggernautScale"]]} as large, with {TIMES[DROID_VARIANT["JuggernautHealthMult"]]} the Health, {DROID_VARIANT["JuggernautArmor"]} more armor, {DROID_VARIANT["JuggernautResistShock"]}% resistance to lightning and a shock cloak that strikes nearby enemies in combat. In combat it also bursts in a Shock Nova every {DROID_VARIANT["NovaEvery"]} seconds while enemies are close, and hurls chain lightning at its foe every {DROID_VARIANT["ChainEvery"]} seconds, each dealing {DROID_VARIANT["ShockDamage"]} shock damage, and it heals you every {DROID_VARIANT["VariantHealInterval"]} seconds: a tank that holds the front line for you. You can learn only one of Juggernaut Chassis and Silent Mender.', None, [], ['gad3']),
     ('gad9', 'Silent Mender', f'Your Utility Droid never fights: it does not attack or stagger enemies, and they never detect it. It heals you {TIMES[DROID_VARIANT["SilentHealMult"]]} as much, every {DROID_VARIANT["VariantHealInterval"]} seconds. You can learn only one of Silent Mender and Juggernaut Chassis.', None, [], ['gad3']),
-    # Landmines and the Cryo Grenade (curator 2026-12-11), off Explosive Tripwire (via Tinkerer, like every branch: weave_stats wants
-    # the root's two children only); allocated in the mines block (GADGETS_LATE_NODES_4)
-    ('gad10', 'Landmines', f'Grants the "Landmines" power: for {BATTERY["Mines"][0]}% of the Gadget Battery, throw a landmine wherever you aim ({MINES["MaxMines"]} laid at most; another replaces the oldest). An enemy that comes within {FEET(MINES["TriggerRadius"])} feet of one sets it off: a blast that deals {MINES_DAMAGE_TEXT}, makes everyone caught in it bleed, and throws enemies no higher than your level off their feet. Everyone caught loses {SUNDER["MineMagicResist"]}% Magic Resistance for {SUNDER["MineSeconds"]} seconds.', None, [], ['dst1']),   # off Tripwire through Tinkerer, the woven W1, as Smokescreen and the droid are
-    ('gad11', 'Cryo Grenade', f'Grants the "Cryo Grenade" power: for {BATTERY["Cryo"][0]}% of the Gadget Battery, throw a grenade of frost that primes your enemies for what follows: everyone it touches loses {CRYO_SUNDER_TEXT}. Lesser enemies, those no higher than your level and never bosses or unique enemies, also freeze solid for {CRYO["FreezeSeconds"]} seconds, and your next hit on a frozen enemy shatters it. The frost itself deals only {CRYO["FrostDamage"]} damage.', None, [], ['dst1']),   # off Tripwire through Tinkerer
+    # Landmines and the Cryo Grenade (curator 2026-12-11), off Explosive Tripwire (straight since 2027-01-01; through Tinkerer
+    # before); allocated in the mines block (GADGETS_LATE_NODES_4)
+    ('gad10', 'Landmines', f'Grants the "Landmines" power: for {BATTERY["Mines"][0]}% of the Gadget Battery, throw a landmine wherever you aim ({MINES["MaxMines"]} laid at most; another replaces the oldest). An enemy that comes within {FEET(MINES["TriggerRadius"])} feet of one sets it off: a blast that deals {MINES_DAMAGE_TEXT}, makes everyone caught in it bleed, and throws enemies no higher than your level off their feet. Everyone caught loses {SUNDER["MineMagicResist"]}% Magic Resistance for {SUNDER["MineSeconds"]} seconds.', None, [], ['gad1']),
+    ('gad11', 'Cryo Grenade', f'Grants the "Cryo Grenade" power: for {BATTERY["Cryo"][0]}% of the Gadget Battery, throw a grenade of frost that primes your enemies for what follows: everyone it touches loses {CRYO_SUNDER_TEXT}. Lesser enemies, those no higher than your level and never bosses or unique enemies, also freeze solid for {CRYO["FreezeSeconds"]} seconds, and your next hit on a frozen enemy shatters it. The frost itself deals only {CRYO["FrostDamage"]} damage.', None, [], ['gad1']),
     ('gad4', 'Clockwork Turret', f'Grants the "Clockwork Turret" power: on a full Gadget Battery, deploy a Clockwork Turret for {BATTERY["Turret"][1]} seconds, for the whole battery. It turns and fires at your target, or the nearest enemy in combat, dealing damage equal to 30% of your Handicraft skill.', o('056C92'), [], ['gad2', 'gad3']),
-    ('gad5', 'Overclock', 'Your Clockwork Turret power deploys two turrets side by side, and they fire 2% faster with every shot, up to 200%.', None, [o('056C9F'), o('056CA7')], ['gad4']),
+    ('dst5', 'Insulated Gloves', None, None, [], ['gad4']),
+    ('dst6', 'Steady Hands', None, None, [], ['gad4']),
+    ('gad5', 'Overclock', 'Your Clockwork Turret power deploys two turrets side by side, and they fire 2% faster with every shot, up to 200%.', None, [o('056C9F'), o('056CA7')], ['dst6']),
     # Centurion Armor (2026-11-13): a second capstone off Overclock (EXTRA_CAPSTONES), allocated after everything
     # else (GADGETS_LATE_NODES_2) so no older ID moved. The battery (2026-12-11) replaced its 3-minute ride, cooldown
     # and rebuild cost
@@ -641,14 +673,8 @@ STAT_NODES = {
               [('fst2', 'Inner Light', 'mana', 25, 'faith1'), ('fst3', 'Blessed Vigour', 'health', 25, 'faith2'),
                ('fst4', 'Mending Grace', 'healrate', 25, 'faith3'), ('fst5', 'Serenity', 'manarate', 10, 'faith5')],
               ('fst6', 'Warding Faith', 'resmagic', 10)),
-    'Firearms': (('gst1', 'Steady Aim', 'archery', 10),
-              [('gst2', 'Powder Lungs', 'stamina', 25, 'gun1'), ('gst3', 'Quick Breath', 'staminarate', 25, 'gun2'),
-               ('gst4', 'Leather Duster', 'armor', 40, 'gun3'), ('gst5', 'Bandolier', 'carry', 25, 'gun4')],
-              ('gst6', 'Hardened Nerves', 'health', 25)),
-    'Gadgets': (('dst1', 'Tinkerer', 'handicraft', 10),
-              [('dst2', 'Toolbelt', 'carry', 30, 'gad1'), ('dst3', 'Fume Mask', 'respoison', 15, 'gad2'),
-               ('dst4', 'Riveted Plating', 'armor', 40, 'gad3'), ('dst5', 'Insulated Gloves', 'resshock', 15, 'gad4')],
-              ('dst6', 'Steady Hands', 'stamina', 25)),
+    # Firearms' and Gadgets' stat talents moved to HAND_STATS on 2027-01-01 (two roots / Tinkerer as a side talent); their
+    # perk IDs are unchanged because TREES keeps them in the woven order
     # Shadow's (2026-10-27): Mana and stealth (curator)
     'Shadow': (('sst1', 'Silent Step', 'sneak', 10),
               [('sst2', 'Dark Reservoir', 'mana', 25, 'shd1'), ('sst3', 'Soul Siphon', 'manarate', 10, 'shd2'),
@@ -678,8 +704,13 @@ HAND_STATS = {'Druidic': {'vst1': ('manarate', 10), 'vst2': ('armor', 40), 'vst3
               'Sorcery': {'cst1': ('elementalism', 10), 'cst2': ('mana', 75), 'cst3': ('resfire', 15),   # Mana Font 25 -> 75 (curator 2026-10-28)
                            'cst4': ('resfrost', 15), 'cst5': ('resshock', 15), 'cst6': ('manarate', 10)},
               'Rage': {'yst1': ('health', 25), 'yst2': ('stamina', 25), 'yst3': ('melee', 10),
-                       'yst4': ('armor', 40), 'yst5': ('healrate', 25), 'yst6': ('staminarate', 25)}}
-HAND_W2 = {'vst6', 'yst6'}            # Sorcery's cst6 is a plain stat talent since 2026-12-11: its three capstones are EXTRA_CAPSTONES
+                       'yst4': ('armor', 40), 'yst5': ('healrate', 25), 'yst6': ('staminarate', 25)},
+              # 2027-01-01: Firearms (two roots) and Gadgets (Tinkerer a side talent) - the 2026 woven talents, now by hand
+              'Firearms': {'gst1': ('archery', 10), 'gst2': ('stamina', 25), 'gst3': ('staminarate', 25),
+                           'gst4': ('armor', 40), 'gst5': ('carry', 25), 'gst6': ('health', 25)},
+              'Gadgets': {'dst1': ('handicraft', 10), 'dst2': ('carry', 30), 'dst3': ('respoison', 15),
+                          'dst4': ('armor', 40), 'dst5': ('resshock', 15), 'dst6': ('stamina', 25)}}
+HAND_W2 = {'vst6', 'yst6', 'gst6', 'dst6'}            # Sorcery's cst6 is a plain stat talent since 2026-12-11: its three capstones are EXTRA_CAPSTONES
 STAT_FIRST_ID = 0x9C4
 FAITH_CAPSTONE = {'Faith': 'faith4', 'Gadgets': 'gad5', 'Shadow': 'shd5', 'Necromancy': 'nec5'}   # Necromancy: Bone Armour stays before Legion of the Damned, not before whichever Occult node is last (bug found 2026-12-31 21:00: Bone Armour had slid in front of The Long Night / Soulfed Mind)   # Gadgets: Overclock stays the woven capstone; Centurion Armor (gad7, last in the list) is the extra one     # the 2026-10-25 rework: Templar (faith5) is the merge talent now
 CAPSTONE_LEVEL = 30
@@ -1556,7 +1587,7 @@ Priority: 128
     write_unsold_tomes(write)
     write_dragons_breath(dragon, write, sharp, arc)
     write_pistols(pistol, nodeperk, write, glory)
-    write_rage(rage, nodeperk, write, dragon, flowchain, pistol, droid['stg'], arc, sorc, cent)
+    write_rage(rage, nodeperk, write, dragon, flowchain, pistol, droid['stg'], arc, sorc, cent, (glory['bleedspell'], glory['bleedme']))
     write_occult(write, nodeperk)                     # before convert_powers_to_shouts: its powers become the Occult shouts
     shout_grants = convert_powers_to_shouts(shouts, nodeperk, write, {'faith4': newid[htm('000829')]})
     shouts['dru15'] = {'word': aspect('moonword'), 'shout': aspect('moonshout'), 'cdspell': aspect('mooncd'), 'cdme': aspect('mooncdme')}
@@ -1576,6 +1607,8 @@ Priority: 128
     copy_holy_assets(hidx, hcopy)
     copy_centurion_assets()
     write_bladestaff(write, nodeperk)                 # before the menu: the staff is the root's gift (GIFTS)
+    write_bladestaff_models(write)                    # the other ten looks + the forge recipes between them (2027-01-01)
+    write_elemental_sunder(write)                     # Elemental Rounds' armor strip (2027-01-01 20:30)
     write_menu(nodes, nodeperk, write, {'nec2': nec['effspell'],      # spells: AddPerk would not teach them
                                         'faith1': newid[htm('000826')], 'faith4': newid[htm('000829')],
                                         **SHADOW_GRANTS, 'shd7': shadow['dspell'], **DRUID_GRANTS, 'dru1': druid['craftspell'],
@@ -2028,9 +2061,11 @@ def write_gunhit(gunhit, newid, nodeperk, write, deadeye, bleedsnd, arc, late, g
                           "Name:\n  TargetLanguage: English\n  Value: Bleeding Shot\nFlags:\n- NoMagnitude\n- NoArea\n- HideInUI\n- Painless\n"
                           "Archetype:\n  MutagenObjectType: MagicEffectArchetype\n  Type: Script\nCastType: FireAndForget\nTargetType: Touch\n"
                           "DualCastScale: 1\nCastingSoundLevel: Silent\nSounds: []\nDescription:\n  TargetLanguage: English\n  Value: ''\n")
-    body = f"- BaseEffect: {extra['bleedrelay']}\n  Data:\n    Duration: 1\n" + gate(nodeperk['gun3']) + MUSKET_IN_HAND + body
+    # 2027-01-01 (curator: "Bleeding shot doesn't apply its Damage over time" - the relay never showed in game): the relay
+    # effect leaves the hit spell; ZenProphecyRage.dll 1.73.0 casts the bleed spell itself on the musket hit event (JSON
+    # 'muskets', write_rage). The relay MGEF record stays written (its ID is spent), unused.
     be = glory['bleedme']       # the bleed now running on the target: Seismic Stomp's (the proc sound's "not while one runs")
-    body += (f'- BaseEffect: {FIRE_ENCH}\n  Data:\n    Magnitude: 10\n    Duration: 0\n' + gate(nodeperk['gun2']) + MUSKET_IN_HAND)
+    body += (f'- BaseEffect: {FIRE_ENCH}\n  Data:\n    Magnitude: {ELEMENTAL_FIRE}\n    Duration: 0\n' + gate(nodeperk['gun2']) + MUSKET_IN_HAND)
     # Deadeye shares this spell (2026-10-23). ApplyCombatHitSpell applies one spell per hit and owning Deadeye means
     # owning both gun perks, so Ordinator's own Deadeye hit spell competed with this one. Its other 11 effects are all
     # gated on ZP_Prophecy_Never; only Snipe Blocker + Snipe (in Ordinator's order) carry over.
@@ -5713,7 +5748,7 @@ Effects:
   Conditions:
 {gate(nodeperk['gun3'])}- BaseEffect: {p['pistolfire']}
   Data:
-    Magnitude: 10
+    Magnitude: {ELEMENTAL_FIRE}
     Duration: 0
   Conditions:
 {gate(nodeperk['gun2'])}""")
@@ -5940,7 +5975,7 @@ Effects:
 """)
 
 
-def write_rage(r, nodeperk, write, dragon, flowchain, pistol, stagger, arc, sorc, cent):
+def write_rage(r, nodeperk, write, dragon, flowchain, pistol, stagger, arc, sorc, cent, bleed):
     for k in ARSENAL_ART_RECORDS:
         edid, model = ARSENAL_ARTS[k]
         write('ArtObjects', f"FormKey: {arc[k]}\nEditorID: {edid}\nFormVersion: 44\nObjectBounds:\n  First: -8, -8, -8\n"
@@ -6024,7 +6059,16 @@ Description:
                     'fanEffect': hexid(pistol['fanme']),
                     'pointBlankRange': PISTOL['PointBlankRange'], 'pointBlankBonus': PISTOL['PointBlankBonus'],
                     'coupBonus': PISTOL['CoupBonus'], 'coupHealth': PISTOL['CoupHealth'],
-                    'bladeSeconds': PISTOL['BladeSeconds']},
+                    'bladeSeconds': PISTOL['BladeSeconds'],
+                    # 1.73.0 (2027-01-01): the Marksman curve on every pistol shot; the bleed effect, read back for the log
+                    'marksmanMax': PISTOL['MarksmanMax'], 'marksmanPower': PISTOL['MarksmanPower'],
+                    'bleedEffect': hexid(bleed[1])},
+        # muskets (DLL 1.73.0, 2027-01-01): Bleeding Shot's bleed cast on the musket hit event (the gun hit spell's Papyrus
+        # relay never showed in game); Elemental Rounds is only logged with each hit
+        'muskets': {'bleedingShot': hexid(nodeperk['gun3']), 'elementalRounds': hexid(nodeperk['gun2']),
+                    'bleedSpell': hexid(bleed[0]),
+                    # 1.74.0 (20:30): Elemental Rounds' armor strip, cast on the musket hit with the talent owned
+                    'sunderSpell': f'{ELEMENTAL_SUNDER_FIRST_ID + 1:06X}'},
         # Arcane Arsenal's elemental arrows (2026-11-02): the chosen element's art (global 1-3: fire, frost, lightning)
         # on the arrowhead while a bow's arrow is nocked (BowAttached/BowDrawn) and on the player's arrows in flight
         'arsenal': {'perk': hexid(nodeperk['arc1']), 'global': hexid(arc['arglob']),
@@ -6618,7 +6662,29 @@ def occult_ready(nid):
 
 
 OCCULT_NODES_2_FIRST_ID = OCCULT_READY_FIRST_ID + len(OCCULT_SHOUTS)                     # 0xCB0: occ11, occ12, ost1-4 (perks)
-OCCULT_STATAB_FIRST_ID = OCCULT_NODES_2_FIRST_ID + len(OCCULT_NODES_2)                   # 0xCB6: the four stat abilities; next free 0xCBA
+OCCULT_STATAB_FIRST_ID = OCCULT_NODES_2_FIRST_ID + len(OCCULT_NODES_2)                   # 0xCB6: the four stat abilities
+# 2027-01-01 (curator: "lets allow user to reforge their wand and Bladestaff to the other models at a blacksmith forge"): the
+# Arcane Bladestaff in each of Shepiao's eleven Bladestaff of Skyrim meshes (the mod is ticked; its plugin never loads). One
+# STAT (first person) + one WEAP per extra material, copies of 0xB9C/0xB96 with the mesh, name and material keyword swapped
+# (Nordic/Stalhrim/Dragonbone carry no material keyword: theirs live in the empty DLC stubs), and a forge recipe (COBJ at
+# CraftingSmithingForge 088105) for every ordered pair: eats one staff, gives the other, shown only while the eaten one is
+# carried. Free: the staff is worth 0 gold and only a Sorcery root owner has one. The original 0xB96 stays the Elven look.
+BLADESTAFF_MODELS = (('Iron', 'Iron.nif', '01E718'), ('Steel', 'Steel.nif', '01E719'), ('Orcish', 'Orcish.nif', '01E71C'),
+                     ('Dwarven', 'Dwarven.nif', '01E71A'), ('Glass', 'Glass.nif', '01E71D'), ('Ebony', 'Ebony.nif', '01E71E'),
+                     ('Daedric', 'Daedric.nif', '01E71F'), ('Nordic', 'Nordic.nif', None), ('Stalhrim', 'Stahlrim.nif', None),
+                     ('Dragonbone', 'Dragonbone.nif', None))
+BLADESTAFF_MODELS_FIRST_ID = OCCULT_STATAB_FIRST_ID + 4                                   # 0xCBA: STAT, WEAP per model -> 0xCBA-0xCCD
+BLADESTAFF_REFORGE_FIRST_ID = BLADESTAFF_MODELS_FIRST_ID + 2 * len(BLADESTAFF_MODELS)       # 0xCCE: 11 x 10 recipes -> 0xCCE-0xD3B
+ELEMENTAL_SUNDER_FIRST_ID = BLADESTAFF_REFORGE_FIRST_ID + (len(BLADESTAFF_MODELS) + 1) * len(BLADESTAFF_MODELS)   # 0xD3C: MGEF, 0xD3D: spell; next free 0xD3E
+assert ELEMENTAL_SUNDER_FIRST_ID == 0xD3C, hex(ELEMENTAL_SUNDER_FIRST_ID)
+
+
+def bladestaff_model(i, kind):
+    return f'{BLADESTAFF_MODELS_FIRST_ID + 2 * i + ("stat", "weap").index(kind):06X}:{MOD}'
+
+
+def bladestaff_reforge(n):
+    return f'{BLADESTAFF_REFORGE_FIRST_ID + n:06X}:{MOD}'
 BLADESTAFF_NODES_3_FIRST_ID = BLADESTAFF_SPELLS_FIRST_ID + len(BLADESTAFF_SPELLS)         # 0xBC6
 # the storm line's summon slot (curator 2026-12-11: "the twin effigies summon for the shock attunement breaks it, change it back
 # to a storm atronach"): Enderal has no storm atronach summon, but its Soil Elemental IS the storm atronach (AtronachStormRace,
@@ -7680,7 +7746,7 @@ Keywords:
 Description:
   TargetLanguage: English
   Value: A sigil stone of black glass. Worn, it floats over your open left hand and answers every cast with the souls it keeps.
-Value: 900
+Value: 0
 Weight: 1
 """)
     write('Spells', f"""FormKey: {orb_worn('spell')}
@@ -7874,7 +7940,7 @@ ObjectBounds:
   Second: {BLADESTAFF_BOUNDS[1]}
 Name:
   TargetLanguage: English
-  Value: Arcane Bladestaff
+  Value: Arcane Bladestaff (Elven)
 Model:
   File: {BLADESTAFF_MESH}
   Data: 0x020000000000000000000000
@@ -7896,7 +7962,7 @@ AttackFailSound: 0E4CAC:Skyrim.esm
 EquipSound: 0E4F10:Skyrim.esm
 UnequipSound: 0E4F11:Skyrim.esm
 BasicStats:
-  Value: 600
+  Value: 0
   Weight: 10
   Damage: {BLADESTAFF_DAMAGE}
 Data:
@@ -8042,6 +8108,169 @@ def xyn_without_strips(data, key):
                     gone += 1
     assert gone == len(XYN_DETACH), (key, gone)
     return n.tobytes()
+
+
+def write_elemental_sunder(write):
+    """Elemental Rounds' armor strip (2027-01-01 20:30): a script effect on ZP_CryoSunderEffect (ArmorFraction =
+    ELEMENTAL_SUNDER['Armor']) and the TargetActor spell the Rage DLL casts on the musket hit (JSON muskets.sunderSpell)."""
+    me, sp = f'{ELEMENTAL_SUNDER_FIRST_ID:06X}:{MOD}', f'{ELEMENTAL_SUNDER_FIRST_ID + 1:06X}:{MOD}'
+    write('MagicEffects', f"""FormKey: {me}
+EditorID: ZP_Prophecy_ElementalRounds_Sunder
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ZP_CryoSunderEffect
+    Properties:
+    - MutagenObjectType: ScriptFloatProperty
+      Name: ArmorFraction
+      Data: {ELEMENTAL_SUNDER['Armor']}
+Name:
+  TargetLanguage: English
+  Value: Armor Stripped
+MenuDisplayObject: 0435A5:Skyrim.esm
+Flags:
+- Hostile
+- Detrimental
+- NoMagnitude
+- NoArea
+- Painless
+- HideInUI
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+TargetType: TargetActor
+DualCastScale: 1
+CastingSoundLevel: Silent
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: Armor halved for <dur> seconds.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsHostileToActorConditionData
+    TargetNpc: 000014:Skyrim.esm
+  ComparisonValue: 1
+""")
+    write('Spells', f"""FormKey: {sp}
+EditorID: ZP_Prophecy_ElementalRounds_SunderSpell
+Name:
+  TargetLanguage: English
+  Value: Elemental Rounds
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- NoAbsorbOrReflect
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: {me}
+  Data:
+    Duration: {ELEMENTAL_SUNDER['Seconds']}
+""")
+    print(f"Elemental Rounds sunder: effect 0x{ELEMENTAL_SUNDER_FIRST_ID:03X} + spell 0x{ELEMENTAL_SUNDER_FIRST_ID + 1:03X}, armor x{1 - ELEMENTAL_SUNDER['Armor']:g} for {ELEMENTAL_SUNDER['Seconds']} s; next free 0x{ELEMENTAL_SUNDER_FIRST_ID + 2:03X}")
+    return sp
+
+
+def write_bladestaff_models(write):
+    """The reforge set: every other material's staff + the forge recipes between all eleven (2027-01-01)."""
+    b = {k: bladestaff(k) for k in BLADESTAFF}
+    staffs = [('Elven', b['weap'])]
+    for i, (mat, nif, matkw) in enumerate(BLADESTAFF_MODELS):
+        stat, weap = bladestaff_model(i, 'stat'), bladestaff_model(i, 'weap')
+        mesh = 'Weapons' + chr(92) + 'Bladestaff' + chr(92) + nif
+        write('Statics', f"""FormKey: {stat}
+EditorID: ZP_Prophecy_ArcaneBladestaff{mat}1st
+ObjectBounds:
+  First: {BLADESTAFF_BOUNDS[0]}
+  Second: {BLADESTAFF_BOUNDS[1]}
+Model:
+  File: {mesh}
+  Data: 0x020000000000000000000000
+MaxAngle: 50
+Unused: 0x000000
+""")
+        kws = ([f'- {matkw}:Skyrim.esm'] if matkw else []) + ['- 06D930:Skyrim.esm', '- 08F958:Skyrim.esm', '- 06727B:Skyrim.esm', f"- {b['kw']}"]
+        write('Weapons', f"""FormKey: {weap}
+EditorID: ZP_Prophecy_ArcaneBladestaff{mat}
+ObjectBounds:
+  First: {BLADESTAFF_BOUNDS[0]}
+  Second: {BLADESTAFF_BOUNDS[1]}
+Name:
+  TargetLanguage: English
+  Value: Arcane Bladestaff ({mat})
+Model:
+  File: {mesh}
+  Data: 0x020000000000000000000000
+EquipmentType: 013F45:Skyrim.esm
+BlockBashImpact: 0193C7:Skyrim.esm
+AlternateBlockMaterial: 0E64A9:Skyrim.esm
+Keywords:
+{chr(10).join(kws)}
+Description:
+  TargetLanguage: English
+  Value: A sorcerer's staff, reforged in {mat.lower()}. Its blows carry the element it is attuned to.
+ImpactDataSet: 0E4CB0:Skyrim.esm
+FirstPersonModel: {stat}
+AttackFailSound: 0E4CAC:Skyrim.esm
+EquipSound: 0E4F10:Skyrim.esm
+UnequipSound: 0E4F11:Skyrim.esm
+BasicStats:
+  Value: 0
+  Weight: 10
+  Damage: {BLADESTAFF_DAMAGE}
+Data:
+  AnimationType: TwoHandAxe
+  Unused: 0x000000
+  Speed: 0.8
+  Reach: 1.3
+  NumProjectiles: 1
+  AnimationAttackMult: 1
+  Unknown2: 1069547520
+  RumbleLeftMotorStrength: 0.5
+  RumbleRightMotorStrength: 1
+  RumbleDuration: 0.33
+  Unknown3: 0x000000000000000000000000
+  Skill: TwoHanded
+  Stagger: 1
+Critical:
+  Damage: 3
+  PercentMult: 1
+  Flags:
+  - OnDeath
+  Unused2: 0x000000
+DetectionSoundLevel: Loud
+""")
+        staffs.append((mat, weap))
+    n = 0
+    for smat, src in staffs:
+        for dmat, dst in staffs:
+            if src == dst:
+                continue
+            write('ConstructibleObjects', f"""FormKey: {bladestaff_reforge(n)}
+EditorID: ZP_Prophecy_ReforgeBladestaff_{smat}_To_{dmat}
+Version2: 1
+Items:
+- Item:
+    Item: {src}
+    Count: 1
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    ItemOrList: {src}
+  ComparisonValue: 1
+CreatedObject: {dst}
+WorkbenchKeyword: 088105:Skyrim.esm
+CreatedObjectCount: 1
+""")
+            n += 1
+    assert n == len(staffs) * (len(staffs) - 1) == 110, n
+    print(f'Arcane Bladestaff reforging: {len(BLADESTAFF_MODELS)} extra models 0x{BLADESTAFF_MODELS_FIRST_ID:03X}+, {n} forge recipes 0x{BLADESTAFF_REFORGE_FIRST_ID:03X}-0x{BLADESTAFF_REFORGE_FIRST_ID + n - 1:03X}')
 
 
 def write_bladestaff_dodge(write):

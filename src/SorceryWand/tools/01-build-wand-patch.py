@@ -74,6 +74,7 @@ SLOW = (50, 8)                   # Glacius / Glacius Maxima: percent off SpeedMu
 FREEZE_CHANCE_EFFECT = '00080F'
 FREEZE_SPELL = '000810'
 COMBO_GLOBAL = '000812'          # GLOB ZSW_FirstPersonComboStep (0x811 = ZP_Wand_Freeze MGEF)
+REFORGE_FIRST_ID = 0x813         # 56 COBJs ZSW_Reforge_* (2027-01-01) -> 0x813-0x84A; next free 0x84B
 FREEZE_EFFECT = '000811'
 FREEZE_CHANCE = 25
 FREEZE_SECONDS = 4
@@ -244,14 +245,33 @@ def build_esp():
         '  - Master: Enderal - Forgotten Stories.esm', '    FileSize: 0', f'  - Master: {DOVA}', '    FileSize: 0', '  INTV: 1', '']))
     write('', 'spriggit-meta.json', json.dumps({'PackageName': 'Spriggit.Yaml.Skyrim', 'Version': '0.40.0', 'Release': 'EnderalSE', 'ModKey': PLUGIN}, indent=2) + '\n')
     n = 0
-    # 1. the eight wands: no script, 5 damage
+    wands = []
+    # 1. the eight wands: no script, 5 damage, no gold value
     for fid in ('000894', '00089C', '00089D', '00089E', '00089F', '0008A0', '0008A1', '0008A2'):
         name, t = ref('Weapons', fid)
         t = strip_vmad(t)
         t = sub(t, r'^  Damage: 10(?=\r?$)', f'  Damage: {WAND_DAMAGE}')
+        t = sub(t, r'^  Value: 290(?=\r?$)', '  Value: 0')   # worthless: a respec hands the wand back, so refund-and-sell must earn nothing (curator 2027-01-01)
         t = sub(t, r'^EquipmentType: 013F45:Skyrim\.esm(?=\r?$)', 'EquipmentType: 013F42:Skyrim.esm')   # BothHands -> RightHand: a spell in the left hand (curator 22:40)
         assert f'- {WAND_KEYWORD}:{DOVA}' in t
         write('Weapons', name, t); n += 1
+        wands.append((re.search(r'^EditorID: (\S+)', t, re.M).group(1).lstrip('0_'), fid))
+    # 1b. reforging (curator 2027-01-01: "allow user to reforge their wand and Bladestaff to the other models at a blacksmith
+    # forge"): a forge recipe (CraftingSmithingForge 088105) for every ordered pair of the eight: eats one wand, gives the other,
+    # shown only while the eaten one is carried. Free: the wands are worth 0 gold and only a Sorcerer's Wand owner has one.
+    r = 0
+    for sname, src in wands:
+        for dname, dst in wands:
+            if src == dst:
+                continue
+            fid = f'{REFORGE_FIRST_ID + r:06X}'
+            write('ConstructibleObjects', f'ZSW_Reforge_{sname}_To_{dname} - {fid}_{PLUGIN}.yaml', '\n'.join([
+                f'FormKey: {fid}:{PLUGIN}', f'EditorID: ZSW_Reforge_{sname}_To_{dname}', 'Version2: 1', 'Items:', '- Item:', f'    Item: {src}:{DOVA}', '    Count: 1',
+                'Conditions:', '- MutagenObjectType: ConditionFloat', '  CompareOperator: GreaterThanOrEqualTo', '  Data:',
+                '    MutagenObjectType: GetItemCountConditionData', f'    ItemOrList: {src}:{DOVA}', '  ComparisonValue: 1',
+                f'CreatedObject: {dst}:{DOVA}', f'WorkbenchKeyword: 088105:{SKY}', 'CreatedObjectCount: 1', '']))
+            r += 1; n += 1
+    assert r == 56, r
     # 2. the slows
     name, t = ref('Spells', '00080A')   # Glacius
     t = sub(t, rf'- BaseEffect: 00080D:{re.escape(DOVA)}\r?\n  Data:\r?\n    Duration: 3', f'- BaseEffect: {SLOW_EFFECT}:{PLUGIN}\n  Data:\n    Magnitude: {SLOW[0]}\n    Duration: {SLOW[1]}', flags=0)

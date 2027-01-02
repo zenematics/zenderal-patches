@@ -5,7 +5,7 @@ ObjectBounds:
   Second: 6, 64, 2
 Name:
   TargetLanguage: English
-  Value: Arcane Bladestaff
+  Value: Arcane Bladestaff (Elven)
 Model:
   File: Weapons\Bladestaff\Elven.nif
   Data: 0x020000000000000000000000
@@ -27,7 +27,7 @@ AttackFailSound: 0E4CAC:Skyrim.esm
 EquipSound: 0E4F10:Skyrim.esm
 UnequipSound: 0E4F11:Skyrim.esm
 BasicStats:
-  Value: 600
+  Value: 0
   Weight: 10
   Damage: 5
 Data:

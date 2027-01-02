@@ -80,19 +80,26 @@ SHAPES = {
         'yscale': 1.4,                                   # a rifle is long and thin: give the stock room
         # one straight top line butt -> wrist -> lock -> breech -> barrel -> muzzle; hammer, trigger, butt plate
         # and ramrod are the short strokes off it
-        'labels_above': ['gst3', 'gst6', 'gun5'],
-        'nodes': {'gun1': (-4.0, 0.3), 'gst2': (-4.0, -0.75), 'gst1': (-2.6, 0.3),
-                  'gun2': (-1.2, 0.4), 'gst3': (-1.75, 1.15), 'gun3': (-1.0, -0.4), 'gst4': (-0.5, -1.15),
-                  'gun4': (0.3, 0.42), 'gst5': (2.6, -0.25), 'gst6': (2.0, 0.45), 'gun5': (4.0, 0.45),   # opened up 2026-10-27
-                  'gun6': (-2.6, -0.75),                 # Ricochet Rounds (2026-10-29), under Steady Aim
-                  # the pistol branch (2026-11-01): a diamond hanging from Ricochet Rounds, Fan the Hammer at its foot
-                  'gun7': (-1.6, -1.6), 'gun8': (-0.2, -1.95), 'gun9': (0.6, -1.25),
-                  'gun10': (1.4, -1.95), 'gun11': (2.8, -1.6)},
+        'labels_above': ['gst3', 'gst2', 'gst6', 'gun5'],
+        # Two roots since 2027-01-01 (curator: start on muskets or pistols). The musket line is the top stroke, butt to
+        # muzzle: Elemental Rounds -> Quick Reload -> Run and Gun -> Bleeding Shot -> Hardened Nerves -> Deadeye (20:30
+        # order), with the stock's comb (Quick Breath), the hammer (Powder Lungs), the trigger (Bandolier) and the ramrod
+        # (Leather Duster) off it. The pistol line
+        # is the lower stroke - the sling under the stock and barrel: Blade and Barrel -> Ricochet Rounds -> Hair Trigger
+        # -> Point Blank -> Coup de Grace -> Fan the Hammer. Steady Aim (either root unlocks it) is the butt plate between
+        # the two roots; Bandolier the ramrod under the barrel. The DLL draws a spoke from the dial's centre to both roots.
+        'nodes': {'gun2': (-4.0, 0.3), 'gst3': (-4.2, 1.25), 'gun1': (-2.6, 0.3), 'gst2': (-2.1, 1.15),
+                  'gun4': (-1.2, 0.4), 'gst5': (-0.8, -0.45), 'gun3': (0.3, 0.42), 'gst4': (2.0, -0.35),
+                  'gst6': (2.0, 0.45), 'gun5': (4.0, 0.45),
+                  'gst1': (-4.0, -0.5),
+                  'gun9': (-4.0, -1.3), 'gun6': (-2.6, -1.3), 'gun7': (-1.2, -1.6), 'gun8': (0.3, -1.75),
+                  'gun10': (1.8, -1.6), 'gun11': (3.2, -1.3)},
         'via': {},
         'stars': [], 'lines': [],
     },
     'Gadgets': {                                         # an open-end wrench holding a nut
-        'nodes': {'dst2': (0, -1.4), 'gad1': (0, -0.2), 'dst1': (0, 1.0),          # nut opened up 2026-10-27
+        # Tinkerer is a side talent since 2027-01-01 (curator): the nut's centre, off Explosive Tripwire like every branch
+        'nodes': {'dst2': (0, -1.4), 'gad1': (0, -0.2), 'dst1': (0, 1.25),          # nut opened up 2026-10-27
                   'gad2': (-1.2, 2.0), 'gad3': (1.2, 2.0), 'dst3': (-1.35, 4.0), 'dst4': (1.35, 4.0),
                   'gad4': (0, 2.3), 'dst6': (-0.65, 3.15), 'dst5': (0.65, 3.15), 'gad5': (0, 4.0),
                   'gad6': (-2.35, 2.0),                  # Chaff (2026-10-26): a spur off Smokescreen

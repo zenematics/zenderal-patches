@@ -218,3 +218,7 @@ Built the same evening as round 1 (balance only, no tree yet): see [`SorceryWand
 The moveset has no first-person clips. Since ZenICSheatheFix 1.15.0 (`[HeadCameraWeapons]`), drawing this weapon in first
 person brings up Improved Camera's head camera (third-person body from the eyes), so the combos, charges and casts play as
 in third person; first person returns on sheathe. See [`ImprovedCameraSheatheFix.md`](ImprovedCameraSheatheFix.md). Unverified.
+
+**2027-01-01:** the Arcane Bladestaff's gold value is 0 (was 600) so a respec-and-sell loop earns nothing; the change lives in Prophecy's `tools/01` (WEAP `0xB96`), see Prophecy.md.
+
+**2027-01-01:** the staff can be reforged into any of the other ten Bladestaff of Skyrim looks at a forge (Prophecy records `0xCBA-0xD3B`, see Prophecy.md). Everything in this overlay keys on the keyword `0xB95`, which every variant carries; nothing here changed.

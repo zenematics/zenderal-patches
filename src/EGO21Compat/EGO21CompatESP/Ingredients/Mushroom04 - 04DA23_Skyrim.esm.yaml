@@ -1,0 +1,38 @@
+FormKey: 04DA23:Skyrim.esm
+EditorID: Mushroom04
+ObjectBounds:
+  First: -13, -10, -9
+  Second: 13, 10, 9
+Name:
+  TargetLanguage: English
+  Value: Sheer Cap
+Keywords:
+- 08CDEB:Skyrim.esm
+Model:
+  File: Plants\Mushroom04.nif
+  Data: 0x0200000002000000000000009DAC9B84646473004E28BE12CB92A68C646473004E28BE12
+PickUpSound: 0BAD13:Skyrim.esm
+PutDownSound: 0519D1:Skyrim.esm
+Value: 3
+Weight: 0.2
+IngredientValue: 51
+Effects:
+- BaseEffect: 073F30:Skyrim.esm
+  Data:
+    Duration: 1
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetIsIDConditionData
+      Object: 000007:Skyrim.esm
+- BaseEffect: 001FD3:Enderal SE - Gameplay Overhaul.esp
+  Data:
+    Magnitude: 3
+    Duration: 3
+- BaseEffect: 109ADD:Skyrim.esm
+  Data:
+    Magnitude: 5
+- BaseEffect: 029C3C:Enderal - Forgotten Stories.esm
+  Data:
+    Magnitude: 15
+    Duration: 600

@@ -1,0 +1,226 @@
+{
+ "meshes\\architecture\\highhrothgar\\highhrothgarentrance01.nif": {
+  "original": "54b29d43f35dcf6b99fab33e94bca075c7bfb091",
+  "shipped": "abe708a477f6b17baf2092481f90be6f1d2589fe"
+ },
+ "meshes\\architecture\\skyhaventemple\\skyhavenexteriorfacade01.nif": {
+  "original": "1b66c2dbe57038f5898cbb5d418bcc4e8cedd8fc",
+  "shipped": "a6aab85674546133c64478bfc0863f390babf183"
+ },
+ "meshes\\architecture\\solitude\\arkbankstair01.nif": {
+  "original": "0211d5d84765b43ded6dc9a69e268e4c526697c7",
+  "shipped": "40db4b85b393fa5aba59d150580f40330c6cb6a8"
+ },
+ "meshes\\architecture\\solitude\\interiors\\smdadorint03.nif": {
+  "original": "cfa5373d8de453db0f5033cb7ad63f5cbdd897a7",
+  "shipped": "a67a595821831573d6bd3e55976d83a2e842c807"
+ },
+ "meshes\\architecture\\solitude\\interiors\\sshrinelroof01.nif": {
+  "original": "5b4df225bb25ab671e46de6112ae87885f0dc60f",
+  "shipped": "afd7a367499080d02baef579ac821db7e0de2e53"
+ },
+ "meshes\\architecture\\solitude\\sbluepalaceentrance.nif": {
+  "original": "bc74760a26cb9b99f0832b876bb5f209fa9e58f4",
+  "shipped": "3cbd551574b751094f188b2aeff43b2703905369"
+ },
+ "meshes\\architecture\\solitude\\shmd_apothecary.nif": {
+  "original": "44e132152ce5ea3e49268994edf50e7374ba71c5",
+  "shipped": "c1c484c6313025f566a7518380d035f406c0efdc"
+ },
+ "meshes\\architecture\\solitude\\shmd_apothecary_glow.nif": {
+  "original": "60142a6af760ebc908414e564160937cea895a9e",
+  "shipped": "f68a23f831987987545755c033ce2bbb137d5496"
+ },
+ "meshes\\architecture\\solitude\\sthalmorhouse.nif": {
+  "original": "c3aafdb95117cdefb3ab39317e462416c88859ab",
+  "shipped": "de7dd1ae687387cec4859ebffd3f4fa26dfc12ad"
+ },
+ "meshes\\architecture\\solitude\\sthalmorhouse_optimised_02.nif": {
+  "original": "441833229155831e5185d07d8e1462b4365896ef",
+  "shipped": "768b83e924a5753a9df98f49108faca7f9ca9520"
+ },
+ "meshes\\architecture\\sovengarde\\sovngardeinterior\\sovintstrwinendl.nif": {
+  "original": "278751738e0dfedebf870b41ea7c4397e687c7f4",
+  "shipped": "2d1f87daac15f2c8d3d712d6f920fa8413b921dd"
+ },
+ "meshes\\architecture\\whiterun\\wrinteriors\\wrinthousedrygoods01.nif": {
+  "original": "659fcd167a120c84f4ea3310d830914e2582d035",
+  "shipped": "2ea0e66af4f2ce05cded365509741292d1dcc0bd"
+ },
+ "meshes\\architecture\\windhelm\\whprison01.nif": {
+  "original": "7563c1e1b0f2f0329f5b010a143950627fcef94a",
+  "shipped": "b945d570d401225b850dbdf48683502a79ddfb38"
+ },
+ "meshes\\clutter\\stockade\\stockadebridgelong01.nif": {
+  "original": "6d05af902631fe574729eb39ed48248cd5b43558",
+  "shipped": "a9b418a2fe3568f4ec83c2239d3294bac04b0edf"
+ },
+ "meshes\\complete solitude\\shopsandstalls\\hangingtankardsshelf02.nif": {
+  "original": "9429d0b6bf84ed88ff2d2a700b924a2d19ee0cc5",
+  "shipped": "64411c3a6414311eeef39b21cd015b61c829cc84"
+ },
+ "meshes\\cotn\\landscape\\bridges\\cotn_wood_modular02.nif": {
+  "original": "595916e9ba416909900e3781beaa5248c76368e7",
+  "shipped": "316453013e1ab0ab2c75e19f213912c8036d6f63"
+ },
+ "meshes\\dungeons\\imperial\\largeroom\\implroomdoor02.nif": {
+  "original": "c25ecd0734ff18c29e20ffe73802f532697ade82",
+  "shipped": "b8bdc2f0d99552b83a14a21b7acffde9fb374df4"
+ },
+ "meshes\\dungeons\\mines\\minelargehall\\minelhalldoor01.nif": {
+  "original": "7165b9d1096e68353dd6b6127ddb07482b76018a",
+  "shipped": "accbfff258630d94051ee59b46563938dd198549"
+ },
+ "meshes\\dungeons\\mines\\minelargehall\\minelhalldoor02.nif": {
+  "original": "6bc38078cb87fccb6685a396e6e47628497e0cfb",
+  "shipped": "55798723866d72defd7dc8f5f2779c2ee186b3b3"
+ },
+ "meshes\\dungeons\\mines\\minelargehall\\minelhalldoornarrow01.nif": {
+  "original": "1895333c3bae19f3cc1bf5e31fbbffc9542af2c9",
+  "shipped": "a03e1453acdccfd9f76b313a30773d42bc8dce0b"
+ },
+ "meshes\\dungeons\\nordic\\bgrooms\\norrmbgcorinl01.nif": {
+  "original": "f5dab898b4dbcdc7defa528be200c6de7a495976",
+  "shipped": "d84e31d95eba4c6fd8e9e29c8b8a97d188c60345"
+ },
+ "meshes\\dungeons\\nordic\\bgrooms\\norrmbgcorinr01.nif": {
+  "original": "2a2a48049539ef1c1c3522c74f72067ba0b3149a",
+  "shipped": "58165a2aa5a1bf637c201cec7fc64c47df6d8025"
+ },
+ "meshes\\dungeons\\nordic\\bgrooms\\norrmbgwallfrontexsmcenter01.nif": {
+  "original": "49981f60ef49bc89014ebbb0fa96fe3cace5a38d",
+  "shipped": "36886021666224c9db487a915965d818c1da0a1f"
+ },
+ "meshes\\dungeons\\nordic\\bgrooms\\norrmbgwallsideexsmcenter01.nif": {
+  "original": "c0ba39c67b0c0adb3ca7935a19e3e1a297e6f4f7",
+  "shipped": "b8fa95419b65540482333a46cfca9d33c69d4290"
+ },
+ "meshes\\dungeons\\nordic\\pits\\norpitwallfronttormbgsidel01.nif": {
+  "original": "8e72351e56fa6648ab1639b78cd3c28a4334f7c9",
+  "shipped": "12257654ca450915135e868c9e078cd7d86a7d9c"
+ },
+ "meshes\\dungeons\\nordic\\pits\\norpitwallfronttormbgsider01.nif": {
+  "original": "2a74f37be09309b29ccbf7fe72b6fcd3e822d026",
+  "shipped": "8e127487355f05c49eebb3ea69e601b21db312ad"
+ },
+ "meshes\\dungeons\\nordic\\pits\\norpitwallsidetormbgfrontl01.nif": {
+  "original": "47e4222cc582d0bd6d6f5e9112ac836519e91e13",
+  "shipped": "94ff716b30c2f6792d312529a4dd80a86e9a7883"
+ },
+ "meshes\\dungeons\\nordic\\pits\\norpitwallsidetormbgfrontr01.nif": {
+  "original": "1d0b174515641728e4fcaeb2ee0fcc0e26864e18",
+  "shipped": "3edae0badda31dcf96979f0954775bb294f995b6"
+ },
+ "meshes\\dungeons\\ship\\shiplarge01.nif": {
+  "original": "ea17a97b6b8e215050bbc4efa77accec818ea1e8",
+  "shipped": "1e9cd97cc726f276cc67bee59e6911fd13de97e5"
+ },
+ "meshes\\dungeons\\ship\\shiplargedaintysload01.nif": {
+  "original": "9969f439e00bb81808b51f40a79ceed7b23c4ab9",
+  "shipped": "14a54149d2ad19fc4cce7690ed8dbd5267c842dd"
+ },
+ "meshes\\dungeons\\ship\\shiplargeinside01.nif": {
+  "original": "edf123f287d43b5788c5f17d01bef210e8dcbd21",
+  "shipped": "cf2192d8957f9d044d7feecdc66f149e72dfdd4c"
+ },
+ "meshes\\dungeons\\ship\\shiplargekatariahinside01.nif": {
+  "original": "755405d7b0478ca0d93c1d4400d2d2a786d189a0",
+  "shipped": "8586e46b503346e093c66cafc4992107e602c1eb"
+ },
+ "meshes\\dungeons\\ship\\shipwrecklarge01.nif": {
+  "original": "b27bece3ca15da497b32cb30e14990c60ab89472",
+  "shipped": "345008e71be4a424649472d2e5e96f7904a6fcc8"
+ },
+ "meshes\\dungeons\\ship\\shipwrecklarge02.nif": {
+  "original": "596522fe4939990e49e0d735095992bdb1c93bda",
+  "shipped": "5cf92d2ac8c64657ab113788d15bdee5d4944ff1"
+ },
+ "meshes\\dungeons\\ship\\shipwrecklarge03.nif": {
+  "original": "80cf65697f9654b8a1177c00bdd92ce7eda6a3b3",
+  "shipped": "8a0573a0e30110b2dfcbc2306ab5161ba15e7744"
+ },
+ "meshes\\dungeons\\ship\\shipwrecklarge04.nif": {
+  "original": "4ea42bce6cd2410d798d87bc30a0675c8f70b46b",
+  "shipped": "e0653b69ebea255defd9f2656dbea2c6ae69c201"
+ },
+ "meshes\\enderal\\architecture\\ark\\sshrinelroof01.nif": {
+  "original": "5d534676accc071394aa29a1c36f29af01e70777",
+  "shipped": "34f9d9fece850c5e387d12291df6bb832551ebba"
+ },
+ "meshes\\enderal\\architecture\\ark\\suntemple\\tempelchronikum.nif": {
+  "original": "85daf879226e8b9874af1e5eaacccccf11e6ebaf",
+  "shipped": "19bc1c2f72f5c3037fa29d95d8fe34f77fe18363"
+ },
+ "meshes\\enderal\\architecture\\silvergrove\\doorstairs.nif": {
+  "original": "9b8d132b0dc8db1751ac055647ea62e231b51f46",
+  "shipped": "a7e9d34152a0f72b65ba1232d122ed0eaf166fd7"
+ },
+ "meshes\\enderal\\architecture\\silvergrove\\house08.nif": {
+  "original": "ab2ee498c670ab5e16d5ad5e8117887319159e18",
+  "shipped": "801462c61eea996cd0d91c226fc86b0c496a7fa9"
+ },
+ "meshes\\enderal\\architecture\\silvergrove\\house08ruined.nif": {
+  "original": "ee712554f023953531b4dc246780a2ba62502dbd",
+  "shipped": "dec5de5584225357cab943ec0151a80cdc23af12"
+ },
+ "meshes\\enderal\\architecture\\silvergrove\\interiors\\sg1alcovewallwin01.nif": {
+  "original": "a91123976f01afd39f121e0b749207bcd39cb215",
+  "shipped": "8fe557ccbbed9a5bb1b2b2f49a5e0158b4605412"
+ },
+ "meshes\\enderal\\esrathir\\architecture\\mining\\esr_al_waterchannelsinglepillar.nif": {
+  "original": "ec6ea87da5924489f214f546a8ee4b00ccf67a47",
+  "shipped": "c42e274210f98130c8768e112b399063c7434706"
+ },
+ "meshes\\enderal\\food\\platterleg02.nif": {
+  "original": "7dd76916a6b81877a14093d4dfa45f03e8a4e354",
+  "shipped": "8867692d924dae43f2da26854eb9d6f55fa6d24f"
+ },
+ "meshes\\enderal\\food\\plattervegetables01.nif": {
+  "original": "2295f0d4082147429e6b2d10200e1f157ef90ce1",
+  "shipped": "b31209f01f489ded1fd81d9e4c848220392d3326"
+ },
+ "meshes\\enderal\\medievalpack\\towertop01.nif": {
+  "original": "28dc1fdae4018f325a10404443b88f2c168eeeff",
+  "shipped": "1a5fc8617cefa9c024dcc18f9fd272403a1aec86"
+ },
+ "meshes\\enderal\\medievalpack\\walltop01.nif": {
+  "original": "6d4a9b0c1d17bd6c563b613390fdc108de160fa2",
+  "shipped": "e08a7b3f7a5b174c3c8fa46a5b84a6b5c18f1b00"
+ },
+ "meshes\\enderal\\miscellaneous\\cart.nif": {
+  "original": "9079ff1f8241c902a31495a8049d37c9f6d16979",
+  "shipped": "25558bdeb8923d8e9645c88be76d5b80243cf1ee"
+ },
+ "meshes\\enderal\\miscellaneous\\streetlamhanging01.nif": {
+  "original": "1362deeda0424cfa49b5d26af9a284448b69e2ce",
+  "shipped": "754e24168dc2a7815e1164e35730d67d989515f8"
+ },
+ "meshes\\enderal\\planters\\planter01deathbell.nif": {
+  "original": "d2acddc679ec9eb2d1551869608ea303d6941bdd",
+  "shipped": "adc56cad18d7007b4fa599e21fa0de4c92b989c8"
+ },
+ "meshes\\enderal\\planters\\planter01dragontongue.nif": {
+  "original": "71303fc8cbbc67da864af70217008f7e78ad71f3",
+  "shipped": "b743a65d1c7d517fb043cd5e6081d21c52654721"
+ },
+ "meshes\\enderal\\planters\\planter01juniper.nif": {
+  "original": "548e5e0314744b5a6420c99fd320948e826ff0ea",
+  "shipped": "7f21312161e22a183377132ccca44382afabe0c7"
+ },
+ "meshes\\enderal\\planters\\planter01snowberries.nif": {
+  "original": "9eeb7bdd40f6c81f54a470a82fc3d44e57508453",
+  "shipped": "00d4c2f953bb8845a1dd24c357559b5464068c3e"
+ },
+ "meshes\\enderal\\planters\\planter01vinemaple.nif": {
+  "original": "345001def26bb21f2e64141105352fbdff5e0ef4",
+  "shipped": "263dd67646808e01e8e2770e8f016a0a3bcc13ac"
+ },
+ "meshes\\enderal\\planters\\planterglazeddeathbell.nif": {
+  "original": "e4538ffd91c21b2484c891d3ffd8425b51238aee",
+  "shipped": "3563b8536aa790ba423ed8df1b933e459639fddf"
+ },
+ "meshes\\enderal\\treasures\\trjewelbox01.nif": {
+  "original": "01a2ac266d1f10212e69ede2277b4f893c2b3399",
+  "shipped": "9e893e12fba21c26774425ca161b5b3c3f1244e4"
+ }
+}

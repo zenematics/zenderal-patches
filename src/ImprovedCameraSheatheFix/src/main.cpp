@@ -874,6 +874,9 @@ namespace
 	bool                        g_scHoldEnabled{ true };
 	std::uint8_t*               g_scManager{ nullptr };
 	bool                        g_holdEntryFrame{ true };  // HoldCameraOnHeadCameraEntry=1 (1.7.0)
+	bool                        g_steady{ true };          // HeadCameraSteady=1 (1.25.0)
+	float                       g_steadyRange{ 30.0f };    // HeadCameraSteadyRange
+	bool                        g_keepFov{ true };         // HeadCameraKeepFOV=1 (1.27.0)
 	float                       g_headCamNear{ 4.0f };     // HeadCameraNearDistance (1.8.0); 0 = leave IC's rule
 
 	// [HeadCameraWeapons] (1.15.0, 2026-12-30): the head camera while one of these weapons is drawn in first person.
@@ -1560,10 +1563,54 @@ namespace
 		}
 	}
 
+	// 1.26.0: the third-person body moves by what SteadyHeadCamera moved the camera, on world transforms only (see there).
+	std::atomic<RE::NiAVObject*> g_bodyRoot{ nullptr };   // non-null = shifted now
+	RE::NiPoint3                 g_bodyShift{};           // written on the main thread before g_bodyRoot is set
+	std::atomic<std::uint32_t>   g_bodyPassHits{ 0 };
+
+	void ShiftWorld(RE::NiAVObject* a_obj, const RE::NiPoint3& a_by)
+	{
+		a_obj->world.translate += a_by;
+		if (auto* node = a_obj->AsNode()) {
+			for (auto& child : node->GetChildren()) {
+				if (child) {
+					ShiftWorld(child.get(), a_by);
+				}
+			}
+		}
+	}
+
+	// Before the player's update: Improved Camera reads the head's world position there and must not see our shift.
+	void UndoBodyShift(RE::PlayerCharacter* a_player)
+	{
+		auto* root = g_bodyRoot.exchange(nullptr);
+		if (root && a_player && a_player->Get3D(false) == root) {
+			ShiftWorld(root, RE::NiPoint3{ -g_bodyShift.x, -g_bodyShift.y, -g_bodyShift.z });
+		}
+	}
+
+	void ApplyBodyShift(RE::PlayerCharacter* a_player, const RE::NiPoint3& a_by)
+	{
+		if (auto* root = a_player->Get3D(false)) {
+			g_bodyShift = a_by;
+			ShiftWorld(root, a_by);
+			g_bodyRoot = root;
+		}
+	}
+
 	struct FadeNodeDownwardPass
 	{
 		static void thunk(RE::BSFadeNode* a_this, RE::NiUpdateData& a_data, std::uint32_t a_arg2)
 		{
+			if (a_this == g_bodyRoot.load()) {
+				const auto before = a_this->world.translate;
+				func(a_this, a_data, a_arg2);
+				if (a_this->world.translate != before) {   // unchanged = not recomputed: our shift is still in it
+					ShiftWorld(a_this, g_bodyShift);
+					++g_bodyPassHits;
+				}
+				return;
+			}
 			func(a_this, a_data, a_arg2);
 			const float off = g_wcRaiseOffset.load();
 			if (off == 0.0f || a_this != g_wcFpRoot.load()) {
@@ -1649,6 +1696,121 @@ namespace
 		static bool s_logged = false;
 		if (!std::exchange(s_logged, true)) {
 			SKSE::log::info("[HeadCameraWeapons] head camera moved {:.0f} back and {:.0f} up each frame (CameraBack / CameraUp)", g_wcCamBack, g_wcCamUp);
+		}
+	}
+
+	// ---------------------------------------------------------------- no zoom in a scripted head camera (1.25.0)
+	// Curator (2027-01-01): "the camera changes zoom / fov when eating / other interactions ... that's what i want to
+	// stop". The trace of that evening: the frustum is the same (3.1284, FOV 100) in first person and in the head
+	// camera, but the head camera stood 4-17 units ahead of and 4-8 below the first-person camera, different per pose
+	// (so the profile's fixed -10 cannot cancel it), and the frame the head camera ended was drawn 32-56 units behind
+	// and 25 beside the player. So: a scripted head camera (not [HeadCameraWeapons]' own) stays on the spot the
+	// first-person camera had over the player. Past HeadCameraSteadyRange units between that spot and Improved Camera's
+	// the hold lets go linearly and is gone at twice the range: a full kneel keeps Improved Camera's place. The end
+	// frame (engine camera first person, Improved Camera still out of control) is put on the same spot, for every
+	// head camera.
+	// 1.26.0 (curator's recording 19:00: "now when i eat something I see my own body ahead of me"): 1.25.0 moved the
+	// camera alone, and a walking body's head leans ahead of that spot, so the view sat behind the (hidden) head and saw
+	// the neck stump and chest. The body now moves by the same vector, so camera and body stand to each other exactly as
+	// Improved Camera placed them. The first-person camera trails or leads a moving player (-13 traced), so the spot
+	// starts from the last first-person frame's offset and glides to the player's own position, where the engine's
+	// first-person camera starts again at the end.
+	// 1.27.0 (curator, eating cheese 20:18: "eating zoomed me in again"): worldFOV went 100 -> 63.18 in the frame the
+	// SmoothCam API hold was taken and stayed there for the whole bite (again on the second hold of that bite; 85 once
+	// that afternoon, 100 in the other entries), i.e. the hand-off leaves whatever third-person value is around and
+	// nobody corrects it. A head camera entered from first person keeps the last first-person frame's worldFOV. The
+	// camera builds its frustum from the value as of the end of the previous frame (traced), so this write, after the
+	// update, is in time for the head camera's first frame.
+	void KeepHeadCameraFOV()
+	{
+		static float s_fov{ 0.0f };
+		static bool  s_fromFirst{ false };
+		static bool  s_logged{ false };
+
+		auto* camera = RE::PlayerCamera::GetSingleton();
+		if (!g_scManager || !camera || !camera->currentState) {
+			return;
+		}
+		const auto icMode = *reinterpret_cast<std::uint32_t*>(g_scManager + kMgrMode);
+		const auto camId = static_cast<std::uint32_t>(camera->currentState->id);
+		auto&      fov = camera->GetRuntimeData2().worldFOV;
+		if (camId == 0 && icMode == 0) {
+			if (fov >= 1.0f) {
+				s_fov = fov;
+				s_fromFirst = true;
+			}
+			s_logged = false;
+			return;
+		}
+		if (camId == 9 && icMode == 3) {
+			s_logged = false;
+			return;   // zoomed out to a plain third person: its own FOV; a head camera coming back is still covered
+		}
+		if (!s_fromFirst || g_creatureRide || icMode != 2 || camId != 9 || std::abs(fov - s_fov) < 0.05f) {
+			return;
+		}
+		if (!std::exchange(s_logged, true)) {
+			SKSE::log::info("[HeadCameraKeepFOV] worldFOV was {:.2f} in the head camera, put back to first person's {:.2f}", fov, s_fov);
+		}
+		fov = s_fov;
+	}
+
+	void SteadyHeadCamera(float a_delta)
+	{
+		static float         s_up{ 0.0f };  // the first-person camera's height over the player; 0 = not seen yet
+		static float         s_x{ 0.0f }, s_y{ 0.0f };
+		static std::uint32_t s_prevMode{ 0 };
+		static float         s_logTimer{ 0.0f };
+
+		auto* camera = RE::PlayerCamera::GetSingleton();
+		auto* player = RE::PlayerCharacter::GetSingleton();
+		if (!g_scManager || !camera || !player || !camera->cameraRoot || !camera->currentState) {
+			return;
+		}
+		const auto icState = *reinterpret_cast<std::uint32_t*>(g_scManager + kMgrState);
+		const auto icMode = *reinterpret_cast<std::uint32_t*>(g_scManager + kMgrMode);
+		const auto camId = static_cast<std::uint32_t>(camera->currentState->id);
+		const auto prevMode = std::exchange(s_prevMode, icMode);
+		const auto playerPos = player->GetPosition();
+		auto&      t = camera->cameraRoot->local.translate;
+		if (camId == 0 && icState == 0 && icMode == 0) {
+			s_up = t.z - playerPos.z;
+			s_x = t.x - playerPos.x;
+			s_y = t.y - playerPos.y;
+			if (s_x * s_x + s_y * s_y > 30.0f * 30.0f) {
+				s_x = s_y = 0.0f;
+			}
+			return;
+		}
+		if (s_up <= 0.0f || g_creatureRide) {
+			return;
+		}
+		const bool ending = camId == 0 && prevMode == 2 && icMode == 3;
+		if (ending) {
+			s_x = s_y = 0.0f;
+		} else if (g_entryFrameHeld || g_wcHeadCamOurs || icMode != 2 || camId != 9) {
+			return;
+		}
+		const float        keep = std::exp(-a_delta / 0.5f);
+		s_x *= keep;
+		s_y *= keep;
+		const RE::NiPoint3 spot{ playerPos.x + s_x, playerPos.y + s_y, playerPos.z + s_up };
+		const float        away = (t - spot).Length();
+		const float        weight = ending || away <= g_steadyRange ? 1.0f : (std::max)(0.0f, 2.0f - away / g_steadyRange);
+		s_logTimer -= a_delta;
+		if (g_debug && (ending || prevMode != 2 || s_logTimer <= 0.0f)) {
+			s_logTimer = 0.5f;
+			SKSE::log::info("[steady] {}: Improved Camera {:.1f} units from the first-person spot, weight {:.2f}, body pass hits {}", ending ? "end frame" : "head camera", away, weight, g_bodyPassHits.exchange(0));
+		}
+		if (weight <= 0.0f) {
+			return;
+		}
+		const auto by = (spot - t) * weight;
+		t += by;
+		RE::NiUpdateData updateData{};
+		camera->cameraRoot->Update(updateData);
+		if (!ending) {
+			ApplyBodyShift(player, by);
 		}
 	}
 
@@ -1824,6 +1986,97 @@ namespace
 	// third-person frame it runs once, measures right = C * tan(fov / 2) (C = 1.3126 on 3360x1440: fov 85 -> 1.2027,
 	// SmoothCam's 60 -> 0.7578), and runs again with the FOV that gives the remembered width, so every pass builds
 	// the same projection, its matrices included.
+	// 1.29.0 (curator: "after talking to someone the camera in first person is zoomed in"): a conversation ended into
+	// first person while Cinemacam was still easing its third-person FOV. worldFOV is 100, the engine's setter builds
+	// the frustum for 100, and then Cinemacam's camera hook writes the eased third-person width over it, every frame,
+	// for as long as first person lasts (frustum write watch 2027-01-01 21:12: Cinemacam.dll+B0165 and +8C9EE;
+	// drawn at 60.8, later 84.4). 1.28.0 corrected the setter's argument, which was right already, and did nothing.
+	// So after the camera update the width is put back to worldFOV's, from the moment a first-person view starts until
+	// a frame arrives with the right width by itself; later changes (sprint, aiming) pass.
+	bool  g_clearFpOffset{ true };   // [ImprovedCamera2] ClearLeftoverFOVOffset=1
+	float g_widthPerTan{ 0.0f };     // viewFrustum.fRight / tan(fov / 2), read after each setter call on the world camera
+
+	void ClearLeftoverFOV(const char* a_where, bool a_late)
+	{
+		static bool s_wasFirst{ false };
+		static bool s_watch{ false };
+		static bool s_logged{ false };
+		static bool s_loggedLate{ false };
+		static int  s_logs{ 0 };
+
+		auto* camera = RE::PlayerCamera::GetSingleton();
+		auto* ni = WorldNiCamera();
+		if (!g_clearFpOffset || !camera || !camera->currentState || !ni || g_widthPerTan <= 0.0f) {
+			return;
+		}
+		const auto camId = static_cast<std::uint32_t>(camera->currentState->id);
+		const bool first = camId == 0 || (camId == 9 && !g_creatureRide && g_scManager && *reinterpret_cast<std::uint32_t*>(g_scManager + kMgrMode) == 2);
+		// 1.31.0: once (23:14:21) the conversation's end left worldFOV itself at 75 and Cinemacam eased it to 100 over
+		// 0.7 s in first person. So for the first 2 s of a first-person view a worldFOV below the one first person last
+		// rested at is put back to that; the limit keeps a FOV changed in a menu from being held off for good.
+		static float         s_rest{ 0.0f };
+		static float         s_prevWorld{ 0.0f };
+		static int           s_still{ 0 };
+		static bool          s_loggedRest{ false };
+		static std::uint64_t s_since{ 0 };
+		const auto           now = ::GetTickCount64();
+		if (first != s_wasFirst) {
+			s_wasFirst = first;
+			s_watch = first;
+			s_logged = s_loggedLate = s_loggedRest = false;
+			s_since = now;
+			s_still = 0;
+		}
+		const bool entering = first && now - s_since < 2000;
+		float      world = camera->GetRuntimeData2().worldFOV;
+		if (camId == 0 && !camera->GetRuntimeData2().bowZoomedIn) {
+			if (entering) {
+				if (s_rest > 1.0f && world > 1.0f && world < s_rest - 0.05f) {
+					if (!std::exchange(s_loggedRest, true)) {
+						SKSE::log::info("[LeftoverFOV] first person came back with worldFOV {:.2f}, put to its own {:.2f} ({})", world, s_rest, a_where);
+					}
+					camera->GetRuntimeData2().worldFOV = world = s_rest;
+					s_watch = true;
+				}
+			} else if (!a_late) {
+				s_still = std::fabs(world - s_prevWorld) < 0.001f ? s_still + 1 : 0;
+				s_prevWorld = world;
+				if (s_still >= 30) {
+					s_rest = world;
+				}
+			}
+		}
+		if (!first || !s_watch || world <= 1.0f || world >= 179.0f || camera->GetRuntimeData2().bowZoomedIn) {
+			return;
+		}
+		constexpr float kHalfDeg = 3.14159265f / 360.0f;
+		auto&           f = ni->GetRuntimeData2().viewFrustum;
+		const float     want = g_widthPerTan * std::tan(world * kHalfDeg);
+		if (f.fRight <= 0.0f || want <= 0.0f) {
+			return;
+		}
+		const float ratio = want / f.fRight;
+		if (std::fabs(ratio - 1.0f) < 0.002f) {
+			if (!a_late) {
+				s_watch = false;   // this frame came right by itself
+				if (s_logged) {
+					SKSE::log::info("[LeftoverFOV] over: the frame came with worldFOV's own width");
+				}
+			}
+			return;
+		}
+		auto& logged = a_late ? s_loggedLate : s_logged;
+		if (!std::exchange(logged, true) && ++s_logs <= 60) {
+			SKSE::log::info("[LeftoverFOV] first person was about to be drawn at {:.2f}, put to worldFOV {:.2f} ({})", std::atan(f.fRight / g_widthPerTan) / kHalfDeg, world, a_where);
+		}
+		f.fLeft *= ratio;
+		f.fRight *= ratio;
+		f.fTop *= ratio;
+		f.fBottom *= ratio;
+		RE::NiUpdateData updateData{};
+		camera->cameraRoot->Update(updateData);
+	}
+
 	struct SetPerspective
 	{
 		using Fn = void(RE::NiCamera*, float, float, float, std::uint32_t, std::uint32_t, bool, bool, float);
@@ -1833,6 +2086,12 @@ namespace
 			bool a_b1, bool a_b2, float a_f)
 		{
 			orig(a_camera, a_fov, a_near, a_far, a_w, a_h, a_b1, a_b2, a_f);
+			if (a_camera && a_fov > 1.0f && a_fov < 179.0f && a_camera == WorldNiCamera()) {
+				const float right = a_camera->GetRuntimeData2().viewFrustum.fRight;
+				if (right > 0.0f) {
+					g_widthPerTan = right / std::tan(a_fov * 3.14159265f / 360.0f);
+				}
+			}
 			if (!a_camera || !g_menuFrustumValid || a_fov <= 1.0f || a_fov >= 179.0f) {
 				return;
 			}
@@ -1894,8 +2153,10 @@ namespace
 	{
 		static void thunk(RE::PlayerCharacter* a_player, float a_delta)
 		{
+			UndoBodyShift(a_player);
 			func(a_player, a_delta);
 			GuardZeroFOV("PlayerCharacter::Update");
+			ClearLeftoverFOV("PlayerCharacter::Update", false);
 			HoldFrustumInMenus("PlayerCharacter::Update");
 			if (g_ic2Module) {
 				HideBodyWhenNotInControl(a_player);
@@ -1925,6 +2186,12 @@ namespace
 			}
 			if (g_wcEnabled && (g_wcCamBack != 0.0f || g_wcCamUp != 0.0f)) {
 				OffsetWeaponHeadCamera();
+			}
+			if (g_keepFov) {
+				KeepHeadCameraFOV();
+			}
+			if (g_steady) {
+				SteadyHeadCamera(a_delta);
 			}
 			if (g_headCamNear > 0.0f) {
 				ApplyHeadCameraNearDistance();
@@ -2592,6 +2859,7 @@ namespace
 		{
 			func(a_this, a_interval, a_currentTime);
 			GuardZeroFOV("HUDMenu::AdvanceMovie");
+			ClearLeftoverFOV("HUDMenu::AdvanceMovie", true);
 			HoldFrustumInMenus("HUDMenu::AdvanceMovie");
 			if (g_scHoldEnabled) {
 				DecideSmoothCamHold();
@@ -2662,6 +2930,115 @@ namespace
 		SKSE::log::info("[Cinemacam] patched Cinemacam.dll+{:X}: furniture used from first person keeps the game's furniture camera", static_cast<std::size_t>(site - base));
 	}
 
+	// ---------------------------------------------------------------- Cinemacam's glides on a wide screen (1.30.0)
+	// Cinemacam 3.0.2 blends the picture width on every glide (view switch, conversation, menu, furniture). Cinemacam.dll
+	// +8C790 takes the target as tan(worldFOV / 2) and writes the blended width back to worldFOV as 2 * atan(width), but
+	// the engine's width is C * tan(worldFOV / 2), C = the screen's aspect over 16:9 (1.3125 on 3360x1440). At 16:9 both
+	// agree. Wider, a glide starts at "114.8" for 100, ends 15 degrees too narrow and snaps back in one frame (traced
+	// 2027-01-01: 100 -> 84 -> 100 on every switch to third person, 75 -> 31 -> 40 into a conversation). Its other blend
+	// path (+6E7F1) does multiply by the factor. Both calls get it here, by signature:
+	//   F3 0F 59 05 <rel32> E8 <tanf>  0F 28 F0 40 84 F6 75 15
+	//   40 84 F6 75 15 0F 28 C6 E8 <atanf> 44 0F 28 C0 F3 44 0F 5E 05
+	float WidthFactor()
+	{
+		return g_widthPerTan > 0.2f && g_widthPerTan < 5.0f ? g_widthPerTan : 1.0f;
+	}
+
+	float GlideTan(float a_half)
+	{
+		static bool s_logged{ false };
+		if (g_widthPerTan > 0.0f && !std::exchange(s_logged, true)) {
+			SKSE::log::info("[Cinemacam] first glide: width factor {:.4f}", WidthFactor());
+		}
+		return std::tan(a_half) * WidthFactor();
+	}
+
+	float GlideAtan(float a_width)
+	{
+		return std::atan(a_width / WidthFactor());
+	}
+
+	void PatchCinemacamGlideFOV()
+	{
+		if (::GetPrivateProfileIntW(L"Cinemacam", L"GlideWidthFactor", 1, kIniPath) == 0) {
+			SKSE::log::info("[Cinemacam] GlideWidthFactor=0 - left alone");
+			return;
+		}
+		auto* base = reinterpret_cast<std::uint8_t*>(::GetModuleHandleW(L"Cinemacam.dll"));
+		if (!base) {
+			return;
+		}
+		constexpr std::array<std::uint8_t, 4>  kTanHead{ 0xF3, 0x0F, 0x59, 0x05 };
+		constexpr std::array<std::uint8_t, 8>  kTanTail{ 0x0F, 0x28, 0xF0, 0x40, 0x84, 0xF6, 0x75, 0x15 };
+		constexpr std::array<std::uint8_t, 9>  kAtanHead{ 0x40, 0x84, 0xF6, 0x75, 0x15, 0x0F, 0x28, 0xC6, 0xE8 };
+		constexpr std::array<std::uint8_t, 9>  kAtanTail{ 0x44, 0x0F, 0x28, 0xC0, 0xF3, 0x44, 0x0F, 0x5E, 0x05 };
+		constexpr std::size_t                  kLen = 32;
+		const auto*   nt = reinterpret_cast<const IMAGE_NT_HEADERS*>(base + reinterpret_cast<const IMAGE_DOS_HEADER*>(base)->e_lfanew);
+		const auto*   sec = IMAGE_FIRST_SECTION(nt);
+		std::uint8_t* tanCall = nullptr;
+		std::uint8_t* atanCall = nullptr;
+		int           tans = 0;
+		int           atans = 0;
+		for (WORD i = 0; i < nt->FileHeader.NumberOfSections; ++i, ++sec) {
+			if (!(sec->Characteristics & IMAGE_SCN_MEM_EXECUTE) || sec->Misc.VirtualSize < kLen) {
+				continue;
+			}
+			auto* p = base + sec->VirtualAddress;
+			for (auto* const end = p + sec->Misc.VirtualSize - kLen; p <= end; ++p) {
+				if (p[0] == kTanHead[0] && p[8] == 0xE8 && std::memcmp(p, kTanHead.data(), kTanHead.size()) == 0 &&
+					std::memcmp(p + 13, kTanTail.data(), kTanTail.size()) == 0) {
+					tanCall = p + 8;
+					++tans;
+				} else if (p[0] == kAtanHead[0] && std::memcmp(p, kAtanHead.data(), kAtanHead.size()) == 0 &&
+						   std::memcmp(p + 13, kAtanTail.data(), kAtanTail.size()) == 0) {
+					atanCall = p + 8;
+					++atans;
+				}
+			}
+		}
+		// both or neither: one alone would make the width drift from frame to frame
+		if (tans != 1 || atans != 1 || atanCall < tanCall || atanCall - tanCall > 0x400) {
+			SKSE::log::warn("[Cinemacam] glide code found {} / {} times (expected 1 / 1) - not patched; glides end too narrow on a wide screen", tans, atans);
+			return;
+		}
+		// two absolute jumps, within rel32 reach of Cinemacam.dll (the SKSE trampoline sits near the exe, too far away)
+		std::uint8_t* stub = nullptr;
+		const auto    from = (reinterpret_cast<std::uintptr_t>(base) + nt->OptionalHeader.SizeOfImage + 0xFFFF) & ~std::uintptr_t{ 0xFFFF };
+		const auto    below = reinterpret_cast<std::uintptr_t>(base) & ~std::uintptr_t{ 0xFFFF };
+		for (std::uintptr_t off = 0; !stub && off < 0x40000000; off += 0x10000) {
+			stub = static_cast<std::uint8_t*>(::VirtualAlloc(reinterpret_cast<void*>(from + off), 0x1000, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE));
+			if (!stub && below > off + 0x10000) {
+				stub = static_cast<std::uint8_t*>(::VirtualAlloc(reinterpret_cast<void*>(below - off - 0x10000), 0x1000, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE));
+			}
+		}
+		if (!stub) {
+			SKSE::log::warn("[Cinemacam] no free memory near Cinemacam.dll - glides not patched");
+			return;
+		}
+		const std::array<std::uintptr_t, 2> targets{ reinterpret_cast<std::uintptr_t>(&GlideTan), reinterpret_cast<std::uintptr_t>(&GlideAtan) };
+		for (std::size_t i = 0; i < targets.size(); ++i) {
+			auto* j = stub + i * 16;
+			j[0] = 0xFF;
+			j[1] = 0x25;
+			std::memset(j + 2, 0, 4);
+			std::memcpy(j + 6, &targets[i], 8);
+		}
+		DWORD old{};
+		::VirtualProtect(stub, 0x1000, PAGE_EXECUTE_READ, &old);
+		const auto relTan = static_cast<std::int32_t>(stub - (tanCall + 5));
+		const auto relAtan = static_cast<std::int32_t>(stub + 16 - (atanCall + 5));
+		std::int32_t origTan;
+		std::memcpy(&origTan, tanCall + 1, 4);
+		if (!Write(reinterpret_cast<std::uintptr_t>(tanCall + 1), reinterpret_cast<const std::uint8_t*>(&relTan), 4)) {
+			return;
+		}
+		if (!Write(reinterpret_cast<std::uintptr_t>(atanCall + 1), reinterpret_cast<const std::uint8_t*>(&relAtan), 4)) {
+			Write(reinterpret_cast<std::uintptr_t>(tanCall + 1), reinterpret_cast<const std::uint8_t*>(&origTan), 4);
+			return;
+		}
+		SKSE::log::info("[Cinemacam] patched Cinemacam.dll+{:X} and +{:X}: glides use the screen's width factor", static_cast<std::size_t>(tanCall - base), static_cast<std::size_t>(atanCall - base));
+	}
+
 	void MessageHandler(SKSE::MessagingInterface::Message* a_msg)
 	{
 		if (a_msg->type == SKSE::MessagingInterface::kPostPostLoad) {
@@ -2673,8 +3050,16 @@ namespace
 		if (a_msg->type == SKSE::MessagingInterface::kPostLoad) {
 			Patch();
 			PatchCinemacamFurniture();
+			PatchCinemacamGlideFOV();
 			g_scHoldEnabled = ::GetPrivateProfileIntW(L"ImprovedCamera2", L"HoldSmoothCamInHeadCamera", 1, kIniPath) != 0;
 			g_holdEntryFrame = ::GetPrivateProfileIntW(L"ImprovedCamera2", L"HoldCameraOnHeadCameraEntry", 1, kIniPath) != 0;
+			g_steady = ::GetPrivateProfileIntW(L"ImprovedCamera2", L"HeadCameraSteady", 1, kIniPath) != 0;
+			g_keepFov = ::GetPrivateProfileIntW(L"ImprovedCamera2", L"HeadCameraKeepFOV", 1, kIniPath) != 0;
+			g_clearFpOffset = ::GetPrivateProfileIntW(L"ImprovedCamera2", L"ClearLeftoverFOVOffset", 1, kIniPath) != 0;
+			wchar_t steadyBuf[32]{};
+			::GetPrivateProfileStringW(L"ImprovedCamera2", L"HeadCameraSteadyRange", L"30", steadyBuf, 32, kIniPath);
+			g_steadyRange = (std::max)(1.0f, static_cast<float>(::_wtof(steadyBuf)));
+			SKSE::log::info("HeadCameraSteady={} HeadCameraSteadyRange={:.0f} HeadCameraKeepFOV={}", g_steady, g_steadyRange, g_keepFov);
 			wchar_t nearBuf[32]{};
 			::GetPrivateProfileStringW(L"ImprovedCamera2", L"HeadCameraNearDistance", L"4", nearBuf, 32, kIniPath);
 			g_headCamNear = static_cast<float>(::_wtof(nearBuf));
@@ -2703,7 +3088,7 @@ namespace
 			if (g_wcEnabled && g_wcRules.empty()) {
 				g_wcEnabled = false;
 			}
-			if (g_wcEnabled) {
+			if (g_wcEnabled || g_steady) {
 				REL::Relocation<std::uintptr_t> fadeVtbl{ RE::VTABLE_BSFadeNode[0] };
 				FadeNodeDownwardPass::func = fadeVtbl.write_vfunc(0x2C, FadeNodeDownwardPass::thunk);
 				SKSE::log::info("[HeadCameraWeapons] BSFadeNode::UpdateDownwardPass hooked: the first-person arms rise after the head camera");
@@ -2782,7 +3167,7 @@ namespace
 			if (!g_creatureEnabled) {
 				SKSE::log::info("[CreatureRace] ThirdPerson=0 - a creature race on the player (Centurion Armor) keeps whatever camera Improved Camera and SmoothCam give it");
 			}
-			if ((g_ic2Module && (g_scHoldEnabled || g_holdEntryFrame || g_headCamNear > 0.0f || g_creatureEnabled || g_fovGuard || g_hideNotInControl || g_holdMenuFrustum || g_wcEnabled)) || g_fpEnabled) {
+			if ((g_ic2Module && (g_scHoldEnabled || g_holdEntryFrame || g_headCamNear > 0.0f || g_creatureEnabled || g_fovGuard || g_hideNotInControl || g_holdMenuFrustum || g_wcEnabled || g_steady || g_keepFov)) || g_fpEnabled) {
 				REL::Relocation<std::uintptr_t> pcVtbl{ RE::VTABLE_PlayerCharacter[0] };
 				PlayerUpdate::func = pcVtbl.write_vfunc(0xAD, PlayerUpdate::thunk);
 				SKSE::log::info("PlayerCharacter::Update hooked:{}{}{}{}",
@@ -2808,7 +3193,7 @@ namespace
 			if (g_debug && g_ic2Module) {
 				InstallEntryLoggers(g_ic2Module);
 			}
-			if (g_holdMenuFrustum) {
+			if (g_holdMenuFrustum || g_clearFpOffset) {
 				InstallSetPerspectiveHook();
 			}
 		}
@@ -2818,7 +3203,7 @@ namespace
 SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse);
-	SKSE::log::info("ZenICSheatheFix 1.24.0 loading, runtime {}", REL::Module::get().version().string());
+	SKSE::log::info("ZenICSheatheFix 1.31.0 loading, runtime {}", REL::Module::get().version().string());
 	const auto* messaging = SKSE::GetMessagingInterface();
 	if (!SmoothCamAPI::RegisterInterfaceLoaderCallback(messaging, [](void* a_instance, SmoothCamAPI::InterfaceVersion a_version) {
 			g_scApi = reinterpret_cast<SmoothCamAPI::IVSmoothCam1*>(a_instance);  // every version derives from IVSmoothCam1

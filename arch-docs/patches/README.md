@@ -11,6 +11,9 @@ summary* at the top of each doc is the short version, the rest is mechanism, his
 
 | Patch | What it does | Ships | Block |
 |---|---|---|---|
+| [`ArmedLocomotionUnlock`](ArmedLocomotionUnlock.md) | TESTING: unlocks Motion Matching Locomotion 0.9.65's weapons-drawn mode on 1.7.104 | `ZenArmedLocomotionUnlock.dll` | none |
+| [`DrawnLeanLimit`](DrawnLeanLimit.md) | TESTING: caps the forward lean of weapons-drawn motion matching | `ZenDrawnLeanLimit.dll` | none |
+| [`DrawnSmoothing`](DrawnSmoothing.md) | TESTING: eases the player's third-person starts, stops and turns with a weapon drawn | `ZenDrawnSmoothing.dll` | none |
 | [`RelentlessSwordPatreon`](RelentlessSwordPatreon.md) | Relentless, Zen's silver boss sword (1H and 2H, reforgeable); consecrates corpses it hits, empowers Smite | `Zenderal - Relentless Sword.esp` | `0x800–0x835` |
 | [`MagicPatches`](MagicPatches.md) | All magic balance: costs and fever, schools, duplicates as ranks, which merchant sells what, weapon enchants, Healing Aura | `Zenderal - Magic Patches.esp` + 3 `.pex` + SPID ini | `0x800–0x819` |
 | [`MasterTomesPatch`](MasterTomesPatch.md) | Fits the three Master Tomes quest mods to the list: shops, rewards, Isra's market door | `Zenderal - Master Tomes Patch.esp` | none |
@@ -93,7 +96,7 @@ summary* at the top of each doc is the short version, the rest is mechanism, his
 | [`CCCStandDown`](CCCStandDown.md) | CCC stays out of memory scenes and the prologue; prologue first person, race menu spot | `ZenCCCStandDown.dll` | none |
 | [`GamepadCombos`](GamepadCombos.md) | Gamepad combo modifiers work | `ZenGamepadCombos.dll` | none |
 | [`Fuse00ArmorRaces`](Fuse00ArmorRaces.md) | Adventurer armor on the 2.0 playable races (redundant on 2.1) | `Zenderal - Fuse00 Armor Races.esp` | none |
-| [`EGO21Compat`](EGO21Compat.md) | Enderal 2.1's moved playable races reconciled with EGO | `Zenderal - EGO 2.1 Compatibility.esp` | none |
+| [`EGO21Compat`](EGO21Compat.md) | Enderal 2.1's moved playable races reconciled with EGO; eating Sheer Cap / Whisperweed no longer paralyses the player | `Zenderal - EGO 2.1 Compatibility.esp` | none |
 | [`GrassLightingFix`](GrassLightingFix.md) | 2.1.4's grass shadow-glow fix applied to the winning grass meshes | generated meshes (not committed) | none |
 | [`TextureRename21Fix`](TextureRename21Fix.md) | 2.0 retextures copied to 2.1's renamed normal-map paths | generated textures (not committed) | none |
 | [`SuraClaymoreFix`](SuraClaymoreFix.md) | Sura's duplicate Iron Claymore stock merged | `Zenderal - Sura Claymore Fix.esp` | none |
@@ -181,11 +184,12 @@ summary* at the top of each doc is the short version, the rest is mechanism, his
 | [`HWYAMusketFix`](HWYAMusketFix.md) | Hit Where You Aim no longer points muskets straight up | `Zenderal - HWYA Musket Fix.esp` | none |
 | [`SpellAimTrace`](SpellAimTrace.md) | **Testing tool**: player projectile launch and impact | `ZenSpellAimTrace.dll` | none |
 | [`CastingBarAE`](CastingBarAE.md) | Casting Bar rebuilt for 1.7.104 | `CastingBar.dll` | none |
-| [`PerformanceProfile`](PerformanceProfile.md) | Performance MO2 profile for 8 GB cards at 1080p (beta, ships after 1.0.1) | generated profile + `Zenderal - Performance Settings` (not committed) | none |
+| [`PerformanceProfile`](PerformanceProfile.md) | Four pick-one INI options (Performance, Standard, Ultra, 4K) and the Performance MO2 profile for 8 GB cards at 1080p (beta, ships after 1.0.1) | generated: `Zenderal - INI *` mods + profile (not committed) | none |
 | [`AspectLayout`](AspectLayout.md) | Resolution, HUD aspect layout, main menu and DPI set automatically | `_ZenAspectLayout.dll` + ini + generated layout sets (not committed) | none |
 | [`SilvergroveStoneWalls`](SilvergroveStoneWalls.md) | Desert-town stone walls retextured | generated meshes + textures (not committed) | none |
+| [`PBRLandscapeMeshMatch`](PBRLandscapeMeshMatch.md) | Rock meshes wear the land's PBR ground (no pale sand patches) | 8 generated PGPatcher JSONs (not committed) | none |
 | [`SPRPBRTweaks`](SPRPBRTweaks.md) | Duenenhaim PBR parallax reduced | 8 generated PGPatcher JSONs (not committed) | none |
-| [`TerrainParallaxShadowDistance`](TerrainParallaxShadowDistance.md) | Terrain parallax shadow distance doubled | 3 generated Bottled Shaders files (not committed) | none |
+| [`TerrainParallaxShadowDistance`](TerrainParallaxShadowDistance.md) | Terrain parallax shadow distance doubled; small ground pebbles fade in instead of popping | 6 generated Bottled Shaders files (not committed) | none |
 | [`HighPolyDefaultHeads`](HighPolyDefaultHeads.md) | **Retired 2026-10-25** (froze the game) for HighPolyPlayerHead | `Zenderal - High Poly Default Heads.esp` | none |
 | [`HighPolyPlayerHead`](HighPolyPlayerHead.md) | High Poly Head as the player's default head, player only; the curator's ten presets as the race menu's male and female defaults | `ZenHighPolyPlayerHead.dll`, ten `.jslot` | none |
 | [`UnskippableCinematics`](UnskippableCinematics.md) | Cinematics can't be skipped by a stray key press | 7 recompiled SureAI scripts | none |
@@ -197,7 +201,7 @@ summary* at the top of each doc is the short version, the rest is mechanism, his
 | [`SteaminTWoEWeatherList`](SteaminTWoEWeatherList.md) | Steamin ENB mapped to the list's unmapped weathers | generated `Root/enbseries/_weatherlist.ini` (not committed) | none |
 | [`IEDPistolHolsters`](IEDPistolHolsters.md) | Pistols and staves holstered apart | IED ExtraGearNodes file + generated IED export (not committed) | none |
 | [`MarksmanRename`](MarksmanRename.md) | "Archery" reads Marksman everywhere | `Zenderal - Marksman Rename.esp` | none |
-| [`RemoteCastAimFix`](RemoteCastAimFix.md) | Smite and other RemoteCasts strike their target again | `ZenRemoteCastAim.dll` | none |
+| [`RemoteCastAimFix`](RemoteCastAimFix.md) | Channeled spells follow TDM's target lock; Smite and other RemoteCasts strike their target again | `ZenRemoteCastAim.dll` | none |
 | [`HWYAEmptyAmmoFix`](HWYAEmptyAmmoFix.md) | Firing the last arrow or bullet no longer crashes | `ZenHWYAEmptyAmmo.dll` | none |
 | [`WheelerSaveFix`](WheelerSaveFix.md) | Wheeler's wheels survive accented item names | `ZenWheelerSaveFix.dll` | none |
 | [`CBBENeverNudeMorphs`](CBBENeverNudeMorphs.md) | NeverNude underwear follows body sliders | generated `femalebody.tri` (not committed) | none |
@@ -211,7 +215,7 @@ summary* at the top of each doc is the short version, the rest is mechanism, his
 | [`TippedWaterfallFix`](TippedWaterfallFix.md) | MQ01 mill-dam stream no longer sprays sideways | `Zenderal - Tipped Waterfall Fix.esp` + Enderal's mesh (not committed) | `0x800` |
 | [`FoggyNightsChance`](FoggyNightsChance.md) | Foggy nights about 30% of the time | recompiled `FogNightScript.pex` | none |
 | [`ControllerLayout`](ControllerLayout.md) | The whole pad layout as one mod | `Zenderal - Controller Layout.esp` + `.pex` + every input config file | `0x800` |
-| [`CollisionMoppFix`](CollisionMoppFix.md) | Broken collision data in 138 meshes (SkyParkour, aim-ray, camera crashes) | 138 generated meshes (not committed) | none |
+| [`CollisionMoppFix`](CollisionMoppFix.md) | Broken collision data in 165 meshes (SkyParkour, aim-ray, camera, contact-material crashes) | 165 generated meshes (not committed) | none |
 | [`ConvexPlanesFix`](ConvexPlanesFix.md) | Zero-normal convex hulls rebuilt (Ark bank vault crash) | 29 generated meshes (not committed) | none |
 | [`CrystalDynamicReflections`](CrystalDynamicReflections.md) | Crystals and mounds re-lit for Bottled Shaders | 81 generated meshes + a static cubemap + a flat normal + Light Placer JSON, MO2 mod `Zenderal - Crystal Reflections` (not committed) | none |
 | [`OxygenMeterLoadFix`](OxygenMeterLoadFix.md) | Oxygen Meter 2 loading-screen crash | patched `oxygenMeter2.dll` (not committed) | none |

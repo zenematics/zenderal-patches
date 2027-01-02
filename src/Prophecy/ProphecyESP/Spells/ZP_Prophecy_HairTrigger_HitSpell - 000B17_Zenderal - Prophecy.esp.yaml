@@ -27,7 +27,7 @@ Effects:
     ComparisonValue: 1
 - BaseEffect: 000B18:Zenderal - Prophecy.esp
   Data:
-    Magnitude: 10
+    Magnitude: 25
     Duration: 0
   Conditions:
   - MutagenObjectType: ConditionFloat

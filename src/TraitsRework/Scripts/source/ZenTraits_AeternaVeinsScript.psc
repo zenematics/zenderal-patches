@@ -1,14 +1,13 @@
 Scriptname ZenTraits_AeternaVeinsScript extends activemagiceffect
 {Zen Traits' Aeterna Veins (shazdeh, MIT), forked by Zenderal - Traits (curator 2026-10-25: the -20% max Health cut
-follows every change to max Health, and no full heal). Shipped loose in Zenderal - Traits, which outranks Zenderal -
-Patch Collection (Zen Traits' copy) in MO2.
+follows every change to max Health, and no full heal).
 Upstream added DebuffSpell (a Health debuff sized by its perk's ModSpellMagnitude MultiplyAVMult Health 0.2 entry,
 which reads Health as it is, hence its RestoreAV 10000 first) and re-added it on PO3's OnLevelIncrease only. Now the
-cut is Zenderal - Traits' ZEN_TR_AeternaVeinsPenaltyAb (0x86F), kept at 20% of the uncut maximum (SKSE's
-GetActorValueMax + the cut already applied) every 5 s, as ZEN_TR_PoolPenaltyEffect does for Zenderal's traits:
-level-ups, gear, potions and buffs all count, and re-adding a Recover modifier never heals. Upstream's debuff is no
-longer added, and is removed from saves that have it (on effect start, and on load for saves made with upstream's
-script). Properties unchanged: a script-only replacement must keep them; the new ability is found by FormID.}
+cut is 20% of the uncut maximum (GetActorValueMax + the cut in force), checked every second, and only the difference is
+applied, in one ModActorValue: see ZEN_TR_PoolPenaltyEffect, which does the same for Zenderal's traits (2027-01-01;
+before, the ability ZEN_TR_AeternaVeinsPenaltyAb 0x86F was removed and re-added, and the HUD number flickered).
+Upstream's debuff and that ability are only taken off saves that have them. Properties unchanged: a script-only
+replacement must keep them; the ability is found by FormID.}
 
 Import PO3_Events_AME
 
@@ -18,6 +17,7 @@ Actor Property PlayerRef Auto
 Spell penalty
 Float applied
 Bool finished
+Bool moved ; the cut in force is ours (ModActorValue), not the old ability's
 
 Event OnEffectStart(Actor akTarget, Actor akCaster)
     Begin()
@@ -38,11 +38,18 @@ Event OnUpdate()
         Return
     EndIf
     Refresh()
-    RegisterForSingleUpdate(5.0)
+    If !finished
+        RegisterForSingleUpdate(1.0)
+    EndIf
 EndEvent
 
 Event OnEffectFinish(Actor akTarget, Actor akCaster)
     finished = True
+    Float back = applied
+    applied = 0.0
+    If moved && back != 0.0
+        PlayerRef.ModActorValue("Health", back)
+    EndIf
     PlayerRef.RemoveSpell(DebuffSpell)
     If penalty
         PlayerRef.RemoveSpell(penalty)
@@ -57,23 +64,42 @@ Function Begin()
     PlayerRef.RemoveSpell(DebuffSpell)
     UnregisterForLevelIncrease(Self)
     Refresh()
-    RegisterForSingleUpdate(5.0)
+    If !finished
+        RegisterForSingleUpdate(1.0)
+    EndIf
 EndFunction
 
 Function Refresh()
-    If !penalty
-        penalty = Game.GetFormFromFile(0x00086F, "Zenderal - Traits.esp") as Spell
+    If !moved
         If !penalty
+            penalty = Game.GetFormFromFile(0x00086F, "Zenderal - Traits.esp") as Spell
+        EndIf
+        If penalty && PlayerRef.HasSpell(penalty)
+            PlayerRef.RemoveSpell(penalty)
+            Utility.Wait(0.5)
+        EndIf
+        If finished
             Return
         EndIf
+        If !moved
+            applied = 0.0
+            moved = True
+        EndIf
     EndIf
-    Float uncut = PlayerRef.GetActorValueMax("Health") + applied
-    Float want = Math.Floor(uncut * 0.2 + 0.5)
-    If Math.Abs(want - applied) < 1.0
+
+    Float most = PlayerRef.GetActorValueMax("Health")
+    Float current = PlayerRef.GetActorValue("Health")
+    ; No calls from here to ModActorValue, so OnEffectFinish can't run in between and leave a cut behind.
+    ; A Myrad flight adds 1,000,000 Health and takes it off with ForceActorValue: leave the cut alone meanwhile.
+    If finished || most > 50000.0
         Return
     EndIf
-    PlayerRef.RemoveSpell(penalty)
-    penalty.SetNthEffectMagnitude(0, want)
-    PlayerRef.AddSpell(penalty, False)
+    Float want = ((most + applied) * 0.2 + 0.5) as Int
+    Float more = want - applied
+    ; a deeper cut waits while it would take all that is left (it would kill)
+    If (more < 1.0 && more > -1.0) || more >= current
+        Return
+    EndIf
     applied = want
+    PlayerRef.ModActorValue("Health", -more)
 EndFunction

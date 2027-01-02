@@ -69,6 +69,11 @@
 - **`Utility.GetCurrentRealTime()` restarts at 0 every launch, a saved timestamp does not**: after a load, a wait
   compares two sessions (a 3000 s timestamp holds 50 minutes). Restart running waits on a new session (the Pathless
   Hand's `Clock()`). → [`workspace/papyrus.md`](papyrus.md)
+- **Resizing a stat ability with `RemoveSpell` + `SetNthEffectMagnitude` + `AddSpell` blinks**: `RemoveSpell` is queued
+  for the main thread, `AddSpell` is immediate, so the stat is at its unmodified value for some frames and the HUD
+  number flickers (the traits' max-Health cuts). Apply the difference with one `ModActorValue` and give it back in
+  `OnEffectFinish`. A percentage of max Health must also ignore a Myrad flight's temporary +1,000,000.
+  → [`patches/TraitsRework.md`](../patches/TraitsRework.md)
 - **`SetPosition` / `SetAngle` / `MoveTo` on a loaded ref fires its `OnLoad` again**: an `OnLoad` that always moves its own ref loops forever (the Unsent's broken circle queued thousands of suspended stacks a session, 2026-12-08). Move only when it is not already there. → [`workspace/papyrus.md`](../workspace/papyrus.md)
 
 ## NPCs, AI and world placement
@@ -176,6 +181,8 @@
   1.5.97 era. → [`workspace/testing-and-debugging.md`](testing-and-debugging.md)
 - **CRDW is gone (disabled since the 1.7.104 update, 2026-10-21)** — no cache to rebuild after installs
   or Pandora runs. If it is ever re-enabled, a stale `data_*_.cache` makes newly installed files unloadable. → [`modlist/mod-gotchas.md`](../modlist/mod-gotchas.md)
+- **Unticking an animation mod without rerunning Pandora can A-pose everyone.** The output still refers to that mod's behaviour
+  file (`0_Master.hkx` -> `behaviors/skyparkour_behavior.hkx`). Keep its `.hkx` files or rerun Pandora. → [`ArmedLocomotionUnlock`](../patches/ArmedLocomotionUnlock.md)
 - **A clean SPID log does not mean the item reached the player** (NUP stripped corpses).
   → [`patches/NpcPotions.md`](../patches/NpcPotions.md)
 - **Change a menu (`Invoke`, `SetVariable`, text) from `AddUITask`, never from `AddTask`.** The main loop runs the UI queue (ID 82082) and then

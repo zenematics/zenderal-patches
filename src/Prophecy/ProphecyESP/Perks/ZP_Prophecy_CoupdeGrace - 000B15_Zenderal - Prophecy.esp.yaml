@@ -8,16 +8,9 @@ Name:
   Value: 'Coup de Grace'
 Conditions:
 - MutagenObjectType: ConditionFloat
-  Flags:
-  - OR
   Data:
     MutagenObjectType: HasPerkConditionData
     Perk: 000B13:Zenderal - Prophecy.esp
-  ComparisonValue: 1
-- MutagenObjectType: ConditionFloat
-  Data:
-    MutagenObjectType: HasPerkConditionData
-    Perk: 000B14:Zenderal - Prophecy.esp
   ComparisonValue: 1
 NumRanks: 1
 Playable: True
